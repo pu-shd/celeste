@@ -69,29 +69,32 @@ RootDir=
 [Version Info]
 IncludeVerInfo=1
 AutoIncBuild=0
-MajorVer=0
-MinorVer=2
-Release=7
+MajorVer=1
+MinorVer=0
+Release=0
 Build=0
 Debug=0
 PreRelease=0
 Special=0
 Private=0
-DLL=1
-Locale=2057
+DLL=0
+Locale=4108
 CodePage=1252
 
 [Version Info Keys]
 CompanyName=
 FileDescription=
-FileVersion=0.2.7.0
+FileVersion=1.0.0.0
 InternalName=
 LegalCopyright=
 LegalTrademarks=
 OriginalFilename=
 ProductName=
-ProductVersion=0.2.7.0
+ProductVersion=1.0.0.0
 Comments=
+
+[Excluded Packages]
+c:\program files\borland\delphi6\Projects\Bpl\skychartD6.bpl=Composant Carte du Ciel
 
 [HistoryLists\hlUnitAliases]
 Count=1
