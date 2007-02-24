@@ -1,8 +1,8 @@
 # translation of skychart.es.po translation of skychart.en.po Patrick Chevalley <pch@freesurf.ch>, 2006.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2006-11-04 22:45+0100\n"
-"Last-Translator: Patrick Chevalley <pch@freesurf.ch>\n"
+"PO-Revision-Date: 2007-02-19 10:42-0300\n"
+"Last-Translator: Mario Nicotra <mnicotraar@yahoo.com.ar>\n"
 "Project-Id-Version: skychart.es\n"
 "POT-Creation-Date: \n"
 "Language-Team:  <translation@ap-i.net>\n"
@@ -129,7 +129,7 @@ msgstr "<<   Ant."
 
 #: u_translation:rsad
 msgid "AD"
-msgstr ""
+msgstr "DC"
 
 #: u_translation:rsabbreviation
 msgid "Abbreviation"
@@ -337,7 +337,7 @@ msgstr "B"
 
 #: u_translation:rsbc
 msgid "BC"
-msgstr ""
+msgstr "AC"
 
 #: u_translation:rsbii
 msgid "BII"
@@ -409,7 +409,7 @@ msgstr "Brillante + NEO + TNO"
 
 #: u_translation:rsbrightnebula
 msgid "Bright Nebula"
-msgstr ""
+msgstr "Nebulosa Brillante"
 
 #: u_translation:rsbrightstars
 msgid "Bright stars"
@@ -441,7 +441,7 @@ msgstr "Seteo de Catálogo de Estrellas de CDC"
 
 #: u_translation:rscdcplugin
 msgid "CDC plugin"
-msgstr ""
+msgstr "Plugin CDC"
 
 #: u_translation:rscdcpluginset
 msgid "CDC plugin setting"
@@ -1513,7 +1513,7 @@ msgstr "Rellenar Vía Láctea"
 
 #: u_translation:rsfillwithhori
 msgid "Fill with horizon color"
-msgstr ""
+msgstr "Rellenar con color de horizonte"
 
 #: u_translation:rsfill
 msgid "Fill?"
@@ -1765,7 +1765,7 @@ msgstr "Horas, minutos y segundos"
 
 #: u_translation:rsindidriver
 msgid "INDI Driver"
-msgstr ""
+msgstr "Driver INDI"
 
 #: u_translation:rsindidriverse
 msgid "INDI Driver setting"
@@ -2389,7 +2389,7 @@ msgstr "No existente"
 
 #: u_translation:rsnonvisiblese
 msgid "Non visible search result, zoom for more details"
-msgstr ""
+msgstr "No hay resultados visibles, zoom para mas detalles"
 
 #: u_translation:rsnonexistentu
 msgid "Non-existent/unknown"
@@ -3201,7 +3201,7 @@ msgstr "Seleccione la impresora de sistema y opciones que desea utilizar"
 
 #: u_translation:rsselectthetel
 msgid "Select the telescope interface"
-msgstr ""
+msgstr "Seleccione la interfaz de telescopio"
 
 #: u_translation:rsselectthetyp
 msgid "Select the type of object in your catalog"
