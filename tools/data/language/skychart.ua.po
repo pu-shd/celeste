@@ -1,107 +1,110 @@
-# translation of skychart.en.po Patrick Chevalley <pch@freesurf.ch>, 2006.
+# translation of skychart.en.po translation of skychart.en.po Patrick Chevalley <pch@freesurf.ch>, 2006.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2008-09-28 23:42+0100\n"
-"Last-Translator: Marc Fokker <ptp@extel.xs4all.nl>\n"
-"Project-Id-Version: skychart.en\n"
+"PO-Revision-Date: 2008-09-29 21:49+0200\n"
+"Last-Translator: Oleg Maliy <astroclubzp@gmail.com>\n"
+"Project-Id-Version: Cartes du Ciel v.3\n"
 "POT-Creation-Date: \n"
-"Language-Team:  <translation@ap-i.net>\n"
+"Language-Team: Zaporozhye Astronomical Club Altair <astroclubzp@gmail.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.11.2\n"
+"X-Poedit-Country: UKRAINE\n"
+"X-Poedit-Language: Ukrainian\n"
+"X-Poedit-SourceCharset: utf-8\n"
 
 #: u_translation:rsnotfoundinan
 msgid "%s  Not found in any installed catalog index."
-msgstr "%s Niet gevonden binnen geen van de geïnstalleerde catalogi indices."
+msgstr "%s  Не знайдено жодного встановленого каталогу індексів."
 
 #: u_translation:rsdifferenttha
 msgid "%s (different than configured port, maybe busy or other error.)"
-msgstr "%s (anders dan de geconfigureerde port, mogelijk bezig of andere fout.)"
+msgstr "%s (інший, ніж конфігурований порт; може бути зайнятим, або інша помилка)"
 
 #: u_translation:rsnotfoundmayb
 msgid "%s Not found!%sMaybe the catalog is not installed, or wrong path in catalog setting."
-msgstr "%s Niet gevonden!%sMisschien is de catalogus niet geïnstalleerd, of is het pad naar de catalogus verkeerd opgegeven."
+msgstr "%s Не знайдено!%sМожливо каталог не встановлено, або невірний шлях до нього в настановах."
 
 #: u_translation:rsconnectedfro
 msgid "%s connected from %s, using chart %s, connect time:%s"
-msgstr "%s verbonden met %s, gebruikt kaart %s, verbonden tijd:%s"
+msgstr "%s під'єднано до %s, використання діаграми %s, час з'єднання:%s"
 
 #: u_translation:rsnotconnected
 msgid "%s not connected."
-msgstr "%s niet verbonden."
+msgstr "%s не зв'язано."
 
 #: u_translation:rsnotfound
 msgid "%s not found"
-msgstr "%s niet gevonden"
+msgstr "%s не знайдено"
 
 #: u_translation:rsxplanetretur
 msgid "%s, xplanet return %s"
-msgstr "%s, xplanet return %s"
+msgstr "%s, xplanet рапортує %s"
 
 #: u_translation:rsalltablesstr
 msgid "%sAll tables structure exists."
-msgstr "%sAlle tabel-structuren bestaan. "
+msgstr "%sСтруктура всіх таблиць існує."
 
 #: u_translation:rsalsobesureth
 msgid "%sAlso be sure the require database software is installed.%sPlease consult the documentation if you are unsure.%sDo you want to continue?"
-msgstr "%sVergewis u ervan dat de benodigde database software geïnstalleerd is. %sRaadpleeg de documentatie als u niet zeker bent. %sWilt u verder gaan?"
+msgstr "%sТакож пересвідчитися, що необхідне програмне забезпечення бази данних установлено. % s Будь ласка зверніться до документації, якщо ви не впевнені. % s Бажаєте продовжити? "
 
 #: u_translation:rsaltturns
 msgid "%sAlt turns:"
-msgstr "%sAlt as-omw.:"
+msgstr "%sAlt повороти:"
 
 #: u_translation:rsazturns
 msgid "%sAz turns:"
-msgstr "%sAz as-omw.:"
+msgstr "%sAz повороти:"
 
 #: u_translation:rsccw
 msgid "%sCCW"
-msgstr "%stegen de klok in"
+msgstr "%sCCW"
 
 #: u_translation:rscw
 msgid "%sCW"
-msgstr "%smet de klok mee"
+msgstr "%sCW"
 
 #: u_translation:rscannotopenda
 msgid "%sCannot open database %s! %s"
-msgstr "%sKan niet de database %s openen! %s"
+msgstr "%sНеможливо відкрити базу даних %s! %s"
 
 #: u_translation:rsdecturns2
 msgid "%sDEC turns:"
-msgstr "%sDEC as-omw.:"
+msgstr "%sDEC повороти:"
 
 #: u_translation:rsdatabaseopen
 msgid "%sDatabase %s opened.%s"
-msgstr "%sDatabase %s geopend.%s"
+msgstr "%sБаза даних %s відкрита.%s"
 
 #: u_translation:rserrorcreatin
 msgid "%sError creating table %s"
-msgstr "%sFout bij creëren van tabel %s"
+msgstr "%sПомилка створення таблиці %s"
 
 #: u_translation:rsraturns2
 msgid "%sRA turns:"
-msgstr "%sRA as-omw.:"
+msgstr "%sRA повороти:"
 
 #: u_translation:rstabledonotex
 msgid "%sTable %s do not exist! %sPlease correct the error and retry."
-msgstr "%sTabel %s bestaat niet! %sHerstel alstublieft de fout en probeer opnieuw. "
+msgstr "%sТаблиця %s не існує! %sБудь ласка виправіть помилку та повторіть."
 
 #: u_translation:rstableexist
 msgid "%sTable exist %s"
-msgstr "%sTabel bestaat %s"
+msgstr "%sТаблиця існує %s"
 
 #: u_translation:rsrequirexplan
 msgid "(require Xplanet 1.2.0)"
-msgstr "(vereist Xplanet 1.2.0)"
+msgstr "(потребувати Xplanet 1.2.0)"
 
 #: u_translation:rsusefultorepr
 msgid "(useful to represent a flux)"
-msgstr "(nuttig om een flux weer te geven)"
+msgstr "(придатно зображувати потоки) "
 
 #: u_translation:rsnopropermo
 msgid ", no proper motion"
-msgstr ", geen eigen beweging"
+msgstr "(без власного руху)"
 
 #: u_translation:rs102cddss
 msgid "102 CD DSS"
@@ -109,231 +112,235 @@ msgstr "102 CD DSS"
 
 #: u_translation:rs184recommend
 msgid "184 (recommended up to 1'000'000 objects)"
-msgstr "184 (aanbevolen tot 1.000.000 objecten)"
+msgstr "184 (рекомендовано для більше 1'000'000 об'єктів)"
 
 #: u_translation:rs50recommende
 msgid "50   (recommended up to 100'000 objects)"
-msgstr "50  (aanbevolen tot 100.000 objecten)"
+msgstr "50 (рекомендовано для більше 100'000 об'єктів)"
 
 #: u_translation:rs732recommend
 msgid "732 (recommended up to 5'000'000 objects)"
-msgstr "732 (aanbevolen tot 5.000.000 objecten)"
+msgstr "732 (рекомендовано для більше 5'000'000 об'єктів)"
 
 #: u_translation:rs9537largerda
 msgid "9537 (larger dataset)"
-msgstr "9537 (grotere gegevensset)"
+msgstr "9537 (великий набір даних) "
 
 #: u_translation:rsprev
 msgid "<<   Prev"
-msgstr "<< Vorig"
+msgstr "<<   Назад"
 
 #: u_translation:rsad
 msgid "AD"
-msgstr "AD"
+msgstr "н.е."
 
 #: u_translation:rsabbreviation
 msgid "Abbreviation"
-msgstr "Afkorting"
+msgstr "Абревіатура"
 
 #: u_translation:rsabort
 msgid "Abort"
-msgstr "Afbreken"
+msgstr "Відмовити"
 
 #: u_translation:rsabortslew
 msgid "Abort Slew"
-msgstr "Stop bewegen naar object"
+msgstr "Відмову знищено"
 
 #: u_translation:rsabortedbyuse
 msgid "Aborted by user"
-msgstr "Afgebroken door gebruiker"
+msgstr "Видалено користувачем"
 
 #: u_translation:rsabout
 msgid "About"
-msgstr "Over dit programma"
+msgstr "Оповістка"
 
 #: u_translation:rsabout2
 msgid "About %s"
-msgstr "Over %s"
+msgstr "Про %s"
 
 #: u_translation:rsactualsystem
 msgid "Actual system time"
-msgstr "Huidige systeemtijd"
+msgstr "Поточний системний час"
 
 #: u_translation:rsadd
 msgid "Add"
-msgstr "Toevoegen"
+msgstr "Додати"
 
 #: u_translation:rsaddequatoria
 msgid "Add Equatorial Grid"
-msgstr "Voeg equatoriaal rooster toe"
+msgstr "Додати екваторіальну сітку"
 
 #: u_translation:rsaddlabel
 msgid "Add Label"
-msgstr "Voeg label toe"
+msgstr "Додати мітку"
 
 #: u_translation:rsaddasingleel
 msgid "Add a single element to the database. All fields are mandatory."
-msgstr "Voeg een enkel element toe aan de database. Alle velden zijn verplicht."
+msgstr "Додати елемент в базу даних. Всі поля обов'язково заповнити!"
 
 #: u_translation:rsaddthealtern
 msgid "Add the alternate names to the index"
-msgstr "Voeg de gewijzigde namen toe aan de index"
+msgstr "Додати альтернативну назву в індекс"
 
 #: u_translation:rsadjustcolour
 msgid "Adjust colour brightness"
-msgstr "Pas kleurhelderheid aan"
+msgstr "Настанова яскравості кольору"
 
 #: u_translation:rsadvanced
 msgid "Advanced"
-msgstr "Geavanceerd"
+msgstr "Підвищено"
 
 #: u_translation:rsadvancedsear
 msgid "Advanced Search"
-msgstr "Geavanceerd zoeken"
+msgstr "Швидкий пошук"
 
 #: u_translation:rsage
 msgid "Age"
-msgstr "Leeftijd"
+msgstr "Вік"
 
 #: u_translation:rsalignment
 msgid "Alignment"
-msgstr "Uitlijning"
+msgstr "Вирівнювання"
 
 #: u_translation:rsall
 msgid "All"
-msgstr "Alle"
+msgstr "Все"
 
 #: u_translation:rsalltoolsbar
 msgid "All Tools Bar"
-msgstr "Alle gereedschapsbalken"
+msgstr "Всі панелі інструментів"
 
 #: u_translation:rsallconfigura
 msgid "All configuration options"
-msgstr "Alle configuratie instellingen"
+msgstr "Всі конфігураційні опції"
 
 #: u_translation:rsalt
 msgid "Alt"
-msgstr "Alt"
+msgstr "Висота"
 
 #: u_translation:rsaltazcoordin
 msgid "Alt-Az Coordinate"
-msgstr "Alt-Az coördinaten"
+msgstr "Азимутальні координати"
 
 #: u_translation:rsaltazcoord2
 msgid "Alt/AZ Coord."
-msgstr "Alt/Az coörd."
+msgstr "Азимутальні коорд."
 
 #: u_translation:rsaltazcoord
 msgid "Alt/AZ Coord. "
-msgstr "Alt/Az coörd. "
+msgstr "Азимутальні коорд."
 
 #: u_translation:rsaltazmount
 msgid "Alt/Az Mount"
-msgstr "Alt/Az montering"
+msgstr "Азимутальне монтування"
 
 #: u_translation:rsaltitude
 msgid "Altitude"
-msgstr "Hoogte"
+msgstr "Висота"
 
 #: u_translation:rsalwaysshowco
 msgid "Always show compass rose"
-msgstr "Altijd kompasroos tonen"
+msgstr "Завжди показувати компас"
 
 #: u_translation:rsannualproper
 msgid "Annual Proper Motion"
-msgstr "Jaarlijkse eigen beweging"
+msgstr "Річний власний рух"
 
 #: u_translation:rsanonymouspas
 msgid "Anonymous password"
-msgstr "Anoniem password"
+msgstr "Анонімний пароль"
 
 #: u_translation:rsapparent
 msgid "Apparent"
-msgstr "Schijnbaar"
+msgstr "Видимі"
 
 #: u_translation:rsappendtoanex
 msgid "Append to an existing catalog "
-msgstr "Voeg toe aan bestaande catalogus"
+msgstr "Додати існуючий каталог"
 
 #: u_translation:rsapply
 msgid "Apply"
-msgstr "Toepassen"
+msgstr "Застосувати"
 
 #: u_translation:rsapplychanget
 msgid "Apply Change To All Chart"
-msgstr "Pas wijziging toe op alle kaarten"
+msgstr "Застосувати зміни до всіх мап"
 
 #: u_translation:rsargumentofpe
 msgid "Argument of perihelion"
-msgstr "Argument van het perihelium"
+msgstr "Аргумент перигелію"
 
 #: u_translation:rsartificialsa
 msgid "Artificial Satellites"
-msgstr "Kunstmatige satellieten"
+msgstr "Штучні супутники"
 
 #: u_translation:rsasonscreenbl
 msgid "As on screen (black background!)"
-msgstr "Als op het scherm (zwarte achtergrond!)"
+msgstr "Як на екрані (чорне тло!)"
+
+#: u_translation:rsaskconfirmat
+msgid "Ask confirmation before any Internet connection"
+msgstr ""
 
 #: u_translation:rsasterism
 msgid "Asterism"
-msgstr "Asterisme"
+msgstr "Астеризм"
 
 #: u_translation:rsasteroid
 msgid "Asteroid"
-msgstr "Planetoïde"
+msgstr "Астероїд"
 
 #: u_translation:rsasteroidsett
 msgid "Asteroid Setting"
-msgstr "Planetoïde instelling"
+msgstr "Опції астероїдів"
 
 #: u_translation:rsasteroidelem
 msgid "Asteroid elements in MPC format (one URL by line)"
-msgstr "Planetoïde elementen in MPC format (één URL per regel)"
+msgstr "Елементи астероїдів у МРС форматі (один URL в лінії)"
 
 #: u_translation:rsasteroidsfro
 msgid "Asteroids from the file"
-msgstr "Planetoïden van het bestand"
+msgstr "Астероїди із файлу"
 
 #: u_translation:rsastrometricj
 msgid "Astrometric J2000"
-msgstr "Astrometrisch J2000"
+msgstr "Астрометричні J2000.0"
 
 #: u_translation:rsastronomical
 msgid "Astronomical"
-msgstr "Astronomisch"
+msgstr "Астрономічні"
 
 #: u_translation:rsastronomical2
 msgid "Astronomical Twilight"
-msgstr "Astronomische schemering"
+msgstr "Астрономічні сутінки"
 
 #: u_translation:rsatmosphericr
 msgid "Atmospheric Refraction"
-msgstr "Atmosferische refractie"
+msgstr "Атмосферна рефракція"
 
 #: u_translation:rsauthors
 msgid "Authors"
-msgstr "Auteurs"
+msgstr "Автори"
 
 #: u_translation:rsautorefreshe
 msgid "Auto-refresh every "
-msgstr "Vernieuw automatisch iedere"
+msgstr "Автопоновлення кожні"
 
 #: u_translation:rsautorefresh
 msgid "AutoRefresh"
-msgstr "Vernieuw automatisch"
+msgstr "Автопоновлення"
 
 #: u_translation:rsautomatic
 msgid "Automatic"
-msgstr "Automatisch"
+msgstr "Автоматичний"
 
 #: u_translation:rsautomaticall
 msgid "Automatically start a local server if not already running"
-msgstr "Start automatisch een lokale server als er geen draait"
+msgstr "Автоматично включити локальний сервер, якщо він не в постійній дії"
 
 #: u_translation:rsauxiliaryfil
 msgid "Auxiliary files"
-msgstr "Extern toegevoegde bestanden"
+msgstr "Допоміжні файли"
 
 #: u_translation:rsaz
 msgid "Az"
@@ -341,11 +348,11 @@ msgstr "Az"
 
 #: u_translation:rsazimuth
 msgid "Azimuth"
-msgstr "Azimut"
+msgstr "Азимут"
 
 #: u_translation:rsazimuthalcoo
 msgid "Azimuthal Coordinate"
-msgstr "Azimutale coördinaten"
+msgstr "Азимутальні координати"
 
 #: u_translation:rsb
 msgid "B"
@@ -353,7 +360,7 @@ msgstr "B"
 
 #: u_translation:rsbc
 msgid "BC"
-msgstr "BC"
+msgstr "до н.е."
 
 #: u_translation:rsbii
 msgid "BII"
@@ -361,523 +368,523 @@ msgstr "BII"
 
 #: u_translation:rsbackground
 msgid "Background"
-msgstr "Achtergrond"
+msgstr "Тло"
 
 #: u_translation:rsbackgroundpi
 msgid "Background Picture"
-msgstr "Achtergrond afbeelding"
+msgstr "Фонове зображення"
 
 #: u_translation:rsbayerletter
 msgid "Bayer Letter"
-msgstr "Bayer letter"
+msgstr "Позначення Байєра"
 
 #: u_translation:rsbeginprocess
 msgid "Begin processing for jd=%s / %s"
-msgstr "Begin verwerking voor jd=%s / %s"
+msgstr "Початок обробки для jd=%s / %s"
 
 #: u_translation:rsbelowthehori
 msgid "Below the horizon"
-msgstr "Onder de horizon"
+msgstr "Нижче обрію"
 
 #: u_translation:rsbinaryindexe
 msgid "Binary indexed catalog"
-msgstr "Binair geïndiceerde catalogus"
+msgstr "Бінарно індексований каталог"
 
 #: u_translation:rsbitmap
 msgid "Bitmap"
-msgstr "Bitmap"
+msgstr "Растр"
 
 #: u_translation:rsbitmapfile
 msgid "Bitmap File"
-msgstr "Bitmap-bestand"
+msgstr "Растровий файл"
 
 #: u_translation:rsblackonwhite
 msgid "Black on White"
-msgstr "Zwart op wit"
+msgstr "Чорні на білому"
 
 #: u_translation:rsblackwhite
 msgid "Black/White"
-msgstr "Zwart/wit"
+msgstr "Чорне/біле"
 
 #: u_translation:rsblackwhiteli
 msgid "Black/White, Line mode"
-msgstr "Zwart/wit, lijnmodus"
+msgstr "Чорно-біле, метод ліній"
 
 #: u_translation:rsblinkingpict
 msgid "Blinking Picture"
-msgstr "Knipperende afbeelding"
+msgstr "Миготливе зображення"
 
 #: u_translation:rsblue
 msgid "Blue"
-msgstr "Blauw"
+msgstr "Голубий"
 
 #: u_translation:rsbluemagnitud
 msgid "Blue Magnitude"
-msgstr "Blauw magnitude"
+msgstr "B- величина"
 
 #: u_translation:rsbottom
 msgid "Bottom"
-msgstr "Onder"
+msgstr "Низ"
 
 #: u_translation:rsboundary
 msgid "Boundary"
-msgstr "Grens"
+msgstr "Межа"
 
 #: u_translation:rsbrightneo
 msgid "Bright + NEO + TNO"
-msgstr "Helder + NEO + TNO"
+msgstr "Bright + NEO + TNO"
 
 #: u_translation:rsbrightnebula
 msgid "Bright Nebula"
-msgstr "Heldere nevel"
+msgstr "Яскрава туманність"
 
 #: u_translation:rsbrightstars
 msgid "Bright stars"
-msgstr "Heldere sterren"
+msgstr "Яскраві зорі"
 
 #: u_translation:rsbrighter
 msgid "Brighter"
-msgstr "Helderder"
+msgstr "Яскравіше"
 
 #: u_translation:rsbrighteststa
 msgid "Brightest Star Magnitude"
-msgstr "Helderste ster magnitude"
+msgstr "Найяскравіша зоряна величина"
 
 #: u_translation:rsbrightness
 msgid "Brightness"
-msgstr "Helderheid"
+msgstr "Яскравість"
 
 #: u_translation:rsbuildcatalog
 msgid "Build Catalog"
-msgstr "creëer catalogus"
+msgstr "Створити каталог"
 
 #: u_translation:rscdcnebulaeca
 msgid "CDC Deep Sky Catalog Setting"
-msgstr "CdC deep sky catalogi instellingen"
+msgstr "Настанови CDC каталогу туманностей"
 
 #: u_translation:rscdcstarscata
 msgid "CDC Stars Catalog Setting"
-msgstr "CdC sterren catalogi instellingen"
+msgstr "Настанови CDC зоряного каталогу"
 
 #: u_translation:rscdcplugin
 msgid "CDC plugin"
-msgstr "CdC plugin"
+msgstr "CDC плагін"
 
 #: u_translation:rscdcpluginset
 msgid "CDC plugin setting"
-msgstr "CdC plugin instelling"
+msgstr "Настанови CDC плагіну"
 
 #: u_translation:rscdctranslator
 msgid "CDCTranslator"
-msgstr "Marc Fokker"
+msgstr "Олег Малий, gemini@ua.fm  ( МГО Запорізький Астрономічний Клуб \"Альтаїр\" http://astroclub.zp.ua )"
 
 #: u_translation:rscalendar
 msgid "Calendar"
-msgstr "Kalender"
+msgstr "Календар"
 
 #: u_translation:rscancel
 msgid "Cancel"
-msgstr "Annuleren"
+msgstr "Скасувати"
 
 #: u_translation:rscancel2
 msgid "Cancel %s"
-msgstr "Annuleer %s"
+msgstr "Скасувати %s"
 
 #: u_translation:rscancelwrongz
 msgid "Cancel, wrong zip file ?? %s"
-msgstr "Annuleren, verkeerde zip bestand?? %s"
+msgstr "Скасувати, бо неправильний zip файл ?? %s"
 
 #: u_translation:rscascade
 msgid "Cascade"
-msgstr "Cascade"
+msgstr "Каскад"
 
 #: u_translation:rscat
 msgid "Cat."
-msgstr "Cat."
+msgstr "Кат."
 
 #: u_translation:rscatalog
 msgid "Catalog"
-msgstr "Catalogi"
+msgstr "Каталог"
 
 #: u_translation:rscataloglongn
 msgid "Catalog long name"
-msgstr "Catalogus volledige benaming"
+msgstr "Повна назва каталогу"
 
 #: u_translation:rscatalogshort
 msgid "Catalog short name"
-msgstr "Catalogus korte benaming"
+msgstr "Коротка назва каталогу"
 
 #: u_translation:rscatalogstrin
 msgid "Catalog string"
-msgstr "Catalogus string"
+msgstr "Рядок каталогу"
 
 #: u_translation:rscatalogtype
 msgid "Catalog type"
-msgstr "Catalogus type"
+msgstr "Тип каталогу"
 
 #: u_translation:rscdcnebulae
 msgid "CdC Deep Sky"
-msgstr "CdC deep sky"
+msgstr "CdC туманності"
 
 #: u_translation:rscdcstars
 msgid "CdC Stars"
-msgstr "CdC Sterren"
+msgstr "CdC зорі"
 
 #: u_translation:rscdcformatpre
 msgid "CdC format, prefere the compact version"
-msgstr "CdC format, verkies de compacte versie"
+msgstr "CdC формат, перевага стислій версії"
 
 #: u_translation:rscenter
 msgid "Center"
-msgstr "Centreer"
+msgstr "Центр"
 
 #: u_translation:rscenterobject
 msgid "Center Object"
-msgstr "Centreer object"
+msgstr "Центральний об'єкт"
 
 #: u_translation:rscentralstarb
 msgid "Central Star B Magnitude"
-msgstr "Centrale ster B magnitude"
+msgstr "Центральна зоря: В- величина"
 
 #: u_translation:rscentralstarv
 msgid "Central Star V Magnitude"
-msgstr "Centrale ster V magnitude"
+msgstr "Центральна зоря: V- величина"
 
 #: u_translation:rscentralmerid
 msgid "Central meridian"
-msgstr "Centrale meridiaan"
+msgstr "Центральний меридіан"
 
 #: u_translation:rscentre
 msgid "Centre"
-msgstr "Centreer"
+msgstr "Центр"
 
 #: u_translation:rschangedrawin
 msgid "Change Drawing Mode"
-msgstr "Verander weergavemodus"
+msgstr "Зміна типу рисування"
 
 #: u_translation:rschangepictur
 msgid "Change pictures display"
-msgstr "Verander weergavemodus"
+msgstr "Зміна відображення картинок"
 
 #: u_translation:rschart
 msgid "Chart"
-msgstr "Kaart"
+msgstr "Мапа"
 
 #: u_translation:rschartcoordin2
 msgid "Chart Coordinate System"
-msgstr "Kaart coördinaten systeem"
+msgstr "Координатна система мапи"
 
 #: u_translation:rschartinforma
 msgid "Chart Information"
-msgstr "Kaart informatie"
+msgstr "Інформація мапи"
 
 #: u_translation:rschartsetting
 msgid "Chart Setting"
-msgstr "Kaart instellingen"
+msgstr "Настанова мапи"
 
 #: u_translation:rschartcoordin
 msgid "Chart, Coordinates"
-msgstr "Kaart, coördinaten"
+msgstr "Мапа, координати"
 
 #: u_translation:rschart_
 msgid "Chart_"
-msgstr "Kaart_"
+msgstr "Мапа_"
 
 #: u_translation:rscharts
 msgid "Charts"
-msgstr "Kaarten"
+msgstr "Мапи"
 
 #: u_translation:rscheck
 msgid "Check"
-msgstr "Controleer"
+msgstr "Перевірка"
 
 #: u_translation:rschoosecolour
 msgid "Choose colours for object type"
-msgstr "Kies kleuren voor object type"
+msgstr "Вибрати кольори для типу об'єктів"
 
 #: u_translation:rscircle
 msgid "Circle"
-msgstr "Cirkel"
+msgstr "Коло"
 
 #: u_translation:rscircumpolar
 msgid "Circumpolar"
-msgstr "Circumpolair"
+msgstr "Полярне коло"
 
 #: u_translation:rsclass
 msgid "Class"
-msgstr "Klasse"
+msgstr "Клас"
 
 #: u_translation:rsclicktochang
 msgid "Click to change the color "
-msgstr "Klik om de kleur te veranderen"
+msgstr "Натисніть для зміни кольору"
 
 #: u_translation:rsclientconnec
 msgid "Client Connection Keep Alive"
-msgstr "Client verbinding 'Keep Allive'"
+msgstr "Клієнт перебуває на зв'язку"
 
 #: u_translation:rsclose
 msgid "Close"
-msgstr "Sluiten"
+msgstr "Закрити"
 
 #: u_translation:rsclosechart
 msgid "Close Chart"
-msgstr "Sluit kaart"
+msgstr "Закрити мапу"
 
 #: u_translation:rscloseconnect
 msgid "Close Connection"
-msgstr "Sluit verbinding"
+msgstr "Закрити з'єднання"
 
 #: u_translation:rsclosefiles
 msgid "Close files"
-msgstr "Sluit bestanden"
+msgstr "Закрити файли"
 
 #: u_translation:rsclosedcontou
 msgid "Closed contour"
-msgstr "Gesloten contour"
+msgstr "Закритий контур"
 
 #: u_translation:rsclosingconne
 msgid "Closing connection"
-msgstr "Bezig verbinding te sluiten"
+msgstr "Закрити зв'язок"
 
 #: u_translation:rsclusterandne
 msgid "Cluster and Nebula"
-msgstr "Cluster en nevel"
+msgstr "Скупчення і туманність"
 
 #: u_translation:rscolor
 msgid "Color"
-msgstr "Kleur"
+msgstr "Колір"
 
 #: u_translation:rscolorindex
 msgid "Color Index"
-msgstr "Kleur index"
+msgstr "Індекс кольору"
 
 #: u_translation:rscolorsaturat
 msgid "Color saturation"
-msgstr "Kleurverzadiging"
+msgstr "Колір сатурації"
 
 #: u_translation:rscolorlinemod
 msgid "Color, Line mode"
-msgstr "Kleur, lijnmodus"
+msgstr "Кольорове, метод ліній"
 
 #: u_translation:rscomet
 msgid "Comet"
-msgstr "Komeet"
+msgstr "Комета"
 
 #: u_translation:rscometsetting
 msgid "Comet Setting"
-msgstr "Komeet instelling"
+msgstr "Опції комет"
 
 #: u_translation:rscometelement
 msgid "Comet elements in MPC format (one URL by line) "
-msgstr "Komeet elementen in MPC format (één URL per regel)"
+msgstr "Елементи комет в МРС форматі (один URL в лінії)"
 
 #: u_translation:rscommandfound
 msgid "Command found OK."
-msgstr "Commando gevonden, OK."
+msgstr "Команда знайшлася успішно."
 
 #: u_translation:rscommandnotfo
 msgid "Command not found!"
-msgstr "Commando niet gevonden!"
+msgstr "Команда не знайдена!"
 
 #: u_translation:rscommandtouse
 msgid "Command to use to process the file."
-msgstr "Commando om bestand te creëren"
+msgstr "Команда використовується для обробітку файлу."
 
 #: u_translation:rscommonname
 msgid "Common Name"
-msgstr "Naam"
+msgstr "Назва"
 
 #: u_translation:rscompassroses
 msgid "Compass rose size"
-msgstr "Kompasroos grootte"
+msgstr "Розмір компасу"
 
 #: u_translation:rscomponent1ma
 msgid "Component 1 Magnitude"
-msgstr "Component 1 magnitude"
+msgstr "Блиск 1-го компоненту"
 
 #: u_translation:rscomponent2ma
 msgid "Component 2 Magnitude"
-msgstr "Component 2 magnitude"
+msgstr "Блиск 2-го компоненту"
 
 #: u_translation:rscompute
 msgid "Compute"
-msgstr "Bereken"
+msgstr "Обчислити"
 
 #: u_translation:rscomputefield
 msgid "Compute Field"
-msgstr "Bereken veld"
+msgstr "Обчислити поле"
 
 #: u_translation:rscomputeaster
 msgid "Compute asteroid data for this month"
-msgstr "Bereken planetoïde data voor deze maand"
+msgstr "Обчислити дані астероїдів на цей місяць"
 
 #: u_translation:rsconfiguratio
 msgid "Configuration"
-msgstr "Configuratie"
+msgstr "Конфігурація"
 
 #: u_translation:rsconfigurethe
 msgid "Configure the program"
-msgstr "Configureer het programma"
+msgstr "Конфігурація програми"
 
 #: u_translation:rsconnect
 msgid "Connect"
-msgstr "Verbind"
+msgstr "З'єднати"
 
 #: u_translation:rsconnectteles
 msgid "Connect Telescope"
-msgstr "Verbind telescoop"
+msgstr "Підключити телескоп"
 
 #: u_translation:rsconnecttofai
 msgid "Connect to %s, %s failed! %sVerify if the MySQL Server is running and control the Userid/Password"
-msgstr "Verbinding naar %s, %s, mislukt! %sControleer of de MySQL Server draait en controleer de gebruikerID/password"
+msgstr "З'єднання із %s, %s невдале! %sПеревірте, якщо MySQL сервер функціонує, Ідент.Користувача/Пароль."
 
 #: u_translation:rsconnecttosuc
 msgid "Connect to %s, %s successful.%s"
-msgstr "Verbinding naar %s, %s succesvol.%s"
+msgstr "З'єднання %s, %s вдале.%s"
 
 #: u_translation:rsconnectedtos
 msgid "Connected to SQL database %s"
-msgstr "Verbonden met SQL database %s"
+msgstr "Під'єднано до SQL бази даних %s"
 
 #: u_translation:rsconnectionli
 msgid "Connection lines between each position"
-msgstr "Verbindingslijnen tussen iedere positie"
+msgstr "З'єднати лініями  кожне положення"
 
 #: u_translation:rsconstellatio
 msgid "Constellation"
-msgstr "Sterrenbeeld"
+msgstr "Сузір'я"
 
 #: u_translation:rsconstellatio4
 msgid "Constellation Boundaries"
-msgstr "Sterrenbeeld grenzen"
+msgstr "Межі сузір'їв"
 
 #: u_translation:rsconstellatio5
 msgid "Constellation Boundary File Name : "
-msgstr "Sterrenbeeld grenzen bestandsnaam:"
+msgstr "Назва файлу меж сузір'їв :"
 
 #: u_translation:rsconstellatio3
 msgid "Constellation Figure File Name : "
-msgstr "Sterrenbeeld figuren bestandsnaam:"
+msgstr "Назва файлу контурів сузір'їв :"
 
 #: u_translation:rsconstellatio2
 msgid "Constellation Figures"
-msgstr "Sterrenbeeld figuren"
+msgstr "Контури сузір'їв"
 
 #: u_translation:rsconstellatio6
 msgid "Constellation Label"
-msgstr "Sterrenbeeld label"
+msgstr "Підпис сузір'я"
 
 #: u_translation:rsconstellatio7
 msgid "Constellation name"
-msgstr "Sterrenbeeld naam"
+msgstr "Назва сузір'я"
 
 #: u_translation:rscontrast
 msgid "Contrast"
-msgstr "Contrast"
+msgstr "Контраст"
 
 #: u_translation:rscontrolpanel
 msgid "Control Panel"
-msgstr "Configuratiescherm"
+msgstr "Контрольна панель"
 
 #: u_translation:rscontrolpanel2
 msgid "Control Panel command "
-msgstr "Configuratiescherm commando"
+msgstr "Команда контрольної панелі"
 
 #: u_translation:rsconvertcatal
 msgid "Convert catalog file %s"
-msgstr "Converteer catalogus bestand %s"
+msgstr "Конвертація файлу каталогу %s"
 
 #: u_translation:rsconvertcatal2
 msgid "Convert catalog files"
-msgstr "Converteer catalogus bestanden"
+msgstr "Конвертувати файли каталогу"
 
 #: u_translation:rscoord
 msgid "Coord."
-msgstr "Coörd."
+msgstr "Коорд."
 
 #: u_translation:rscoordgrid
 msgid "Coord. Grid"
-msgstr "Coörd. rooster"
+msgstr "Коорд. сітка"
 
 #: u_translation:rscoordinatese
 msgid "Coordinates Equinox"
-msgstr "Coördinaten equinox"
+msgstr "Рівнодення координат"
 
 #: u_translation:rscoordinatesg
 msgid "Coordinates Grid"
-msgstr "Coördinaten rooster"
+msgstr "Координатна сітка"
 
 #: u_translation:rscoordinates
 msgid "Coordinates:"
-msgstr "Coördinaten:"
+msgstr "Координати:"
 
 #: u_translation:rscopy
 msgid "Copy"
-msgstr "Kopiëer"
+msgstr "Копія"
 
 #: u_translation:rscoreradius
 msgid "Core Radius"
-msgstr "Kernstraal"
+msgstr "Радіус ядра"
 
 #: u_translation:rscorrelated
 msgid "Correlated"
-msgstr "Gecorreleerd"
+msgstr "Кореляція"
 
 #: u_translation:rscouldnotload
 msgid "Could not load library "
-msgstr "Kan de bibliotheek niet laden"
+msgstr "Неможливо завантажити бібліотеку"
 
 #: u_translation:rscountrytimez
 msgid "Country Timezone"
-msgstr "Land tijdzone"
+msgstr "Часовий пояс країни"
 
 #: u_translation:rscreatedataba
 msgid "Create Database"
-msgstr "Creëer database"
+msgstr "Створити БД"
 
 #: u_translation:rscreateanewch
 msgid "Create a new chart"
-msgstr "Creëer een nieuwe kaart"
+msgstr "Створити нову мапу"
 
 #: u_translation:rscreateasearc
 msgid "Create a search index file"
-msgstr "Creëer een zoek-index bestand"
+msgstr "Створити файл пошукового індексу"
 
 #: u_translation:rscreatefiles
 msgid "Create files"
-msgstr "Creëer bestanden"
+msgstr "Створити файли"
 
 #: u_translation:rscreateheader
 msgid "Create header"
-msgstr "Creëer 'header'"
+msgstr "Створити заголовок"
 
 #: u_translation:rscreatepostsc
 msgid "Create postscript chart. Please wait..."
-msgstr "Creëert Postscript kaart. Alstublieft geduld..."
+msgstr "Створення postscript діаграми. Будь ласка почекайте..."
 
 #: u_translation:rscreateraster
 msgid "Create raster chart at %s dpi. Please wait..."
-msgstr "Creëert raster kaart op %s dpi. Alstublieft geduld..."
+msgstr "Створення растрової мапи %s dpi. Будь ласка почекайте..."
 
 #: u_translation:rsculmination
 msgid "Culmination"
-msgstr "Culminatie"
+msgstr "Кульмінація"
 
 #: u_translation:rscurrentdate
 msgid "Current Date"
-msgstr "Huidige datum"
+msgstr "Поточна дата"
 
 #: u_translation:rssday
 msgid "D"
-msgstr "D"
+msgstr "Число"
 
 #: u_translation:rsdbname
 msgid "DB Name:"
-msgstr "DB naam:"
+msgstr "DB назва:"
 
 #: u_translation:rsdbinsertfail
 msgid "DB insert failed for %s :%s"
-msgstr "DB invoegen mislukt van %s :%s"
+msgstr "БД включає невдалість для %s :%s"
 
 #: u_translation:rsde
 msgid "DE"
@@ -889,11 +896,11 @@ msgstr "DEC"
 
 #: u_translation:rsdecoptions
 msgid "DEC options"
-msgstr "DEC opties"
+msgstr "DEC опції"
 
 #: u_translation:rsdecturns
 msgid "DEC turns: "
-msgstr "DEC keer:"
+msgstr "DEC повороти: "
 
 #: u_translation:rsdssrealsky
 msgid "DSS RealSky"
@@ -905,267 +912,267 @@ msgstr "DT - UT  : "
 
 #: u_translation:rsdarknebula
 msgid "Dark Nebula"
-msgstr "Donkere nevel"
+msgstr "Темна Туманність"
 
 #: u_translation:rsdarknebula2
 msgid "Dark nebula"
-msgstr "Donkere nevel"
+msgstr "Темна туманність"
 
 #: u_translation:rsdash1
 msgid "Dash"
-msgstr "Streep"
+msgstr "Тире"
 
 #: u_translation:rsdashdot1
 msgid "Dash Dot"
-msgstr "Streep punt"
+msgstr "Тире-крапка"
 
 #: u_translation:rsdashdotdot1
 msgid "Dash Dot Dot"
-msgstr "Streep punt punt"
+msgstr "Тире-крапка-крапка"
 
 #: u_translation:rsdatafiles
 msgid "Data Files :"
-msgstr "Data bestanden:"
+msgstr "Файли даних:"
 
 #: u_translation:rsdatafilescdr
 msgid "Data Files, CDrom"
-msgstr "Data bestanden, CD-ROM"
+msgstr "Файли даних,  CDrom"
 
 #: u_translation:rsdatamaintena
 msgid "Data Maintenance"
-msgstr "Data onderhoud"
+msgstr "Використання даних"
 
 #: u_translation:rsdatastartonl
 msgid "Data start on line %s"
-msgstr "Gegevens beginnen op regel %s"
+msgstr "Інші каталоги абрисів"
 
 #: u_translation:rsdatabasetype
 msgid "Database Type"
-msgstr "Database type"
+msgstr "Тип бази даних (БД)"
 
 #: u_translation:rsdatabasefile
 msgid "Database file: "
-msgstr "Database bestand: "
+msgstr "Файл бази даних:"
 
 #: u_translation:rsdatabasesett
 msgid "Database setting..."
-msgstr "Database instelling..."
+msgstr "Настанови БД..."
 
 #: u_translation:rsdate
 msgid "Date"
-msgstr "Datum"
+msgstr "Дата"
 
 #: u_translation:rsdatetime
 msgid "Date / Time"
-msgstr "Datum / tijd"
+msgstr "Дата/Час"
 
 #: u_translation:rsdateformat
 msgid "Date Format"
-msgstr "Datum formaat"
+msgstr "Формат дати"
 
 #: u_translation:rsdatefrom
 msgid "Date from"
-msgstr "Datum van"
+msgstr "Дата від"
 
 #: u_translation:rsdatetime2
 msgid "Date/Time"
-msgstr "Datum/tijd"
+msgstr "Дата/Час"
 
 #: u_translation:rsday
 msgid "Day"
-msgstr "Dag"
+msgstr "День"
 
 #: u_translation:rsdaytime
 msgid "Day Time"
-msgstr "Overdag"
+msgstr "День"
 
 #: u_translation:rsdecimalsouth
 msgid "Decimal South Polar Distance"
-msgstr "Decimaal zuidelijke poolafstand"
+msgstr "Десят. південна полярна дист. "
 
 #: u_translation:rsdecimaldegre
 msgid "Decimal degrees"
-msgstr "Decimale graden"
+msgstr "Десяткові градуси"
 
 #: u_translation:rsdecimalhours
 msgid "Decimal hours"
-msgstr "Decimale uren"
+msgstr "Десяткові години"
 
 #: u_translation:rsdeclination
 msgid "Declination"
-msgstr "Declinatie"
+msgstr "Схилення"
 
 #: u_translation:rsdecrementtim
 msgid "Decrement Time"
-msgstr "verlaag tijd"
+msgstr "Спадання часу"
 
 #: u_translation:rsnebulacommon
 msgid "Deep Sky Common Name"
-msgstr "Deep sky triviale naam"
+msgstr "Прийнята назва туманності"
 
 #: u_translation:rsnebulaefilte
 msgid "Deep Sky Filter"
-msgstr "Deep sky filter"
+msgstr "Фільтр туманностей"
 
 #: u_translation:rsnebula
 msgid "Deep Sky Object"
-msgstr "Deep sky object"
+msgstr "Туманність"
 
 #: u_translation:rsnebulae
 msgid "Deep Sky Objects"
-msgstr "Deep sky objecten"
+msgstr "Туманності"
 
 #: u_translation:rsnebuladispla
 msgid "Deep Sky Objects Display"
-msgstr "Deep sky objecten weergave"
+msgstr "Відображення туманності"
 
 #: u_translation:rsnebulaeoroth
 msgid "Deep Sky or other objects"
-msgstr "Deep sky of andere objecten"
+msgstr "Туманності або інші об'єкти"
 
 #: u_translation:rsdeepskyobjec
 msgid "Deep sky object colour"
-msgstr "Deep sky objectkleur"
+msgstr "Колір об'єктів Deep Sky"
 
 #: u_translation:rsdeepskycolou
 msgid "Deep-sky colour"
-msgstr "Deep sky kleur"
+msgstr "Deep Sky колір"
 
 #: u_translation:rsdefault
 msgid "Default"
-msgstr "Standaard"
+msgstr "Висхідні"
 
 #: u_translation:rsdefaultbutto
 msgid "Default Button"
-msgstr "Standaard knop"
+msgstr "Кнопка установленого режиму"
 
 #: u_translation:rsdefaultmargi
 msgid "Default Margin"
-msgstr "Standaard marge"
+msgstr "Устан. поля"
 
 #: u_translation:rsdefaultnebul
 msgid "Default Nebulae parameters"
-msgstr "Standaard nevel parameters"
+msgstr "Висхідні параметри туманностей"
 
 #: u_translation:rsdefaultoutli
 msgid "Default Outline parameters"
-msgstr "Standaard omlijningsparameters"
+msgstr "Висхідні параметри схеми"
 
 #: u_translation:rsdefaultcolor
 msgid "Default color"
-msgstr "Standaard kleur"
+msgstr "Відсутність кольору"
 
 #: u_translation:rsdefaultlabel
 msgid "Default label"
-msgstr "Standaard label"
+msgstr "Відсутність позначки"
 
 #: u_translation:rsdegree
 msgid "Degree"
-msgstr "Graad"
+msgstr "Град."
 
 #: u_translation:rsdegreegridsp
 msgid "Degree Grid Spacing"
-msgstr "Graden roosterverdeling"
+msgstr "Градусний крок сітки"
 
 #: u_translation:rsdegreesminut
 msgid "Degrees, minutes, secondes"
-msgstr "Graden, minuten, seconden"
+msgstr "Градуси, мінути, секунди"
 
 #: u_translation:rsdelete
 msgid "Delete"
-msgstr "Verwijder"
+msgstr "Видалити"
 
 #: u_translation:rsdeletempcdat
 msgid "Delete MPC data selectively"
-msgstr "Verwijder MPC data selectief"
+msgstr "Видалити вибірково МРС дані"
 
 #: u_translation:rsdeletemonthl
 msgid "Delete Monthly data "
-msgstr "Verwijder maandelijkse data"
+msgstr "Видалити щомісячні дані"
 
 #: u_translation:rsdeletemonthl2
 msgid "Delete Monthly data older than "
-msgstr "Verwijder maandelijkse data ouder dan"
+msgstr "Видалити щомісячні дані, старіші ніж"
 
 #: u_translation:rsdeletecomple
 msgid "Delete completed"
-msgstr "Klaar met verwijderen"
+msgstr "Видалення завершено"
 
 #: u_translation:rsdeletedailyd
 msgid "Delete daily data"
-msgstr "Verwijder dagelijkse data"
+msgstr "Видалити щоденні дані"
 
 #: u_translation:rsdeletefromel2
 msgid "Delete from element list..."
-msgstr "Verwijder van elementenlijst..."
+msgstr "Видалити із переліку елементів..."
 
 #: u_translation:rsdeletefromel
 msgid "Delete from element table..."
-msgstr "Verwijder van elemententabel.."
+msgstr "Видалити із таблиці елементів..."
 
 #: u_translation:rsdeletefrommo2
 msgid "Delete from monthly table for jd<%s"
-msgstr "Verwijder van maand tabel van jd<%s"
+msgstr "Видалити зі щомісячної таблиці для jd<%s"
 
 #: u_translation:rsdeletefrommo
 msgid "Delete from monthly table..."
-msgstr "Verwijder van de maand tabel..."
+msgstr "Видалити зі щомісячної таблиці..."
 
 #: u_translation:rsdeletefromna
 msgid "Delete from name list..."
-msgstr "verwijder uit namenlijst..."
+msgstr "Видалити із переліку назв..."
 
 #: u_translation:rsdeleteprevio
 msgid "Delete previous data for this date."
-msgstr "Verwijder voorgaande gevevens voor deze datum."
+msgstr "Видалення попередніх даних на цю дату."
 
 #: u_translation:rsdeletethecur
 msgid "Delete the current location from the database ?"
-msgstr "Verwijder de huidige lokatie uit de database?"
+msgstr "Видалити поточне місцезнаходження із бази даних?"
 
 #: u_translation:rsdeletedsucce
 msgid "Deleted successfully!"
-msgstr "Succesvol verwijderd!"
+msgstr "Видалено успішно!"
 
 #: u_translation:rsdepressionof
 msgid "Depression of the visible horizon"
-msgstr "Verlaging van de zichtbare horizon"
+msgstr "Послабити місцевий обрій"
 
 #: u_translation:rsdescription
 msgid "Description"
-msgstr "Beschrijving"
+msgstr "Опис"
 
 #: u_translation:rsdesignation
 msgid "Designation"
-msgstr "Aanduiding"
+msgstr "Позначення"
 
 #: u_translation:rsdesktopenvir
 msgid "Desktop environment"
-msgstr "Bureaublad omgeving"
+msgstr "Настільне середовище"
 
 #: u_translation:rsdetails
 msgid "Details"
-msgstr "Details"
+msgstr "Докладніше"
 
 #: u_translation:rsdeviceport
 msgid "Device Port "
-msgstr "Apparaat-poort"
+msgstr "Порт пристрою"
 
 #: u_translation:rsdiam
 msgid "Diam."
-msgstr "Diam."
+msgstr "Діам."
 
 #: u_translation:rsdiameter
 msgid "Diameter"
-msgstr "Diameter"
+msgstr "Діаметр"
 
 #: u_translation:rsdimension
 msgid "Dimension"
-msgstr "Dimensie"
+msgstr "Розмір"
 
 #: u_translation:rsdimensionand
 msgid "Dimension and Units"
-msgstr "Dimensie en eenheden"
+msgstr "Розмір та одиниці"
 
 #: u_translation:rsdir
 msgid "Dir"
@@ -1173,311 +1180,311 @@ msgstr "Dir"
 
 #: u_translation:rsdirectory
 msgid "Directory"
-msgstr "Map"
+msgstr "Директорія"
 
 #: u_translation:rsdirectorynot
 msgid "Directory not found %s"
-msgstr "Map niet gevonden %s"
+msgstr "Директорія не знайдена %s"
 
 #: u_translation:rsdisconnectte
 msgid "Disconnect Telescope"
-msgstr "Verbreek telescoopverbinding"
+msgstr "Відключення телескопу"
 
 #: u_translation:rsdisplay
 msgid "Display"
-msgstr "Weergave"
+msgstr "Спосіб показувати"
 
 #: u_translation:rsdisplayasasy
 msgid "Display as a symbol"
-msgstr "Geef weer als symbool"
+msgstr "Відобразити, як символ"
 
 #: u_translation:rsdisplaycolou
 msgid "Display colour"
-msgstr "Kleurweergave"
+msgstr "Кольори відображення"
 
 #: u_translation:rsdisplayimage
 msgid "Display image of cataloged objects"
-msgstr "Toon afbeelding van gecatologiseerde objecten"
+msgstr "Показ зображення із каталогу об'єктів"
 
 #: u_translation:rsdisplaythech
 msgid "Display the chart information in the menu bar."
-msgstr "Toon de kaart-informatie in de menubalk."
+msgstr "Показувати інформацію мапи в панелі меню."
 
 #: u_translation:rsdisplaythela
 msgid "Display the labels"
-msgstr "Toon de labels"
+msgstr "Відобразити позначки"
 
 #: u_translation:rsdisplaythelo
 msgid "Display the local horizon line"
-msgstr "Toon de lokale horizon lijn"
+msgstr "Відобразити абрис місцевого обрію"
 
 #: u_translation:rsdistance
 msgid "Distance"
-msgstr "Afstand"
+msgstr "Дистанція"
 
 #: u_translation:rsdistancetoth
 msgid "Distance to the last object"
-msgstr "Afstand tot vorig object"
+msgstr "Відстань до попереднього об'єкту"
 
 #: u_translation:rsdonottakeacc2
 msgid "Do not take account of asteroid fainter than magnitude"
-msgstr "Negeer planetoïden zwakker dan magnitude"
+msgstr "Не враховувати астероїд, зоряна величина якого слабша, ніж"
 
 #: u_translation:rsdonottakeacc
 msgid "Do not take account of comet fainter than magnitude"
-msgstr "Negeer kometen zwakker dan magnitude"
+msgstr "Не враховувати комету слабішу, ніж величина"
 
 #: u_translation:rsdoyouwanttos
 msgid "Do you want to save the program setting now?"
-msgstr "Wilt u de programma-instellingen nu opslaan?"
+msgstr "Ви хочете зберегти настанови програми негайно?"
 
 #: u_translation:rsdot1
 msgid "Dot"
-msgstr "Punt"
+msgstr "Пунктир"
 
 #: u_translation:rsdoublestar
 msgid "Double Star"
-msgstr "Dubbelster"
+msgstr "Подвійні зорі"
 
 #: u_translation:rsdoubles
 msgid "Doubles"
-msgstr "Dubbelsterren"
+msgstr "Подвійні"
 
 #: u_translation:rsdownload
 msgid "Download"
-msgstr "Download"
+msgstr "Завантажити"
 
 #: u_translation:rsdownload2
 msgid "Download %s"
-msgstr "Download %s"
+msgstr "Завантажено %s"
 
 #: u_translation:rsdownloadcoun
 msgid "Download country details"
-msgstr "Download land-details"
+msgstr "Завантажити населені пункти"
 
 #: u_translation:rsdownloadlate
 msgid "Download latest orbital elements"
-msgstr "Download de laatste baanelementen"
+msgstr "Завантажити пізніші орбітальні елементи"
 
 #: u_translation:rsdrawplanetas
 msgid "Draw Planet As"
-msgstr "Toon planeet als"
+msgstr "Відобразити планету як:"
 
 #: u_translation:rsdrawalinetha
 msgid "Draw a line that represent the proper motion for the next "
-msgstr "Beeld een lijn af die de eigen beweging weergeeft voor de volgende"
+msgstr "Нарисувати лінію, що показує власний рух на протязі"
 
 #: u_translation:rsdrawline
 msgid "Draw line"
-msgstr "Beeld lijn af"
+msgstr "Навести лінію"
 
 #: u_translation:rsdrawtheappar
 msgid "Draw the apparent depressed horizon line"
-msgstr "Beeld de verlaagde horizon af"
+msgstr "Нарисувати контур ослабленого обрію"
 
 #: u_translation:rsdrawingtype
 msgid "Drawing Type"
-msgstr "Afbeeldingstype"
+msgstr "Тип рисування"
 
 #: u_translation:rsdrivername
 msgid "Driver name"
-msgstr "Driver naam"
+msgstr "Назва драйверу"
 
 #: u_translation:rsdropdatabase
 msgid "Drop Database"
-msgstr "Ontkoppel database"
+msgstr "Падіння бази даних"
 
 #: u_translation:rsduration
 msgid "Duration"
-msgstr "Duur"
+msgstr "Тривалість"
 
 #: u_translation:rsdynamictimed
 msgid "Dynamic Time difference with Universal Time"
-msgstr "Dynamisch tijdsverschil met Universal Time"
+msgstr "Різниця між динамічним часом та всесвітнім"
 
 #: u_translation:rsearthshadow
 msgid "Earth shadow"
-msgstr "Aardschaduw"
+msgstr "Земна тінь"
 
 #: u_translation:rseast
 msgid "East"
-msgstr "Oost"
+msgstr "Схід"
 
 #: u_translation:rseccentricity
 msgid "Eccentricity"
-msgstr "Excentriciteit"
+msgstr "Ексцентриситет"
 
 #: u_translation:rseclipse
 msgid "Eclipse"
-msgstr "Eclips"
+msgstr "Затьмарення"
 
 #: u_translation:rsecliptic
 msgid "Ecliptic"
-msgstr "Ecliptisch"
+msgstr "Екліптичні"
 
 #: u_translation:rseclipticcoor3
 msgid "Ecliptic Coord."
-msgstr "Eclipt. coörd."
+msgstr "Екліптичні коорд."
 
 #: u_translation:rseclipticcoor
 msgid "Ecliptic Coordinate"
-msgstr "Ecliptische coördinaten"
+msgstr "Екліптичні координати"
 
 #: u_translation:rsedit
 msgid "Edit"
-msgstr "Bewerken"
+msgstr "Редагування"
 
 #: u_translation:rseditcolor
 msgid "Edit Color"
-msgstr "Bewerk kleur"
+msgstr "Ред.кольору"
 
 #: u_translation:rseditlabel
 msgid "Edit Label"
-msgstr "Bewerk label"
+msgstr "Ред. позначки"
 
 #: u_translation:rseditlineoper
 msgid "Edit Line operation"
-msgstr "Bewerk lijn operation"
+msgstr "Редагувати оператор лінії"
 
 #: u_translation:rseditobjectty
 msgid "Edit Object Types"
-msgstr "Bewerk object-typen"
+msgstr "Ред. тип об'єктів"
 
 #: u_translation:rseditunits
 msgid "Edit Units"
-msgstr "Bewerk eenheden"
+msgstr "Ред. величин"
 
 #: u_translation:rselong
 msgid "Elong."
-msgstr "Elong."
+msgstr "Елонг."
 
 #: u_translation:rsemissionnebu
 msgid "Emission nebula"
-msgstr "Emissienevel"
+msgstr "Емісійна туманність"
 
 #: u_translation:rsendofobject
 msgid "End of object"
-msgstr "Einde van object"
+msgstr "Кінець об'єкту"
 
 #: u_translation:rsendprocessin
 msgid "End processing: %s asteroids"
-msgstr "Einde bewerken: %s planetoïden"
+msgstr "Кінець обробки: %s астероїдів"
 
 #: u_translation:rsephemeriscal
 msgid "Ephemeris Calendar"
-msgstr "Ephemeriden kalender"
+msgstr "Календар ефемерид"
 
 #: u_translation:rsepoch
 msgid "Epoch"
-msgstr "Epoche"
+msgstr "Епоха"
 
 #: u_translation:rsepochjd
 msgid "Epoch (JD)"
-msgstr "Epoche (JD)"
+msgstr "Епоха (JD)"
 
 #: u_translation:rsepochofmaxim
 msgid "Epoch of maxima"
-msgstr "Epoche van maxima"
+msgstr "Епоха максимуму"
 
 #: u_translation:rseqgrid
 msgid "Eq. Grid"
-msgstr "Eq. rooster"
+msgstr "Екв. сітка"
 
 #: u_translation:rsequatorialco3
 msgid "Equatorial Coord."
-msgstr "Equatoriale coörd."
+msgstr "Екваторіальні коорд."
 
 #: u_translation:rsequatorialco
 msgid "Equatorial Coordinate"
-msgstr "Equatoriale coördinaten"
+msgstr "Екваторіальні координати"
 
 #: u_translation:rsequatorialmo
 msgid "Equatorial Mount"
-msgstr "Equatoriale montering"
+msgstr "Екваторіальне монтування"
 
 #: u_translation:rsequatorialco2
 msgid "Equatorial coordinates, equinox: %s"
-msgstr "Equatoriale coördinaten, equinox: %s"
+msgstr "Екваторіальні координати, рівнодення: %s"
 
 #: u_translation:rsequinox2
 msgid "Equinox"
-msgstr "Equinox"
+msgstr "Рівнодення"
 
 #: u_translation:rsequinox
 msgid "Equinox:"
-msgstr "Equinox:"
+msgstr "Рівнодення:"
 
 #: u_translation:rserror
 msgid "Error"
-msgstr "Fout"
+msgstr "Похибка"
 
 #: u_translation:rserroropening
 msgid "Error opening %s"
-msgstr "Fout bij openen van %s"
+msgstr "Помилка відкриття %s"
 
 #: u_translation:rserrorpleasec2
 msgid "Error! Please check the database parameters and load the comete data file."
-msgstr "Fout! Controleer alstublieft de database instellingen en laad het kometen gegevens bestand."
+msgstr "Помилка! Будь ласка перевірте параметри бази даних та завантажте кометний файл даних."
 
 #: u_translation:rserrorpleasec3
 msgid "Error! Please check the database parameters and load the picture package."
-msgstr "Fout! Controleer alstublieft de database instellingen en laad het afbeeldingen pakket."
+msgstr "Помилка! Будь ласка перевірте параметри бази даних та завантажте пакет зображень."
 
 #: u_translation:rserrorpleasec
 msgid "Error! Please check the database parameters."
-msgstr "Fout! Controleer alstublieft de database instellingen."
+msgstr "Помилка! Будь ласка перевірте параметри бази даних."
 
 #: u_translation:rsestimatedfil
 msgid "Estimated file size: %sMB %sDo you want to continue ?"
-msgstr "Geschatte bestandsgrootte:%sMB %Wilt u doorgaan?"
+msgstr "Передбачуваний розмір файлу: %sMB %sХочете продовжити? "
 
 #: u_translation:rsestimatedtai
 msgid "Estimated tail length"
-msgstr "Geschatte staartlengte"
+msgstr "Передбачувана довжина хвоста"
 
 #: u_translation:rsevening
 msgid "Evening"
-msgstr "Avond"
+msgstr "Вечір"
 
 #: u_translation:rseveningtwili
 msgid "Evening twilight"
-msgstr "Avondschemer"
+msgstr "Вечірні сутінки"
 
 #: u_translation:rseverypositio
 msgid "Every position"
-msgstr "Iedere positie"
+msgstr "Кожне положення"
 
 #: u_translation:rsexit
 msgid "Exit"
-msgstr "Afsluiten"
+msgstr "Вихід"
 
 #: u_translation:rsexiting
 msgid "Exiting ..."
-msgstr "Bezig met afsluiten ..."
+msgstr "Вихід ..."
 
 #: u_translation:rsexpertmode
 msgid "Expert mode"
-msgstr "Expert modus"
+msgstr "Для знавців"
 
 #: u_translation:rsexternalcata
 msgid "External catalog object"
-msgstr "Extern catalogus object"
+msgstr "Об'єкт зовнішнього каталогу"
 
 #: u_translation:rseyepiece
 msgid "Eyepiece"
-msgstr "Oculair"
+msgstr "Окуляр"
 
 #: u_translation:rsfitsfile
 msgid "FITS File"
-msgstr "FITS bestand"
+msgstr "FITS файл"
 
 #: u_translation:rsfov
 msgid "FOV"
-msgstr "Beeldveld"
+msgstr "ПЗ"
 
 #: u_translation:rsfov2
 msgid "FOV:"
-msgstr "Beeldveld:"
+msgstr "ПЗ:"
 
 #: u_translation:rsftp
 msgid "FTP "
@@ -1485,419 +1492,419 @@ msgstr "FTP "
 
 #: u_translation:rsftppassivemo
 msgid "FTP Passive Mode"
-msgstr "FTP passieve modus"
+msgstr "FTP пасивний тип"
 
 #: u_translation:rsfailed
 msgid "Failed : %s"
-msgstr "Mislukt: %s"
+msgstr "Невдача : %s"
 
 #: u_translation:rsfaintstarssi
 msgid "Faint Stars Size "
-msgstr "Zwakke sterren grootte"
+msgstr "Слабий розмір зірки"
 
 #: u_translation:rsfainter
 msgid "Fainter"
-msgstr "Zwakker"
+msgstr "Слабіше"
 
 #: u_translation:rsfieldnumber
 msgid "Field Number"
-msgstr "Veldnummer"
+msgstr "Номер поля"
 
 #: u_translation:rsfieldofvisio
 msgid "Field of Vision"
-msgstr "Beeldveld"
+msgstr "Поле зору"
 
 #: u_translation:rsfieldofvisio3
 msgid "Field of Vision Setting"
-msgstr "Beeldveld instelling"
+msgstr "Настанови поля зору"
 
 #: u_translation:rsfieldofvisio5
 msgid "Field of vision number :"
-msgstr "Beeldveld nummer:"
+msgstr "Ном. поля зору:"
 
 #: u_translation:rsfieldtoowidt
 msgid "Field too width! Maximum is %s"
-msgstr "Beeldveld te groot! Maximum is %s"
+msgstr "Поле надто широке! Максимум %s"
 
 #: u_translation:rsfile
 msgid "File"
-msgstr "Bestand"
+msgstr "Файл"
 
 #: u_translation:rsfilenotfound
 msgid "File not found!"
-msgstr "Bestand niet gevonden!"
+msgstr "Файл не знайдено!"
 
 #: u_translation:rsfilespath
 msgid "Files Path"
-msgstr "Bestanden-pad"
+msgstr "Шлях до файлів"
 
 #: u_translation:rsfillmilkyway
 msgid "Fill Milky Way"
-msgstr "Vul Melkweg"
+msgstr "Заповнити Чумацький Шлях"
 
 #: u_translation:rsfillwithhori
 msgid "Fill with horizon color"
-msgstr "Vul met horizon-kleur"
+msgstr "Заповнити обрій кольором"
 
 #: u_translation:rsfill
 msgid "Fill?"
-msgstr "Vullen?"
+msgstr "Залити?"
 
 #: u_translation:rsfilter
 msgid "Filter ->"
-msgstr "Filter ->"
+msgstr "Фільтр ->"
 
 #: u_translation:rsfilternebula
 msgid "Filter Deep Sky Objects"
-msgstr "Filter deep sky objecten"
+msgstr "Фільтр туманностей"
 
 #: u_translation:rsfilterstars
 msgid "Filter stars "
-msgstr "Filter sterren"
+msgstr "Фільтр зірок"
 
 #: u_translation:rsfind
 msgid "Find"
-msgstr "Zoek"
+msgstr "Знайти"
 
 #: u_translation:rsfindercircle
 msgid "Finder circle (Eyepiece)"
-msgstr "Beeldveld  zoeker/oculair"
+msgstr "Пошукове коло (окуляр)"
 
 #: u_translation:rsfinderrectan
 msgid "Finder rectangle (CCD)"
-msgstr "Beeldveld camera"
+msgstr "Прямокутне поле CCD"
 
 #: u_translation:rsfirst5000
 msgid "First 5000"
-msgstr "Eerste 5000"
+msgstr "Перші 5000"
 
 #: u_translation:rsfirstchar
 msgid "First Char"
-msgstr "Eerste char"
+msgstr "Перша цифра"
 
 #: u_translation:rsfixedblack
 msgid "Fixed Black"
-msgstr "Vast zwart"
+msgstr "Завжди чорний"
 
 #: u_translation:rsfixedskycolo
 msgid "Fixed sky color"
-msgstr "Vaste hemelkleur"
+msgstr "Призначений колір неба"
 
 #: u_translation:rsflamsteednum
 msgid "Flamsteed Number"
-msgstr "Flamsteed nummer"
+msgstr "Позначення Флемстіда:"
 
 #: u_translation:rsfonts
 msgid "Fonts"
-msgstr "Fonts"
+msgstr "Шрифти"
 
 #: u_translation:rsforalargecat
 msgid "For a large catalog always select Binary. For a small dataset that change frequently select Text, this let you edit the file and see the result immediatly on the chart without the need to rerun this utility."
-msgstr "Selecteer voor een grote catalogus altijd 'binair geïndiceerde catalogus'. Voor een kleine dataset die frequent verandert, selecteer ''Tekstbestand catalogus'. Dit maakt het mogelijk het bestand te bewerken en het resultaat onmiddelijk op de kaart toonbaar te maken zonder de noodzaak deze utility nog eens te draaien."
+msgstr "Для великого каталогу, завжди вибирайте Бінарний тип. Для малих каталогів, котрі часто міняються, виберіть Текстовий, що дозволить вам редагувати файл та бачити результат безпосередньо на мапі, без необхідності повторного звертання до CatGen 3.0"
 
 #: u_translation:rsfriday
 msgid "Fri."
-msgstr "Vr."
+msgstr "Пт."
 
 #: u_translation:rsfrom
 msgid "From"
-msgstr "Van"
+msgstr "Від"
 
 #: u_translation:rsfullname
 msgid "Full Name"
-msgstr "Volledige naam"
+msgstr "Повна назва"
 
 #: u_translation:rsfullscreen
 msgid "Full Screen"
-msgstr "Volledig scherm"
+msgstr "Повноекранний режим"
 
 #: u_translation:rsgslopeparame
 msgid "G slope parameter"
-msgstr "G helling parameter"
+msgstr "G спеціальний параметр"
 
 #: u_translation:rsgrstransit
 msgid "GRS transit"
-msgstr "Grote Rode Vlek overgang"
+msgstr "Кульмінація ВЧП"
 
 #: u_translation:rsgalactic
 msgid "Galactic"
-msgstr "Galactisch"
+msgstr "Галактичні"
 
 #: u_translation:rsgalacticcoor2
 msgid "Galactic Coord."
-msgstr "Galact. coörd."
+msgstr "Галактичні коорд."
 
 #: u_translation:rsgalacticcoor
 msgid "Galactic Coordinate"
-msgstr "Galactische coördinaten"
+msgstr "Галактичні координати"
 
 #: u_translation:rsgalaxies
 msgid "Galaxies"
-msgstr "Melkwegstelsels"
+msgstr "Галактики"
 
 #: u_translation:rsgalaxy
 msgid "Galaxy"
-msgstr "Melkwegstelsel"
+msgstr "Галактика"
 
 #: u_translation:rsgalaxycluste
 msgid "Galaxy Cluster"
-msgstr "Melkwegstelselcluster"
+msgstr "Галактичне Скупчення"
 
 #: u_translation:rsgalaxycluste2
 msgid "Galaxy cluster"
-msgstr "Melkwegstelselscluster"
+msgstr "Галактичне скупчення"
 
 #: u_translation:rsgamma
 msgid "Gamma"
-msgstr "Gamma"
+msgstr "Гама"
 
 #: u_translation:rsgeneral
 msgid "General"
-msgstr "Algemeen"
+msgstr "Загальний"
 
 #: u_translation:rsgeneralsetti
 msgid "General Setting"
-msgstr "Instellingen"
+msgstr "Головні настанови"
 
 #: u_translation:rsgeneralcatal
 msgid "General catalog options"
-msgstr "Algemene catalogus opties"
+msgstr "Головні настанови каталогу"
 
 #: u_translation:rsgeocentric
 msgid "Geocentric"
-msgstr "Geocentrisch"
+msgstr "Геоцентрична"
 
 #: u_translation:rsgetasteroidl
 msgid "Get Asteroid list."
-msgstr "Haal planetoïden lijst."
+msgstr "Одержання списку астероїдів"
 
 #: u_translation:rsgetdssimage
 msgid "Get DSS Image"
-msgstr "Haal DSS afbeelding"
+msgstr "Одержати DSS зображення"
 
 #: u_translation:rsgetrecentmea
 msgid "Get recent measurement from JUPOS project"
-msgstr "Haal recente meetgegevens van JUPOS project"
+msgstr "Добути останнє вимірювання від проекту JUPOS"
 
 #: u_translation:rsglobularclus
 msgid "Globular Cluster"
-msgstr "Bolvorm. sterrenhoop"
+msgstr "Кульове скупчення"
 
 #: u_translation:rsgraphic
 msgid "Graphic"
-msgstr "Grafisch"
+msgstr "Графічне"
 
 #: u_translation:rsgravitationa
 msgid "Gravitational lens"
-msgstr "Zwaartekrachtlens"
+msgstr "Гравітаційні лінзи"
 
 #: u_translation:rsgreatest
 msgid "Greatest"
-msgstr "Grootste"
+msgstr "Найбільший"
 
 #: u_translation:rsgreeksymbol
 msgid "Greek symbol"
-msgstr "Grieks symbool"
+msgstr "Грецький символ"
 
 #: u_translation:rsgreen
 msgid "Green"
-msgstr "Groen"
+msgstr "Зелений"
 
 #: u_translation:rsgridsetting
 msgid "Grid Setting"
-msgstr "Rooster instelling"
+msgstr "Настанови сітки"
 
 #: u_translation:rsgridspacing
 msgid "Grid Spacing"
-msgstr "roosterverdeling"
+msgstr "Крок сітки"
 
 #: u_translation:rsshour
 msgid "H"
-msgstr "H"
+msgstr "Годин"
 
 #: u_translation:rshabsolutemag
 msgid "H absolute magnitude"
-msgstr "H absolute Magnitude"
+msgstr "Н- абсолютна величина"
 
 #: u_translation:rshttpproxy
 msgid "HTTP Proxy"
-msgstr "HTTP proxy"
+msgstr "HTTP проксі"
 
 #: u_translation:rshalfmassradi
 msgid "Half-Mass Radius"
-msgstr "Halve massa straal"
+msgstr "Радіус півмаси"
 
 #: u_translation:rshaltafter100
 msgid "Halt after 1000 errors"
-msgstr "Stop na 1000 fouten"
+msgstr "Перервати після 1000 похибок"
 
 #: u_translation:rshbetamagnitu
 msgid "Hbeta Magnitude"
-msgstr "Hbeta magnitude"
+msgstr "Hbeta величина"
 
 #: u_translation:rsheight
 msgid "Height"
-msgstr "Hoogte"
+msgstr "Висота"
 
 #: u_translation:rshelp
 msgid "Help"
-msgstr "Help"
+msgstr "Допомога"
 
 #: u_translation:rshelpcontents
 msgid "Help contents"
-msgstr "Help inhoud"
+msgstr "Зміст допомоги"
 
 #: u_translation:rshidelabel
 msgid "Hide label"
-msgstr "Verberg label"
+msgstr "Приховати мітку"
 
 #: u_translation:rshideobjectwi
 msgid "Hide object wider than"
-msgstr "Verberg object groter dan"
+msgstr "Приховати об'єкт ширший, ніж"
 
 #: u_translation:rshighcolor
 msgid "High Color"
-msgstr "Veel kleur"
+msgstr "Якісні кольори"
 
 #: u_translation:rshighsurfaceb
 msgid "High surface brightness"
-msgstr "Hoge oppervlaktehelderheid"
+msgstr "Висока поверхнева яскравість"
 
 #: u_translation:rshorizon
 msgid "Horizon"
-msgstr "Horizon"
+msgstr "Обрій"
 
 #: u_translation:rshostname
 msgid "Host Name:"
-msgstr "Host naam:"
+msgstr "Назва хосту:"
 
 #: u_translation:rshour
 msgid "Hour"
-msgstr "Uur"
+msgstr "Година"
 
 #: u_translation:rshourangle
 msgid "Hour Angle"
-msgstr "Uurhoek"
+msgstr "Годинний кут"
 
 #: u_translation:rshourgridspac
 msgid "Hour Grid Spacing"
-msgstr "Uren roosterverdeling"
+msgstr "Годинний крок сітки"
 
 #: u_translation:rshoursminutes
 msgid "Hours, minutes, secondes"
-msgstr "uren, minuten, seconden"
+msgstr "Години, хвилини, секунди"
 
 #: u_translation:rsindidriver
 msgid "INDI Driver"
-msgstr "INDI driver"
+msgstr "INDI драйвер"
 
 #: u_translation:rsindidriverse
 msgid "INDI Driver setting"
-msgstr "INDI driver instellingen"
+msgstr "Настанови INDI драйверу"
 
 #: u_translation:rsindiserverho
 msgid "INDI Server Host "
-msgstr "INDI server host "
+msgstr "Хост INDI серверу"
 
 #: u_translation:rsindiserverpo
 msgid "INDI server Port"
-msgstr "INDI server port"
+msgstr "Порт INDI серверу"
 
 #: u_translation:rsyouliveonabi
 msgid "If you observe from a big mountain, the horizon line will be lower than would be at sea level."
-msgstr "Wanneer u vanaf een berg observeert, zal de horizon lager zijn dan wanneer u op zeeniveau zou zijn."
+msgstr "Якщо ви спостерігаєте із високої гори, то лінія обрію буде нижче, ніж вона була б на рівні моря."
 
 #: u_translation:rsillum
 msgid "Illum."
-msgstr "Verlicht"
+msgstr "Освіт."
 
 #: u_translation:rsilluminatedf
 msgid "Illuminated Fraction"
-msgstr "Verlichte deel schijf"
+msgstr "Освітлена частина"
 
 #: u_translation:rsimagedirecto
 msgid "Image Directory"
-msgstr "Afbeeldingenmap"
+msgstr "Директорія зображення"
 
 #: u_translation:rsimageoptions
 msgid "Image Options"
-msgstr "Afbeeldingen opties"
+msgstr "Опції зображення"
 
 #: u_translation:rsinclination
 msgid "Inclination"
-msgstr "Inclinatie"
+msgstr "Нахил"
 
 #: u_translation:rsinclination2
 msgid "Inclination="
-msgstr "Inclinatie="
+msgstr "Нахил="
 
 #: u_translation:rsincrementtim
 msgid "Increment Time"
-msgstr "verhoog tijd"
+msgstr "Приріст часу"
 
 #: u_translation:rsincrementfor
 msgid "Increment for Bright Stars"
-msgstr "Toename voor heldere sterren"
+msgstr "Приріст для яскравих зірок"
 
 #: u_translation:rsindicatehere
 msgid "Indicate here how to compute the require value from the data stored in the catalog text file."
-msgstr "Geef hier aan hoe de vereiste waarde berekend moet worden uit de opgeslagen gegevens van het catalogus tekst-bestand."
+msgstr "Тут вкажіть, як обчислювати потрібну величину із даних, розташованих текстовому файлі каталогу."
 
 #: u_translation:rsindicatehowt
 msgid "Indicate how to recognize the object size unit :"
-msgstr "Geef aan hoe de object-grootte eenheden te herkennen zijn:"
+msgstr "Вкажіть, як визнавати величину розміру об'єкту :"
 
 #: u_translation:rsindicatethes3
 msgid "Indicate the string for each color"
-msgstr "Geef de string voor iedere kleur:"
+msgstr "Вкажіть лінію для кожного кольору"
 
 #: u_translation:rsindicatethes2
 msgid "Indicate the string for each draw operation"
-msgstr "Geef de string voor iedere afbeeldopdracht:"
+msgstr "Вказати лінію для кожної операції рисування"
 
 #: u_translation:rsindicatethes
 msgid "Indicate the string identifier for each type of object :"
-msgstr "Geef de string aanduiding aan voor ieder type van object:"
+msgstr "Вкажіть індентифікатор лінії для кожного типу об'єкту:"
 
 #: u_translation:rsinfo
 msgid "Information"
-msgstr "Informatie"
+msgstr "Інформація"
 
 #: u_translation:rsinitializeda
 msgid "Initialize Database"
-msgstr "Initialiseer database"
+msgstr "Ініціалізація бази даних"
 
 #: u_translation:rsinputcatalog
 msgid "Input Catalog files"
-msgstr "Input catalogus-bestanden"
+msgstr "Файли висхідного каталогу"
 
 #: u_translation:rsinsertfailed2
 msgid "Insert failed! %s"
-msgstr "Invoegen mislukt! %s"
+msgstr "Невдале включення! %s "
 
 #: u_translation:rslanguage
 msgid "Internal language"
-msgstr "Nederlands"
+msgstr "English"
 
 #: u_translation:rsinternet
 msgid "Internet"
-msgstr "Internet"
+msgstr "Інтернет"
 
 #: u_translation:rsinvalidfitsf
 msgid "Invalid FITS file: %s"
-msgstr "Ongeldig FITS bestand: %s"
+msgstr "Непридатний FITS файл: %s"
 
 #: u_translation:rsinvisibleatt
 msgid "Invisible at this latitude"
-msgstr "Onzichtbaar op deze geografische breedte"
+msgstr "Невидимо на цій широті"
 
 #: u_translation:rsiscoordinate
 msgid "Is coordinates epoch really %s ?"
-msgstr "Is de coördinaten-epoche werkelijk %s?"
+msgstr "Це дійсно така епоха координат %s ?"
 
 #: u_translation:rsjdcalendar
 msgid "JD calendar"
-msgstr "JD Kalender"
+msgstr "JD календар"
 
 #: u_translation:rsjd
 msgid "JD:"
@@ -1905,27 +1912,27 @@ msgstr "JD:"
 
 #: u_translation:rsjulianday
 msgid "Julian Day ="
-msgstr "Juliaanse dag ="
+msgstr "JD="
 
 #: u_translation:rsjulianyear
 msgid "Julian Year"
-msgstr "Juliaans jaar"
+msgstr "Юліанський рік"
 
 #: u_translation:rsjupiter
 msgid "Jupiter"
-msgstr "Jupiter"
+msgstr "Юпітер"
 
 #: u_translation:rsjupitergrslo
 msgid "Jupiter GRS longitude :"
-msgstr "Jupiter GRV lengtegraad:"
+msgstr "Довгота ВЧП Юпітера:"
 
 #: u_translation:rskm
 msgid "Km."
-msgstr "Km."
+msgstr "км"
 
 #: u_translation:rsknot
 msgid "Knot"
-msgstr "Knoop"
+msgstr "Вузол"
 
 #: u_translation:rsl
 msgid "L"
@@ -1937,215 +1944,215 @@ msgstr "LII"
 
 #: u_translation:rslabel2
 msgid "Label"
-msgstr "Label"
+msgstr "Позначка"
 
 #: u_translation:rslabelobject
 msgid "Label Object"
-msgstr "Label object"
+msgstr "Тип об'єкту"
 
 #: u_translation:rslabeltext
 msgid "Label Text"
-msgstr "Label tekst"
+msgstr "Текст позначки"
 
 #: u_translation:rslabel
 msgid "Label:"
-msgstr "Label:"
+msgstr "Позначки:"
 
 #: u_translation:rslabels
 msgid "Labels"
-msgstr "Labels"
+msgstr "Позначки"
 
 #: u_translation:rslandscape
 msgid "Landscape"
-msgstr "Landschap"
+msgstr "Альбомна"
 
 #: u_translation:rslanguage2
 msgid "Language"
-msgstr "Taal"
+msgstr "Мова"
 
 #: u_translation:rslanguagesele
 msgid "Language selection"
-msgstr "Taalselectie"
+msgstr "Вибір мови"
 
 #: u_translation:rslatinname
 msgid "Latin Name"
-msgstr "Latijnse naam"
+msgstr "Латинська назва"
 
 #: u_translation:rslatitude
 msgid "Latitude"
-msgstr "Breedtegraad"
+msgstr "Широта"
 
 #: u_translation:rsleft
 msgid "Left"
-msgstr "Links"
+msgstr "Лівий"
 
 #: u_translation:rsleftbar
 msgid "Left Bar"
-msgstr "Linker balk"
+msgstr "Ліва панель"
 
 #: u_translation:rslegend
 msgid "Legend"
-msgstr "Legenda"
+msgstr "Легенда"
 
 #: u_translation:rslength
 msgid "Length"
-msgstr "Lengte"
+msgstr "Довжина"
 
 #: u_translation:rslessnebulae
 msgid "Less Deep Sky"
-msgstr "Minder deep sky"
+msgstr "Менше туманностей"
 
 #: u_translation:rslessstars
 msgid "Less Stars"
-msgstr "Minder sterren"
+msgstr "Менше зірок"
 
 #: u_translation:rslibrationinl
 msgid "Libration in latitude"
-msgstr "Libratie in breedte"
+msgstr "Лібрація по широті"
 
 #: u_translation:rslibrationinl2
 msgid "Libration in longitude"
-msgstr "Libratie in lengte"
+msgstr "Лібрація по довготі"
 
 #: u_translation:rslicenseagree
 msgid "License Agreement"
-msgstr "Gebruiksovereenkomst"
+msgstr "Ліцензійна угода"
 
 #: u_translation:rslimitingsize
 msgid "Limiting Size (arcminutes) :"
-msgstr "Grens afmetingen (boogminuten):"
+msgstr "Граничний розмір (мінут, ')"
 
 #: u_translation:rslimitingmagn2
 msgid "Limiting magnitude :"
-msgstr "Grensmagnitude:"
+msgstr "Гранична зоряна величина:"
 
 #: u_translation:rslimitingmagn
 msgid "Limiting magnitude, list :"
-msgstr "Grensmagnitude, lijst:"
+msgstr "Вкажіть граничну величину:"
 
 #: u_translation:rsline1
 msgid "Line"
-msgstr "Lijn"
+msgstr "Лінія"
 
 #: u_translation:rslinemode
 msgid "Line mode"
-msgstr "Lijnmodus"
+msgstr "Вид лінії"
 
 #: u_translation:rslinemodedraw
 msgid "Line mode drawing"
-msgstr "in lijnmodus"
+msgstr "Метод рисування лінії"
 
 #: u_translation:rslineoperatio
 msgid "Line operation"
-msgstr "Lijn bewerking"
+msgstr "Оператор лінії"
 
 #: u_translation:rslinewidth
 msgid "Line width "
-msgstr "Lijndikte"
+msgstr "Ширина лінії"
 
 #: u_translation:rslines
 msgid "Lines"
-msgstr "Lijnen"
+msgstr "Лінії"
 
 #: u_translation:rslinesgrid
 msgid "Lines / Grid"
-msgstr "Lijnen/rooster"
+msgstr "Лінії / Сітка"
 
 #: u_translation:rslinkallchart
 msgid "Link All Chart"
-msgstr "Koppel/ontkoppel alle kaarten"
+msgstr "Зв'язати всі мапи"
 
 #: u_translation:rslistofavaila
 msgid "List of available plates"
-msgstr "Lijst van beschikbare platen"
+msgstr "Список наявних пластинок"
 
 #: u_translation:rslistenonport
 msgid "Listen on port: %s"
-msgstr "Luister op port: $s"
+msgstr "Прослуховування порту: %s"
 
 #: u_translation:rsload
 msgid "Load"
-msgstr "Laad"
+msgstr "Мапа"
 
 #: u_translation:rsloadmpcfile
 msgid "Load MPC File"
-msgstr "Laad MPC bestand"
+msgstr "Завантажити  MPC файл"
 
 #: u_translation:rsloadmpcforma
 msgid "Load MPC format file"
-msgstr "Laad MPC formaat bestand"
+msgstr "Завантажити файл в МРС форматі"
 
 #: u_translation:rsloadfile
 msgid "Load file"
-msgstr "Laad bestand"
+msgstr "Завантажити файл"
 
 #: u_translation:rsloadonlythef
 msgid "Load only the first "
-msgstr "Laad alleen de eerste"
+msgstr "Завантажити тільки перші"
 
 #: u_translation:rsloadproject
 msgid "Load project"
-msgstr "Laad project"
+msgstr "Виклик проекту"
 
 #: u_translation:rslocalhorizon
 msgid "Local Horizon"
-msgstr "Lokale horizon"
+msgstr "Місцевий обрій"
 
 #: u_translation:rslocalhorizon2
 msgid "Local Horizon File Name : "
-msgstr "Lokale horizon-bestandsnaam:"
+msgstr "Назва файлу місцевого обрію:"
 
 #: u_translation:rslocalsideral
 msgid "Local Sideral Time"
-msgstr "Locale Sterrentijd"
+msgstr "Місцевий зоряний час"
 
 #: u_translation:rslockon
 msgid "Lock on %s"
-msgstr "Centreer en houd %s vast"
+msgstr "Закріпити на  %s"
 
 #: u_translation:rslogarithmics
 msgid "Logarithmic scale"
-msgstr "Logaritmische schaal"
+msgstr "Логарифмічна шкала"
 
 #: u_translation:rslongitude
 msgid "Longitude"
-msgstr "lengtegraad"
+msgstr "Довгота"
 
 #: u_translation:rslongitudeasc
 msgid "Longitude ascending Node"
-msgstr "Lengte van klimmende knoop"
+msgstr "Довгота висхідного вузла"
 
 #: u_translation:rslosange
 msgid "Losange"
-msgstr "ruit"
+msgstr "Ромб"
 
 #: u_translation:rslowsurfacebr
 msgid "Low surface brightness"
-msgstr "Lage oppervlaktehelderheid"
+msgstr "Низька поверхнева яскравість"
 
 #: u_translation:rsluminosity
 msgid "Luminosity"
-msgstr "Verlichte deel"
+msgstr "Яскравість"
 
 #: u_translation:rslunareclipse
 msgid "Lunar Eclipses"
-msgstr "Maansverduisteringen"
+msgstr "Місячні затьмарення"
 
 #: u_translation:rssminute
 msgid "M"
-msgstr "M"
+msgstr "М"
 
 #: u_translation:rsmbytes
 msgid "MBytes"
-msgstr "MBytes"
+msgstr "Мегабайт"
 
 #: u_translation:rsmpcftp
 msgid "MPC Ftp"
-msgstr "MPC via FTP"
+msgstr "MPC Ftp"
 
 #: u_translation:rsmpchttp
 msgid "MPC Http"
-msgstr "MPC via HTTP"
+msgstr "MPC Http"
 
 #: u_translation:rsmpcorb50mb
 msgid "MPCORB > 50Mb!"
@@ -2153,411 +2160,415 @@ msgstr "MPCORB > 50Mb!"
 
 #: u_translation:rsmag
 msgid "Mag:"
-msgstr "Mag:"
+msgstr "Вел.:"
 
 #: u_translation:rsmagn
 msgid "Magn."
-msgstr "Magn."
+msgstr "Блиск"
 
 #: u_translation:rsmagnitude
 msgid "Magnitude"
-msgstr "Magnitude"
+msgstr "Блиск"
 
 #: u_translation:rsmagnitudeban
 msgid "Magnitude Band"
-msgstr "Magnitude band"
+msgstr "Діапазон величини"
 
 #: u_translation:rsmagnitudeerr
 msgid "Magnitude Error"
-msgstr "Magnitude fout"
+msgstr "Похибка величини"
 
 #: u_translation:rsmagnitudetyc
 msgid "Magnitude Tycho BT"
-msgstr "Magnitude Tycho BT"
+msgstr "Величина Tycho BT"
 
 #: u_translation:rsmagnitudetyc2
 msgid "Magnitude Tycho VT"
-msgstr "Magnitude Tycho VT"
+msgstr "Величина Tycho VT"
 
 #: u_translation:rsmagnitudeatm
 msgid "Magnitude at maxima"
-msgstr "Magnitude op maxima"
+msgstr "Блиск у максимумі"
 
 #: u_translation:rsmagnitudeatm2
 msgid "Magnitude at minima"
-msgstr "Magnitude op minima"
+msgstr "Блиск у мінімумі"
 
 #: u_translation:rsmagnitudedif
 msgid "Magnitude difference"
-msgstr "Magnitude verschil"
+msgstr "Різниця величин"
 
 #: u_translation:rsmaillist
 msgid "MailList"
-msgstr "Discussiegroep (Yahoo)"
+msgstr "MailList"
 
 #: u_translation:rsmainbar
 msgid "Main Bar"
-msgstr "Hoofdbalk"
+msgstr "Головна панель"
 
 #: u_translation:rsmanualmount
 msgid "Manual Mount"
-msgstr "Handmatige montering"
+msgstr "Ручний привід монтування"
 
 #: u_translation:rsmanualtelesc
 msgid "Manual Telescope"
-msgstr "Handmatige telescoop"
+msgstr "Телескоп із ручним веденням"
 
 #: u_translation:rsmap
 msgid "Map"
-msgstr "Kaart"
+msgstr "Карта"
 
 #: u_translation:rsmarkthechart
 msgid "Mark the chart center "
-msgstr "Markeer het kaartcentrum"
+msgstr "Позначка центру мапи"
 
 #: u_translation:rsmars
 msgid "Mars"
-msgstr "Mars"
+msgstr "Марс"
 
 #: u_translation:rsmax
 msgid "Max."
-msgstr "Max."
+msgstr "Макс."
 
 #: u_translation:rsmaximize
 msgid "Maximize"
-msgstr "Maximaliseer"
+msgstr "Максималізація"
 
 #: u_translation:rsmaximummagni
 msgid "Maximum magnitude"
-msgstr "Maximum magnitude"
+msgstr "Максим. величина"
 
 #: u_translation:rsmean
 msgid "Mean"
-msgstr "Gemiddeld"
+msgstr "Середні"
 
 #: u_translation:rsmeanj2000
 msgid "Mean J2000"
-msgstr "Gemiddeld J2000"
+msgstr "Стандартні J2000.0"
 
 #: u_translation:rsmeananomaly
 msgid "Mean anomaly"
-msgstr "Gemiddelde afwijking"
+msgstr "Середня аномалія"
 
 #: u_translation:rsmeanofthedat
 msgid "Mean of the date"
-msgstr "Gemiddeld voor de datum"
+msgstr "Середні на дату"
 
 #: u_translation:rsmeanposition
 msgid "Mean position"
-msgstr "Gemiddelde positie"
+msgstr "Середнє положення"
 
 #: u_translation:rsmercury
 msgid "Mercury"
-msgstr "Mercurius"
+msgstr "Меркурій"
 
 #: u_translation:rsmessages
 msgid "Messages:"
-msgstr "Berichten:"
+msgstr "Повідомлення:"
 
 #: u_translation:rsmeters
 msgid "Meters"
-msgstr "Meters"
+msgstr "Метрів"
 
 #: u_translation:rsmilkyway
 msgid "Milky Way"
-msgstr "Melkweg"
+msgstr "Чум.  Шлях"
 
 #: u_translation:rsmin3
 msgid "Min."
-msgstr "Min."
+msgstr "Мін."
 
 #: u_translation:rsminute
 msgid "Minute"
-msgstr "Minuut"
+msgstr "Мінут"
 
 #: u_translation:rsmirrorhorizo
 msgid "Mirror Horizontally"
-msgstr "Spiegel horizontaal"
+msgstr "Дзеркально по горизонталі"
 
 #: u_translation:rsmirrorvertic
 msgid "Mirror Vertically"
-msgstr "Spiegel verticaal"
+msgstr "Дзеркально по вертикалі"
 
 #: u_translation:rsmisclines
 msgid "Misc. Lines"
-msgstr "Versch. lijnen"
+msgstr "Різні лінії"
 
 #: u_translation:rsmodify
 msgid "Modify"
-msgstr "Wijzig"
+msgstr "Визначити"
 
 #: u_translation:rsmonday
 msgid "Mon."
-msgstr "Ma."
+msgstr "Пн."
 
 #: u_translation:rsmonth
 msgid "Month"
-msgstr "Maand"
+msgstr "Місяць"
 
 #: u_translation:rsmoon
 msgid "Moon"
-msgstr "Maan"
+msgstr "Місяць"
 
 #: u_translation:rsmorenebulae
 msgid "More Deep Sky"
-msgstr "Meer deep sky"
+msgstr "Більше туманностей"
 
 #: u_translation:rsmoreoptions
 msgid "More Options"
-msgstr "Meer opties"
+msgstr "Більше опцій"
 
 #: u_translation:rsmorestars
 msgid "More Stars"
-msgstr "Meer sterren"
+msgstr "Більше зірок"
 
 #: u_translation:rsmorethanobje
 msgid "More than %s objects, result truncated."
-msgstr "Meer dan %s objecten, resultaat afgekort. "
+msgstr "Більше, ніж %s об'єктів..."
 
 #: u_translation:rsmorethan1000
 msgid "More than 1000 errors! Process aborted."
-msgstr "Meer dan 1000 fouten! Proces afgebroken."
+msgstr "Більше 1000 помилок! Процес видалено."
 
 #: u_translation:rsmorning
 msgid "Morning"
-msgstr "Ochtend"
+msgstr "Ранок"
 
 #: u_translation:rsmorningtwili
 msgid "Morning twilight"
-msgstr "Ochtendschemer"
+msgstr "Ранкові сутінки"
 
 #: u_translation:rsmovelabel
 msgid "Move label"
-msgstr "Verplaats label"
+msgstr "Більше міток"
 
 #: u_translation:rsmultipleflag
 msgid "Multiple Flag"
-msgstr "Meervoudigheidsvlag"
+msgstr "Ознака кратності"
 
 #: u_translation:rsmultiplestar
 msgid "Multiple Star"
-msgstr "Meervoudige ster"
+msgstr "Кратні зорі"
 
 #: u_translation:rsmysqldatabas
 msgid "MySQL Database"
-msgstr "MySQL database"
+msgstr "MySQL база даних"
 
 #: u_translation:rsnakedeye
 msgid "Naked Eye"
-msgstr "Blote oog"
+msgstr "Неозброєне око"
 
 #: u_translation:rsnakedeyerefe
 msgid "Naked eye reference"
-msgstr "Blote oog referentie"
+msgstr "Стандарт для неозброєного ока "
 
 #: u_translation:rsname
 msgid "Name"
-msgstr "Naam"
+msgstr "Назва"
 
 #: u_translation:rsnautical
 msgid "Nautical"
-msgstr "Nautisch"
+msgstr "Навігаційні"
 
 #: u_translation:rsnebulaeoutli
 msgid "Nebulae outlines"
-msgstr "Nevel begrenzingen"
+msgstr "Абриси туманностей"
 
 #: u_translation:rsneighbor
 msgid "Neighbor"
-msgstr "In directe nabijheid"
+msgstr "Сусід"
 
 #: u_translation:rsneptune
 msgid "Neptune"
-msgstr "Neptunus"
+msgstr "Нептун"
 
 #: u_translation:rsnewchart
 msgid "New Chart"
-msgstr "Nieuwe kaart"
+msgstr "Нова мапа"
 
 #: u_translation:rsnewfindercir
 msgid "New Finder Circle"
-msgstr "Nieuwe zoeker cirkel"
+msgstr "Нове пошукове коло"
 
 #: u_translation:rsnewlabel
 msgid "New Label"
-msgstr "Nieuw label"
+msgstr "Нова мітка"
 
 #: u_translation:rsnext
 msgid "Next   >>"
-msgstr "Volgende >>"
+msgstr "Далі   >>"
 
 #: u_translation:rsnightvision
 msgid "Night Vision"
-msgstr "Nachtzicht"
+msgstr "Нічний режим"
 
 #: u_translation:rsnightvisionb
 msgid "Night Vision Button"
-msgstr "Nachtzicht knop"
+msgstr "Кнопка нічного режиму"
 
 #: u_translation:rsnightvisionc
 msgid "Night vision color"
-msgstr "Nachtzicht kleur"
+msgstr "Колір нічного режиму"
 
 #: u_translation:rsnoasteroidda
 msgid "No Asteroid data found!%sPlease load a MPC file first."
-msgstr "Geen planetoïde gegevens gevonden!%sLaad alstublieft eerst een MPC bestand."
+msgstr "Не знайдено ніяких астероїдних даних!%sБудь ласка спочатку завантажте МРС файл."
 
 #: u_translation:rsnomargin
 msgid "No Margin"
-msgstr "Geen marge"
+msgstr "Без поля"
 
 #: u_translation:rsnoprinterfou
 msgid "No Printer found!"
-msgstr "Geen printer gevonden!"
+msgstr "Принтер не знайдено!"
 
 #: u_translation:rsnoobjecttolo
 msgid "No object to lock on"
-msgstr "Geen object om vast te houden"
+msgstr "Нема об'єкту для опорного замикання"
 
 #: u_translation:rsnopicture
 msgid "No picture"
-msgstr "Geen afbeelding"
+msgstr "Нема зображення"
 
 #: u_translation:rsno
 msgid "No."
-msgstr "Nr."
+msgstr "№"
 
 #: u_translation:rsnonexistant
 msgid "Non Existant"
-msgstr "Bestaat niet"
+msgstr "Неіснуючий"
 
 #: u_translation:rsnonvisiblese
 msgid "Non visible search result, zoom for more details"
-msgstr "Geen zichtbaar zoekresultaat, zoom voor meer details"
+msgstr "Невидимий результат пошуку, збільшіть для подробиць."
 
 #: u_translation:rsnonexistentu
 msgid "Non-existent/unknown"
-msgstr "Bestaat niet/onbekend"
+msgstr "Неіснуючий/невідомий"
 
 #: u_translation:rsnone1
 msgid "None"
-msgstr "Geen"
+msgstr "Нічого"
 
 #: u_translation:rsnormalcolor
 msgid "Normal (color)"
-msgstr "Normaal (kleur)"
+msgstr "Нормально (колір)"
 
 #: u_translation:rsnorth
 msgid "North"
-msgstr "Noord"
+msgstr "Північ"
 
 #: u_translation:rsnotafitsfile
 msgid "Not a FITS file, SIMPLE = T keyword missing"
-msgstr "Geen FITS bestand, SIMPLE = T sleutelwoord ontbreekt"
+msgstr "Нема FITS файлу, SIMPLE = T втрата ключового слова"
 
 #: u_translation:rsnotavailable
 msgid "Not available"
-msgstr "Niet beschikbaar"
+msgstr "Не досяжний"
 
 #: u_translation:rsnote
 msgid "Note"
-msgstr "Opmerking"
+msgstr "Нотатки:"
 
 #: u_translation:rsnow
 msgid "Now"
-msgstr "Nu"
+msgstr "Зараз"
 
 #: u_translation:rsnumberofmont
 msgid "Number of Month"
-msgstr "Maand nummer"
+msgstr "Кількість місяців"
 
 #: u_translation:rsnumberofstar
 msgid "Number of Stars"
-msgstr "Aantal sterren"
+msgstr "Кількість зірок"
 
 #: u_translation:rsnumberoffile
 msgid "Number of files"
-msgstr "Aantal bestanden"
+msgstr "Кількість файлів"
+
+#: u_translation:rsnumberofnebu
+msgid "Number of nebulae"
+msgstr ""
 
 #: u_translation:rsnumberofstep
 msgid "Number of steps"
-msgstr "Aantal stappen"
+msgstr "Кількість положень"
 
 #: u_translation:rsnutationaber
 msgid "Nutation ,  Aberration"
-msgstr "Nutatie, aberratie "
+msgstr "Нутація, аберація"
 
 #: u_translation:rsok
 msgid "OK"
-msgstr "OK"
+msgstr "Гаразд"
 
 #: u_translation:rsobject
 msgid "Object"
-msgstr "Object"
+msgstr "Об'єкт"
 
 #: u_translation:rsobjectbar
 msgid "Object Bar"
-msgstr "Objectenbalk"
+msgstr "Панель об'єктів"
 
 #: u_translation:rsobjectfilter
 msgid "Object Filter"
-msgstr "Objectfilter"
+msgstr "Фільтр об'єктів"
 
 #: u_translation:rsobjectfilter2
 msgid "Object Filter Setting"
-msgstr "Objectfilter instelling"
+msgstr "Настанови фільтру об'єктів"
 
 #: u_translation:rsobjectlist
 msgid "Object List"
-msgstr "Objectenlijst"
+msgstr "Перелік об'єктів"
 
 #: u_translation:rsobjectlistse
 msgid "Object List Setting"
-msgstr "Objectenijst instelling"
+msgstr "Настанови переліку об'єктів"
 
 #: u_translation:rsobjectname
 msgid "Object Name"
-msgstr "Objectnaam"
+msgstr "Назва об'єкту"
 
 #: u_translation:rsobjectsizeun
 msgid "Object size unit"
-msgstr "Objectafmetingen eenheid"
+msgstr "Одиниця розміру об'єкту"
 
 #: u_translation:rsobjecttype
 msgid "Object type"
-msgstr "Objecttype"
+msgstr "Тип об'єкту"
 
 #: u_translation:rsobjects
 msgid "Objects"
-msgstr "Objecten"
+msgstr "Об'єкти"
 
 #: u_translation:rsobservatory
 msgid "Observatory"
-msgstr "Observatorium"
+msgstr "Обсерваторія"
 
 #: u_translation:rsobservatoryd
 msgid "Observatory Database"
-msgstr "Observatoria database"
+msgstr "Дані обсерваторії"
 
 #: u_translation:rsobsolete
 msgid "Obsolete"
-msgstr "Verouderd"
+msgstr "Застарілий"
 
 #: u_translation:rscdcobsoletec
 msgid "Obsolete CDC Catalog (but you can still use them)"
-msgstr "Verouderde CdC catalogi (maar u kunt deze nog wel gebruiken)"
+msgstr "Застарілі CDC каталоги (але можете їх використовувати)"
 
 #: u_translation:rsoffset
 msgid "Offset"
-msgstr "Offset"
+msgstr "Компенсація"
 
 #: u_translation:rsoneofthree
 msgid "One of three"
-msgstr "Eén van drie"
+msgstr "Одне із трьох"
 
 #: u_translation:rsoneoftwo
 msgid "One of two"
-msgstr "Eén van twee"
+msgstr "Одне из двох"
 
 #: u_translation:rsonlinedss
 msgid "Online DSS"
@@ -2565,267 +2576,267 @@ msgstr "Online DSS"
 
 #: u_translation:rsonlinedsspic
 msgid "Online DSS pictures"
-msgstr "Online DSS afbeeldingen"
+msgstr "Online DSS зображення"
 
 #: u_translation:rsonlinepictur
 msgid "Online pictures servers"
-msgstr "Online DSS afbeeldingenservers"
+msgstr "Online сервери зображень"
 
 #: u_translation:rsonlynumbered
 msgid "Only numbered asteroids"
-msgstr "Alleen genummerde planetoïden"
+msgstr "Тільки пронумеровані астероїди"
 
 #: u_translation:rsonlythefirst
 msgid "Only the first"
-msgstr "Alleen de eerste"
+msgstr "Тільки перше"
 
 #: u_translation:rsonlythelast
 msgid "Only the last"
-msgstr "Alleen de laatste"
+msgstr "Тільки останнє"
 
 #: u_translation:rsopen
 msgid "Open"
-msgstr "Open"
+msgstr "Відкрити"
 
 #: u_translation:rsopencluster
 msgid "Open Cluster"
-msgstr "Open sterrenhoop"
+msgstr "Розсіяне скупчення"
 
 #: u_translation:rsopenachart
 msgid "Open a chart"
-msgstr "Open een kaart"
+msgstr "Відкрити мапу"
 
 #: u_translation:rsopenthebitma
 msgid "Open the bitmap."
-msgstr "Open de bitmap. "
+msgstr "Відкрити точкове зображення"
 
 #: u_translation:rsoptions
 msgid "Options"
-msgstr "Opties"
+msgstr "Опції"
 
 #: u_translation:rsorusealocalf
 msgid "Or use a local file :"
-msgstr "Of gebruik een lokaal bestand:"
+msgstr "Або використати місцевий :"
 
 #: u_translation:rsorbit
 msgid "Orbit"
-msgstr "Baan"
+msgstr "Орбіта"
 
 #: u_translation:rsorbitaleleme
 msgid "Orbital Elements"
-msgstr "Baan elementen"
+msgstr "Орбітальні елементи"
 
 #: u_translation:rsorientation
 msgid "Orientation"
-msgstr "Oriëntatie"
+msgstr "Орієнтація"
 
 #: u_translation:rsother
 msgid "Other"
-msgstr "Anders"
+msgstr "Інше"
 
 #: u_translation:rsotherlinesca
 msgid "Other Lines Catalogs"
-msgstr "Andere lijnen-catalogi"
+msgstr "Інші каталоги абрисів"
 
 #: u_translation:rsotherlabel
 msgid "Other label"
-msgstr "Ander label"
+msgstr "Інші позначки"
 
 #: u_translation:rsoutputcatalo
 msgid "Output Catalog Type"
-msgstr "Output catalogus type"
+msgstr "Тип кінцевого каталогу"
 
 #: u_translation:rsoutputdirect
 msgid "Output Directory"
-msgstr "Output map"
+msgstr "Директорія на виході"
 
 #: u_translation:rsoutputcatalo2
 msgid "Output catalog options"
-msgstr "Output catalogus opties"
+msgstr "Опції вихідного каталогу"
 
 #: u_translation:rspagemarginin
 msgid "Page Margin in millimeter"
-msgstr "Paginamarge in millimeter"
+msgstr "Поля сторінки в міліметрах"
 
 #: u_translation:rsparallax
 msgid "Parallax"
-msgstr "Parallax"
+msgstr "Паралакс"
 
 #: u_translation:rsparametric
 msgid "Parametric"
-msgstr "Parametrisch"
+msgstr "Параметричне"
 
 #: u_translation:rspartial
 msgid "Partial"
-msgstr "Gedeeltelijk"
+msgstr "Частковий"
 
 #: u_translation:rspassword
 msgid "Password"
-msgstr "Paswoord"
+msgstr "Пароль"
 
 #: u_translation:rspath
 msgid "Path"
-msgstr "Pad"
+msgstr "Шлях"
 
 #: u_translation:rspathwidth
 msgid "Path Width"
-msgstr "Padbreedte"
+msgstr "Ширина шляху"
 
 #: u_translation:rspathtosaveth
 msgid "Path to save the file :"
-msgstr "Pad om bestand op te slaan:"
+msgstr "Шлях збереження файлу:"
 
 #: u_translation:rspenumbra
 msgid "Penumbra"
-msgstr "Penumbra"
+msgstr "Півтінь"
 
 #: u_translation:rsperihelionda
 msgid "Perihelion date"
-msgstr "Perihelium datum"
+msgstr "Дата перигелію"
 
 #: u_translation:rsperiheliondi
 msgid "Perihelion distance"
-msgstr "Perihelium afstand"
+msgstr "Відстань перигелію"
 
 #: u_translation:rsperiod
 msgid "Period"
-msgstr "Periode"
+msgstr "Період"
 
 #: u_translation:rspersonaldata
 msgid "Personal data"
-msgstr "Persoonlijke gegevens"
+msgstr "Персональні дані"
 
 #: u_translation:rsphase
 msgid "Phase"
-msgstr "Fase"
+msgstr "Фаза"
 
 #: u_translation:rsphotographic2
 msgid "Photographic"
-msgstr "Fotografisch"
+msgstr "Фотографічне"
 
 #: u_translation:rsphotographic
 msgid "Photographic Plate"
-msgstr "Fotografische plaat"
+msgstr "Фотографічна пластинка"
 
 #: u_translation:rspictures
 msgid "Pictures"
-msgstr "Afbeeldingen"
+msgstr "Зображення"
 
 #: u_translation:rsplanet
 msgid "Planet"
-msgstr "Planeet"
+msgstr "Планета"
 
 #: u_translation:rsplanetaryneb
 msgid "Planetary Nebula"
-msgstr "Planetaire nevel"
+msgstr "Планетарна Туманність"
 
 #: u_translation:rsplanetaryneb3
 msgid "Planetary nebula"
-msgstr "Planetaire nevel"
+msgstr "Планетарна туманність"
 
 #: u_translation:rsplanetaryneb2
 msgid "Planetary nebulae"
-msgstr "Planetaire nevels"
+msgstr "Планетарні туманності"
 
 #: u_translation:rsplanetarysat
 msgid "Planetary satellite"
-msgstr "Planetaire satelliet"
+msgstr "Супутник планети"
 
 #: u_translation:rsplanetssetti
 msgid "Planets Setting"
-msgstr "Planeet-instellingen"
+msgstr "Настанови відображення планет"
 
 #: u_translation:rsplatedefect
 msgid "Plate Defect"
-msgstr "Plaat defect"
+msgstr "Дефект пластинки"
 
 #: u_translation:rsplateiddatee
 msgid "Plate Id.    Date   Exp.  Margin  CD  Observatory"
-msgstr "Plaat Id.    Datum   Exp.  Marge  CD  Observatorium"
+msgstr "Ідент. пластинки   Дата   Експ.  Поле   CD   Обсерваторія"
 
 #: u_translation:rspleasechecky
 msgid "Please check your Internet connection and the URL definition"
-msgstr "Contoleer alstublieft uw Internet verbinding en de URL definitie"
+msgstr "Будь ласка перевірте зв'язок із Інтернетом та визначення URL"
 
 #: u_translation:rspleaseconfig2
 msgid "Please configure the orbital element URL!"
-msgstr "Configureer alstublieft de baanelementen-URL!"
+msgstr "Будь ласка завдайтейте  URL орбітального елементу!"
 
 #: u_translation:rspleaseconfig
 msgid "Please configure your DSS file path first."
-msgstr "Configureer alstublieft uw DSS bestanden pad eerst."
+msgstr "Будь ласка спершу завдайте шлях до вашого DSS файлу."
 
 #: u_translation:rspleaseconfir
 msgid "Please confirm that the telescope is centered to %s"
-msgstr "Bevestig alstublieft dat uw telescoop op %s gecentreerd staat"
+msgstr "Будь ласка підтвердіть, що телескоп відцентровано по %s"
 
 #: u_translation:rspleaseentera
 msgid "Please enter an object identifier."
-msgstr "Voer alstublieft een object identificatie in. "
+msgstr "Будь ласка введіть ідентифікатор об'єкту."
 
 #: u_translation:rspleaseindica2
 msgid "Please indicate a catalog long name"
-msgstr "Geef alstublieft een catalogus 'long name'"
+msgstr "Будь ласка вкажіть повну назву каталогу"
 
 #: u_translation:rspleaseindica
 msgid "Please indicate a catalog short name"
-msgstr "Geef alstublieft een catalogus 'short name'"
+msgstr "Будь ласка вкажіть коротку назву каталогу"
 
 #: u_translation:rspleaseindica3
 msgid "Please indicate the directory where the catalog must to be build"
-msgstr "Geef alstublieft de map op waar de catalogus samengesteld moet worden"
+msgstr "Будь ласка вкажіть директорію, в котрій каталог повинен створюватися"
 
 #: u_translation:rspleasemountr
 msgid "Please mount RealSky\256 CD number"
-msgstr "Voer alstublieft RealSky\256 CD in"
+msgstr "Будь ласка встановіть число RealSky\256 CD "
 
 #: u_translation:rspleasereport
 msgid "Please report any problem to:"
-msgstr "Raporteer alstublieft ieder probleem aan:"
+msgstr "Будь ласка повідомте про труднощі їм:"
 
 #: u_translation:rspleasetrytoc
 msgid "Please try to create this directory yourself and restart the program."
-msgstr "Probeer alstublieft deze map zelf te creëren en herstart het programma."
+msgstr "Будь ласка, спробуйте створити цю директорію самотужки та перезапустіть програму."
 
 #: u_translation:rspleasetrytor
 msgid "Please try to reinstall the program."
-msgstr "Probeer alstublieft het programma opnieuw te installeren."
+msgstr "Будь ласка, перевстановіть програму."
 
 #: u_translation:rsplottheposit
 msgid "Plot the position of moving object."
-msgstr "Beeld de positie af van een bewegend object."
+msgstr "Накреслити положення рухаючугося об'єкту."
 
 #: u_translation:rspluto
 msgid "Pluto"
-msgstr "Pluto"
+msgstr "Плутон"
 
 #: u_translation:rsplutoisaplan
 msgid "Pluto is a planet."
-msgstr "Pluto is a planeet."
+msgstr "Плутон, як планета."
 
 #: u_translation:rspoleinclinat
 msgid "Pole inclination"
-msgstr "Pool inclinatie"
+msgstr "Нахил полюсу"
 
 #: u_translation:rsport
 msgid "Port:"
-msgstr "Poort:"
+msgstr "Порт:"
 
 #: u_translation:rsportrait
 msgid "Portrait"
-msgstr "Portret"
+msgstr "Книжкова"
 
 #: u_translation:rsposition
 msgid "Position"
-msgstr "Positie"
+msgstr "Позиція"
 
 #: u_translation:rspositionangl
 msgid "Position Angle"
-msgstr "Positiehoek"
+msgstr "Позиційний кут"
 
 #: u_translation:rspositionepoc
 msgid "Position Epoch"
-msgstr "Positie Epoche"
+msgstr "Епоха положення"
 
 #: u_translation:rspostscript
 msgid "Postscript"
@@ -2833,147 +2844,147 @@ msgstr "Postscript"
 
 #: u_translation:rsprefixthealt
 msgid "Prefix the alternate names with their label"
-msgstr "Voorvoegsel van de gewijzigde namen met hun label"
+msgstr "Префікс альтернативних назв із їх мітками"
 
 #: u_translation:rspreparemonth
 msgid "Prepare Monthly Data"
-msgstr "Creëer maandelijkse data"
+msgstr "Приготувати Щомісячні Дані"
 
 #: u_translation:rsprepareacata
 msgid "Prepare a catalog CatGen"
-msgstr "Creëer een catalogus CatGen"
+msgstr "Приготувати каталог CatGen"
 
 #: u_translation:rspreparedata
 msgid "Prepare data "
-msgstr "Creëer gegevens"
+msgstr "Приготувати дані"
 
 #: u_translation:rspressuremill
 msgid "Pressure (millibar)"
-msgstr "Luchtdruk"
+msgstr "Тиск (мілібар)"
 
 #: u_translation:rsprint
 msgid "Print"
-msgstr "Afdrukken"
+msgstr "Друк"
 
 #: u_translation:rsprintchart
 msgid "Print Chart"
-msgstr "Afdrukken kaart"
+msgstr "Друкувати мапу"
 
 #: u_translation:rsprintmethod
 msgid "Print method"
-msgstr "Afdrukmethode"
+msgstr "Друкувати мапу"
 
 #: u_translation:rsprintthechar
 msgid "Print the chart"
-msgstr "Druk kaart af"
+msgstr "Друк мапи"
 
 #: u_translation:rsprintersetup
 msgid "Printer Setup"
-msgstr "Printerinstellingen"
+msgstr "Опції принтеру"
 
 #: u_translation:rsprinterlegen
 msgid "Printer legend"
-msgstr "Printer legenda"
+msgstr "Друк легенди"
 
 #: u_translation:rsprinter
 msgid "Printer:"
-msgstr "Printer:"
+msgstr "Принтер:"
 
 #: u_translation:rsprocessingen2
 msgid "Processing ended. Total number of asteroid :%s"
-msgstr "Verwerken gereed. Total aantal van planetoïden: %s"
+msgstr "Обробку закінчено. Загальна кількість астероїдів :%s"
 
 #: u_translation:rsprocessingen
 msgid "Processing ended. Total number of comet :%s"
-msgstr "Verwerken gereed. Total aantal van kometen: %s"
+msgstr "Обробку закінчено. Загальна кількість комет :%s"
 
 #: u_translation:rsprocessingen3
 msgid "Processing ended. Total number of location :%s"
-msgstr "Verwerken gereed. Total aantal van lokaties: %s"
+msgstr "Обробку закінчено. Загальна кількість населених пунктів :%s"
 
 #: u_translation:rsprocessingli
 msgid "Processing line %s"
-msgstr "Verwerkt regel %s"
+msgstr "Обробка лінії %s"
 
 #: u_translation:rsprocessing
 msgid "Processing... %s"
-msgstr "Verwerken...%s"
+msgstr "Іде обробка... ... %s"
 
 #: u_translation:rsprogramdata
 msgid "Program Data "
-msgstr "Programmagegevens"
+msgstr "Програмні дані"
 
 #: u_translation:rsprograminfor
 msgid "Program Information"
-msgstr "Programma-informatie"
+msgstr "Програмна інформація"
 
 #: u_translation:rsprogrammer
 msgid "Programmer:"
-msgstr "Programmeur:"
+msgstr "Програміст:"
 
 #: u_translation:rsprogress
 msgid "Progress"
-msgstr "Voortgang"
+msgstr "Перебіг"
 
 #: u_translation:rsprogressmess
 msgid "Progress Messages"
-msgstr "Voortgangsberichten"
+msgstr "Перебіг повідомлень"
 
 #: u_translation:rsprojection
 msgid "Projection"
-msgstr "Projectie"
+msgstr "Проекція"
 
 #: u_translation:rsprojectionse
 msgid "Projection Setting"
-msgstr "Projectie-instelling"
+msgstr "Настанови проекції"
 
 #: u_translation:rspropermotion3
 msgid "Proper Motion"
-msgstr "Eigen beweging"
+msgstr "Власний рух"
 
 #: u_translation:rspropermotion2
 msgid "Proper Motion in Declination"
-msgstr "Eigen beweging in declinatie (DEC)"
+msgstr "Власний рух в схиленні"
 
 #: u_translation:rspropermotion
 msgid "Proper Motion in Right ascension"
-msgstr "Eigen beweging in rechte klimming (RA)"
+msgstr "Власний рух в прямому сходженні"
 
 #: u_translation:rsproportional2
 msgid "Proportional to the magnitude"
-msgstr "In verhouding tot magnitude"
+msgstr "Пропорційно блиску"
 
 #: u_translation:rsproportional
 msgid "Proportional to the tail length"
-msgstr "In verhouding tot staartlengte"
+msgstr "Пропорційно довжині хвоста"
 
 #: u_translation:rsproxy
 msgid "Proxy"
-msgstr "Proxy"
+msgstr "Проксі"
 
 #: u_translation:rsproxyhost
 msgid "Proxy host"
-msgstr "Proxy host"
+msgstr "Проксі хост"
 
 #: u_translation:rsproxyport
 msgid "Proxy port"
-msgstr "Proxy port"
+msgstr "Проксі порт"
 
 #: u_translation:rsquasar
 msgid "Quasar"
-msgstr "Quasar"
+msgstr "Квазар"
 
 #: u_translation:rsquickdelete
 msgid "Quick Delete"
-msgstr "Snel verwijderen"
+msgstr "Швидко видалити"
 
 #: u_translation:rsquicklydelet2
 msgid "Quickly delete all asteroid related data"
-msgstr "Snel verwijderen van alle planetoïden gerelateerde gegevens"
+msgstr "Швидко видалити всі зв'язані із астероїдами дані."
 
 #: u_translation:rsquicklydelet
 msgid "Quickly delete all comet related data"
-msgstr "Snel verwijderen van alle kometen gerelateerde gegevens"
+msgstr "Швидко видалити всі зв'язані із кометами дані."
 
 #: u_translation:rsra
 msgid "RA"
@@ -2981,883 +2992,883 @@ msgstr "RA"
 
 #: u_translation:rsraoptions
 msgid "RA options"
-msgstr "RA opties"
+msgstr "RA опції"
 
 #: u_translation:rsraturns
 msgid "RA turns: "
-msgstr "RA keer:"
+msgstr "Повороти по RA:"
 
 #: u_translation:rsradialveloci
 msgid "Radial Velocity"
-msgstr "Radiale snelheid"
+msgstr "Радіальна швидкість"
 
 #: u_translation:rsrange
 msgid "Range"
-msgstr "Bereik"
+msgstr "Діапазон"
 
 #: u_translation:rsrasterresolu
 msgid "Raster Resolution"
-msgstr "Raster resolutie"
+msgstr "Роздільність растру"
 
 #: u_translation:rsrealskynorth
 msgid "RealSky North"
-msgstr "RealSky noord"
+msgstr "RealSky Північ"
 
 #: u_translation:rsrealskysouth
 msgid "RealSky South"
-msgstr "RealSky zuid"
+msgstr "RealSky Південь"
 
 #: u_translation:rsrealisticsim
 msgid "Realistic images"
-msgstr "als realistische afbeelding"
+msgstr "Реальні зображення"
 
 #: u_translation:rsrecognizeuni
 msgid "Recognize Units or Object type from the file:"
-msgstr "Herken eenheden of objecttype van het bestand"
+msgstr "Розпізнання одиниць або типу об'єкту із файлу:"
 
 #: u_translation:rsred
 msgid "Red"
-msgstr "Rood"
+msgstr "Червоний"
 
 #: u_translation:rsredmagnitude
 msgid "Red Magnitude"
-msgstr "Rood magnitude"
+msgstr "R- величина"
 
 #: u_translation:rsredo
 msgid "Redo"
-msgstr "Opnieuw"
+msgstr "Поновити"
 
 #: u_translation:rsredolastchan
 msgid "Redo Last Change"
-msgstr "Doe laatste verandering opnieuw"
+msgstr "Поновити останню зміну"
 
 #: u_translation:rsreducedetail
 msgid "Reduce detail when moving the chart"
-msgstr "Verminder detail bij verschuiven van de kaart"
+msgstr "Знижте подробиці при переміщенні мапи"
 
 #: u_translation:rsreference
 msgid "Reference"
-msgstr "Verwijzing"
+msgstr "Співвідношення"
 
 #: u_translation:rsreflectionne
 msgid "Reflection nebula"
-msgstr "Reflectienevel"
+msgstr "Рефлексійна туманність"
 
 #: u_translation:rsrefresh
 msgid "Refresh"
-msgstr "Vernieuw"
+msgstr "Обновити"
 
 #: u_translation:rsreleasenotes
 msgid "Release Notes"
-msgstr "Versie opmerkingen"
+msgstr "Коментарі"
 
 #: u_translation:rsremoveallcir
 msgid "Remove All Circles"
-msgstr "Verwijder alle cirkels"
+msgstr "Видалити всі кола"
 
 #: u_translation:rsremovealllab
 msgid "Remove All Labels"
-msgstr "Verwijder alle labels"
+msgstr "Видалити всі позначки"
 
 #: u_translation:rsremovelastci
 msgid "Remove Last Circle"
-msgstr "Verwijder laatste cirkel"
+msgstr "Видалити останнє коло"
 
 #: u_translation:rsremovelastla
 msgid "Remove Last Label"
-msgstr "Verwijder laatste label"
+msgstr "Видалити останню мітку"
 
 #: u_translation:rsreplacedby
 msgid "Replaced by"
-msgstr "Vervangen door"
+msgstr "Замінено"
 
 #: u_translation:rsreportaprobl
 msgid "Report a problem"
-msgstr "Raporteer een probleem"
+msgstr "Повідомити проблему"
 
 #: u_translation:rsrequesttimeo
 msgid "Request timeout. You probably asked a too width area that request too much processing time on the remote server."
-msgstr "Te veel tijd verstreken. Mogelijk heeft u een te groot gebied ingesteld dat te veel rekentijd kost op de server. "
+msgstr "Очікування. Ймомірно, ви зробили запит досить широкої області, що потребує більше серверного часу."
 
 #: u_translation:rsrequiredfiel
 msgid "Required field missing !"
-msgstr "Vereist veld ontbreekt!"
+msgstr "Необхідне поле відсутнє!"
 
 #: u_translation:rsreset
 msgid "Reset"
-msgstr "Reset"
+msgstr "Скинути"
 
 #: u_translation:rsresetalllabe
 msgid "Reset All Labels"
-msgstr "Reset alle labels"
+msgstr "Відновити всі позначки"
 
 #: u_translation:rsresetchart
 msgid "Reset Chart"
-msgstr "Reset kaart"
+msgstr "Скинути мапу"
 
 #: u_translation:rsresolution
 msgid "Resolution:"
-msgstr "Resolutie:"
+msgstr "Розділення:"
 
 #: u_translation:rsreturn
 msgid "Return"
-msgstr "terug"
+msgstr "Назад"
 
 #: u_translation:rsrevertaltkno
 msgid "Reverse Alt knob"
-msgstr "Keer Az knop bewegingsrichting om"
+msgstr "Вернути кнопку Alt"
 
 #: u_translation:rsrevertazknob
 msgid "Reverse Az knob"
-msgstr "Keer Az knop bewegingsrichting om"
+msgstr "Вернути кнопку Az"
 
 #: u_translation:rsrevertdeckno
 msgid "Reverse DEC knob"
-msgstr "Keer DEC knop bewegingsrichting om"
+msgstr "Вернути кнопку DEC"
 
 #: u_translation:rsrevertraknob
 msgid "Reverse RA knob"
-msgstr "Keer RA knop bewegingsrichting om"
+msgstr "Вернути кнопку RA"
 
 #: u_translation:rsright
 msgid "Right"
-msgstr "Rechts"
+msgstr "Правий"
 
 #: u_translation:rsrightascensi
 msgid "Right Ascension"
-msgstr "Rechte klimming"
+msgstr "Пряме сходження"
 
 #: u_translation:rsrightbar
 msgid "Right Bar"
-msgstr "Rechter balk"
+msgstr "Права панель"
 
 #: u_translation:rsrise
 msgid "Rise"
-msgstr "Opkomst"
+msgstr "Схід"
 
 #: u_translation:rsrisetime
 msgid "Rise time"
-msgstr "Opkomsttijd"
+msgstr "Час сходу"
 
 #: u_translation:rsrotateleft
 msgid "Rotate Left"
-msgstr "Roteer links"
+msgstr "Повернути вліво"
 
 #: u_translation:rsrotateright
 msgid "Rotate Right"
-msgstr "Roteer rechts"
+msgstr "Повернути вправо"
 
 #: u_translation:rsrotation
 msgid "Rotation"
-msgstr "Rotatie"
+msgstr "Поворот"
 
 #: u_translation:rsssecond
 msgid "S"
-msgstr "S"
+msgstr "Секунд"
 
 #: u_translation:rssqldatabasen
 msgid "SQL database not available."
-msgstr "SQL database niet beschikbaar."
+msgstr "SQL база даних недосяжна."
 
 #: u_translation:rssqldatabases
 msgid "SQL database software is probably not installed!"
-msgstr "SQL database software is waarschijnlijk niet geïnstalleerd!"
+msgstr "Програмне забезпечення SQL бази даних ймовірно не встановлено!"
 
 #: u_translation:rssaros
 msgid "Saros"
-msgstr "Saros"
+msgstr "Сарос"
 
 #: u_translation:rssaturday
 msgid "Sat."
-msgstr "Za."
+msgstr "Сб."
 
 #: u_translation:rssatring
 msgid "Sat.Ring"
-msgstr "Sat.ring"
+msgstr "Кіл. Сат."
 
 #: u_translation:rssatellite
 msgid "Satellite"
-msgstr "Satelliet"
+msgstr "Супутник"
 
 #: u_translation:rssaturn
 msgid "Saturn"
-msgstr "Saturnus"
+msgstr "Сатурн"
 
 #: u_translation:rssave
 msgid "Save"
-msgstr "Opslaan"
+msgstr "Зберегти"
 
 #: u_translation:rssaveas
 msgid "Save As..."
-msgstr "Opslaan als..."
+msgstr "Зберегти як..."
 
 #: u_translation:rssaveconfigur
 msgid "Save Configuration Now"
-msgstr "Sla nu configuratie op"
+msgstr "Зберегти конфігурацію негайно"
 
 #: u_translation:rssaveconfigur2
 msgid "Save Configuration On Exit"
-msgstr "Sla configuratie op bij afsluiten"
+msgstr "Зберегти конфігурацію при виході"
 
 #: u_translation:rssaveimage
 msgid "Save Image..."
-msgstr "Sla afbeelding op..."
+msgstr "Зберегти зображення..."
 
 #: u_translation:rssaveproject
 msgid "Save Project"
-msgstr "Sa project op"
+msgstr "Зберегти проект"
 
 #: u_translation:rssavethecurre
 msgid "Save the current chart"
-msgstr "Sla de huidige kaart op"
+msgstr "Зберегти поточну мапу"
 
 #: u_translation:rssavetofile
 msgid "Save to File"
-msgstr "Sla op in bestand"
+msgstr "Зберегти в файл"
 
 #: u_translation:rsscandirector
 msgid "Scan directory"
-msgstr "Scan map"
+msgstr "Сканувати директорію"
 
 #: u_translation:rsscreenandsta
 msgid "Screen and Status Bar"
-msgstr "scherm- en statusbalk"
+msgstr "Панель екрану та стану"
 
 #: u_translation:rsscrollbar
 msgid "Scroll Bar"
-msgstr "Schuifbalk"
+msgstr "Панель прокрутки"
 
 #: u_translation:rssearch
 msgid "Search"
-msgstr "Zoek"
+msgstr "Пошук"
 
 #: u_translation:rssearchindex
 msgid "Search Index"
-msgstr "Zoek index"
+msgstr "Пошуковий індекс"
 
 #: u_translation:rssearchfor
 msgid "Search for"
-msgstr "Zoek naar"
+msgstr "Знайти для"
 
 #: u_translation:rssec2
 msgid "Sec."
-msgstr "Sec."
+msgstr "Сек."
 
 #: u_translation:rssecond
 msgid "Second"
-msgstr "Seconde"
+msgstr "Секунд"
 
 #: u_translation:rsseconds
 msgid "Seconds"
-msgstr "Seconden"
+msgstr "Секунд"
 
 #: u_translation:rsselectall
 msgid "Select All"
-msgstr "Selecteer alles"
+msgstr "Вибрати все"
 
 #: u_translation:rsselectplatef
 msgid "Select plate from list"
-msgstr "Selecteer plaat van lijst"
+msgstr "Вибрати пластинку зі списку"
 
 #: u_translation:rsselectthefie
 msgid "Select the fields to use and their position in the text file"
-msgstr "Selecteer de velden om te gebruiken en hun positie in het tekstbestand"
+msgstr "Виберіть поля для  використання та їх позиції в текстовому файлі"
 
 #: u_translation:rsselectthesys
 msgid "Select the system printer and options you want to use"
-msgstr "Selecteer de systeemprinter en opties die u wilt gebruiken"
+msgstr "Виберіть системний принтер та його бажані настанови"
 
 #: u_translation:rsselectthetel
 msgid "Select the telescope interface"
-msgstr "Selecteer de telescoop interface"
+msgstr "Вибір інтерфейсу телескопу"
 
 #: u_translation:rsselectthetyp
 msgid "Select the type of object in your catalog"
-msgstr "Selecteer het objecttype in uw catalogus"
+msgstr "Виберіть тип об'єктів вашого каталогу"
 
 #: u_translation:rssemi
 msgid "Semi"
-msgstr "Semi"
+msgstr "Напів"
 
 #: u_translation:rssemimajoraxi
 msgid "Semimajor Axis"
-msgstr "Halve lange as"
+msgstr "Велика піввісь"
 
 #: u_translation:rssendcharttop
 msgid "Send chart to printer."
-msgstr "Stuur kaart naar printer."
+msgstr "Послати мапу на принтер"
 
 #: u_translation:rsseparation
 msgid "Separation"
-msgstr "Scheiding"
+msgstr "Розділення"
 
 #: u_translation:rsserver
 msgid "Server"
-msgstr "Server"
+msgstr "Сервер"
 
 #: u_translation:rsserveripinte
 msgid "Server IP Interface :"
-msgstr "Server IP interface:"
+msgstr "IP інтерфейс серверу:"
 
 #: u_translation:rsserveripport
 msgid "Server IP Port :"
-msgstr "Server IP port:"
+msgstr "IP порт серверу:"
 
 #: u_translation:rsserverinform
 msgid "Server Information"
-msgstr "Server informatie"
+msgstr "Інформація про сервер"
 
 #: u_translation:rsservercomman
 msgid "Server command "
-msgstr "Server commando "
+msgstr "Текстовий файл каталогу"
 
 #: u_translation:rsset
 msgid "Set"
-msgstr "Ondergang"
+msgstr "Захід"
 
 #: u_translation:rssetfov
 msgid "Set FOV"
-msgstr "Stel beeldveld in"
+msgstr "Настанови ПЗ"
 
 #: u_translation:rssetfovto
 msgid "Set FOV to"
-msgstr "Stel beeldveld in op"
+msgstr "Встановити ПЗ"
 
 #: u_translation:rssetdateandti
 msgid "Set date and time"
-msgstr "Stel datum en tijd in"
+msgstr "Настанова дати та часу"
 
 #: u_translation:rssethowthemou
 msgid "Set how the mount move on each axis when you turn the driving knob. Then the Telescope button show you the turns you must do to go from one object to another."
-msgstr "Stel per as in hoeveel uw telescoop beweegt wanneer u de betreffende aandrijfknop op uw montering éénmaal omdraait. In het vervolg kunt u de telescoopknop klikken om zien hoeveel keren u de aandrijfknop moet omdraaien om van het huidige naar het volgende object te gaan.  "
+msgstr "Перевірте, як коректно ходять осі монтування , коли ви натискаєте на кнопку запуску. Потім натискаючи кнопку показу об'єктів, повинен бути перебіг із об'єкту на об'єкт."
 
 #: u_translation:rssetobservato
 msgid "Set observatory location"
-msgstr "Stel waarneemlokatie in"
+msgstr "Настанова розташування обсерваторії"
 
 #: u_translation:rssetup
 msgid "Setup"
-msgstr "Instellingen"
+msgstr "Налаштування"
 
 #: u_translation:rsshowallsky
 msgid "Show All Sky"
-msgstr "Toon gehele hemel"
+msgstr "Показати все небо"
 
 #: u_translation:rsshowasteroid
 msgid "Show Asteroids"
-msgstr "Toon planetoïden"
+msgstr "Показати астероїди на"
 
 #: u_translation:rsshowcomets
 msgid "Show Comets"
-msgstr "Toon kometen"
+msgstr "Показати комети на"
 
 #: u_translation:rsshowconstell4
 msgid "Show Constellation Boundary"
-msgstr "Toon sterrenbeeld begrenzing"
+msgstr "Показати межі сузір'їв"
 
 #: u_translation:rsshowconstell3
 msgid "Show Constellation Figure"
-msgstr "Toon sterrenbeeld figuur"
+msgstr "Показати контури сузір'їв"
 
 #: u_translation:rsshowconstell2
 msgid "Show Constellation Limit"
-msgstr "Toon sterrenbeeld begrenzing"
+msgstr "Показати межі сузір'їв"
 
 #: u_translation:rsshowconstell
 msgid "Show Constellation Line"
-msgstr "Toon sterrenbeeld lijnen"
+msgstr "Показати контури сузір'їв"
 
 #: u_translation:rsshowcoordina
 msgid "Show Coordinate Grid"
-msgstr "Toon coördinaten rooster"
+msgstr "Показати координатну сітку"
 
 #: u_translation:rsshownebulae
 msgid "Show Deep Sky Objects"
-msgstr "Toon deep sky objecten"
+msgstr "Показати туманності"
 
 #: u_translation:rsshowearthsha
 msgid "Show Earth Shadow  (Lunar eclipses)"
-msgstr "Toon aardschaduw (maansverduisteringen)"
+msgstr "Показати земну тінь (затьмарення Місяця)"
 
 #: u_translation:rsshowecliptic
 msgid "Show Ecliptic"
-msgstr "Toon ecliptica"
+msgstr "Показати екліптику"
 
 #: u_translation:rsshowgalactic
 msgid "Show Galactic Equator"
-msgstr "Toon galactische equator"
+msgstr "Показати галактичний екватор"
 
 #: u_translation:rsshowgrid
 msgid "Show Grid"
-msgstr "Toon rooster"
+msgstr "Показати сітку"
 
 #: u_translation:rsshowgridlabe
 msgid "Show Grid Label"
-msgstr "Toon rooster label"
+msgstr "Показати позначки на сітці"
 
 #: u_translation:rsshowirvariab
 msgid "Show IR variables"
-msgstr "Toon IR variabelen"
+msgstr "Показати ІЧ змінні"
 
 #: u_translation:rsshowlabels
 msgid "Show Labels"
-msgstr "Toon labels"
+msgstr "Показати назви"
 
 #: u_translation:rsshowlines
 msgid "Show Lines"
-msgstr "Toon lijnen"
+msgstr "Показати лінії"
 
 #: u_translation:rsshowmark
 msgid "Show Mark"
-msgstr "Toon veldmarkering zoeker/oculair/camera"
+msgstr "Показати окуляр"
 
 #: u_translation:rsshowmilkyway
 msgid "Show Milky Way"
-msgstr "Toon Melkweg"
+msgstr "Показати Чумацький Шлях"
 
 #: u_translation:rsshowobjectbe
 msgid "Show Object below the horizon"
-msgstr "Toon object onder de horizon"
+msgstr "Показувати об'єкт нижче обрію"
 
 #: u_translation:rsshowobjects
 msgid "Show Objects"
-msgstr "Toon objecten"
+msgstr "Показати об'єкти"
 
 #: u_translation:rsshowpictures
 msgid "Show Pictures"
-msgstr "Toon afbeeldingen"
+msgstr "Показати зображення"
 
 #: u_translation:rsshowplaneton
 msgid "Show Planet on the Chart"
-msgstr "Toon planeet op de kaart"
+msgstr "Показати планети на мапі"
 
 #: u_translation:rsshowplanets
 msgid "Show Planets"
-msgstr "Toon planeten"
+msgstr "Показати планети"
 
 #: u_translation:rsshowstars
 msgid "Show Stars"
-msgstr "Toon sterren"
+msgstr "Показати зорі"
 
 #: u_translation:rsshowasteroid3
 msgid "Show asteroids on the chart"
-msgstr "Toon planetoïden op de kaart"
+msgstr "Показати астероїди на мапі"
 
 #: u_translation:rsshowcometson
 msgid "Show comets on the chart"
-msgstr "Toon kometen op de kaart"
+msgstr "Показати комети на мапі"
 
 #: u_translation:rsshowobjectpi
 msgid "Show object pictures on the chart"
-msgstr "Toon object-afbeeldingen op de kaart"
+msgstr "Показати зображення об'єктів на мапі"
 
 #: u_translation:rsshowthispict
 msgid "Show this picture"
-msgstr "Toon deze afbeelding"
+msgstr "Показати це зображення"
 
 #: u_translation:rsshowhidedssi
 msgid "Show/Hide DSS image"
-msgstr "Toon/verberg DSS beeld"
+msgstr "Показати/приховати DSS зображення"
 
 #: u_translation:rssiderealday
 msgid "Sidereal Day"
-msgstr "Siderische dag"
+msgstr "Сидеричний день"
 
 #: u_translation:rssimulation
 msgid "Simulation"
-msgstr "Simulatie"
+msgstr "Моделювання"
 
 #: u_translation:rssize
 msgid "Size"
-msgstr "Afmeting"
+msgstr "Розмір"
 
 #: u_translation:rsskybackgroun
 msgid "Sky Background Color"
-msgstr "Hemel achtergrondkleur"
+msgstr "Колір фону неба"
 
 #: u_translation:rsskycharts
 msgid "Sky Charts"
-msgstr "Sterrenkaarten"
+msgstr "Зоряні Мапи"
 
 #: u_translation:rsskycolour
 msgid "Sky Colour"
-msgstr "Hemelkleur"
+msgstr "Колір неба"
 
 #: u_translation:rsskycharthome
 msgid "Skychart Homepage"
-msgstr "Cartes du Ciel - Sterrenkaarten Webpagina"
+msgstr "Домашня сторінка \"Зоряні Мапи\""
 
 #: u_translation:rsslew
 msgid "Slew"
-msgstr "Beweeg telescoop naar object"
+msgstr "Поворот"
 
 #: u_translation:rssocketerror
 msgid "Socket error %s.  %s"
-msgstr "Socket fout %s.  %s"
+msgstr "Помилка сокету %s.  %s"
 
 #: u_translation:rssolardistanc
 msgid "Solar Distance"
-msgstr "Afstand tot Zon"
+msgstr "Сонячна дистанція"
 
 #: u_translation:rssolareclipse
 msgid "Solar Eclipses"
-msgstr "Zonsverduisteringen"
+msgstr "Сонячні затьмарення"
 
 #: u_translation:rssolarelongat
 msgid "Solar Elongation"
-msgstr "Elongatie"
+msgstr "Сонячна елонгація"
 
 #: u_translation:rssolarsystem
 msgid "Solar System"
-msgstr "Zonnestelsel"
+msgstr "Сонячна система"
 
 #: u_translation:rssolarsystems
 msgid "Solar System Setting"
-msgstr "Zonnestelsel instellingen"
+msgstr "Настанови для Сонячної системи"
 
 #: u_translation:rssolarsystemo
 msgid "Solar System object"
-msgstr "Zonnestelsel objecten"
+msgstr "Об'єкти Сонячної системи"
 
 #: u_translation:rssomerecordsw
 msgid "Some records where rejected, see file %sreject.txt for details"
-msgstr "Sommige records zijn geweigerd, zie bestand %sreject.txt voor details."
+msgstr "Деякі записи було відхилено, деталі дивись в файлі %sreject.txt"
 
 #: u_translation:rssomethinggow
 msgid "Something go wrong during program initialization. We must now close"
-msgstr "Iets is fout gegaan tijdens de programma-initialisatie. We moeten nu sluiten."
+msgstr "Щось йде неправильно під час ініціалізції програми. Ми повинні зараз закрити"
 
 #: u_translation:rssortbyra
 msgid "Sort by RA"
-msgstr "Sorteer op RA"
+msgstr "Сорт. по RA"
 
 #: u_translation:rssortingfiles
 msgid "Sorting files by magnitude"
-msgstr "Sorteert bestanden op magnitude"
+msgstr "Сортування файлів за блиском"
 
 #: u_translation:rssortingthein
 msgid "Sorting the index file "
-msgstr "Sorteert het index bestand"
+msgstr "Сортування файлу індексів"
 
 #: u_translation:rssouth
 msgid "South"
-msgstr "Zuid"
+msgstr "Південь"
 
 #: u_translation:rsspectralclas
 msgid "Spectral Class"
-msgstr "Spectrale klasse"
+msgstr "Спектральний клас"
 
 #: u_translation:rsspline
 msgid "Spline"
-msgstr "Spline"
+msgstr "Паз"
 
 #: u_translation:rssqlitedataba
 msgid "Sqlite Database"
-msgstr "Sqlite database"
+msgstr "Sqlite база даних"
 
 #: u_translation:rssquare
 msgid "Square"
-msgstr "Vierkant"
+msgstr "Площа"
 
 #: u_translation:rsstandardcolo
 msgid "Standard  Color"
-msgstr "Standaard  kleur"
+msgstr "Стандартний колір"
 
 #: u_translation:rsstar
 msgid "Star"
-msgstr "Ster"
+msgstr "Зоря"
 
 #: u_translation:rsstarcommonna
 msgid "Star Common Name"
-msgstr "Ster triviale naam"
+msgstr "Прийнята назва зорі"
 
 #: u_translation:rsstardisplay
 msgid "Star Display"
-msgstr "Ster weergave"
+msgstr "Відображення зірки"
 
 #: u_translation:rsstardisplayp
 msgid "Star Display  Properties"
-msgstr "Ster eigenschappen weergave"
+msgstr "Настанови відображення зірки"
 
 #: u_translation:rsstarlabel
 msgid "Star Label"
-msgstr "Ster label"
+msgstr "Позначка зорі"
 
 #: u_translation:rsstarcolourbv
 msgid "Star colour (B-V) :"
-msgstr "Sterkleur (B-V):"
+msgstr "Колір зорі (B-V) :"
 
 #: u_translation:rsstars
 msgid "Stars"
-msgstr "Sterren"
+msgstr "Зорі"
 
 #: u_translation:rsstarsfilter
 msgid "Stars Filter"
-msgstr "Sterrenfilter"
+msgstr "Фільтр зірок"
 
 #: u_translation:rsstarsandnebu
 msgid "Stars and Deep Sky catalogs prepared with "
-msgstr "Sterren - en deep sky catalogi gecreëerd met"
+msgstr "Каталоги зірок та туманностей, приготовані із"
 
 #: u_translation:rsstarsproperm
 msgid "Stars proper motion options (if available in the catalog)"
-msgstr "Sterren eigen beweging opties (indien beschikbaar in catalogus)"
+msgstr "Настанови власного руху зірок (при наявності в каталозі)"
 
 #: u_translation:rsstartmonth
 msgid "Start Month"
-msgstr "Begin maand"
+msgstr "Від місяця"
 
 #: u_translation:rsstartofobjec
 msgid "Start of object"
-msgstr "Begin van object"
+msgstr "Початок об'єкту"
 
 #: u_translation:rsstatusbar
 msgid "Status Bar"
-msgstr "Statusbalk"
+msgstr "Панель стану"
 
 #: u_translation:rsstepunit
 msgid "Step unit"
-msgstr "Stap eenheid"
+msgstr "Одиниця кроку"
 
 #: u_translation:rsstoptcpipser
 msgid "Stop TCP/IP server"
-msgstr "Stop TCP/IP server"
+msgstr "Зупинка TCP/IP серверу"
 
 #: u_translation:rssun
 msgid "Sun"
-msgstr "Zon"
+msgstr "Сонце"
 
 #: u_translation:rssunalt
 msgid "Sun alt."
-msgstr "Zon alt."
+msgstr "Вис. Сон."
 
 #: u_translation:rssuninclinati
 msgid "Sun inclination"
-msgstr "Zon inclinatie"
+msgstr "Нахил Сонця"
 
 #: u_translation:rssunday
 msgid "Sun."
-msgstr "Zo."
+msgstr "Нд."
 
 #: u_translation:rssupernovarem
 msgid "Supernova remnant"
-msgstr "Supernova restant"
+msgstr "Залишок наднової"
 
 #: u_translation:rssurface
 msgid "Surface"
-msgstr "Oppervlak"
+msgstr "Поверхня"
 
 #: u_translation:rssurfacebrigh
 msgid "Surface Brightness"
-msgstr "Oppervlaktehelderheid"
+msgstr "Поверхнева яскравість"
 
 #: u_translation:rssymbol
 msgid "Symbol"
-msgstr "als symbool"
+msgstr "Символ"
 
 #: u_translation:rssync
 msgid "Sync"
-msgstr "Synchroniseer telescoop"
+msgstr "Синхронізувати"
 
 #: u_translation:rssynodicmonth
 msgid "Synodic Month"
-msgstr "Synodische maand"
+msgstr "Синодичний місяць"
 
 #: u_translation:rssystem
 msgid "System"
-msgstr "Systeem"
+msgstr "Система"
 
 #: u_translation:rssystemprinte
 msgid "System Printer"
-msgstr "Systeemprinter"
+msgstr "Системний принтер"
 
 #: u_translation:rssystemsettin
 msgid "System Setting"
-msgstr "Systeem instelling"
+msgstr "Настанови системи"
 
 #: u_translation:rstcpipconnect
 msgid "TCP/IP Connection"
-msgstr "TCP/IP verbinding"
+msgstr "TCP/IP з'єднання"
 
 #: u_translation:rstcpipserver
 msgid "TCP/IP Server"
-msgstr "TCP/IP server"
+msgstr "TCP/IP сервер"
 
 #: u_translation:rstcpipservice
 msgid "TCP/IP service not available."
-msgstr "TCP/IP service niet beschikbaar"
+msgstr "TCP/IP сервіс не доступний."
 
 #: u_translation:rstelescope
 msgid "Telescope"
-msgstr "Telescoop"
+msgstr "Телескоп"
 
 #: u_translation:rstelescopeplu
 msgid "Telescope Plugin "
-msgstr "Telescoop plugin "
+msgstr "Плагін телескопу"
 
 #: u_translation:rstelescopeset
 msgid "Telescope Setting"
-msgstr "Telescoop instelling"
+msgstr "Настанови телескопу"
 
 #: u_translation:rstelescopenot
 msgid "Telescope not connected"
-msgstr "Telescoop niet verbonden"
+msgstr "Телескоп не під'єднано"
 
 #: u_translation:rstelescopetyp
 msgid "Telescope type"
-msgstr "Telescoop type"
+msgstr "Модель телескопу"
 
 #: u_translation:rstelescope2
 msgid "Telescope: %s"
-msgstr "Telescoop: %s"
+msgstr "Телескоп: %s"
 
 #: u_translation:rstemperaturec
 msgid "Temperature (Celsius)"
-msgstr "Temperatuur (Celsius)"
+msgstr "Температура (Цельсій)"
 
 #: u_translation:rstextfilecata
 msgid "Text file catalog"
-msgstr "Tekstbestand catalogus"
+msgstr "Текстовий файл каталогу"
 
 #: u_translation:rstheme
 msgid "Theme"
-msgstr "Thema"
+msgstr "Тема"
 
 #: u_translation:rstherearecata
 msgid "There are %s catalogued images"
-msgstr "Er zijn %s gecatalogiseerde afbeeldingen"
+msgstr "Присутні %s зображень каталогу"
 
 #: u_translation:rsthereareobjec
 msgid "There are %s objects in this field."
-msgstr "Er zijn %s objecten in dit veld"
+msgstr "Присутні %s об'єктів на даному полі."
 
 #: u_translation:rsthisactionre
 msgid "This action replace all the database content for the country %s using fresh data from NGA and GNIS.%sAll your editing for this country will be lost except the location you added with a new name that will be kept.%sDo you want to continue ?"
-msgstr "Deze handeling vervangt alle database inhoud van het land %s met verse gegevens van NGA en GNIS.%sAl uw bewerkingen voor dit land zullen verloren gaan. Alleen de lokatie die u met een nieuwe naam heeft toegevoegd zal behouden blijven.%sWilt u verder gaan?"
+msgstr "Ця дія замінює весь вміст бази даних для країни %s, використовуючи свіжі дані від NGA та GNIS.%Всі ваші редагування інформації про цю країну будуть втрачені, за виключенням того пункту, який ви додали із новою назвою, що буде збережено.%Бажаєте продовжувати?"
 
 #: u_translation:rsthisfilewasn
 msgid "This file was not recognized as a MPCORB file."
-msgstr "Het bestand is niet herkent als een MPCORB bestand."
+msgstr "Даний файл не був визнаний, як MPCORB файл."
 
 #: u_translation:rsthisprogrami
 msgid "This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License"
-msgstr "Dit programma is gratis software, u kunt het herdistribueren en/of wijzigen onder de voorwaarden van de GNU General Public License"
+msgstr "Ця програма є безкоштовна; ви можете перерозподілювати її та/або видозмінювати згідно умов GNU General Public License"
 
 #: u_translation:rsthursday
 msgid "Thu."
-msgstr "Do."
+msgstr "Чт."
 
 #: u_translation:rstilehorizont
 msgid "Tile Horizontally"
-msgstr "Herschik horizontaal"
+msgstr "Розмістити горизонтально"
 
 #: u_translation:rstilevertical
 msgid "Tile Vertically"
-msgstr "Herschik verticaal"
+msgstr "Розмістити вертикально"
 
 #: u_translation:rstime
 msgid "Time"
-msgstr "Tijd"
+msgstr "Час"
 
 #: u_translation:rstimesimulati
 msgid "Time Simulation"
-msgstr "Tijd simulatie"
+msgstr "Моделювання в часі"
 
 #: u_translation:rstimeunits
 msgid "Time Units"
-msgstr "Tijdseenheden"
+msgstr "Одиниці часу"
 
 #: u_translation:rstimezone
 msgid "Time Zone"
-msgstr "Tijdzone"
+msgstr "Часовий пояс"
 
 #: u_translation:rstousethisnew
 msgid "To use this new data you must now compute the Monthly Data"
-msgstr "Om deze nieuwe gegevens te gebruiken moet u de maandelijkse gegevens berekenen"
+msgstr "Щоб використовувати ці нові дані далі, ви повинні зараз обчислити Щомісячні Дані"
 
 #: u_translation:rstoday
 msgid "Today"
-msgstr "Vandaag"
+msgstr "Сьогодні"
 
 #: u_translation:rstoomanyopenw
 msgid "Too many open window, please close some chart."
-msgstr "Te veel vensters geopend, sluit enkele kaarten."
+msgstr "Забагато відкритих вікон: будь ласка закрийте деякі мапи."
 
 #: u_translation:rstoolbar
 msgid "Tool Bar"
-msgstr "Gereedschapsbalk"
+msgstr "Панель інструментів"
 
 #: u_translation:rstop
 msgid "Top"
-msgstr "Boven"
+msgstr "Верх"
 
 #: u_translation:rstopocentric
 msgid "TopoCentric"
-msgstr "Topocentrisch"
+msgstr "Топоцентична"
 
 #: u_translation:rstotalradius
 msgid "Total Radius"
-msgstr "Totale straal"
+msgstr "Повний радіус"
 
 #: u_translation:rstotal
 msgid "Totality"
-msgstr "Totaliteit"
+msgstr "Сукупна"
 
 #: u_translation:rstransformati
 msgid "Transformation"
-msgstr "Transformatie"
+msgstr "Перетворення"
 
 #: u_translation:rstranslator
 msgid "Translator:"
-msgstr "Vertaler:"
+msgstr "Перекладач:"
 
 #: u_translation:rstransparentl
 msgid "Transparent line mode (occultation)"
-msgstr "Transparante lijn modus (bedekking)"
+msgstr "Прозорий тип лінії (затьмарення)"
 
 #: u_translation:rstriplestar
 msgid "Triple Star"
-msgstr "Drievoudige ster"
+msgstr "Потрійна зоря"
 
 #: u_translation:rstropicalyear
 msgid "Tropical Year"
-msgstr "Tropisch jaar"
+msgstr "Тропічний рік"
 
 #: u_translation:rstrueposition
 msgid "True position"
-msgstr "Ware positie"
+msgstr "Істинне положення"
 
 #: u_translation:rstrumplerclas
 msgid "Trumpler Class"
-msgstr "Trumpler klasse"
+msgstr "Клас Трамплера"
 
 #: u_translation:rstuesday
 msgid "Tue."
-msgstr "Di."
+msgstr "Вт."
 
 #: u_translation:rstwilight
 msgid "Twilight"
-msgstr "Schemer"
+msgstr "Сутінки"
 
 #: u_translation:rstype
 msgid "Type"
-msgstr "Type"
+msgstr "Тип"
 
 #: u_translation:rstypeofvariab
 msgid "Type of Variability"
-msgstr "Type van variabele"
+msgstr "Тип змінності"
 
 #: u_translation:rstypeofcoordi
 msgid "Type of coordinates"
-msgstr "Coördinaattypen"
+msgstr "Тип координат"
 
 #: u_translation:rstypeofobject
 msgid "Type of object to add to the list"
-msgstr "Objecttype om aan de lijst toe te voegen"
+msgstr "Тип об'єкту для добавки в лист переліку"
 
 #: u_translation:rstype2
 msgid "Type:"
-msgstr "Type:"
+msgstr "Тип:"
 
 #: u_translation:rsurl
 msgid "URL"
@@ -3865,7 +3876,7 @@ msgstr "URL"
 
 #: u_translation:rsurllaunchcom
 msgid "URL launch command"
-msgstr "URL voer commando uit"
+msgstr "Команда запуску URL"
 
 #: u_translation:rsut
 msgid "UT"
@@ -3873,247 +3884,247 @@ msgstr "UT"
 
 #: u_translation:rsumbra
 msgid "Umbra"
-msgstr "Umbra"
+msgstr "Повна тінь"
 
 #: u_translation:rsunabletocrea
 msgid "Unable to create directory "
-msgstr "Kan de map niet aanmaken"
+msgstr "Неможливо створити директорію"
 
 #: u_translation:rsunchecktoavo
 msgid "Uncheck to avoid duplicate with minor planet 134340"
-msgstr "Vink uit om duplicaat te vermijden met planetoïde 134340"
+msgstr "Відмітити, щоб запобігти повторенню із малою планетою 134340."
 
 #: u_translation:rsundo
 msgid "Undo"
-msgstr "Ongedaan maken"
+msgstr "Скасувати"
 
 #: u_translation:rsundolastchan
 msgid "Undo Last Change"
-msgstr "Ongedaan maken laatste wijziging"
+msgstr "Скасувати останню зміну"
 
 #: u_translation:rsuniversaltim
 msgid "Universal Time"
-msgstr "Universal Time"
+msgstr "Всесвітній час"
 
 #: u_translation:rsunknow
 msgid "Unknow"
-msgstr "Onbekend"
+msgstr "Невідомо"
 
 #: u_translation:rsunknowobject
 msgid "Unknow object"
-msgstr "Onbekend object"
+msgstr "Невідомий об'єкт"
 
 #: u_translation:rsunlockchart
 msgid "Unlock Chart"
-msgstr "Deblokkeer kaart"
+msgstr "Розкрити мапу"
 
 #: u_translation:rsupdate1
 msgid "Update"
-msgstr "Bijwerken"
+msgstr "Обновити"
 
 #: u_translation:rsupdateoraddt
 msgid "Update or add the current location to the database ?"
-msgstr "Bijwerken of de huidige lokatie toevoegen aan de database?"
+msgstr "Скоригувати, або додати даний пункт в базу даних?"
 
 #: u_translation:rsupdatedsucce
 msgid "Updated successfully!"
-msgstr "Bijwerken succesvol afgerond!"
+msgstr "Обновлення вдалося!"
 
 #: u_translation:rsuranus
 msgid "Uranus"
-msgstr "Uranus"
+msgstr "Уран"
 
 #: u_translation:rsusehttpproxy
 msgid "Use HTTP Proxy"
-msgstr "Gebruik HTTP proxy"
+msgstr "Використати HTTP проксі"
 
 #: u_translation:rsusetcpipserv
 msgid "Use TCP/IP Server"
-msgstr "Gebruik TCP/IP server"
+msgstr "Використати TCP/IP сервер"
 
 #: u_translation:rsusexplanet
 msgid "Use Xplanet"
-msgstr "Gebruik Xplanet"
+msgstr "Використати Xplanet"
 
 #: u_translation:rsuseapresetco
 msgid "Use a preset colour scheme :"
-msgstr "Kies vooraf ingestelde kleuren:"
+msgstr "Застосувати висхідну схему кольору:"
 
 #: u_translation:rsuseanotherdt
 msgid "Use another DT-UT value"
-msgstr "Gebruik een andere DT-UT waarde"
+msgstr "Використати іншу різницю DT-UT"
 
 #: u_translation:rsuseonlinedss
 msgid "Use online DSS instead of RealSky"
-msgstr "Gebruik online DSS in plaats van RealSky"
+msgstr "Використати online DSS замість RealSky"
 
 #: u_translation:rsuseonlycatal
 msgid "Use only the catalog from the same group"
-msgstr "Gebruik alleen catalogi binnen dezelfde groep"
+msgstr "Використовуйте тільки каталог із тої самої групи"
 
 #: u_translation:rsusesubsampli
 msgid "Use subsampling to limit image size to"
-msgstr "Gebruik subsampling om de beeldafmetingen te beperken tot"
+msgstr "Використати зразок для зменшення розміру зображення до"
 
 #: u_translation:rsusesystemtim
 msgid "Use system time"
-msgstr "Gebruik systeemtijd"
+msgstr "Використати системний час"
 
 #: u_translation:rsusetheproper
 msgid "Use the proper motion to correct the position for the given epoch"
-msgstr "Gebruik de eigen beweging om de positie te corrigeren voor de gegeven epoche"
+msgstr "Використати власний рух для виправлення позиції на дану епоху"
 
 #: u_translation:rsusethisfield
 msgid "Use this field as an Alternate Name"
-msgstr "Gebruik dit veld voor een extra naam"
+msgstr "Використайте це поле, як альтернативну назву."
 
 #: u_translation:rsusername
 msgid "User Name"
-msgstr "Gebruikersnaam"
+msgstr "І'мя користувача"
 
 #: u_translation:rsuserid
 msgid "Userid:"
-msgstr "Gebruiker-ID:"
+msgstr "Ідент.Користувача:"
 
 #: u_translation:rsvariablestar
 msgid "Variable Star"
-msgstr "Variabele ster"
+msgstr "Змінні зорі"
 
 #: u_translation:rsvariablestar2
 msgid "Variable Stars"
-msgstr "Variabele sterren"
+msgstr "Змінні Зірки"
 
 #: u_translation:rsvariables
 msgid "Variables"
-msgstr "Variabelen"
+msgstr "Змінні"
 
 #: u_translation:rsvenus
 msgid "Venus"
-msgstr "Venus"
+msgstr "Венера"
 
 #: u_translation:rsvicinity
 msgid "Vicinity"
-msgstr "Omgeving"
+msgstr "Довкілля"
 
 #: u_translation:rsview
 msgid "View"
-msgstr "Weergave"
+msgstr "Вид"
 
 #: u_translation:rsviewhorizon
 msgid "View Horizon"
-msgstr "Horizonzicht"
+msgstr "Показати обрій"
 
 #: u_translation:rsvisibilityfo
 msgid "Visibility for observatory"
-msgstr "Zichtbaarheid voor observatiepositie"
+msgstr "Видно для спостереження"
 
 #: u_translation:rsvisualmagnit
 msgid "Visual Magnitude"
-msgstr "Visuele magnitude"
+msgstr "Візуальна величина"
 
 #: u_translation:rswarningyouha
 msgid "WARNING !%sYou have choose to append the data to an existing catalog.%sThe existing catalog and index must be exactly of the same format, otherwise it will be corrupted.%sIt is a good idea to backup the actual files before this operation.%sDo you want to continue ?"
-msgstr "Waarschuwing! %sU heeft gekozen om data toe te voegen aan een bestaande catalogus.%sDe bestande catalogus en index moeten in precies hetzelfde format zijn, anders zal het beschadigd raken.%sHet is een goed idee om eerst een backup gemaakt te hebben van de huidige bestanden.%sWilt u verder gaan?"
+msgstr "ПОПЕРЕДЖЕННЯ! %sУ вас є вибір добавити дані в існуючий каталог.% Існуючий каталог та індекси повинні бути в одному форматі, бо інакше будуть перекручування.% Дуже добра ідея зробити копії актуальних файлів перед цією операцією.% sБажаєте продовжити? "
 
 #: u_translation:rswanttotracka
 msgid "Want to track an object before it rise ?"
-msgstr "Wilt u een object volgen voor het boven de horizon komt?"
+msgstr "Бажаєте прослідкувати об'єкт до його сходу?"
 
 #: u_translation:rswarningcalcu
 msgid "Warning! Calculation of"
-msgstr "Waarschuwing! Berekening van"
+msgstr "Увага! Обчислення"
 
 #: u_translation:rswarningthecu
 msgid "Warning! The current date and the observatory location may have changed from the default value. You must reply No and use the %s button now to return to your default values, otherwise they may be lost. Do you want to continue ?"
-msgstr "Waarschuwing! De oorspronkelijke waarde van datum en/of observatielocatie zijn gewijzigd. U kunt nu 'Nee' klikken en de %s knop gebruiken om de oorspronkelijke datum/observatielocatie terug te zetten, anders gaan ze verloren. Wilt u verder gaan?"
+msgstr "Попередження! Поточна дата та місцезнаходження обсерваторії, можливо змінилися від значень по умовчанню. Ви повинні відповісти \"Ні\" та використати %s кнопку, щоб повернутися до ваших значень по умовчанню, а інакше вони можуть втратитись. Бажаєте продовжити? "
 
 #: u_translation:rswarningyouar2
 msgid "Warning! you are using multiple catalog for the same object. Be sure this what you want."
-msgstr "Waarschuwing! U gebruikt verschillende catalogi voor dezelfde objecten. Vergewis u ervan dat u dit wilt."
+msgstr "Увага! Ви використовуєте багато каталогів для одного об'єкту. Будьте впевнені, що ви цього хочете."
 
 #: u_translation:rswarningyouar
 msgid "Warning!%sYou are about to destroy the database %s and all it's content, even if this content is not related to this program.%sAre you sure you want to continue?"
-msgstr "Waarschuwing!%sU staat op het punt om de database %s te vernietigen en alles wat daar in zit, zelfs als de inhoud los staat van dit programma.%sWeet u zeker dat u verder wilt gaan? "
+msgstr "Попередження! %sВи збираєтеся зруйнувати базу даних %sта весь вміст,навіть якщо він і не має відношення до цієї програми. % sЧи ви впевнені, що хочете продовжити? "
 
 #: u_translation:rswednesday
 msgid "Wed."
-msgstr "Wo."
+msgstr "Ср."
 
 #: u_translation:rswest
 msgid "West"
-msgstr "West"
+msgstr "Захід"
 
 #: u_translation:rswhiteonblack
 msgid "White on Black"
-msgstr "Wit op zwart"
+msgstr "Білі на чорному"
 
 #: u_translation:rswidth
 msgid "Width"
-msgstr "Breedte"
+msgstr "Ширина"
 
 #: u_translation:rswindow
 msgid "Window"
-msgstr "Venster"
+msgstr "Вікно"
 
 #: u_translation:rsxplanetisnot
 msgid "Xplanet is not compiled with JPEG support"
-msgstr "Xplanet is niet gecompileerd met JPEG ondersteuning"
+msgstr "Xplane не компільовано для підтримки JPEG "
 
 #: u_translation:rsxplanetispro
 msgid "Xplanet is probably not installed!"
-msgstr "Xplanet is waarschijnlijk niet geïnstalleerd!"
+msgstr "Xplanet ймовірно не установлено!"
 
 #: u_translation:rssyear
 msgid "Y"
-msgstr "J"
+msgstr "Рік"
 
 #: u_translation:rsyear
 msgid "Year"
-msgstr "Jaar"
+msgstr "Рік"
 
 #: u_translation:rsyouarenowrea
 msgid "You are now ready to display the asteroid for this time period."
-msgstr "U bent nu gereed om planetoïden voor deze tijdsperioden weer te geven. "
+msgstr "Тепер ви готові відобразити астероїди на цей період часу."
 
 #: u_translation:rszenith
 msgid "Zenith"
-msgstr "Zenith"
+msgstr "Зеніт"
 
 #: u_translation:rszoom
 msgid "Zoom +"
-msgstr "Zoom +"
+msgstr "Збільшення"
 
 #: u_translation:rszoomcentre
 msgid "Zoom + Centre"
-msgstr "Zoom + centreer"
+msgstr "Збільшення - Центр"
 
 #: u_translation:rszoom2
 msgid "Zoom -"
-msgstr "Zoom -"
+msgstr "Зменшення"
 
 #: u_translation:rszoomcentre2
 msgid "Zoom - Centre"
-msgstr "Zoom - centreer"
+msgstr "Зменшення - Центр"
 
 #: u_translation:rszoomin
 msgid "Zoom In"
-msgstr "Zoom in"
+msgstr "Збільшити"
 
 #: u_translation:rszoomout
 msgid "Zoom Out"
-msgstr "Zoom uit"
+msgstr "Зменшити"
 
 #: u_translation:rsat
 msgid "at"
-msgstr "op"
+msgstr "на"
 
 #: u_translation:rsby
 msgid "by"
-msgstr "over"
+msgstr "через"
 
 #: u_translation:rschart2
 msgid "chart :"
-msgstr "kaart:"
+msgstr "мапа:"
 
 #: u_translation:rsdeg
 msgid "d"
@@ -4121,51 +4132,51 @@ msgstr "°"
 
 #: u_translation:rsdatesmaytake
 msgid "dates may take a long time. Do you want to continue ?"
-msgstr "Data kunnen lange tijd nodig hebben. Wilt u doorgaan?"
+msgstr "дати може тривати довгий час? Хочете продовжити?"
 
 #: u_translation:rsdays
 msgid "days"
-msgstr "dagen"
+msgstr "днів"
 
 #: u_translation:rsdegrees
 msgid "degrees"
-msgstr "graden"
+msgstr "градусів"
 
 #: u_translation:rsdesc
 msgid "desc:"
-msgstr "desc:"
+msgstr "опис:"
 
 #: u_translation:rsdpifor8x11pa
 msgid "dpi for 8x11 paper"
-msgstr "dpi voor 8x11 papier"
+msgstr "dpi для паперу форматом 8x11\""
 
 #: u_translation:rsdocumentatio
 msgid "en/documentation/start.html"
-msgstr "nl/documentation/start.html"
+msgstr "uk/documentation/start.html"
 
 #: u_translation:rsevery
 msgid "every "
-msgstr "iedere"
+msgstr "кожні"
 
 #: u_translation:rsfovnumber
 msgid "fov number:"
-msgstr "beeldveld nr:"
+msgstr "Ном. поля зору:"
 
 #: u_translation:rsindrive
 msgid "in drive"
-msgstr "in drive"
+msgstr "в русі"
 
 #: u_translation:rsinsertfailed
 msgid "insert failed line %s : %s"
-msgstr "invoegen mislukt op regel %s: %s"
+msgstr "включити невдалу лінію %s : %s"
 
 #: u_translation:rsinvalidepoch
 msgid "invalid epoch on line%s : %s"
-msgstr "Ongeldige epoche op regel%s: %s"
+msgstr "недійсна епоха на лінії %s : %s"
 
 #: u_translation:rslightyears
 msgid "light years"
-msgstr "lichtjaar"
+msgstr "світлових років"
 
 #: u_translation:rsmin
 msgid "m"
@@ -4173,35 +4184,35 @@ msgstr "'"
 
 #: u_translation:rsmagnitudefai
 msgid "magnitude fainter than the stars."
-msgstr "magnituden zwakker dan de sterren."
+msgstr "величини слабші, ніж зірки."
 
 #: u_translation:rsmax2
 msgid "max"
-msgstr "max"
+msgstr "макс."
 
 #: u_translation:rsmeanequatore
 msgid "mean equator, equinox and epoch of the date"
-msgstr "gemiddelde equator, equinox, en epoche voor de datum"
+msgstr "середній екватор,  рівнодення та епоха на дату"
 
 #: u_translation:rsmeanequinoxj
 msgid "mean equinox J2000, epoch of the date"
-msgstr "gemiddelde equinox J2000, epoche van de datum"
+msgstr "середнє рівнодення J2000.0, епоха на дату"
 
 #: u_translation:rsmeanequinoxa
 msgid "mean equinox and epoch J2000"
-msgstr "gemiddelde equinox en epoche J2000"
+msgstr "середнє рівнодення та епоха J2000.0"
 
 #: u_translation:rsmin2
 msgid "min"
-msgstr "min"
+msgstr "мін."
 
 #: u_translation:rsminutes
 msgid "minutes"
-msgstr "minuten"
+msgstr "мінут"
 
 #: u_translation:rspixels
 msgid "pixels"
-msgstr "pixels"
+msgstr "пікселів"
 
 #: u_translation:rspm
 msgid "pm"
@@ -4213,25 +4224,25 @@ msgstr "\""
 
 #: u_translation:rstemporaryfil
 msgid "temporary file"
-msgstr "Tijdelijk bestand"
+msgstr "Тимчасовий файл"
 
 #: u_translation:rsto
 msgid "to"
-msgstr "tot"
+msgstr "до"
 
 #: u_translation:rstrueequatore
 msgid "true equator, equinox and epoch of the date"
-msgstr "werkelijke equator, equinox, en epoche van de datum"
+msgstr "істинний екватор,  рівнодення та епоха на дату"
 
 #: u_translation:rsturnsdegree
 msgid "turns / degree"
-msgstr "keer/graad"
+msgstr "повороти / градус"
 
 #: u_translation:rsturnshour
 msgid "turns / hour"
-msgstr "keer/uur"
+msgstr "повороти / година"
 
 #: u_translation:rsyears
 msgid "years"
-msgstr "jaren"
+msgstr "років"
 
