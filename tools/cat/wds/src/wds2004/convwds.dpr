@@ -2,7 +2,7 @@ program convwds;
 
 uses
   Forms,
-  convwds1 in '..\ldwds\convwds1.pas' {Form1};
+  convwds1 in 'convwds1.pas' {Form1};
 
 {$R *.RES}
 
