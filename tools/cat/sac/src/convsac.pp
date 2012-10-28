@@ -1,29 +1,13 @@
-unit convsac1;
+program convsac;
 
-{$MODE Delphi}
-
-interface
+{$mode objfpc}{$H+}
 
 uses
-  math,StrUtils,
-  Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls, LResources;
+  {$IFDEF UNIX}{$IFDEF UseCThreads}
+  cthreads,
+  {$ENDIF}{$ENDIF}
+  SysUtils, Classes, Math;
 
-type
-
-  { TForm1 }
-
-  TForm1 = class(TForm)
-    Button1: TButton;
-    Edit1: TEdit;
-    Edit2: TEdit;
-    Edit3: TEdit;
-    procedure Button1Click(Sender: TObject);
-  private
-    { Déclarations privées }
-  public
-    { Déclarations publiques }
-  end;
 Type
 SACrec = record
             ar,de,ma,sbr,s1,s2 : single;
@@ -34,25 +18,31 @@ SACrec = record
             desc : string[120];
             clas : string[11];
          end;
-var
-  Form1: TForm1;
 
-implementation
+filixr = packed record n: smallint;
+                r: integer;
+                key: array[1..18] of char; 
+         end;
+
 
 const
     lg_reg_x : array [0..5,1..2] of integer = (
 (   4, 47),(  9, 38),( 12, 26),
 (  12,  1),(  9, 13),(  4, 22));
 
-blank14 : array [1..14] of char = '              ';
+const blanc='                                                                  ';
 
 var
    F: textfile;
    fb : file of sacrec;
+   fo   : file of filixr;
    out : sacrec;
    inp : array[0..20000] of sacrec;
-   nl : integer;
+   ixr : array[1..100000] of filixr;
+   nl,nixr : integer;
    pathi,patho : string;
+   lgnum : integer;
+   mcount,ngccount,iccount: integer;
 
 Procedure FindRegion(ar,de : double; var lg : integer);
 var i1,i2,N,L1 : integer;
@@ -97,16 +87,19 @@ else
    sgn:=  1 ;
 end ;
 
-procedure Lecture;
-var i,p :integer;
+procedure ReadData;
+var i :integer;
     buf,lin : string;
     sdec : single;
     ss1,ss2,desc : shortstring;
+{$ifdef test_desc_size}
     s : textfile;
-const blanc='                                                                  ';
+{$endif}
 begin
+{$ifdef test_desc_size}
 assignfile(s,'size.txt');
 rewrite(s);
+{$endif}
 Assignfile(F,pathi);
 Reset(F);
 // header line
@@ -115,8 +108,6 @@ i:=0;
 repeat
   inc(i);
   Readln(F,lin);
-if (i mod 100)=0 then form1.Edit3.Text:=inttostr(i);
-Application.ProcessMessages;
   ss1:=trim(nextword(lin))+blanc;
   ss2:=trim(nextword(lin))+blanc;
   if copy(ss2,1,2)='M ' then begin
@@ -181,7 +172,7 @@ Application.ProcessMessages;
      'd' : out.s1:=strtofloat(ss1)*60;
      'm' : out.s1:=strtofloat(ss1);
      's' : out.s1:=strtofloat(ss1)/60;
-     else showmessage('erreur s1 '+buf+'  '+inttostr(i));
+     else writeln('erreur s1 '+buf+'  '+inttostr(i));
   end;
   buf:=nextword(lin);
   ss1:=StringReplace(copy(buf,1,7),'<','',[rfReplaceAll]);
@@ -191,28 +182,8 @@ Application.ProcessMessages;
      'd' : out.s2:=strtofloat(ss1)*60;
      'm' : out.s2:=strtofloat(ss1);
      's' : out.s2:=strtofloat(ss1)/60;
-     else showmessage('erreur s2 '+buf+'  '+inttostr(i));
+     else writeln('erreur s2 '+buf+'  '+inttostr(i));
   end;
-{  buf:=replacestr(trim(nextword(lin)),'<','');
-  p:=pos('''',buf);
-  if p=0 then begin
-     out.s1:=0;
-     out.s2:=0;
-  end else begin
-  out.s1:=strtofloat(copy(buf,1,p-1));
-  if copy(buf,p+1,1)='''' then begin
-     buf:=copy(buf,p+2,99);
-     out.s1:=out.s1/60;
-  end else begin
-     buf:=copy(buf,p+1,99);
-  end;
-  if copy(buf,1,1)='X' then begin
-     buf:=copy(buf,2,99);
-     p:=pos('''',buf);
-     out.s2:=strtofloat(copy(buf,1,p-1));
-     if copy(buf,p+1,1)='''' then out.s2:=out.s2/60;
-  end else out.s2:=out.s1;
-  end; }
   buf:=trim(nextword(lin));
   if buf='' then out.pa:=255
             else out.pa:=strtoint(buf);
@@ -223,27 +194,40 @@ Application.ProcessMessages;
   buf:=trim(nextword(lin));
   desc:=trim(nextword(lin));
   buf:=trim(nextword(lin));
+{$ifdef test_desc_size}
+//  to test for overflow on description field:
   writeln(s,length(buf+desc));
+{$endif}
   desc:=desc+';'+buf+blanc;
   out.desc:=desc;
-{  if copy(buf,1,2)='PA' then begin
-     p:=pos(',',buf);
-     if p=0 then p:=999;
-     val(copy(buf,3,p-3),out.pa,p);
-     if p>0 then out.pa:=255;
-  end else out.pa:=255;}
   inp[i]:=out;
 until eof(F);
 Close(F);
+{$ifdef test_desc_size}
 Close(s);
+{$endif}
 nl:=i;
-form1.Edit3.Text:=inttostr(i);
-Application.ProcessMessages;
 end;
 
-procedure wrt_lg(lgnum:integer);
-var i,n,zone :integer;
+procedure AddIndex(n,r:integer; buf1: string);
+var buf:string;
+begin
+ if copy(buf1,1,2)='M ' then inc(mcount);
+ if copy(buf1,1,3)='IC ' then inc(iccount);
+ if copy(buf1,1,4)='NGC ' then inc(ngccount);
+ buf:=uppercase(stringreplace(buf1,' ','',[rfReplaceAll]))+blanc;
+ if trim(buf)>'' then begin
+   inc(nixr);
+   move(buf[1],ixr[nixr].key,sizeof(ixr[nixr].key));
+   ixr[nixr].n:=n;
+   ixr[nixr].r:=r;
+end;
+end;
+
+procedure WrtZone(lgnum:integer);
+var i,n,zone,p :integer;
     ar,de : double;
+    buf1: string;
 begin
 assignfile(fb,patho+PathDelim+padzeros(inttostr(lgnum),2)+'.dat');
 Rewrite(fb);
@@ -254,33 +238,83 @@ for n:=1 to nl do begin
   de:=out.de;
   findregion(ar,de,zone);
   if zone=lgnum then begin
-  inc(i);
-  write(fb,out);
-  if (i mod 100)=0 then begin
-     form1.Edit3.Text:=inttostr(i);
-     Form1.Update;
-  end;
+    // up to 3 index name per record!
+    AddIndex(lgnum,i,out.nom1);
+    p:=pos(';',out.nom2);
+    if p>0 then begin
+       buf1:=copy(out.nom2,1,p-1);
+       AddIndex(lgnum,i,buf1);
+       buf1:=out.nom2;
+       delete(buf1,1,p);
+    end
+    else buf1:=out.nom2;
+    AddIndex(lgnum,i,buf1); 
+    write(fb,out);
+    inc(i);
   end;
 end;
-form1.Edit3.Text:=inttostr(i);
-Application.ProcessMessages;
 close(fb);
 end;
 
-procedure TForm1.Button1Click(Sender: TObject);
-var lgnum : integer;
+procedure WrtIndex ;
+var i :integer;
+  lin : filixr;
 begin
-pathi:=edit1.text;
-patho:=edit2.text;
+assignfile(fo,patho+PathDelim+'sac.ixr');
+Rewrite(fo);
+for i:=1 to nixr do begin
+  lin:=ixr[i];
+  Write(Fo,lin);
+end;
+CloseFile(Fo);
+end;
+
+Procedure SortIndex(g,d:integer);
+var step,i,j,k : integer;
+    lin : filixr;
+begin
+step:=1;
+while step < ((d-g+1) div 9) do step :=step*3+1;
+repeat
+  for k:=g to step do begin
+    i:=k+step; if i<d then
+    repeat
+      lin:=ixr[i];
+      j:=i-step;
+      while (j>=k+step) and (ixr[j].key > lin.key) do begin
+        ixr[j+step] := ixr[j];
+        j:=j-step ;
+      end;
+      if ixr[k].key > lin.key then begin
+        j:=k-step;
+        ixr[k+step]:=ixr[k];
+      end;
+      ixr[j+step]:=lin;
+      i:=i+step;
+    until i>d;
+  end;
+  step:=step div 3;
+until step=0;
+end;
+
+
+begin
+
+pathi:='SAC_DeepSky_Ver81_QCQ.TXT';
+patho:='sac';
 ForceDirectories(patho);
-Lecture;
+ReadData;
+nixr:=0;
+mcount:=0;
+ngccount:=0;
+iccount:=0;
 for lgnum:=1 to 50 do begin
-  Edit1.Text:=inttostr(lgnum);
-  wrt_lg(lgnum);
+  WrtZone(lgnum);
 end;
-end;
-
-initialization
-  {$i convsac1.lrs}
-
+SortIndex(1,nixr);
+WrtIndex;
+// to test for duplicate or missing names
+//writeln('Messier names: '+inttostr(mcount));  // duplicate is M76
+//writeln('NGC names: '+inttostr(ngccount));   // many duplicate, i.e. NGC1122-NGC1123
+//writeln('IC names: '+inttostr(iccount));     // many missing
 end.
