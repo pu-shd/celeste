@@ -119,11 +119,9 @@ type
     procedure ActivateChanges;
     procedure EnableAsteroid(Sender: TObject);
     procedure DisableAsteroid(Sender: TObject);
-    function GetActivePage: integer;
   public
     { Déclarations publiques }
     f_config_catalog1: Tf_config_catalog;
-    procedure ShowTabs(onoff:boolean);
     procedure SetLang;
     property ccat: Tconf_catalog read Fccat write SetCcat;
     property cshr: Tconf_shared read Fcshr write SetCshr;
@@ -218,18 +216,6 @@ begin
   OKBtn.Caption := rsOK;
   CancelBtn.Caption := rsCancel;
   HelpBtn.Caption := rsHelp;
-
-  TabSheet0.Caption := rsGeneral;
-  TabSheet1.Caption := rsDateTime2;
-  TabSheet2.Caption := rsObservatory;
-  TabSheet3.Caption := rsChartCoordin;
-  TabSheet4.Caption := rsCatalog;
-  TabSheet5.Caption := rsSolarSystem;
-  TabSheet6.Caption := rsDisplay;
-  TabSheet7.Caption := rsPictures;
-  TabSheet9.Caption := rsUpdate1;
-  TabSheet10.Caption := rsCalendar;
-
   if f_config_catalog1 <> nil then
     f_config_catalog1.SetLang;
   if f_config_chart1 <> nil then
@@ -318,21 +304,6 @@ begin
   Treeview1.selected := Treeview1.items[0];
   Treeview1.selected := Treeview1.items[cmain.configpage];
   lastSelectedNode := Treeview1.selected;
-end;
-
-procedure Tf_config.ShowTabs(onoff:boolean);
-begin
-  PageControl1.ShowTabs:=onoff;
-  f_config_system1.PageControl1.ShowTabs:=onoff;
-  f_config_time1.PageControl1.ShowTabs:=onoff;
-  f_config_observatory1.PageControl1.ShowTabs:=onoff;
-  f_config_chart1.PageControl1.ShowTabs:=onoff;
-  f_config_catalog1.PageControl1.ShowTabs:=onoff;
-  f_config_solsys1.PageControl1.ShowTabs:=onoff;
-  f_config_display1.PageControl1.ShowTabs:=onoff;
-  f_config_pictures1.PageControl1.ShowTabs:=onoff;
-  f_config_internet1.PageControl1.ShowTabs:=onoff;
-  f_config_calendar1.PageControl1.ShowTabs:=onoff;
 end;
 
 procedure Tf_config.TreeView1Change(Sender: TObject; Node: TTreeNode);
@@ -436,33 +407,10 @@ begin
   cmain.configpage_j := j;
 end;
 
-function Tf_config.GetActivePage: integer;
-var c,i : integer;
-begin
-  c:=1;
-  for i:=0 to PageControl1.ActivePageIndex-1 do
-     c:=c+numpages[i];
-  case PageControl1.ActivePageIndex of
-    0: c:=c+f_config_system1.PageControl1.ActivePageIndex;
-    1: c:=c+f_config_time1.PageControl1.ActivePageIndex;
-    2: c:=c+f_config_observatory1.PageControl1.ActivePageIndex;
-    3: c:=c+f_config_chart1.PageControl1.ActivePageIndex;
-    4: c:=c+f_config_catalog1.PageControl1.ActivePageIndex;
-    5: c:=c+f_config_solsys1.PageControl1.ActivePageIndex;
-    6: c:=c+f_config_display1.PageControl1.ActivePageIndex;
-    7: c:=c+f_config_pictures1.PageControl1.ActivePageIndex;
-    8: c:=c+f_config_internet1.PageControl1.ActivePageIndex;
-    9: c:=c+f_config_calendar1.PageControl1.ActivePageIndex;
-  end;
-  result:=c;
-end;
-
 procedure Tf_config.ActivateChanges;
 begin
-  if PanelConfig.visible and (Treeview1.selected <> nil) then
-    cmain.configpage := Treeview1.selected.absoluteindex
-  else
-    cmain.configpage := GetActivePage;
+  if Treeview1.selected <> nil then
+    cmain.configpage := Treeview1.selected.absoluteindex;
   if PageControl1.PageIndex = 4 then
   begin // config catalog
     if f_config_catalog1.PageControl1.ActivePage = f_config_catalog1.Page1 then
