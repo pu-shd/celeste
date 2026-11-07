@@ -1,0 +1,257 @@
+"""Native macOS test gate.
+
+Two kinds of evidence are required for every published architecture:
+
+* Structural checks the operator runs without executing candidate code (architectures,
+  linked libraries, required files).
+* A native test report produced by `scripts/run.sh` on a Mac session that can show the
+  GUI: automated launch checks plus explicit manual confirmations (chart rendering,
+  catalogs, telescope interface). A required check that is missing counts as a failure.
+"""
+
+from __future__ import annotations
+
+import os
+import platform
+import shutil
+import signal
+import subprocess
+import time
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+from cartes.boundary import Check
+from cartes.errors import IntegrityError
+from cartes.fsutil import load_json, sha256_file
+from cartes.inventory import Entry, archs, dependency_problems, linked_libraries
+from cartes.runner import Runner
+from cartes.schemas import validate
+
+REQUIRED_PATHS = (
+    "skychart.app/Contents/MacOS/skychart",
+    "skychart.app/Contents/Info.plist",
+    "varobs.app/Contents/MacOS/varobs",
+    "libcalceph.dylib",
+    "libcdcwcs.dylib",
+    "libchealpix.dylib",
+    "libgetdss.dylib",
+    "libplan404.dylib",
+    "data/planet/xplanet",
+    "skychart.app/Contents/Frameworks/libssl.3.dylib",
+    "skychart.app/Contents/Frameworks/libcrypto.3.dylib",
+)
+FORBIDDEN_PREFIXES = ("data/quicksat",)
+
+REQUIRED_REPORT_CHECKS = {
+    "candidate": (
+        "launch.skychart",
+        "launch.varobs",
+        "no_crash_report",
+        "render.default_chart",
+        "ephemeris.planets",
+        "catalog.stars",
+        "xplanet.planet_image",
+        "network.https_download",
+        "telescope.indi_or_ascom_dialog",
+    ),
+    "final": (
+        "quarantine.present",
+        "gatekeeper.assess_dmg",
+        "gatekeeper.assess_app",
+        "launch.skychart",
+        "launch.varobs",
+        "no_crash_report",
+        "render.default_chart",
+        "ephemeris.planets",
+        "catalog.stars",
+        "xplanet.planet_image",
+        "network.https_download",
+        "telescope.indi_or_ascom_dialog",
+    ),
+}
+
+MANUAL_PROMPTS = {
+    "render.default_chart": "Does the default sky chart render with stars, grid, and labels?",
+    "ephemeris.planets": "Do planets appear and does Search > Planet find Jupiter?",
+    "catalog.stars": "Does zooming in show additional catalog stars?",
+    "xplanet.planet_image": "Does right-click a planet > show image render a planet picture?",
+    "network.https_download": (
+        "Does Update > orbital elements (or a DSS image download) succeed over HTTPS?"
+    ),
+    "telescope.indi_or_ascom_dialog": (
+        "Does Telescope > Connect open the INDI/telescope settings without crashing?"
+    ),
+    "launch.varobs": "Does Tools > Variable star observation (varobs) open?",
+}
+
+
+def structural_checks(runner: Runner, root: Path, entries: list[Entry], arch: str) -> list[Check]:
+    checks: list[Check] = []
+    paths = {e.path for e in entries}
+    missing = [p for p in REQUIRED_PATHS if p not in paths]
+    checks.append(
+        Check(
+            "required_files",
+            "fail" if missing else "pass",
+            f"missing: {', '.join(missing)}" if missing else f"{len(REQUIRED_PATHS)} present",
+        )
+    )
+    forbidden = sorted(p for p in paths if p.startswith(FORBIDDEN_PREFIXES))
+    checks.append(
+        Check(
+            "excluded_content_absent",
+            "fail" if forbidden else "pass",
+            ", ".join(forbidden[:5]) or "none",
+        )
+    )
+    machos = [e for e in entries if e.kind == "file" and e.macho]
+    if not machos:
+        checks.append(Check("macho_present", "fail", "no Mach-O files found"))
+        return checks
+    wrong_arch, dep_problems = [], []
+    for e in machos:
+        path = root / e.path
+        found = archs(runner, path)
+        if found != [arch]:
+            wrong_arch.append(f"{e.path}: {found}")
+        own_id = None
+        if e.path.endswith(".dylib"):
+            out = runner.run(["/usr/bin/otool", "-D", str(path)]).stdout.splitlines()
+            own_id = out[1].strip() if len(out) > 1 else None
+        dep_problems += dependency_problems(e.path, linked_libraries(runner, path), own_id)
+    checks.append(
+        Check(
+            "architecture",
+            "fail" if wrong_arch else "pass",
+            "; ".join(wrong_arch[:10]) or f"{len(machos)} Mach-O files are {arch}",
+        )
+    )
+    checks.append(
+        Check(
+            "linked_libraries",
+            "fail" if dep_problems else "pass",
+            "; ".join(dep_problems[:10]) or "all within bundle or system",
+        )
+    )
+    return checks
+
+
+def import_report(
+    report_path: Path, repo_root: Path, *, kind: str, subject_sha256: str, arch: str
+) -> dict[str, Any]:
+    """Validate a native test report and return a release-record summary."""
+    report = load_json(report_path)
+    validate("native-test", report, repo_root, label=str(report_path))
+    if report["kind"] != kind:
+        raise IntegrityError(f"report kind is {report['kind']!r}, expected {kind!r}")
+    if report["subject_sha256"] != subject_sha256:
+        raise IntegrityError("native test report was produced for different bytes; re-run it")
+    if report["architecture"] != arch:
+        raise IntegrityError(f"report architecture {report['architecture']} is not {arch}")
+    if kind == "final" and report["operator_toolchain_present"]:
+        raise IntegrityError("final distribution must be tested without the development toolchain")
+    results = {c["name"]: c["result"] for c in report["checks"]}
+    missing = [n for n in REQUIRED_REPORT_CHECKS[kind] if n not in results]
+    failed = sorted(n for n, r in results.items() if r != "pass")
+    if missing or failed:
+        raise IntegrityError(
+            f"native {kind} tests incomplete or failing; missing: {missing}, failed: {failed}"
+        )
+    return {
+        "report_sha256": sha256_file(report_path),
+        "macos": report["macos"],
+        "passed": len(results),
+        "failed": 0,
+    }
+
+
+# ---------------------------------------------------------------------------------------
+# Report generation (scripts/run.sh). Runs on the Mac under test, in a GUI session.
+
+
+def toolchain_present() -> bool:
+    return (
+        any(shutil.which(t) for t in ("fpc", "lazbuild"))
+        or Path("/Library/Developer/CommandLineTools/usr/bin/clang").exists()
+    )
+
+
+def crash_reports_since(start: float, names: tuple[str, ...]) -> list[str]:
+    found = []
+    for d in (Path.home() / "Library/Logs/DiagnosticReports",):
+        if d.is_dir():
+            for p in d.iterdir():
+                if p.name.startswith(names) and p.stat().st_mtime >= start:
+                    found.append(p.name)
+    return sorted(found)
+
+
+def launch_check(executable: Path, seconds: float = 20.0) -> Check:
+    """Launch, require the process to stay alive, then terminate it."""
+    name = f"launch.{executable.name}"
+    if not os.access(executable, os.X_OK):
+        return Check(name, "fail", f"{executable} is not executable")
+    proc = subprocess.Popen(
+        [str(executable)],
+        cwd=executable.parent,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        if proc.poll() is not None:
+            return Check(name, "fail", f"exited early with status {proc.returncode}")
+        time.sleep(0.5)
+    proc.send_signal(signal.SIGTERM)
+    try:
+        proc.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
+    return Check(name, "pass", f"running after {seconds:.0f}s")
+
+
+def make_report(
+    kind: str,
+    subject_sha256: str,
+    arch: str,
+    dist: Path,
+    ask: Callable[[str], str],
+    pre_checks: list[Check] | None = None,
+) -> dict[str, Any]:
+    start = time.time()
+    checks = list(pre_checks or [])
+    checks.append(launch_check(dist / "skychart.app/Contents/MacOS/skychart"))
+    print("skychart will now be launched for manual checks. Leave it open while answering.")
+    proc = subprocess.Popen(["/usr/bin/open", "-W", "-n", str(dist / "skychart.app")])
+    for check_name, question in MANUAL_PROMPTS.items():
+        answer = ""
+        while answer not in ("y", "n"):
+            answer = ask(f"{question} [y/n] ").strip().lower()
+        note = ask("  notes (optional): ").strip()
+        checks.append(Check(check_name, "pass" if answer == "y" else "fail", note))
+    print("Quit Cartes du Ciel to finish.")
+    proc.wait()
+    crashes = crash_reports_since(start, ("skychart", "varobs", "xplanet"))
+    checks.append(
+        Check("no_crash_report", "fail" if crashes else "pass", ", ".join(crashes) or "none")
+    )
+    return {
+        "schema_version": 1,
+        "kind": kind,
+        "subject_sha256": subject_sha256,
+        "architecture": arch,
+        "macos": platform.mac_ver()[0],
+        "hardware_arch": platform.machine(),
+        "operator_toolchain_present": toolchain_present(),
+        "checks": [
+            {
+                "name": c.name,
+                "kind": "manual" if c.name in MANUAL_PROMPTS else "automated",
+                "result": c.result,
+                "detail": c.detail,
+            }
+            for c in checks
+        ],
+    }

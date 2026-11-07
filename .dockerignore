@@ -1,0 +1,11 @@
+.venv
+build
+.env
+.env.*
+.git
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+CLAUDE.md
+.claude

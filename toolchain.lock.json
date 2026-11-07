@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "provisional",
+  "architectures": {
+    "arm64": {
+      "fpc_target": "aarch64-darwin",
+      "fpc": {
+        "version": "3.2.2",
+        "source": "Homebrew bottle fpc 3.2.2 (/opt/homebrew/bin/fpc); the compiler binary hash is recorded in every build record"
+      },
+      "lazarus": {
+        "version": "4.8",
+        "url": "https://gitlab.com/freepascal.org/lazarus/lazarus.git",
+        "ref": "refs/tags/lazarus_4_8",
+        "commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf",
+        "widgetset": "cocoa"
+      },
+      "xcode": ["27.2"],
+      "macos_sdk": ["27.2"],
+      "build_macos": ["27.0"],
+      "min_macos": "11.0"
+    }
+  }
+}

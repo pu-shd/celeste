@@ -1,0 +1,51 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Provide docker-compose
+        run: |
+          set -euo pipefail
+          if ! command -v docker-compose >/dev/null 2>&1; then
+            sudo ln -s /usr/libexec/docker/cli-plugins/docker-compose /usr/local/bin/docker-compose
+          fi
+          docker-compose version
+      - name: Container lint, type, and test suite
+        run: ./scripts/test.sh --container
+
+  validate-inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+      - name: Lockfiles are current
+        run: |
+          set -euo pipefail
+          uv lock --check
+          uv export --frozen --extra dev --no-emit-project --format requirements-txt -o requirements-dev.lock
+          git diff --exit-code -- requirements-dev.lock
+      - name: Fetch and verify pinned upstream inputs (nothing fetched is executed)
+        run: uv run --frozen --no-dev python -m cartes verify-inputs

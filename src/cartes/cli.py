@@ -1,0 +1,272 @@
+"""Command line interface used by scripts/*.sh."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import sys
+from pathlib import Path
+from typing import Any
+
+from cartes import gatekeeper, locks, nativetest, stages, upstream
+from cartes.boundary import Check
+from cartes.errors import CartesError
+from cartes.fsutil import atomic_write_json, sha256_file
+from cartes.runner import SubprocessRunner
+from cartes.schemas import validate
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _emit(result: Any) -> None:
+    print(json.dumps(result, indent=2, sort_keys=True))
+
+
+def cmd_validate(args: argparse.Namespace) -> Any:
+    up = locks.load_upstream(args.repo_root)
+    tc = locks.load_toolchain(args.repo_root)
+    from cartes.fetch import check_patch_set
+
+    check_patch_set(up.patches, args.repo_root / "patches")
+    records = sorted((args.repo_root / "releases").glob("*/*.json"))
+    for rec in records:
+        validate("release", json.loads(rec.read_text()), args.repo_root, label=str(rec))
+    return {
+        "upstream_version": up.upstream_version,
+        "toolchain_status": tc.status,
+        "patches": len(up.patches),
+        "release_records": len(records),
+        "result": "valid",
+    }
+
+
+def cmd_verify_inputs(args: argparse.Namespace) -> Any:
+    """Fetch every pinned input, verify it, and apply patches. Executes nothing fetched."""
+    import tempfile
+
+    from cartes import fetch
+
+    runner = SubprocessRunner()
+    up = locks.load_upstream(args.repo_root)
+    tc = locks.load_toolchain(args.repo_root).for_arch("arm64")
+    laz_ref = f"refs/tags/lazarus_{tc.lazarus_version.replace('.', '_')}"
+    laz_commit = fetch.resolve_remote_ref(runner, tc.lazarus_url, laz_ref)
+    if laz_commit != tc.lazarus_commit:
+        raise CartesError(f"{laz_ref} resolves to {laz_commit}, lock pins {tc.lazarus_commit}")
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        trees = fetch.fetch_all(runner, up, args.repo_root, work)
+        snapshots = {}
+        for src in up.sources:
+            snapshots[src.name] = fetch.git_snapshot(
+                runner, trees[src.name], src.commit, src.name, work / f"{src.name}.tar.gz"
+            )
+        for name, tree in trees.items():
+            fetch.apply_patches(runner, up.patches, args.repo_root / "patches", name, tree)
+        fetch.fetch_archives(up.archives, work / "cache", work / "sources")
+    return {
+        "sources": {s.name: s.commit for s in up.sources},
+        "snapshots": snapshots,
+        "lazarus": laz_commit,
+        "patches_applied": len(up.patches),
+        "vendored_verified": len(up.vendored),
+        "result": "verified",
+    }
+
+
+def cmd_check_published(args: argparse.Namespace) -> Any:
+    """Download every asset named in committed release records and compare hashes."""
+    import tempfile
+
+    runner = SubprocessRunner()
+    checked = []
+    for rec_path in sorted((args.repo_root / "releases").glob("*/*.json")):
+        rec = json.loads(rec_path.read_text())
+        validate("release", rec, args.repo_root, label=str(rec_path))
+        repo, tag = rec["packaging"]["repository"], f"v{rec['version']}"
+        with tempfile.TemporaryDirectory() as tmp:
+            for asset in rec["distribution"]:
+                runner.run(
+                    [
+                        "gh",
+                        "release",
+                        "download",
+                        tag,
+                        "--repo",
+                        repo,
+                        "--pattern",
+                        asset["name"],
+                        "--dir",
+                        tmp,
+                    ]
+                )
+                path = Path(tmp) / asset["name"]
+                if sha256_file(path) != asset["sha256"] or path.stat().st_size != asset["size"]:
+                    raise CartesError(f"{tag}/{asset['name']} does not match {rec_path}")
+                checked.append(f"{tag}/{asset['name']}")
+    return {
+        "records": len(list((args.repo_root / "releases").glob("*/*.json"))),
+        "assets_verified": checked,
+    }
+
+
+def _ctx(args: argparse.Namespace) -> stages.Context:
+    return stages.Context(args.repo_root, SubprocessRunner(), os.environ, args.version)
+
+
+def cmd_stage(args: argparse.Namespace) -> Any:
+    ctx = _ctx(args)
+    match args.stage:
+        case "prepare":
+            return stages.prepare(ctx, provisional=args.provisional)
+        case "boundary-check":
+            checks = stages.boundary_check(ctx)
+            result = [c.as_dict() for c in checks]
+            if any(c.result != "pass" for c in checks) or not checks:
+                _emit(result)
+                raise CartesError("build credential boundary check failed")
+            return result
+        case "build":
+            return stages.build_stage(ctx)
+        case "test":
+            return stages.test_stage(ctx, _required_report(args))
+        case "sign":
+            return stages.sign_stage(ctx)
+        case "notarize":
+            return stages.notarize_stage(ctx, dry_run=args.dry_run)
+        case "verify":
+            return stages.verify_stage(ctx, _required_report(args))
+        case "publish":
+            return stages.publish_stage(ctx, dry_run=args.dry_run)
+        case "status":
+            return stages.status(ctx)
+    raise CartesError(f"unknown stage {args.stage}")
+
+
+def _required_report(args: argparse.Namespace) -> Path:
+    if not args.report:
+        raise CartesError(f"{args.stage} requires --report <native test report JSON>")
+    path = Path(args.report)
+    if not path.is_file():
+        raise CartesError(f"native test report {path} does not exist")
+    return path
+
+
+def cmd_native_report(args: argparse.Namespace) -> Any:
+    dist = Path(args.dist)
+    subject = sha256_file(Path(args.subject))
+    pre: list[Check] = []
+    if args.kind == "final":
+        runner = SubprocessRunner()
+        quarantine = runner.run(
+            ["/usr/bin/xattr", "-p", "com.apple.quarantine", args.subject], check=False
+        )
+        pre.append(
+            Check(
+                "quarantine.present",
+                "pass" if quarantine.returncode == 0 else "fail",
+                quarantine.stdout.strip()[:60] or "no quarantine attribute",
+            )
+        )
+        dmg_check = gatekeeper.assess(runner, Path(args.subject), kind="open")
+        app_check = gatekeeper.assess(runner, dist / "skychart.app", kind="execute")
+        pre.append(Check("gatekeeper.assess_dmg", dmg_check.result, dmg_check.detail))
+        pre.append(Check("gatekeeper.assess_app", app_check.result, app_check.detail))
+    report = nativetest.make_report(args.kind, subject, "arm64", dist, input, pre)
+    validate("native-test", report, args.repo_root, label="generated report")
+    atomic_write_json(Path(args.output), report)
+    failed = [c["name"] for c in report["checks"] if c["result"] != "pass"]
+    return {"report": args.output, "checks": len(report["checks"]), "failed": failed}
+
+
+def cmd_upstream_check(args: argparse.Namespace) -> Any:
+    lock = locks.load_upstream(args.repo_root)
+    proposal = upstream.propose(SubprocessRunner(), lock)
+    if proposal is None:
+        return {"update": False, "upstream_version": lock.upstream_version}
+    validate("upstream", proposal, args.repo_root, label="proposed lock")
+    if args.write:
+        atomic_write_json(args.repo_root / "upstream.lock.json", proposal)
+    return {
+        "update": True,
+        "from": lock.upstream_version,
+        "to": proposal["upstream_version"],
+        "written": args.write,
+    }
+
+
+def parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="cartes")
+    p.add_argument("--repo-root", type=Path, default=REPO_ROOT)
+    p.add_argument("-v", "--verbose", action="store_true")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("validate", help="validate locks, patches, and release records").set_defaults(
+        func=cmd_validate
+    )
+
+    for stage in (
+        "prepare",
+        "boundary-check",
+        "build",
+        "test",
+        "sign",
+        "notarize",
+        "verify",
+        "publish",
+        "status",
+    ):
+        sp = sub.add_parser(stage)
+        sp.add_argument("--version", required=True)
+        sp.set_defaults(func=cmd_stage, stage=stage)
+        if stage == "prepare":
+            sp.add_argument(
+                "--provisional",
+                action="store_true",
+                help="unreleasable development build: skip CI and toolchain gates",
+            )
+        if stage in ("test", "verify"):
+            sp.add_argument("--report", help="native test report from scripts/run.sh")
+        if stage in ("notarize", "publish"):
+            sp.add_argument("--dry-run", action="store_true")
+
+    nr = sub.add_parser("native-report", help="interactive native test (run.sh)")
+    nr.add_argument("--kind", choices=("candidate", "final"), required=True)
+    nr.add_argument("--dist", required=True, help="path to the 'Cartes du Ciel' folder")
+    nr.add_argument(
+        "--subject", required=True, help="candidate-manifest.json (candidate) or the DMG (final)"
+    )
+    nr.add_argument("--output", required=True)
+    nr.set_defaults(func=cmd_native_report)
+
+    sub.add_parser(
+        "verify-inputs", help="fetch and verify all pinned inputs (network, no execution)"
+    ).set_defaults(func=cmd_verify_inputs)
+
+    sub.add_parser(
+        "check-published", help="compare published assets with committed evidence"
+    ).set_defaults(func=cmd_check_published)
+
+    uc = sub.add_parser("upstream-check")
+    uc.add_argument("--write", action="store_true")
+    uc.set_defaults(func=cmd_upstream_check)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parser().parse_args(argv)
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.WARNING, format="%(levelname)s %(message)s"
+    )
+    try:
+        _emit(args.func(args))
+    except CartesError as exc:
+        print(f"FAILED: {exc}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        print("FAILED: interrupted; state is saved and the stage can be re-run", file=sys.stderr)
+        return 130
+    print(f"OK: {args.command}", file=sys.stderr)
+    return 0

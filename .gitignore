@@ -1,0 +1,31 @@
+# Secrets and local configuration
+.env
+.env.*
+!example.env
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+
+# Generated output (sources, bundles, logs, state)
+build/
+work/
+dist/
+*.dmg
+*.zip
+*.log
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+node_modules/
+*.db
+
+# Agent configuration is never committed
+CLAUDE.md
+.claude/

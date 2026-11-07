@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pu-shd/cartes/config/toolchain.schema.json",
+  "title": "Supported native toolchain",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "architectures"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {
+      "description": "provisional until a native build and test with these versions has succeeded; releases require verified",
+      "enum": ["provisional", "verified"]
+    },
+    "architectures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arm64"],
+      "properties": {
+        "arm64": {"$ref": "#/$defs/arch"}
+      }
+    }
+  },
+  "$defs": {
+    "arch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fpc_target", "fpc", "lazarus", "xcode", "macos_sdk", "min_macos", "build_macos"],
+      "properties": {
+        "fpc_target": {"const": "aarch64-darwin"},
+        "fpc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "source"],
+          "properties": {
+            "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+            "source": {"type": "string"}
+          }
+        },
+        "lazarus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "url", "ref", "commit", "widgetset"],
+          "properties": {
+            "version": {"type": "string"},
+            "url": {"type": "string", "pattern": "^https://[A-Za-z0-9./_-]+\\.git$"},
+            "ref": {"type": "string"},
+            "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+            "widgetset": {"const": "cocoa"}
+          }
+        },
+        "xcode": {"$ref": "#/$defs/versionSet"},
+        "macos_sdk": {"$ref": "#/$defs/versionSet"},
+        "build_macos": {"$ref": "#/$defs/versionSet"},
+        "min_macos": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"}
+      }
+    },
+    "versionSet": {
+      "description": "Accepted major.minor version prefixes",
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*$"}
+    }
+  }
+}

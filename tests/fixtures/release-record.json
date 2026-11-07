@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "version": "4.3-5054-c1",
+  "architecture": "arm64",
+  "packaging": {
+    "repository": "pu-shd/cartes",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "sources": [
+    {
+      "name": "skychart",
+      "url": "https://github.com/pchev/skychart.git",
+      "commit": "b2e4038f70bdff0cf994846aea39dff2c05a03bc",
+      "snapshot_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ],
+  "ci": {
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "checks": [
+      {
+        "name": "checks",
+        "conclusion": "success",
+        "url": "https://github.com/pu-shd/cartes/actions/runs/1"
+      }
+    ]
+  },
+  "native_environment": {
+    "arch": "arm64",
+    "macos": "27.0",
+    "xcode": "27.2",
+    "macos_sdk": "27.2",
+    "fpc": "3.2.2",
+    "fpc_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "lazarus_commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf"
+  },
+  "build_boundary": {
+    "build_user": "_cartesbuild",
+    "checks": [
+      {
+        "name": "not_admin",
+        "result": "pass"
+      }
+    ]
+  },
+  "candidate": {
+    "manifest_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "file_count": 1200,
+    "macho_count": 14
+  },
+  "native_tests": {
+    "candidate": {
+      "report_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "macos": "27.0",
+      "passed": 9,
+      "failed": 0
+    },
+    "final": {
+      "report_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "macos": "27.0",
+      "passed": 12,
+      "failed": 0
+    }
+  },
+  "signing": {
+    "identity_sha1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "team_id": "ABCDE12345",
+    "entitlements_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+  },
+  "notarization": [
+    {
+      "artifact": "app-notarization.zip",
+      "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "submission_id": "2efe2717-52ef-43a5-96dc-0797e4ca1041",
+      "status": "Accepted"
+    }
+  ],
+  "verification": [
+    {
+      "name": "gatekeeper:skychart.app",
+      "result": "pass"
+    }
+  ],
+  "distribution": [
+    {
+      "name": "cartes-du-ciel-4.3-5054-c1-macos-arm64.dmg",
+      "size": 123,
+      "sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+      "url": "https://github.com/pu-shd/cartes/releases/download/v4.3-5054-c1/x.dmg"
+    }
+  ],
+  "stages": {
+    "prepared": "2026-11-07T00:00:00Z",
+    "built": "2026-11-07T00:00:00Z",
+    "tested": "2026-11-07T00:00:00Z",
+    "signed": "2026-11-07T00:00:00Z",
+    "notarized": "2026-11-07T00:00:00Z",
+    "verified": "2026-11-07T00:00:00Z",
+    "published": "2026-11-07T00:00:00Z"
+  },
+  "retries": [
+    "begin prepared"
+  ]
+}

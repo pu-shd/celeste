@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pu-shd/cartes/config/native-test.schema.json",
+  "title": "Native macOS test report produced by scripts/run.sh",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "subject_sha256", "architecture", "macos", "hardware_arch", "operator_toolchain_present", "checks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"enum": ["candidate", "final"]},
+    "subject_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "candidate manifest hash or final DMG hash"},
+    "architecture": {"const": "arm64"},
+    "macos": {"type": "string"},
+    "hardware_arch": {"type": "string"},
+    "operator_toolchain_present": {"type": "boolean"},
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "kind", "result"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z0-9_.-]+$"},
+          "kind": {"enum": ["automated", "manual"]},
+          "result": {"enum": ["pass", "fail"]},
+          "detail": {"type": "string"}
+        }
+      }
+    }
+  }
+}

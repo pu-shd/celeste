@@ -1,0 +1,528 @@
+"""Release stages. Each validates prerequisites through ReleaseState.begin()."""
+
+from __future__ import annotations
+
+import shutil
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from cartes import (
+    boundary,
+    build,
+    config,
+    fetch,
+    gatekeeper,
+    gitcheck,
+    inventory,
+    locks,
+    nativetest,
+    notarize,
+    package,
+    publish,
+    sign,
+)
+from cartes.errors import ConfigError, IntegrityError, StateError
+from cartes.fsutil import atomic_write_json, load_json, sha256_file
+from cartes.runner import Runner
+from cartes.schemas import validate
+from cartes.state import STAGES, ReleaseState, StateStore, now
+from cartes.toolchain import Toolchain, check_supported, detect
+
+
+@dataclass
+class Context:
+    repo_root: Path
+    runner: Runner
+    env: Mapping[str, str]
+    version: str
+    arch: str = field(init=False)
+    state_root: Path = field(init=False)
+
+    def __post_init__(self) -> None:
+        common = config.common(self.env)
+        self.arch, self.state_root = common.arch, common.state_root
+        config.parse_version(self.version)
+
+    def store(self) -> StateStore:
+        return StateStore(self.state_root, self.version, self.arch)
+
+    def work(self) -> Path:
+        return config.sign_root(self.env) / self.version / self.arch
+
+
+def _fresh_dir(path: Path) -> Path:
+    if path.exists():
+        shutil.rmtree(path)
+    path.mkdir(parents=True)
+    return path
+
+
+def _readable_by_build_user(path: Path) -> None:
+    """Make build inputs readable (never writable) by the build account."""
+    for p in [path, *path.rglob("*")]:
+        if p.is_symlink():
+            continue
+        p.chmod(0o755 if p.is_dir() else (p.stat().st_mode | 0o444) & ~0o022)
+
+
+# --------------------------------------------------------------------------- prepare
+
+
+def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
+    upstream = locks.load_upstream(ctx.repo_root)
+    toolchain = locks.load_toolchain(ctx.repo_root)
+    tc_arch = toolchain.for_arch(ctx.arch)
+    upstream_version, _ = config.parse_version(ctx.version)
+    if upstream_version != upstream.upstream_version:
+        raise ConfigError(
+            f"version {ctx.version} does not match locked upstream {upstream.upstream_version}"
+        )
+    if toolchain.status != "verified" and not provisional:
+        raise IntegrityError(
+            "toolchain.lock.json is provisional; releases need a verified "
+            "toolchain (use --provisional for an unreleasable test build)"
+        )
+    if provisional:
+        commit = ctx.runner.run(["git", "rev-parse", "HEAD"], cwd=ctx.repo_root).stdout.strip()
+        ci_checks: list[dict[str, str]] = []
+    else:
+        pub = config.publish(ctx.env)
+        commit = gitcheck.clean_head(ctx.runner, ctx.repo_root)
+        ci_checks = gitcheck.required_checks_passed(
+            ctx.runner, pub.repo, commit, pub.required_checks
+        )
+    work = ctx.work()
+    prep = work / "prepared"
+    with ctx.store().open(create=True) as st:
+        st.begin("prepared")
+        prep.mkdir(parents=True, exist_ok=True)
+        trees = fetch.fetch_all(ctx.runner, upstream, ctx.repo_root, prep)
+        laz = locks.GitSource(
+            "lazarus",
+            tc_arch.lazarus_url,
+            f"refs/tags/lazarus_{tc_arch.lazarus_version.replace('.', '_')}",
+            tc_arch.lazarus_commit,
+            ("COPYING.txt",),
+        )
+        fetch.fetch_git(ctx.runner, laz, prep / "sources" / "lazarus")
+        snaps = _fresh_dir(prep / "snapshots")
+        outputs: dict[str, Path] = {}
+        sources = []
+        for src in [*upstream.sources, laz]:
+            tree = prep / "sources" / src.name
+            out = snaps / f"{src.name}-{src.commit}.tar.gz"
+            digest = fetch.git_snapshot(
+                ctx.runner, tree, src.commit, f"{src.name}-{src.commit[:12]}", out
+            )
+            outputs[f"snapshot:{src.name}"] = out
+            sources.append(
+                {"name": src.name, "url": src.url, "commit": src.commit, "snapshot_sha256": digest}
+            )
+        archive_hashes = fetch.fetch_archives(upstream.archives, prep / "cache", prep / "sources")
+        for name, tree in trees.items():
+            fetch.apply_patches(ctx.runner, upstream.patches, ctx.repo_root / "patches", name, tree)
+        build_input = prep / "build-input.tar"
+        fetch.tree_tarball(trees["skychart"], build_input, "skychart")
+        outputs["build_input"] = build_input
+        pkg = gitcheck.packaging_snapshot(
+            ctx.runner, ctx.repo_root, commit, snaps / f"cartes-packaging-{commit}.tar.gz"
+        )
+        outputs["packaging_snapshot"] = pkg
+        _readable_by_build_user(snaps)
+        build_input.chmod(0o644)
+        data = {
+            "packaging_commit": commit,
+            "provisional": provisional,
+            "toolchain_status": toolchain.status,
+            "ci": ci_checks,
+            "sources": sources,
+            "archives": archive_hashes,
+            "patches": [p.file for p in upstream.patches],
+        }
+        st.complete("prepared", outputs, data)
+        return data
+
+
+# --------------------------------------------------------------------------- build
+
+
+def boundary_check(ctx: Context) -> list[boundary.Check]:
+    bcfg = config.build(ctx.env)
+    profile = ctx.env.get("CARTES_NOTARY_PROFILE") or None
+    return boundary.run_checks(
+        ctx.runner, bcfg.build_user, bcfg.build_root / "home", notary_profile=profile
+    )
+
+
+def build_stage(ctx: Context) -> dict[str, Any]:
+    bcfg = config.build(ctx.env)
+    sroot = config.sign_root(ctx.env)
+    config.check_root_separation(bcfg.build_root, sroot, ctx.state_root)
+    checks = boundary_check(ctx)
+    boundary.require_pass(checks)
+    tc_lock = locks.load_toolchain(ctx.repo_root).for_arch(ctx.arch)
+    upstream = locks.load_upstream(ctx.repo_root)
+    tc: Toolchain = detect(ctx.runner, ctx.arch)
+    check_supported(tc, tc_lock)
+    work = ctx.work()
+    with ctx.store().open() as st:
+        st.begin("built")
+        log = work / "logs" / "build.log"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text("")
+        paths = build.build_paths(bcfg.build_root, ctx.version, ctx.arch)
+        lazdir = build.build_lazarus(
+            ctx.runner,
+            bcfg.build_user,
+            paths,
+            tc_lock,
+            st.output("prepared", "snapshot:lazarus"),
+            tc,
+            log,
+        )
+        staged = build.build_skychart(
+            ctx.runner,
+            bcfg.build_user,
+            paths,
+            upstream,
+            tc_lock,
+            st.output("prepared", "build_input"),
+            lazdir,
+            tc,
+            log,
+        )
+        cand = build.transfer_candidate(staged, work / "candidate" / build.DIST_DIR_NAME)
+        plists = build.set_bundle_versions(cand, upstream.upstream_version)
+        entries = inventory.scan(cand)
+        manifest = work / "candidate-manifest.json"
+        inventory.write_manifest(cand, entries, manifest, {"kind": "candidate"})
+        data = {
+            "toolchain": tc.as_dict(),
+            "lazarus_commit": tc_lock.lazarus_commit,
+            "boundary": {"build_user": bcfg.build_user, "checks": [c.as_dict() for c in checks]},
+            "candidate": {
+                "file_count": sum(e.kind == "file" for e in entries),
+                "macho_count": sum(e.macho for e in entries),
+                "version_plists": plists,
+            },
+            "candidate_dir": str(cand),
+        }
+        st.complete("built", {"manifest": manifest, "build_log": log}, data)
+        return data
+
+
+def _check_tree(manifest: Path, tree: Path) -> list[inventory.Entry]:
+    doc = load_json(manifest)
+    expected = [
+        inventory.Entry(
+            e["path"], e["kind"], int(e["mode"], 8), e["size"], e["sha256"], e["macho"], e["target"]
+        )
+        for e in doc["entries"]
+    ]
+    actual = inventory.scan(tree)
+    diffs = inventory.compare_trees(expected, actual)
+    if diffs:
+        raise IntegrityError(f"{tree} differs from {manifest.name}: {diffs[:10]}")
+    return actual
+
+
+# --------------------------------------------------------------------------- test
+
+
+def test_stage(ctx: Context, report: Path) -> dict[str, Any]:
+    with ctx.store().open() as st:
+        st.begin("tested")
+        manifest = st.output("built", "manifest")
+        cand = Path(st.data("built")["candidate_dir"])
+        entries = _check_tree(manifest, cand)
+        checks = nativetest.structural_checks(ctx.runner, cand, entries, ctx.arch)
+        failed = [c for c in checks if c.result != "pass"]
+        if failed:
+            raise IntegrityError(
+                "structural checks failed: " + "; ".join(f"{c.name}: {c.detail}" for c in failed)
+            )
+        summary = nativetest.import_report(
+            report,
+            ctx.repo_root,
+            kind="candidate",
+            subject_sha256=sha256_file(manifest),
+            arch=ctx.arch,
+        )
+        kept = ctx.work() / "reports" / "native-candidate.json"
+        package.copy_into(report, kept.parent).replace(kept)
+        data = {"structural": [c.as_dict() for c in checks], "native": summary}
+        st.complete("tested", {"native_report": kept}, data)
+        return data
+
+
+# --------------------------------------------------------------------------- sign
+
+
+def sign_stage(ctx: Context) -> dict[str, Any]:
+    scfg = config.sign(ctx.env)
+    entitlements = ctx.repo_root / "config" / "entitlements.plist"
+    with ctx.store().open() as st:
+        st.begin("signed")
+        name = sign.validate_identity(ctx.runner, scfg.identity, scfg.team_id)
+        cand = Path(st.data("built")["candidate_dir"])
+        _check_tree(st.output("built", "manifest"), cand)
+        signed = _fresh_dir(ctx.work() / "signed") / build.DIST_DIR_NAME
+        ctx.runner.run(["/usr/bin/ditto", str(cand), str(signed)])
+        entries = inventory.scan(signed)
+        order = sign.sign_tree(ctx.runner, signed, entries, scfg.identity, entitlements)
+        checks = sign.verify_tree(ctx.runner, signed, order, scfg.team_id)
+        failed = [c for c in checks if c.result != "pass"]
+        if failed:
+            raise IntegrityError(
+                "signature verification failed: "
+                + "; ".join(f"{c.name}: {c.detail}" for c in failed[:10])
+            )
+        manifest = ctx.work() / "signed-manifest.json"
+        inventory.write_manifest(signed, inventory.scan(signed), manifest, {"kind": "signed"})
+        data = {
+            "identity_sha1": scfg.identity,
+            "identity_name": name,
+            "team_id": scfg.team_id,
+            "entitlements_sha256": sha256_file(entitlements),
+            "signed_items": len(order),
+            "checks": [c.as_dict() for c in checks],
+            "signed_dir": str(signed),
+        }
+        st.complete("signed", {"manifest": manifest}, data)
+        return data
+
+
+# --------------------------------------------------------------------------- notarize
+
+
+def notarize_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
+    scfg = config.sign(ctx.env)
+    ncfg = config.notary(ctx.env)
+    names = package.dist_names(ctx.version, ctx.arch)
+    with ctx.store().open() as st:
+        if dry_run:
+            for earlier in STAGES[: STAGES.index("notarized")]:
+                st.stage(earlier)
+            return {
+                "dry_run": True,
+                "would_submit": ["app zip", names["dmg"]],
+                "profile": ncfg.profile,
+            }
+        st.begin("notarized")
+        if st.data("signed")["identity_sha1"] != scfg.identity:
+            raise StateError("signing identity changed since the signed stage")
+        signed = Path(st.data("signed")["signed_dir"])
+        _check_tree(st.output("signed", "manifest"), signed)
+        # Keep the notarization workspace when a submission is in flight so it resumes.
+        work = ctx.work() / "notarized" if _resumable(st) else _fresh_dir(ctx.work() / "notarized")
+        work.mkdir(parents=True, exist_ok=True)
+        stapled = work / build.DIST_DIR_NAME
+        if not stapled.exists():
+            ctx.runner.run(["/usr/bin/ditto", str(signed), str(stapled)])
+        logs = ctx.work() / "logs"
+        logs.mkdir(parents=True, exist_ok=True)
+        results = []
+        zip_path = work / "app-notarization.zip"
+        if not zip_path.exists():
+            package.notarization_zip(ctx.runner, stapled, zip_path)
+        results.append(notarize.notarize(ctx.runner, st, "app", zip_path, ncfg.profile, logs))
+        for app in sorted(stapled.glob("*.app")):
+            notarize.staple(ctx.runner, app)
+        stapled_manifest = ctx.work() / "stapled-manifest.json"
+        inventory.write_manifest(
+            stapled, inventory.scan(stapled), stapled_manifest, {"kind": "stapled"}
+        )
+        dmg = work / names["dmg"]
+        dmg_key = st.scratch().get("dmg_sha256")
+        if not (dmg.exists() and dmg_key and sha256_file(dmg) == dmg_key):
+            package.create_dmg(ctx.runner, stapled, dmg, ctx.version, ctx.arch, names["source"])
+            ctx.runner.run(
+                ["/usr/bin/codesign", "--force", "--timestamp", "--sign", scfg.identity, str(dmg)]
+            )
+            check = sign.verify_signature(ctx.runner, dmg, scfg.team_id)
+            if check.result != "pass" and "hardened runtime" not in check.detail:
+                raise IntegrityError(f"DMG signature invalid: {check.detail}")
+            st.scratch()["dmg_sha256"] = sha256_file(dmg)
+            st.save()
+        results.append(notarize.notarize(ctx.runner, st, "dmg", dmg, ncfg.profile, logs))
+        notarize.staple(ctx.runner, dmg)
+        data = {"notarization": results, "stapled_dir": str(stapled)}
+        st.complete("notarized", {"dmg": dmg, "stapled_manifest": stapled_manifest}, data)
+        return data
+
+
+def _resumable(st: ReleaseState) -> bool:
+    return bool(st.scratch().get("notary"))
+
+
+# --------------------------------------------------------------------------- verify
+
+
+def verify_stage(ctx: Context, report: Path) -> dict[str, Any]:
+    scfg = config.sign(ctx.env)
+    upstream = locks.load_upstream(ctx.repo_root)
+    names = package.dist_names(ctx.version, ctx.arch)
+    with ctx.store().open() as st:
+        st.begin("verified")
+        dmg = st.output("notarized", "dmg")
+        checks: list[boundary.Check] = []
+        notarize.validate_staple(ctx.runner, dmg)
+        checks.append(boundary.Check("stapler:dmg", "pass", "ticket validates"))
+        checks.append(gatekeeper.assess(ctx.runner, dmg, kind="open"))
+        stapled_manifest = st.output("notarized", "stapled_manifest")
+        with package.mounted(ctx.runner, dmg) as mnt:
+            _check_tree(stapled_manifest, mnt / build.DIST_DIR_NAME)
+            checks.append(boundary.Check("dmg_contents", "pass", "match stapled manifest"))
+            for app in sorted((mnt / build.DIST_DIR_NAME).glob("*.app")):
+                checks.append(gatekeeper.assess(ctx.runner, app, kind="execute"))
+                checks.append(sign.verify_signature(ctx.runner, app, scfg.team_id, deep=True))
+                notarize.validate_staple(ctx.runner, app)
+                checks.append(boundary.Check(f"stapler:{app.name}", "pass", "ticket validates"))
+        failed = [c for c in checks if c.result != "pass"]
+        if failed:
+            raise IntegrityError(
+                "verification failed: " + "; ".join(f"{c.name}: {c.detail}" for c in failed)
+            )
+        final = nativetest.import_report(
+            report, ctx.repo_root, kind="final", subject_sha256=sha256_file(dmg), arch=ctx.arch
+        )
+        dist = _fresh_dir(ctx.work() / "dist")
+        trees = {s.name: ctx.work() / "prepared" / "sources" / s.name for s in upstream.sources}
+        notices = dist / names["notices"]
+        notices.write_text(package.license_notices(upstream, trees))
+        snaps = {
+            k: st.output("prepared", k)
+            for k in st.stage("prepared")["outputs"]
+            if k.startswith("snapshot:")
+        }
+        source = package.source_archive(
+            dist / names["source"],
+            ctx.version,
+            snaps,
+            st.output("prepared", "packaging_snapshot"),
+            notices,
+        )
+        dmg_copy = package.copy_into(dmg, dist)
+        sums = package.checksums([dmg_copy, source, notices], dist / names["sums"])
+        kept = ctx.work() / "reports" / "native-final.json"
+        package.copy_into(report, kept.parent).replace(kept)
+        outputs = {
+            "dmg": dmg_copy,
+            "source": source,
+            "notices": notices,
+            "sums": sums,
+            "native_final_report": kept,
+        }
+        data = {"checks": [c.as_dict() for c in checks], "native_final": final}
+        st.complete("verified", outputs, data)
+        return data
+
+
+# --------------------------------------------------------------------------- publish
+
+
+def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
+    pcfg = config.publish(ctx.env)
+    tag = f"v{ctx.version}"
+    with ctx.store().open() as st:
+        for earlier in STAGES[: STAGES.index("published")]:
+            st.stage(earlier)
+        prepared = st.data("prepared")
+        if prepared["provisional"] or prepared["toolchain_status"] != "verified":
+            raise StateError("provisional builds cannot be published")
+        assets = [
+            publish.Asset(st.output("verified", k), st.stage("verified")["outputs"][k]["sha256"])
+            for k in ("dmg", "source", "notices", "sums")
+        ]
+        notes = ctx.work() / "release-notes.md"
+        notes.write_text(release_notes(ctx.version, prepared))
+        if not dry_run:
+            st.begin("published")
+        result = publish.publish(
+            ctx.runner, pcfg.repo, tag, prepared["packaging_commit"], assets, notes, dry_run=dry_run
+        )
+        if dry_run:
+            return result
+        record = evidence(ctx, st, pcfg.repo, assets, result["urls"])
+        out = ctx.repo_root / "releases" / ctx.version / f"{ctx.arch}.json"
+        atomic_write_json(out, record)
+        st.complete("published", {"evidence": out}, {"urls": result["urls"]})
+        return {**result, "evidence": str(out)}
+
+
+def release_notes(version: str, prepared: dict[str, Any]) -> str:
+    srcs = "\n".join(f"- {s['name']}: `{s['commit']}`" for s in prepared["sources"])
+    return (
+        f"Independent macOS build of SkyChart / Cartes du Ciel {version}.\n\n"
+        "This package is not an official upstream release and is not endorsed by the "
+        "SkyChart author.\n\n"
+        f"Packaging commit: `{prepared['packaging_commit']}`\n\nSources:\n{srcs}\n\n"
+        "The matching source archive, license notices, and SHA-256 checksums are "
+        "attached. Release evidence is committed under `releases/`.\n"
+    )
+
+
+def evidence(
+    ctx: Context, st: ReleaseState, repo: str, assets: list[publish.Asset], urls: dict[str, str]
+) -> dict[str, Any]:
+    prepared, built = st.data("prepared"), st.data("built")
+    tc = built["toolchain"]
+    record = {
+        "schema_version": 1,
+        "version": ctx.version,
+        "architecture": ctx.arch,
+        "packaging": {"repository": repo, "commit": prepared["packaging_commit"]},
+        "sources": prepared["sources"],
+        "ci": {"commit": prepared["packaging_commit"], "checks": prepared["ci"]},
+        "native_environment": {
+            "arch": ctx.arch,
+            "macos": tc["macos"],
+            "xcode": tc["xcode"],
+            "macos_sdk": tc["macos_sdk"],
+            "fpc": tc["fpc"],
+            "fpc_sha256": tc["fpc_sha256"],
+            "lazarus_commit": built["lazarus_commit"],
+        },
+        "build_boundary": {
+            "build_user": built["boundary"]["build_user"],
+            "checks": [
+                {"name": c["name"], "result": c["result"]} for c in built["boundary"]["checks"]
+            ],
+        },
+        "candidate": {
+            "manifest_sha256": st.stage("built")["outputs"]["manifest"]["sha256"],
+            "file_count": built["candidate"]["file_count"],
+            "macho_count": built["candidate"]["macho_count"],
+        },
+        "native_tests": {
+            "candidate": st.data("tested")["native"],
+            "final": st.data("verified")["native_final"],
+        },
+        "signing": {
+            k: st.data("signed")[k] for k in ("identity_sha1", "team_id", "entitlements_sha256")
+        },
+        "notarization": st.data("notarized")["notarization"],
+        "verification": [
+            {"name": c["name"], "result": c["result"]} for c in st.data("verified")["checks"]
+        ],
+        "distribution": [
+            {"name": a.name, "size": a.path.stat().st_size, "sha256": a.sha256, "url": urls[a.name]}
+            for a in assets
+        ],
+        "stages": {s: st.stage(s)["completed_at"] for s in STAGES if s != "published"}
+        | {"published": now()},
+        "retries": [
+            h["event"]
+            for h in st.doc.get("history", [])
+            if h["event"].startswith(("begin", "resume"))
+        ],
+    }
+    validate("release", record, ctx.repo_root, label="release evidence")
+    return record
+
+
+def status(ctx: Context) -> dict[str, Any]:
+    with ctx.store().open() as st:
+        return {s: st.doc["stages"].get(s, {}).get("completed_at", "pending") for s in STAGES}

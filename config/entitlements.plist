@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hardened runtime entitlements for skychart, varobs, and xplanet.
+  Deliberately empty: no runtime exceptions and no App Sandbox. Add an entitlement only
+  with a native test demonstrating the failure it fixes, and record the reason in
+  docs/signing.md. (Boxed Mail's sandbox entitlements are not applicable: SkyChart writes
+  to ~/Library/Application Support, spawns xplanet/varobs, and talks to INDI over TCP.)
+-->
+<plist version="1.0">
+<dict/>
+</plist>

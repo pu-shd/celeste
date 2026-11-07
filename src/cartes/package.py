@@ -1,0 +1,168 @@
+"""Distribution packaging: notarization zip, DMG, source archive, notices, checksums."""
+
+from __future__ import annotations
+
+import shutil
+import tarfile
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path
+
+from cartes.build import DIST_DIR_NAME
+from cartes.errors import IntegrityError
+from cartes.fsutil import sha256_file
+from cartes.locks import UpstreamLock
+from cartes.runner import Runner
+
+README = """Cartes du Ciel / SkyChart {version} for macOS ({arch})
+
+This is an independent macOS build of SkyChart by Patrick Chevalley
+(https://www.ap-i.net/skychart). It is not an official upstream release.
+
+Install: drag the "Cartes du Ciel" folder onto the Applications link, then open
+"Cartes du Ciel/skychart.app". Keep the folder together: the application loads its
+libraries and data from the folder that contains it.
+
+Source code, patches, build scripts, and license notices for this build are published
+with the release as {source_name}.
+"""
+
+
+def dist_names(version: str, arch: str) -> dict[str, str]:
+    base = f"cartes-du-ciel-{version}"
+    return {
+        "dmg": f"{base}-macos-{arch}.dmg",
+        "source": f"{base}-source.tar.gz",
+        "notices": f"{base}-LICENSE-NOTICES.txt",
+        "sums": f"{base}-macos-{arch}-SHA256SUMS.txt",
+    }
+
+
+def notarization_zip(runner: Runner, dist: Path, dest: Path) -> Path:
+    dest.unlink(missing_ok=True)
+    runner.run(
+        ["/usr/bin/ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", str(dist), str(dest)]
+    )
+    return dest
+
+
+def create_dmg(
+    runner: Runner, dist: Path, dest: Path, version: str, arch: str, source_name: str
+) -> Path:
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        staging = Path(tmp) / "staging"
+        staging.mkdir()
+        runner.run(["/usr/bin/ditto", str(dist), str(staging / DIST_DIR_NAME)])
+        (staging / "Applications").symlink_to("/Applications")
+        (staging / "README.txt").write_text(
+            README.format(version=version, arch=arch, source_name=source_name)
+        )
+        dest.unlink(missing_ok=True)
+        runner.run(
+            [
+                "/usr/bin/hdiutil",
+                "create",
+                "-volname",
+                f"Cartes du Ciel {version}",
+                "-srcfolder",
+                str(staging),
+                "-fs",
+                "HFS+",
+                "-format",
+                "UDZO",
+                "-imagekey",
+                "zlib-level=9",
+                "-ov",
+                str(dest),
+            ]
+        )
+    if not dest.is_file():
+        raise IntegrityError(f"hdiutil did not produce {dest}")
+    return dest
+
+
+@contextmanager
+def mounted(runner: Runner, dmg: Path) -> Iterator[Path]:
+    with tempfile.TemporaryDirectory() as mnt:
+        runner.run(
+            [
+                "/usr/bin/hdiutil",
+                "attach",
+                "-nobrowse",
+                "-readonly",
+                "-noautoopen",
+                "-mountpoint",
+                mnt,
+                str(dmg),
+            ]
+        )
+        try:
+            yield Path(mnt)
+        finally:
+            runner.run(["/usr/bin/hdiutil", "detach", mnt], check=False)
+
+
+def license_notices(lock: UpstreamLock, trees: dict[str, Path]) -> str:
+    parts = [
+        "License notices for this independent macOS build of SkyChart / Cartes du Ciel.",
+        "Full source code is published alongside this file.",
+        "",
+    ]
+    for src in lock.sources:
+        for rel in src.license_files:
+            text = (trees[src.name] / rel).read_text(errors="replace")
+            parts += ["=" * 78, f"{src.name}: {rel}", "=" * 78, text, ""]
+    parts += ["=" * 78, "Vendored prebuilt binaries", "=" * 78]
+    for v in lock.raw["vendored_binaries"]:
+        parts.append(
+            f"- {v['path']}: {v['contents']}\n  License: {v['license']}\n"
+            f"  Source: {v['corresponding_source']}"
+        )
+    return "\n".join(parts) + "\n"
+
+
+def _reset(info: tarfile.TarInfo) -> tarfile.TarInfo:
+    info.mtime = 0
+    info.uid = info.gid = 0
+    info.uname = info.gname = ""
+    return info
+
+
+def source_archive(
+    dest: Path, version: str, snapshots: dict[str, Path], packaging: Path, notices: Path
+) -> Path:
+    """Bundle upstream snapshots, the packaging repository snapshot, and notices."""
+    prefix = f"cartes-du-ciel-{version}-source"
+    members = {f"{prefix}/upstream/{p.name}": p for p in snapshots.values()}
+    members[f"{prefix}/packaging/{packaging.name}"] = packaging
+    members[f"{prefix}/LICENSE-NOTICES.txt"] = notices
+    partial = dest.with_name(dest.name + ".partial")
+    with tarfile.open(partial, "w:gz", format=tarfile.PAX_FORMAT, compresslevel=9) as tf:
+        for arcname in sorted(members):
+            tf.add(members[arcname], arcname=arcname, filter=_reset)
+    partial.replace(dest)
+    check_source_archive(dest, prefix, set(members))
+    return dest
+
+
+def check_source_archive(path: Path, prefix: str, expected: set[str]) -> None:
+    with tarfile.open(path, "r:gz") as tf:
+        names = {m.name for m in tf.getmembers() if m.isfile()}
+    if names != expected:
+        raise IntegrityError(f"source archive contents mismatch: {sorted(names ^ expected)}")
+    if f"{prefix}/LICENSE-NOTICES.txt" not in names:
+        raise IntegrityError("source archive lacks license notices")
+
+
+def checksums(files: list[Path], dest: Path) -> Path:
+    lines = [f"{sha256_file(f)}  {f.name}" for f in sorted(files, key=lambda p: p.name)]
+    dest.write_text("\n".join(lines) + "\n")
+    return dest
+
+
+def copy_into(src: Path, dest_dir: Path) -> Path:
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    out = dest_dir / src.name
+    shutil.copy2(src, out)
+    return out

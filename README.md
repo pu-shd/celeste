@@ -1,0 +1,52 @@
+# Cartes
+
+Packaging, signing, notarization, and release tooling for independent **Apple Silicon**
+macOS builds of [SkyChart / Cartes du Ciel](https://www.ap-i.net/skychart) by Patrick
+Chevalley. Upstream sources are pinned, not forked; changes are tracked as patches.
+
+These are not official upstream builds.
+
+## How it works
+
+* `upstream.lock.json` pins SkyChart to an exact commit, plus hashes of the prebuilt
+  binaries it vendors and its license files. `toolchain.lock.json` pins FPC, Lazarus
+  (exact commit), Xcode, and the SDK.
+* GitHub Actions validates inputs and runs the containerized test suite. It has no Apple
+  or signing credentials.
+* A local Mac builds as a separate non-admin account, then signs, notarizes, verifies and
+  publishes from the operator account, recording nonsecret evidence under `releases/`.
+
+## Quick start
+
+```zsh
+brew install uv fpc
+./scripts/bootstrap.sh --dev   # .venv from uv.lock
+./scripts/test.sh              # container suite (docker-compose)
+./scripts/test.sh --local      # same checks in .venv
+.venv/bin/python -m cartes verify-inputs   # fetch + verify pinned upstream inputs
+```
+
+| Document | Contents |
+| --- | --- |
+| [docs/build.md](docs/build.md) | Build account, boundary checks, provisional builds, candidate tests |
+| [docs/signing.md](docs/signing.md) | Identity selection, notarization sequence, entitlements |
+| [docs/release.md](docs/release.md) | End-to-end release and what a release contains |
+| [docs/recovery.md](docs/recovery.md) | Interruptions, outages, credential changes, defective releases |
+| [docs/dependencies.md](docs/dependencies.md) | Upstream dependency inventory and open questions |
+| [IMPLEMENTATION.md](IMPLEMENTATION.md) | Plan and implementation status |
+
+## Layout
+
+```text
+src/cartes/      release tooling (Python, stdlib + jsonschema)
+scripts/         bash 3.2/zsh-compatible entry points (set -euo pipefail)
+config/          JSON schemas and hardened-runtime entitlements
+patches/         upstream patches, applied in order, hashes locked
+releases/        committed release evidence (<version>/arm64.json)
+tests/           pytest suite with mocked Apple/GitHub tools; run_checks.sh
+```
+
+## License
+
+The tooling in this repository is GPL-2.0-or-later, matching SkyChart. Distributed builds
+carry the licenses of their components; see the published license notices.

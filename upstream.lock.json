@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "upstream_version": "4.3-5054",
+  "sources": [
+    {
+      "name": "skychart",
+      "url": "https://github.com/pchev/skychart.git",
+      "ref": "refs/tags/4.3-5054",
+      "commit": "b2e4038f70bdff0cf994846aea39dff2c05a03bc",
+      "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
+      "license_files": [
+        "skychart/gpl.txt",
+        "skychart/component/license.txt",
+        "skychart/library/license.txt",
+        "skychart/library/catalog/gpl.txt",
+        "skychart/library/wcs/COPYING",
+        "tools/data/Themes/src/COPYING",
+        "tools/data/Themes/src/LICENSE",
+        "tools/data/Themes/src/LICENSE-KDE-BREEZE-ICONS",
+        "tools/data/Themes/src/LICENSE-SKYCHART-BREEZE-ICONS"
+      ]
+    }
+  ],
+  "archives": [],
+  "patches": [],
+  "vendored_binaries": [
+    {
+      "source": "skychart",
+      "path": "system_integration/MacOSX/data/openssl-mac-arm64.tgz",
+      "sha256": "5e7dc32963d0af2b2ad33a0b74abd922224f16dc15f97dcb8f43f450801ad13b",
+      "arch": "arm64",
+      "contents": "libcrypto.3.dylib, libssl.3.dylib (installed into skychart.app/Contents/Frameworks)",
+      "license": "Apache-2.0 (OpenSSL 3.x); exact version not yet identified",
+      "corresponding_source": "UNRESOLVED: identify the OpenSSL release used and pin its source archive"
+    },
+    {
+      "source": "skychart",
+      "path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
+      "sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
+      "arch": "arm64",
+      "contents": "xplanet, libjpeg.9.dylib, libpng16.16.dylib, libz.1.dylib, FreeMonoBold.ttf, rgb.txt, COPYING",
+      "license": "xplanet GPL-2.0-or-later; libjpeg IJG; libpng libpng-2.0; zlib Zlib; FreeMono GPL-3.0-with-font-exception",
+      "corresponding_source": "UNRESOLVED: GPL requires xplanet corresponding source; pin xplanet source archive and build recipe"
+    }
+  ],
+  "excluded_install_targets": [
+    {
+      "target": "install_nonfree",
+      "reason": "Installs data/quicksat including a Windows quicksat.exe and nonfree data; not redistributable without separate review"
+    }
+  ],
+  "license_review": [
+    {"component": "SkyChart application and libraries", "status": "open", "notes": "Review each skychart/library and skychart/component license file"},
+    {"component": "Base data installed by install_data and install_doc", "status": "open", "notes": "Catalog, image, and documentation terms reviewed individually"},
+    {"component": "Vendored OpenSSL dylibs", "status": "open", "notes": "Identify version; Apache-2.0 notice required"},
+    {"component": "Vendored xplanet and image libraries", "status": "open", "notes": "GPL source obligation for xplanet"},
+    {"component": "Free Pascal RTL and Lazarus LCL (statically linked)", "status": "open", "notes": "Modified LGPL with static linking exception; confirm notice requirements"},
+    {"component": "quicksat nonfree data", "status": "excluded", "notes": "install_nonfree is not run"}
+  ]
+}

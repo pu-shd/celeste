@@ -1,0 +1,145 @@
+"""Typed access to upstream.lock.json and toolchain.lock.json."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from cartes.errors import ConfigError
+from cartes.schemas import load_validated
+
+
+@dataclass(frozen=True)
+class GitSource:
+    name: str
+    url: str
+    ref: str
+    commit: str
+    license_files: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Archive:
+    name: str
+    url: str
+    version: str
+    sha256: str
+    extract_to: str
+
+
+@dataclass(frozen=True)
+class Patch:
+    file: str
+    sha256: str
+    applies_to: str
+
+
+@dataclass(frozen=True)
+class VendoredBinary:
+    source: str
+    path: str
+    sha256: str
+    arch: str
+
+
+@dataclass(frozen=True)
+class UpstreamLock:
+    upstream_version: str
+    sources: tuple[GitSource, ...]
+    archives: tuple[Archive, ...]
+    patches: tuple[Patch, ...]
+    vendored: tuple[VendoredBinary, ...]
+    excluded_targets: tuple[str, ...]
+    raw: dict[str, Any]
+
+    def source(self, name: str) -> GitSource:
+        for src in self.sources:
+            if src.name == name:
+                return src
+        raise ConfigError(f"upstream.lock.json has no source named {name!r}")
+
+
+@dataclass(frozen=True)
+class ToolchainArch:
+    arch: str
+    fpc_target: str
+    fpc_version: str
+    lazarus_url: str
+    lazarus_commit: str
+    lazarus_version: str
+    xcode: tuple[str, ...]
+    macos_sdk: tuple[str, ...]
+    build_macos: tuple[str, ...]
+    min_macos: str
+
+
+@dataclass(frozen=True)
+class ToolchainLock:
+    status: str
+    architectures: dict[str, ToolchainArch]
+
+    def for_arch(self, arch: str) -> ToolchainArch:
+        if arch not in self.architectures:
+            raise ConfigError(f"toolchain.lock.json does not support architecture {arch!r}")
+        return self.architectures[arch]
+
+
+def load_upstream(repo_root: Path) -> UpstreamLock:
+    raw = load_validated("upstream", repo_root / "upstream.lock.json", repo_root)
+    sources = tuple(
+        GitSource(s["name"], s["url"], s["ref"], s["commit"], tuple(s["license_files"]))
+        for s in raw["sources"]
+    )
+    names = [s.name for s in sources] + [a["name"] for a in raw["archives"]]
+    if len(names) != len(set(names)):
+        raise ConfigError("upstream.lock.json contains duplicate source or archive names")
+    patches = tuple(Patch(p["file"], p["sha256"], p["applies_to"]) for p in raw["patches"])
+    files = [p.file for p in patches]
+    if files != sorted(files) or len(files) != len(set(files)):
+        raise ConfigError("upstream.lock.json patches must be unique and listed in sorted order")
+    for patch in patches:
+        if patch.applies_to not in {s.name for s in sources}:
+            raise ConfigError(f"patch {patch.file} applies to unknown source {patch.applies_to!r}")
+    return UpstreamLock(
+        upstream_version=raw["upstream_version"],
+        sources=sources,
+        archives=tuple(
+            Archive(a["name"], a["url"], a["version"], a["sha256"], a["extract_to"])
+            for a in raw["archives"]
+        ),
+        patches=patches,
+        vendored=tuple(
+            VendoredBinary(v["source"], v["path"], v["sha256"], v["arch"])
+            for v in raw["vendored_binaries"]
+        ),
+        excluded_targets=tuple(e["target"] for e in raw["excluded_install_targets"]),
+        raw=raw,
+    )
+
+
+def load_toolchain(repo_root: Path) -> ToolchainLock:
+    raw = load_validated("toolchain", repo_root / "toolchain.lock.json", repo_root)
+    archs: dict[str, ToolchainArch] = {}
+    for arch, spec in raw["architectures"].items():
+        archs[arch] = ToolchainArch(
+            arch=arch,
+            fpc_target=spec["fpc_target"],
+            fpc_version=spec["fpc"]["version"],
+            lazarus_url=spec["lazarus"]["url"],
+            lazarus_commit=spec["lazarus"]["commit"],
+            lazarus_version=spec["lazarus"]["version"],
+            xcode=tuple(spec["xcode"]),
+            macos_sdk=tuple(spec["macos_sdk"]),
+            build_macos=tuple(spec["build_macos"]),
+            min_macos=spec["min_macos"],
+        )
+        expected = {"arm64": "aarch64-darwin"}[arch]
+        if spec["fpc_target"] != expected:
+            raise ConfigError(f"toolchain {arch} must use fpc_target {expected}")
+    return ToolchainLock(status=raw["status"], architectures=archs)
+
+
+def version_matches(actual: str, accepted: tuple[str, ...]) -> bool:
+    """True when actual equals an accepted prefix at a component boundary."""
+    return any(actual == prefix or actual.startswith(prefix + ".") for prefix in accepted)
