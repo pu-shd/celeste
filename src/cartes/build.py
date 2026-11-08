@@ -18,7 +18,7 @@ from cartes.errors import CartesError, IntegrityError
 from cartes.executor import Executor, is_dir, read_text
 from cartes.locks import ToolchainArch, UpstreamLock
 from cartes.runner import Runner
-from cartes.toolchain import FPC_CPU, Toolchain
+from cartes.toolchain import FPC_CPU, TOOL_PATH, Toolchain
 
 DIST_DIR_NAME = "Cartes du Ciel"
 # Upstream buildpkg_macarm.sh options: smartlinking, strip, 8 MiB stack.
@@ -69,6 +69,12 @@ def build_paths(build_root: Path, version: str, arch: str) -> BuildPaths:
     return BuildPaths(build_root / version / arch, build_root / "home", build_root / "toolchain")
 
 
+def tool_path(tc: Toolchain) -> str:
+    """PATH for build commands: the compiler's own bin directory first, so makefiles find
+    fpcres, fpcmake and the other FPC tools of the same installation."""
+    return f"{Path(tc.fpc_path).parent}:{TOOL_PATH}"
+
+
 def lazarus_marker(lock: ToolchainArch, tc: Toolchain) -> str:
     return f"{lock.lazarus_commit} {tc.fpc_sha256} {','.join(LAZARUS_TARGETS)}"
 
@@ -114,7 +120,7 @@ def build_lazarus(
                 f"CPU_TARGET={cpu}",
                 f"FPC={tc.fpc_path}",
             ],
-            {"SDKROOT": tc.sdk_path, "FPCDIR": tc.fpcdir},
+            {"SDKROOT": tc.sdk_path, "FPCDIR": tc.fpcdir, "PATH": tool_path(tc)},
         ),
         stdout_path=log,
     )
@@ -153,6 +159,7 @@ def build_skychart(
 ) -> Path:
     cpu = FPC_CPU[tc_lock.arch]
     env = {
+        "PATH": tool_path(tc),
         "SDKROOT": tc.sdk_path,
         "FPCDIR": tc.fpcdir,
         "CPU_TARGET": cpu,

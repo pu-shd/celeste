@@ -8,7 +8,7 @@ import pytest
 
 from cartes import boundary, build, executor, locks
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
-from cartes.toolchain import Toolchain, check_supported, detect
+from cartes.toolchain import TOOL_PATH, Toolchain, check_supported, detect
 from tests.fakes import FakeRunner
 
 USER = "_cartesbuild"
@@ -141,6 +141,31 @@ def test_lazarus_reused_only_for_same_inputs(tmp_path: Path, repo_root: Path) ->
     missing = FakeRunner().on("sudo").on("/bin/cat", rc=1, err="No such file")
     build.build_lazarus(missing, EX, lazdir, lock, tmp_path / "s", _tc(), tmp_path / "l")
     assert missing.called("lazbuild")
+
+
+def test_build_puts_compiler_tools_first_on_path(tmp_path: Path, repo_root: Path) -> None:
+    # fpcres, fpcmake etc. live beside fpc; makefiles find them through PATH
+    paths = build.build_paths(tmp_path / "b", "4.3-5054-c1", "arm64")
+    r = FakeRunner().on("sudo")
+    build.build_skychart(
+        r,
+        EX,
+        paths,
+        locks.load_upstream(repo_root),
+        _tc_lock(repo_root),
+        tmp_path / "in.tar",
+        tmp_path / "laz",
+        _tc(),
+        tmp_path / "log",
+    )
+    make = [c for c in r.calls if "/usr/bin/make" in c]
+    assert make and all("PATH=/usr/local/bin:" + TOOL_PATH in c for c in make)
+    r2 = FakeRunner().on("sudo").on("/bin/cat", rc=1, err="No such file")
+    build.build_lazarus(
+        r2, EX, tmp_path / "laz", _tc_lock(repo_root), tmp_path / "s", _tc(), tmp_path / "l"
+    )
+    laz_make = next(c for c in r2.calls if "/usr/bin/make" in c)
+    assert "PATH=/usr/local/bin:" + TOOL_PATH in laz_make
 
 
 def test_install_prefix_has_no_spaces(tmp_path: Path) -> None:
