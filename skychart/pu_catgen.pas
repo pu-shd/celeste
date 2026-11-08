@@ -31,7 +31,7 @@ uses
   GSCconst, skylibcat, gcatunit,
   SysUtils, Classes, Graphics, Controls, Forms, Dialogs, UScaleDPI,
   StdCtrls, ExtCtrls, ComCtrls, CheckLst, EnhEdits,
-  Buttons, Math, Inifiles, Grids, mwFixedRecSort, mwCompFrom,
+  Buttons, Math, Inifiles, Grids, cdcRecordSort, cdcRecordCompare,
   LCLProc, LResources, EditBtn, Spin, LazHelpHTML_fix;
 
 const

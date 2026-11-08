@@ -6,7 +6,7 @@ name=cdccomponents
 version=0.0
 
 [target]
-dirs=synapse libsql mrecsort uniqueinstance enhedits radec zoomimage downloaddialog jdcalendar multiframe bgrabitmap indiclient vo vosamp
+dirs=synapse libsql recordsort uniqueinstance enhedits radec zoomimage downloaddialog jdcalendar multiframe bgrabitmap indiclient vo vosamp
 units=cdccomponents.pas
 
 [compiler]
@@ -26,4 +26,4 @@ export LCL_PLATFORM
 .PHONY: all outdir
 outdir:
 	mkdir -p lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)
-all: outdir synapse_all libsql_all mrecsort_all uniqueinstance_all enhedits_all radec_all zoomimage_all downloaddialog_all jdcalendar_all multiframe_all bgrabitmap_all indiclient_all vo_all vosamp_all cdccomponents$(PPUEXT)
+all: outdir synapse_all libsql_all recordsort_all uniqueinstance_all enhedits_all radec_all zoomimage_all downloaddialog_all jdcalendar_all multiframe_all bgrabitmap_all indiclient_all vo_all vosamp_all cdccomponents$(PPUEXT)

@@ -52,6 +52,15 @@ done < <(find "$CATOASTRO_LAZARUS" "$project_root/skychart/component" \
 if [ "$widget" = cocoa ]; then
   flags+=(-k-macos_version_min -k11.0 -k-framework -kCocoa -k-weak_framework -kUserNotifications -k-rpath -k@executable_path/../Frameworks -Xm)
 fi
+mkdir -p "$test_root/helpers"
+"$compiler" -B -MObjFPC -Sh -Cr -Co -Ci -Sa \
+  "-Fu$project_root/skychart/component/recordsort" \
+  "-FU$test_root/helpers" "-FE$test_root/helpers" tests/sort/cleanroom/compare_tests.pas
+"$test_root/helpers/compare_tests" | tee "$test_root/helper-report.txt"
+grep -Fxq 'PASS comparison suite: 9 checks' "$test_root/helper-report.txt"
+if [ "$widget" = gtk2 ]; then
+  "$project_root/.venv/bin/python" tests/sort/cleanroom/run_suite.py
+fi
 "$compiler" "${flags[@]}" tests/sort/record_vectors.pas
 run_parent=$(mktemp -d "$test_root/run.XXXXXX")
 # Public synthetic fixture evidence must be traversable by the host CI artifact uploader.

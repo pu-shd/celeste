@@ -25,4 +25,4 @@ select = ["E", "F", "W", "I", "B", "UP", "RUF", "PTH"]
 [tool.mypy]
 strict = true
 python_version = "3.13"
-files = ["tools/compliance", "tools/data_pipeline", "tests/compliance"]
+files = ["tools/compliance", "tools/data_pipeline", "tests/compliance", "tests/sort/cleanroom"]
