@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "source_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de441_part-2.bsp",
+  "source_size": 1656830976,
+  "source_sha256": "3abb17dae2d78dd34880377544aacb54892104a0d4462b322cb9f4454d4887f6",
+  "start_jd_tdb": 2440432.5,
+  "stop_jd_tdb": 2689317.5,
+  "prefix": {
+    "offset": 0,
+    "size": 64512,
+    "sha256": "2a2d44e971db89841dac27de5a7c8cbb256b92b6e1559abf994cfd6b2b20a4b7"
+  },
+  "indexes": [],
+  "segments": [
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 1,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 8065,
+      "last_word": 30585956,
+      "init": -962884800.0,
+      "interval": 691200.0,
+      "rsize": 44,
+      "records": 694952,
+      "first_record": 4,
+      "record_count": 31111,
+      "data": {
+        "offset": 65920,
+        "size": 10951072,
+        "sha256": "58e466e57f87dbe04c74c4dfca58e78c8cefa9022191a7a0224dc9909c5115fa"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 2,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 30585957,
+      "last_word": 41705192,
+      "init": -962884800.0,
+      "interval": 1382400.0,
+      "rsize": 32,
+      "records": 347476,
+      "first_record": 2,
+      "record_count": 15556,
+      "data": {
+        "offset": 244688160,
+        "size": 3982336,
+        "sha256": "c0d28b32d952c40476df4a9809e33a044bf1625a8c54da086ae04687c5cbc5f0"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 3,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 41705193,
+      "last_word": 55951712,
+      "init": -962884800.0,
+      "interval": 1382400.0,
+      "rsize": 41,
+      "records": 347476,
+      "first_record": 2,
+      "record_count": 15556,
+      "data": {
+        "offset": 333642192,
+        "size": 5102368,
+        "sha256": "5d49e7b8dcd4314ea5f2e948d9954f90a940e52764f83702b98f62af1852639c"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 4,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 55951713,
+      "last_word": 62032546,
+      "init": -962884800.0,
+      "interval": 2764800.0,
+      "rsize": 35,
+      "records": 173738,
+      "first_record": 1,
+      "record_count": 7778,
+      "data": {
+        "offset": 447613976,
+        "size": 2177840,
+        "sha256": "9abb6d7078ac01ea5ab3281072f661b059dd34bf4c429bb018680180eb76acbe"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 5,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 62032547,
+      "last_word": 66549738,
+      "init": -962884800.0,
+      "interval": 2764800.0,
+      "rsize": 26,
+      "records": 173738,
+      "first_record": 1,
+      "record_count": 7778,
+      "data": {
+        "offset": 496260576,
+        "size": 1617824,
+        "sha256": "7a0a2a283a1e98a26a8d68bc49f4f9f2f5c13480aecc22a681c06154f75b8aed"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 6,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 66549739,
+      "last_word": 70545716,
+      "init": -962884800.0,
+      "interval": 2764800.0,
+      "rsize": 23,
+      "records": 173738,
+      "first_record": 1,
+      "record_count": 7778,
+      "data": {
+        "offset": 532398088,
+        "size": 1431152,
+        "sha256": "6cec92a1209c5652f275cb9237201469b663ef5dca1e1f0929e4f33f1cd07938"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 7,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 70545717,
+      "last_word": 74020480,
+      "init": -962884800.0,
+      "interval": 2764800.0,
+      "rsize": 20,
+      "records": 173738,
+      "first_record": 1,
+      "record_count": 7778,
+      "data": {
+        "offset": 564365888,
+        "size": 1244480,
+        "sha256": "46f3894bb2310cae1fee437381a276b80a672e88bec5953da2c6ea610dbb9d36"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 8,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 74020481,
+      "last_word": 77495244,
+      "init": -962884800.0,
+      "interval": 2764800.0,
+      "rsize": 20,
+      "records": 173738,
+      "first_record": 1,
+      "record_count": 7778,
+      "data": {
+        "offset": 592164000,
+        "size": 1244480,
+        "sha256": "baad0b929b7c97def57fd563669e0f6a3c5bf3787fc94f146d23cbdcc65649e2"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 9,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 77495245,
+      "last_word": 80970008,
+      "init": -962884800.0,
+      "interval": 2764800.0,
+      "rsize": 20,
+      "records": 173738,
+      "first_record": 1,
+      "record_count": 7778,
+      "data": {
+        "offset": 619962112,
+        "size": 1244480,
+        "sha256": "cb5d5a2d9cbfb3e59cd2221d831fa24e83fc90d12df16b890aabb24688df01fa"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 10,
+      "center": 0,
+      "frame": 1,
+      "type": 2,
+      "first_word": 80970009,
+      "last_word": 93131672,
+      "init": -962884800.0,
+      "interval": 1382400.0,
+      "rsize": 35,
+      "records": 347476,
+      "first_record": 2,
+      "record_count": 15556,
+      "data": {
+        "offset": 647760624,
+        "size": 4355680,
+        "sha256": "eccb3101f4c88bab1e44eaa601a85bef1137ddd3d43c743ffe8fad46480433e9"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 301,
+      "center": 3,
+      "frame": 1,
+      "type": 2,
+      "first_word": 93131673,
+      "last_word": 150117740,
+      "init": -962884800.0,
+      "interval": 345600.0,
+      "rsize": 41,
+      "records": 1389904,
+      "first_record": 8,
+      "record_count": 62222,
+      "data": {
+        "offset": 745056000,
+        "size": 20408816,
+        "sha256": "672fdb950ed8aa864726230c66b035ccb1fe594a914b796fc627e0b79c8382e1"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 399,
+      "center": 3,
+      "frame": 1,
+      "type": 2,
+      "first_word": 150117741,
+      "last_word": 207103808,
+      "init": -962884800.0,
+      "interval": 345600.0,
+      "rsize": 41,
+      "records": 1389904,
+      "first_record": 8,
+      "record_count": 62222,
+      "data": {
+        "offset": 1200944544,
+        "size": 20408816,
+        "sha256": "1a77bc10d7ecfc08aaa76d0a02b24aa547be074284b134b1759d2f4e2a1fb77f"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 199,
+      "center": 1,
+      "frame": 1,
+      "type": 2,
+      "first_word": 207103809,
+      "last_word": 207103820,
+      "init": -962884800.0,
+      "interval": 480350822400.0,
+      "rsize": 8,
+      "records": 1,
+      "first_record": 0,
+      "record_count": 1,
+      "data": {
+        "offset": 1656830464,
+        "size": 64,
+        "sha256": "5a278361f03e05301b9d66de0689f05b9533104c397b13c62d6dc99f728e3b5e"
+      }
+    },
+    {
+      "start_et": -962884800.0,
+      "stop_et": 479387937600.0,
+      "target": 299,
+      "center": 2,
+      "frame": 1,
+      "type": 2,
+      "first_word": 207103821,
+      "last_word": 207103832,
+      "init": -962884800.0,
+      "interval": 480350822400.0,
+      "rsize": 8,
+      "records": 1,
+      "first_record": 0,
+      "record_count": 1,
+      "data": {
+        "offset": 1656830560,
+        "size": 64,
+        "sha256": "5a278361f03e05301b9d66de0689f05b9533104c397b13c62d6dc99f728e3b5e"
+      }
+    }
+  ],
+  "sha256": "f74ec00cbd80f877be13342762c3ec0d0321bc677baebac52e3a9186e262f584"
+}
