@@ -103,3 +103,10 @@ all: dss-check
 dss-check: cdc$(EXEEXT)
 	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/dss-vectors.sh
 endif
+
+ifeq ($(OS_TARGET),darwin)
+.PHONY: ephemeris-check
+all: ephemeris-check
+ephemeris-check: cdc$(EXEEXT) library_all
+	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/ephemeris-vectors.sh
+endif

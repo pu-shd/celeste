@@ -28,7 +28,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  passql, passqlite, uDE, cu_plansat, cu_calceph, calceph, LazFileUtils,
+  passql, passqlite, uDE, cu_primaryeph, cu_plansat, cu_calceph, calceph, LazFileUtils,
   u_translation, cu_database, u_constant, u_util, u_projection,
   Classes, SysUtils, Forms, Math;
 
@@ -185,6 +185,7 @@ begin
   try
     db1.Free;
     db2.Free;
+    PrimaryClose;
     if de_created then
       close_de_file;
     inherited Destroy;
@@ -4445,6 +4446,20 @@ function TPlanet.load_de(t: double): boolean;
 var
   i: integer;
 begin
+  if PrimaryLoadDate(t, de_folder1, de_folder2, slash(Appdir) + cu_calceph.libname) then
+  begin
+    de_type := 441;
+    de_filename := PrimaryFilename;
+    de_jdstart := PrimaryStart;
+    de_jdend := PrimaryStop;
+    exit(true);
+  end;
+  if de_type = 441 then begin
+    de_type := 0;
+    de_jdstart := MaxInt;
+    de_jdend := -MaxInt;
+    de_jdcheck := MaxInt;
+  end;
   if (t > de_jdstart) and (t < de_jdend) then
   begin
     // a file is already loaded for this date

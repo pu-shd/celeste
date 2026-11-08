@@ -1,0 +1,4 @@
+SPDX-FileCopyrightText: 2020 California Institute of Technology / Jet Propulsion Laboratory, NASA
+SPDX-License-Identifier: LicenseRef-NAIF-Kernels
+
+Verbatim logical comment records from the unmodified NAIF parent kernel. These record the original scientific producer; generated subset files separately identify the catoastro project as modifier.

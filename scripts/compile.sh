@@ -24,6 +24,8 @@ case "${1:---container}" in
       make CPU_TARGET=aarch64 LCL_PLATFORM=gtk2 clean
       mkdir -p skychart/units/aarch64-linux-gtk2 varobs/units/aarch64-linux-gtk2
       make -C skychart/component CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
+      make -C skychart/library/calceph CPU_TARGET=aarch64
+      ln -sf libcalceph.so.1.1 skychart/library/calceph/libcalceph.so.1
       make -C skychart/library/catalog CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
       make -C skychart cdc catgen CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
       make -C varobs varobs CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
@@ -35,6 +37,7 @@ case "${1:---container}" in
       done
       .venv/bin/python -m tools.compliance.compile_report \
         --directory build/compile --output build/compile-summary.json
+      CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/ephemeris-vectors.sh
       ./scripts/html-vectors.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/vo-samp-vectors.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/dss-vectors.sh
