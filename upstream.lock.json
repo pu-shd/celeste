@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
       "ref": "refs/heads/ws/T3.1-online-dss",
-      "commit": "9f1b4160d6173cd49acb2d47aab9af6e68513f75",
+      "commit": "21203fe817542112e4f1487503b647ef7c31641e",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
