@@ -24,7 +24,7 @@ stays out of scope.
 | [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Done | [PR #55](https://github.com/pu-shd/cartes/pull/55) merged; c5 VM/native pass; four arm64 maps parsed with no errors; all expected blockers detected. |
 | [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Done | [Fork PR #2](https://github.com/pu-shd/catoastro/pull/2), [packaging PR #57](https://github.com/pu-shd/cartes/pull/57) merged; c6 VM/native and both CI suites pass. Frozen unresolved rights are not release-approved. |
 | [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | In progress | Real native ARM64 ScanCode baseline: 1,130 files, zero tool errors; 221 conservative review findings frozen by source hash/expression. 47 local tests pass. Source CI integration is under review. |
-| [#8](https://github.com/pu-shd/cartes/issues/8) | T0.7 | In CI | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3); 18 local tests pass; initial Lazarus parallel-target race fixed; real Linux AArch64 compile rerunning. |
+| [#8](https://github.com/pu-shd/cartes/issues/8) | Done | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3) merged; all three ELF64/AArch64 programs compiled in CI; c8 VM/native pass; packaging PR #60. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | T1.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#10](https://github.com/pu-shd/cartes/issues/10) | T1.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#11](https://github.com/pu-shd/cartes/issues/11) | T2.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -152,3 +152,12 @@ Local Docker capacity is constrained by unrelated running containers. Cleanup wa
 limited to this task's scanner image/cache records. Scanner cache/temp output now
 uses the project's ignored build directory; unrelated containers, data and VMs were
 left untouched. No host signing credentials or owner release stages were used.
+
+## Linux compile foundation c8
+
+Fork PR #3 merged to `bbccbfa5f9bf5f882c1b95451e001133030560cd`; its tree is identical to tested source
+`5ef8b7c7732edbf78f8201e562916fa722f649d1`. Fork CI run 42505474973 passed,
+with cdc, varobs and catgen ELF64/AArch64 evidence. c8 VM build and native
+automated checks passed. All four maps parse without errors; known remediation
+findings remain unchanged. VM log: `/Users/bino/cartes-work/sign/4.3-5054-c8/arm64/logs/build.log`;
+report: `/Users/bino/cartes-work/sign/4.3-5054-c8/arm64/reports/native-candidate.json`.
