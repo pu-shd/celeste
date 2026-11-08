@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
       "ref": "refs/heads/ws/T2.1-vo-samp-vectors",
-      "commit": "1bc11d55955fbddf4ded15310ab6c00f4f4d2a34",
+      "commit": "01d726092f9202d030ac69188a03837c867e5d2e",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
