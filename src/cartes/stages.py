@@ -479,13 +479,23 @@ def notarize_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
         if st.data("signed")["identity_sha1"] != scfg.identity:
             raise StateError("signing identity changed since the signed stage")
         signed = Path(st.data("signed")["signed_dir"])
-        _check_tree(st.output("signed", "manifest"), signed)
-        # Keep the notarization workspace when a submission is in flight so it resumes.
+        signed_manifest = st.output("signed", "manifest")
+        _check_tree(signed_manifest, signed)
+        # Resume in-flight submissions only for the same signed build; anything recorded for
+        # an earlier build (and its workspace) is discarded.
+        scratch = st.scratch()
+        signed_key = st.stage("signed")["outputs"]["manifest"]["sha256"]
+        if scratch.get("notary_input") != signed_key:
+            scratch.pop("notary", None)
+            scratch.pop("dmg_sha256", None)
+            scratch["notary_input"] = signed_key
+            st.save()
         work = ctx.work() / "notarized" if _resumable(st) else _fresh_dir(ctx.work() / "notarized")
         work.mkdir(parents=True, exist_ok=True)
         stapled = work / build.DIST_DIR_NAME
         if not stapled.exists():
             ctx.runner.run(["/usr/bin/ditto", str(signed), str(stapled)])
+        _check_same_code(signed_manifest, stapled)
         logs = ctx.work() / "logs"
         logs.mkdir(parents=True, exist_ok=True)
         results = []
@@ -516,6 +526,20 @@ def notarize_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
         data = {"notarization": results, "stapled_dir": str(stapled)}
         st.complete("notarized", {"dmg": dmg, "stapled_manifest": stapled_manifest}, data)
         return data
+
+
+def _check_same_code(manifest: Path, tree: Path) -> None:
+    """Every Mach-O in tree must be byte-identical to the signed build (stapling adds
+    tickets but never changes Mach-O files), so a stale workspace can never be notarized."""
+    doc = load_json(manifest)
+    stale = [
+        e["path"]
+        for e in doc["entries"]
+        if e["macho"]
+        and (not (tree / e["path"]).is_file() or sha256_file(tree / e["path"]) != e["sha256"])
+    ]
+    if stale:
+        raise IntegrityError(f"{tree} does not contain the signed build: {stale[:5]}")
 
 
 def _resumable(st: ReleaseState) -> bool:
