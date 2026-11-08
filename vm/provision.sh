@@ -3,7 +3,8 @@
 # `cartes vm-provision`. Installs the native toolchain into the golden image.
 #
 #   provision.sh toolchain <Homebrew.pkg>   Command Line Tools, Homebrew, Free Pascal
-#   provision.sh finish                     remove provisioning files and passwordless sudo
+#   provision.sh finish                     remove provisioning files and passwordless sudo,
+#                                           then shut down
 #
 # Safe to re-run: each step checks whether it is already done.
 set -euo pipefail
@@ -106,12 +107,13 @@ case "${1:-}" in
   finish)
     step "finish"
     /bin/rm -rf "$HOME/cartes-provision"
-    # Last step: after this the build account has no passwordless sudo.
-    /usr/bin/sudo -n /bin/rm -f /etc/sudoers.d/cartes
-    if /usr/bin/sudo -n /usr/bin/true 2>/dev/null; then
-      die "passwordless sudo is still available"
-    fi
-    echo "provisioning complete"
+    echo "provisioning complete; shutting down"
+    /bin/sync
+    # One root command removes passwordless sudo, flushes the disk, and powers off. The
+    # host waits for the VM to stop by itself: cutting power (tart stop after a timeout)
+    # can drop these last writes. Every clone's boundary check then proves sudo is gone.
+    exec /usr/bin/sudo -n /bin/sh -c \
+      '/bin/rm -f /etc/sudoers.d/cartes && /bin/sync && exec /sbin/shutdown -h now'
     ;;
   *)
     die "usage: $0 toolchain <Homebrew.pkg> | finish"

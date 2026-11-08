@@ -553,6 +553,14 @@ class VMHost:
     clock: Clock = field(default_factory=Clock)
 
 
+def _await_power_off(host: VMHost, name: str, proc: Process, timeout: float) -> None:
+    deadline = host.clock.monotonic() + timeout
+    while proc.poll() is None:
+        if host.clock.monotonic() >= deadline:
+            raise CartesError(f"VM {name} did not shut down within {timeout:.0f}s")
+        host.clock.sleep(5)
+
+
 def _stop(host: VMHost, name: str, proc: Process) -> None:
     if proc.poll() is None:
         host.tart.stop(name)
@@ -572,8 +580,13 @@ def running(
     log_path: Path,
     provisioning: str | None = None,
     boot_timeout: float = 600,
+    expect_power_off: bool = False,
 ) -> Iterator[Guest]:
-    """Boot a VM, wait for SSH, yield a Guest, and always shut the VM down."""
+    """Boot a VM, wait for SSH, yield a Guest, and always shut the VM down.
+
+    With expect_power_off the guest is expected to shut itself down at the end of the
+    block; the VM must stop on its own (no forced power-off) or the block fails.
+    """
     argv = host.tart.run_argv(name, provisioning)
     if any(a.startswith(("--dir", "--net-bridged")) for a in argv):
         raise IntegrityError("build VMs must not share host directories or bridge networks")
@@ -586,6 +599,8 @@ def running(
         guest = Guest(ip, host.paths, alias, name, password_auth=provisioning is not None)
         wait_for_ssh(host.runner, guest, host.clock, boot_timeout)
         yield guest
+        if expect_power_off:
+            _await_power_off(host, name, proc, 600)
     finally:
         _stop(host, name, proc)
 
@@ -746,6 +761,7 @@ def ensure_golden(
             log_path=log_path,
             provisioning=provisioning_opts(password),
             boot_timeout=1800,
+            expect_power_off=True,
         ) as pw_guest:
             _bootstrap(runner, pw_guest, paths)
             guest = pw_guest.with_key()
@@ -755,11 +771,28 @@ def ensure_golden(
             )
         golden = Golden(name, tc.as_dict(), str(lazdir), time.strftime("%Y-%m-%dT%H:%M:%SZ"))
         host.tart.rename(tmp, name)
-        atomic_write_json(paths.golden_meta(name), golden.as_dict())
-        return golden
     except BaseException:
         if not keep_failed and tmp in host.tart.vms():
             host.tart.delete(tmp)
+        raise
+    _verify_sealed(host, golden, keep_failed=keep_failed)
+    atomic_write_json(paths.golden_meta(name), golden.as_dict())
+    return golden
+
+
+def _verify_sealed(host: VMHost, golden: Golden, *, keep_failed: bool) -> None:
+    """Boot a clone of the new image and require every boundary check to pass."""
+    try:
+        checks = check_boundary(host, golden, "seal-check", None)
+        failed = [c for c in checks if c.result != "pass"]
+        if failed:
+            raise CartesError(
+                f"golden image {golden.name} failed its boundary check: "
+                + "; ".join(f"{c.name}: {c.detail}" for c in failed)
+            )
+    except BaseException:
+        if not keep_failed and golden.name in host.tart.vms():
+            host.tart.delete(golden.name)
         raise
 
 
@@ -823,7 +856,12 @@ def _provision(
     check_supported(tc, tc_lock)
     lazdir = GUEST_HOME / "toolchain" / f"lazarus-{tc_lock.lazarus_commit}"
     build_lazarus(runner, guest, lazdir, tc_lock, guest_laz, tc, log_path)
-    runner.run(guest.command(["/bin/bash", str(script), "finish"]), stdout_path=log_path)
+    # The guest shuts down at the end of "finish", so SSH may report a dropped connection.
+    res = runner.run(
+        guest.command(["/bin/bash", str(script), "finish"]), stdout_path=log_path, check=False
+    )
+    if res.returncode not in (0, 255):
+        raise CommandError(res.args, res.returncode, f"see log {log_path}")
     return tc, lazdir
 
 

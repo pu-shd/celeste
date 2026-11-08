@@ -31,8 +31,11 @@ FPC = "/opt/homebrew/Cellar/fpc/3.2.2/bin/fpc"
 class FakeProcess:
     alive: bool = True
     terminated: bool = False
+    world: World | None = None
 
     def poll(self) -> int | None:
+        if self.world is not None and self.world.powered_off:
+            self.alive = False
         return None if self.alive else 0
 
     def terminate(self) -> None:
@@ -49,11 +52,14 @@ class FakeLauncher:
     started: list[list[str]] = field(default_factory=list)
     procs: list[FakeProcess] = field(default_factory=list)
     exit_immediately: bool = False
+    world: World | None = None
 
     def start(self, argv: Sequence[str], env: Mapping[str, str], log_path: Path) -> FakeProcess:
         assert env["TART_HOME"].endswith("/tart")
         self.started.append(list(argv))
-        proc = FakeProcess(alive=not self.exit_immediately)
+        if self.world is not None:
+            self.world.powered_off = False
+        proc = FakeProcess(alive=not self.exit_immediately, world=self.world)
         self.procs.append(proc)
         return proc
 
@@ -86,6 +92,7 @@ class World:
     overrides: dict[str, tuple[int, str, str]] = field(default_factory=dict)
     fail_on: str | None = None
     ssh_failures: int = 0
+    powered_off: bool = False
 
     def tart(self, argv: list[str]) -> tuple[int, str, str]:
         args = argv[1:]
@@ -120,6 +127,8 @@ class World:
         joined = " ".join(cmd)
         if self.fail_on and self.fail_on in joined:
             return 2, "", "Fatal: Compilation aborted"
+        if "provision.sh finish" in joined:
+            self.powered_off = True  # the guest shuts itself down
         for needle, result in self.overrides.items():
             if needle in joined:
                 return result
@@ -206,7 +215,7 @@ def _spec() -> locks.VMSpec:
 def _host(world: World, tmp: Path) -> tuple[vm.VMHost, FakeRunner, FakeLauncher, FakeClock]:
     runner = world.runner()
     paths = vm.VMPaths(tmp / "vmroot")
-    launcher, clock = FakeLauncher(), FakeClock()
+    launcher, clock = FakeLauncher(world=world), FakeClock()
     host = vm.VMHost(runner, vm.Tart(runner, TART, paths), paths, vm.Resources(8, 16))
     host.launcher, host.clock = launcher, vm.Clock(clock.sleep, clock.monotonic)
     return host, runner, launcher, clock
@@ -501,6 +510,7 @@ def test_candidate_with_symlink_rejected(tmp_path: Path, repo_root: Path) -> Non
 def _provision_setup(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path, **kwargs: Any
 ) -> tuple[World, vm.VMHost, FakeLauncher, FakeRunner]:
+    tmp_path.mkdir(parents=True, exist_ok=True)
     world = World(tmp_path, **kwargs)
     host, runner, launcher, _ = _host(world, tmp_path)
     for name in ("ipsw", "pkg", "laz.tar.gz"):
@@ -531,7 +541,10 @@ def test_golden_image_provisioning(
     joined = [" ".join(c) for c in world.remote]
     assert any("provision.sh toolchain" in j for j in joined)
     assert any("lazbuild" in j for j in joined)
-    assert joined[-1].endswith("provision.sh finish")
+    finish = next(i for i, j in enumerate(joined) if j.endswith("provision.sh finish"))
+    # after sealing, only the boundary check of a fresh clone runs in a guest
+    assert any("kern.hv_vmm_present" in j for j in joined[finish + 1 :])
+    assert not any("provision.sh" in j for j in joined[finish + 1 :])
     meta = json.loads(host.paths.golden_meta(name).read_text())
     assert meta["toolchain"]["developer_tools_kind"] == "command_line_tools"
     # reused on the next call
@@ -835,3 +848,48 @@ def test_provision_script_retries_until_clt_is_listed(repo_root: Path, tmp_path:
     )
     assert res.returncode != 0
     assert "after 2 attempts" in res.stderr and "No new software available" in res.stderr
+
+
+@pytest.mark.parametrize("finish_rc", [0, 255])
+def test_provisioning_vm_powers_itself_off(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path, finish_rc: int
+) -> None:
+    overrides = {"provision.sh finish": (finish_rc, "", "Connection closed by remote host")}
+    world, host, _, _ = _provision_setup(tmp_path, monkeypatch, repo_root, overrides=overrides)
+    tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
+    golden = vm.ensure_golden(host, _spec(), tc_lock, repo_root)
+    tmp_name = vm.PROVISION_PREFIX + golden.name.removeprefix(vm.GOLDEN_PREFIX)
+    # Never cut the power on the provisioning VM: unflushed writes would be lost.
+    assert not any(c[0] == "stop" and c[-1] == tmp_name for c in world.tart_calls)
+
+
+def test_provisioning_finish_failure_is_not_ignored(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+) -> None:
+    overrides = {"provision.sh finish": (1, "", "FAILED: something")}
+    world, host, _, _ = _provision_setup(tmp_path, monkeypatch, repo_root, overrides=overrides)
+    tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
+    with pytest.raises(CommandError):
+        vm.ensure_golden(host, _spec(), tc_lock, repo_root)
+    assert world.vms == {}
+
+
+def test_golden_image_is_boundary_checked_before_use(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+) -> None:
+    world, host, _, _ = _provision_setup(tmp_path, monkeypatch, repo_root)
+    tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
+    golden = vm.ensure_golden(host, _spec(), tc_lock, repo_root)
+    assert any(c[0] == "clone" and c[1] == golden.name for c in world.tart_calls)
+    assert list(world.vms) == [golden.name]
+
+    world2, host2, _, _ = _provision_setup(
+        tmp_path / "b",
+        monkeypatch,
+        repo_root,
+        overrides={"/usr/bin/sudo -n /usr/bin/true": (0, "", "")},
+    )
+    with pytest.raises(CartesError, match="no_passwordless_sudo"):
+        vm.ensure_golden(host2, _spec(), tc_lock, repo_root)
+    assert world2.vms == {}
+    assert not any(host2.paths.root.glob("golden/*.json"))
