@@ -35,13 +35,13 @@ REQUIRED_PATHS = (
     "libcalceph.dylib",
     "libcdcwcs.dylib",
     "libchealpix.dylib",
-    "libgetdss.dylib",
     "libplan404.dylib",
     "data/planet/xplanet",
     "skychart.app/Contents/Frameworks/libssl.3.dylib",
     "skychart.app/Contents/Frameworks/libcrypto.3.dylib",
 )
 FORBIDDEN_PREFIXES = ("data/quicksat",)
+FORBIDDEN_NAMES = {"libgetdss.dylib", "realsky"}
 
 REQUIRED_REPORT_CHECKS = {
     "candidate": (
@@ -106,7 +106,12 @@ def structural_checks(runner: Runner, root: Path, entries: list[Entry], arch: st
             f"missing: {', '.join(missing)}" if missing else f"{len(REQUIRED_PATHS)} present",
         )
     )
-    forbidden = sorted(p for p in paths if p.startswith(FORBIDDEN_PREFIXES))
+    forbidden = sorted(
+        p
+        for p in paths
+        if p.startswith(FORBIDDEN_PREFIXES)
+        or any(part.casefold() in FORBIDDEN_NAMES for part in Path(p).parts)
+    )
     checks.append(
         Check(
             "excluded_content_absent",

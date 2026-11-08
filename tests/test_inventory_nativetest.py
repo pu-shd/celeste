@@ -205,3 +205,32 @@ def test_native_report_requires_html_view_review(
         nativetest.import_report(
             report, repo_root, kind=kind, subject_sha256="a" * 64, arch="arm64"
         )
+
+
+@pytest.mark.parametrize(
+    "removed",
+    [
+        "libgetdss.dylib",
+        "nested/libgetdss.dylib",
+        "nested/LIBGETDSS.DYLIB",
+        "cat/RealSky/plates.dat",
+    ],
+)
+def test_removed_realsky_content_is_rejected(tmp_path: Path, removed: str) -> None:
+    dist = _dist(tmp_path)
+    path = dist / removed
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(MACHO if removed.lower().endswith(".dylib") else b"plate list")
+    checks = {
+        c.name: c
+        for c in nativetest.structural_checks(_tools(), dist, inventory.scan(dist), "arm64")
+    }
+    assert checks["excluded_content_absent"].result == "fail"
+    assert removed in checks["excluded_content_absent"].detail
+
+
+def test_candidate_requires_online_dss_without_cdrom_library(tmp_path: Path) -> None:
+    dist = _dist(tmp_path)
+    (dist / "libgetdss.dylib").unlink(missing_ok=True)
+    checks = nativetest.structural_checks(_tools(), dist, inventory.scan(dist), "arm64")
+    assert all(check.result == "pass" for check in checks)
