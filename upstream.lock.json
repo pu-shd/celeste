@@ -43,17 +43,17 @@
       "sha256": "5e7dc32963d0af2b2ad33a0b74abd922224f16dc15f97dcb8f43f450801ad13b",
       "arch": "arm64",
       "contents": "libcrypto.3.dylib, libssl.3.dylib (installed into skychart.app/Contents/Frameworks)",
-      "license": "Apache-2.0 (OpenSSL 3.x); exact version not yet identified",
-      "corresponding_source": "UNRESOLVED: identify the OpenSSL release used and pin its source archive"
+      "license": "Apache-2.0 (OpenSSL 3.4.0, 22 Oct 2024; built 2025-02-09)",
+      "corresponding_source": "openssl-3.4.0 release tarball per library/openssl/make_openssl_mac.txt (Apache-2.0 has no source obligation). The 3.4 line reached end of upstream support on 2026-10-22: replace with OpenSSL 3.5 LTS built from a pinned tarball (docs/licenses.md)."
     },
     {
       "source": "skychart",
       "path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
       "sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
       "arch": "arm64",
-      "contents": "xplanet, libjpeg.9.dylib, libpng16.16.dylib, libz.1.dylib, FreeMonoBold.ttf, rgb.txt, COPYING",
+      "contents": "xplanet svn-r224, libjpeg 9f, libpng 1.6.45, zlib 1.3.1 (MacPorts), FreeMonoBold.ttf, rgb.txt, COPYING",
       "license": "xplanet GPL-2.0-or-later; libjpeg IJG; libpng libpng-2.0; zlib Zlib; FreeMono GPL-3.0-with-font-exception",
-      "corresponding_source": "UNRESOLVED: GPL requires xplanet corresponding source; pin xplanet source archive and build recipe"
+      "corresponding_source": "xplanet SVN trunk r224 (https://svn.code.sf.net/p/xplanet/code/trunk) built per library/xplanet/README-xplanet-mac.txt; not yet pinned. Binary requires macOS 15. Plan: build from pinned r224 in the build VM (docs/licenses.md)."
     }
   ],
   "excluded_install_targets": [
@@ -66,27 +66,27 @@
     {
       "component": "SkyChart application and libraries",
       "status": "open",
-      "notes": "Review each skychart/library and skychart/component license file"
+      "notes": "docs/licenses.md: u_290.pas is GPL-3.0-or-later (skychart binary must be GPL-3.0-or-later); TurboPower IPro MPL-1.1, destructor.de XML parser (no-fee clause), getdss and plan404 (no license), mrecsort and enhedits (no grant) need rights holders; Synapse, Pascal Script, CALCEPH, libsql notices required."
     },
     {
       "component": "Base data installed by install_data and install_doc",
       "status": "open",
-      "notes": "Catalog, image, and documentation terms reviewed individually"
+      "notes": "docs/licenses.md: OpenNGC CC-BY-SA-4.0 attribution missing; textures, Milky Way, Rey/Tirion/Astronomy constellation figures have undocumented rights."
     },
     {
       "component": "Vendored OpenSSL dylibs",
       "status": "open",
-      "notes": "Identify version; Apache-2.0 notice required"
+      "notes": "OpenSSL 3.4.0 (Apache-2.0, notice required); 3.4 end of support 2026-10-22; rebuild 3.5 LTS from pinned source."
     },
     {
       "component": "Vendored xplanet and image libraries",
       "status": "open",
-      "notes": "GPL source obligation for xplanet"
+      "notes": "xplanet svn-r224 (GPL-2.0-or-later): pin r224 source or rebuild; requires macOS 15 as shipped. libjpeg 9f (IJG credit), libpng 1.6.45, zlib 1.3.1, FreeFont (GPL-3.0+ with font exception)."
     },
     {
       "component": "Free Pascal RTL and Lazarus LCL (statically linked)",
-      "status": "open",
-      "notes": "Modified LGPL with static linking exception; confirm notice requirements"
+      "status": "approved",
+      "notes": "Static-linking exception (rtl/COPYING.FPC, COPYING.modifiedLGPL.txt); unmodified copies, no source obligation. Lazarus components with other licenses (IPro, Pascal Script, SynEdit) are tracked under the application entry."
     },
     {
       "component": "quicksat nonfree data",
