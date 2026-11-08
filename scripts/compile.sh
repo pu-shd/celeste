@@ -36,6 +36,7 @@ case "${1:---container}" in
       .venv/bin/python -m tools.compliance.compile_report \
         --directory build/compile --output build/compile-summary.json
       ./scripts/html-vectors.sh
+      CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/vo-samp-vectors.sh
     } 2>&1 | tee build/compile.log
     ;;
   *) echo "FAILED: usage: $0 [--container|--local]" >&2; exit 2 ;;

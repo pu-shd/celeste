@@ -1,0 +1,12 @@
+ESA Gaia data-use permission
+
+Source: https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/
+
+The permission statement in that official documentation is:
+“The Gaia data are open and free to use, provided credit is given to ‘ESA/Gaia/DPAC’.”
+
+Credit: ESA/Gaia/DPAC. Gaia data are processed by the Gaia Data Processing
+and Analysis Consortium. This identifier records those data-use conditions;
+it does not relicense the data as application code. The source page also
+provides research-publication acknowledgement/citation guidance and the
+archive's liability and external-information disclaimers.

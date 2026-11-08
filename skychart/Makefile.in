@@ -89,3 +89,10 @@ native-html-check: cdc$(EXEEXT)
 	$(COMPILER) -Fu. -FE../build/html/native -FU../build/html/native ../tests/html/native_view.pas
 	../build/html/native/native_view ../tests/html/detail.html ../tests/html/expected.json ../build/html/native/native-report.json
 endif
+
+ifeq ($(OS_TARGET),darwin)
+.PHONY: vo-samp-check
+all: vo-samp-check
+vo-samp-check: cdc$(EXEEXT)
+	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/vo-samp-vectors.sh
+endif
