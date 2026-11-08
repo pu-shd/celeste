@@ -190,3 +190,18 @@ def test_report_with_failed_check(tmp_path: Path, repo_root: Path) -> None:
         nativetest.import_report(
             rep, repo_root, kind="candidate", subject_sha256="a" * 64, arch="arm64"
         )
+
+
+@pytest.mark.parametrize("kind", ["candidate", "final"])
+@pytest.mark.parametrize("missing", ["details.html", "dss.html_dialog"])
+def test_native_report_requires_html_view_review(
+    tmp_path: Path, repo_root: Path, kind: str, missing: str
+) -> None:
+    report = _report(tmp_path, kind, "a" * 64)
+    document = json.loads(report.read_text())
+    document["checks"] = [check for check in document["checks"] if check["name"] != missing]
+    report.write_text(json.dumps(document))
+    with pytest.raises(IntegrityError, match="missing"):
+        nativetest.import_report(
+            report, repo_root, kind=kind, subject_sha256="a" * 64, arch="arm64"
+        )

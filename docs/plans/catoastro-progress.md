@@ -13,11 +13,10 @@ ScanCode reporting and native AArch64 Linux compilation run in fork CI.
 The c9 VM build, automated native checks and c8/c9 manifest parity pass.
 The separate link-map remediation gate still detects the known Phase 1
 components; no license-clean or manual-tested release is claimed.
-Phase 1 is underway: T1.1's IPro memo and complete notice inventory are merged
-(PR #61). T1.2 is in source PR #5 and packaging PR #62. Original-parser vectors
-passed full fork CI before caller changes. The native renderer is undergoing
-VM/CI validation. The c10/c11 compile errors (Cocoa binding names/types and
-one chart-to-detail font setting) are addressed in the active branch.
+Phase 1: W1 is complete (T1.1 memo and T1.2 native HTML replacement).
+The c13 VM/native checks pass, all IPro units are gone from the exported maps,
+and full source CI is green. T2.1 VO/SAMP fixture work is next.
+Manual detail/DSS checks remain for the owner, as required.
 
 ## Task status
 
@@ -31,7 +30,7 @@ one chart-to-detail font setting) are addressed in the active branch.
 | [#7](https://github.com/pu-shd/cartes/issues/7) | Done | [Fork PR #4](https://github.com/pu-shd/catoastro/pull/4) merged; combined CI run 42506452388 all green; 54 local tests; c9 VM/native/parity pass; [packaging PR #59](https://github.com/pu-shd/cartes/pull/59). 221 unapproved findings remain frozen. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | Done | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3) merged; all three ELF64/AArch64 programs compiled in CI; c8 VM/native pass; packaging PR #60. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | Done | [IPro memo](../provenance/turbopower-ipro.md) and complete 97-file hash/notice inventory; O3 already directs replacement. T1.2 follows. |
-| [#10](https://github.com/pu-shd/cartes/issues/10) | In progress | [Fork PR #5](https://github.com/pu-shd/catoastro/pull/5), [packaging PR #62](https://github.com/pu-shd/cartes/pull/62); original-parser baseline CI 42508918203 passed before replacement. AppKit implementation/native control tests are under VM/CI validation; c10/c11 compile errors are addressed. |
+| [#10](https://github.com/pu-shd/cartes/issues/10) | Done | [Fork PR #5](https://github.com/pu-shd/catoastro/pull/5) merged; c13 VM/native, 37 content and 57 real AppKit checks pass; six maps parse with no IPro; full source CI 42511279265 green. [Packaging PR #62](https://github.com/pu-shd/cartes/pull/62); 263 tests; manual questions added. |
 | [#11](https://github.com/pu-shd/cartes/issues/11) | T2.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -209,3 +208,39 @@ setting. Both are addressed in the active source branch; build/CI validation
 continues in PR #5. Failed log:
 `/Users/bino/cartes-work/sign/4.3-5054-c10/arm64/logs/build.log`.
 No task acceptance or manual testing is claimed prematurely.
+
+## Native HTML candidate c12
+
+Candidate `9d85bb3d0f62747b97920516e99084b7f73648b3` passes the c12 VM build
+and automated native launch/crash checks. The build also runs 37 content
+vectors and 57 real AppKit control checks (five original href callbacks, one
+image attachment, selection/copy, scrolling, fonts and resize).
+`CATOASTRO_HTML_TEST` in the build log contains the explicit passing JSON.
+
+All six exported arm64 maps parse with zero errors, including the two new
+unshipped test programs. No map reports IPro. cdc.map has 780 objects / 71,972
+symbols (baseline 796 / 74,124). The full remediation gate still exits 1 on
+remaining XML/sort/edit/MySQL/SOFA units and getdss/plan404 libraries.
+
+- VM log: `/Users/bino/cartes-work/sign/4.3-5054-c12/arm64/logs/build.log`.
+- Native report: `/Users/bino/cartes-work/sign/4.3-5054-c12/arm64/reports/native-candidate.json`.
+- Map output: `work/catoastro-execution/linkmap-c12.json`.
+- All 263 packaging tests pass with zero skips; source CI run 42510473219 is
+  still being monitored before merge. Manual tests remain unrun.
+
+## W1 completion c13
+
+Fork main `5806d1739646a2939e3909d4eaca21a057a79bde` is tree-identical to c13-tested
+candidate `49fd85c669e510510c61ba73eedc4523545328e6`. Full fork CI 42511279265 passes;
+the downloaded ScanCode artifact has 1,132 files, zero errors and unchanged 221
+unapproved findings. All three Linux AArch64 binaries compile; original-parser
+vectors and 37 content checks pass. c13 repeats the passing VM build, 57 AppKit
+checks and native automated launch. All six maps parse without errors and no
+IPro is present; the remaining Phase 1 components still fail the full map gate.
+
+- Build log: `/Users/bino/cartes-work/sign/4.3-5054-c13/arm64/logs/build.log`.
+- Native report: `/Users/bino/cartes-work/sign/4.3-5054-c13/arm64/reports/native-candidate.json`.
+- Map output: `work/catoastro-execution/linkmap-c13.json`.
+
+Next: T2.1 VO/SAMP vectors, followed by the fcl-xml port. Public TAP sample
+retrieval succeeded; VizieR mirror availability is being investigated.
