@@ -15,7 +15,7 @@ The separate link-map remediation gate still detects the known Phase 1
 components; no license-clean or manual-tested release is claimed.
 Phase 1: W1 is complete (T1.1 memo and T1.2 native HTML replacement).
 The c13 VM/native checks pass, all IPro units are gone from the exported maps,
-and full source CI is green. T2.1 VO/SAMP baseline is complete. T2.2 XML parser replacement is complete: source PR #7 merged, c18 VM/native and full CI pass. T3.1 DSS CD-ROM removal is in source PR #8 and packaging PR #68; c24 VM validation and full CI are running.
+and full source CI is green. T2.1 VO/SAMP baseline is complete. T2.2 XML parser replacement is complete: source PR #7 merged, c18 VM/native and full CI pass. T3.1 DSS CD-ROM removal is complete: source PR #8 merged, c24 VM/native and full CI pass. W4 ephemeris work follows with recorded Horizons vectors.
 Manual detail/DSS checks remain for the owner, as required.
 
 ## Task status
@@ -33,7 +33,7 @@ Manual detail/DSS checks remain for the owner, as required.
 | [#10](https://github.com/pu-shd/cartes/issues/10) | Done | [Fork PR #5](https://github.com/pu-shd/catoastro/pull/5) merged; c13 VM/native, 37 content and 57 real AppKit checks pass; six maps parse with no IPro; full source CI 42511279265 green. [Packaging PR #62](https://github.com/pu-shd/cartes/pull/62); 263 tests; manual questions added. |
 | [#11](https://github.com/pu-shd/cartes/issues/11) | Done | [Fork PR #6](https://github.com/pu-shd/catoastro/pull/6); two recorded VOTables (16 columns/14 rows and 4 columns/1 row), five SAMP callbacks; current parser unchanged. 307 compiled assertions pass on macOS c15 and Linux ARM64; full fork CI 42515203898 green. Packaging PR #65. |
 | [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | Done | [Fork PR #7](https://github.com/pu-shd/catoastro/pull/7), [packaging PR #66](https://github.com/pu-shd/cartes/pull/66); FPC reader port, old directory removed. 58 local compliance tests pass; c18 VM/native, 307 original assertions, 23 XML checks and six HTTP download checks pass. Nine maps parse without XML/IPro. Full CI 42517465942 passes; source PR #7 merged. |
-| [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | In CI | [Fork PR #8](https://github.com/pu-shd/catoastro/pull/8), [packaging PR #68](https://github.com/pu-shd/cartes/pull/68); old library/extraction/UI removed, real DSS plain/gzip FITS harness added. 75 source and 268 packaging local tests pass. c24 VM/native and full CI pending. |
+| [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | Done | [Fork PR #8](https://github.com/pu-shd/catoastro/pull/8), [packaging PR #68](https://github.com/pu-shd/cartes/pull/68); old library/extraction/UI removed, real DSS plain/gzip FITS harness added. 75 source and 268 packaging local tests pass. c24 VM/native and full CI 42521400285 pass; source PR #8 merged. |
 | [#14](https://github.com/pu-shd/cartes/issues/14) | T3.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#15](https://github.com/pu-shd/cartes/issues/15) | T4.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#16](https://github.com/pu-shd/cartes/issues/16) | T4.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -318,3 +318,16 @@ c23 built successfully and passed all 20 real DSS form checks (HEAD/GET, raw/gzi
 75 source compliance tests and 268 packaging tests pass, zero skips; REUSE unresolved entries shrink to 2,232. The regenerated factual install lists have new contributor notices covering the list selection/arrangement, without granting rights over underlying data. Source `21203fe817542112e4f1487503b647ef7c31641e` is under c24 VM/full CI validation. The absence gate was not relaxed. T3.1 remains unaccepted until the final VM/native, map and CI checks pass.
 
 Earlier c21 exposed missing relative OpenSSL framework layout in the new harness; c22 exposed its one-request fixture versus the actual client HEAD-then-GET sequence. Both harness issues are fixed, and c23 demonstrated the complete 20-check download test. All remaining owner manual tests stay unrun.
+
+## W3 completion c24
+
+Fork main `2f605438a1c7502c9c68f728e80e25cba0ad7292` is tree-identical to tested source `21203fe817542112e4f1487503b647ef7c31641e`. Full fork CI 42521400285 passes. Downloaded artifacts confirm cdc/varobs/catgen ELF64/AArch64, the 20 DSS form checks and all existing VO/SAMP/XML checks. ScanCode: 1,081 files, zero errors, 192 exact unapproved findings; REUSE unresolved entries: 2,232.
+
+c24 VM build/native automation and all seven boundary checks pass; clones cleaned. Candidate has 1,251 files / 12 arm64 Mach-O files, no getdss library or RealSky directory. Ten maps parse without errors; cdc has 778 objects / 71,650 symbols. Only plan404 remains among forbidden dylib files; remaining sort/edit/MySQL/SOFA map findings still fail the full remediation gate. Manual checks stay unrun.
+
+- Build log: `/Users/bino/cartes-work/sign/4.3-5054-c24/arm64/logs/build.log`.
+- Native report: `/Users/bino/cartes-work/sign/4.3-5054-c24/arm64/reports/native-candidate.json`.
+- Map output: `work/catoastro-execution/linkmap-c24.json`.
+- Packaging PR #68 pins fork main; 268 local tests pass, zero skips.
+
+W4 preparation: 520 live-recorded Horizons numeric states across 26 epochs (1550–2650), heliocentric and geocentric ICRF/TDB, are stored with exact requests and hashes in the ignored execution workspace. A separate newly authored SPK data probe finds DE440 planetary differences below 0.000024 arcsec, but a lunar cross-version difference of 0.342 arcsec versus Horizons DE441. Default-data selection must preserve the 0.1-arcsec target; no planetary implementation or tolerance has changed yet.
