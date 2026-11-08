@@ -48,6 +48,7 @@ type
     ButtonDownloadSpk: TButton;
     ButtonReturn: TButton;
     ButtonEphDefault: TButton;
+    ButtonExtendedEph: TButton;
     ButtonEphAdd: TButton;
     ButtonEphDel: TButton;
     ButtonEphUp: TButton;
@@ -276,6 +277,7 @@ type
     procedure ButtonCancelClick(Sender: TObject);
     procedure ButtonDownloadSpkClick(Sender: TObject);
     procedure ButtonReturnClick(Sender: TObject);
+    procedure ButtonExtendedEphClick(Sender: TObject);
     procedure ButtonEphAddClick(Sender: TObject);
     procedure ButtonEphDefaultClick(Sender: TObject);
     procedure ButtonEphDelClick(Sender: TObject);
@@ -377,6 +379,8 @@ type
 
 implementation
 
+uses cu_primaryeph, cu_filehash;
+
 {$R *.lfm}
 
 procedure Tf_config_solsys.SetLang;
@@ -394,7 +398,7 @@ begin
   PlaParalaxe.Caption := rsPosition;
   PlaParalaxe.Items[0] := rsGeocentric;
   PlaParalaxe.Items[1] := rsTopoCentric;
-  GroupBox2.Caption := rsJPLEphemeris;
+  GroupBox2.Caption := rsJPLEphemeris + ' (DE441: 1550–2650)';
   ButtonEphAdd.Caption := rsAdd;
   ButtonEphDefault.Caption := rsDefault;
   ButtonEphDel.Caption := rsDelete;
@@ -850,6 +854,43 @@ begin
     exit;
   // remove focus from filenamedit to avoid focus bug
   {$ifndef darwin}MemoMPC.SetFocus;  {$endif}
+end;
+
+procedure Tf_config_solsys.ButtonExtendedEphClick(Sender: TObject);
+const Hashes: array[1..2] of string = (
+  '13757827f5db41b835a24bbd637488636ce79a8ca754062fed17844f7d5b618e',
+  '3abb17dae2d78dd34880377544aacb54892104a0d4462b322cb9f4454d4887f6');
+var I: integer;
+    Filename, Partial, Name: string;
+begin
+  ButtonExtendedEph.Enabled:=false;
+  try
+    if not ForceDirectories(de_folder1) then raise Exception.Create('Cannot create ephemeris folder');
+    for I:=1 to 2 do begin
+      Name:='de441_part-'+IntToStr(I)+'.bsp';
+      Filename:=IncludeTrailingPathDelimiter(de_folder1)+Name;
+      if FileExists(Filename) and (FileSHA256(Filename)=Hashes[I]) then continue;
+      Partial:=Filename+'.partial';
+      DownloadDialog1.URL:='https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/'+Name;
+      DownloadDialog1.SaveToFile:=Partial;
+      DownloadDialog1.HttpDirectDownload:=true;
+      DownloadDialog1.ConfirmDownload:=true;
+      try
+        if not DownloadDialog1.Execute then exit;
+        if FileSHA256(Partial)<>Hashes[I] then raise Exception.Create('DE441 download SHA-256 mismatch');
+        PrimaryClose;
+        if not RenameFile(Partial,Filename) then raise Exception.Create('Cannot install verified DE441 file');
+      finally
+        if FileExists(Partial) then DeleteFile(Partial);
+        DownloadDialog1.HttpDirectDownload:=false;
+      end;
+    end;
+    de_jdcheck:=MaxInt;
+    de_jdstart:=MaxInt;
+    de_jdend:=-MaxInt;
+  finally
+    ButtonExtendedEph.Enabled:=true;
+  end;
 end;
 
 procedure Tf_config_solsys.ButtonEphAddClick(Sender: TObject);
