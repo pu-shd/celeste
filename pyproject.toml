@@ -5,6 +5,7 @@ requires-python = ">=3.13,<3.14"
 dependencies = ["reuse[charset-normalizer]==6.3.0"]
 
 [dependency-groups]
+scan = ["scancode-toolkit==32.5.0", "extractcode-7z==16.5.210525", "extractcode-libarchive==3.5.1.210525", "typecode-libmagic==5.39.210223", "pluggy==1.6.0"]
 dev = ["pytest==9.2.0", "ruff==0.17.4", "mypy==2.4.1", "shellcheck-py==0.11.0.1"]
 
 [tool.uv]

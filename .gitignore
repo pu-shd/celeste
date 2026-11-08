@@ -112,3 +112,6 @@ CLAUDE.md
 
 # CI comparison input; never part of source
 .reuse/base-known-exceptions.json
+
+# CI differential policy input
+config/scancode-base-known-exceptions.json
