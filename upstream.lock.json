@@ -5,8 +5,8 @@
     {
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
-      "ref": "refs/heads/ws/T5.1-sort-spec",
-      "commit": "0a8d7f0f89768fb358bea0241a8500b39662418f",
+      "ref": "refs/heads/main",
+      "commit": "6724028bbe8baf68b6a68dc7a881b9d2802e3c47",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
