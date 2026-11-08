@@ -288,10 +288,10 @@ def _finish_build(
     work = ctx.work()
     cand = build.transfer_candidate(staged, work / "candidate" / build.DIST_DIR_NAME)
     plists = build.set_bundle_versions(cand, upstream.upstream_version)
+    build.seal_tree(cand)  # before the manifest, which records permissions
     entries = inventory.scan(cand)
     manifest = work / "candidate-manifest.json"
     inventory.write_manifest(cand, entries, manifest, {"kind": "candidate"})
-    build.seal_tree(cand)
     data = {
         "toolchain": tc.as_dict(),
         "lazarus_commit": tc_lock.lazarus_commit,
