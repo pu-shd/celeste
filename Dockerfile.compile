@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+FROM python:3.13.15-slim-bookworm@sha256:2325bb286ec344af3e5898cc224b5844e2707ac6e26b1632516fd3edc84a5e26
+ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 LC_ALL=C
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git build-essential binutils fp-compiler fp-units-base fp-units-fcl fp-units-net fp-units-gfx fp-units-misc \
+ && rm -rf /var/lib/apt/lists/*
+RUN test "$(uname -m)" = aarch64 && test "$(fpc -iTP)" = aarch64
+RUN useradd --create-home --uid 10001 builder \
+ && mkdir -p /toolchain-src /opt/fpc /opt/lazarus /work \
+ && chown builder:builder /toolchain-src /opt/fpc /opt/lazarus /work
+USER builder
+ENV HOME=/home/builder
+RUN ["git", "init", "--quiet", "/toolchain-src/fpc"]
+WORKDIR /toolchain-src/fpc
+RUN ["git", "remote", "add", "origin", "https://gitlab.com/freepascal.org/fpc/source.git"]
+RUN ["git", "fetch", "--depth", "1", "origin", "12e49a77d1c5b801fe8e4a2f77df27aa3dce848b"]
+RUN ["git", "checkout", "--detach", "12e49a77d1c5b801fe8e4a2f77df27aa3dce848b"]
+RUN ["make", "-j2", "all", "FPC=/usr/bin/fpc", "OPT=-O2"]
+RUN ["make", "install", "PREFIX=/opt/fpc", "FPC=/toolchain-src/fpc/compiler/ppca64", "OPT=-O2"]
+RUN ["ln", "-sf", "/opt/fpc/lib/fpc/3.2.3/ppca64", "/opt/fpc/bin/ppca64"]
+RUN ["/opt/fpc/bin/fpcmkcfg", "-d", "basepath=/opt/fpc/lib/fpc/3.2.3", "-o", "/home/builder/.fpc.cfg"]
+ENV PATH=/opt/fpc/bin:$PATH FPCDIR=/opt/fpc/lib/fpc/3.2.3
+RUN test "$(fpc -iV)" = 3.2.3 && test "$(fpc -iTP)" = aarch64
+RUN ["git", "init", "--quiet", "/opt/lazarus"]
+WORKDIR /opt/lazarus
+RUN ["git", "remote", "add", "origin", "https://gitlab.com/freepascal.org/lazarus/lazarus.git"]
+RUN ["git", "fetch", "--depth", "1", "origin", "62c14a4d18c81f222127d42ce9b89b922c63fcbf"]
+RUN ["git", "checkout", "--detach", "62c14a4d18c81f222127d42ce9b89b922c63fcbf"]
+RUN ["make", "-j2", "lazbuild", "lcl", "basecomponents", "bigidecomponents", "tools", "LCL_PLATFORM=nogui", "CPU_TARGET=aarch64", "FPC=/opt/fpc/bin/fpc"]
+WORKDIR /work
+COPY --chown=builder:builder requirements-dev.lock .
+RUN python -m venv /work/.venv \
+ && /work/.venv/bin/pip install --require-hashes --no-deps -r requirements-dev.lock
+COPY --chown=builder:builder . .
+RUN git init --quiet
+ENV CATOASTRO_COMPILE_CONTAINER=1
+CMD ["bash", "scripts/compile.sh", "--local"]
