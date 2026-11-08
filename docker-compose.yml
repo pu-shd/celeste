@@ -24,3 +24,11 @@ services:
     network_mode: none
     volumes:
       - ./build:/work/build
+  compiler:
+    build:
+      context: .
+      dockerfile: Dockerfile.compile
+    image: catoastro-linux-compiler:local
+    network_mode: none
+    volumes:
+      - ./build:/work/build
