@@ -44,7 +44,7 @@
       "arch": "arm64",
       "contents": "libcrypto.3.dylib, libssl.3.dylib (installed into skychart.app/Contents/Frameworks)",
       "license": "Apache-2.0 (OpenSSL 3.4.0, 22 Oct 2024; built 2025-02-09)",
-      "corresponding_source": "openssl-3.4.0 release tarball per library/openssl/make_openssl_mac.txt (Apache-2.0 has no source obligation). The 3.4 line reached end of upstream support on 2026-10-22: replace with OpenSSL 3.5 LTS built from a pinned tarball (docs/licenses.md)."
+      "corresponding_source": "UNRESOLVED: openssl-3.4.0 release tarball per library/openssl/make_openssl_mac.txt (Apache-2.0 has no source obligation). The 3.4 line reached end of upstream support on 2026-10-22: replace with OpenSSL 3.5 LTS built from a pinned tarball (docs/licenses.md)."
     },
     {
       "source": "skychart",
@@ -53,7 +53,7 @@
       "arch": "arm64",
       "contents": "xplanet svn-r224, libjpeg 9f, libpng 1.6.45, zlib 1.3.1 (MacPorts), FreeMonoBold.ttf, rgb.txt, COPYING",
       "license": "xplanet GPL-2.0-or-later; libjpeg IJG; libpng libpng-2.0; zlib Zlib; FreeMono GPL-3.0-with-font-exception",
-      "corresponding_source": "xplanet SVN trunk r224 (https://svn.code.sf.net/p/xplanet/code/trunk) built per library/xplanet/README-xplanet-mac.txt; not yet pinned. Binary requires macOS 15. Plan: build from pinned r224 in the build VM (docs/licenses.md)."
+      "corresponding_source": "UNRESOLVED: xplanet SVN trunk r224 (https://svn.code.sf.net/p/xplanet/code/trunk) built per library/xplanet/README-xplanet-mac.txt; not yet pinned. Binary requires macOS 15. Plan: build from pinned r224 in the build VM (docs/licenses.md)."
     }
   ],
   "excluded_install_targets": [
