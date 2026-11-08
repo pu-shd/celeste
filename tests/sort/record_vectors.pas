@@ -173,7 +173,7 @@ begin
 end;
 procedure RunCatgen(const Folder: string);
 var Child: TProcess; Log: TFileStream; Buffer: array[0..8191] of byte;
-    Count, I: integer; Deadline: QWord;
+    Count, I: integer; Deadline: QWord; Messages: TStringList;
 procedure Drain;
 begin
   while Child.Output.NumBytesAvailable>0 do begin
@@ -184,7 +184,7 @@ end;
 begin
   Child:=TProcess.Create(nil); Log:=TFileStream.Create(Folder+'/catgen.log',fmCreate);
   try
-    Child.Executable:=BinaryPath; Child.Parameters.Add('--project');Child.Parameters.Add(Folder+'/fixture.prj');
+    Child.Executable:=BinaryPath; Child.Parameters.Add('--project='+Folder+'/fixture.prj');
     Child.CurrentDirectory:=Folder; Child.Options:=[poUsePipes,poStderrToOutPut];
     for I:=1 to GetEnvironmentVariableCount do
       if Copy(GetEnvironmentString(I),1,5)<>'HOME=' then Child.Environment.Add(GetEnvironmentString(I));
@@ -193,7 +193,13 @@ begin
     while Child.Running and (GetTickCount64<Deadline) do begin Drain;Sleep(10);end;
     if Child.Running then begin fpKill(Child.ProcessID,9);Check(false,'catgen timeout');end;
     Child.WaitOnExit; Drain;
-    Check(Child.ExitStatus=0,'catgen exit status '+IntToStr(Child.ExitStatus));
+    Check(Child.ExitStatus=0,'catgen process status '+IntToStr(Child.ExitStatus));
+    Log.Free; Log:=nil;
+    Messages:=TStringList.Create;
+    try
+      Messages.LoadFromFile(Folder+'/catgen.log');
+      Writeln('CATGEN_LOG ',ExtractFileName(Folder),' ',Copy(Messages.Text,1,12000));
+    finally Messages.Free; end;
   finally Log.Free;Child.Free;end;
 end;
 procedure Capture(const Folder, Name: string; Fixture, RepeatRun: integer; Before: integer);
