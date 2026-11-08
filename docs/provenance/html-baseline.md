@@ -21,3 +21,7 @@ recorded href through the existing application callback.
 The standalone baseline comparison fails on any changed link, image, order
 or count, including missing results. A final green baseline run is required
 before changing the application callers. No existing release gate is relaxed.
+
+Corrected baseline CI run 42508918203 compiled all three applications and passed
+the exact original-parser comparison before caller integration. The downloaded
+ipro-observed.json equals expected.json exactly (five links, one image).

@@ -30,8 +30,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  u_help, u_translation, u_util, u_constant, pu_info, Clipbrd, UScaleDPI, LCLVersion, synacode, u_grappavar,
-  LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, LazUTF8, LazFileUtils, IpHtml, Ipfilebroker,
+  u_help, u_translation, u_util, u_constant, pu_info, Clipbrd, UScaleDPI, synacode, u_grappavar,
+  LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, LazUTF8, LazFileUtils, cu_htmlview,
   Dialogs, StdCtrls, ComCtrls, ExtCtrls, Menus, StdActns, ActnList, LResources,
   Buttons, LazHelpHTML_fix, types;
 
@@ -43,8 +43,7 @@ type
   Tf_detail = class(TForm)
     Button4: TButton;
     EditCopy: TAction;
-    IpHtmlDataProvider1: TIpHtmlDataProvider;
-    IpHtmlPanel1: TIpHtmlPanel;
+    HtmlView: TCatoHTMLView;
     Memo1: TMemo;
     PageControl1: TPageControl;
     SelectAll: TAction;
@@ -66,15 +65,13 @@ type
     procedure EditCopyExecute(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
-    procedure HTMLGetImageX(Sender: TIpHtmlNode; const URL: string;
-      var Picture: TPicture);
-    procedure IpHtmlPanel1HotClick(Sender: TObject);
+    procedure HTMLLink(Sender: TObject; const HRef: string);
     procedure SelectAllExecute(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure Timer1Timer(Sender: TObject);
   private
     { Private declarations }
-    LockText, CanRetry: boolean;
+    LockText: boolean;
     FCenter: Tstr1func;
     FNeighbor, FVarNeighbor: Tstr1func;
     FHTMLText: string;
@@ -109,10 +106,6 @@ var
   f_detail: Tf_detail;
 
 implementation
-
-{$if (lcl_major>=3)}
-uses IpHtmlNodes;
-{$endif}
 
 {$R *.lfm}
 
@@ -150,17 +143,13 @@ begin
     FVarNeighbor(source_chart);
 end;
 
-procedure Tf_detail.IpHtmlPanel1HotClick(Sender: TObject);
+procedure Tf_detail.HTMLLink(Sender: TObject; const HRef: string);
 var
-  NodeA: TIpHtmlNodeA;
   src: string;
   i: integer;
   url, sra, sde, dra, dde, n: string;
 begin
-  if IpHtmlPanel1.HotNode is TIpHtmlNodeA then
-  begin
-    NodeA := TIpHtmlNodeA(IpHtmlPanel1.HotNode);
-    src := NodeA.HRef;
+    src := HRef;
     if copy(src,1,7)='VarType' then
     begin
       ShowVarType(copy(src,8,99));
@@ -213,13 +202,12 @@ begin
     else
       url:=src;
     ExecuteFile(url);
-  end;
 end;
 
 
 procedure Tf_detail.EditCopyExecute(Sender: TObject);
 begin
-  IpHtmlPanel1.CopyToClipboard;
+  HtmlView.CopyToClipboard;
 end;
 
 procedure Tf_detail.FormKeyDown(Sender: TObject; var Key: word; Shift: TShiftState);
@@ -230,43 +218,20 @@ end;
 
 procedure Tf_detail.FormShow(Sender: TObject);
 begin
-  CanRetry:=true;
   FSameposition := False;
   FSetPos := 0;
   Button4.Visible:=GrappavarOpen;
 end;
 
-procedure Tf_detail.HTMLGetImageX(Sender: TIpHtmlNode; const URL: string;
-  var Picture: TPicture);
-var
-  urlutf8: UTF8String;
-begin
-  urlutf8 := SysToUTF8(URL);
-  if FileExistsUTF8(urlutf8) then
-  begin
-    if Picture = nil then
-      Picture := TPicture.Create;
-    try
-      Picture.LoadFromFile(urlutf8);
-      // disable transparency
-      Picture.Bitmap.TransparentMode := tmFixed;
-      Picture.Bitmap.TransparentColor := clNone;
-    except
-      Picture.Free;
-      Picture := nil;
-    end;
-  end;
-end;
-
 procedure Tf_detail.Timer1Timer(Sender: TObject);
 begin
   timer1.Enabled := False;
-  IpHtmlPanel1.VScrollPos := FSetPos;
+  HtmlView.VScrollPos := FSetPos;
 end;
 
 procedure Tf_detail.SelectAllExecute(Sender: TObject);
 begin
-  IpHtmlPanel1.SelectAll;
+  HtmlView.SelectAll;
 end;
 
 procedure Tf_detail.FormCreate(Sender: TObject);
@@ -289,67 +254,35 @@ end;
 
 procedure Tf_detail.SetHTMLText(const Value: string);
 var
-  sstream: TStringStream;
-  p: integer;
+  Stream: TStringStream;
+  Position: Integer;
 begin
-if LockText then exit;
-try
+  if LockText then Exit;
   LockText := True;
-  if FTextOnly then
-  begin
-    memo1.Clear;
-    memo1.Text := striphtml(Value);
-  end
-  else
-  begin
-    sstream := TStringStream.Create(Value);
-    try
-    p := IpHtmlPanel1.VScrollPos;  // save old position
-    IpHtmlPanel1.DefaultFontSize := FHtmlFontSize;  // HTML font is already sized for DPI
-    IpHtmlPanel1.SetHtmlFromStream(sstream);
-    sstream.Free;
-    if FSameposition then
-    begin
-      FSetPos := p;
-    end
+  try
+    if FTextOnly then
+      Memo1.Text := striphtml(Value)
     else begin
-      FSetPos := 1;
-    end;
-    CanRetry:=true;
-    Timer1.Enabled := True;
-    except
-      if CanRetry then begin
-        // uncorrectable error condition in IpHtmlPanel1, try to create a new one and retry.
-        IpHtmlPanel1 := TIpHtmlPanel.Create(self);
-        IpHtmlPanel1.Parent:=TabSheet2;
-        IpHtmlPanel1.Align := alClient;
-        IpHtmlPanel1.DataProvider := IpHtmlDataProvider1;
-        IpHtmlPanel1.FixedTypeface := 'Courier New';
-        IpHtmlPanel1.DefaultTypeFace := 'default';
-        IpHtmlPanel1.DefaultFontSize := 12;
-        IpHtmlPanel1.FlagErrors := False;
-        IpHtmlPanel1.PopupMenu := PopupMenu1;
-        IpHtmlPanel1.TabOrder := 1;
-        IpHtmlPanel1.OnHotClick := IpHtmlPanel1HotClick;
-        Canretry:=False;
-        LockText := False;
-        SetHTMLText(Value);
-      end
-      else begin
-        // fail again, set to text display
-        TextOnly:=true;
-        LockText := False;
-        SetHTMLText(Value);
-      end;
       try
-       sstream.Free;
+        Position := HtmlView.VScrollPos;
+        HtmlView.DefaultFontSize := FHtmlFontSize;
+        Stream := TStringStream.Create(Value);
+        try
+          HtmlView.SetHtmlFromStream(Stream);
+        finally
+          Stream.Free;
+        end;
+        if FSameposition then FSetPos := Position else FSetPos := 0;
+        Timer1.Enabled := True;
       except
+        // Retain the existing text-only fallback if native HTML import fails.
+        TextOnly := True;
+        Memo1.Text := striphtml(Value);
       end;
     end;
+  finally
+    LockText := False;
   end;
-finally
- LockText := False;
-end;
 end;
 
 procedure Tf_detail.ShowVarType(t:string);

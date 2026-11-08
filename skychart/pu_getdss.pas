@@ -31,7 +31,7 @@ interface
 
 uses
   u_help, u_translation, UScaleDPI, gzio,
-  dynlibs, u_constant, u_util, Math, LazUTF8, IpHtml,
+  dynlibs, u_constant, u_util, Math, LazUTF8, cu_htmlview,
   LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls, Buttons, LResources, downloaddialog, LazHelpHTML_fix;
 
@@ -74,7 +74,7 @@ type
 
   Tf_getdss = class(TForm)
     DownloadDialog1: TDownloadDialog;
-    Memo1: TIpHtmlPanel;
+    Memo1: TCatoHTMLView;
     ListBox1: TListBox;
     Label1: TLabel;
     BitBtn1: TBitBtn;

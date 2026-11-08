@@ -44,28 +44,16 @@ object f_detail: Tf_detail
       Caption = 'TabSheet2'
       ClientHeight = 421
       ClientWidth = 467
-      object IpHtmlPanel1: TIpHtmlPanel
+      object HtmlView: TCatoHTMLView
         Left = 0
         Height = 421
         Top = 0
         Width = 467
         Align = alClient
-        DataProvider = IpHtmlDataProvider1
-        FixedTypeface = 'Courier New'
-        DefaultTypeFace = 'default'
         DefaultFontSize = 12
-        FlagErrors = False
         PopupMenu = PopupMenu1
-        PrintSettings.MarginLeft = 0.5
-        PrintSettings.MarginTop = 0.5
-        PrintSettings.MarginRight = 0.5
-        PrintSettings.MarginBottom = 0.5
-        PrintSettings.Preview.Left = 480
-        PrintSettings.Preview.Top = 300
-        PrintSettings.Preview.Width = 1440
-        PrintSettings.Preview.Height = 900
         TabOrder = 0
-        OnHotClick = IpHtmlPanel1HotClick
+        OnLink = HTMLLink
       end
     end
   end
@@ -164,10 +152,5 @@ object f_detail: Tf_detail
     OnTimer = Timer1Timer
     Left = 207
     Top = 149
-  end
-  object IpHtmlDataProvider1: TIpHtmlDataProvider
-    OnGetImage = HTMLGetImageX
-    Left = 65
-    Top = 307
   end
 end

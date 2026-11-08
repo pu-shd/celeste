@@ -24,3 +24,7 @@ if observed != expected:
     raise SystemExit(f"FAILED: original IPro vector mismatch: {observed!r}")
 print(f"OK: original IPro vectors match: {len(observed['links'])} links, {len(observed['images'])} images")
 PYEOF
+
+fpc -Fuskychart -Fu/opt/lazarus/components/lazutils/lib/aarch64-linux \
+  -FEbuild/html -FUbuild/html tests/html/content_vectors.pas
+build/html/content_vectors
