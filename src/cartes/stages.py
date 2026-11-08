@@ -12,6 +12,7 @@ from cartes import (
     boundary,
     build,
     config,
+    executor,
     fetch,
     gatekeeper,
     gitcheck,
@@ -164,7 +165,8 @@ def build_stage(ctx: Context) -> dict[str, Any]:
     boundary.require_pass(checks)
     tc_lock = locks.load_toolchain(ctx.repo_root).for_arch(ctx.arch)
     upstream = locks.load_upstream(ctx.repo_root)
-    tc: Toolchain = detect(ctx.runner, ctx.arch)
+    ex = executor.BuildUserExecutor(bcfg.build_user, bcfg.build_root / "home")
+    tc: Toolchain = detect(ctx.runner, executor.LocalExecutor(Path.home()), ctx.arch)
     check_supported(tc, tc_lock)
     work = ctx.work()
     with ctx.store().open() as st:
@@ -175,8 +177,8 @@ def build_stage(ctx: Context) -> dict[str, Any]:
         paths = build.build_paths(bcfg.build_root, ctx.version, ctx.arch)
         lazdir = build.build_lazarus(
             ctx.runner,
-            bcfg.build_user,
-            paths,
+            ex,
+            paths.lazarus(tc_lock.lazarus_commit),
             tc_lock,
             st.output("prepared", "snapshot:lazarus"),
             tc,
@@ -184,7 +186,7 @@ def build_stage(ctx: Context) -> dict[str, Any]:
         )
         staged = build.build_skychart(
             ctx.runner,
-            bcfg.build_user,
+            ex,
             paths,
             upstream,
             tc_lock,

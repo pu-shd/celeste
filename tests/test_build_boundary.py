@@ -6,12 +6,13 @@ from typing import Any
 
 import pytest
 
-from cartes import boundary, build, locks
-from cartes.errors import CartesError, CommandError, IntegrityError
-from cartes.toolchain import Toolchain, check_supported
+from cartes import boundary, build, executor, locks
+from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
+from cartes.toolchain import Toolchain, check_supported, detect
 from tests.fakes import FakeRunner
 
 USER = "_cartesbuild"
+EX = executor.BuildUserExecutor(USER, Path("/b/home"))
 
 
 def _tc() -> Toolchain:
@@ -52,7 +53,7 @@ def test_every_build_command_runs_as_build_user(tmp_path: Path, repo_root: Path)
     up = locks.load_upstream(repo_root)
     build.build_skychart(
         r,
-        USER,
+        EX,
         paths,
         up,
         _tc_lock(repo_root),
@@ -82,7 +83,7 @@ def test_compiler_failure_propagates(tmp_path: Path, repo_root: Path) -> None:
     with pytest.raises(CommandError):
         build.build_skychart(
             r,
-            USER,
+            EX,
             paths,
             locks.load_upstream(repo_root),
             _tc_lock(repo_root),
@@ -97,10 +98,11 @@ def test_compiler_failure_propagates(tmp_path: Path, repo_root: Path) -> None:
 
 def test_build_without_app_fails(tmp_path: Path, repo_root: Path) -> None:
     paths = build.build_paths(tmp_path / "b", "4.3-5054-c1", "arm64")
+    no_app = FakeRunner().on("sudo").on("/bin/test", "-d", rc=1)
     with pytest.raises(CartesError, match="was not produced"):
         build.build_skychart(
-            FakeRunner().on("sudo"),
-            USER,
+            no_app,
+            EX,
             paths,
             locks.load_upstream(repo_root),
             _tc_lock(repo_root),
@@ -115,17 +117,60 @@ def test_lazarus_reused_only_for_same_inputs(tmp_path: Path, repo_root: Path) ->
     paths = build.build_paths(tmp_path / "b", "4.3-5054-c1", "arm64")
     lock = _tc_lock(repo_root)
     lazdir = paths.lazarus(lock.lazarus_commit)
-    lazdir.mkdir(parents=True)
-    (lazdir / ".cartes-built").write_text(f"{lock.lazarus_commit} {'f' * 64}\n")
-    r = FakeRunner()
-    assert (
-        build.build_lazarus(r, USER, paths, lock, tmp_path / "s", _tc(), tmp_path / "l") == lazdir
-    )
-    assert r.calls == []
+    marker = f"{lock.lazarus_commit} {'f' * 64}\n"
+    r = FakeRunner().on("sudo", fn=lambda a: (1, "", "unexpected")).on("/bin/cat", out=marker)
+    assert build.build_lazarus(r, EX, lazdir, lock, tmp_path / "s", _tc(), tmp_path / "l") == lazdir
+    assert len(r.calls) == 1 and r.calls[0][-1] == str(lazdir / ".cartes-built")
     other = Toolchain(**{**_tc().as_dict(), "fpc_sha256": "e" * 64})
-    r2 = FakeRunner().on("sudo")
-    build.build_lazarus(r2, USER, paths, lock, tmp_path / "s", other, tmp_path / "l")
+    r2 = FakeRunner().on("sudo").on("/bin/cat", out=marker)
+    build.build_lazarus(r2, EX, lazdir, lock, tmp_path / "s", other, tmp_path / "l")
     assert r2.called("lazbuild")
+    assert all(c[:5] == ["sudo", "-n", "-u", USER, "-H"] for c in r2.calls)
+    missing = FakeRunner().on("sudo").on("/bin/cat", rc=1, err="No such file")
+    build.build_lazarus(missing, EX, lazdir, lock, tmp_path / "s", _tc(), tmp_path / "l")
+    assert missing.called("lazbuild")
+
+
+def _detect_runner(devdir_units: bool = True, cpu: str = "aarch64") -> FakeRunner:
+    fpc = "/opt/homebrew/Cellar/fpc/3.2.2/bin/fpc"
+    return (
+        FakeRunner()
+        .on("/usr/bin/env", fn=lambda a: (1, "", f"unexpected {a}"))
+        .on("sw_vers", out="27.2\n")
+        .on("xcodebuild", out="Xcode 27.2\nBuild version 27C1\n")
+        .on("--show-sdk-version", out="27.2\n")
+        .on("--show-sdk-path", out="/sdk\n")
+        .on("/usr/bin/which", "fpc", out="/opt/homebrew/bin/fpc\n")
+        .on("/bin/realpath", out=fpc + "\n")
+        .on(fpc, "-iV", out="3.2.2\n")
+        .on(fpc, "-Paarch64", "-iTP", out=cpu + "\n")
+        .on("/bin/test", "-d", rc=0 if devdir_units else 1)
+        .on("/usr/bin/shasum", out=f"{'a' * 64}  {fpc}\n")
+    )
+
+
+def test_detect_runs_every_probe_through_the_executor() -> None:
+    r = _detect_runner()
+    tc = detect(r, executor.LocalExecutor(Path("/Users/op")), "arm64")
+    assert (tc.macos, tc.xcode, tc.fpc, tc.fpc_sha256) == ("27.2", "27.2", "3.2.2", "a" * 64)
+    assert tc.fpcdir == "/opt/homebrew/Cellar/fpc/3.2.2/lib/fpc/3.2.2"
+    assert r.calls and all(c[:2] == ["/usr/bin/env", "-i"] for c in r.calls)
+    assert all("GH_TOKEN" not in " ".join(c) for c in r.calls)
+
+
+@pytest.mark.parametrize(
+    "kwargs,message",
+    [({"devdir_units": False}, "units for aarch64-darwin"), ({"cpu": "x86_64"}, "cannot target")],
+)
+def test_detect_rejects_incomplete_fpc(kwargs: dict[str, Any], message: str) -> None:
+    with pytest.raises(ConfigError, match=message):
+        detect(_detect_runner(**kwargs), executor.LocalExecutor(Path("/h")), "arm64")
+
+
+def test_sha256_helper_rejects_unparsed_output() -> None:
+    r = FakeRunner().on("/usr/bin/shasum", out="garbage")
+    with pytest.raises(IntegrityError, match="cannot parse shasum"):
+        executor.sha256(r, executor.LocalExecutor(Path("/h")), Path("/x"))
 
 
 def test_candidate_transfer_and_versions(tmp_path: Path) -> None:

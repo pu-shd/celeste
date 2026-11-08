@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from cartes.errors import ConfigError, IntegrityError
-from cartes.fsutil import sha256_file
+from cartes.executor import Executor, is_dir, realpath, sha256
 from cartes.locks import ToolchainArch, version_matches
 from cartes.runner import Runner
 
@@ -31,29 +31,34 @@ class Toolchain:
         return asdict(self)
 
 
-def detect(runner: Runner, arch: str, fpc_path: Path | None = None) -> Toolchain:
+def detect(runner: Runner, ex: Executor, arch: str, fpc_path: Path | None = None) -> Toolchain:
+    """Inspect the toolchain inside the build environment that ex executes in."""
     env = {"PATH": TOOL_PATH, "LC_ALL": "C"}
-    macos = runner.run(["sw_vers", "-productVersion"], env=env).stdout.strip()
-    xcode_out = runner.run(["xcodebuild", "-version"], env=env).stdout
+
+    def out(argv: list[str]) -> str:
+        return runner.run(ex.command(argv, env)).stdout
+
+    macos = out(["sw_vers", "-productVersion"]).strip()
+    xcode_out = out(["xcodebuild", "-version"])
     match = re.search(r"^Xcode ([0-9.]+)", xcode_out, re.MULTILINE)
     if not match:
         raise ConfigError(f"cannot parse xcodebuild -version output: {xcode_out!r}")
     xcode = match.group(1)
-    sdk = runner.run(["xcrun", "--sdk", "macosx", "--show-sdk-version"], env=env).stdout.strip()
-    sdk_path = runner.run(["xcrun", "--sdk", "macosx", "--show-sdk-path"], env=env).stdout.strip()
+    sdk = out(["xcrun", "--sdk", "macosx", "--show-sdk-version"]).strip()
+    sdk_path = out(["xcrun", "--sdk", "macosx", "--show-sdk-path"]).strip()
     if fpc_path is None:
-        which = runner.run(["/usr/bin/which", "fpc"], env=env).stdout.strip()
+        which = out(["/usr/bin/which", "fpc"]).strip()
         if not which:
             raise ConfigError("fpc not found on the toolchain PATH")
         fpc_path = Path(which)
-    real_fpc = fpc_path.resolve()
-    fpc_version = runner.run([str(real_fpc), "-iV"], env=env).stdout.strip()
-    cpu = runner.run([str(real_fpc), f"-P{FPC_CPU[arch]}", "-iTP"], env=env).stdout.strip()
+    real_fpc = realpath(runner, ex, fpc_path)
+    fpc_version = out([str(real_fpc), "-iV"]).strip()
+    cpu = out([str(real_fpc), f"-P{FPC_CPU[arch]}", "-iTP"]).strip()
     if cpu != FPC_CPU[arch]:
         raise ConfigError(f"fpc cannot target {FPC_CPU[arch]} (reported {cpu!r})")
     # Homebrew and the official installer keep units in <prefix>/lib/fpc/<version>.
     fpcdir = real_fpc.parent.parent / "lib" / "fpc" / fpc_version
-    if not (fpcdir / "units" / f"{FPC_CPU[arch]}-darwin").is_dir():
+    if not is_dir(runner, ex, fpcdir / "units" / f"{FPC_CPU[arch]}-darwin"):
         raise ConfigError(f"FPC units for {FPC_CPU[arch]}-darwin not found under {fpcdir}")
     return Toolchain(
         arch=arch,
@@ -63,7 +68,7 @@ def detect(runner: Runner, arch: str, fpc_path: Path | None = None) -> Toolchain
         sdk_path=sdk_path,
         fpc=fpc_version,
         fpc_path=str(real_fpc),
-        fpc_sha256=sha256_file(real_fpc),
+        fpc_sha256=sha256(runner, ex, real_fpc),
         fpcdir=str(fpcdir),
     )
 

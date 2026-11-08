@@ -1,9 +1,10 @@
-"""Native build as the unprivileged build account, and candidate transfer.
+"""Native build in an isolated build environment, and candidate transfer.
 
 The operator process only orchestrates: every command that executes upstream or Lazarus
-build code runs through boundary.as_build_user. After the build, the operator copies the
-staged distribution into the operator-owned signing workspace; all later stages work on
-that copy and never invoke upstream build code.
+build code runs through an Executor (cartes.executor), which is either the unprivileged
+build account or a disposable virtual machine (cartes.vm). After the build, the staged
+distribution is copied into the operator-owned signing workspace; all later stages work
+on that copy and never invoke upstream build code.
 """
 
 from __future__ import annotations
@@ -13,8 +14,8 @@ import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
-from cartes.boundary import as_build_user
 from cartes.errors import CartesError, IntegrityError
+from cartes.executor import Executor, is_dir, read_text
 from cartes.locks import ToolchainArch, UpstreamLock
 from cartes.runner import Runner
 from cartes.toolchain import FPC_CPU, Toolchain
@@ -27,9 +28,11 @@ INSTALL_TARGETS = ("install", "install_data", "install_doc")
 
 @dataclass(frozen=True)
 class BuildPaths:
-    root: Path  # CARTES_BUILD_ROOT/<version>/<arch>, owned by the build user
-    home: Path  # HOME for the build user during builds
-    toolchain_root: Path  # CARTES_BUILD_ROOT/toolchain
+    """Paths inside the build environment (the build account's or the VM's filesystem)."""
+
+    root: Path  # <build root>/<version>/<arch>
+    home: Path  # HOME for build commands
+    toolchain_root: Path  # <build root>/toolchain
 
     @property
     def src(self) -> Path:
@@ -47,33 +50,29 @@ def build_paths(build_root: Path, version: str, arch: str) -> BuildPaths:
     return BuildPaths(build_root / version / arch, build_root / "home", build_root / "toolchain")
 
 
-def _as(
-    user: str, paths: BuildPaths, argv: list[str], extra: dict[str, str] | None = None
-) -> list[str]:
-    return as_build_user(user, paths.home, argv, extra)
+def lazarus_marker(lock: ToolchainArch, tc: Toolchain) -> str:
+    return f"{lock.lazarus_commit} {tc.fpc_sha256}"
 
 
 def build_lazarus(
     runner: Runner,
-    user: str,
-    paths: BuildPaths,
+    ex: Executor,
+    lazdir: Path,
     lock: ToolchainArch,
     lazarus_snapshot: Path,
     tc: Toolchain,
     log: Path,
 ) -> Path:
-    """Extract the pinned Lazarus snapshot and build lazbuild + LCL (cocoa) once per commit."""
-    lazdir = paths.lazarus(lock.lazarus_commit)
+    """Extract the pinned Lazarus snapshot and build lazbuild + LCL (cocoa) once per input."""
     marker = lazdir / ".cartes-built"
-    if marker.is_file() and marker.read_text().strip() == f"{lock.lazarus_commit} {tc.fpc_sha256}":
+    found = read_text(runner, ex, marker)
+    if found is not None and found.strip() == lazarus_marker(lock, tc):
         return lazdir
     cpu = FPC_CPU[lock.arch]
-    runner.run(_as(user, paths, ["/bin/rm", "-rf", str(lazdir)]))
-    runner.run(_as(user, paths, ["/bin/mkdir", "-p", str(lazdir)]))
+    runner.run(ex.command(["/bin/rm", "-rf", str(lazdir)]))
+    runner.run(ex.command(["/bin/mkdir", "-p", str(lazdir)]))
     runner.run(
-        _as(
-            user,
-            paths,
+        ex.command(
             [
                 "/usr/bin/tar",
                 "-xzf",
@@ -82,13 +81,11 @@ def build_lazarus(
                 "1",
                 "-C",
                 str(lazdir),
-            ],
+            ]
         )
     )
     runner.run(
-        _as(
-            user,
-            paths,
+        ex.command(
             [
                 "/usr/bin/make",
                 "-C",
@@ -103,17 +100,15 @@ def build_lazarus(
         stdout_path=log,
     )
     runner.run(
-        _as(
-            user,
-            paths,
+        ex.command(
             [
                 "/bin/sh",
                 "-c",
                 'printf "%s\\n" "$1" > "$2"',
                 "sh",
-                f"{lock.lazarus_commit} {tc.fpc_sha256}",
+                lazarus_marker(lock, tc),
                 str(marker),
-            ],
+            ]
         )
     )
     return lazdir
@@ -121,7 +116,7 @@ def build_lazarus(
 
 def build_skychart(
     runner: Runner,
-    user: str,
+    ex: Executor,
     paths: BuildPaths,
     lock: UpstreamLock,
     tc_lock: ToolchainArch,
@@ -137,12 +132,10 @@ def build_skychart(
         "CPU_TARGET": cpu,
         "MACOSX_DEPLOYMENT_TARGET": tc_lock.min_macos,
     }
-    runner.run(_as(user, paths, ["/bin/rm", "-rf", str(paths.root)]))
-    runner.run(_as(user, paths, ["/bin/mkdir", "-p", str(paths.src), str(paths.prefix.parent)]))
+    runner.run(ex.command(["/bin/rm", "-rf", str(paths.root)]))
+    runner.run(ex.command(["/bin/mkdir", "-p", str(paths.src), str(paths.prefix.parent)]))
     runner.run(
-        _as(
-            user,
-            paths,
+        ex.command(
             [
                 "/usr/bin/tar",
                 "-xf",
@@ -151,7 +144,7 @@ def build_skychart(
                 "1",
                 "-C",
                 str(paths.src),
-            ],
+            ]
         )
     )
     fpcbin = str(Path(tc.fpc_path).parent)
@@ -179,15 +172,13 @@ def build_skychart(
         # macOS /usr/bin/env has no -C; a fixed sh snippet changes directory, with every
         # value passed as a positional argument rather than interpolated into the script.
         runner.run(
-            _as(
-                user,
-                paths,
+            ex.command(
                 ["/bin/sh", "-c", 'cd "$1" && shift && exec "$@"', "sh", str(paths.src), *argv],
                 step_env,
             ),
             stdout_path=log,
         )
-    if not (paths.prefix / "skychart.app").is_dir():
+    if not is_dir(runner, ex, paths.prefix / "skychart.app"):
         raise CartesError(f"build finished but {paths.prefix}/skychart.app was not produced")
     return paths.prefix
 
