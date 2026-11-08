@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 unit u_orbits;
 {
 Copyright (C) 2016 Patrick Chevalley

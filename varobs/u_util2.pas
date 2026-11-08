@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 unit u_util2;
 {
 Copyright (C) 2002 Patrick Chevalley

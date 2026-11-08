@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-LGPL-2.0-or-later-with-linking-exception
 {
  **********************************************************************
   This file is part of the Free Pascal run time library.

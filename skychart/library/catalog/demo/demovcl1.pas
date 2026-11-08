@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 unit demovcl1;
 {  Demo to illustrate the use of the catalog library
    VCL Version.

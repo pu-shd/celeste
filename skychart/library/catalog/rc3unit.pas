@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 unit rc3unit;
 {
 Copyright (C) 2000 Patrick Chevalley

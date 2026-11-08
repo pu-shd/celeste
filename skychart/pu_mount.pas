@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 unit pu_mount;
 
 {$MODE objfpc}{$H+}

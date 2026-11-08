@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 program astrolabe_static;
 {
 Copyright (C) 2006 Patrick Chevalley

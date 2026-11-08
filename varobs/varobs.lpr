@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 program varobs;
 {
 Copyright (C) 2008 Patrick Chevalley
