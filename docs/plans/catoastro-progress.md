@@ -7,12 +7,13 @@ publication remain out of scope.
 
 ## Current work
 
-T0.2 fork-main build and full manifest comparison passed at `4.3-5054-c4`.
-T0.3 pins the validated main commit in PR #54; private source CI is green.
-T0.4 implements map generation/export and a separate fail-closed structural
-check. T0.5–T0.7 follow on the source foundation. No build blocker is recorded.
-The guest-only identity check is required and authorized; the host Keychain
-stays out of scope.
+Phase 0 is complete. The fork contains the complete upstream history and the
+validated packaging patches; packaging tracks fork main. REUSE, complete
+ScanCode reporting and native AArch64 Linux compilation run in fork CI.
+The c9 VM build, automated native checks and c8/c9 manifest parity pass.
+The separate link-map remediation gate still detects the known Phase 1
+components; no license-clean or manual-tested release is claimed.
+Next: Phase 1 in dependency order, starting with the IPro memo and replacement.
 
 ## Task status
 
@@ -23,7 +24,7 @@ stays out of scope.
 | [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Done | [PR #54](https://github.com/pu-shd/cartes/pull/54) merged; c4 VM/native/parity and 227 local tests passed; private-source CI green. |
 | [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Done | [PR #55](https://github.com/pu-shd/cartes/pull/55) merged; c5 VM/native pass; four arm64 maps parsed with no errors; all expected blockers detected. |
 | [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Done | [Fork PR #2](https://github.com/pu-shd/catoastro/pull/2), [packaging PR #57](https://github.com/pu-shd/cartes/pull/57) merged; c6 VM/native and both CI suites pass. Frozen unresolved rights are not release-approved. |
-| [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | In progress | Real native ARM64 ScanCode baseline: 1,130 files, zero tool errors; 221 conservative review findings frozen by source hash/expression. 47 local tests pass. Source CI integration is under review. |
+| [#7](https://github.com/pu-shd/cartes/issues/7) | Done | [Fork PR #4](https://github.com/pu-shd/catoastro/pull/4) merged; combined CI run 42506452388 all green; 54 local tests; c9 VM/native/parity pass; [packaging PR #59](https://github.com/pu-shd/cartes/pull/59). 221 unapproved findings remain frozen. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | Done | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3) merged; all three ELF64/AArch64 programs compiled in CI; c8 VM/native pass; packaging PR #60. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | T1.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#10](https://github.com/pu-shd/cartes/issues/10) | T1.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -161,3 +162,29 @@ with cdc, varobs and catgen ELF64/AArch64 evidence. c8 VM build and native
 automated checks passed. All four maps parse without errors; known remediation
 findings remain unchanged. VM log: `/Users/bino/cartes-work/sign/4.3-5054-c8/arm64/logs/build.log`;
 report: `/Users/bino/cartes-work/sign/4.3-5054-c8/arm64/reports/native-candidate.json`.
+
+## Combined foundation c9
+
+Candidate `9d2216f84e999bd9490b97fcf97eae1108d74879` includes both the scan and
+Linux compile foundations. c9 fetch/build/automated native checks pass; all seven
+guest boundary checks pass and the clone was cleaned. Four arm64 maps parse
+without errors and retain all known remediation findings. c8/c9 full parity
+passes: 1,306 path/kind/mode entries, 1,245 exact non-Mach-O files, 13 arm64
+Mach-O files with exact linked libraries.
+
+- VM log: `/Users/bino/cartes-work/sign/4.3-5054-c9/arm64/logs/build.log`.
+- Automated report: `/Users/bino/cartes-work/sign/4.3-5054-c9/arm64/reports/native-candidate.json`.
+- Gate output: `work/catoastro-execution/linkmap-c9.json` (expected exit 1).
+- Parity: `work/catoastro-execution/foundation-c8-c9-parity.json`.
+- First complete ScanCode CI run 42505501128 passed; downloaded raw report and
+  summary agree on 1,130 files, zero errors, 221 exact unapproved review findings.
+- Combined local suite: 54 tests, zero skips. Combined CI run 42506452388 is
+  still running; T0.6 is not merged or closed yet.
+
+## Phase 0 completion
+
+Fork main `a8f01adb8fb8461075385887675ff863d9fdb95e` is tree-identical to c9-tested candidate
+`9d2216f84e999bd9490b97fcf97eae1108d74879`. Combined fork CI run 42506452388 passes
+REUSE/compliance, both lockfiles, all three Linux AArch64 compiles and the
+complete ScanCode gate. The downloaded scanner artifact confirms 1,130 files,
+zero errors and exactly 221 unapproved review findings. No prior gate was relaxed.
