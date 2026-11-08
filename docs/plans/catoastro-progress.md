@@ -22,9 +22,9 @@ stays out of scope.
 | [#3](https://github.com/pu-shd/cartes/issues/3) | T0.2 | Done | [Fork PR #1](https://github.com/pu-shd/catoastro/pull/1) merged; main `4cbe8f559a9e2c12e82b40fa0892ee029be05c7c`; c4 VM build/native automated and full c2/c4 parity pass. [Provenance](../provenance/upstream-import.md). |
 | [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Done | [PR #54](https://github.com/pu-shd/cartes/pull/54) merged; c4 VM/native/parity and 227 local tests passed; private-source CI green. |
 | [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Done | [PR #55](https://github.com/pu-shd/cartes/pull/55) merged; c5 VM/native pass; four arm64 maps parsed with no errors; all expected blockers detected. |
-| [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Source acceptance passed; packaging integration pending | [Fork PR #2](https://github.com/pu-shd/catoastro/pull/2); Source PR #2 merged, CI green; c6 VM/native and four-map parsing pass; 11 local/Docker tests pass; 202 Pascal changes are SPDX-only; 2,297 frozen exceptions remain explicit, not release-approved. |
-| [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#8](https://github.com/pu-shd/cartes/issues/8) | T0.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Done | [Fork PR #2](https://github.com/pu-shd/catoastro/pull/2), [packaging PR #57](https://github.com/pu-shd/cartes/pull/57) merged; c6 VM/native and both CI suites pass. Frozen unresolved rights are not release-approved. |
+| [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | In progress | Real native ARM64 ScanCode baseline: 1,130 files, zero tool errors; 221 conservative review findings frozen by source hash/expression. 29 policy tests pass. CI integration pending. |
+| [#8](https://github.com/pu-shd/cartes/issues/8) | T0.7 | In CI | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3); 18 local tests pass; initial Lazarus parallel-target race fixed; real Linux AArch64 compile rerunning. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | T1.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#10](https://github.com/pu-shd/cartes/issues/10) | T1.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#11](https://github.com/pu-shd/cartes/issues/11) | T2.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -133,3 +133,22 @@ Fork CI: https://github.com/pu-shd/catoastro/actions/runs/42498665924. Packaging
 https://github.com/pu-shd/cartes/actions/runs/42498823849. Known exceptions remain
 unapproved and frozen; no license-clean release is claimed. T0.6 scanner work is
 underway in `work/catoastro-execution/source-T0.6`.
+
+## Foundation continuation
+
+T0.5 is merged. T0.6 scanned the complete skychart/varobs input tree (1,130 files,
+33.17 MB) with ScanCode 32.5.0 natively on Linux ARM64; zero tool errors, 266.76s.
+The initial classifier has 221 review findings, including explicit-license false
+positives (HEALPix headers contain the or-later sentence; CALCEPH headers explicitly
+offer CeCILL v2.1). These remain conservative pinned findings, never a license-clean
+claim. The policy binds every result to the exact source hash and full input list.
+Raw local report: `work/catoastro-execution/source-T0.6/build/scancode-baseline.json`.
+
+T0.7's first CI run failed due to concurrent top-level Lazarus targets building
+fpdebug before LazUtils Maps. The fix serializes dependent targets and preserves
+Docker image-build logs. CI run 42502596245 is being monitored; no gate was removed.
+
+Local Docker capacity is constrained by unrelated running containers. Cleanup was
+limited to this task's scanner image/cache records. Scanner cache/temp output now
+uses the project's ignored build directory; unrelated containers, data and VMs were
+left untouched. No host signing credentials or owner release stages were used.
