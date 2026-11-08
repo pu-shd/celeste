@@ -5,8 +5,8 @@
     {
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
-      "ref": "refs/heads/main",
-      "commit": "4cbe8f559a9e2c12e82b40fa0892ee029be05c7c",
+      "ref": "refs/heads/ws/T0.5-reuse-foundation",
+      "commit": "bb76f522da6373aa1bd2ffa058d7c35cf1a1a227",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",

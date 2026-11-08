@@ -21,8 +21,8 @@ stays out of scope.
 | [#2](https://github.com/pu-shd/cartes/issues/2) | T0.1 | Done | [Owner decisions](catoastro-decisions.md); private empty fork confirmed; baseline: 201 tests, zero skips, all local checks pass. Name clearance deferred by owner. |
 | [#3](https://github.com/pu-shd/cartes/issues/3) | T0.2 | Done | [Fork PR #1](https://github.com/pu-shd/catoastro/pull/1) merged; main `4cbe8f559a9e2c12e82b40fa0892ee029be05c7c`; c4 VM build/native automated and full c2/c4 parity pass. [Provenance](../provenance/upstream-import.md). |
 | [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Done | [PR #54](https://github.com/pu-shd/cartes/pull/54) merged; c4 VM/native/parity and 227 local tests passed; private-source CI green. |
-| [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Acceptance passed; integration pending | [PR #55](https://github.com/pu-shd/cartes/pull/55); c5 VM/native passed; four arm64 maps parsed without errors; gate fails on all expected forbidden components. [Evidence](../provenance/linkmap-gate.md). |
-| [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | In progress | Baseline REUSE report recorded; SPDX/license metadata and immutable known-exception policy tests underway in fork worktree. |
+| [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Done | [PR #55](https://github.com/pu-shd/cartes/pull/55) merged; c5 VM/native pass; four arm64 maps parsed with no errors; all expected blockers detected. |
+| [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Source PR and VM validation | [Fork PR #2](https://github.com/pu-shd/catoastro/pull/2); 11 local/Docker tests pass; 202 Pascal changes are SPDX-only; 2,297 immutable unresolved exceptions remain explicit, not release-approved. |
 | [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | T0.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | T1.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
