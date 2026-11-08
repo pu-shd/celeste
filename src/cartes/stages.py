@@ -227,7 +227,15 @@ def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
             },
         }
         return _finish_build(
-            ctx, st, upstream, tc_lock, result.toolchain, result.staged, boundary_info, log
+            ctx,
+            st,
+            upstream,
+            tc_lock,
+            result.toolchain,
+            result.staged,
+            boundary_info,
+            log,
+            extra_outputs={"link_map_archive": result.archive},
         )
 
 
@@ -284,6 +292,7 @@ def _finish_build(
     staged: Path,
     boundary_info: dict[str, Any],
     log: Path,
+    extra_outputs: dict[str, Path] | None = None,
 ) -> dict[str, Any]:
     work = ctx.work()
     cand = build.transfer_candidate(staged, work / "candidate" / build.DIST_DIR_NAME)
@@ -303,7 +312,7 @@ def _finish_build(
         },
         "candidate_dir": str(cand),
     }
-    st.complete("built", {"manifest": manifest, "build_log": log}, data)
+    st.complete("built", {"manifest": manifest, "build_log": log, **(extra_outputs or {})}, data)
     return data
 
 

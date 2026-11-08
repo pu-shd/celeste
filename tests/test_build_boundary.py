@@ -78,7 +78,7 @@ def test_every_build_command_runs_as_build_user(tmp_path: Path, repo_root: Path)
     assert all("/usr/bin/env" in c and "-i" in c for c in r.calls)
     joined = [" ".join(c) for c in r.calls]
     assert not any("install_nonfree" in j for j in joined)
-    assert any("fpcopts=-CX -XX -Xs -Cs8388608" in j for j in joined)
+    assert any("fpcopts=-CX -XX -Xs -Cs8388608 -Xm" in j for j in joined)
     for env_line in joined:
         assert "CARTES_SIGN" not in env_line and "GH_TOKEN" not in env_line
 
@@ -399,3 +399,12 @@ def test_transfer_replaces_a_sealed_candidate(tmp_path: Path) -> None:
     (staged / "a").write_bytes(b"2")
     build.transfer_candidate(staged, dest)
     assert (dest / "a").read_bytes() == b"2"
+
+
+@pytest.mark.parametrize("rows", ["/outside/cdc.map\n", "", "/b/src/cdc.map\n/b/src/cdc.map\n"])
+def test_map_discovery_fails_closed(rows: str) -> None:
+    paths = build.BuildPaths(Path("/b"), Path("/home"), Path("/tc"))
+    fake = FakeRunner().on("/usr/bin/find", out=rows)
+    with pytest.raises(IntegrityError, match="link map"):
+        build.collect_link_maps(fake, executor.LocalExecutor(Path("/home")), paths)
+    assert len(fake.calls) == 1
