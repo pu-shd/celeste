@@ -23,10 +23,10 @@ def _tc() -> Toolchain:
         "27.2",
         "27.2",
         "/sdk",
-        "3.2.2",
-        "/opt/homebrew/Cellar/fpc/3.2.2/bin/fpc",
+        "3.2.3",
+        "/usr/local/bin/fpc",
         "f" * 64,
-        "/opt/homebrew/Cellar/fpc/3.2.2/lib/fpc/3.2.2",
+        "/usr/local/lib/fpc/3.2.3",
     )
 
 

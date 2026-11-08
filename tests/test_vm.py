@@ -14,14 +14,14 @@ from typing import Any
 
 import pytest
 
-from cartes import config, locks, vm
+from cartes import config, fetch, locks, vm
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
 from cartes.toolchain import Toolchain
 from tests.fakes import FakeRunner
 
 TART = Path("/vmroot/tools/tart-2.41.1/tart.app/Contents/MacOS/tart")
 IP = "192.168.64.7"
-FPC = "/opt/homebrew/Cellar/fpc/3.2.2/bin/fpc"
+FPC = "/usr/local/bin/fpc"
 
 
 # --------------------------------------------------------------------------- fakes
@@ -150,9 +150,9 @@ class World:
             "pkgutil": (0, "version: 27.2.0.0.1.1761\n", ""),
             "--show-sdk-version": (0, "27.2\n", ""),
             "--show-sdk-path": (0, "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk\n", ""),
-            "/usr/bin/which fpc": (0, "/opt/homebrew/bin/fpc\n", ""),
+            "/usr/bin/which fpc": (0, "/usr/local/bin/fpc\n", ""),
             "/bin/realpath": (0, FPC + "\n", ""),
-            f"{FPC} -iV": (0, "3.2.2\n", ""),
+            f"{FPC} -iV": (0, "3.2.3\n", ""),
             f"{FPC} -Paarch64 -iTP": (0, "aarch64\n", ""),
             "/bin/cat": (1, "", "No such file"),
         }
@@ -229,10 +229,10 @@ def _tc_dict() -> dict[str, str]:
         "27.2.0.0.1.1761",
         "27.2",
         "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
-        "3.2.2",
+        "3.2.3",
         FPC,
         "a" * 64,
-        "/opt/homebrew/Cellar/fpc/3.2.2/lib/fpc/3.2.2",
+        "/usr/local/lib/fpc/3.2.3",
     ).as_dict()
 
 
@@ -299,6 +299,38 @@ def test_lock_has_vm_spec(repo_root: Path) -> None:
     assert spec.tart_team_id == "9M2P8L4D89" and len(spec.ipsw_sha1) == 40
 
 
+def test_lock_pins_fpc_source_built_in_the_vm(repo_root: Path) -> None:
+    tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
+    src = tc_lock.fpc_source()
+    assert src is not None and tc_lock.fpc_version == "3.2.3"
+    assert src.url == "https://gitlab.com/freepascal.org/fpc/source.git"
+    assert src.ref == "refs/heads/fixes_3_2"
+    assert src.commit == "12e49a77d1c5b801fe8e4a2f77df27aa3dce848b"
+    assert "rtl/COPYING.FPC" in src.license_files
+
+
+def test_fpc_snapshot_is_fetched_by_commit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+) -> None:
+    tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
+    seen: dict[str, Any] = {}
+
+    def fetch_git(runner: Any, src: Any, dest: Path, *, check_remote_ref: bool = True) -> None:
+        seen.update(src=src, check=check_remote_ref)
+
+    def snapshot(runner: Any, tree: Path, commit: str, prefix: str, dest: Path) -> str:
+        dest.write_bytes(b"tar")
+        return "0" * 64
+
+    monkeypatch.setattr(fetch, "fetch_git", fetch_git)
+    monkeypatch.setattr(fetch, "verify_license_files", lambda src, tree: None)
+    monkeypatch.setattr(fetch, "git_snapshot", snapshot)
+    out = vm.ensure_fpc_snapshot(FakeRunner(), tc_lock, vm.VMPaths(tmp_path))
+    assert out.name == f"fpc-{tc_lock.fpc_source().commit}.tar.gz"  # type: ignore[union-attr]
+    # fixes_3_2 is a branch that moves on; the pinned commit hash is the anchor
+    assert seen["check"] is False and seen["src"].commit.startswith("12e49a77")
+
+
 def test_golden_name_tracks_every_input(repo_root: Path) -> None:
     tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
     base = vm.golden_key(_spec(), tc_lock, b"script")
@@ -307,6 +339,8 @@ def test_golden_name_tracks_every_input(repo_root: Path) -> None:
     assert base != vm.golden_key(replace(_spec(), homebrew_sha256="c" * 64), tc_lock, b"script")
     other_laz = replace(tc_lock, lazarus_commit="0" * 40)
     assert base != vm.golden_key(_spec(), other_laz, b"script")
+    other_fpc = replace(tc_lock, fpc_commit="1" * 40)
+    assert base != vm.golden_key(_spec(), other_fpc, b"script")
     assert vm.golden_name(_spec(), tc_lock, repo_root).startswith(vm.GOLDEN_PREFIX)
 
 
@@ -518,6 +552,9 @@ def _provision_setup(
     monkeypatch.setattr(vm, "ensure_ipsw", lambda spec, paths: tmp_path / "ipsw")
     monkeypatch.setattr(vm, "ensure_homebrew_pkg", lambda r, spec, paths: tmp_path / "pkg")
     monkeypatch.setattr(vm, "ensure_lazarus_snapshot", lambda r, tc, paths: tmp_path / "laz.tar.gz")
+    fpc_snap = tmp_path / "fpc-12e49a77d1c5b801fe8e4a2f77df27aa3dce848b.tar.gz"
+    fpc_snap.write_bytes(b"x")
+    monkeypatch.setattr(vm, "ensure_fpc_snapshot", lambda r, tc, paths: fpc_snap)
     return world, host, launcher, runner
 
 
@@ -539,8 +576,12 @@ def test_golden_image_provisioning(
     assert host.paths.password in runner.stdins  # sudo password went through stdin
     assert (host.paths.password.stat().st_mode & 0o777) == 0o600
     joined = [" ".join(c) for c in world.remote]
-    assert any("provision.sh toolchain" in j for j in joined)
-    assert any("lazbuild" in j for j in joined)
+    order = [
+        next(i for i, j in enumerate(joined) if needle in j)
+        for needle in ("provision.sh toolchain", "provision.sh fpc", "lazbuild")
+    ]
+    assert order == sorted(order)  # bootstrap tools, then FPC from source, then Lazarus
+    assert any(dst.endswith(f"/fpc-{tc_lock.fpc_commit}.tar.gz") for _, dst in world.puts)
     finish = next(i for i, j in enumerate(joined) if j.endswith("provision.sh finish"))
     # after sealing, only the boundary check of a fresh clone runs in a guest
     assert any("kern.hv_vmm_present" in j for j in joined[finish + 1 :])

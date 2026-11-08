@@ -54,14 +54,18 @@ That is all. The first `build.sh` (or `./scripts/vm.sh provision`) does everythi
    SSH always runs with `-F /dev/null`, no agent, no forwarding.
 5. **Toolchain.** Copies `vm/provision.sh` into the guest and runs it: Command Line Tools
    through `softwareupdate`, Homebrew from the pinned, hash-checked, notarized `Homebrew.pkg`
-   (`vm.homebrew`), and `brew install fpc`. The detected versions must match
-   `toolchain.lock.json`.
+   (`vm.homebrew`), and `brew install fpc` as a bootstrap compiler. Then it builds the
+   locked FPC (`fpc.git` in `toolchain.lock.json`, fetched by commit on the Mac) from
+   source, installs it under `~/toolchain/fpc` with `/usr/local/bin` links and an
+   `~/.fpc.cfg` naming the SDK, and uninstalls the bootstrap. The detected versions must
+   match `toolchain.lock.json`.
 6. **Lazarus.** Fetches the pinned Lazarus commit on the Mac (fetching only, no
-   execution), copies the snapshot in, and builds `lazbuild` + LCL (cocoa) in the guest.
+   execution), copies the snapshot in, and builds `lazbuild`, the cocoa LCL, and the
+   packages SkyChart links against, then checks that each unit directory exists.
 7. **Seal.** Removes the provisioning files and the guest's passwordless `sudo`, shuts
    down, and saves the result as the golden image `cartes-golden-<key>`. `<key>` is a hash
-   of every provisioning input (lock `vm` section, Lazarus commit, FPC version,
-   `vm/provision.sh`), so changing any of them provisions a new image on the next build.
+   of every provisioning input (lock `vm` section, Lazarus commit, FPC version and
+   commit, `vm/provision.sh`), so changing any of them provisions a new image on the next build.
 
 A failed provisioning run deletes its partial VM (`--keep-failed` keeps it for
 inspection; the log is in `$CARTES_VM_ROOT/logs/`).

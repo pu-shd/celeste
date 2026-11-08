@@ -89,10 +89,20 @@ class ToolchainArch:
     build_macos: tuple[str, ...]
     min_macos: str
     vm: VMSpec | None = None
+    fpc_url: str | None = None
+    fpc_ref: str | None = None
+    fpc_commit: str | None = None
+    fpc_license_files: tuple[str, ...] = ()
 
     @property
     def lazarus_ref(self) -> str:
         return f"refs/tags/lazarus_{self.lazarus_version.replace('.', '_')}"
+
+    def fpc_source(self) -> GitSource | None:
+        """The compiler source when FPC is built from source (VM backend)."""
+        if not (self.fpc_url and self.fpc_ref and self.fpc_commit):
+            return None
+        return GitSource("fpc", self.fpc_url, self.fpc_ref, self.fpc_commit, self.fpc_license_files)
 
     def lazarus_source(self) -> GitSource:
         return GitSource(
@@ -160,6 +170,10 @@ def load_toolchain(repo_root: Path) -> ToolchainLock:
             build_macos=tuple(spec["build_macos"]),
             min_macos=spec["min_macos"],
             vm=_vm_spec(spec["vm"]) if "vm" in spec else None,
+            fpc_url=spec["fpc"].get("git", {}).get("url"),
+            fpc_ref=spec["fpc"].get("git", {}).get("ref"),
+            fpc_commit=spec["fpc"].get("git", {}).get("commit"),
+            fpc_license_files=tuple(spec["fpc"].get("git", {}).get("license_files", ())),
         )
         expected = {"arm64": "aarch64-darwin"}[arch]
         if spec["fpc_target"] != expected:

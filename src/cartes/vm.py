@@ -47,7 +47,7 @@ from cartes.toolchain import TOOL_PATH, Toolchain, check_supported, detect
 
 log = logging.getLogger(__name__)
 
-PROVISION_REVISION = 2  # bump when vm/provision.sh or the provisioning flow changes
+PROVISION_REVISION = 3  # bump when vm/provision.sh or the provisioning flow changes
 GUEST_USER = "cartes"
 GUEST_HOME = Path("/Users") / GUEST_USER
 GUEST_INBOX = GUEST_HOME / "inbox"
@@ -131,6 +131,7 @@ def golden_key(spec: VMSpec, tc_lock: ToolchainArch, script: bytes) -> str:
         "spec": asdict(spec),
         "lazarus": tc_lock.lazarus_commit,
         "fpc": tc_lock.fpc_version,
+        "fpc_commit": tc_lock.fpc_commit,
         "script": hashlib.sha256(script).hexdigest(),
         "revision": PROVISION_REVISION,
     }
@@ -239,10 +240,28 @@ def ensure_lazarus_snapshot(runner: Runner, tc_lock: ToolchainArch, paths: VMPat
     out = paths.cache / f"lazarus-{tc_lock.lazarus_commit}.tar.gz"
     if out.is_file():
         return out
+    out.parent.mkdir(parents=True, exist_ok=True)
     src = tc_lock.lazarus_source()
     tree = paths.cache / "src" / "lazarus"
     fetch.fetch_git(runner, src, tree)
     fetch.git_snapshot(runner, tree, src.commit, f"lazarus-{src.commit[:12]}", out)
+    return out
+
+
+def ensure_fpc_snapshot(runner: Runner, tc_lock: ToolchainArch, paths: VMPaths) -> Path:
+    """Fetch the locked compiler source by commit (fetch only) and snapshot it."""
+    src = tc_lock.fpc_source()
+    if src is None:
+        raise ConfigError("toolchain.lock.json does not pin an FPC source commit")
+    out = paths.cache / f"fpc-{src.commit}.tar.gz"
+    if out.is_file():
+        return out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tree = paths.cache / "src" / "fpc"
+    # The ref is a maintenance branch that keeps moving; the commit hash is the pin.
+    fetch.fetch_git(runner, src, tree, check_remote_ref=False)
+    fetch.verify_license_files(src, tree)
+    fetch.git_snapshot(runner, tree, src.commit, f"fpc-{src.commit[:12]}", out)
     return out
 
 
@@ -746,6 +765,7 @@ def ensure_golden(
     ipsw = ensure_ipsw(spec, paths)
     brew_pkg = ensure_homebrew_pkg(runner, spec, paths)
     laz_snapshot = ensure_lazarus_snapshot(runner, tc_lock, paths)
+    fpc_snapshot = ensure_fpc_snapshot(runner, tc_lock, paths) if tc_lock.fpc_source() else None
     ensure_ssh_material(runner, paths)
     forget_host_key(runner, paths, name)
     password = paths.password.read_text().strip()
@@ -767,7 +787,7 @@ def ensure_golden(
             guest = pw_guest.with_key()
             wait_for_ssh(runner, guest, host.clock, 120)
             tc, lazdir = _provision(
-                runner, guest, repo_root, tc_lock, brew_pkg, laz_snapshot, log_path
+                runner, guest, repo_root, tc_lock, brew_pkg, laz_snapshot, fpc_snapshot, log_path
             )
         golden = Golden(name, tc.as_dict(), str(lazdir), time.strftime("%Y-%m-%dT%H:%M:%SZ"))
         host.tart.rename(tmp, name)
@@ -838,6 +858,7 @@ def _provision(
     tc_lock: ToolchainArch,
     brew_pkg: Path,
     laz_snapshot: Path,
+    fpc_snapshot: Path | None,
     log_path: Path,
 ) -> tuple[Toolchain, Path]:
     runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_PROVISION), str(GUEST_INBOX)]))
@@ -852,6 +873,14 @@ def _provision(
         stdout_path=log_path,
         timeout=7200,
     )
+    if fpc_snapshot is not None:
+        guest_fpc = GUEST_PROVISION / fpc_snapshot.name
+        guest.put(runner, fpc_snapshot, guest_fpc)
+        runner.run(
+            guest.command(["/bin/bash", str(script), "fpc", str(guest_fpc)]),
+            stdout_path=log_path,
+            timeout=7200,
+        )
     tc = detect(runner, guest, tc_lock.arch)
     check_supported(tc, tc_lock)
     lazdir = GUEST_HOME / "toolchain" / f"lazarus-{tc_lock.lazarus_commit}"

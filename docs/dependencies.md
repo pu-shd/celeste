@@ -26,7 +26,7 @@ Packaging follows tags only, never branch heads.
 
 | Component | Version | Source |
 | --- | --- | --- |
-| Free Pascal | 3.2.2 (aarch64-darwin) | Homebrew bottle; the compiler hash is recorded per build |
+| Free Pascal | 3.2.3 (aarch64-darwin), `fixes_3_2` at `12e49a77…` | Built from source in the golden VM image, bootstrapped with Homebrew's 3.2.2 (then uninstalled); the compiler hash is recorded per build |
 | Lazarus / LCL | 4.8, cocoa widgetset, commit `62c14a4d…` | Built from the pinned GitLab tag inside the golden VM image (or by the build account) |
 | Developer tools / SDK | Command Line Tools 27.2 (VM) or Xcode 27.2 (user backend) / macOS SDK 27.2 | `xcrun --sdk macosx` is used explicitly because the Command Line Tools `MacOSX.sdk` link on the operator's Mac is broken |
 | Build macOS | 27.2 (VM guest, from IPSW `26B123`) or 27.0 (operator's Mac) | `toolchain.lock.json` |
@@ -39,7 +39,8 @@ Packaging follows tags only, never branch heads.
 | macOS 27.2 IPSW (`26B123`) | Apple CDN URL, SHA-1 `617360e5…` from Apple's IPSW catalog (`mesu.apple.com`) | Hash; the Virtualization framework also validates Apple's signature on restore |
 | Homebrew 7.0.12 | `Homebrew.pkg` SHA-256 `a9825310…` | Hash on the Mac; `pkgutil --check-signature` (Developer ID + notarized) on the Mac and in the guest |
 | Command Line Tools | Whatever `softwareupdate` offers for the guest macOS | Detected version must match `developer_tools.command_line_tools` |
-| `fpc` formula | Current Homebrew bottle | Detected version must equal the locked 3.2.2; binary hash recorded |
+| `fpc` formula (bootstrap only) | Current Homebrew bottle | Used once to compile the locked FPC, then uninstalled |
+| FPC source | `fixes_3_2` commit `12e49a77…` | Fetched by commit on the Mac (no execution), license files checked, snapshot hashed into the golden image name; detected version must equal 3.2.3 |
 
 The golden image name hashes all of these plus `vm/provision.sh`, so any change produces a
 new image instead of mutating an existing one.
@@ -57,12 +58,16 @@ versions succeeds.
   harmless.
 * Upstream's `install_darwin.sh` uses `$destdir` unquoted, so the install prefix must not
   contain spaces (`stage/skychart`, renamed to “Cartes du Ciel” on transfer).
-* **Blocker:** every SkyChart unit compiles, but linking fails with
+* **Resolved blocker:** with FPC 3.2.2 every SkyChart unit compiles, but linking fails with
   `ld: malformed method list atom ... (cocoawsextctrls.o), fixups found beyond the number
   of method entries`. FPC 3.2.2 emits Objective-C method lists the current Apple linker
   (ld-27106.1) rejects, and `-ld_classic` is gone ("no longer supported and will be
-  ignored"). A newer compiler is needed: most likely FPC from the `fixes_3_2` branch at a
-  pinned commit, bootstrapped from 3.2.2 inside the build VM. Not yet tried.
+  ignored"). FPC 3.2.3 from `fixes_3_2` (commit `12e49a77…`) links SkyChart, `varobs`, and
+  `catgen` with the current linker. Its `FPCanvas` adds `gdHorizontal`/`gdVertical`, which
+  needs one three-line patch to the bundled BGRABitmap (`patches/0001-…`). Result: all
+  Mach-O files arm64, system frameworks only, minimum macOS 11.0, 120 MB installed.
+* SkyChart's component makefiles call `fpc` from `PATH`, so the bootstrap compiler must
+  not remain installed (provisioning uninstalls it and checks `command -v fpc`).
 
 ## Libraries in the distribution
 

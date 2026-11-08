@@ -306,8 +306,9 @@ link is broken, so the tooling uses `xcrun --sdk macosx` explicitly.
    `boundary-check` passes all guest checks. First real run found and fixed three issues
    (macOS 27 Command Line Tools label, empty update catalog after first boot, unflushed
    final writes on forced power-off).
-   Open: choose a compiler that links Cocoa apps with the current Apple linker (FPC 3.2.2
-   fails at link; see `docs/dependencies.md`, "First native build").
+   FPC 3.2.2 cannot link Cocoa apps with the current Apple linker; the toolchain now builds
+   FPC 3.2.3 from `fixes_3_2` in the golden image, with one BGRABitmap patch
+   (`docs/dependencies.md`, "First native build").
 2. Run the first provisional build and candidate test; add patches if needed
    (most likely for dylib loading); mark `toolchain.lock.json` `verified`.
 3. Configure the Developer ID identity and `cartes-notary` profile (`docs/signing.md`).
