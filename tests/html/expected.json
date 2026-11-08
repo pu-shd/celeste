@@ -1,0 +1,12 @@
+{
+  "links": [
+    "VarTypeEA",
+    "Linkhttps://example.invalid/object",
+    "7",
+    "https://example.invalid/query?a=1&b=2",
+    "https://example.invalid/%2B"
+  ],
+  "images": [
+    "/work/tests/html/object.svg"
+  ]
+}

@@ -139,4 +139,5 @@ jobs:
             build/compile-image.log
             build/compile-summary.json
             build/compile/*-elf.txt
+            build/html/ipro-observed.json
           if-no-files-found: error
