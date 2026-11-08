@@ -42,7 +42,7 @@ while IFS= read -r -d '' directory; do
   flags+=("-Fu$directory")
 done < <(find "$CATOASTRO_LAZARUS" "$project_root/skychart/component" \
   "$project_root/skychart/library/catalog" -type d \
-  \( -name "$target" -o -name "$target-$widget" \) -print0)
+  \( -name "$target" -o -name "$target-$widget" -o -path "*/$target/$widget" \) -print0)
 if [ "$widget" = cocoa ]; then
   flags+=(-k-macos_version_min -k11.0 -k-framework -kCocoa -k-weak_framework -kUserNotifications -Xm)
 fi
