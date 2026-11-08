@@ -8,7 +8,10 @@ version = "0.1.0"
 description = "Packaging, signing, notarization, and release tooling for independent macOS builds of SkyChart / Cartes du Ciel"
 requires-python = ">=3.12"
 license = "GPL-2.0-or-later"
-dependencies = ["jsonschema>=4.23,<5"]
+dependencies = [
+    "jsonschema>=4.23,<5",
+    "numpy==2.3.5",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-jsonschema", "shellcheck-py>=0.10"]
