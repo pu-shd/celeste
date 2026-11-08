@@ -331,3 +331,11 @@ c24 VM build/native automation and all seven boundary checks pass; clones cleane
 - Packaging PR #68 pins fork main; 268 local tests pass, zero skips.
 
 W4 preparation: 520 live-recorded Horizons numeric states across 26 epochs (1550–2650), heliocentric and geocentric ICRF/TDB, are stored with exact requests and hashes in the ignored execution workspace. A separate newly authored SPK data probe finds DE440 planetary differences below 0.000024 arcsec, but a lunar cross-version difference of 0.342 arcsec versus Horizons DE441. Default-data selection must preserve the 0.1-arcsec target; no planetary implementation or tolerance has changed yet.
+
+### T4.1 input tooling checkpoint
+
+- Independently recorded 520 geometric ICRF/TDB Horizons states before planetary code changes (1550–2650).
+- DE440 matches planets but differs from Horizons/DE441 by up to 0.3425 arcsec for the Moon at 1550. Preserve the 0.1 arcsec criterion by bundling a DE441 subset.
+- An independently parsed DE441 subset matches all 520 states to less than 9e-9 arcsec. This is a numeric-data probe, not yet the native application acceptance result.
+- New strict subset/range tooling and lock integration: 48 additional tests; complete local suite 316 passed, zero skipped; lint/types/schemas pass. See `docs/provenance/spk-subsets.md`.
+- NAIF-distributed parent kernels, explicit modified-kernel attribution, CALCEPH application integration, optional extended download and native/CI validation remain in progress. T4.1 is open.

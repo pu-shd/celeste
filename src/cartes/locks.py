@@ -26,6 +26,9 @@ class Archive:
     version: str
     sha256: str
     extract_to: str
+    format: str = "archive"
+    recipe: str = ""
+    recipe_sha256: str = ""
 
 
 @dataclass(frozen=True)
@@ -141,7 +144,16 @@ def load_upstream(repo_root: Path) -> UpstreamLock:
         upstream_version=raw["upstream_version"],
         sources=sources,
         archives=tuple(
-            Archive(a["name"], a["url"], a["version"], a["sha256"], a["extract_to"])
+            Archive(
+                a["name"],
+                a["url"],
+                a["version"],
+                a["sha256"],
+                a["extract_to"],
+                a.get("format", "archive"),
+                a.get("recipe", ""),
+                a.get("recipe_sha256", ""),
+            )
             for a in raw["archives"]
         ),
         patches=patches,
