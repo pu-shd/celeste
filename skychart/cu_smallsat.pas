@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 unit cu_smallsat;
 
 { rocks.cpp: coordinates of inner moons of Mars through Pluto

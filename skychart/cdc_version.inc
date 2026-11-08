@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // CdC version included in u_constant.pas
 const
   cdcbeta = true;

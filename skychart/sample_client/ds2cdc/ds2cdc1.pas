@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 unit ds2cdc1;
 
 {$MODE Delphi}

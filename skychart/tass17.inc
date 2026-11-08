@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 const
 al0: array[0..6] of double = (
     0.1822484926062486E+00, 

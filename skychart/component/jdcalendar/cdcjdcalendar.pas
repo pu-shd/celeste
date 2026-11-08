@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 { This file was automatically created by Lazarus. Do not edit!
 This source is only used to compile and install the package.
  }

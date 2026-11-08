@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-LGPL-2.0-or-later-with-linking-exception
 unit cu_tz;
 
 { Time Zone processing component.

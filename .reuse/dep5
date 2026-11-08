@@ -1,0 +1,1662 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: SkyChart, modified as catoastro
+Source: https://github.com/pu-shd/catoastro
+Comment: Original notices remain authoritative. Unresolved files are listed
+ in known-exceptions.json without inventing a license grant.
+
+Files: skychart/component/synapse/ssl_sbb.pas
+ skychart/component/synapse/ssl_streamsec.pas
+Copyright: Copyright (c) 1999-2005 Lukas Gebauer; Copyright (c) 2005.                     |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/mimeinln.pas
+Copyright: Copyright (c) 1999-2006 Lukas Gebauer; Copyright (c) 2000-2006. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/smtpsend.pas
+Copyright: Copyright (c) 1999-2010. |; Copyright (c) 1999-2010 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ftpsend.pas
+Copyright: Copyright (c) 1999-2010. |; Copyright (c) 1999-2011 Lukas Gebauer; Copyright (c) 2019.                        |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/nntpsend.pas
+Copyright: Copyright (c) 1999-2011. |; Copyright (c) 1999-2011 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synacode.pas
+Copyright: Copyright (c) 1999-2013 Lukas Gebauer; Copyright (c) 2000-2013. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssl_cryptlib.pas
+Copyright: Copyright (c) 1999-2015 Lukas Gebauer; Copyright (c) 2005-2015. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/blcksock.pas
+Copyright: Copyright (c) 1999-2021 Lukas Gebauer; Copyright (c) 1999-2021. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/asn1util.pas
+Copyright: Copyright (c) 1999-2021 Lukas Gebauer; Copyright (c) 2000.                   |; Copyright (c) 1999-2021 |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssl_openssl11_lib.pas
+Copyright: Copyright (c) 1999-2021 Lukas Gebauer; Copyright (c) 2002-2021. |; Copyright (c) 2011-2012. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/mimemess.pas
+Copyright: Copyright (c) 1999-2021 Lukas Gebauer; Copyright (c) 2011-2012. |; Copyright (c) 2000-2021. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssl_openssl11.pas
+Copyright: Copyright (c) 1999-2021 Lukas Gebauer; Copyright (c) 2011-2012. |; Copyright (c) 2005-2021. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/httpsend.pas
+Copyright: Copyright (c) 1999-2021 Lukas Gebauer; Copyright (c) 2020-2021. |; Copyright (c) 1999-2021. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/mimepart.pas
+Copyright: Copyright (c) 1999-2021; Copyright (c) 2011-2012. |; Copyright (c) 2000-2021. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/pingsend.pas
+Copyright: Copyright (c) 1999-2023 Lukas Gebauer; Copyright (c) 2000-2023. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/slogsend.pas
+Copyright: Copyright (c) 1999-2023 Lukas Gebauer; Copyright (c) 2001-2023. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/README.md
+Copyright: Copyright (c) 1999-2024 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synautil.pas
+Copyright: Copyright (c) 1999-2024 Lukas Gebauer; Copyright (c) 2011-2012. |; Copyright (c) 1999-2024. |; Copyright (c) 2000.                   |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/dnssend.pas
+ skychart/component/synapse/sntpsend.pas
+Copyright: Copyright (c) 2000-2010. |; Copyright (c) 1999-2010 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/snmpsend.pas
+Copyright: Copyright (c) 2000-2011. |; Copyright (c) 1999-2011 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synachar.pas
+Copyright: Copyright (c) 2000-2015. |; Copyright (c) 1999-2015 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/pop3send.pas
+Copyright: Copyright (c) 2001-2010. |; Copyright (c) 1999-2010 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/imapsend.pas
+Copyright: Copyright (c) 2001-2015. |; Copyright (c) 1999-2015 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synsock.pas
+Copyright: Copyright (c) 2001-2022. |; Copyright (c) 1999-2022 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synaser.pas
+Copyright: Copyright (c) 2002 by Hans-Georg Joepgen; Copyright (c) 2001-2023 Lukas Gebauer; Copyright (c) 2001-2023. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/tlntsend.pas
+Copyright: Copyright (c) 2002-2010. |; Copyright (c) 1999-2010 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synamisc.pas
+Copyright: Copyright (c) 2002-2022. |; Copyright (c) 1999-2022 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ftptsend.pas
+Copyright: Copyright (c) 2003-2010. |; Copyright (c) 1999-2010 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/sslinux.inc
+ skychart/component/synapse/sswin32.inc
+Copyright: Copyright (c) 2003-2012. |; Copyright (c) 1999-2012 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssos2ws1.inc
+Copyright: Copyright (c) 2003-2013. |; Copyright (c) 1999-2013 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synafpc.pas
+Copyright: Copyright (c) 2003-2013. |; Copyright (c) 1999-2022 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ldapsend.pas
+Copyright: Copyright (c) 2003-2014. |; Copyright (c) 1999-2014 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssdotnet.inc
+Copyright: Copyright (c) 2004 Lukas Gebauer; Copyright (c) 2004.                     |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synaicnv.pas
+Copyright: Copyright (c) 2004-2013 Lukas Gebauer; Copyright (c) 2004-2013. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/clamsend.pas
+Copyright: Copyright (c) 2005-2010. |; Copyright (c) 2005-2010 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssl_openssl3.pas
+Copyright: Copyright (c) 2005-2023. |; Copyright (c) 1999-2023 Lukas Gebauer; Copyright (c) 2011-2012. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synaip.pas
+Copyright: Copyright (c) 2006-2010. |; Copyright (c) 2006-2010 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssposix.inc
+Copyright: Copyright (c) 2006-2012. |; Copyright (c) 2006-2013 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssfpc.inc
+Copyright: Copyright (c) 2006-2021. |; Copyright (c) 2006-2021 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synacrypt.pas
+Copyright: Copyright (c) 2007-2011 Lukas Gebauer; Copyright (c) 2007-2011. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/synadbg.pas
+Copyright: Copyright (c) 2008-2021 Lukas Gebauer; Copyright (c) 2008-2021. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssl_openssl3_lib.pas
+Copyright: Copyright (c) 2011-2012. |; Copyright (c) 1999-2023 Lukas Gebauer; Copyright (c) 2002-2023. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssl_openssl.pas
+Copyright: Copyright (c) 2011-2012. |; Copyright (c) 2005-2017. |; Copyright (c) 2018.                             |; Copyright (c) 1999-2017 Lukas Gebauer
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssl_openssl_lib.pas
+Copyright: Copyright (c) 2011-2012. |; Copyright (c) 2018.                             |; Copyright (c) 1999-2017 Lukas Gebauer; Copyright (c) 2002-2017. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/ssl_libssh2.pas
+Copyright: Copyright (c) 2013-2013. |; Copyright (c) 1999-2013 Lukas Gebauer; Copyright (c) 2012-2013. |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/Crypt32.pas
+ skychart/component/synapse/ssl_openssl_capi.pas
+Copyright: Copyright (c) 2018 Pepak; Copyright (c) 2018.                             |
+License: BSD-3-Clause
+
+Files: skychart/component/synapse/Mac.patch
+ skychart/component/synapse/Makefile.in
+ skychart/component/synapse/jedi.inc
+ skychart/component/synapse/kylix.inc
+ skychart/component/synapse/laz_synapse.lpk
+ skychart/component/synapse/laz_synapse.pas
+ skychart/component/synapse/tzutil.pas
+Copyright: Lukas Gebauer, Pepak and Synapse contributors; see retained notices
+License: BSD-3-Clause
+
+Files: skychart/calceph.pas
+Copyright: CALCEPH contributors; see retained author notices
+License: CECILL-2.1
+
+Files: skychart/library/calceph/Makefile
+ skychart/library/calceph/Makefile.am
+ skychart/library/calceph/Makefile.mingw
+ skychart/library/calceph/Makefile.vc
+ skychart/library/calceph/Makefile.win32
+ skychart/library/calceph/Makefile.win64
+ skychart/library/calceph/_Readme.txt
+ skychart/library/calceph/calceph.c
+ skychart/library/calceph/calceph.h
+ skychart/library/calceph/calcephast.c
+ skychart/library/calceph/calcephbinpckio.c
+ skychart/library/calceph/calcephchebyshev.c
+ skychart/library/calceph/calcephchebyshev.h
+ skychart/library/calceph/calcephconfig.h.in
+ skychart/library/calceph/calcephconfig.std
+ skychart/library/calceph/calcephconfig.vc
+ skychart/library/calceph/calcephdebug.h
+ skychart/library/calceph/calcephfileversion.c
+ skychart/library/calceph/calcephinpop.h
+ skychart/library/calceph/calcephinpopfileversion.c
+ skychart/library/calceph/calcephinpopio.c
+ skychart/library/calceph/calcephinpoporientrecord.c
+ skychart/library/calceph/calcephinpoppositionrecord.c
+ skychart/library/calceph/calcephinpoptime.c
+ skychart/library/calceph/calcephinternal.h
+ skychart/library/calceph/calcephio.c
+ skychart/library/calceph/calcephlink.c
+ skychart/library/calceph/calcephorientrecord.c
+ skychart/library/calceph/calcephpam.c
+ skychart/library/calceph/calcephpositionrecord.c
+ skychart/library/calceph/calcephspice.c
+ skychart/library/calceph/calcephspice.h
+ skychart/library/calceph/calcephspicefileversion.c
+ skychart/library/calceph/calcephspiceorientrecord.c
+ skychart/library/calceph/calcephspicepositionrecord.c
+ skychart/library/calceph/calcephspicetime.c
+ skychart/library/calceph/calcephspkinterpolhermite.c
+ skychart/library/calceph/calcephspkinterpollagrange.c
+ skychart/library/calceph/calcephspkio.c
+ skychart/library/calceph/calcephspkseg1.c
+ skychart/library/calceph/calcephspkseg12.c
+ skychart/library/calceph/calcephspkseg13.c
+ skychart/library/calceph/calcephspkseg17.c
+ skychart/library/calceph/calcephspkseg18.c
+ skychart/library/calceph/calcephspkseg2.c
+ skychart/library/calceph/calcephspkseg21.c
+ skychart/library/calceph/calcephspkseg5.c
+ skychart/library/calceph/calcephstatetype.c
+ skychart/library/calceph/calcephstatetype.h
+ skychart/library/calceph/calcephtime.c
+ skychart/library/calceph/calcephtxtfkio.c
+ skychart/library/calceph/calcephtxtmkio.c
+ skychart/library/calceph/calcephtxtpckio.c
+ skychart/library/calceph/calcephtxtpckorient.c
+ skychart/library/calceph/calcephversion.c
+ skychart/library/calceph/f2003calceph.f
+ skychart/library/calceph/f2003calceph.f.in
+ skychart/library/calceph/f2003main.f
+ skychart/library/calceph/f90calceph.h
+ skychart/library/calceph/f90calceph.h.in
+ skychart/library/calceph/interfaces_C_F90.c
+ skychart/library/calceph/real.h
+ skychart/library/calceph/util.c
+ skychart/library/calceph/util.h
+Copyright: CALCEPH contributors; see retained notices
+License: CECILL-2.1
+
+Files: skychart/library/calceph/Makefile.in
+Copyright: Copyright (C) 1994-2020 Free Software Foundation, Inc.
+License: CECILL-2.1
+
+Files: skychart/pu_splash.lfm
+Copyright: Copyright (C) '
+License: GPL-2.0-or-later
+
+Files: skychart/pu_about.lfm
+Copyright: Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+License: GPL-2.0-or-later
+
+Files: skychart/chealpix.pas
+Copyright: Copyright (C) 1997-2012 Krzysztof M. Gorski, Eric Hivon, Martin Reinecke,
+License: GPL-2.0-or-later
+
+Files: skychart/library/chealpix/chealpix.c
+ skychart/library/chealpix/chealpix.h
+ skychart/library/chealpix/test_chealpix.c
+Copyright: Copyright (C) 1997-2016 Krzysztof M. Gorski, Eric Hivon, Martin Reinecke,
+License: GPL-2.0-or-later
+
+Files: skychart/library/catalog/bscunit.pas
+ skychart/library/catalog/catalog.lpr
+ skychart/library/catalog/dscat.pas
+ skychart/library/catalog/findunit.pas
+ skychart/library/catalog/gcatunit.pas
+ skychart/library/catalog/gcmunit.pas
+ skychart/library/catalog/gcvunit.pas
+ skychart/library/catalog/gpnunit.pas
+ skychart/library/catalog/gsccompact.pas
+ skychart/library/catalog/gscconst.pas
+ skychart/library/catalog/gscfits.pas
+ skychart/library/catalog/gscunit.pas
+ skychart/library/catalog/lbnunit.pas
+ skychart/library/catalog/microcatunit.pas
+ skychart/library/catalog/oclunit.pas
+ skychart/library/catalog/pgcunit.pas
+ skychart/library/catalog/rc3unit.pas
+ skychart/library/catalog/sacunit.pas
+ skychart/library/catalog/skylibcat.pas
+ skychart/library/catalog/skyunit.pas
+ skychart/library/catalog/ticunit.pas
+ skychart/library/catalog/tyc2unit.pas
+ skychart/library/catalog/tycunit.pas
+ skychart/library/catalog/usnoaunit.pas
+ skychart/library/catalog/usnobunit.pas
+ skychart/library/catalog/wdsunit.pas
+Copyright: Copyright (C) 2000 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/pu_mount.pas
+Copyright: Copyright (C) 2000, 2024 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/component/vo/u_voconstant.pas
+ skychart/component/zoomimage/cu_zoomimage.pas
+ skychart/cu_catalog.pas
+ skychart/cu_planet.pas
+ skychart/cu_plot.pas
+ skychart/cu_skychart.pas
+ skychart/fu_chart.pas
+ skychart/library/catalog/readme.txt
+ skychart/pu_about.pas
+ skychart/pu_config.pas
+ skychart/pu_configdirect.pas
+ skychart/pu_detail.pas
+ skychart/pu_main.pas
+ skychart/pu_splash.pas
+ skychart/u_projection.pas
+ skychart/u_util.pas
+ varobs/u_util2.pas
+Copyright: Copyright (C) 2002 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/u_constant.pas
+Copyright: Copyright (C) 2002 Patrick Chevalley; Copyright (C) %s Patrick Chevalley';
+License: GPL-2.0-or-later
+
+Files: skychart/pu_info.pas
+ skychart/sample_client/astrolabe/astrolabe1.pas
+ skychart/sample_client/astrolabe/cu_tcpclient.pas
+ skychart/sample_client/ds2cdc/cu_tcpclient.pas
+ skychart/sample_client/pascal/cdcclient1.pas
+ skychart/sample_client/pascal/cu_tcpclient.pas
+ varobs/cu_cdcclient.pas
+Copyright: Copyright (C) 2003 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/pu_printsetup.pas
+Copyright: Copyright (C) 2004 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/component/radec/cu_radec.pas
+ skychart/component/vo/cu_vo.pas
+ skychart/component/vo/cu_vocatalog.pas
+ skychart/component/vo/cu_vodata.pas
+ skychart/component/vo/cu_vodetail.pas
+ skychart/component/vo/demo/demo.lpr
+ skychart/component/vo/demo/demo1.pas
+ skychart/component/vo/demo/pr_vodetail.pas
+ skychart/component/zoomimage/u_bitmap.pas
+ skychart/cu_database.pas
+ skychart/cu_fits.pas
+ skychart/fu_config_catalog.pas
+ skychart/fu_config_chart.pas
+ skychart/fu_config_display.pas
+ skychart/fu_config_internet.pas
+ skychart/fu_config_observatory.pas
+ skychart/fu_config_pictures.pas
+ skychart/fu_config_solsys.pas
+ skychart/fu_config_system.pas
+ skychart/fu_config_time.pas
+ skychart/pu_calendar.pas
+ skychart/pu_config_catalog.pas
+ skychart/pu_config_chart.pas
+ skychart/pu_config_display.pas
+ skychart/pu_config_internet.pas
+ skychart/pu_config_observatory.pas
+ skychart/pu_config_pictures.pas
+ skychart/pu_config_solsys.pas
+ skychart/pu_config_system.pas
+ skychart/pu_config_time.pas
+ skychart/pu_getdss.pas
+ skychart/pu_image.pas
+ skychart/pu_manualtelescope.pas
+ skychart/pu_position.pas
+ skychart/pu_search.pas
+ skychart/pu_zoom.pas
+ varobs/aavsob1.pas
+Copyright: Copyright (C) 2005 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/cdc.lpr
+ skychart/component/downloaddialog/downloaddialog.pas
+ skychart/component/jdcalendar/jdcalendar.pas
+ skychart/pu_catgen.pas
+ skychart/pu_catgenadv.pas
+ skychart/pu_print.pas
+ skychart/pu_progressbar.pas
+ skychart/sample_client/astrolabe/astrolabe_static.lpr
+Copyright: Copyright (C) 2006 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: varobs/ObsUnit.pas
+ varobs/SettingUnit.pas
+ varobs/aavsochart.pas
+ varobs/cu_voreader.pas
+ varobs/detail1.pas
+ varobs/splashunit.pas
+ varobs/u_param.pas
+ varobs/variables1.pas
+ varobs/varobs.lpr
+Copyright: Copyright (C) 2008 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/uDE.pas
+Copyright: Copyright (C) 2009 Denis Boucher
+License: GPL-2.0-or-later
+
+Files: skychart/cu_tcpserver.pas
+ skychart/u_satellite.pas
+Copyright: Copyright (C) 2010 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/cu_smallsat.pas
+Copyright: Copyright (C) 2010 Project Pluto
+License: GPL-2.0-or-later
+
+Files: skychart/pr_vodetail.pas
+ skychart/pu_voconfig.pas
+Copyright: Copyright (C) 2011 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/pu_obslist.pas
+ system_integration/Windows/installer/skychart/Presetup/readme_astrolabe.txt
+Copyright: Copyright (C) 2013 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/component/indiclient/indiapi.pas
+ skychart/component/indiclient/indibaseclient.pas
+ skychart/component/indiclient/indibasedevice.pas
+ skychart/component/indiclient/indiblobclient.pas
+ skychart/component/indiclient/indicom.pas
+ skychart/fu_script.pas
+ skychart/pu_edittoolbar.pas
+ skychart/pu_pascaleditor.pas
+ skychart/pu_scriptengine.pas
+Copyright: Copyright (C) 2014 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/component/indiclient/pu_indigui.pas
+ skychart/pu_tour.pas
+Copyright: Copyright (C) 2015 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/pu_planetinfo.pas
+ skychart/u_CacheBMP.pas
+ skychart/u_orbits.pas
+ skychart/u_speech.pas
+Copyright: Copyright (C) 2016 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/library/catalog/gaiaunit.pas
+Copyright: Copyright (C) 2018 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/pu_mosaic.pas
+ system_integration/MacOSX/readme.txt
+ system_integration/Windows/installer/skychart/Presetup/readme.txt
+Copyright: Copyright (C) 2019 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/cu_calceph.pas
+ skychart/pu_prepoint.pas
+Copyright: Copyright (C) 2020 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/pu_precession.pas
+Copyright: Copyright (C) 2023 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/cu_httpdownload.pas
+ skychart/pu_catalog_detail.pas
+ skychart/pu_updcatalog.pas
+Copyright: Copyright (C) 2024 Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/library/catalog/gpl.txt
+Copyright: Copyright (C) year name of author; Copyright (C) 1989, 1991 Free Software Foundation, Inc.; Copyright (C) <year>  <name of author>
+License: GPL-2.0-or-later
+
+Files: skychart/gpl.txt
+Copyright: Copyright (C) year name of author; Copyright (C) <year>  <name of author>; Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+License: GPL-2.0-or-later
+
+Files: varobs/splashunit.lfm
+Copyright: Copyright 2008 Patrick Chevalley Tous droits reservé.'#10'http://www.astrosurf.com/astropc'#10'This program is free software; you can redistribute it '#10'and/or modify it under the terms of the '#10'GNU General Public License'
+License: GPL-2.0-or-later
+
+Files: skychart/cu_plansat.pas
+Copyright: Copyright Xplanet project & Patrick Chevalley
+License: GPL-2.0-or-later
+
+Files: skychart/library/chealpix/Makefile.darwin
+ skychart/library/chealpix/Makefile.darwin64
+ skychart/library/chealpix/Makefile.win32
+ skychart/library/chealpix/Makefile.win64
+ skychart/library/chealpix/Readme.txt
+ skychart/library/chealpix/chealpix.dox
+Copyright: HEALPix contributors; see retained notices
+License: GPL-2.0-or-later
+
+Files: .gitignore
+ Makefile.in
+ README.md
+ build_astrolabe.sh
+ build_dso_mac_pkg.sh
+ build_dso_pkg.sh
+ build_pictures_mac_pkg.sh
+ build_pictures_pkg.sh
+ build_spice_mac_pkg.sh
+ build_spice_pkg.sh
+ build_stars_mac_pkg.sh
+ build_stars_pkg.sh
+ build_valdereuil.sh
+ buildarm.sh
+ buildarm64.sh
+ builddbg.sh
+ buildpkg.sh
+ buildpkg_freebsd.sh
+ buildpkg_mac64.sh
+ buildpkg_macarm.sh
+ buildqt6.sh
+ buildqt6arm.sh
+ buildsrc.sh
+ buildwindows.sh
+ configure
+ configure.cmd
+ git-version.sh
+ install.cmd
+ install.sh
+ install_cat1.sh
+ install_cat2.sh
+ install_darwin.sh
+ install_darwin_cat1.sh
+ install_darwin_cat2.sh
+ install_darwin_pict.sh
+ install_darwin_spice_base.sh
+ install_darwin_spice_ext.sh
+ install_pict.sh
+ install_spice_base.sh
+ install_spice_ext.sh
+ install_win.sh
+ install_win_cat1.sh
+ install_win_cat2.sh
+ install_win_pict.sh
+ install_win_spice_base.sh
+ install_win_spice_ext.sh
+ installdbg.sh
+ setup_skychart_deb.sh
+ skychart/Makefile.in
+ skychart/bitmaps/CartesDuCiel.tar.gz
+ skychart/bitmaps/Collapse.bmp
+ skychart/bitmaps/DebugBreakPoint.png
+ skychart/bitmaps/DebugDeleteBreakPoints.png
+ skychart/bitmaps/DebugPause.png
+ skychart/bitmaps/DebugRun.png
+ skychart/bitmaps/DebugStepInto.png
+ skychart/bitmaps/DebugStepOver.png
+ skychart/bitmaps/DebugStop.png
+ skychart/bitmaps/Delete.bmp
+ skychart/bitmaps/Down.bmp
+ skychart/bitmaps/Expand.bmp
+ skychart/bitmaps/Left.bmp
+ skychart/bitmaps/Right.bmp
+ skychart/bitmaps/Up.bmp
+ skychart/bitmaps/about.xpm
+ skychart/bitmaps/black16x16.ico
+ skychart/bitmaps/black22x22.ico
+ skychart/bitmaps/black32x32.ico
+ skychart/bitmaps/black32x64.ico
+ skychart/bitmaps/black48x48.ico
+ skychart/bitmaps/cartesduciel.xpm
+ skychart/bitmaps/catgenicon/catgen.svg
+ skychart/bitmaps/catgenicon/catgen128.png
+ skychart/bitmaps/catgenicon/catgen32.png
+ skychart/bitmaps/catgenicon/catgen48.png
+ skychart/bitmaps/catgenicon/catgen96.png
+ skychart/bitmaps/catgenicon/catgenIcon.icns
+ skychart/bitmaps/catgenicon/mkico.sh
+ skychart/bitmaps/cdc_clock.ico
+ skychart/bitmaps/earthmap0k.xpm
+ skychart/bitmaps/folder.png
+ skychart/bitmaps/green-led.png
+ skychart/bitmaps/mainicon/cdcIcon2.icns
+ skychart/bitmaps/mainicon/mkico.sh
+ skychart/bitmaps/mainicon/skychart.svg
+ skychart/bitmaps/mainicon/skychart128.png
+ skychart/bitmaps/mainicon/skychart32.png
+ skychart/bitmaps/mainicon/skychart48.png
+ skychart/bitmaps/mainicon/skychart96.png
+ skychart/bitmaps/make_icon_res
+ skychart/bitmaps/make_sort_res
+ skychart/bitmaps/red-led.png
+ skychart/bitmaps/reload.png
+ skychart/bitmaps/retic.png
+ skychart/bitmaps/sortasc.png
+ skychart/bitmaps/sortdesc.png
+ skychart/bitmaps/splash.xpm
+ skychart/bitmaps/starshape.bmp
+ skychart/bitmaps/starshape.xpm
+ skychart/bitmaps/yellow-led.png
+ skychart/blankicon.lrs
+ skychart/catgen.ico
+ skychart/catgen.lpi
+ skychart/catgen.lpr
+ skychart/catgen.res
+ skychart/cdc.ico
+ skychart/cdc.lpi
+ skychart/cdc.lrs
+ skychart/cdc.manifest
+ skychart/cdc.rc
+ skychart/cdc.res
+ skychart/cdc_icon.res
+ skychart/cdc_version.inc
+ skychart/cdcicon.ico
+ skychart/cdcicon.lpi
+ skychart/cdcicon.lpr
+ skychart/cdcicon.lrs
+ skychart/cdcicon.rc
+ skychart/cdcicon.res
+ skychart/cdcmain.lrs
+ skychart/chk_rs.sh
+ skychart/component/downloaddialog/Makefile.in
+ skychart/component/downloaddialog/TDownloadDialog.bmp
+ skychart/component/downloaddialog/downldialog.lpk
+ skychart/component/downloaddialog/downldialog.pas
+ skychart/component/downloaddialog/downloaddialog.lrs
+ skychart/component/downloaddialog/makeres
+ skychart/component/indiclient/Makefile.in
+ skychart/component/indiclient/indiclient.lpk
+ skychart/component/indiclient/indiclient.pas
+ skychart/component/indiclient/pu_indigui.lfm
+ skychart/component/indiclient/test/test.lpi
+ skychart/component/indiclient/test/test.lpr
+ skychart/component/indiclient/test/test1.lfm
+ skychart/component/indiclient/test/test1.pas
+ skychart/component/jdcalendar/BtnDatePicker.bmp
+ skychart/component/jdcalendar/Makefile.in
+ skychart/component/jdcalendar/TJDCalendarDialog.bmp
+ skychart/component/jdcalendar/TJDDatePicker.bmp
+ skychart/component/jdcalendar/TTimePicker.bmp
+ skychart/component/jdcalendar/cdcjdcalendar.lpk
+ skychart/component/jdcalendar/cdcjdcalendar.pas
+ skychart/component/jdcalendar/jdcalendar.lrs
+ skychart/component/jdcalendar/makeres
+ skychart/component/radec/Makefile.in
+ skychart/component/radec/TMouseUpDown.bmp
+ skychart/component/radec/TRaDec.bmp
+ skychart/component/radec/makeres
+ skychart/component/radec/radec.lpk
+ skychart/component/radec/radec.lrs
+ skychart/component/radec/radec.pas
+ skychart/component/vo/Makefile.in
+ skychart/component/vo/TVO_Catalogs.bmp
+ skychart/component/vo/TVO_Detail.bmp
+ skychart/component/vo/TVO_TableData.bmp
+ skychart/component/vo/cu_vo.lrs
+ skychart/component/vo/demo/demo.lpi
+ skychart/component/vo/demo/demo1.lfm
+ skychart/component/vo/demo/demo1.lrs
+ skychart/component/vo/demo/pr_vodetail.lfm
+ skychart/component/vo/demo/pr_vodetail.lrs
+ skychart/component/vo/lazvo.lpk
+ skychart/component/vo/lazvo.pas
+ skychart/component/vo/makeres
+ skychart/component/vosamp/Makefile.in
+ skychart/component/vosamp/cu_sampclient.pas
+ skychart/component/vosamp/cu_sampserver.pas
+ skychart/component/vosamp/demo/samptest.ico
+ skychart/component/vosamp/demo/samptest.lpi
+ skychart/component/vosamp/demo/samptest.lpr
+ skychart/component/vosamp/demo/samptest.res
+ skychart/component/vosamp/demo/samptest1.lfm
+ skychart/component/vosamp/demo/samptest1.pas
+ skychart/component/vosamp/vosamp.lpk
+ skychart/component/vosamp/vosamp.pas
+ skychart/component/zoomimage/Makefile.in
+ skychart/component/zoomimage/TZoomImage.bmp
+ skychart/component/zoomimage/zoomimage.lpk
+ skychart/component/zoomimage/zoomimage.lrs
+ skychart/component/zoomimage/zoomimage.pas
+ skychart/cu_healpix.pas
+ skychart/fu_chart.lfm
+ skychart/fu_config_calendar.lfm
+ skychart/fu_config_calendar.pas
+ skychart/fu_config_catalog.lfm
+ skychart/fu_config_chart.lfm
+ skychart/fu_config_display.lfm
+ skychart/fu_config_internet.lfm
+ skychart/fu_config_observatory.lfm
+ skychart/fu_config_pictures.lfm
+ skychart/fu_config_solsys.lfm
+ skychart/fu_config_system.lfm
+ skychart/fu_config_time.lfm
+ skychart/fu_script.lfm
+ skychart/grid_images.lrs
+ skychart/library/catalog/Makefile.in
+ skychart/library/catalog/catalog.lpi
+ skychart/library/catalog/cdccatalog.lpk
+ skychart/library/catalog/cdccatalog.pas
+ skychart/library/catalog/demo/catalog.res
+ skychart/library/catalog/demo/catalogues.pas
+ skychart/library/catalog/demo/catdemoclx.cfg
+ skychart/library/catalog/demo/catdemoclx.conf
+ skychart/library/catalog/demo/catdemoclx.dof
+ skychart/library/catalog/demo/catdemoclx.dpr
+ skychart/library/catalog/demo/catdemoclx.kof
+ skychart/library/catalog/demo/catdemoclx.res
+ skychart/library/catalog/demo/catdemovcl.cfg
+ skychart/library/catalog/demo/catdemovcl.dof
+ skychart/library/catalog/demo/catdemovcl.dpr
+ skychart/library/catalog/demo/catdemovcl.res
+ skychart/library/catalog/demo/demo.conf
+ skychart/library/catalog/demo/demo.kof
+ skychart/library/catalog/demo/demo.res
+ skychart/library/catalog/demo/demo1.ddp
+ skychart/library/catalog/demo/demo1.pas
+ skychart/library/catalog/demo/demo1.xfm
+ skychart/library/catalog/demo/demovcl.res
+ skychart/library/catalog/demo/demovcl1.ddp
+ skychart/library/catalog/demo/demovcl1.dfm
+ skychart/library/catalog/demo/demovcl1.pas
+ skychart/library/catalog/vocat.pas
+ skychart/makepo.cmd
+ skychart/makepo.sh
+ skychart/menu.txt
+ skychart/menuupd.sh
+ skychart/pr_vodetail.lfm
+ skychart/pu_addlabel.lfm
+ skychart/pu_addlabel.pas
+ skychart/pu_calendar.lfm
+ skychart/pu_catalog_detail.lfm
+ skychart/pu_catgen.lfm
+ skychart/pu_catgenadv.lfm
+ skychart/pu_clock.lfm
+ skychart/pu_clock.pas
+ skychart/pu_config.lfm
+ skychart/pu_config_calendar.lfm
+ skychart/pu_config_calendar.pas
+ skychart/pu_config_catalog.lfm
+ skychart/pu_config_chart.lfm
+ skychart/pu_config_display.lfm
+ skychart/pu_config_internet.lfm
+ skychart/pu_config_observatory.lfm
+ skychart/pu_config_pictures.lfm
+ skychart/pu_config_solsys.lfm
+ skychart/pu_config_system.lfm
+ skychart/pu_config_time.lfm
+ skychart/pu_configdirect.lfm
+ skychart/pu_detail.lfm
+ skychart/pu_edittoolbar.lfm
+ skychart/pu_fov.lfm
+ skychart/pu_fov.pas
+ skychart/pu_getdss.lfm
+ skychart/pu_image.lfm
+ skychart/pu_imglist.lfm
+ skychart/pu_imglist.pas
+ skychart/pu_info.lfm
+ skychart/pu_main.lfm
+ skychart/pu_manualtelescope.lfm
+ skychart/pu_mosaic.lfm
+ skychart/pu_mount.lfm
+ skychart/pu_observatory_db.lfm
+ skychart/pu_observatory_db.pas
+ skychart/pu_obslist.lfm
+ skychart/pu_pascaleditor.lfm
+ skychart/pu_planetinfo.lfm
+ skychart/pu_position.lfm
+ skychart/pu_precession.lfm
+ skychart/pu_prepoint.lfm
+ skychart/pu_print.lfm
+ skychart/pu_printsetup.lfm
+ skychart/pu_progressbar.lfm
+ skychart/pu_scriptconfig.lfm
+ skychart/pu_scriptconfig.pas
+ skychart/pu_scriptengine.lfm
+ skychart/pu_search.lfm
+ skychart/pu_selectlayout.lfm
+ skychart/pu_selectlayout.pas
+ skychart/pu_tour.lfm
+ skychart/pu_tray.lfm
+ skychart/pu_tray.pas
+ skychart/pu_updcatalog.lfm
+ skychart/pu_voconfig.lfm
+ skychart/pu_zoom.lfm
+ skychart/revision.inc
+ skychart/safe_gtkrc
+ skychart/sample_client/PowerShell/democdc.ps1
+ skychart/sample_client/Qt/cdc.pro
+ skychart/sample_client/Qt/cdcClient.cpp
+ skychart/sample_client/Qt/cdcClient.h
+ skychart/sample_client/Qt/main.cpp
+ skychart/sample_client/Qt/readme
+ skychart/sample_client/Qt/tcpClient.cpp
+ skychart/sample_client/Qt/tcpClient.h
+ skychart/sample_client/astrolabe/Dask.pas
+ skychart/sample_client/astrolabe/PCI-Dask.dll
+ skychart/sample_client/astrolabe/README.txt
+ skychart/sample_client/astrolabe/astrolabe.ico
+ skychart/sample_client/astrolabe/astrolabe.ini
+ skychart/sample_client/astrolabe/astrolabe.lpi
+ skychart/sample_client/astrolabe/astrolabe.lpr
+ skychart/sample_client/astrolabe/astrolabe.png
+ skychart/sample_client/astrolabe/astrolabe.res
+ skychart/sample_client/astrolabe/astrolabe1.lfm
+ skychart/sample_client/astrolabe/astrolabe_static.ico
+ skychart/sample_client/astrolabe/astrolabe_static.lpi
+ skychart/sample_client/astrolabe/astrolabe_static.res
+ skychart/sample_client/astrolabe/dask.ini
+ skychart/sample_client/astrolabe/skychart_valdereuil.ini
+ skychart/sample_client/astrolabe/symbols/symbol1.png
+ skychart/sample_client/astrolabe/symbols/symbol10.png
+ skychart/sample_client/astrolabe/symbols/symbol11.png
+ skychart/sample_client/astrolabe/symbols/symbol11_f.png
+ skychart/sample_client/astrolabe/symbols/symbol11_fq.png
+ skychart/sample_client/astrolabe/symbols/symbol11_lq.png
+ skychart/sample_client/astrolabe/symbols/symbol11_n.png
+ skychart/sample_client/astrolabe/symbols/symbol2.png
+ skychart/sample_client/astrolabe/symbols/symbol4.png
+ skychart/sample_client/astrolabe/symbols/symbol5.png
+ skychart/sample_client/astrolabe/symbols/symbol6.png
+ skychart/sample_client/astrolabe/symbols/symbol7.png
+ skychart/sample_client/astrolabe/symbols/symbol8.png
+ skychart/sample_client/astrolabe/symbols/symbol9.png
+ skychart/sample_client/ds2cdc/README.txt
+ skychart/sample_client/ds2cdc/Sky_DDE_util.pas
+ skychart/sample_client/ds2cdc/VB.txt
+ skychart/sample_client/ds2cdc/build.sh
+ skychart/sample_client/ds2cdc/ds2cdc.dll.zip
+ skychart/sample_client/ds2cdc/ds2cdc.ico
+ skychart/sample_client/ds2cdc/ds2cdc.lpi
+ skychart/sample_client/ds2cdc/ds2cdc.lpr
+ skychart/sample_client/ds2cdc/ds2cdc.res
+ skychart/sample_client/ds2cdc/ds2cdc1.lfm
+ skychart/sample_client/ds2cdc/ds2cdc1.pas
+ skychart/sample_client/ds2cdc/tstdll.ico
+ skychart/sample_client/ds2cdc/tstdll.lpi
+ skychart/sample_client/ds2cdc/tstdll.lpr
+ skychart/sample_client/ds2cdc/tstdll.res
+ skychart/sample_client/ds2cdc/tstdll1.lfm
+ skychart/sample_client/ds2cdc/tstdll1.pas
+ skychart/sample_client/java/CdcClient.java
+ skychart/sample_client/java/TcpClient1.java
+ skychart/sample_client/java/TcpClient2.java
+ skychart/sample_client/pascal/cdc_client.lpi
+ skychart/sample_client/pascal/cdc_client.lpr
+ skychart/sample_client/pascal/cdc_client.lrs
+ skychart/sample_client/pascal/cdcclient1.lfm
+ skychart/sample_client/perl/chartlist.pl
+ skychart/sample_client/perl/chartlist.txt
+ skychart/sample_client/perl/tcpclient1.pl
+ skychart/sample_client/perl/tcpclient2.pl
+ skychart/sample_client/perl/tcpclient3.pl
+ skychart/sample_client/python/rise_set.py
+ skychart/sample_client/python/rise_set_list.txt
+ skychart/sample_client/python/testObsList.py
+ skychart/sample_client/python/testlist.txt
+ skychart/sample_client/script/client1.cmd
+ skychart/sample_client/script/client1.sh
+ skychart/sample_client/script/client2.sh
+ skychart/sample_client/script/vbclient.vbs
+ skychart/tass17.inc
+ skychart/testDE.lpi
+ skychart/testDE.lpr
+ skychart/u_constellation.pas
+ skychart/u_help.pas
+ skychart/u_scriptsocket.pas
+ skychart/u_translation.pas
+ skychart/unused_translation.sh
+ skychart/upsi_translation.pas
+ skychart/uscaledpi.pas
+ system_integration/Linux/debian/skychart-data-dso/DEBIAN/changelog
+ system_integration/Linux/debian/skychart-data-dso/DEBIAN/control
+ system_integration/Linux/debian/skychart-data-dso/DEBIAN/copyright
+ system_integration/Linux/debian/skychart-data-pictures/DEBIAN/changelog
+ system_integration/Linux/debian/skychart-data-pictures/DEBIAN/control
+ system_integration/Linux/debian/skychart-data-pictures/DEBIAN/copyright
+ system_integration/Linux/debian/skychart-data-stars/DEBIAN/changelog
+ system_integration/Linux/debian/skychart-data-stars/DEBIAN/control
+ system_integration/Linux/debian/skychart-data-stars/DEBIAN/copyright
+ system_integration/Linux/debian/skychart-spice-base/DEBIAN/changelog
+ system_integration/Linux/debian/skychart-spice-base/DEBIAN/control
+ system_integration/Linux/debian/skychart-spice-base/DEBIAN/copyright
+ system_integration/Linux/debian/skychart-spice-ext/DEBIAN/changelog
+ system_integration/Linux/debian/skychart-spice-ext/DEBIAN/control
+ system_integration/Linux/debian/skychart-spice-ext/DEBIAN/copyright
+ system_integration/Linux/debian/skychart/DEBIAN/changelog
+ system_integration/Linux/debian/skychart/DEBIAN/control
+ system_integration/Linux/debian/skychart/DEBIAN/copyright
+ system_integration/Linux/debian/skychart64/DEBIAN/changelog
+ system_integration/Linux/debian/skychart64/DEBIAN/control
+ system_integration/Linux/debian/skychart64/DEBIAN/copyright
+ system_integration/Linux/debian/skychartarm/DEBIAN/changelog
+ system_integration/Linux/debian/skychartarm/DEBIAN/control
+ system_integration/Linux/debian/skychartarm/DEBIAN/copyright
+ system_integration/Linux/debian/skychartarm64/DEBIAN/changelog
+ system_integration/Linux/debian/skychartarm64/DEBIAN/control
+ system_integration/Linux/debian/skychartarm64/DEBIAN/copyright
+ system_integration/Linux/debian/skychartqt6/DEBIAN/changelog
+ system_integration/Linux/debian/skychartqt6/DEBIAN/control
+ system_integration/Linux/debian/skychartqt6/DEBIAN/copyright
+ system_integration/Linux/debian/skychartqt6arm/DEBIAN/changelog
+ system_integration/Linux/debian/skychartqt6arm/DEBIAN/control
+ system_integration/Linux/debian/skychartqt6arm/DEBIAN/copyright
+ system_integration/Linux/rpm/SPECS/skychart-data-dso.spec
+ system_integration/Linux/rpm/SPECS/skychart-data-pictures.spec
+ system_integration/Linux/rpm/SPECS/skychart-data-stars.spec
+ system_integration/Linux/rpm/SPECS/skychart-spice-base.spec
+ system_integration/Linux/rpm/SPECS/skychart-spice-ext.spec
+ system_integration/Linux/rpm/SPECS/skychart.spec
+ system_integration/Linux/rpm/SPECS/skychart64.spec
+ system_integration/Linux/rpm/SPECS/skychartqt6.spec
+ system_integration/Linux/share/applications/net.ap_i.catgen.desktop
+ system_integration/Linux/share/applications/net.ap_i.skychart.desktop
+ system_integration/Linux/share/applications/net.ap_i.varobs.desktop
+ system_integration/Linux/share/doc/skychart/changelog
+ system_integration/Linux/share/doc/skychart/copyright
+ system_integration/Linux/share/icons/hicolor/32x32/apps/catgen.png
+ system_integration/Linux/share/icons/hicolor/32x32/apps/skychart.png
+ system_integration/Linux/share/icons/hicolor/32x32/apps/varobs.png
+ system_integration/Linux/share/icons/hicolor/48x48/apps/catgen.png
+ system_integration/Linux/share/icons/hicolor/48x48/apps/skychart.png
+ system_integration/Linux/share/icons/hicolor/48x48/apps/varobs.png
+ system_integration/Linux/share/icons/hicolor/96x96/apps/catgen.png
+ system_integration/Linux/share/icons/hicolor/96x96/apps/skychart.png
+ system_integration/Linux/share/icons/hicolor/96x96/apps/varobs.png
+ system_integration/Linux/share/icons/hicolor/scalable/apps/catgen.svg
+ system_integration/Linux/share/icons/hicolor/scalable/apps/skychart.svg
+ system_integration/Linux/share/icons/hicolor/scalable/apps/varobs.svg
+ system_integration/Linux/share/metainfo/net.ap_i.catgen.metainfo.xml
+ system_integration/Linux/share/metainfo/net.ap_i.skychart.metainfo.xml
+ system_integration/Linux/share/metainfo/net.ap_i.varobs.metainfo.xml
+ system_integration/Linux/share/mime/packages/net.ap_i.skychart.xml
+ system_integration/Linux/share/pixmaps/catgen.png
+ system_integration/Linux/share/pixmaps/skychart.png
+ system_integration/Linux/share/pixmaps/varobs.png
+ system_integration/Linux/skychart-data-dso/share/metainfo/net.ap_i.skychart.skychart_data_dso.metainfo.xml
+ system_integration/Linux/skychart-data-stars/share/metainfo/net.ap_i.skychart.skychart_data_stars.metainfo.xml
+ system_integration/MacOSX/pkg/cdcicon.app/Contents/Info.plist
+ system_integration/MacOSX/pkg/cdcicon.app/Contents/PkgInfo
+ system_integration/MacOSX/pkg/cdcicon.app/Contents/Resources/README.rtf
+ system_integration/MacOSX/pkg/skychart.app/Contents/Info.plist
+ system_integration/MacOSX/pkg/skychart.app/Contents/PkgInfo
+ system_integration/MacOSX/pkg/skychart.app/Contents/Resources/README.rtf
+ system_integration/MacOSX/pkg/skychart.app/Contents/Resources/catgenIcon.icns
+ system_integration/MacOSX/pkg/skychart.app/Contents/Resources/cdcIcon2.icns
+ system_integration/MacOSX/pkg/varobs.app/Contents/Info.plist
+ system_integration/MacOSX/pkg/varobs.app/Contents/PkgInfo
+ system_integration/MacOSX/pkg/varobs.app/Contents/Resources/README.rtf
+ system_integration/MacOSX/pkg/varobs.app/Contents/Resources/varobs.icns
+ system_integration/MacOSX/pkg/varobs_lpv_bulletin.app/Contents/Info.plist
+ system_integration/MacOSX/pkg/varobs_lpv_bulletin.app/Contents/PkgInfo
+ system_integration/MacOSX/pkg/varobs_lpv_bulletin.app/Contents/Resources/README.rtf
+ system_integration/MacOSX/readme_dso.txt
+ system_integration/MacOSX/readme_pictures.txt
+ system_integration/MacOSX/readme_spice.txt
+ system_integration/MacOSX/readme_stars.txt
+ system_integration/MacOSX/skychart64.pkgproj
+ system_integration/MacOSX/skychartarm.pkgproj
+ system_integration/Windows/data/mkzoneinfo.sh
+ system_integration/Windows/data/readme.txt
+ system_integration/Windows/installer/skychart-data-dso/Presetup/gins.bmp
+ system_integration/Windows/installer/skychart-data-dso/Presetup/readme.txt
+ system_integration/Windows/installer/skychart-data-dso/skychart-data-dso.iss
+ system_integration/Windows/installer/skychart-data-pictures/Presetup/gins.bmp
+ system_integration/Windows/installer/skychart-data-pictures/Presetup/readme.txt
+ system_integration/Windows/installer/skychart-data-pictures/skychart-data-pictures.iss
+ system_integration/Windows/installer/skychart-data-stars/Presetup/gins.bmp
+ system_integration/Windows/installer/skychart-data-stars/Presetup/readme.txt
+ system_integration/Windows/installer/skychart-data-stars/skychart-data-stars.iss
+ system_integration/Windows/installer/skychart-spice-base/Presetup/gins.bmp
+ system_integration/Windows/installer/skychart-spice-base/Presetup/readme.txt
+ system_integration/Windows/installer/skychart-spice-base/skychart-spice-base.iss
+ system_integration/Windows/installer/skychart-spice-ext/Presetup/gins.bmp
+ system_integration/Windows/installer/skychart-spice-ext/Presetup/readme.txt
+ system_integration/Windows/installer/skychart-spice-ext/skychart-spice-ext.iss
+ system_integration/Windows/installer/skychart/Presetup/gins.bmp
+ system_integration/Windows/installer/skychart/PrivateFiles/skychart.ini
+ system_integration/Windows/installer/skychart/astrolabe.iss
+ system_integration/Windows/installer/skychart/cdcv3.iss
+ system_integration/Windows/installer/skychart/cdcv3_64.iss
+ system_integration/Windows/installer/skychart/cdcvaldereuil.iss
+ uninstall.cmd
+ uninstall.sh
+ uninstall_darwin.sh
+ uninstall_win.sh
+ varobs/Makefile.in
+ varobs/ObsUnit.lfm
+ varobs/SettingUnit.lfm
+ varobs/aavsob1.lfm
+ varobs/aavsochart.lfm
+ varobs/bitmaps/mainicon/mkico.sh
+ varobs/bitmaps/mainicon/varobs.icns
+ varobs/bitmaps/mainicon/varobs.svg
+ varobs/bitmaps/mainicon/varobs128.png
+ varobs/bitmaps/mainicon/varobs32.png
+ varobs/bitmaps/mainicon/varobs48.png
+ varobs/bitmaps/mainicon/varobs96.png
+ varobs/detail1.lfm
+ varobs/manifest.res
+ varobs/param.pas
+ varobs/uscaledpi.pas
+ varobs/variables1.lfm
+ varobs/varobs.bmp
+ varobs/varobs.gif
+ varobs/varobs.ico
+ varobs/varobs.lpi
+ varobs/varobs.lrs
+ varobs/varobs.manifest
+ varobs/varobs.png
+ varobs/varobs.rc
+ varobs/varobs.res
+ varobs/varobs_1.png
+ varobs/varobs_lpv_bulletin.lpi
+ varobs/varobs_lpv_bulletin.lpr
+ varobs/varobs_lpv_bulletin.rc
+ varobs/varobs_lpv_bulletin.res
+Copyright: SkyChart contributors; see retained author notices
+License: GPL-2.0-or-later
+
+Files: system_integration/MacOSX/skychart-data-dso.packproj
+ system_integration/MacOSX/skychart-data-pictures.packproj
+ system_integration/MacOSX/skychart-data-spice-base.packproj
+ system_integration/MacOSX/skychart-data-spice-ext.packproj
+ system_integration/MacOSX/skychart-data-stars.packproj
+Copyright: © 2009 </string>
+License: GPL-2.0-or-later
+
+Files: pyproject.toml
+ tests/compliance/conftest.py
+ tests/compliance/test_reuse_policy.py
+ tools/__init__.py
+ tools/compliance/__init__.py
+ tools/compliance/reuse_policy.py
+ uv.lock
+Copyright: 2026 catoastro contributors
+License: GPL-3.0-or-later
+
+Files: skychart/cu_ascommount.pas
+ skychart/cu_indimount.pas
+ skychart/cu_mount.pas
+ skychart/u_ccdconfig.pas
+Copyright: Copyright (C) 2015 Patrick Chevalley
+License: GPL-3.0-or-later
+
+Files: skychart/u_290.pas
+Copyright: Copyright (C) 2017, 2022 by Han Kleijn, www.hnsky.org
+License: GPL-3.0-or-later
+
+Files: skychart/cu_alpacamanagement.pas
+ skychart/cu_ascomrest.pas
+ skychart/cu_ascomrestmount.pas
+Copyright: Copyright (C) 2019 Patrick Chevalley
+License: GPL-3.0-or-later
+
+Files: skychart/library/wcs/worldpos.c
+Copyright: Copyright (C) 1994-2011
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/wcs.h
+Copyright: Copyright (C) 1994-2016
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/wcs.c
+Copyright: Copyright (C) 1994-2017
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/hget1.c
+Copyright: Copyright (C) 1994-2018
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/hget.c
+Copyright: Copyright (C) 1994-2019
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/dsspos.c
+Copyright: Copyright (C) 1995-2002
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/cel.c
+ skychart/library/wcs/lin.c
+ skychart/library/wcs/proj.c
+ skychart/library/wcs/sph.c
+ skychart/library/wcs/wcslib.c
+ skychart/library/wcs/wcslib.h
+ skychart/library/wcs/wcstrig.c
+Copyright: Copyright (C) 1995-2002 Mark Calabretta
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/log.c
+Copyright: Copyright (C) 1995-2005 Mark Calabretta
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/wcscon1.c
+Copyright: Copyright (C) 1995-2006
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/hput1.c
+Copyright: Copyright (C) 1995-2007
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/wcscon.c
+Copyright: Copyright (C) 1995-2016
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/hput.c
+Copyright: Copyright (C) 1995-2018
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/imio.h
+Copyright: Copyright (C) 1996-2002
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/fortwcs.c
+Copyright: Copyright (C) 1996-2003
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/matchstar1.c
+Copyright: Copyright (C) 1996-2006
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/daoread.c
+ skychart/library/wcs/fitsfile1.h
+ skychart/library/wcs/fitshead.h
+ skychart/library/wcs/uacread.c
+ skychart/library/wcs/ujcread.c
+Copyright: Copyright (C) 1996-2007
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/imrotate.c
+ skychart/library/wcs/imrotate1.c
+Copyright: Copyright (C) 1996-2008
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/gscread.c
+Copyright: Copyright (C) 1996-2009
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/imsetwcs.c
+Copyright: Copyright (C) 1996-2010
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/fitswcs.c
+Copyright: Copyright (C) 1996-2011
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/imhfile.c
+ skychart/library/wcs/imio.c
+Copyright: Copyright (C) 1996-2012
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/fitswcs.h
+Copyright: Copyright (C) 1996-2013
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/tabread.c
+Copyright: Copyright (C) 1996-2014
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/findstar.c
+ skychart/library/wcs/imgetwcs.c
+ skychart/library/wcs/matchstar.c
+ skychart/library/wcs/sortstar.c
+Copyright: Copyright (C) 1996-2016
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/fitsfile.c
+ skychart/library/wcs/fitsfile.h
+Copyright: Copyright (C) 1996-2019
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/platepos.c
+Copyright: Copyright (C) 1998-2002
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/platefit.c
+Copyright: Copyright (C) 1998-2006
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/iget.c
+ skychart/library/wcs/wcscat1.h
+Copyright: Copyright (C) 1998-2007
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/tnxpos.c
+Copyright: Copyright (C) 1998-2008
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/binread.c
+Copyright: Copyright (C) 1998-2011
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/zpxpos.c
+Copyright: Copyright (C) 1998-2012
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/wcscat.h
+Copyright: Copyright (C) 1998-2013
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/ctgread.c
+Copyright: Copyright (C) 1998-2017
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/wcsinit.c
+Copyright: Copyright (C) 1998-2018
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/catutil.c
+Copyright: Copyright (C) 1998-2019
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/lwcs.h
+Copyright: Copyright (C) 1999-2006
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/actread.c
+Copyright: Copyright (C) 1999-2007
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/dateutil0.c
+Copyright: Copyright (C) 1999-2008
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/fileutil.c
+Copyright: Copyright (C) 1999-2014
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/dateutil.c
+Copyright: Copyright (C) 1999-2019
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/webread0.c
+Copyright: Copyright (C) 2000-2008
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/ty2read.c
+Copyright: Copyright (C) 2000-2017
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/webread.c
+Copyright: Copyright (C) 2000-2018
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/fortcat.c
+Copyright: Copyright (C) 2001-2003
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/tmcread.c
+Copyright: Copyright (C) 2001-2010
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/gsc2read.c
+Copyright: Copyright (C) 2001-2018
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/caphot.c
+Copyright: Copyright (C) 2002
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/str2dcpp.c
+Copyright: Copyright (C) 2002 Michael Ringgaard. All rights reserved.
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/ubcread.c
+Copyright: Copyright (C) 2003-2007
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/ucacread0.c
+Copyright: Copyright (C) 2003-2011
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/ucacread.c
+Copyright: Copyright (C) 2003-2018
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/distort.c
+Copyright: Copyright (C) 2004-2007
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/skybotread.c
+Copyright: Copyright (C) 2004-2009
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/sdssread.c
+ skychart/library/wcs/sdsssql.c
+Copyright: Copyright (C) 2004-2013
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/imutil.c
+Copyright: Copyright (C) 2006-2014
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/html2sp.c
+Copyright: Copyright (C) 2018
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/str2dsun.c
+Copyright: Copyright (c) 1988-1993 The Regents of the University of California.; Copyright (c) 1994 Sun Microsystems, Inc.
+License: LGPL-2.1-or-later
+
+Files: skychart/library/wcs/1_cdcfix.sh
+ skychart/library/wcs/Files
+ skychart/library/wcs/Makefile
+ skychart/library/wcs/Makefile.win32
+ skychart/library/wcs/Makefile.win64
+ skychart/library/wcs/NEWS
+ skychart/library/wcs/Readme
+ skychart/library/wcs/Update.sao
+ skychart/library/wcs/ang2str.c
+ skychart/library/wcs/cdcwcs.c
+ skychart/library/wcs/distort
+ skychart/library/wcs/healpix.diff
+ skychart/library/wcs/healpix.doc
+ skychart/library/wcs/mingw.txt
+ skychart/library/wcs/nut1981.c
+ skychart/library/wcs/nut2006.c
+ skychart/library/wcs/polfit.c
+ skychart/library/wcs/shrink.c
+ skychart/library/wcs/str2ang.c
+ skychart/library/wcs/tabsort.c
+ skychart/library/wcs/ucacread.c20130208
+Copyright: WCSTools contributors; see retained notices
+License: LGPL-2.1-or-later
+
+Files: skychart/component/bgrabitmap/Makefile.in
+ skychart/component/bgrabitmap/avifbgra.pas
+ skychart/component/bgrabitmap/basiccolorspace.inc
+ skychart/component/bgrabitmap/bezier.inc
+ skychart/component/bgrabitmap/bgraanimatedgif.pas
+ skychart/component/bgrabitmap/bgraarrow.pas
+ skychart/component/bgrabitmap/bgrabitmap.inc
+ skychart/component/bgrabitmap/bgrabitmap.pas
+ skychart/component/bgrabitmap/bgrabitmappack.lpk
+ skychart/component/bgrabitmap/bgrabitmappack.pas
+ skychart/component/bgrabitmap/bgrabitmappack4android.lpk
+ skychart/component/bgrabitmap/bgrabitmappack4android.pas
+ skychart/component/bgrabitmap/bgrabitmappack4android_freetype.lpk
+ skychart/component/bgrabitmap/bgrabitmappack4android_freetype.pas
+ skychart/component/bgrabitmap/bgrabitmappack4fpgui.lpk
+ skychart/component/bgrabitmap/bgrabitmappack4fpgui.pas
+ skychart/component/bgrabitmap/bgrabitmappack4nogui.lpk
+ skychart/component/bgrabitmap/bgrabitmappack4nogui.pas
+ skychart/component/bgrabitmap/bgrabitmappack4nolcl.lpk
+ skychart/component/bgrabitmap/bgrabitmappack4nolcl.pas
+ skychart/component/bgrabitmap/bgrabitmappack4nolcl_freetype.lpk
+ skychart/component/bgrabitmap/bgrabitmappack4nolcl_freetype.pas
+ skychart/component/bgrabitmap/bgrabitmaptypes.pas
+ skychart/component/bgrabitmap/bgrablend.pas
+ skychart/component/bgrabitmap/bgrablurgl.pas
+ skychart/component/bgrabitmap/bgracanvas.pas
+ skychart/component/bgrabitmap/bgracanvas2d.pas
+ skychart/component/bgrabitmap/bgracanvasgl.pas
+ skychart/component/bgrabitmap/bgraclasses.pas
+ skychart/component/bgrabitmap/bgracolorint.pas
+ skychart/component/bgrabitmap/bgracolorquantization.pas
+ skychart/component/bgrabitmap/bgracompressablebitmap.pas
+ skychart/component/bgrabitmap/bgracoordpool3d.pas
+ skychart/component/bgrabitmap/bgracustombitmap.inc
+ skychart/component/bgrabitmap/bgracustomtextfx.pas
+ skychart/component/bgrabitmap/bgradefaultbitmap.pas
+ skychart/component/bgrabitmap/bgradithering.pas
+ skychart/component/bgrabitmap/bgradnetdeserial.pas
+ skychart/component/bgrabitmap/bgrafillinfo.pas
+ skychart/component/bgrabitmap/bgrafilterblur.pas
+ skychart/component/bgrabitmap/bgrafilters.pas
+ skychart/component/bgrabitmap/bgrafilterscanner.pas
+ skychart/component/bgrabitmap/bgrafiltertype.pas
+ skychart/component/bgrabitmap/bgrafontgl.pas
+ skychart/component/bgrabitmap/bgrafpcanvas.inc
+ skychart/component/bgrabitmap/bgrafpgui.inc
+ skychart/component/bgrabitmap/bgrafpgui_uses.inc
+ skychart/component/bgrabitmap/bgrafpguibitmap.pas
+ skychart/component/bgrabitmap/bgrafreetype.pas
+ skychart/component/bgrabitmap/bgragifformat.pas
+ skychart/component/bgrabitmap/bgragradientoriginal.pas
+ skychart/component/bgrabitmap/bgragradients.pas
+ skychart/component/bgrabitmap/bgragradientscanner.pas
+ skychart/component/bgrabitmap/bgragraphics.pas
+ skychart/component/bgrabitmap/bgragrayscalemask.pas
+ skychart/component/bgrabitmap/bgragtkbitmap.pas
+ skychart/component/bgrabitmap/bgraiconcursor.pas
+ skychart/component/bgrabitmap/bgralayeroriginal.pas
+ skychart/component/bgrabitmap/bgralayers.pas
+ skychart/component/bgrabitmap/bgralazpaint.pas
+ skychart/component/bgrabitmap/bgralazresource.pas
+ skychart/component/bgrabitmap/bgralclbitmap.pas
+ skychart/component/bgrabitmap/bgralzpcommon.pas
+ skychart/component/bgrabitmap/bgramacbitmap.pas
+ skychart/component/bgrabitmap/bgramatrix3d.pas
+ skychart/component/bgrabitmap/bgramemdirectory.pas
+ skychart/component/bgrabitmap/bgramsegui.inc
+ skychart/component/bgrabitmap/bgramsegui_text.inc
+ skychart/component/bgrabitmap/bgramsegui_uses.inc
+ skychart/component/bgrabitmap/bgramseguibitmap.pas
+ skychart/component/bgrabitmap/bgramultifiletype.pas
+ skychart/component/bgrabitmap/bgranogui.inc
+ skychart/component/bgrabitmap/bgranogui_uses.inc
+ skychart/component/bgrabitmap/bgranoguibitmap.pas
+ skychart/component/bgrabitmap/bgraopengl.pas
+ skychart/component/bgrabitmap/bgraopengl3d.pas
+ skychart/component/bgrabitmap/bgraopengltype.pas
+ skychart/component/bgrabitmap/bgraopenraster.pas
+ skychart/component/bgrabitmap/bgrapaintnet.pas
+ skychart/component/bgrabitmap/bgrapalette.pas
+ skychart/component/bgrabitmap/bgrapapers.pas
+ skychart/component/bgrabitmap/bgrapath.pas
+ skychart/component/bgrabitmap/bgrapdf.pas
+ skychart/component/bgrabitmap/bgrapen.pas
+ skychart/component/bgrabitmap/bgraphongtypes.pas
+ skychart/component/bgrabitmap/bgraphoxo.pas
+ skychart/component/bgrabitmap/bgrapixel.inc
+ skychart/component/bgrabitmap/bgrapngcomn.pas
+ skychart/component/bgrabitmap/bgrapolygon.pas
+ skychart/component/bgrabitmap/bgrapolygonaliased.pas
+ skychart/component/bgrabitmap/bgraqtbitmap.pas
+ skychart/component/bgrabitmap/bgrareadavif.pas
+ skychart/component/bgrabitmap/bgrareadbmpmiomap.pas
+ skychart/component/bgrabitmap/bgrareadgif.pas
+ skychart/component/bgrabitmap/bgrareadico.pas
+ skychart/component/bgrabitmap/bgrareadjpeg.pas
+ skychart/component/bgrabitmap/bgrareadlzp.pas
+ skychart/component/bgrabitmap/bgrareadpcx.pas
+ skychart/component/bgrabitmap/bgrareadwebp.pas
+ skychart/component/bgrabitmap/bgrareadxpm.pas
+ skychart/component/bgrabitmap/bgrarenderer3d.pas
+ skychart/component/bgrabitmap/bgraresample.pas
+ skychart/component/bgrabitmap/bgrascanner.inc
+ skychart/component/bgrabitmap/bgrascene3d.pas
+ skychart/component/bgrabitmap/bgrascenetypes.pas
+ skychart/component/bgrabitmap/bgraslicescaling.pas
+ skychart/component/bgrabitmap/bgraspritegl.pas
+ skychart/component/bgrabitmap/bgrasse.inc
+ skychart/component/bgrabitmap/bgrasse.pas
+ skychart/component/bgrabitmap/bgrastreamlayers.pas
+ skychart/component/bgrabitmap/bgrasvg.pas
+ skychart/component/bgrabitmap/bgrasvgoriginal.pas
+ skychart/component/bgrabitmap/bgrasvgshapes.pas
+ skychart/component/bgrabitmap/bgrasvgtype.pas
+ skychart/component/bgrabitmap/bgratext.pas
+ skychart/component/bgrabitmap/bgratextbidi.pas
+ skychart/component/bgrabitmap/bgratextfx.pas
+ skychart/component/bgrabitmap/bgrathumbnail.pas
+ skychart/component/bgrabitmap/bgratransform.pas
+ skychart/component/bgrabitmap/bgratypewriter.pas
+ skychart/component/bgrabitmap/bgraunicode.pas
+ skychart/component/bgrabitmap/bgraunicodetext.pas
+ skychart/component/bgrabitmap/bgraunits.pas
+ skychart/component/bgrabitmap/bgrautf8.pas
+ skychart/component/bgrabitmap/bgravectorize.pas
+ skychart/component/bgrabitmap/bgrawinbitmap.pas
+ skychart/component/bgrabitmap/bgrawinresource.pas
+ skychart/component/bgrabitmap/bgrawriteavif.pas
+ skychart/component/bgrabitmap/bgrawritebmp.pas
+ skychart/component/bgrabitmap/bgrawritebmpmiomap.pas
+ skychart/component/bgrabitmap/bgrawritejpeg.pas
+ skychart/component/bgrabitmap/bgrawritelzp.pas
+ skychart/component/bgrabitmap/bgrawritepcx.pas
+ skychart/component/bgrabitmap/bgrawritewebp.pas
+ skychart/component/bgrabitmap/blendpixelinline.inc
+ skychart/component/bgrabitmap/blendpixels.inc
+ skychart/component/bgrabitmap/blendpixelsover.inc
+ skychart/component/bgrabitmap/blurbox.inc
+ skychart/component/bgrabitmap/blurfast.inc
+ skychart/component/bgrabitmap/blurnormal.inc
+ skychart/component/bgrabitmap/csscolorconst.inc
+ skychart/component/bgrabitmap/darwinlib.pas
+ skychart/component/bgrabitmap/density256.inc
+ skychart/component/bgrabitmap/expandedbitmap.pas
+ skychart/component/bgrabitmap/extendedcolorspace.inc
+ skychart/component/bgrabitmap/face3d.inc
+ skychart/component/bgrabitmap/generatedcolorspace.inc
+ skychart/component/bgrabitmap/generatedunicode.inc
+ skychart/component/bgrabitmap/generatedutf8.inc
+ skychart/component/bgrabitmap/geometrytypes.inc
+ skychart/component/bgrabitmap/lightingclasses3d.inc
+ skychart/component/bgrabitmap/linearrgbabitmap.pas
+ skychart/component/bgrabitmap/lineartexscan.inc
+ skychart/component/bgrabitmap/lineartexscan2.inc
+ skychart/component/bgrabitmap/linuxlib.pas
+ skychart/component/bgrabitmap/multishapeline.inc
+ skychart/component/bgrabitmap/object3d.inc
+ skychart/component/bgrabitmap/paletteformats.inc
+ skychart/component/bgrabitmap/part3d.inc
+ skychart/component/bgrabitmap/perspectivecolorscan.inc
+ skychart/component/bgrabitmap/perspectivescan.inc
+ skychart/component/bgrabitmap/perspectivescan2.inc
+ skychart/component/bgrabitmap/phongdraw.inc
+ skychart/component/bgrabitmap/phongdrawsse.inc
+ skychart/component/bgrabitmap/phonglight.inc
+ skychart/component/bgrabitmap/phonglightsse.inc
+ skychart/component/bgrabitmap/polyaliaspersp.inc
+ skychart/component/bgrabitmap/readme.txt
+ skychart/component/bgrabitmap/shapes3d.inc
+ skychart/component/bgrabitmap/spectraldata.inc
+ skychart/component/bgrabitmap/unibitmap.inc
+ skychart/component/bgrabitmap/unibitmapgeneric.inc
+ skychart/component/bgrabitmap/universaldrawer.pas
+ skychart/component/bgrabitmap/unzipperext.pas
+ skychart/component/bgrabitmap/uunittest.pas
+ skychart/component/bgrabitmap/vertex3d.inc
+ skychart/component/bgrabitmap/wordxyzabitmap.pas
+ skychart/component/bgrabitmap/xyzabitmap.pas
+Copyright: BGRABitmap contributors; see retained author notices
+License: LGPL-3.0-linking-exception
+
+Files: skychart/component/bgrabitmap/bgrareadbmp.pas
+ skychart/component/bgrabitmap/bgrareadtga.pas
+Copyright: Copyright (c) 2003 by Mazen NEIFER of the Free Pascal development team
+License: LGPL-3.0-linking-exception
+
+Files: skychart/component/bgrabitmap/bgrareadpng.pas
+ skychart/component/bgrabitmap/bgrawritepng.pas
+Copyright: Copyright (c) 2003 by the Free Pascal development team
+License: LGPL-3.0-linking-exception
+
+Files: skychart/component/bgrabitmap/bgrareadpsd.pas
+Copyright: Copyright (c) 2008 by the Free Pascal development team; Copyright flag
+License: LGPL-3.0-linking-exception
+
+Files: skychart/component/bgrabitmap/bgrawritetiff.pas
+Copyright: Copyright (c) 2012 by the Free Pascal development team
+License: LGPL-3.0-linking-exception
+
+Files: skychart/component/bgrabitmap/bgrareadtiff.pas
+Copyright: Copyright (c) 2012-2013 by the Free Pascal development team
+License: LGPL-3.0-linking-exception
+
+Files: skychart/component/bgrabitmap/libwebp.pas
+Copyright: Copyright 2010 Google Inc.
+License: LGPL-3.0-linking-exception
+
+Files: skychart/component/bgrabitmap/libavif.pas
+Copyright: Copyright 2019 Joe Drago. All rights reserved (originally as BSD-2-Clause)
+License: LGPL-3.0-linking-exception
+
+Files: skychart/component/multiframe/Makefile.in
+ skychart/component/multiframe/TMultiFrame.bmp
+ skychart/component/multiframe/childbutton.inc
+ skychart/component/multiframe/close.bmp
+ skychart/component/multiframe/makeres
+ skychart/component/multiframe/maxi.bmp
+ skychart/component/multiframe/mini.bmp
+ skychart/component/multiframe/multiframe.lrs
+ skychart/component/multiframe/multiframepackage.lpk
+ skychart/component/multiframe/multiframepackage.pas
+ skychart/component/multiframe/restore.bmp
+Copyright: 2007 Patrick Chevalley
+License: LicenseRef-LGPL-2.0-or-later-with-linking-exception
+
+Files: skychart/component/uniqueinstance/uniqueinstance.pas
+ skychart/component/uniqueinstance/uniqueinstanceraw.pas
+Copyright: Copyright (C) 2006 Luiz Americo Pereira Camara
+License: LicenseRef-LGPL-2.0-or-later-with-linking-exception
+
+Files: skychart/component/multiframe/ChildFrame.pas
+ skychart/component/multiframe/MultiFrame.pas
+Copyright: Copyright (C) 2007 Patrick Chevalley
+License: LicenseRef-LGPL-2.0-or-later-with-linking-exception
+
+Files: skychart/cu_tz.pas
+Copyright: Copyright (C) 2007 Patrick Chevalley  pch@ap-i.net
+License: LicenseRef-LGPL-2.0-or-later-with-linking-exception
+
+Files: skychart/component/multiframe/readme.txt
+Copyright: Copyright (C) 2007 Patrick Chevalley, http://www.ap-i.net
+License: LicenseRef-LGPL-2.0-or-later-with-linking-exception
+
+Files: skychart/mtpcpu.pas
+Copyright: Copyright (C) 2008 Mattias Gaertner mattias@freepascal.org
+License: LicenseRef-LGPL-2.0-or-later-with-linking-exception
+
+Files: skychart/lazhelphtml_fix.pas
+Copyright: Lazarus contributors; see retained author notices
+License: LicenseRef-LGPL-2.0-or-later-with-linking-exception
+
+Files: skychart/component/uniqueinstance/InstanceIcon.ico
+ skychart/component/uniqueinstance/Makefile.in
+ skychart/component/uniqueinstance/registeruniqueinstance.pas
+ skychart/component/uniqueinstance/tuniqueinstance.bmp
+ skychart/component/uniqueinstance/tuniqueinstance.png
+ skychart/component/uniqueinstance/uniqueicon.lrs
+ skychart/component/uniqueinstance/uniqueinstance_package.lpk
+ skychart/component/uniqueinstance/uniqueinstance_package.pas
+ skychart/component/uniqueinstance/uniqueinstancebase.pas
+Copyright: UniqueInstance contributors; see retained notices
+License: LicenseRef-LGPL-2.0-or-later-with-linking-exception
+
+Files: skychart/component/libsql/ModifiedArtisticLicense.txt
+Copyright: Copyright Holder to include your modifications in the Standard Version of the Package.; Copyright Holder. A Package modified in such a way shall still be considered the Standard Version.; Copyright Holder maintains some semblance of artistic control over the development of the package, while giving the users of the package the right to use and distribute the Package in a more-or-less customary fashion, plus the right to make reasonable modifications.; Copyright Holder" is whoever is named in the copyright or copyrights for the package.; Copyright Holder may not be used to endorse or commercially promote products derived from this software without specific prior written permission. This restriction does not per definition apply to open source projects. However, it is polite to give reference to the library in your documentation or product data.; Copyright Holder.; Copyright Holder, but only to the computing community at large as a market that must bear the fee.); Copyright Holder, and derivatives of that collection of files created through textual modification.
+License: LicenseRef-Modified-Artistic
+
+Files: skychart/component/libsql/ASyncDB.dcr
+ skychart/component/libsql/ASyncDB.pas
+ skychart/component/libsql/Makefile.in
+ skychart/component/libsql/about.txt
+ skychart/component/libsql/changes.txt
+ skychart/component/libsql/demo/project1.lpi
+ skychart/component/libsql/demo/project1.lpr
+ skychart/component/libsql/demo/unit1.lfm
+ skychart/component/libsql/demo/unit1.lrs
+ skychart/component/libsql/demo/unit1.pas
+ skychart/component/libsql/install.txt
+ skychart/component/libsql/libcheck.dpr
+ skychart/component/libsql/libsql.dpk
+ skychart/component/libsql/libsql.lpk
+ skychart/component/libsql/libsql.pas
+ skychart/component/libsql/libsql.res
+ skychart/component/libsql/libsqlK3.dpk
+ skychart/component/libsql/libsqlite.pas
+ skychart/component/libsql/libsqlite3.pas
+ skychart/component/libsql/libsqlversion.inc
+ skychart/component/libsql/lsdatasetbase.pas
+ skychart/component/libsql/lsdatasetquery.pas
+ skychart/component/libsql/lsdatasettable.pas
+ skychart/component/libsql/pasjansql.pas
+ skychart/component/libsql/passql.pas
+ skychart/component/libsql/passqlite.pas
+ skychart/component/libsql/pasthreadedsqlite.pas
+ skychart/component/libsql/readme.txt
+ skychart/component/libsql/sqlcomp_nodataset.pas
+ skychart/component/libsql/sqlcomponents.dcr
+ skychart/component/libsql/sqlcomponents.pas
+ skychart/component/libsql/sqlcomponentsK3.pas
+ skychart/component/libsql/sqlsupport.pas
+ skychart/component/libsql/staticsqlite3.pas
+ skychart/component/libsql/utf8util.pas
+ skychart/component/libsql/vclsql.pas
+Copyright: Rene Tegel and libsql contributors; see retained notices
+License: LicenseRef-Modified-Artistic
+
+
+Files: requirements-dev.lock
+Copyright: 2026 catoastro contributors
+License: GPL-3.0-or-later

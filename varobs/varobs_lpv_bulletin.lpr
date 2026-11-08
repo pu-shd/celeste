@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 program varobs_lpv_bulletin;
 
 {$mode objfpc}{$H+}

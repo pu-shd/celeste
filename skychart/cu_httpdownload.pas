@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 unit cu_httpdownload;
 {
 Copyright (C) 2024 Patrick Chevalley
