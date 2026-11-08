@@ -380,7 +380,7 @@
     <RunParams>
       <FormatVersion Value="2"/>
     </RunParams>
-    <RequiredPackages Count="24">
+    <RequiredPackages Count="23">
       <Item1>
         <PackageName Value="BGRABitmapPack"/>
       </Item1>
@@ -458,13 +458,9 @@
         <DefaultFilename Value="component/synapse/laz_synapse.lpk"/>
       </Item22>
       <Item23>
-        <PackageName Value="XmlParser"/>
-        <DefaultFilename Value="component/xmlparser/xmlparser.lpk"/>
-      </Item23>
-      <Item24>
         <PackageName Value="zoomimage"/>
         <DefaultFilename Value="component/zoomimage/zoomimage.lpk"/>
-      </Item24>
+      </Item23>
     </RequiredPackages>
     <Units Count="99">
       <Unit0>

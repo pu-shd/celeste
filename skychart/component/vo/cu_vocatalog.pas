@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  u_voconstant, httpsend, blcksock, LibXmlParser, LibXmlComps,
+  u_voconstant, httpsend, blcksock, cu_xmlreader,
   Classes, SysUtils;
 
 type
@@ -47,14 +47,14 @@ type
     FCatList: TStringList;
     currentitem: integer;
     http: THTTPSend;
-    XmlScanner: TEasyXmlScanner;
+    XmlScanner: TCatoXMLScanner;
     votable, description, info, table, tname, ArrayOfResource, aurl: boolean;
     resource: integer;
     catalog, catalog_desc, catalog_info, base_url, catalog_url: string;
-    procedure XmlStartTag(Sender: TObject; TagName: string; Attributes: TAttrList);
+    procedure XmlStartTag(Sender: TObject; TagName: string; Attributes: TXMLAttributes);
     procedure XmlContent(Sender: TObject; Content: string);
     procedure XmlEndTag(Sender: TObject; TagName: string);
-    procedure XmlEmptyTag(Sender: TObject; TagName: string; Attributes: TAttrList);
+    procedure XmlEmptyTag(Sender: TObject; TagName: string; Attributes: TXMLAttributes);
     procedure LoadCats;
     procedure GetCats;
     function GetCatList: TStringList;
@@ -119,11 +119,11 @@ constructor TVO_Catalogs.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
   http := THTTPSend.Create;
-  XmlScanner := TEasyXmlScanner.Create(nil);
+  XmlScanner := TCatoXMLScanner.Create(nil);
   XmlScanner.OnStartTag := XmlStartTag;
   XmlScanner.OnContent := XmlContent;
   XmlScanner.OnEndTag := XmlEndTag;
-  XmlScanner.OnEmptyTag := XmlEmptyTag;
+
   FCatList := TStringList.Create;
   Fvo_source := Vizier;
   Fvo_type := vo_types[Fvo_source];
@@ -309,7 +309,7 @@ begin
 end;
 
 procedure TVO_Catalogs.XmlStartTag(Sender: TObject; TagName: string;
-  Attributes: TAttrList);
+  Attributes: TXMLAttributes);
 begin
   // Vizier
   if Fvo_source = Vizier then
@@ -430,7 +430,7 @@ begin
 end;
 
 procedure TVO_Catalogs.XmlEmptyTag(Sender: TObject; TagName: string;
-  Attributes: TAttrList);
+  Attributes: TXMLAttributes);
 begin
   //nothing at the moment
 end;

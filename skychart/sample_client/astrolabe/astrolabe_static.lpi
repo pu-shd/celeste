@@ -76,7 +76,7 @@
         <LaunchingApplication PathPlusParams="/usr/bin/xterm -T 'Lazarus Run Output' -e $(LazarusDir)/tools/runwait.sh $(TargetCmdLine)"/>
       </local>
     </RunParams>
-    <RequiredPackages Count="18">
+    <RequiredPackages Count="17">
       <Item1>
         <PackageName Value="vosamp"/>
       </Item1>
@@ -136,13 +136,9 @@
         <DefaultFilename Value="component/synapse/source/lib/synapse.lpk"/>
       </Item16>
       <Item17>
-        <PackageName Value="XmlParser"/>
-        <DefaultFilename Value="component/xmlparser/xmlparser.lpk"/>
-      </Item17>
-      <Item18>
         <PackageName Value="zoomimage"/>
         <DefaultFilename Value="component/zoomimage/zoomimage.lpk"/>
-      </Item18>
+      </Item17>
     </RequiredPackages>
     <Units Count="73">
       <Unit0>

@@ -31,7 +31,6 @@ interface
 
 uses
   cu_vocatalog, cu_vodetail, cu_vodata,
-  LibXmlParser,
   LResources, Classes, SysUtils;
 
 procedure Register;

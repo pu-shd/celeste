@@ -5,7 +5,7 @@ unit cu_sampclient;
 
 interface
 
-uses cu_sampserver, ExtCtrls, LibXmlParser, LibXmlComps, Math,
+uses cu_sampserver, ExtCtrls, cu_xmlreader, Math,
   Classes, SysUtils,LazFileUtils, LazUTF8,HTTPSend, synautil;
 
 type
@@ -54,13 +54,12 @@ TSampClient = class(TObject)
     cparampos: integer;
     SampAsyncTimer: TTimer;
     aHTTP: THTTPSend;
-    XmlScanner: TEasyXmlScanner;
+    XmlScanner: TCatoXMLScanner;
     HttpServer:TTCPHttpDaemon;
     procedure InitScanner;
-    procedure XmlStartTag(Sender: TObject; TagName: String; Attributes: TAttrList);
+    procedure XmlStartTag(Sender: TObject; TagName: String; Attributes: TXMLAttributes);
     procedure XmlContent(Sender: TObject; Content: String);
     procedure XmlEndTag(Sender: TObject; TagName: String);
-    procedure XmlLoadExternal(Sender : TObject; SystemId, PublicId, NotationId : STRING; VAR Result : TXmlParser);
     procedure SampAsyncTimerTimer(Sender: TObject);
     function doRpcCall(p: string):boolean;
     function SampCall(m,p: string):boolean;overload;
@@ -144,11 +143,11 @@ begin
   SampAsyncTimer.Enabled:=false;
   SampAsyncTimer.Interval:=500;
   SampAsyncTimer.OnTimer:=@SampAsyncTimerTimer;
-  XmlScanner:=TEasyXmlScanner.Create(nil);
+  XmlScanner:=TCatoXMLScanner.Create(nil);
   XmlScanner.OnStartTag:=@XmlStartTag;
   XmlScanner.OnContent:=@XmlContent;
   XmlScanner.OnEndTag:=@XmlEndTag;
-  XmlScanner.OnLoadExternal:=@XmlLoadExternal;
+
   StartHTTPServer;
 end;
 
@@ -665,8 +664,7 @@ begin
  end;
 end;
 
-
-procedure TSampClient.XmlStartTag(Sender: TObject; TagName: String; Attributes: TAttrList);
+procedure TSampClient.XmlStartTag(Sender: TObject; TagName: String; Attributes: TXMLAttributes);
 begin
 if TagName='methodResponse' then methodResponse:=true
 else if methodResponse and(TagName='params') then begin
@@ -783,12 +781,6 @@ else if cparam and(TagName='value') then cvalue:=false
 else if cparamdata and(TagName='name') then cparamn:=false
 else if cparamdata and(TagName='value') then cparamv:=false
 else if cmember and cparamv and (TagName='array') then cparamarray:=false;
-end;
-
-procedure TSampClient.XmlLoadExternal(Sender : TObject; SystemId, PublicId, NotationId : STRING; VAR Result : TXmlParser);
-// do not try to load external resources
-begin
-Result := TXmlParser.Create;
 end;
 
 end.

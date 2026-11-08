@@ -43,7 +43,6 @@ for directory in \
   "$CATOASTRO_LAZARUS/components/lazutils/lib/$target" \
   "$CATOASTRO_LAZARUS/packager/units/$target" \
   "$project_root/skychart/component/vo/lib/$target-$widget" \
-  "$project_root/skychart/component/xmlparser/lib/$target-$widget" \
   "$project_root/skychart/component/synapse/lib/$target-$widget"; do
   [ -d "$directory" ] || { echo "FAILED: missing compiled unit directory $directory" >&2; exit 1; }
   flags+=("-Fu$directory")
@@ -55,6 +54,8 @@ fi
 # The test unit directory precedes the application package directories.
 "$compiler" "${flags[@]}" "$test_root/mocksource/cu_sampserver.pas"
 "$compiler" "${flags[@]}" "$test_root/mocksource/cu_sampclient.pas"
+"$compiler" "${flags[@]}" tests/vo-samp/xml-events.pas
+"$test_root/xml-events"
 "$compiler" "${flags[@]}" tests/vo-samp/vectors.pas
 if [ "$widget" = gtk2 ]; then
   xvfb-run -a "$test_root/vectors" "$project_root/tests/vo-samp" "$test_root/report.json"

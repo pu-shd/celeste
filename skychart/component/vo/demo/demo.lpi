@@ -41,7 +41,7 @@
         <MinVersion Valid="True"/>
       </Item3>
     </RequiredPackages>
-    <Units Count="14">
+    <Units Count="13">
       <Unit0>
         <Filename Value="demo.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -157,21 +157,13 @@
         <DefaultSyntaxHighlighter Value="LFM"/>
       </Unit11>
       <Unit12>
-        <Filename Value="../../xmlparser/LibXmlParser.pas"/>
-        <UnitName Value="LibXmlParser"/>
-        <WindowIndex Value="0"/>
-        <TopLine Value="630"/>
-        <CursorPos X="3" Y="1227"/>
-        <UsageCount Value="9"/>
-      </Unit12>
-      <Unit13>
         <Filename Value="../../../../../../compiler/lazarus/lcl/grids.pas"/>
         <UnitName Value="Grids"/>
         <WindowIndex Value="0"/>
         <TopLine Value="8210"/>
         <CursorPos X="1" Y="8230"/>
         <UsageCount Value="9"/>
-      </Unit13>
+      </Unit12>
     </Units>
     <JumpHistory Count="30" HistoryIndex="29">
       <Position1>

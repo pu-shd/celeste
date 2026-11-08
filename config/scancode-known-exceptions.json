@@ -432,30 +432,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "828e4b638e189bec24946f6263f6b5d124268e2eda32f71b14ca71856a459309"
     },
-    "skychart/component/xmlparser/LibXmlComps.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/12",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "c8ba57799a532bb191cfd4d93fa0bc198bb5b0b9caf6f71cca67c347f97ee343"
-    },
-    "skychart/component/xmlparser/LibXmlParser.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/12",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "fdc34c5c3d0c5c63821642ebdff9b2aeb55703975b9a69376724007d92805ac1"
-    },
-    "skychart/component/xmlparser/Licence.txt": {
-      "expression": "LicenseRef-scancode-warranty-disclaimer",
-      "issue": "https://github.com/pu-shd/cartes/issues/12",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "eacac51cf0e6bbc5847d05c1052cc8c2bd937158b1485e9e6556a5902f1cb034"
-    },
-    "skychart/component/xmlparser/xmlparser.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/12",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "6177f05992a7297eb3e32f39058bc76d2fe009ee97a41f9f661f2327662bc901"
-    },
     "skychart/cu_tz.pas": {
       "expression": "LicenseRef-scancode-unknown-spdx AND (LGPL-2.0-or-later AND LicenseRef-scancode-linking-exception-lgpl-2.0plus AND LicenseRef-scancode-other-copyleft)",
       "issue": "https://github.com/pu-shd/cartes/issues/27",

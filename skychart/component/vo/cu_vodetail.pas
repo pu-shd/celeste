@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  u_voconstant, httpsend, blcksock, LibXmlParser, LibXmlComps,
+  u_voconstant, httpsend, blcksock, cu_xmlreader,
   Classes, SysUtils;
 
 type
@@ -47,18 +47,16 @@ type
     Nlist: integer;
     Fnrow: TIntegerArray;
     http: THTTPSend;
-    XmlScanner: TEasyXmlScanner;
+    XmlScanner: TCatoXMLScanner;
     votable, table, param, descr, definition, field, Coord, Magnitude, Size: boolean;
     resource: integer;
     Fequinox, Fepoch, Fsystem, Fcatalog, cat_desc: TStringArray;
     param_desc, resdesc, Fequ, Fepo, Fsys, resourcename: string;
     fieldnum: integer;
-    procedure XmlStartTag(Sender: TObject; TagName: string; Attributes: TAttrList);
+    procedure XmlStartTag(Sender: TObject; TagName: string; Attributes: TXMLAttributes);
     procedure XmlContent(Sender: TObject; Content: string);
     procedure XmlEndTag(Sender: TObject; TagName: string);
-    procedure XmlEmptyTag(Sender: TObject; TagName: string; Attributes: TAttrList);
-    procedure XmlLoadExternal(Sender: TObject; SystemId, PublicId, NotationId: string;
-      var Result: TXmlParser);
+    procedure XmlEmptyTag(Sender: TObject; TagName: string; Attributes: TXMLAttributes);
     procedure NewList;
     procedure ClearList;
     procedure LoadDetail;
@@ -122,12 +120,11 @@ constructor TVO_Detail.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
   http := THTTPSend.Create;
-  XmlScanner := TEasyXmlScanner.Create(nil);
+  XmlScanner := TCatoXMLScanner.Create(nil);
   XmlScanner.OnStartTag := XmlStartTag;
   XmlScanner.OnContent := XmlContent;
   XmlScanner.OnEndTag := XmlEndTag;
-  XmlScanner.OnEmptyTag := XmlEmptyTag;
-  XmlScanner.OnLoadExternal := XmlLoadExternal;
+
   Fbaseurl := '';
   Fvopath := '.';
   Nlist := 0;
@@ -315,9 +312,11 @@ begin
 end;
 
 procedure TVO_Detail.XmlStartTag(Sender: TObject; TagName: string;
-  Attributes: TAttrList);
+  Attributes: TXMLAttributes);
 begin
-  if TagName = 'VOTABLE' then
+  if TagName = 'COOSYS' then
+    XmlEmptyTag(Sender, TagName, Attributes)
+  else if TagName = 'VOTABLE' then
     votable := True
   else if (resource>0) and (TagName = 'TABLE') then
   begin
@@ -406,7 +405,7 @@ begin
 end;
 
 procedure TVO_Detail.XmlEmptyTag(Sender: TObject; TagName: string;
-  Attributes: TAttrList);
+  Attributes: TXMLAttributes);
 var
   i: integer;
   buf, b1, b2, b3, b4: string;
@@ -449,13 +448,6 @@ begin
     if pos('phys.angSize', FRecUCD[Nlist - 1][fieldnum]) > 0 then
       Size := True;
   end;
-end;
-
-procedure TVO_Detail.XmlLoadExternal(Sender: TObject;
-  SystemId, PublicId, NotationId: string; var Result: TXmlParser);
-// do not try to load the dtd
-begin
-  Result := TXmlParser.Create;
 end;
 
 end.
