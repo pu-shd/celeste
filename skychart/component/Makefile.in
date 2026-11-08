@@ -1,81 +1,29 @@
-#   File generated automatically by Lazarus Package Manager
-#
-#   Makefile.fpc for CDCcomponents 0.0
-#
-#   This file was generated on 8-10-08
-
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+# Native component build configuration, regenerated for catoastro.
 [package]
 name=cdccomponents
 version=0.0
 
 [target]
-dirs=synapse \
-     libsql \
-     mrecsort \
-     uniqueinstance \
-     xmlparser \
-     enhedits \
-     radec \
-     zoomimage \
-     downloaddialog \
-     jdcalendar \
-     multiframe \
-     bgrabitmap \
-     indiclient \
-     vo \
-     vosamp
+dirs=synapse libsql mrecsort uniqueinstance enhedits radec zoomimage downloaddialog jdcalendar multiframe bgrabitmap indiclient vo vosamp
 units=cdccomponents.pas
 
 [compiler]
 unittargetdir=lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)
-unitdir=uniqueinstance/lib/$(CPU_TARGET)-$(OS_TARGET)/ jdcalendar/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ downloaddialog/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ bgrabitmap/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ enhedits/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ libsql/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ mrecsort/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/  multiframe/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ radec/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ zoomimage/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ vo/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ vosamp/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ indiclient/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ synapse/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ xmlparser/lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/ $(LAZDIR)/lcl/units/$(CPU_TARGET)-$(OS_TARGET)/ $(LAZDIR)/lcl/units/$(CPU_TARGET)-$(OS_TARGET)/$(LCL_PLATFORM)/ $(LAZDIR)/components/lazutils/lib/$(CPU_TARGET)-$(OS_TARGET)  $(LAZDIR)/packager/units/$(CPU_TARGET)-$(OS_TARGET)/ ./
-includedir=./
-options=  $(fpcopts) -dUseCThreads -dLCL -dLCL$(LCL_PLATFORM) -MObjFPC -Sgi
+unitdir=$(LAZDIR)/lcl/units/$(CPU_TARGET)-$(OS_TARGET)/ $(LAZDIR)/lcl/units/$(CPU_TARGET)-$(OS_TARGET)/$(LCL_PLATFORM)/ $(LAZDIR)/packager/units/$(CPU_TARGET)-$(OS_TARGET)/ ./
+options=$(fpcopts) -dUseCThreads -dLCL -dLCL$(LCL_PLATFORM) -MObjFPC -Sgi
 
 [clean]
-files=$(wildcard $(COMPILER_UNITTARGETDIR)/*$(OEXT)) \
-      $(wildcard $(COMPILER_UNITTARGETDIR)/*$(PPUEXT)) \
-      $(wildcard $(COMPILER_UNITTARGETDIR)/*$(RSTEXT)) \
-      $(wildcard $(COMPILER_UNITTARGETDIR)/*.compiled) \
-      $(wildcard *$(OEXT)) $(wildcard *$(PPUEXT)) $(wildcard *$(RSTEXT))
+files=$(wildcard lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/*$(OEXT)) $(wildcard lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/*$(PPUEXT))
 
 [prerules]
 LAZDIR=%LAZDIR%
-# Compiler options
-ifndef fpcopts 
-ifeq ($(CPU_TARGET),aarch64)
-fpcopts=-O-  -CX -XX -Xs 
-else
-fpcopts=-O3  -CX -XX -Xs 
-endif
-endif
-# LCL Platform
-ifndef LCL_PLATFORM
-ifeq ($(OS_TARGET),win32)
-LCL_PLATFORM=win32
-else
-ifeq ($(OS_TARGET),win64)
-LCL_PLATFORM=win32
-else
-ifeq ($(OS_TARGET),darwin)
-ifeq ($(CPU_TARGET),i386)
-LCL_PLATFORM=carbon
-else
-LCL_PLATFORM=cocoa
-endif
-else
-LCL_PLATFORM=qt5
-endif
-endif
-endif
-endif
+fpcopts?=-O- -CX -XX -Xs
 export LCL_PLATFORM
 
 [rules]
-.PHONY: all
-
+.PHONY: all outdir
 outdir:
 	mkdir -p lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)
-
-all: outdir synapse_all libsql_all mrecsort_all uniqueinstance_all xmlparser_all bgrabitmap_all indiclient_all enhedits_all radec_all zoomimage_all downloaddialog_all jdcalendar_all multiframe_all  vo_all vosamp_all cdccomponents$(PPUEXT)
-
+all: outdir synapse_all libsql_all mrecsort_all uniqueinstance_all enhedits_all radec_all zoomimage_all downloaddialog_all jdcalendar_all multiframe_all bgrabitmap_all indiclient_all vo_all vosamp_all cdccomponents$(PPUEXT)

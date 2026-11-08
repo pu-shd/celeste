@@ -15,7 +15,6 @@ dirs="skychart/component/synapse \
      skychart/component/libsql \
      skychart/component/mrecsort \
      skychart/component/uniqueinstance \
-     skychart/component/xmlparser \
      skychart/component/bgrabitmap \
      skychart/component/enhedits \
      skychart/component/radec \
