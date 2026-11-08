@@ -37,7 +37,7 @@ FreeType and Cairo classes are absent and therefore not linked.
 | CALCEPH (`libcalceph.dylib`) | CeCILL-C OR CeCILL-B OR CeCILL-2.1 | dylib | OK: elect CeCILL-2.1 (GPL-compatible); notice |
 | HEALPix (`libchealpix.dylib`) | GPL-2.0-or-later | dylib | OK |
 | WCSTools libwcs (`libcdcwcs.dylib`) | LGPL-2.1-or-later (`library/wcs/COPYING`) | dylib | OK; `poly.c` (Bertin) lacks a header |
-| **TurboPower IPro** (Lazarus) | **MPL-1.1 only** (`iphtml.pas`); `TIpHtml` linked, used by `pu_detail`, `pu_getdss` | skychart | **Incompatible with the GPL as written.** Likely resolution: MPL-1.1 §6.2 lets recipients use the code under any later MPL version, and MPL-2.0 is GPL-compatible. **Confirm** that path, or obtain an exception from the SkyChart copyright holders. |
+| **TurboPower IPro** (Lazarus) | **MPL-1.1 only** (`iphtml.pas`); `TIpHtml` linked, used by `pu_detail`, `pu_getdss` | skychart | **Incompatible with the GPL.** Upgrading to MPL-2.0 under MPL-1.1 §6.2 does not help: MPL-2.0 §1.5(b) treats code previously available only under MPL-1.1 as “Incompatible With Secondary Licenses”. Resolve by replacing IPro, or by an exception from the SkyChart copyright holders. |
 | **destructor.de XML parser** | DSL: “You must not charge any fees or royalties for the usage of … source codes or their derivates” (`component/xmlparser/Licence.txt`) | skychart (VO features) | **Restriction beyond the GPL: needs rights holder** (relicense) or replacement |
 | **getdss** (`libgetdss.dylib`) | AURA “All Rights Reserved” (`hinv.cpp`, `dodecode.cpp`); Bill Gray's code has no license | dylib | **No redistribution grant: needs rights holder**, or exclude the library (DSS/RealSky CD-ROM extraction, a niche feature) |
 | **plan404** (`libplan404.dylib`, Steve Moshier) | No copyright or license statement anywhere in `library/plan404` | dylib | **Needs rights holder** (Moshier's code is widely redistributed, but nothing in the tree grants it) |
@@ -95,8 +95,9 @@ CALCEPH, OpenNGC, MPL or CeCILL texts.
    snapshot set; add xplanet, OpenSSL, libjpeg, libpng) to the published source tarball.
 
 **Needs upstream or rights holders (block a public release until answered):**
-5. TurboPower IPro: confirm use under MPL-2.0 via MPL-1.1 §6.2 (GPL-compatible), or obtain
-   a linking exception from the SkyChart copyright holders.
+5. TurboPower IPro: replace it (an MPL-2.0 upgrade does not make MPL-1.1-only code
+   GPL-compatible; see MPL-2.0 §1.5(b)), or obtain a linking exception from the SkyChart
+   copyright holders.
 6. destructor.de XML parser, mrecsort, enhedits: ask upstream to replace them or obtain
    grants; alternatively patch them out (XML parser: VO features; mrecsort: catalog
    sorting).
