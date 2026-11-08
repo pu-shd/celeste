@@ -54,6 +54,8 @@ fi
 # The test unit directory precedes the application package directories.
 "$compiler" "${flags[@]}" "$test_root/mocksource/cu_sampserver.pas"
 "$compiler" "${flags[@]}" "$test_root/mocksource/cu_sampclient.pas"
+"$compiler" "${flags[@]}" tests/vo-samp/download.pas
+"$test_root/download" "$project_root/tests/vo-samp/fixtures/vizier-afgl.xml" "$test_root/cache"
 "$compiler" "${flags[@]}" tests/vo-samp/xml-events.pas
 "$test_root/xml-events"
 "$compiler" "${flags[@]}" tests/vo-samp/vectors.pas
