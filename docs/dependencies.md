@@ -69,6 +69,18 @@ versions succeeds.
 * SkyChart's component makefiles call `fpc` from `PATH`, so the bootstrap compiler must
   not remain installed (provisioning uninstalls it and checks `command -v fpc`).
 
+### Hardened runtime (2026-11-08, final test in the clean VM)
+
+* The notarized build launched but loaded none of its own dylibs and stopped at
+  "Could not load libcdcwcs" (SkyChart's `--verbose` trace ends at `Load cdcwcs`).
+  SkyChart calls `LoadLibrary('libcdcwcs.dylib')` with a bare name after changing to its
+  folder; under the hardened runtime `dyld` no longer searches the current directory (nor
+  `~/lib`). The unsigned candidate was unaffected, which is why only the final test caught
+  it.
+* `patches/0002-…` adds `LoadAppLibrary` (macOS: `slash(Appdir)+name` first, then the bare
+  name) at all seven `LoadLibrary` calls. With a Developer ID, hardened-runtime signature
+  all five bundle dylibs and OpenSSL load, and start-up continues past `Main Init`.
+
 ## Libraries in the distribution
 
 | File | Built from | Loaded how | License |

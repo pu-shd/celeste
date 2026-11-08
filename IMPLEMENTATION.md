@@ -316,9 +316,12 @@ link is broken, so the tooling uses `xcrun --sdk macosx` explicitly.
    of the VM candidate test passes: skychart stays running in the guest's desktop and
    loads all five bundle dylibs plus the bundled OpenSSL. Next: the manual candidate
    questions (`./scripts/test.sh --native --version 4.3-5054-c1` in a Terminal), then
-   mark `toolchain.lock.json` `verified`. Library loading under the hardened runtime is
-   confirmed only after signing (verify stage).
-3. Configure the Developer ID identity and `cartes-notary` profile (`docs/signing.md`).
+   mark `toolchain.lock.json` `verified` (done, PR #1). The final test in the clean VM
+   found that the notarized app could not load its dylibs under the hardened runtime;
+   fixed by `patches/0002-…` and confirmed with a Developer ID, hardened-runtime build.
+3. Done: Developer ID identity `DA60E7B2…` (team `W7EJE9LZ23`) and the existing `notary`
+   profile are configured in `.env`; signing and notarization of the provisional build
+   succeeded (both submissions `Accepted`).
 4. Resolve `license_review` items, especially xplanet and OpenSSL corresponding source.
 5. Run the first release (`docs/release.md`), including the quarantined final test on a
    clean Mac, and commit its evidence.
