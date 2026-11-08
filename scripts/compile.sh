@@ -22,6 +22,7 @@ case "${1:---container}" in
       ./configure fpcbin=/opt/fpc/bin fpc=/opt/fpc/lib/fpc/3.2.3 \
         lazarus=/opt/lazarus prefix=/work/build/stage target=aarch64-linux
       make CPU_TARGET=aarch64 LCL_PLATFORM=gtk2 clean
+      mkdir -p skychart/units/aarch64-linux-gtk2 varobs/units/aarch64-linux-gtk2
       make -C skychart/component CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
       make -C skychart/library/catalog CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
       make -C skychart cdc catgen CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
