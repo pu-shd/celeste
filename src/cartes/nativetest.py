@@ -35,6 +35,7 @@ REQUIRED_PATHS = (
     "libcalceph.dylib",
     "data/jpleph/default-de441-1.bsp",
     "data/jpleph/default-de441-2.bsp",
+    "data/jpleph/catoastro-planfit.bin",
     "libcdcwcs.dylib",
     "libchealpix.dylib",
     "libplan404.dylib",

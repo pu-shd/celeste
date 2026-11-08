@@ -236,7 +236,9 @@ def test_candidate_requires_online_dss_without_cdrom_library(tmp_path: Path) -> 
     assert all(check.result == "pass" for check in checks)
 
 
-@pytest.mark.parametrize("name", ["default-de441-1.bsp", "default-de441-2.bsp"])
+@pytest.mark.parametrize(
+    "name", ["default-de441-1.bsp", "default-de441-2.bsp", "catoastro-planfit.bin"]
+)
 def test_primary_ephemerides_required_in_candidate(tmp_path: Path, name: str) -> None:
     dist = _dist(tmp_path)
     relative = "data/jpleph/" + name
