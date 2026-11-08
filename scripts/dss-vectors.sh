@@ -34,6 +34,8 @@ test_root="$project_root/build/dss"
 mkdir -p "$test_root/units" "$test_root/cache"
 flags=(-MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -dLCL "-dLCL$widget"
   "-Fu$test_root/units" "-Fu$project_root/tests/dss"
+  "-Fu$CATOASTRO_LAZARUS/lcl/units/$target/$widget"
+  "-Fu$CATOASTRO_LAZARUS/ideintf/units/$target/$widget"
   "-Fu$project_root/skychart/units/$target-$widget" "-Fu$project_root/skychart"
   "-FU$test_root/units" "-FE$test_root")
 while IFS= read -r -d '' directory; do
