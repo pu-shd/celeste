@@ -47,6 +47,23 @@ new image instead of mutating an existing one.
 `toolchain.lock.json` is `provisional` until a native build and test with exactly these
 versions succeeds.
 
+### First native build (2026-11-07, build VM, macOS 27.2, CLT 27.2)
+
+* SkyChart needs much more of Lazarus than `lazbuild`: the cocoa LCL, `lazcontrols`,
+  `synedit`, `turbopower_ipro`, `printers`, `cairocanvas`, `PascalScript`, `ideintf`, and
+  `tools/svn2revisioninc`. Building `lazbuild lcl basecomponents bigidecomponents tools`
+  with `LCL_PLATFORM=cocoa` produces all of them (93 s in the VM). Lazarus 4 keeps
+  `ideintf` under `components/`; SkyChart's makefile still lists the old path, which is
+  harmless.
+* Upstream's `install_darwin.sh` uses `$destdir` unquoted, so the install prefix must not
+  contain spaces (`stage/skychart`, renamed to “Cartes du Ciel” on transfer).
+* **Blocker:** every SkyChart unit compiles, but linking fails with
+  `ld: malformed method list atom ... (cocoawsextctrls.o), fixups found beyond the number
+  of method entries`. FPC 3.2.2 emits Objective-C method lists the current Apple linker
+  (ld-27106.1) rejects, and `-ld_classic` is gone ("no longer supported and will be
+  ignored"). A newer compiler is needed: most likely FPC from the `fixes_3_2` branch at a
+  pinned commit, bootstrapped from 3.2.2 inside the build VM. Not yet tried.
+
 ## Libraries in the distribution
 
 | File | Built from | Loaded how | License |

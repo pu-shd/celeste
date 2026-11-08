@@ -302,10 +302,12 @@ link is broken, so the tooling uses `xcrun --sdk macosx` explicitly.
 
 ### Remaining (requires the operator)
 
-1. Set the VM settings in `.env` (`docs/build.md`) and run `./scripts/vm.sh provision`
-   (unattended; downloads about 26 GB), then `boundary-check`. The VM flow is tested only
-   with fakes so far; the first real run will confirm the macOS 27 guest provisioning,
-   `softwareupdate` Command Line Tools install, and Homebrew `fpc` in the guest.
+1. Done on the operator's Mac (2026-11-07): golden image provisioned unattended and sealed;
+   `boundary-check` passes all guest checks. First real run found and fixed three issues
+   (macOS 27 Command Line Tools label, empty update catalog after first boot, unflushed
+   final writes on forced power-off).
+   Open: choose a compiler that links Cocoa apps with the current Apple linker (FPC 3.2.2
+   fails at link; see `docs/dependencies.md`, "First native build").
 2. Run the first provisional build and candidate test; add patches if needed
    (most likely for dylib loading); mark `toolchain.lock.json` `verified`.
 3. Configure the Developer ID identity and `cartes-notary` profile (`docs/signing.md`).
