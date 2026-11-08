@@ -176,6 +176,12 @@ class World:
         for needle, result in table.items():
             if needle in joined:
                 return result
+        if cmd[0] == "/usr/bin/find" and "*.map" in cmd:
+            return (
+                0,
+                "".join(f"{cmd[1]}/{name}\n" for name in ("cdc.map", "varobs.map", "catgen.map")),
+                "",
+            )
         if cmd[:3] == ["/usr/bin/shasum", "-a", "256"]:
             digest = self.file_hashes.get(cmd[3], "a" * 64)
             return 0, f"{digest}  {cmd[3]}\n", ""
@@ -260,7 +266,19 @@ def _golden(name: str = "cartes-golden-0123456789abcdef") -> vm.Golden:
     return vm.Golden(name, _tc_dict(), "/Users/cartes/toolchain/lazarus-x", "2026-11-07T00:00:00Z")
 
 
-def _candidate_tar(with_app: bool = True, link: bool = False) -> bytes:
+def _add_maps(tf: tarfile.TarFile) -> None:
+    for name in ("cdc.map", "varobs.map", "catgen.map"):
+        data = (
+            b"# Path: /tmp/program\n# Arch: arm64\n# Object files:\n"
+            b"[  1] /tmp/cu_planet.o\n# Sections:\n# Symbols:\n"
+            b"0x100000000 0x10 [  1] _main\n"
+        )
+        info = tarfile.TarInfo(f"linkmaps/{name}")
+        info.size = len(data)
+        tf.addfile(info, io.BytesIO(data))
+
+
+def _candidate_tar(with_app: bool = True, link: bool = False, maps: bool = True) -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tf:
         names = ["skychart/skychart.app/Contents/Info.plist"] if with_app else ["x/y"]
@@ -274,6 +292,8 @@ def _candidate_tar(with_app: bool = True, link: bool = False) -> bytes:
             info.type = tarfile.SYMTYPE
             info.linkname = "/Users/operator/.ssh"
             tf.addfile(info)
+        if maps:
+            _add_maps(tf)
     return buf.getvalue()
 
 
@@ -509,7 +529,7 @@ def test_build_in_vm_end_to_end(tmp_path: Path, repo_root: Path) -> None:
     assert any(c[0] == "stop" and c[-1] == clone for c in world.tart_calls)
     assert world.tart_calls[-1] == ["delete", clone] and clone not in world.vms
     # upstream build ran in the guest, never on the host
-    assert any("'fpcopts=-CX -XX -Xs -Cs8388608'" in r for r in world.raw)
+    assert any("'fpcopts=-CX -XX -Xs -Cs8388608 -Xm'" in r for r in world.raw)
     assert not any("install_nonfree" in r for r in world.raw)
     assert world.puts == [
         (str(tmp_path / "build-input.tar"), f"cartes@{IP}:{vm.GUEST_INBOX}/build-input.tar")
@@ -786,6 +806,7 @@ def test_build_stage_with_vm_backend_records_boundary(
         info = tarfile.TarInfo("skychart/skychart.app/Contents/Info.plist")
         info.size = len(plist)
         tf.addfile(info, io.BytesIO(plist))
+        _add_maps(tf)
     world, build_input, _ = _build_world(tmp_path, candidate_tar=buf.getvalue())
     host, *_ = _host(world, tmp_path)
     monkeypatch.setattr(vm, "make_host", lambda *a, **k: host)
@@ -808,6 +829,8 @@ def test_build_stage_with_vm_backend_records_boundary(
     assert {c["result"] for c in data["boundary"]["checks"]} == {"pass"}
     assert data["toolchain"]["developer_tools_kind"] == "command_line_tools"
     assert data["candidate"]["version_plists"] == ["skychart.app/Contents/Info.plist"]
+    with ctx.store().open() as st:
+        assert st.output("built", "link_map_archive").is_file()
     assert Path(data["candidate_dir"]).is_relative_to(tmp_path / "sign")
     import os
 
@@ -1224,3 +1247,21 @@ def test_verify_without_report_needs_vm_backend(repo_root: Path, tmp_path: Path)
     }
     with pytest.raises(ConfigError, match="--report"):
         stages.verify_stage(stages.Context(repo_root, FakeRunner(), env, "4.3-5054-c1"), None)
+
+
+def test_build_collects_required_maps(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path)
+    result = _build(world, tmp_path, repo_root)
+    assert sorted(p.name for p in result.link_maps.rglob("*.map")) == [
+        "catgen.map",
+        "cdc.map",
+        "varobs.map",
+    ]
+    assert any("linkmaps" in " ".join(c) for c in world.remote)
+
+
+def test_build_refuses_missing_map_archive(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path, candidate_tar=_candidate_tar(maps=False))
+    with pytest.raises(IntegrityError, match="link maps"):
+        _build(world, tmp_path, repo_root)
+    assert not any(n.startswith(vm.BUILD_PREFIX) for n in world.vms)

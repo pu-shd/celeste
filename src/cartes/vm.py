@@ -39,10 +39,11 @@ from typing import Any, Protocol
 
 from cartes import archives, fetch, gatekeeper
 from cartes.boundary import Check
-from cartes.build import DIST_DIR_NAME, BuildPaths, build_lazarus, build_skychart
+from cartes.build import DIST_DIR_NAME, BuildPaths, build_lazarus, build_skychart, collect_link_maps
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
 from cartes.executor import env_args, sha256
 from cartes.fsutil import atomic_write_json, load_json, sha256_file
+from cartes.linkmap import REQUIRED as REQUIRED_LINK_MAPS
 from cartes.locks import ToolchainArch, UpstreamLock, VMSpec
 from cartes.nativetest import MANUAL_PROMPTS
 from cartes.runner import Runner
@@ -977,6 +978,8 @@ class VMBuild:
     staged: Path
     golden: str
     clone: str
+    link_maps: Path
+    archive: Path
 
 
 def clone_name(version: str) -> str:
@@ -1061,10 +1064,19 @@ def build_in_vm(
             tc,
             log_path,
         )
+        maps = collect_link_maps(runner, guest, gpaths)
         guest_tar = GUEST_INBOX / "candidate.tar"
         runner.run(
             guest.command(
-                ["/usr/bin/tar", "-cf", str(guest_tar), "-C", str(prefix.parent), prefix.name]
+                [
+                    "/usr/bin/tar",
+                    "-cf",
+                    str(guest_tar),
+                    "-C",
+                    str(prefix.parent),
+                    prefix.name,
+                    maps.name,
+                ]
             )
         )
         digest = sha256(runner, guest, guest_tar)
@@ -1077,7 +1089,11 @@ def build_in_vm(
         staged = staged_root / prefix.name
         if not (staged / "skychart.app").is_dir():
             raise IntegrityError(f"candidate from {guest.name} lacks skychart.app")
-        return VMBuild(tc, checks, staged, golden.name, guest.name)
+        link_maps = staged_root / "linkmaps"
+        for name in REQUIRED_LINK_MAPS:
+            if len(list(link_maps.rglob(name))) != 1:
+                raise IntegrityError(f"required link maps missing from VM archive: {name}")
+        return VMBuild(tc, checks, staged, golden.name, guest.name, link_maps, host_tar)
 
 
 # --------------------------------------------------------------------------- candidate test

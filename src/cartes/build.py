@@ -22,7 +22,7 @@ from cartes.toolchain import FPC_CPU, TOOL_PATH, Toolchain
 
 DIST_DIR_NAME = "Cartes du Ciel"
 # Upstream buildpkg_macarm.sh options: smartlinking, strip, 8 MiB stack.
-UPSTREAM_FPCOPTS = "-CX -XX -Xs -Cs8388608"
+UPSTREAM_FPCOPTS = "-CX -XX -Xs -Cs8388608 -Xm"
 INSTALL_TARGETS = ("install", "install_data", "install_doc")
 # SkyChart's Makefile links against the cocoa LCL and these Lazarus packages, and runs
 # tools/svn2revisioninc; "lazbuild" alone builds only the nogui LCL.
@@ -274,3 +274,27 @@ def set_bundle_versions(dist: Path, upstream_version: str) -> list[str]:
     if not changed:
         raise IntegrityError(f"no application bundles found in {dist}")
     return changed
+
+
+def collect_link_maps(runner: Runner, ex: Executor, paths: BuildPaths) -> Path:
+    """Export maps separately from the installed app, before the VM is destroyed."""
+    from cartes.linkmap import REQUIRED
+
+    output = runner.run(
+        ex.command(["/usr/bin/find", str(paths.src), "-type", "f", "-name", "*.map", "-print"])
+    ).stdout
+    maps = [Path(line) for line in output.splitlines() if line]
+    if any(not p.is_relative_to(paths.src) or p.suffix != ".map" for p in maps):
+        raise IntegrityError("link map discovery returned an unexpected path")
+    if not maps or len(set(maps)) != len(maps):
+        raise IntegrityError("missing or duplicate link maps in build output")
+    for name in REQUIRED:
+        if sum(p.name == name for p in maps) != 1:
+            raise IntegrityError(f"required link maps missing or ambiguous: {name}")
+    destination = paths.prefix.parent / "linkmaps"
+    runner.run(ex.command(["/bin/mkdir", "-p", str(destination)]))
+    for path in maps:
+        target = destination / path.relative_to(paths.src)
+        runner.run(ex.command(["/bin/mkdir", "-p", str(target.parent)]))
+        runner.run(ex.command(["/bin/cp", str(path), str(target)]))
+    return destination

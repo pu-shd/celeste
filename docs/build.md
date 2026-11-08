@@ -215,3 +215,28 @@ this repository in the build account's GUI session, then pass the report with
 ./scripts/test.sh            # docker-compose, as in CI
 ./scripts/test.sh --local    # same checks in .venv
 ```
+
+
+## Source license link-map evidence
+
+Builds enable FPC `-Xm` ([compiler option reference](https://www.freepascal.org/docs-html/user/userap1.html)).
+Before deleting the throwaway VM, the tooling copies generated maps into a
+separate `linkmaps/` directory alongside the exported app. The app never contains
+these evidence files. `cdc.map`, `varobs.map` and `catgen.map` are mandatory;
+missing or ambiguous maps fail the build. The hash-checked export archive is
+recorded as `link_map_archive` in build state.
+
+Run the structural gate separately during remediation:
+
+```zsh
+.venv/bin/python -m cartes.linkmap \
+  --maps "$CARTES_BUILD_ROOT/$V/arm64/staged/linkmaps" \
+  --bundle "$CARTES_SIGN_ROOT/$V/arm64/candidate/Cartes du Ciel" \
+  --output "work/linkmap-$V.json"
+```
+
+A nonzero exit with forbidden units is expected until the corresponding source
+remediation tasks land. Missing, empty or unparsed maps fail; dynamically loaded
+`libgetdss.dylib` and `libplan404.dylib` are also checked in the app inventory.
+This evidence command does not change any existing release gate. Every forbidden
+finding must be resolved before release approval.
