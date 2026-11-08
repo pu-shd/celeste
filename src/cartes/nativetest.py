@@ -49,6 +49,8 @@ REQUIRED_REPORT_CHECKS = {
         "launch.varobs",
         "no_crash_report",
         "render.default_chart",
+        "details.html",
+        "dss.html_dialog",
         "ephemeris.planets",
         "catalog.stars",
         "xplanet.planet_image",
@@ -63,6 +65,8 @@ REQUIRED_REPORT_CHECKS = {
         "launch.varobs",
         "no_crash_report",
         "render.default_chart",
+        "details.html",
+        "dss.html_dialog",
         "ephemeris.planets",
         "catalog.stars",
         "xplanet.planet_image",
@@ -72,6 +76,11 @@ REQUIRED_REPORT_CHECKS = {
 }
 
 MANUAL_PROMPTS = {
+    "details.html": (
+        "Does the object details window show data and images, with working links, "
+        "selection/copying and scrolling?"
+    ),
+    "dss.html_dialog": "Does the DSS dialog display HTML status/error messages without crashing?",
     "render.default_chart": "Does the default sky chart render with stars, grid, and labels?",
     "ephemeris.planets": "Do planets appear and does Search > Planet find Jupiter?",
     "catalog.stars": "Does zooming in show additional catalog stars?",
