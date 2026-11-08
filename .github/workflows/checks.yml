@@ -141,4 +141,5 @@ jobs:
             build/compile/*-elf.txt
             build/html/ipro-observed.json
             build/vo-samp/report.json
+            build/sort/**
           if-no-files-found: error
