@@ -15,7 +15,7 @@ The separate link-map remediation gate still detects the known Phase 1
 components; no license-clean or manual-tested release is claimed.
 Phase 1: W1 is complete (T1.1 memo and T1.2 native HTML replacement).
 The c13 VM/native checks pass, all IPro units are gone from the exported maps,
-and full source CI is green. T2.1 VO/SAMP baseline is complete. T2.2 XML parser replacement is complete: source PR #7 merged, c18 VM/native and full CI pass. T3.1 DSS CD-ROM removal is underway with failing tests recorded first.
+and full source CI is green. T2.1 VO/SAMP baseline is complete. T2.2 XML parser replacement is complete: source PR #7 merged, c18 VM/native and full CI pass. T3.1 DSS CD-ROM removal is in source PR #8 and packaging PR #68; c21 VM validation and full CI are running.
 Manual detail/DSS checks remain for the owner, as required.
 
 ## Task status
@@ -33,7 +33,7 @@ Manual detail/DSS checks remain for the owner, as required.
 | [#10](https://github.com/pu-shd/cartes/issues/10) | Done | [Fork PR #5](https://github.com/pu-shd/catoastro/pull/5) merged; c13 VM/native, 37 content and 57 real AppKit checks pass; six maps parse with no IPro; full source CI 42511279265 green. [Packaging PR #62](https://github.com/pu-shd/cartes/pull/62); 263 tests; manual questions added. |
 | [#11](https://github.com/pu-shd/cartes/issues/11) | Done | [Fork PR #6](https://github.com/pu-shd/catoastro/pull/6); two recorded VOTables (16 columns/14 rows and 4 columns/1 row), five SAMP callbacks; current parser unchanged. 307 compiled assertions pass on macOS c15 and Linux ARM64; full fork CI 42515203898 green. Packaging PR #65. |
 | [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | Done | [Fork PR #7](https://github.com/pu-shd/catoastro/pull/7), [packaging PR #66](https://github.com/pu-shd/cartes/pull/66); FPC reader port, old directory removed. 58 local compliance tests pass; c18 VM/native, 307 original assertions, 23 XML checks and six HTTP download checks pass. Nine maps parse without XML/IPro. Full CI 42517465942 passes; source PR #7 merged. |
-| [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | In CI | [Fork PR #8](https://github.com/pu-shd/catoastro/pull/8), [packaging PR #68](https://github.com/pu-shd/cartes/pull/68); old library/extraction/UI removed, real DSS plain/gzip FITS harness added. 72 source and 268 packaging local tests pass. c21 VM/native and full CI pending. |
 | [#14](https://github.com/pu-shd/cartes/issues/14) | T3.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#15](https://github.com/pu-shd/cartes/issues/15) | T4.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#16](https://github.com/pu-shd/cartes/issues/16) | T4.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -302,3 +302,11 @@ Nine maps parse with zero errors and no LibXmlParser/LibXmlComps or IPro; cdc ha
 Fork main `351cab3931a4bbe5cf885af12f7131b4aff14140` is tree-identical to the c18-tested source. Full fork CI 42517465942 passes. Downloaded ScanCode evidence confirms 1,127 files, zero errors and 217 unapproved findings (four old-parser entries removed). Downloaded Linux artifacts confirm all three ELF64/AArch64 binaries and the same 307 VO/SAMP, 23 XML and six HTTP assertions. T2.2 is accepted; remaining Phase 1 findings still fail the complete remediation gate. Packaging PR #66 pins fork main.
 
 T3.1 tests precede its implementation: packaging PR #68 adds five red-before-green cases and passes 268 local tests; source tests currently reproduce CD-ROM build/install/UI presence, and a real DSS form loopback FITS harness is committed locally before removal. No T3.1 acceptance is claimed yet.
+
+## Online DSS removal validation
+
+T3.1 removes the unlicensed getdss source/plate files, build/install targets, dynamic loader, extraction, plate picker and CD-ROM settings controls. Online survey selection, HTTP/proxy/FITS handling, status view and archive options remain. A new native form test uses synthetic raw/gzip FITS bytes and recorded URL substitutions. Tests were committed before removal; five packaging cases and source build/UI cases reproduced the old behavior first.
+
+Source `b9bd67ca` is under c21 VM/full CI validation. 72 source compliance tests and 268 packaging tests pass with zero skips; REUSE unresolved entries shrink to 2,241. c19 exposed a stale lowercase label reference; an additional failing regression test now covers it, and the reference is removed. DSS harness widget paths and explicit transport/timeout checks were completed. No T3.1 acceptance is claimed yet.
+
+c20 compiled the application and passed all existing HTML/VO/SAMP checks, then the new DSS harness exposed a missing widget-specific printer package path. The harness now includes package outputs under `<target>/<widget>` as well as `<target>-<widget>`; c21 and full CI validate the fix.
