@@ -45,3 +45,12 @@ def test_download_dialog_has_no_plate_picker() -> None:
     assert "TCatoHTMLView" in form, "online error/status view must remain"
     assert "TDownloadDialog" in form, "online HTTP downloader must remain"
     assert "TListBox" not in form, "retired plate selection must be removed"
+
+
+@pytest.mark.parametrize(
+    "control",
+    ["Label6", "Panel2", "GroupBox3", "Label72", "Label73", "Label74", "Label75", "Label77"],
+)
+def test_removed_picture_control_has_no_pascal_reference(control: str) -> None:
+    source = (ROOT / "skychart/fu_config_pictures.pas").read_text()
+    assert re.search(r"\b" + control + r"\b", source, re.I) is None
