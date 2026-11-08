@@ -21,8 +21,8 @@ stays out of scope.
 | [#2](https://github.com/pu-shd/cartes/issues/2) | T0.1 | Done | [Owner decisions](catoastro-decisions.md); private empty fork confirmed; baseline: 201 tests, zero skips, all local checks pass. Name clearance deferred by owner. |
 | [#3](https://github.com/pu-shd/cartes/issues/3) | T0.2 | Done | [Fork PR #1](https://github.com/pu-shd/catoastro/pull/1) merged; main `4cbe8f559a9e2c12e82b40fa0892ee029be05c7c`; c4 VM build/native automated and full c2/c4 parity pass. [Provenance](../provenance/upstream-import.md). |
 | [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Done | [PR #54](https://github.com/pu-shd/cartes/pull/54) merged; c4 VM/native/parity and 227 local tests passed; private-source CI green. |
-| [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Acceptance passed; integration pending | [PR #55](https://github.com/pu-shd/cartes/pull/55); c5 VM/native passed; four arm64 maps parsed without errors; gate fails on all expected forbidden components. [Evidence](../provenance/linkmap-gate.md). |
-| [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | In progress | Baseline REUSE report recorded; SPDX/license metadata and immutable known-exception policy tests underway in fork worktree. |
+| [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Done | [PR #55](https://github.com/pu-shd/cartes/pull/55) merged; c5 VM/native pass; four arm64 maps parsed with no errors; all expected blockers detected. |
+| [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Source acceptance passed; packaging integration pending | [Fork PR #2](https://github.com/pu-shd/catoastro/pull/2); Source PR #2 merged, CI green; c6 VM/native and four-map parsing pass; 11 local/Docker tests pass; 202 Pascal changes are SPDX-only; 2,297 frozen exceptions remain explicit, not release-approved. |
 | [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | T0.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | T1.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -123,3 +123,13 @@ errors. The standalone gate exits 1 on all expected encumbered components,
 including confirmed linked MySQL units. See [link-map evidence](../provenance/linkmap-gate.md).
 T0.5 must distinguish documented immutable exceptions from clean licensing;
 a metadata lint result with known exceptions is never release approval.
+
+## REUSE foundation c6
+
+Source PR #2 merged to `f8c680768c1515ca1208d99b75dfcd31c1568c84`; its tree is byte-identical to the c6 tested
+candidate `bb76f522da6373aa1bd2ffa058d7c35cf1a1a227`. c6 build and automated native
+checks passed; all four arm64 maps parse and retain the c5 object/symbol counts.
+Fork CI: https://github.com/pu-shd/catoastro/actions/runs/42498665924. Packaging CI:
+https://github.com/pu-shd/cartes/actions/runs/42498823849. Known exceptions remain
+unapproved and frozen; no license-clean release is claimed. T0.6 scanner work is
+underway in `work/catoastro-execution/source-T0.6`.
