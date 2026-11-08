@@ -23,7 +23,7 @@ stays out of scope.
 | [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Done | [PR #54](https://github.com/pu-shd/cartes/pull/54) merged; c4 VM/native/parity and 227 local tests passed; private-source CI green. |
 | [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Done | [PR #55](https://github.com/pu-shd/cartes/pull/55) merged; c5 VM/native pass; four arm64 maps parsed with no errors; all expected blockers detected. |
 | [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Done | [Fork PR #2](https://github.com/pu-shd/catoastro/pull/2), [packaging PR #57](https://github.com/pu-shd/cartes/pull/57) merged; c6 VM/native and both CI suites pass. Frozen unresolved rights are not release-approved. |
-| [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | In progress | Real native ARM64 ScanCode baseline: 1,130 files, zero tool errors; 221 conservative review findings frozen by source hash/expression. 47 local tests pass. Source CI integration is under review. |
+| [#7](https://github.com/pu-shd/cartes/issues/7) | In CI | [Fork PR #4](https://github.com/pu-shd/catoastro/pull/4); first full scan CI green (1,130 files, zero errors, 221 unapproved findings); combined 54 tests and c9 VM/native/parity pass. Final combined CI running. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | Done | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3) merged; all three ELF64/AArch64 programs compiled in CI; c8 VM/native pass; packaging PR #60. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | T1.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#10](https://github.com/pu-shd/cartes/issues/10) | T1.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -161,3 +161,21 @@ with cdc, varobs and catgen ELF64/AArch64 evidence. c8 VM build and native
 automated checks passed. All four maps parse without errors; known remediation
 findings remain unchanged. VM log: `/Users/bino/cartes-work/sign/4.3-5054-c8/arm64/logs/build.log`;
 report: `/Users/bino/cartes-work/sign/4.3-5054-c8/arm64/reports/native-candidate.json`.
+
+## Combined foundation c9
+
+Candidate `9d2216f84e999bd9490b97fcf97eae1108d74879` includes both the scan and
+Linux compile foundations. c9 fetch/build/automated native checks pass; all seven
+guest boundary checks pass and the clone was cleaned. Four arm64 maps parse
+without errors and retain all known remediation findings. c8/c9 full parity
+passes: 1,306 path/kind/mode entries, 1,245 exact non-Mach-O files, 13 arm64
+Mach-O files with exact linked libraries.
+
+- VM log: `/Users/bino/cartes-work/sign/4.3-5054-c9/arm64/logs/build.log`.
+- Automated report: `/Users/bino/cartes-work/sign/4.3-5054-c9/arm64/reports/native-candidate.json`.
+- Gate output: `work/catoastro-execution/linkmap-c9.json` (expected exit 1).
+- Parity: `work/catoastro-execution/foundation-c8-c9-parity.json`.
+- First complete ScanCode CI run 42505501128 passed; downloaded raw report and
+  summary agree on 1,130 files, zero errors, 221 exact unapproved review findings.
+- Combined local suite: 54 tests, zero skips. Combined CI run 42506452388 is
+  still running; T0.6 is not merged or closed yet.
