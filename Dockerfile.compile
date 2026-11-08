@@ -34,6 +34,7 @@ RUN python -m venv /work/.venv \
  && /work/.venv/bin/pip install --require-hashes --no-deps -r requirements-dev.lock
 COPY --chown=builder:builder . .
 RUN /work/.venv/bin/python -m tools.data_pipeline.fetch_ephemeris --root /work
+RUN /work/.venv/bin/python tools/data-pipeline/planfit/generate.py --root /work
 RUN git init --quiet
 ENV CATOASTRO_COMPILE_CONTAINER=1
 CMD ["bash", "scripts/compile.sh", "--local"]

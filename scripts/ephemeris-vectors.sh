@@ -61,3 +61,11 @@ else
   "$binary_root/vectors" tests/ephemeris/horizons.csv "$kernel_folder" "$library_folder" "$test_root/hash-test"
 fi
 echo "OK: primary CALCEPH/Horizons states and actual application adapter passed"
+
+"$compiler" "${flags[@]}" tests/ephemeris/fitted_vectors.pas
+if [ "$widget" = gtk2 ]; then
+  xvfb-run -a "$binary_root/fitted_vectors" tests/ephemeris/wide-horizons.csv "$kernel_folder" "$library_folder" "$test_root/hash-test"
+else
+  "$binary_root/fitted_vectors" tests/ephemeris/wide-horizons.csv "$kernel_folder" "$library_folder" "$test_root/hash-test"
+fi
+echo "OK: wide-span fitted model and actual application adapter passed"
