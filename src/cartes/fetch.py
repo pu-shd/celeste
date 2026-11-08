@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import gzip
 import io
+import json
 import os
 import tarfile
 from pathlib import Path
@@ -18,6 +19,8 @@ from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
 from cartes.locks import Archive, GitSource, Patch, UpstreamLock, VendoredBinary
 from cartes.runner import Runner
+from cartes.spk_download import range_loader
+from cartes.spk_subset import SpkError, materialize
 
 GIT_ENV = {
     "GIT_TERMINAL_PROMPT": "0",
@@ -185,6 +188,25 @@ def fetch_archives(archives: tuple[Archive, ...], cache: Path, tree_root: Path) 
     """Download, verify, and safely extract locked archives. Returns name -> sha256."""
     hashes: dict[str, str] = {}
     for a in archives:
+        if a.format == "spk-subset":
+            base = tree_root.resolve()
+            paths = [tree_root / a.recipe, tree_root / a.extract_to]
+            if any(base not in path.resolve().parents for path in paths):
+                raise IntegrityError("SPK recipe/output must stay within the source tree")
+            recipe_path, output = paths
+            if sha256_file(recipe_path) != a.recipe_sha256:
+                raise IntegrityError("SPK recipe hash does not match the lock")
+            plan = json.loads(recipe_path.read_text())
+            if plan.get("source_url") != a.url or plan.get("sha256") != a.sha256:
+                raise IntegrityError("SPK recipe URL/output hash does not match the lock")
+            try:
+                materialize(plan, range_loader(a.url, plan["source_size"], cache / a.name), output)
+            except (SpkError, KeyError, TypeError) as exc:
+                raise IntegrityError(f"{a.name}: invalid SPK subset: {exc}") from exc
+            hashes[a.name] = a.sha256
+            continue
+        if a.format != "archive":
+            raise IntegrityError(f"unsupported input format: {a.format}")
         file = download(a.url, cache / f"{a.name}-{a.version}-{a.sha256[:12]}", a.sha256)
         safe_extract(file, tree_root / a.extract_to, a.sha256)
         hashes[a.name] = a.sha256
