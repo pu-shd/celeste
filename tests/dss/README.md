@@ -3,7 +3,7 @@
 # Online DSS regression vectors
 
 The test calls the actual Tf_getdss form and TDownloadDialog against a loopback
-HTTP fixture, checking URL substitutions and exact raw/gzip FITS output. A new
+HTTP fixture serving HEAD then GET, checking both requests and URL substitutions and exact raw/gzip FITS output. A new
 4x4 synthetic image is generated in the ignored test build directory; it copies
 no survey pixels. It also checks that old CD-ROM settings cannot disable online
 downloads and that the plate picker is absent.

@@ -36,6 +36,7 @@ var
   Body, Root, Filename: string;
   Compressed: Pointer;
   Mode: Integer;
+  Accepted: Boolean;
 begin
   Require(ParamCount = 1, 'cache directory required');
   Root := IncludeTrailingPathDelimiter(ExpandFileName(ParamStr(1)));
@@ -76,10 +77,14 @@ begin
         Form.cfgdss.dssfile := Root + 'download-' + IntToStr(Mode) + '.fits';
         // Existing profiles choosing CD-ROM must still download online after removal.
         Form.cfgdss.OnlineDSS := Mode = 0;
-        Require(Form.GetDss(12.5 * Pi / 180, -3.25 * Pi / 180, Pi / 180, 2, 400),
-          'actual form downloads and accepts FITS mode ' + IntToStr(Mode));
+        Accepted := Form.GetDss(12.5 * Pi / 180, -3.25 * Pi / 180, Pi / 180, 2, 400);
         Server.WaitFor;
-        Require(Server.ErrorText = '', 'fixture HTTP exchange completed');
+        Require(Server.ErrorText = '', 'fixture HTTP exchange: ' + Server.ErrorText);
+        Require(Accepted, 'actual FITS download mode ' + IntToStr(Mode) +
+          ': ' + Form.DownloadDialog1.ResponseText + ' request=' + Server.Request);
+        Require(Server.Requests = 2, 'HEAD and GET both delivered');
+        Require(Pos('HEAD /dss?ra=12.50000&dec=-3.25000&x=400&y=200 HTTP/', Server.HeadRequest) = 1,
+          'size preflight uses the same URL');
         Require(Pos('GET /dss?ra=12.50000&dec=-3.25000&x=400&y=200 HTTP/', Server.Request) = 1,
           'coordinate and pixel substitutions');
         Downloaded.Clear;
