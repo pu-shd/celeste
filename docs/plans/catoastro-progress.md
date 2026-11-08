@@ -15,7 +15,7 @@ The separate link-map remediation gate still detects the known Phase 1
 components; no license-clean or manual-tested release is claimed.
 Phase 1: W1 is complete (T1.1 memo and T1.2 native HTML replacement).
 The c13 VM/native checks pass, all IPro units are gone from the exported maps,
-and full source CI is green. T2.1 VO/SAMP fixture work is next.
+and full source CI is green. T2.1 VO/SAMP baseline is complete; T2.2 XML parser replacement follows.
 Manual detail/DSS checks remain for the owner, as required.
 
 ## Task status
@@ -31,7 +31,7 @@ Manual detail/DSS checks remain for the owner, as required.
 | [#8](https://github.com/pu-shd/cartes/issues/8) | Done | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3) merged; all three ELF64/AArch64 programs compiled in CI; c8 VM/native pass; packaging PR #60. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | Done | [IPro memo](../provenance/turbopower-ipro.md) and complete 97-file hash/notice inventory; O3 already directs replacement. T1.2 follows. |
 | [#10](https://github.com/pu-shd/cartes/issues/10) | Done | [Fork PR #5](https://github.com/pu-shd/catoastro/pull/5) merged; c13 VM/native, 37 content and 57 real AppKit checks pass; six maps parse with no IPro; full source CI 42511279265 green. [Packaging PR #62](https://github.com/pu-shd/cartes/pull/62); 263 tests; manual questions added. |
-| [#11](https://github.com/pu-shd/cartes/issues/11) | In CI | [Fork PR #6](https://github.com/pu-shd/catoastro/pull/6); two recorded VOTables (16 columns/14 rows and 4 columns/1 row), five SAMP callbacks; current parser unchanged. 54 local checks pass; c14 VM/compiled tests running. |
+| [#11](https://github.com/pu-shd/cartes/issues/11) | Done | [Fork PR #6](https://github.com/pu-shd/catoastro/pull/6); two recorded VOTables (16 columns/14 rows and 4 columns/1 row), five SAMP callbacks; current parser unchanged. 307 compiled assertions pass on macOS c15 and Linux ARM64; full fork CI 42515203898 green. Packaging PR #65. |
 | [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#14](https://github.com/pu-shd/cartes/issues/14) | T3.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
@@ -270,3 +270,12 @@ The normal build also retains the 37 content / 57 AppKit HTML checks.
 - Map output: `work/catoastro-execution/linkmap-c15.json`: seven arm64 maps,
   zero parse errors, current XML and other remediation findings still present.
 - Final source CI run 42515203898 is still running before T2.1 merge.
+
+## T2.1 baseline completion c15
+
+Fork main `320505d7f1217d9181a5c558edca85794c0139a9` is tree-identical to tested candidate `01d726092f9202d030ac69188a03837c867e5d2e`. Fork PR #6 and full CI 42515203898 pass. Downloaded Linux evidence confirms all three ELF64/AArch64 programs and 307 VO/SAMP assertions (two service fixtures, five events). c15 VM repeats all assertions and passes automated native checks, all seven boundary checks and clone cleanup. Parser source is unchanged.
+
+- Build log: `/Users/bino/cartes-work/sign/4.3-5054-c15/arm64/logs/build.log`.
+- Native report: `/Users/bino/cartes-work/sign/4.3-5054-c15/arm64/reports/native-candidate.json`.
+- Seven arm64 maps parse with zero errors; current XML and other remaining remediation findings still fail the standalone gate (`work/catoastro-execution/linkmap-c15.json`).
+- 54 source compliance tests and 263 packaging tests pass with zero skips. Manual tests remain unrun.
