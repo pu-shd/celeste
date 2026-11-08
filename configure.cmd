@@ -48,7 +48,6 @@ echo skychart\component\synapse\source\lib > dirs.lst
 echo skychart\component\libsql >> dirs.lst
 echo skychart\component\mrecsort >> dirs.lst
 echo skychart\component\uniqueinstance >> dirs.lst
-echo skychart\component\xmlparser >> dirs.lst
 echo skychart\component\enhedits >> dirs.lst
 echo skychart\component\radec >> dirs.lst
 echo skychart\component\zoomimage >> dirs.lst

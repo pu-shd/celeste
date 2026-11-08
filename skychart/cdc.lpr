@@ -38,7 +38,7 @@ uses
   pu_position, pu_manualtelescope, u_projection, u_constant, u_util, enhedit,
   pu_config_catalog, pu_config_system, pu_config_solsys, pu_config_pictures,
   pu_config_observatory, pu_config_display, pu_config_chart, pu_config_internet,
-  libsql, radec, XmlParser, zoomimage, CDCjdcalendar, cdccatalog,
+  libsql, radec, zoomimage, CDCjdcalendar, cdccatalog,
   Printer4Lazarus, lazcontrols, pascalscript, downldialog, laz_synapse,
   pu_catgen, pu_obslist, pu_catgenadv, pu_progressbar, mrecsort, pu_addlabel,
   pu_print, u_translation, pu_splash, pu_about, cu_tz, uniqueinstance_package,
