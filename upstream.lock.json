@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
       "ref": "refs/heads/main",
-      "commit": "2f605438a1c7502c9c68f728e80e25cba0ad7292",
+      "commit": "961c7ad53db4bddba6f0a6afd930b3525cfe5057",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -21,7 +21,30 @@
       ]
     }
   ],
-  "archives": [],
+  "archives": [
+    {
+      "name": "jpl-de441-1",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de441_part-1.bsp",
+      "version": "441",
+      "sha256": "2266d055b5fdc423619e21e366d813e4c5516dcebf3c96d60b47e7bfd19cf14b",
+      "license": "LicenseRef-NAIF-Kernels",
+      "extract_to": "skychart/tools/data/jpleph/default-de441-1.bsp",
+      "format": "spk-subset",
+      "recipe": "skychart/data/ephemerides/default-de441-1.json",
+      "recipe_sha256": "e64af8f6074e418ed004bee1709de2014fa6aa26e22350f86385cae1d6e30ac9"
+    },
+    {
+      "name": "jpl-de441-2",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de441_part-2.bsp",
+      "version": "441",
+      "sha256": "f74ec00cbd80f877be13342762c3ec0d0321bc677baebac52e3a9186e262f584",
+      "license": "LicenseRef-NAIF-Kernels",
+      "extract_to": "skychart/tools/data/jpleph/default-de441-2.bsp",
+      "format": "spk-subset",
+      "recipe": "skychart/data/ephemerides/default-de441-2.json",
+      "recipe_sha256": "702219f9984ce3d713a1e9f6aaf72c8feb3122e10189e7c698f0894b8945f0bc"
+    }
+  ],
   "patches": [],
   "vendored_binaries": [
     {

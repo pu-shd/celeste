@@ -234,3 +234,16 @@ def test_candidate_requires_online_dss_without_cdrom_library(tmp_path: Path) -> 
     (dist / "libgetdss.dylib").unlink(missing_ok=True)
     checks = nativetest.structural_checks(_tools(), dist, inventory.scan(dist), "arm64")
     assert all(check.result == "pass" for check in checks)
+
+
+@pytest.mark.parametrize("name", ["default-de441-1.bsp", "default-de441-2.bsp"])
+def test_primary_ephemerides_required_in_candidate(tmp_path: Path, name: str) -> None:
+    dist = _dist(tmp_path)
+    relative = "data/jpleph/" + name
+    (dist / relative).unlink(missing_ok=True)
+    checks = {
+        c.name: c
+        for c in nativetest.structural_checks(_tools(), dist, inventory.scan(dist), "arm64")
+    }
+    assert checks["required_files"].result == "fail"
+    assert relative in checks["required_files"].detail

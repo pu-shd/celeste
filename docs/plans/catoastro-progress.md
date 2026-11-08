@@ -15,7 +15,7 @@ The separate link-map remediation gate still detects the known Phase 1
 components; no license-clean or manual-tested release is claimed.
 Phase 1: W1 is complete (T1.1 memo and T1.2 native HTML replacement).
 The c13 VM/native checks pass, all IPro units are gone from the exported maps,
-and full source CI is green. T2.1 VO/SAMP baseline is complete. T2.2 XML parser replacement is complete: source PR #7 merged, c18 VM/native and full CI pass. T3.1 DSS CD-ROM removal is complete: source PR #8 merged, c24 VM/native and full CI pass. W4 ephemeris work follows with recorded Horizons vectors.
+and full source CI is green. T2.1 VO/SAMP baseline is complete. T2.2 XML parser replacement is complete: source PR #7 merged, c18 VM/native and full CI pass. T3.1 DSS CD-ROM removal is complete: source PR #8 merged, c24 VM/native and full CI pass. T4.1 primary CALCEPH/DE441 is complete: source PR #9 merged, c25 VM/native and full CI pass. T4.2 wide-span fitting follows; the T5.1 spec has passed its independent expression review and still needs runtime captures.
 Manual detail/DSS checks remain for the owner, as required.
 
 ## Task status
@@ -35,10 +35,10 @@ Manual detail/DSS checks remain for the owner, as required.
 | [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | Done | [Fork PR #7](https://github.com/pu-shd/catoastro/pull/7), [packaging PR #66](https://github.com/pu-shd/cartes/pull/66); FPC reader port, old directory removed. 58 local compliance tests pass; c18 VM/native, 307 original assertions, 23 XML checks and six HTTP download checks pass. Nine maps parse without XML/IPro. Full CI 42517465942 passes; source PR #7 merged. |
 | [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | Done | [Fork PR #8](https://github.com/pu-shd/catoastro/pull/8), [packaging PR #68](https://github.com/pu-shd/cartes/pull/68); old library/extraction/UI removed, real DSS plain/gzip FITS harness added. 75 source and 268 packaging local tests pass. c24 VM/native and full CI 42521400285 pass; source PR #8 merged. |
 | [#14](https://github.com/pu-shd/cartes/issues/14) | T3.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
-| [#15](https://github.com/pu-shd/cartes/issues/15) | T4.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#16](https://github.com/pu-shd/cartes/issues/16) | T4.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#15](https://github.com/pu-shd/cartes/issues/15) | T4.1 | Done | Source PR #9; packaging PRs #71/#72; c25 VM/native and full CI pass; 520 Horizons states / 8848 assertions, max 6.0773e-11 arcsec. |
+| [#16](https://github.com/pu-shd/cartes/issues/16) | T4.2 | In progress | 2121 independent wide-span Horizons states recorded before fitting changes; implementation follows T4.1. |
 | [#17](https://github.com/pu-shd/cartes/issues/17) | T4.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#18](https://github.com/pu-shd/cartes/issues/18) | T5.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#18](https://github.com/pu-shd/cartes/issues/18) | T5.1 | In progress | Separate spec and expression-review processes completed; content review PASS; runtime catgen captures remain. |
 | [#19](https://github.com/pu-shd/cartes/issues/19) | T5.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#20](https://github.com/pu-shd/cartes/issues/20) | T6.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#21](https://github.com/pu-shd/cartes/issues/21) | T6.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -330,7 +330,7 @@ c24 VM build/native automation and all seven boundary checks pass; clones cleane
 - Map output: `work/catoastro-execution/linkmap-c24.json`.
 - Packaging PR #68 pins fork main; 268 local tests pass, zero skips.
 
-W4 preparation: 520 live-recorded Horizons numeric states across 26 epochs (1550–2650), heliocentric and geocentric ICRF/TDB, are stored with exact requests and hashes in the ignored execution workspace. A separate newly authored SPK data probe finds DE440 planetary differences below 0.000024 arcsec, but a lunar cross-version difference of 0.342 arcsec versus Horizons DE441. Default-data selection must preserve the 0.1-arcsec target; no planetary implementation or tolerance has changed yet.
+Initial W4 preparation (before T4.1 implementation): 520 live-recorded Horizons numeric states across 26 epochs (1550–2650), heliocentric and geocentric ICRF/TDB, are stored with exact requests and hashes in the ignored execution workspace. A separate newly authored SPK data probe finds DE440 planetary differences below 0.000024 arcsec, but a lunar cross-version difference of 0.342 arcsec versus Horizons DE441. Default-data selection must preserve the 0.1-arcsec target; no planetary implementation or tolerance has changed yet.
 
 ### T4.1 input tooling checkpoint
 
@@ -339,3 +339,16 @@ W4 preparation: 520 live-recorded Horizons numeric states across 26 epochs (1550
 - An independently parsed DE441 subset matches all 520 states to less than 9e-9 arcsec. This is a numeric-data probe, not yet the native application acceptance result.
 - New strict subset/range tooling and lock integration: 48 additional tests; complete local suite 316 passed, zero skipped; lint/types/schemas pass. See `docs/provenance/spk-subsets.md`.
 - NAIF-distributed parent kernels, explicit modified-kernel attribution, CALCEPH application integration, optional extended download and native/CI validation remain in progress. T4.1 is open.
+
+### W4 / T4.1 accepted primary ephemeris
+
+- Source [PR #9](https://github.com/pu-shd/catoastro/pull/9) merged to main `961c7ad53db4bddba6f0a6afd930b3525cfe5057`; candidate source `0df01be917785db6c4f1118e14f8f47e07af9814` has the exact same Git tree. Packaging [PR #71](https://github.com/pu-shd/cartes/pull/71) and [PR #72](https://github.com/pu-shd/cartes/pull/72).
+- c25: repository fetch/build in the throwaway Apple Silicon VM passed all seven boundary checks; disposable clone cleaned. `./scripts/test.sh --native --version 4.3-5054-c25 --automated-only` passed; manual tests were not run.
+- Native macOS and Linux both passed 520 frozen Horizons states / 8848 assertions, max error `6.07729508992174e-11` arcsec; the `0.1` arcsec threshold is unchanged. Actual `uDE` and `TPlanet` calls are covered. Two NIST SHA-256 vectors also pass.
+- Bundled modified NAIF DE441 subsets cover 1550 through all of 2650. Actual installed files: 45733888 bytes / `2266d055b5fdc423619e21e366d813e4c5516dcebf3c96d60b47e7bfd19cf14b`, and 74234880 bytes / `f74ec00cbd80f877be13342762c3ec0d0321bc677baebac52e3a9186e262f584`; both match their locked recipes. Full parent hashes are authoring provenance; every fetched range and complete output is reverified.
+- Solar System settings offer optional streamed download of both unmodified full NAIF DE441 parents (3.1 GiB), promoted only after their exact hashes pass. Source provenance/credits/terms: `docs/provenance/jpl-ephemerides.md` in the fork.
+- [Source CI 42527897459](https://github.com/pu-shd/catoastro/actions/runs/42527897459): four jobs pass; three ELF64/AArch64 applications; 123 compliance tests / zero skips. ScanCode 1083 files / 192 existing unapproved findings / zero errors. REUSE 2231 existing unapproved exceptions, one fewer. No exception added or rehashed.
+- Packaging local suite: 318 tests / zero skips, lint/types/schemas pass. Initial c25 fetch failed because the local driver dropped the configured CA-bundle path; preserving that environment path fixed verified TLS. No verification or release gate was relaxed.
+- Log `/Users/bino/cartes-work/sign/4.3-5054-c25/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c25/arm64/reports/native-candidate.json`. Maps: `work/catoastro-execution/linkmap-c25.json`; 11 arm64 maps / zero parse errors. No IPro/XML; the full gate still fails known sort/edit/MySQL/SOFA and `libplan404.dylib`, assigned to later tasks.
+- T4.2 preparation: 2121 independent Horizons states from 21 requests at 101 epochs over astronomical years -3000 through +3000 (including 40 fixed-seed withheld dates) are recorded locally before fitting changes.
+- T5.1: separate `codex exec` spec author and independent reviewer completed; 8/8 content-boundary checks pass. Source-derived vectors are explicitly not runtime captures. No clean-room replacement implementation has started.

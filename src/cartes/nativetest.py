@@ -33,6 +33,8 @@ REQUIRED_PATHS = (
     "skychart.app/Contents/Info.plist",
     "varobs.app/Contents/MacOS/varobs",
     "libcalceph.dylib",
+    "data/jpleph/default-de441-1.bsp",
+    "data/jpleph/default-de441-2.bsp",
     "libcdcwcs.dylib",
     "libchealpix.dylib",
     "libplan404.dylib",
