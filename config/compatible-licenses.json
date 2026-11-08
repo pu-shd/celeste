@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "licenses": [
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "CC-BY-4.0",
+    "CC-BY-SA-4.0",
+    "CECILL-2.1",
+    "GPL-2.0-or-later",
+    "GPL-3.0-or-later",
+    "GPL-3.0-or-later WITH Font-exception-2.0",
+    "IJG",
+    "LGPL-2.0-or-later",
+    "LGPL-2.1-or-later",
+    "LGPL-3.0-linking-exception",
+    "LGPL-3.0-or-later",
+    "Libpng",
+    "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+    "MIT",
+    "MPL-2.0",
+    "Zlib"
+  ],
+  "scope": "Licenses elected/recorded in the catoastro plan; raw findings not in this allowlist need review."
+}

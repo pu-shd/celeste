@@ -69,4 +69,47 @@ jobs:
           set -euo pipefail
           uv lock --check
           uv export --frozen --group dev --no-emit-project --format requirements-txt -o requirements-dev.lock
-          git diff --exit-code -- requirements-dev.lock
+          uv export --frozen --group scan --no-emit-project --format requirements-txt -o requirements-scan.lock
+          git diff --exit-code -- requirements-dev.lock requirements-scan.lock
+  scancode:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provide docker-compose
+        run: |
+          set -euo pipefail
+          if ! command -v docker-compose >/dev/null 2>&1; then
+            sudo ln -s /usr/libexec/docker/cli-plugins/docker-compose /usr/local/bin/docker-compose
+          fi
+          docker-compose version
+      - name: Preserve base ScanCode exception inventory
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BASE_COMMIT" ] && [ "$BASE_COMMIT" != "0000000000000000000000000000000000000000" ]; then
+            case "$BASE_COMMIT" in *[!0-9a-f]*) echo "invalid base commit"; exit 1 ;; esac
+            test "${#BASE_COMMIT}" -eq 40
+            if git cat-file -e "$BASE_COMMIT:config/scancode-known-exceptions.json" 2>/dev/null; then
+              git show "$BASE_COMMIT:config/scancode-known-exceptions.json" > config/scancode-base-known-exceptions.json
+              echo "CATOASTRO_SCANCODE_BASELINE=config/scancode-base-known-exceptions.json" >> "$GITHUB_ENV"
+            else
+              echo "Initial ScanCode adoption: no prior exception inventory"
+            fi
+          fi
+      - name: Scan compiled directories and enforce compatible-license policy
+        run: ./scripts/scan.sh --container
+      - name: Upload complete ScanCode evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scancode-evidence
+          path: |
+            build/scanner-image.log
+            build/scancode.json
+            build/scancode-summary.json
+          if-no-files-found: error

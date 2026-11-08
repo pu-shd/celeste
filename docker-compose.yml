@@ -11,3 +11,16 @@ services:
       CATOASTRO_REUSE_BASELINE: ${CATOASTRO_REUSE_BASELINE:-}
     volumes:
       - ./build:/work/build
+  scanner:
+    build:
+      context: .
+      dockerfile: Dockerfile.scan
+    image: catoastro-scanner:local
+    environment:
+      SCANCODE_TEMP: /work/build/scancode-tmp
+      SCANCODE_CACHE: /work/build/scancode-cache
+      TMPDIR: /work/build/scancode-tmp
+      CATOASTRO_SCANCODE_BASELINE: ${CATOASTRO_SCANCODE_BASELINE:-}
+    network_mode: none
+    volumes:
+      - ./build:/work/build

@@ -17,7 +17,7 @@ case "$mode" in
     [ -x "$py" ] || { echo "FAILED: run uv sync --frozen --group dev" >&2; exit 1; }
     mkdir -p build/test-results
     "$(dirname "$py")/shellcheck" scripts/*.sh
-    bash -n scripts/test.sh
+    for script in scripts/*.sh; do bash -n "$script"; done
     echo "OK: shellcheck and shell syntax"
     "$py" -m ruff check tools/compliance tests/compliance
     "$py" -m ruff format --check tools/compliance tests/compliance
