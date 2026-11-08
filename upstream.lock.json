@@ -4,9 +4,9 @@
   "sources": [
     {
       "name": "skychart",
-      "url": "https://github.com/pchev/skychart.git",
-      "ref": "refs/tags/4.3-5054",
-      "commit": "b2e4038f70bdff0cf994846aea39dff2c05a03bc",
+      "url": "ssh://git@github.com/pu-shd/catoastro.git",
+      "ref": "refs/heads/main",
+      "commit": "4cbe8f559a9e2c12e82b40fa0892ee029be05c7c",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -22,20 +22,7 @@
     }
   ],
   "archives": [],
-  "patches": [
-    {
-      "file": "0001-bgrabitmap-qualify-gradient-direction.patch",
-      "sha256": "e497a72e9864eb90a9b8fb6fe192180aa1abe5ca23e659bdbc6b7162fed60f7a",
-      "applies_to": "skychart",
-      "reason": "FPC 3.2.3 FPCanvas adds gdHorizontal/gdVertical (TFPGradientDirection), which shadow the LCL values in bgracanvas.pas; qualify them with BGRAGraphics. Same values on every FPC version."
-    },
-    {
-      "file": "0002-macos-load-bundle-libraries-from-appdir.patch",
-      "sha256": "266eb72811bff8b7ef6b4f58acbbd38f82c570aebf7c13dad0bb26bc3409c641",
-      "applies_to": "skychart",
-      "reason": "Under the hardened runtime required for notarization, dlopen of a bare name no longer searches the current directory, so LoadLibrary('libcdcwcs.dylib') fails and skychart stops with 'Could not load libcdcwcs'. Add LoadAppLibrary in u_util: on macOS it loads slash(Appdir)+name first, then falls back to the bare name; elsewhere it is LoadLibrary. Used at all seven LoadLibrary call sites."
-    }
-  ],
+  "patches": [],
   "vendored_binaries": [
     {
       "source": "skychart",
@@ -93,5 +80,10 @@
       "status": "excluded",
       "notes": "install_nonfree is not run"
     }
-  ]
+  ],
+  "based_on": {
+    "url": "https://github.com/pchev/skychart.git",
+    "ref": "refs/tags/4.3-5054",
+    "commit": "b2e4038f70bdff0cf994846aea39dff2c05a03bc"
+  }
 }

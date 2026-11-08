@@ -47,5 +47,26 @@ jobs:
           uv lock --check
           uv export --frozen --extra dev --no-emit-project --format requirements-txt -o requirements-dev.lock
           git diff --exit-code -- requirements-dev.lock
+      - name: Read-only private source access
+        env:
+          CATOASTRO_SOURCE_SSH_KEY: ${{ secrets.CATOASTRO_SOURCE_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$CATOASTRO_SOURCE_SSH_KEY"
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$CATOASTRO_SOURCE_SSH_KEY" > "$HOME/.ssh/catoastro-source"
+          cp config/github-known-hosts "$HOME/.ssh/known_hosts"
+          cat > "$HOME/.ssh/config" <<'SSHCONFIG'
+          Host github.com
+            User git
+            IdentityFile ~/.ssh/catoastro-source
+            IdentitiesOnly yes
+            ForwardAgent no
+            StrictHostKeyChecking yes
+          SSHCONFIG
       - name: Fetch and verify pinned upstream inputs (nothing fetched is executed)
         run: uv run --frozen --no-dev python -m cartes verify-inputs
+      - name: Remove private source key
+        if: always()
+        run: rm -f "$HOME/.ssh/catoastro-source"

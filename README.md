@@ -2,7 +2,8 @@
 
 Packaging, signing, notarization, and release tooling for independent **Apple Silicon**
 macOS builds of [SkyChart / Cartes du Ciel](https://www.ap-i.net/skychart) by Patrick
-Chevalley. Upstream sources are pinned, not forked; changes are tracked as patches.
+Chevalley. Application sources are pinned to the private `pu-shd/catoastro` fork; the upstream
+base is recorded in the lock. Changes use reviewed fork PRs.
 
 These are not official upstream builds.
 

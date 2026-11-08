@@ -14,7 +14,9 @@ from cartes.schemas import validate
 def test_real_locks_are_valid(repo_root: Path) -> None:
     up = locks.load_upstream(repo_root)
     tc = locks.load_toolchain(repo_root)
-    assert up.source("skychart").commit == "b2e4038f70bdff0cf994846aea39dff2c05a03bc"
+    assert up.source("skychart").url == "ssh://git@github.com/pu-shd/catoastro.git"
+    assert up.raw["based_on"]["commit"] == "b2e4038f70bdff0cf994846aea39dff2c05a03bc"
+    assert up.patches == ()
     assert set(tc.architectures) == {"arm64"}
     assert "install_nonfree" in up.excluded_targets
 
@@ -132,3 +134,48 @@ def test_release_record_rejects_unproven_release(repo_root: Path, mutate: Any) -
     mutate(doc)
     with pytest.raises(ConfigError):
         validate("release", doc, repo_root, label="mutated")
+
+
+def test_private_fork_url_and_origin_are_validated(repo_copy: Path) -> None:
+    def update(doc: dict[str, Any]) -> None:
+        doc["sources"][0]["url"] = "ssh://git@github.com/pu-shd/catoastro.git"
+        doc["based_on"] = {
+            "url": "https://github.com/pchev/skychart.git",
+            "ref": "refs/tags/4.3-5054",
+            "commit": "b2e4038f70bdff0cf994846aea39dff2c05a03bc",
+        }
+
+    _edit(repo_copy, "upstream.lock.json", update)
+    lock = locks.load_upstream(repo_copy)
+    assert lock.source("skychart").url == "ssh://git@github.com/pu-shd/catoastro.git"
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "ssh://git@evil.example/pu-shd/catoastro.git",
+        "ssh://root@github.com/pu-shd/catoastro.git",
+        "ssh://git@github.com/other/catoastro.git",
+        "ssh://git@github.com/pu-shd/catoastro.git;id",
+    ],
+)
+def test_private_fork_transport_rejects_untrusted_urls(repo_copy: Path, url: str) -> None:
+    _edit(repo_copy, "upstream.lock.json", lambda d: d["sources"][0].update(url=url))
+    with pytest.raises(ConfigError):
+        locks.load_upstream(repo_copy)
+
+
+def test_based_on_requires_an_exact_commit(repo_copy: Path) -> None:
+    _edit(
+        repo_copy,
+        "upstream.lock.json",
+        lambda d: d.update(
+            based_on={
+                "url": "https://github.com/pchev/skychart.git",
+                "ref": "refs/tags/4.3-5054",
+                "commit": "main",
+            }
+        ),
+    )
+    with pytest.raises(ConfigError):
+        locks.load_upstream(repo_copy)
