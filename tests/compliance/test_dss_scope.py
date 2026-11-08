@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 catoastro contributors
 
+import json
 import re
 from pathlib import Path
 
@@ -9,7 +10,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("relative", ["skychart/library/getdss", "skychart/cat/RealSky"])
+@pytest.mark.parametrize(
+    "relative", ["skychart/library/getdss", "skychart/cat/RealSky", "tools/cat/RealSky"]
+)
 def test_unlicensed_cdrom_inputs_are_removed(relative: str) -> None:
     assert not (ROOT / relative).exists(), f"retired DSS CD-ROM input remains: {relative}"
 
@@ -54,3 +57,11 @@ def test_download_dialog_has_no_plate_picker() -> None:
 def test_removed_picture_control_has_no_pascal_reference(control: str) -> None:
     source = (ROOT / "skychart/fu_config_pictures.pas").read_text()
     assert re.search(r"\b" + control + r"\b", source, re.I) is None
+
+
+@pytest.mark.parametrize("filename", ["tools/cat.lst", "tools/dir.lst"])
+def test_install_paths_remove_only_realsky_entries(filename: str) -> None:
+    before = json.loads((ROOT / "tests/dss/install-paths-before.json").read_text())[filename]
+    expected = {path for path in before if "realsky" not in path.casefold()}
+    actual = set((ROOT / filename).read_text().splitlines())
+    assert actual == expected

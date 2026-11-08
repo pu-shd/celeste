@@ -495,11 +495,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "d5fdbc7c677491c628b362a83d3e7c59247683798bec0bf546c66f900e17eab2"
     },
-    "tools/cat.lst": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "0ee61410ce54db1ab2a5971963c0552990c2c09ef084d80b2aecace3e73240f7"
-    },
     "tools/cat/DSoutlines/README.md": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -544,41 +539,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "8f04947de07f7dfcebfcce3fe2518d735c2ef11ec0cd4421b3f05e7be6f870c6"
-    },
-    "tools/cat/RealSky/hh2.dat": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "bb39693c56cc3ce01478832e76141bff22648a956606e1c65af736b97d73f733"
-    },
-    "tools/cat/RealSky/hhh.dat": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "040099620bdb5f0ccaabcd254b74aae250ca936bdb5288b0ebb0f7575553a012"
-    },
-    "tools/cat/RealSky/hi_comn.lis": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "968b9beb46c171a859b5698e85321322223c6a5311b33c1e76872a0731da934f"
-    },
-    "tools/cat/RealSky/hi_comp.lis": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "ce0d9abf96f2cdf39cc1c6c1fc05fc7d5e7fc5d674358346b5fee98bcfd440fc"
-    },
-    "tools/cat/RealSky/hi_coms.lis": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "3cdeeed2593f0745c7cb440e847beb7719de8f212604b7296e1be26fb84ec56f"
-    },
-    "tools/cat/RealSky/lo_comp.lis": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "b0e8bd8ee5776e44bc289f397aec3d38ffa4ef6503caa4f5c98c13043bbeafc9"
-    },
-    "tools/cat/RealSky/readme": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "a2fa3b571ea7e5800d8bbd3b8e15b296a135a592b776a2f01def46223948eb85"
     },
     "tools/cat/abell/ReadMe": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
@@ -10954,11 +10914,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "d9c135beed1cc0bc34950f4249acc91c0f1dd8b4b554f1f8012b78ce43f59b99"
-    },
-    "tools/dir.lst": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "0635c2908a71c05f25be2cde9e925ce6c63c950f39665c5f472b080f98546e92"
     },
     "tools/doc.lst": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
