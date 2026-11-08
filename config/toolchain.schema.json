@@ -24,7 +24,7 @@
     "arch": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["fpc_target", "fpc", "lazarus", "xcode", "macos_sdk", "min_macos", "build_macos"],
+      "required": ["fpc_target", "fpc", "lazarus", "developer_tools", "macos_sdk", "min_macos", "build_macos"],
       "properties": {
         "fpc_target": {"const": "aarch64-darwin"},
         "fpc": {
@@ -48,7 +48,16 @@
             "widgetset": {"const": "cocoa"}
           }
         },
-        "xcode": {"$ref": "#/$defs/versionSet"},
+        "developer_tools": {
+          "description": "Accepted Xcode and/or Command Line Tools versions; the detected kind must be listed",
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "xcode": {"$ref": "#/$defs/versionSet"},
+            "command_line_tools": {"$ref": "#/$defs/versionSet"}
+          }
+        },
         "macos_sdk": {"$ref": "#/$defs/versionSet"},
         "build_macos": {"$ref": "#/$defs/versionSet"},
         "min_macos": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"}

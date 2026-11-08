@@ -19,6 +19,7 @@ def _tc() -> Toolchain:
     return Toolchain(
         "arm64",
         "27.0",
+        "xcode",
         "27.2",
         "27.2",
         "/sdk",
@@ -36,9 +37,20 @@ def _tc_lock(repo_root: Path) -> locks.ToolchainArch:
 def test_unsupported_toolchain_rejected(repo_root: Path) -> None:
     lock = _tc_lock(repo_root)
     check_supported(_tc(), lock)
-    bad = Toolchain(**{**_tc().as_dict(), "fpc": "3.3.1", "xcode": "26.5"})
+    bad = Toolchain(**{**_tc().as_dict(), "fpc": "3.3.1", "developer_tools": "26.5"})
     with pytest.raises(IntegrityError, match=r"fpc 3\.3\.1.*Xcode 26\.5"):
         check_supported(bad, lock)
+    clt = Toolchain(
+        **{
+            **_tc().as_dict(),
+            "developer_tools_kind": "command_line_tools",
+            "developer_tools": "27.2.0.0.1.1761000000",
+        }
+    )
+    check_supported(clt, lock)
+    only_xcode = locks.ToolchainArch(**{**lock.__dict__, "developer_tools": {"xcode": ("27.2",)}})
+    with pytest.raises(IntegrityError, match=r"Command Line Tools 27\.2\.0.*supported none"):
+        check_supported(clt, only_xcode)
 
 
 def test_every_build_command_runs_as_build_user(tmp_path: Path, repo_root: Path) -> None:
@@ -131,13 +143,20 @@ def test_lazarus_reused_only_for_same_inputs(tmp_path: Path, repo_root: Path) ->
     assert missing.called("lazbuild")
 
 
-def _detect_runner(devdir_units: bool = True, cpu: str = "aarch64") -> FakeRunner:
+def _detect_runner(
+    devdir_units: bool = True, cpu: str = "aarch64", devdir: str = "/Applications/Xcode.app"
+) -> FakeRunner:
     fpc = "/opt/homebrew/Cellar/fpc/3.2.2/bin/fpc"
     return (
         FakeRunner()
         .on("/usr/bin/env", fn=lambda a: (1, "", f"unexpected {a}"))
         .on("sw_vers", out="27.2\n")
+        .on("xcode-select", "-p", out=devdir + "\n")
         .on("xcodebuild", out="Xcode 27.2\nBuild version 27C1\n")
+        .on(
+            "pkgutil",
+            out="package-id: com.apple.pkg.CLTools_Executables\nversion: 27.2.0.0.1.1761\n",
+        )
         .on("--show-sdk-version", out="27.2\n")
         .on("--show-sdk-path", out="/sdk\n")
         .on("/usr/bin/which", "fpc", out="/opt/homebrew/bin/fpc\n")
@@ -152,7 +171,8 @@ def _detect_runner(devdir_units: bool = True, cpu: str = "aarch64") -> FakeRunne
 def test_detect_runs_every_probe_through_the_executor() -> None:
     r = _detect_runner()
     tc = detect(r, executor.LocalExecutor(Path("/Users/op")), "arm64")
-    assert (tc.macos, tc.xcode, tc.fpc, tc.fpc_sha256) == ("27.2", "27.2", "3.2.2", "a" * 64)
+    assert (tc.developer_tools_kind, tc.developer_tools) == ("xcode", "27.2")
+    assert (tc.macos, tc.fpc, tc.fpc_sha256) == ("27.2", "3.2.2", "a" * 64)
     assert tc.fpcdir == "/opt/homebrew/Cellar/fpc/3.2.2/lib/fpc/3.2.2"
     assert r.calls and all(c[:2] == ["/usr/bin/env", "-i"] for c in r.calls)
     assert all("GH_TOKEN" not in " ".join(c) for c in r.calls)
@@ -165,6 +185,16 @@ def test_detect_runs_every_probe_through_the_executor() -> None:
 def test_detect_rejects_incomplete_fpc(kwargs: dict[str, Any], message: str) -> None:
     with pytest.raises(ConfigError, match=message):
         detect(_detect_runner(**kwargs), executor.LocalExecutor(Path("/h")), "arm64")
+
+
+def test_detect_recognizes_command_line_tools() -> None:
+    r = _detect_runner(devdir="/Library/Developer/CommandLineTools/")
+    tc = detect(r, executor.LocalExecutor(Path("/h")), "arm64")
+    assert (tc.developer_tools_kind, tc.developer_tools) == (
+        "command_line_tools",
+        "27.2.0.0.1.1761",
+    )
+    assert not r.called("xcodebuild")
 
 
 def test_sha256_helper_rejects_unparsed_output() -> None:

@@ -58,11 +58,12 @@
     "native_environment": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["arch", "macos", "xcode", "macos_sdk", "fpc", "fpc_sha256", "lazarus_commit"],
+      "required": ["arch", "macos", "developer_tools_kind", "developer_tools", "macos_sdk", "fpc", "fpc_sha256", "lazarus_commit"],
       "properties": {
         "arch": {"type": "string"},
         "macos": {"type": "string"},
-        "xcode": {"type": "string"},
+        "developer_tools_kind": {"enum": ["xcode", "command_line_tools"]},
+        "developer_tools": {"type": "string", "minLength": 1},
         "macos_sdk": {"type": "string"},
         "fpc": {"type": "string"},
         "fpc_sha256": {"$ref": "#/$defs/sha256"},

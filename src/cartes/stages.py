@@ -481,7 +481,8 @@ def evidence(
         "native_environment": {
             "arch": ctx.arch,
             "macos": tc["macos"],
-            "xcode": tc["xcode"],
+            "developer_tools_kind": tc["developer_tools_kind"],
+            "developer_tools": tc["developer_tools"],
             "macos_sdk": tc["macos_sdk"],
             "fpc": tc["fpc"],
             "fpc_sha256": tc["fpc_sha256"],

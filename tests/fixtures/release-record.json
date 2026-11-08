@@ -27,7 +27,8 @@
   "native_environment": {
     "arch": "arm64",
     "macos": "27.0",
-    "xcode": "27.2",
+    "developer_tools_kind": "command_line_tools",
+    "developer_tools": "27.2.0.0.1.1761000000",
     "macos_sdk": "27.2",
     "fpc": "3.2.2",
     "fpc_sha256": "2222222222222222222222222222222222222222222222222222222222222222",

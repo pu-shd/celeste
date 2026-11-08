@@ -15,9 +15,21 @@
         "commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf",
         "widgetset": "cocoa"
       },
-      "xcode": ["27.2"],
-      "macos_sdk": ["27.2"],
-      "build_macos": ["27.0"],
+      "developer_tools": {
+        "xcode": [
+          "27.2"
+        ],
+        "command_line_tools": [
+          "27.2"
+        ]
+      },
+      "macos_sdk": [
+        "27.2"
+      ],
+      "build_macos": [
+        "27.0",
+        "27.2"
+      ],
       "min_macos": "11.0"
     }
   }

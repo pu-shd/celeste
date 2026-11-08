@@ -68,7 +68,7 @@ class ToolchainArch:
     lazarus_url: str
     lazarus_commit: str
     lazarus_version: str
-    xcode: tuple[str, ...]
+    developer_tools: dict[str, tuple[str, ...]]
     macos_sdk: tuple[str, ...]
     build_macos: tuple[str, ...]
     min_macos: str
@@ -129,7 +129,7 @@ def load_toolchain(repo_root: Path) -> ToolchainLock:
             lazarus_url=spec["lazarus"]["url"],
             lazarus_commit=spec["lazarus"]["commit"],
             lazarus_version=spec["lazarus"]["version"],
-            xcode=tuple(spec["xcode"]),
+            developer_tools={k: tuple(v) for k, v in spec["developer_tools"].items()},
             macos_sdk=tuple(spec["macos_sdk"]),
             build_macos=tuple(spec["build_macos"]),
             min_macos=spec["min_macos"],
