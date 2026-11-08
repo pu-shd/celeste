@@ -200,7 +200,7 @@ begin
     inif.Free;
   end;
   Plan404 := nil;
-  Plan404lib := LoadLibrary(lib404);
+  Plan404lib := LoadAppLibrary(lib404);
   if Plan404lib <> 0 then
   begin
     Plan404 := TPlan404(GetProcAddress(Plan404lib, 'Plan404'));

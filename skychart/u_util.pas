@@ -37,7 +37,7 @@ uses
   unix, baseunix, unixutil,
   {$endif}
 
-  Math, SysUtils, Classes, u_constant,
+  Math, SysUtils, Classes, dynlibs, u_constant,
   LazUTF8, LCLType, LazFileUtils, Controls, Process, MTPCPU,
   MaskEdit, enhedits, Menus, Spin, CheckLst, Buttons, ExtCtrls, ActnList,
   Forms, Graphics, StdCtrls, ComCtrls, Dialogs, Grids, PrintersDlgs, Printers;
@@ -48,6 +48,7 @@ function sgn(x: double): double;
 function PadZeros(x: string; l: integer): string;
 function mm2pi(l, PrinterResolution: single): integer;
 function Slash(nom: string): string;
+function LoadAppLibrary(const LibName: string): TLibHandle;
 function NoSlash(nom: string): string;
 function IsNumber(n: string): boolean;
 function IsInteger(n: string): boolean;
@@ -418,6 +419,17 @@ begin
 
   if copy(Result, length(nom), 1) <> PathDelim then
     Result := Result + PathDelim;
+end;
+
+function LoadAppLibrary(const LibName: string): TLibHandle;
+begin
+{$ifdef darwin}
+  // The hardened runtime required for notarization does not search the current
+  // directory for a bare library name, so load the libraries beside the application.
+  Result := LoadLibrary(slash(Appdir) + LibName);
+  if Result = 0 then
+{$endif}
+    Result := LoadLibrary(LibName);
 end;
 
 function IsNumber(n: string): boolean;

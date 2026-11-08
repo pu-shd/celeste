@@ -2915,7 +2915,7 @@ begin
     {$endif}
     {$endif}
     {$ifndef NoPlan404}
-    Plan404lib := LoadLibrary(lib404);
+    Plan404lib := LoadAppLibrary(lib404);
     if Plan404lib <> 0 then
     begin
       Plan404 := TPlan404(GetProcedureAddress(Plan404lib, 'Plan404'));
@@ -2927,7 +2927,7 @@ begin
     cdcwcs_initfitsfile := nil;
     cdcwcs_release := nil;
     cdcwcs_sky2xy := nil;
-    cdcwcslib := LoadLibrary(libcdcwcs);
+    cdcwcslib := LoadAppLibrary(libcdcwcs);
     if cdcwcslib <> 0 then
     begin
       cdcwcs_initfitsfile := Tcdcwcs_initfitsfile(
@@ -2962,7 +2962,7 @@ begin
       step := 'Try libpasspice';
       if VerboseMsg then
         WriteTrace(step);
-      SpiceLib := LoadLibrary(libspice);
+      SpiceLib := LoadAppLibrary(libspice);
       if SpiceLib <> 0 then  begin
         SpiceIniterr:=Tiniterr(GetProcAddress(SpiceLib, 'initerr'));
         SpiceLoadspk := Tloadspk(GetProcAddress(SpiceLib, 'loadspk'));
