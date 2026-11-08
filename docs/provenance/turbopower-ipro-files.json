@@ -1,0 +1,786 @@
+{
+  "lazarus_commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf",
+  "files": [
+    {
+      "path": "components/turbopower_ipro/Makefile",
+      "sha256": "f8c5b8877bb7a43c89490fb151dc3904c16f75a2e7e629f9920fb8afa644b7c2",
+      "bytes": 197530,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/Makefile.compiled",
+      "sha256": "45e52adcc06a6fc3d3b0da4050d08475db77b60b402489fe7a2f7b3d707e9c2e",
+      "bytes": 553,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/Makefile.fpc",
+      "sha256": "bf4868f1d895beaad04436849391efb888c9d1ed66cb40fb52f82fe5e3ba9c95",
+      "bytes": 1834,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/design/Makefile",
+      "sha256": "9a7654bedb41d387f50e5871cbab2f372ce4966cb6672b9c7a623f1632ff4813",
+      "bytes": 240132,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/design/Makefile.compiled",
+      "sha256": "caed089ec333470cddccab47f840194592116c34ad12e7dd152479e540f5f0fa",
+      "bytes": 919,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/design/Makefile.fpc",
+      "sha256": "cd95f15c97fd38524ae115d45d3482d10bcc4d3fb5b711027896273f900a85f1",
+      "bytes": 2217,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/design/ipidehtmlcontrol.pas",
+      "sha256": "76ca77875b6d471247ce8630f1f79195a86b8b32377b6c2ee31a3ff4f7269890",
+      "bytes": 11489,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/design/turbopoweriprodsgn.lpk",
+      "sha256": "9b384fe99f9bfae4b64520f390e8ffb2e02cd394ca95284319da45cb0612fa70",
+      "bytes": 1170,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/design/turbopoweriprodsgn.pas",
+      "sha256": "e604cc8db17945ab046567e66cacd4b45ce828cabcffa19e4533808b499cda6e",
+      "bytes": 446,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/browser.lpi",
+      "sha256": "a21ab8d07c2bb9cf1f0b4da89a8f855386924e08aa9fbde5ef9d0091018502d8",
+      "bytes": 2475,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/browser.lpr",
+      "sha256": "98b4d35ac59fddcc5efdd884e72116d637429b82a1b0dceab9b697669049f81e",
+      "bytes": 323,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/browserfrm.lfm",
+      "sha256": "8899f359350f689f384625d23b7abf993d8650e951dfd8d62a51cf89f71e78d6",
+      "bytes": 9863,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/browserfrm.pas",
+      "sha256": "ed1509556ffa41650362608fb6b2578bc83a6e48b22078384e0b1d1fd8329415",
+      "bytes": 1447,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/defaultimage.res",
+      "sha256": "bf8a32c038726fe5b9d17d1f101f9d38a400874c7e82516457e12e7cd122ad6c",
+      "bytes": 38404,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/defaultimage.xpm",
+      "sha256": "f741e34744c57e4371d4a3e85f58af4ef5d6cedf3b3133dd99a9e7ee1a561e5e",
+      "bytes": 37007,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/fpdoc.css",
+      "sha256": "6a8ccf65f4eacac37b43b7f45de1d65b856328b807cac7ceb26eb64dfbf650b7",
+      "bytes": 2077,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmfileexp1.lfm",
+      "sha256": "db0f8bfffc4b4ed6c4ca1d7d36b33a85d943176e09fa8893ded88330d8faf2bb",
+      "bytes": 9142,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmfileexp1.pas",
+      "sha256": "aacb797229a1c4bc122e41b596f3a1089aacaf80bf8632582928d21a47f75e48",
+      "bytes": 6543,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmfileexp2.lfm",
+      "sha256": "343130bd541ac88337c99308251a8079d802d6d1ede16ccc69131a41d0dbc8ca",
+      "bytes": 8509,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmfileexp2.pas",
+      "sha256": "f6d5f3e443302b0952bb18c9039fd7e42fd9ea268a7d070712a4bbd7a86d022d",
+      "bytes": 6837,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmfileexplorer1.lpi",
+      "sha256": "f1f7c0a8996e9a3c164d055ee7a34d5e0589489295e5666f3e87b15c59139842",
+      "bytes": 2354,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmfileexplorer1.lpr",
+      "sha256": "1b232658fba6ac70322698dcc83966b3165008450d60ed39b498be99f6f468ba",
+      "bytes": 297,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmfileexplorer2.lpi",
+      "sha256": "6752eba27231331e716bbbb99d5c78ee2746b288c1cf3ed199eee3071c6ee411",
+      "bytes": 2275,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmfileexplorer2.lpr",
+      "sha256": "4e8757fab9c6c975a3cfa0ca7d2d417fb1c3a819ec4fa7c5157b173d0d0768d8",
+      "bytes": 297,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmlwithcss.lpi",
+      "sha256": "de4932cda897f7bf4e681182ec552fc6be14dca3e3be1bf771142da31ba98119",
+      "bytes": 1970,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmlwithcss.lpr",
+      "sha256": "cf0431c1de4cd200f36e3a42fda9a38cbe85e4fc8ac2fb447b399a010a9e3a80",
+      "bytes": 226,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmlwithcssfrm.lfm",
+      "sha256": "6686decea4611bc34ad31f5d4440daedff945d31c8771b1c48e860da28aee4cc",
+      "bytes": 219,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/htmlwithcssfrm.pas",
+      "sha256": "f0b23285d4a3110c09a743e7e5555b201bfc039c5ce48562ddff0eca1dc47315",
+      "bytes": 5815,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/index.html",
+      "sha256": "9daa4898b83a55b0357e04cd30fe03265c3b471163a4fdc02ce6fada2ab7a001",
+      "bytes": 905,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/simplepage2.html",
+      "sha256": "262ce2cc44885d01b0d27472a03d2a7e0b3720033d400482c15e86c228ed92e1",
+      "bytes": 3993,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/sum.html",
+      "sha256": "b6f18693c9797e7be0300ca2a1611c56acbc49a474c94f403b916574cee99601",
+      "bytes": 368,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/sumab.lpi",
+      "sha256": "8dd0764e8522c01af0db79ff5b630c1e1976030fe62562aae01f636c35d91f16",
+      "bytes": 2344,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/sumab.lpr",
+      "sha256": "df4edf60b6233ccf627ec520eda8043eb7362470f6c2e83bfd0e62b26af2ee0f",
+      "bytes": 317,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/sumabfrm.lfm",
+      "sha256": "b476b546dc75792c1806477404262d3e49031e91eb59d617d1c5279db4299764",
+      "bytes": 902,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/examples/sumabfrm.pas",
+      "sha256": "ce3a323355b257e70f5a28f9111402f7d9018219d7a2caaf81820bdbe9c21aaa",
+      "bytes": 1112,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/for_delphi/ipHtml.dcr",
+      "sha256": "460982728d22c8a5c15b426b6a5d46fdbbbc6d9faec2bb2d92c35bc3af0909f3",
+      "bytes": 1728,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/for_delphi/iphtml.res",
+      "sha256": "58b9715c5e612ff6e9f986b66f7436a61c5be216b3a745c85b71227f119141e9",
+      "bytes": 9852,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/icons_list.txt",
+      "sha256": "3e66a58fa236aa1ef89d2dccd38cec329ded96269266d7537f5a3a9d1e73ebbb",
+      "bytes": 299,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/images-copyright.txt",
+      "sha256": "b046036a83584f6e8a9cbcf59b9c90474d3b9ca29b2c79ff4ac399f9a2e9720a",
+      "bytes": 377,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/ipanim.pas",
+      "sha256": "0ca14aca3e234ff79e066cae270cc2b2f85c31a15222727acdbce34b1b1f32f9",
+      "bytes": 27181,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/ipconst.pas",
+      "sha256": "3c39330d63087c1db399179d696b6cc0c5c1d6f8f5eed4cbf059344886018498",
+      "bytes": 33614,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/ipcss.pas",
+      "sha256": "3c9ba313f7771e007da1ca6ad8f3cc50f69d68f4d9f3d01d62037b77487c7d27",
+      "bytes": 24619,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/ipdefct.inc",
+      "sha256": "3c911498f73a0d562f3806a45c455a8541209d056f0587330db5c92e94b84abd",
+      "bytes": 2517,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/ipdefine.inc",
+      "sha256": "908db6d0408bb63aead34c3dc34da4ed9b6f0d3857b0f71356bfccd61d85c377",
+      "bytes": 2100,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/ipfilebroker.pas",
+      "sha256": "5ebd2d0c463e4a7a3c93e0bec796fb9a06901047f95e32a4c0c9e8d12a31ce4b",
+      "bytes": 11269,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtml.pas",
+      "sha256": "5215eb8957cbcb87defda119e732124965ed5d3a8c3a0180557826c2b13074a5",
+      "bytes": 223480,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtml.res",
+      "sha256": "fd9dc911db47c6cf38b7164e3b97199d81f1abb4db1399b08be0dc0efd374555",
+      "bytes": 21584,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmlblocklayout.pas",
+      "sha256": "3c789c9c1d892fbad47b42a94067fbf018758eff9f9714a1d370dfccd90966d5",
+      "bytes": 46365,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmlclasses.pas",
+      "sha256": "8dbd0915009ccc63e12a832ee7607393c14674b30081116b0d4c2c9b1035223d",
+      "bytes": 12700,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmlgenerated.inc",
+      "sha256": "0f5e692d78d3c7cec857329cb8b0534eb547c61259c6a1cb1b31c2192c9e3dae",
+      "bytes": 13834,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmlnodes.pas",
+      "sha256": "6d273874039ee49da3aedeab3794ebcdf5f0472439b3acd1b782ba1d0ee025f0",
+      "bytes": 125381,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmlparser.pas",
+      "sha256": "ee7c5acb8a35b16a1c1ba1f49caaefd94f8a0b75195114b6663ddb77a804e5f4",
+      "bytes": 92317,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmlprop.pas",
+      "sha256": "4a8fa921f369b6693f593c76c27cf7c4b48a44ed76d4037a875ab53554a882eb",
+      "bytes": 24242,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmlpv.lfm",
+      "sha256": "d8a01e1725f95e689a29d3c98c9649bedeef3582aea815eaf51b14b85d73380b",
+      "bytes": 7297,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmlpv.pas",
+      "sha256": "a0ad418731b1a08b50fe7f99efc8bc46d58fdb4f72584e7c74cd5e432fab75fc",
+      "bytes": 12223,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmltablelayout.pas",
+      "sha256": "a67235cf939a3fb5526fd43f3e7726ab05e98e4b3ea586bea001e5d7b42f60e0",
+      "bytes": 31325,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmltablist.pas",
+      "sha256": "c31d2d25dbaba6df60e1fda738aa9a7066d7ed19ec9db16c71b30082a8f89c90",
+      "bytes": 633,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmltypes.pas",
+      "sha256": "a518331d116bfce32b3b8beafcbc19ba99ed8be0542e529a0fd03829e08e105b",
+      "bytes": 3383,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphtmlutils.pas",
+      "sha256": "b70b80acd20f22d1a7e43e054916428819349a608e325cf79b4aaadc3df39f8d",
+      "bytes": 22014,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iphttpbroker.pas",
+      "sha256": "962f8e25cdd47193e6d186eb494554747d6fbbeb696e0abd2e02433ef4435b91",
+      "bytes": 4781,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/ipmsg.pas",
+      "sha256": "15ed03bf91ec1e2b200ad220f6286bb4166d2c12a2aece487ec2cca617eaff16",
+      "bytes": 115033,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/ipstrms.pas",
+      "sha256": "6fa8598d613a817ebb9d65ade7f152b4a69ddbfdcde30881457659fda84c89c0",
+      "bytes": 49652,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/iputils.pas",
+      "sha256": "3d2de995a25fb6d930433a3b54cd6a1a035345e8c4eb51d5f6b6bd6bf7186881",
+      "bytes": 68981,
+      "mpl11_notice": true,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.de.po",
+      "sha256": "1e9ca920f9a64033a093a505e76824c6700edc9f12dc73b5fbd5674c9cfc139c",
+      "bytes": 61016,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.fr.po",
+      "sha256": "2864426df81f4000b72b0a12677ffe83f13773723b83b1fd7525616930884721",
+      "bytes": 63649,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.hu.po",
+      "sha256": "b7c3a2952b1191a3b94f05b556fdc1c8fd7722d46780f658d417931713a08a9e",
+      "bytes": 62785,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.id.po",
+      "sha256": "da66b440fb0ef07b5d72dc7626482df54a0edaf31a5bc5dde7c4f6dc48c09a6b",
+      "bytes": 60551,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.it.po",
+      "sha256": "85de847208111717dacefe53df13baea4a19a2de1c7ae6f7b3397c7602c653b7",
+      "bytes": 61831,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.lt.po",
+      "sha256": "9b2da5b0a68e817a1231870773b9d292bbde9dc9aae187d71450b24c98447ef5",
+      "bytes": 61907,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.pot",
+      "sha256": "475253223d65a4a4935a6a783ecb74389d092e4b811496e021dc5451c78d4b9a",
+      "bytes": 45752,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.pt_BR.po",
+      "sha256": "a83c5bfc134bc143dee7eb1cc994fe449eadfe881d8ca280c68230d84e3620bc",
+      "bytes": 61302,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.ru.po",
+      "sha256": "e2ea5abc5765ec8f6a2a5ef6df769bedca2add192a89f32525d5d5985bc54752",
+      "bytes": 72673,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.uk.po",
+      "sha256": "99244763eccb8953d547374cf17bc5ceefb9de8d981bec23cd8169430d2351c6",
+      "bytes": 72883,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/languages/ipconst.zh_CN.po",
+      "sha256": "ab330b7ad125e77651a2f0910abf454fd0ccf318de2e8eea2e8bfb05637fe7e3",
+      "bytes": 56365,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/make_icons.bat",
+      "sha256": "9c79a0043fb914e10209727a7fc4a5897043db300cbbbf960a90a55269a5ed49",
+      "bytes": 50,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/test_cases/ipro_tests.pas",
+      "sha256": "eb2d1d74b232267d2fa080f54f286c2849ab21d6ce7dfc60cafa147c785aecde",
+      "bytes": 34816,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/test_cases/iprotest.lpi",
+      "sha256": "6e9358d61461931607de515fa0dd8154b6dca893fa64386e0d9f4a0548f75e54",
+      "bytes": 2379,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/test_cases/iprotest.lpr",
+      "sha256": "096901c89292c91cd0a0e7bcab13bb1f524013d9c37a0c434f0a896357743b93",
+      "bytes": 395,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/test_cases/iprotest_unit.lfm",
+      "sha256": "c6ab14150d418eb2fcf38da8286db756561ef1cf9605e21a92b7d3582c269a51",
+      "bytes": 22962,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/test_cases/iprotest_unit.pas",
+      "sha256": "1a6cb98958d38536a96e7f1d6007230a9bff8a61174d76099d6a7e9e5c808cbb",
+      "bytes": 13056,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/test_cases/test-results.txt",
+      "sha256": "d543ec2ad16f859aff6fd42270fd7ed0951c650cc42d6e37f5d3eb02cd5e2731",
+      "bytes": 1995,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/test_files/elements.html",
+      "sha256": "18f238881de1dd6db9d35f83892be42853dff28b5c815e3cb547a852b99d7464",
+      "bytes": 7640,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/test_files/elements_no_css.html",
+      "sha256": "852266f50447b090cf840fdc084ff7d2ec62b5088a012f86e37cffb41502f6c8",
+      "bytes": 6528,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tipfiledataprovider.png",
+      "sha256": "39ef3ca1fadb795fdf079d9c286a22ab73deb7b9a6e8b2d336ca4cd99508db42",
+      "bytes": 1083,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tipfiledataprovider_150.png",
+      "sha256": "3f9a19974e50f39fe31ae82f5d07d4868607ce1d9523b96863c3596fd9696449",
+      "bytes": 1777,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tipfiledataprovider_200.png",
+      "sha256": "05a9dbe544f9282eb4cc6c66c7cc456c6673cec062bf5c860a64a295399ddf31",
+      "bytes": 2333,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tiphtmldataprovider.png",
+      "sha256": "2b673f598a8889a137cd84f647c7304854f9855671c03f55f4d76ce1e181236b",
+      "bytes": 1146,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tiphtmldataprovider_150.png",
+      "sha256": "68bcf35efdf70f5c1f037a977ea91b82e1ad540d677594dd48c839e8ca6bd87a",
+      "bytes": 1910,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tiphtmldataprovider_200.png",
+      "sha256": "1429b7128feaa473f93e00fe70832c871196c4ab5cb3fb533897ce7ffcba1c85",
+      "bytes": 2572,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tiphtmlpanel.png",
+      "sha256": "0e42277f60cc4100c8dffa329aae7fdd52bc3ef03379a526ce8600ef1be9c53d",
+      "bytes": 870,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tiphtmlpanel_150.png",
+      "sha256": "0c09272e557175c488c0576de7ebc67aa9b45c9bb60d4cc73528cc9568d0f8b2",
+      "bytes": 1455,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tiphtmlpanel_200.png",
+      "sha256": "826bbb4ec003091e02ddf56e4f20429229e65a43e7f5c7590ec7233536182a6e",
+      "bytes": 2085,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tiphttpdataprovider.png",
+      "sha256": "9413649d1acb9f5b69e34bdb77517bdf7475bdd7787c6f40a50acdd47be4ba14",
+      "bytes": 1136,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tiphttpdataprovider_150.png",
+      "sha256": "bbd6a4c8c486b54caf9f7dfb0f49c9c77ed27c4cde0d1428be43f36c548084b8",
+      "bytes": 1850,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/tiphttpdataprovider_200.png",
+      "sha256": "36b614c5d0969dde2fad4a8fbfeaf9d77b624aba0c766069f3d38a8b33be4457",
+      "bytes": 2472,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/turbopoweripro.lpk",
+      "sha256": "0f071a59fe581025ee781db3017816b1fe945a09075a80cb0383763b6b8b5d9b",
+      "bytes": 3872,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    },
+    {
+      "path": "components/turbopower_ipro/turbopoweripro.pas",
+      "sha256": "cee9140491633e8fb8822d106cd6811a8c4b07c865340c1c48df575bde201041",
+      "bytes": 739,
+      "mpl11_notice": false,
+      "secondary_license_notice": false,
+      "exhibit_b_or_exclusion": false
+    }
+  ],
+  "recorded": "2026-11-08",
+  "scope": "every tracked file below components/turbopower_ipro at the pinned Lazarus commit",
+  "full_text_secondary_license_hits": [],
+  "full_text_exclusion_hits": [],
+  "result": "97 unique paths and hashes verified; 11 MPL-1.1 headers; no secondary-license or exclusion text found"
+}
