@@ -23,7 +23,7 @@ stays out of scope.
 | [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Done | [PR #54](https://github.com/pu-shd/cartes/pull/54) merged; c4 VM/native/parity and 227 local tests passed; private-source CI green. |
 | [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Done | [PR #55](https://github.com/pu-shd/cartes/pull/55) merged; c5 VM/native pass; four arm64 maps parsed with no errors; all expected blockers detected. |
 | [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Done | [Fork PR #2](https://github.com/pu-shd/catoastro/pull/2), [packaging PR #57](https://github.com/pu-shd/cartes/pull/57) merged; c6 VM/native and both CI suites pass. Frozen unresolved rights are not release-approved. |
-| [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | In progress | Real native ARM64 ScanCode baseline: 1,130 files, zero tool errors; 221 conservative review findings frozen by source hash/expression. 29 policy tests pass. CI integration pending. |
+| [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | In progress | Real native ARM64 ScanCode baseline: 1,130 files, zero tool errors; 221 conservative review findings frozen by source hash/expression. 47 local tests pass. Source CI integration is under review. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | T0.7 | In CI | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3); 18 local tests pass; initial Lazarus parallel-target race fixed; real Linux AArch64 compile rerunning. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | T1.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#10](https://github.com/pu-shd/cartes/issues/10) | T1.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -146,7 +146,7 @@ Raw local report: `work/catoastro-execution/source-T0.6/build/scancode-baseline.
 
 T0.7's first CI run failed due to concurrent top-level Lazarus targets building
 fpdebug before LazUtils Maps. The fix serializes dependent targets and preserves
-Docker image-build logs. CI run 42502596245 is being monitored; no gate was removed.
+Docker image-build logs. The GTK2 build then reached application compilation and exposed missing output directories after cleaning; those are now created explicitly. The latest CI run is being monitored; no gate was removed.
 
 Local Docker capacity is constrained by unrelated running containers. Cleanup was
 limited to this task's scanner image/cache records. Scanner cache/temp output now
