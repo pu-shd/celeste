@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import subprocess
 import tarfile
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -24,6 +25,11 @@ def test_latest_tag_numeric_ordering() -> None:
 
 def test_no_update_when_current(repo_root: Path) -> None:
     lock = locks.load_upstream(repo_root)
+    lock = replace(
+        lock,
+        sources=(replace(lock.source("skychart"), ref="refs/tags/4.3-5054"),),
+        raw={k: v for k, v in lock.raw.items() if k != "based_on"},
+    )
     src = lock.source("skychart")
     r = FakeRunner().on("git", "ls-remote", out=f"x\t{src.ref}\n{src.commit}\t{src.ref}^{{}}\n")
     assert upstream.propose(r, lock) is None
@@ -31,6 +37,11 @@ def test_no_update_when_current(repo_root: Path) -> None:
 
 def test_moved_tag_is_flagged(repo_root: Path) -> None:
     lock = locks.load_upstream(repo_root)
+    lock = replace(
+        lock,
+        sources=(replace(lock.source("skychart"), ref="refs/tags/4.3-5054"),),
+        raw={k: v for k, v in lock.raw.items() if k != "based_on"},
+    )
     src = lock.source("skychart")
     r = FakeRunner().on("git", "ls-remote", out=f"{'c' * 40}\t{src.ref}\n")
     with pytest.raises(CartesError, match="was moved"):
@@ -133,3 +144,19 @@ def test_scripts_stop_on_first_error() -> None:
     for script in sorted((ROOT / "scripts").glob("*.sh")):
         text = script.read_text()
         assert "set -euo pipefail" in text or 'source "$(dirname "$0")/lib.sh"' in text, script
+
+
+def test_fork_upstream_tag_requires_reviewed_merge(repo_root: Path) -> None:
+    lock = locks.load_upstream(repo_root)
+    r = FakeRunner().on("git", "ls-remote", out=f"{'d' * 40}\trefs/tags/4.3-6000\n")
+    with pytest.raises(CartesError, match="reviewed fork merge"):
+        upstream.propose(r, lock)
+    assert r.calls[0][-1] == lock.raw["based_on"]["url"]
+
+
+def test_fork_upstream_base_is_current(repo_root: Path) -> None:
+    lock = locks.load_upstream(repo_root)
+    base = lock.raw["based_on"]
+    r = FakeRunner().on("git", "ls-remote", out=f"{base['commit']}\t{base['ref']}\n")
+    assert upstream.propose(r, lock) is None
+    assert r.calls[0][-1] == base["url"]

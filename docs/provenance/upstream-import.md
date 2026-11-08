@@ -49,4 +49,39 @@ differences: []
 Full local output: `work/catoastro-execution/baseline-c1-c2-parity.json`.
 VM log: `/Users/bino/cartes-work/sign/4.3-5054-c2/arm64/logs/build.log`.
 Native report: `/Users/bino/cartes-work/sign/4.3-5054-c2/arm64/reports/native-candidate.json`.
-Fork build parity is still pending; this baseline alone does not complete T0.2.
+## Fork main evidence
+
+Fork PR #1 merged as `4cbe8f559a9e2c12e82b40fa0892ee029be05c7c`.
+Packaging PR #54 pins that exact commit with no remaining patches. The
+fork build-input tar SHA-256 matches the baseline exactly:
+`545acd49782e6c8deb67750b6aa15c5937d1db89950cae407e32b6bb48eaf2ee`.
+
+Provisional `4.3-5054-c4`, fetched from fork `main`, built successfully in
+throwaway VM `cartes-build-4.3-5054-c4-f9fd17dd`; all seven boundary checks
+passed. Comparison with the c2 packaging baseline:
+
+```text
+result: pass
+baseline_entries: 1306
+candidate_entries: 1306
+non_macho_files: 1245
+macho_files: 13
+expected_macho_hash_differences:
+  libgetdss.dylib
+  skychart.app/Contents/MacOS/skychart
+  varobs.app/Contents/MacOS/varobs
+differences: []
+```
+
+Full local output: `work/catoastro-execution/fork-main-c2-c4-parity.json`.
+Build log: `/Users/bino/cartes-work/sign/4.3-5054-c4/arm64/logs/build.log`.
+Automated native report:
+`/Users/bino/cartes-work/sign/4.3-5054-c4/arm64/reports/native-candidate.json`.
+The automated test exited 0; launch and no-crash checks both passed. Manual
+checks remain out of scope and the tested stage remains incomplete.
+
+Packaging CI on the fork-main pin passed:
+https://github.com/pu-shd/cartes/actions/runs/42495921655.
+The private source verification uses a repository-scoped, read-only deploy key;
+its private value is stored in CI secrets and never enters a build VM.
+

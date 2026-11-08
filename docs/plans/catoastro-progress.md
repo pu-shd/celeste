@@ -7,20 +7,21 @@ publication remain out of scope.
 
 ## Current work
 
-T0.1 merged in [PR #52](https://github.com/pu-shd/cartes/pull/52). T0.2 imported
-the upstream base and opened [fork PR #1](https://github.com/pu-shd/catoastro/pull/1)
-for the two patches. The packaging baseline c2 build and automated native checks
-pass; the fork build comparison follows with the pin. No build blocker is recorded. The guest-only identity check
-is required and authorized; the host Keychain stays out of scope.
+T0.2 fork-main build and full manifest comparison passed at `4.3-5054-c4`.
+T0.3 pins the validated main commit in PR #54; private source CI is green.
+T0.4 implements map generation/export and a separate fail-closed structural
+check. T0.5–T0.7 follow on the source foundation. No build blocker is recorded.
+The guest-only identity check is required and authorized; the host Keychain
+stays out of scope.
 
 ## Task status
 
 | Issue | Task | Status | Evidence / next action |
 | --- | --- | --- | --- |
 | [#2](https://github.com/pu-shd/cartes/issues/2) | T0.1 | Done | [Owner decisions](catoastro-decisions.md); private empty fork confirmed; baseline: 201 tests, zero skips, all local checks pass. Name clearance deferred by owner. |
-| [#3](https://github.com/pu-shd/cartes/issues/3) | T0.2 | In progress | 5,076 upstream commits; fork candidate `2774e567a99c79b5e40b596988a5cc75d55447dd`; c2 VM build + automated native pass; c1/c2 parity passes; fork build pending. |
-| [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#3](https://github.com/pu-shd/cartes/issues/3) | T0.2 | Done | [Fork PR #1](https://github.com/pu-shd/catoastro/pull/1) merged; main `4cbe8f559a9e2c12e82b40fa0892ee029be05c7c`; c4 VM build/native automated and full c2/c4 parity pass. [Provenance](../provenance/upstream-import.md). |
+| [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Acceptance passed; integration pending | [PR #54](https://github.com/pu-shd/cartes/pull/54); 227 local tests pass, private source verification CI passes, fork-main c4 build/native automated pass. |
+| [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | In progress | Tests first for structural map checks and VM export; local suite passes. VM validation follows the pin merge. |
 | [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | T0.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -98,3 +99,19 @@ will be sent.
 - 1,306 manifest entries, 1,258 files, 13 Mach-O files. c1/c2 comparison: pass,
   1,245 non-Mach-O files identical; only `libgetdss.dylib` differs in Mach-O hash.
 - All seven guest boundary checks pass. Golden image `cartes-golden-5977306eb2fd733b`.
+
+## Fork main build 4.3-5054-c4
+
+- Fork main: `4cbe8f559a9e2c12e82b40fa0892ee029be05c7c`.
+- Packaging pin: PR #54, candidate commit `7e8ab4173e3f9b1d5e93faa900abb22d5680fb2f`.
+- VM build log: `/Users/bino/cartes-work/sign/4.3-5054-c4/arm64/logs/build.log`.
+- Automated native report: `/Users/bino/cartes-work/sign/4.3-5054-c4/arm64/reports/native-candidate.json`.
+- Automated command exited 0: launch stays alive for 20 seconds, no crash reports.
+- c2/c4 parity passes: 1,306 exact path/kind/mode/target entries, 1,245 exact
+  non-Mach-O files; 13 arm64 Mach-O files with identical full dependency output.
+  Expected binary hash differences: libgetdss, skychart, varobs.
+- Full comparison: `work/catoastro-execution/fork-main-c2-c4-parity.json` (local).
+- Packaging CI: https://github.com/pu-shd/cartes/actions/runs/42495921655.
+- All 227 local tests pass, zero skips; lint, format, types and schemas pass.
+- Native manual questions were not run; no signing, notarization, verification,
+  publication or third-party contact occurred.
