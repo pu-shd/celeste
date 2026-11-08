@@ -31,7 +31,7 @@ Manual detail/DSS checks remain for the owner, as required.
 | [#8](https://github.com/pu-shd/cartes/issues/8) | Done | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3) merged; all three ELF64/AArch64 programs compiled in CI; c8 VM/native pass; packaging PR #60. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | Done | [IPro memo](../provenance/turbopower-ipro.md) and complete 97-file hash/notice inventory; O3 already directs replacement. T1.2 follows. |
 | [#10](https://github.com/pu-shd/cartes/issues/10) | Done | [Fork PR #5](https://github.com/pu-shd/catoastro/pull/5) merged; c13 VM/native, 37 content and 57 real AppKit checks pass; six maps parse with no IPro; full source CI 42511279265 green. [Packaging PR #62](https://github.com/pu-shd/cartes/pull/62); 263 tests; manual questions added. |
-| [#11](https://github.com/pu-shd/cartes/issues/11) | T2.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#11](https://github.com/pu-shd/cartes/issues/11) | In CI | [Fork PR #6](https://github.com/pu-shd/catoastro/pull/6); two recorded VOTables (16 columns/14 rows and 4 columns/1 row), five SAMP callbacks; current parser unchanged. 54 local checks pass; c14 VM/compiled tests running. |
 | [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#14](https://github.com/pu-shd/cartes/issues/14) | T3.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
@@ -244,3 +244,14 @@ IPro is present; the remaining Phase 1 components still fail the full map gate.
 
 Next: T2.1 VO/SAMP vectors, followed by the fcl-xml port. Public TAP sample
 retrieval succeeded; VizieR mirror availability is being investigated.
+
+## VO/SAMP baseline underway
+
+T2.1 is in source PR #6. Fixture provenance includes pinned astroquery commit
+74b6cd23de2f3931498a650ff81b97bcf2818b82 (published VizieR response/BSD notice)
+and a live GAVO Gaia TAP response with ESA/Gaia/DPAC credit and the official
+ESA data-use statement. The test compares every VOTable column/cell and all
+five real SAMP client callbacks using a socket-free transport double. The
+application XML parser is unchanged. Compiled test/VM evidence is pending;
+54 local compliance checks pass with zero skips. c14 is being validated.
+Fork-main CI run 42512448763 for merged W1 completed successfully.
