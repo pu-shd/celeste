@@ -323,8 +323,13 @@ link is broken, so the tooling uses `xcrun --sdk macosx` explicitly.
    profile are configured in `.env`; signing and notarization of the provisional build
    succeeded (both submissions `Accepted`).
 4. Resolve `license_review` items, especially xplanet and OpenSSL corresponding source.
-5. Run the first release (`docs/release.md`), including the quarantined final test on a
-   clean Mac, and commit its evidence.
+5. Provisional build 4.3-5054-c1 completed every stage a provisional build can reach
+   (2026-11-08): built in the VM, candidate test 9/9, signed (Developer ID, hardened
+   runtime), notarized (app and DMG `Accepted`), verified (host checks plus the final test
+   in the clean VM: quarantined DMG, Gatekeeper accepts DMG and app, all five bundle dylibs
+   load, 7/7 manual checks, no crash reports, no developer tools). Next: the first real
+   release from a clean `main` (`prepare` without `--provisional`), then publish after a
+   dry run and commit its evidence.
 6. Optionally add an `UPSTREAM_PR_TOKEN` secret so upstream-update PRs trigger CI
    (PRs opened with `GITHUB_TOKEN` do not), and require `lint-and-test` and
    `validate-inputs` in branch protection.
