@@ -15,7 +15,7 @@ The separate link-map remediation gate still detects the known Phase 1
 components; no license-clean or manual-tested release is claimed.
 Phase 1: W1 is complete (T1.1 memo and T1.2 native HTML replacement).
 The c13 VM/native checks pass, all IPro units are gone from the exported maps,
-and full source CI is green. T2.1 VO/SAMP baseline is complete. T2.2 XML parser replacement is in source PR #7 and packaging PR #66; c16 VM validation is running.
+and full source CI is green. T2.1 VO/SAMP baseline is complete. T2.2 XML parser replacement is in source PR #7 and packaging PR #66; c18 VM/native validation passes; full source CI is being monitored.
 Manual detail/DSS checks remain for the owner, as required.
 
 ## Task status
@@ -32,7 +32,7 @@ Manual detail/DSS checks remain for the owner, as required.
 | [#9](https://github.com/pu-shd/cartes/issues/9) | Done | [IPro memo](../provenance/turbopower-ipro.md) and complete 97-file hash/notice inventory; O3 already directs replacement. T1.2 follows. |
 | [#10](https://github.com/pu-shd/cartes/issues/10) | Done | [Fork PR #5](https://github.com/pu-shd/catoastro/pull/5) merged; c13 VM/native, 37 content and 57 real AppKit checks pass; six maps parse with no IPro; full source CI 42511279265 green. [Packaging PR #62](https://github.com/pu-shd/cartes/pull/62); 263 tests; manual questions added. |
 | [#11](https://github.com/pu-shd/cartes/issues/11) | Done | [Fork PR #6](https://github.com/pu-shd/catoastro/pull/6); two recorded VOTables (16 columns/14 rows and 4 columns/1 row), five SAMP callbacks; current parser unchanged. 307 compiled assertions pass on macOS c15 and Linux ARM64; full fork CI 42515203898 green. Packaging PR #65. |
-| [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | In CI | [Fork PR #7](https://github.com/pu-shd/catoastro/pull/7), [packaging PR #66](https://github.com/pu-shd/cartes/pull/66); FPC reader port, old directory removed. 54 local compliance tests pass; original vectors, new XML checks, VM HTTP download and link maps are under validation. |
+| [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | In CI | [Fork PR #7](https://github.com/pu-shd/catoastro/pull/7), [packaging PR #66](https://github.com/pu-shd/cartes/pull/66); FPC reader port, old directory removed. 58 local compliance tests pass; c18 VM/native, 307 original assertions, 23 XML checks and six HTTP download checks pass. Nine maps parse without XML/IPro. Final CI is pending. |
 | [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#14](https://github.com/pu-shd/cartes/issues/14) | T3.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#15](https://github.com/pu-shd/cartes/issues/15) | T4.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -285,3 +285,14 @@ Fork main `320505d7f1217d9181a5c558edca85794c0139a9` is tree-identical to tested
 The source branch removes the destructor.de directory and ports VO/SAMP callers to FPC XMLTextReader through a new event adapter. New tests cover text/CDATA coalescing, attributes, empty elements, malformed XML, rejected DTDs and early stop. A loopback HTTP fixture exercises the real VO client download/cache/parser path in the isolated build environment. Original 307 VO/SAMP assertions remain mandatory.
 
 Local compliance passes with 2,288 frozen unresolved REUSE entries (nine fewer); no new exception or release approval. Two generated component descriptors were regenerated from functional build settings and licensed as new contributions, rather than changing hashes of unresolved files. Source `3fba99599f0cfb9fbd41ecbda58ac8531c7e0c02` is under c16 VM and full fork CI validation; no acceptance is claimed yet.
+
+## FPC XML candidate c18
+
+Source `55999b1f9e1216bad9a6ffa79e5706b7c0d040ed` passes the c18 VM build/native automated checks, 307 original VO/SAMP assertions, 23 new XML assertions and six actual VO loopback HTTP download checks. Existing HTML suites also pass (37 content / 57 AppKit). All seven boundary checks pass and both disposable clones were cleaned.
+
+Nine maps parse with zero errors and no LibXmlParser/LibXmlComps or IPro; cdc has 778 objects / 71,703 symbols. The full gate still fails remaining sort/edit/MySQL/SOFA and getdss/plan404 findings. No existing gate was relaxed. c16/c17 stale configure/program references were fixed with failing regression tests first; 58 source compliance tests and 263 packaging tests pass.
+
+- Build log: `/Users/bino/cartes-work/sign/4.3-5054-c18/arm64/logs/build.log`.
+- Native report: `/Users/bino/cartes-work/sign/4.3-5054-c18/arm64/reports/native-candidate.json`.
+- Map output: `work/catoastro-execution/linkmap-c18.json`.
+- Source CI 42517465942 is being monitored before merge. Manual checks remain unrun.
