@@ -7,17 +7,18 @@ publication remain out of scope.
 
 ## Current work
 
-T0.1 records the owner decisions. T0.2 is preparing the full upstream history
-and two existing patches, followed by the provisional VM build and native
-automated test. No build blocker is recorded. The guest-only identity check
+T0.1 merged in [PR #52](https://github.com/pu-shd/cartes/pull/52). T0.2 imported
+the upstream base and opened [fork PR #1](https://github.com/pu-shd/catoastro/pull/1)
+for the two patches. The packaging baseline c2 build and automated native checks
+pass; the fork build comparison follows with the pin. No build blocker is recorded. The guest-only identity check
 is required and authorized; the host Keychain stays out of scope.
 
 ## Task status
 
 | Issue | Task | Status | Evidence / next action |
 | --- | --- | --- | --- |
-| [#2](https://github.com/pu-shd/cartes/issues/2) | T0.1 | Decisions recorded; PR pending | [Owner decisions](catoastro-decisions.md); private empty fork confirmed; baseline: 201 tests, zero skips, all local checks pass. Name clearance deferred by owner. |
-| [#3](https://github.com/pu-shd/cartes/issues/3) | T0.2 | In progress | Full history cloned locally; checking lock hashes and applying patches before VM build. |
+| [#2](https://github.com/pu-shd/cartes/issues/2) | T0.1 | Done | [Owner decisions](catoastro-decisions.md); private empty fork confirmed; baseline: 201 tests, zero skips, all local checks pass. Name clearance deferred by owner. |
+| [#3](https://github.com/pu-shd/cartes/issues/3) | T0.2 | In progress | 5,076 upstream commits; fork candidate `2774e567a99c79b5e40b596988a5cc75d55447dd`; c2 VM build + automated native pass; c1/c2 parity passes; fork build pending. |
 | [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -88,3 +89,12 @@ differences and the comparison result; do not weaken any existing gate.
 Name clearance, review of draft icons/About/release notes, manual tests,
 signing, notarization, verification and publishing. No third-party message
 will be sent.
+
+## Baseline build 4.3-5054-c2
+
+- Build log: `/Users/bino/cartes-work/sign/4.3-5054-c2/arm64/logs/build.log`.
+- Automated report: `/Users/bino/cartes-work/sign/4.3-5054-c2/arm64/reports/native-candidate.json`.
+- Both automated checks pass; manual checks remain unrun and the tested stage is incomplete.
+- 1,306 manifest entries, 1,258 files, 13 Mach-O files. c1/c2 comparison: pass,
+  1,245 non-Mach-O files identical; only `libgetdss.dylib` differs in Mach-O hash.
+- All seven guest boundary checks pass. Golden image `cartes-golden-5977306eb2fd733b`.
