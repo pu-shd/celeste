@@ -26,7 +26,7 @@ Next: Phase 1 in dependency order, starting with the IPro memo and replacement.
 | [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Done | [Fork PR #2](https://github.com/pu-shd/catoastro/pull/2), [packaging PR #57](https://github.com/pu-shd/cartes/pull/57) merged; c6 VM/native and both CI suites pass. Frozen unresolved rights are not release-approved. |
 | [#7](https://github.com/pu-shd/cartes/issues/7) | Done | [Fork PR #4](https://github.com/pu-shd/catoastro/pull/4) merged; combined CI run 42506452388 all green; 54 local tests; c9 VM/native/parity pass; [packaging PR #59](https://github.com/pu-shd/cartes/pull/59). 221 unapproved findings remain frozen. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | Done | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3) merged; all three ELF64/AArch64 programs compiled in CI; c8 VM/native pass; packaging PR #60. |
-| [#9](https://github.com/pu-shd/cartes/issues/9) | T1.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#9](https://github.com/pu-shd/cartes/issues/9) | Done | [IPro memo](../provenance/turbopower-ipro.md) and complete 97-file hash/notice inventory; O3 already directs replacement. T1.2 follows. |
 | [#10](https://github.com/pu-shd/cartes/issues/10) | T1.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#11](https://github.com/pu-shd/cartes/issues/11) | T2.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
