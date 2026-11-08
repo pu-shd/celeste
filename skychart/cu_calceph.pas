@@ -116,7 +116,7 @@ end;
 Procedure Load_LibCalceph;
 begin
   try
-  libcalceph := LoadLibrary(libname);
+  libcalceph := LoadAppLibrary(libname);
   except
     libcalceph:=0;
   end;

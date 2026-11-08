@@ -145,7 +145,7 @@ begin
   cfgdss := Tconf_dss.Create;
   if VerboseMsg then
     WriteTrace('Loadlibrary ' + dsslibname);
-  dsslib := LoadLibrary(dsslibname);
+  dsslib := LoadAppLibrary(dsslibname);
   if dsslib <> 0 then
   begin
     ImageExtract := TImageExtract(GetProcedureAddress(dsslib, 'ImageExtract'));

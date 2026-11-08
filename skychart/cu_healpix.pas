@@ -51,13 +51,15 @@ procedure LoadHealpixLibrary;
 
 implementation
 
+uses u_util;
+
 var lib: TLibHandle;
 
 procedure LoadHealpixLibrary;
 begin
 
   try
-  lib := LoadLibrary(libname);
+  lib := LoadAppLibrary(libname);
   if lib <> 0 then
   begin
     ang2pix_nest64 := Tang2pix_nest64(GetProcedureAddress(lib, 'ang2pix_nest64'));
