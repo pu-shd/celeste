@@ -27,7 +27,7 @@ WORKDIR /opt/lazarus
 RUN ["git", "remote", "add", "origin", "https://gitlab.com/freepascal.org/lazarus/lazarus.git"]
 RUN ["git", "fetch", "--depth", "1", "origin", "62c14a4d18c81f222127d42ce9b89b922c63fcbf"]
 RUN ["git", "checkout", "--detach", "62c14a4d18c81f222127d42ce9b89b922c63fcbf"]
-RUN ["make", "-j2", "lazbuild", "lcl", "basecomponents", "bigidecomponents", "tools", "LCL_PLATFORM=nogui", "CPU_TARGET=aarch64", "FPC=/opt/fpc/bin/fpc"]
+RUN ["make", "lazbuild", "lcl", "basecomponents", "bigidecomponents", "tools", "LCL_PLATFORM=nogui", "CPU_TARGET=aarch64", "FPC=/opt/fpc/bin/fpc"]
 WORKDIR /work
 COPY --chown=builder:builder requirements-dev.lock .
 RUN python -m venv /work/.venv \

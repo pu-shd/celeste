@@ -7,7 +7,7 @@ case "${1:---container}" in
   --container)
     mkdir -p build
     chmod 0777 build
-    docker-compose build compiler
+    docker-compose build compiler 2>&1 | tee build/compile-image.log
     docker-compose run --rm compiler
     ;;
   --local)
@@ -17,18 +17,15 @@ case "${1:---container}" in
       }
     [ "$(uname -m)" = aarch64 ] || { echo "FAILED: AArch64 container required" >&2; exit 1; }
     [ "$(fpc -iV)" = 3.2.3 ] || { echo "FAILED: locked FPC 3.2.3 required" >&2; exit 1; }
-    jobs="${CATOASTRO_COMPILE_JOBS:-2}"
-    case "$jobs" in ''|*[!0-9]*) echo "FAILED: invalid compile job count" >&2; exit 1 ;; esac
-    [ "$jobs" -ge 1 ] && [ "$jobs" -le 16 ] || { echo "FAILED: jobs must be 1..16" >&2; exit 1; }
     mkdir -p build/compile
     {
       ./configure fpcbin=/opt/fpc/bin fpc=/opt/fpc/lib/fpc/3.2.3 \
         lazarus=/opt/lazarus prefix=/work/build/stage target=aarch64-linux
       make CPU_TARGET=aarch64 LCL_PLATFORM=nogui clean
-      make -j"$jobs" -C skychart/component CPU_TARGET=aarch64 LCL_PLATFORM=nogui
-      make -j"$jobs" -C skychart/library/catalog CPU_TARGET=aarch64 LCL_PLATFORM=nogui
-      make -j"$jobs" -C skychart cdc catgen CPU_TARGET=aarch64 LCL_PLATFORM=nogui
-      make -j"$jobs" -C varobs varobs CPU_TARGET=aarch64 LCL_PLATFORM=nogui
+      make -C skychart/component CPU_TARGET=aarch64 LCL_PLATFORM=nogui
+      make -C skychart/library/catalog CPU_TARGET=aarch64 LCL_PLATFORM=nogui
+      make -C skychart cdc catgen CPU_TARGET=aarch64 LCL_PLATFORM=nogui
+      make -C varobs varobs CPU_TARGET=aarch64 LCL_PLATFORM=nogui
       for program in cdc varobs catgen; do
         case "$program" in varobs) binary=varobs/varobs ;; *) binary=skychart/$program ;; esac
         test -x "$binary"

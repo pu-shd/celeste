@@ -93,6 +93,7 @@ jobs:
           name: linux-compile-evidence
           path: |
             build/compile.log
+            build/compile-image.log
             build/compile-summary.json
             build/compile/*-elf.txt
           if-no-files-found: error
