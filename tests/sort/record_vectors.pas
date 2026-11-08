@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 catoastro contributors
 program record_vectors;
 {$mode objfpc}{$H+}
-uses Classes, SysUtils, IniFiles, Process, BaseUnix, fpjson, cu_filehash;
+uses Classes, SysUtils, IniFiles, Process, BaseUnix, fpjson, jsonparser, cu_filehash;
 type TBytes = array of byte;
 const Lines: array[0..5] of string = (
   '010.0 +10.0 B001 001.500', '010.0 +10.0 A001 -01.000',
@@ -12,6 +12,7 @@ var Checks, Failures: integer;
     Root, BinaryPath: string;
     Report: TJSONObject;
     Cases: TJSONArray;
+    Oracle: TJSONData;
 procedure Check(OK: boolean; const Message: string);
 begin
   Inc(Checks);
@@ -202,6 +203,25 @@ begin
     finally Messages.Free; end;
   finally Log.Free;Child.Free;end;
 end;
+procedure CheckRecorded(const Name: string; Actual: TJSONArray);
+var Fixtures, Expected: TJSONArray; I,J: integer; Wanted,Got: TJSONObject;
+begin
+  Fixtures:=TJSONObject(Oracle).Arrays['fixtures'];
+  Expected:=nil;
+  for I:=0 to Fixtures.Count-1 do
+    if Fixtures.Objects[I].Get('fixture','')=Name then Expected:=Fixtures.Objects[I].Arrays['files'];
+  Check(Assigned(Expected),'recorded fixture exists');
+  if not Assigned(Expected) then exit;
+  Check(Expected.Count=Actual.Count,'recorded full file list count');
+  if Expected.Count<>Actual.Count then exit;
+  for J:=0 to Expected.Count-1 do begin
+    Wanted:=Expected.Objects[J];Got:=Actual.Objects[J];
+    Check(Wanted.Get('name','')=Got.Get('name',''),'recorded relative path');
+    Check(Wanted.Get('size',Int64(-1))=Got.Get('size',Int64(-2)),'recorded byte count');
+    Check(Wanted.Get('sha256','')=Got.Get('sha256',''),'recorded full SHA-256');
+    Check(Wanted.Get('hex','')=Got.Get('hex',''),'recorded small-file bytes');
+  end;
+end;
 procedure Capture(const Folder, Name: string; Fixture, RepeatRun: integer; Before: integer);
 var Search: TSearchRec; Names: TStringList; Files: TJSONArray; Item, CaseReport: TJSONObject;
     Data, Expected: TBytes; I: integer; Filename, Encoded: string;
@@ -218,6 +238,7 @@ begin
       if Length(Data)<=2048 then Encoded:=Hex(Data);
       Item:=TJSONObject.Create(['name',Names[I],'size',Length(Data),'sha256',FileSHA256(Filename),'hex',Encoded]);Files.Add(Item);
     end;
+    CheckRecorded(Name,Files);
     CaseReport:=TJSONObject.Create(['fixture',Name,'repeat',RepeatRun,'files',Files]);
     Cases.Add(CaseReport); Files:=nil;
     if Fixture<4 then Check(Names.Count=52,'complete 52-file inventory')
@@ -246,7 +267,10 @@ begin
 end;
 var Fixture, RepeatRun, Before: integer; Folder, Name: string; Output: TStringList;
 begin
-  if ParamCount<>2 then begin Writeln('FAILED: usage: record_vectors CATGEN ABSOLUTE-EMPTY-OUTPUT');Halt(2);end;
+  if ParamCount<>3 then begin Writeln('FAILED: usage: record_vectors CATGEN ABSOLUTE-EMPTY-OUTPUT ORACLE');Halt(2);end;
+  Output:=TStringList.Create;
+  try Output.LoadFromFile(ParamStr(3));Oracle:=GetJSON(Output.Text);finally Output.Free;end;
+  Check((Oracle is TJSONObject) and (TJSONObject(Oracle).Get('schema_version',0)=1),'valid recorded-vector schema');
   BinaryPath:=ExpandFileName(ParamStr(1));Root:=ExpandFileName(ParamStr(2));
   if DirectoryExists(Root) then begin Writeln('FAILED: recording directory must be fresh');Halt(2);end;
   ForceDirectories(Root);Report:=TJSONObject.Create;Cases:=TJSONArray.Create;
@@ -259,12 +283,13 @@ begin
       try WriteProject(Folder,Fixture);RunCatgen(Folder);Capture(Folder,Name,Fixture,RepeatRun,Before);
       except on E:Exception do begin Check(false,Name+': '+E.Message);Writeln('FAIL: ',Name,' run ',RepeatRun);end;end;
     end;
+    Check(Checks>0,'nonempty recording/check run');
     Report.Add('checks',Checks);Report.Add('failures',Failures);
     Output:=TStringList.Create;
     try Output.Text:=Report.FormatJSON;Output.SaveToFile(Root+'/report.json');finally Output.Free;end;
-    Writeln('SORT_SUMMARY ',Report.AsJSON);
-    Check(Checks>0,'nonempty recording/check run');
+    Writeln('SORT_SUMMARY checks=',Checks,' failures=',Failures,' cases=',Cases.Count,
+      ' executable_sha256=',Report.Get('executable_sha256',''));
     if Failures>0 then Halt(1);
     Writeln('PASS: recorded catgen F1-F5 twice; checks=',Checks);
-  finally Report.Free;end;
+  finally Oracle.Free;Report.Free;end;
 end.

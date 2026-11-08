@@ -54,9 +54,11 @@ if [ "$widget" = cocoa ]; then
 fi
 "$compiler" "${flags[@]}" tests/sort/record_vectors.pas
 run_parent=$(mktemp -d "$test_root/run.XXXXXX")
+# Public synthetic fixture evidence must be traversable by the host CI artifact uploader.
+chmod 0755 "$run_parent"
 if [ "$widget" = gtk2 ]; then
-  xvfb-run -a "$binary_root/record_vectors" "$project_root/skychart/catgen" "$run_parent/captures"
+  xvfb-run -a "$binary_root/record_vectors" "$project_root/skychart/catgen" "$run_parent/captures" "$project_root/tests/sort/recorded-vectors.json"
 else
-  "$binary_root/record_vectors" "$project_root/skychart/catgen" "$run_parent/captures"
+  "$binary_root/record_vectors" "$project_root/skychart/catgen" "$run_parent/captures" "$project_root/tests/sort/recorded-vectors.json"
 fi
 echo "OK: actual catgen F1-F5 file vectors captured twice and checked"
