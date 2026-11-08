@@ -3,8 +3,7 @@ object f_getdss: Tf_getdss
   Height = 308
   Top = 222
   Width = 420
-  ActiveControl = ListBox1
-  Caption = 'List of available plates'
+  Caption = 'Online DSS'
   ClientHeight = 308
   ClientWidth = 420
   FormStyle = fsStayOnTop
@@ -21,22 +20,6 @@ object f_getdss: Tf_getdss
     DefaultFontSize = 12
     TabOrder = 3
   end
-  object ListBox1: TListBox
-    Left = 8
-    Height = 230
-    Top = 32
-    Width = 401
-    Font.CharSet = ANSI_CHARSET
-    Font.Height = -11
-    Font.Name = 'courier'
-    Font.Pitch = fpFixed
-    IntegralHeight = True
-    ItemHeight = 0
-    ParentFont = False
-    ScrollWidth = 399
-    TabOrder = 1
-    TopIndex = -1
-  end
   object Label1: TLabel
     Left = 12
     Height = 14
@@ -49,17 +32,6 @@ object f_getdss: Tf_getdss
     Font.Pitch = fpFixed
     ParentColor = False
     ParentFont = False
-  end
-  object BitBtn1: TBitBtn
-    Left = 96
-    Height = 25
-    Top = 272
-    Width = 75
-    BorderSpacing.InnerBorder = 2
-    Caption = 'OK'
-    Default = True
-    ModalResult = 1
-    TabOrder = 2
   end
   object BitBtn2: TBitBtn
     Left = 206

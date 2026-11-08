@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+set -euo pipefail
+cd "$(dirname "$0")/.."
+project_root="$PWD"
+: "${CATOASTRO_LAZARUS:?CATOASTRO_LAZARUS is required}"
+: "${CATOASTRO_FPC:?CATOASTRO_FPC is required}"
+case "$(uname -s)" in
+  Linux)
+    [ -f /.dockerenv ] && [ "${CATOASTRO_COMPILE_CONTAINER:-}" = 1 ] && \
+      [ "$(uname -m)" = aarch64 ] || {
+        echo "FAILED: isolated Linux AArch64 compile container required" >&2; exit 1;
+      }
+    target=aarch64-linux
+    widget=gtk2
+    ;;
+  Darwin)
+    [ "$(uname -m)" = arm64 ] && \
+      [ "$(/usr/sbin/sysctl -n kern.hv_vmm_present)" = 1 ] || {
+        echo "FAILED: Apple Silicon build VM required" >&2; exit 1;
+      }
+    target=aarch64-darwin
+    widget=cocoa
+    ;;
+  *) echo "FAILED: unsupported test platform" >&2; exit 1 ;;
+esac
+compiler="$CATOASTRO_FPC"
+[ -x "$compiler" ] && [ "$("$compiler" -iV)" = 3.2.3 ] && \
+  [ "$("$compiler" -iTP)" = aarch64 ] || {
+    echo "FAILED: pinned native FPC 3.2.3 required" >&2; exit 1;
+  }
+test_root="$project_root/build/dss"
+mkdir -p "$test_root/units" "$test_root/cache"
+binary_root="$test_root"
+if [ "$widget" = cocoa ]; then
+  binary_root="$test_root/MacOS"
+  mkdir -p "$binary_root" "$test_root/Frameworks"
+  # Synapse loads OpenSSL relative to the executable's ../Frameworks directory.
+  # Use the same pinned payload as the candidate; this test layout is unshipped.
+  tar -xzf "$project_root/system_integration/MacOSX/data/openssl-mac-arm64.tgz" \
+    -C "$test_root/Frameworks"
+fi
+flags=(-MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -dLCL "-dLCL$widget"
+  "-Fu$test_root/units" "-Fu$project_root/tests/dss"
+  "-Fu$CATOASTRO_LAZARUS/lcl/units/$target/$widget"
+  "-Fu$CATOASTRO_LAZARUS/ideintf/units/$target/$widget"
+  "-Fu$project_root/skychart/units/$target-$widget" "-Fu$project_root/skychart"
+  "-FU$test_root/units" "-FE$binary_root")
+while IFS= read -r -d '' directory; do
+  flags+=("-Fu$directory")
+done < <(find "$CATOASTRO_LAZARUS" "$project_root/skychart/component" \
+  "$project_root/skychart/library/catalog" -type d \
+  \( -name "$target" -o -name "$target-$widget" -o -path "*/$target/$widget" \) -print0)
+if [ "$widget" = cocoa ]; then
+  flags+=(-k-macos_version_min -k11.0 -k-framework -kCocoa -k-weak_framework -kUserNotifications -k-rpath -k@executable_path/../Frameworks -Xm)
+fi
+"$compiler" "${flags[@]}" tests/dss/vectors.pas
+if [ "$widget" = gtk2 ]; then
+  xvfb-run -a "$binary_root/vectors" "$test_root/cache"
+else
+  "$binary_root/vectors" "$test_root/cache"
+fi
+echo "OK: actual DSS form plain/gzip FITS download checks passed"

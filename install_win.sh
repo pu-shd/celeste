@@ -22,7 +22,6 @@ if [ $OS_TARGET = win32 ]; then
   strip -v -o $destdir/varobs.exe varobs/varobs.exe
   strip -v -o $destdir/libplan404.dll skychart/library/plan404/libplan404.dll
   strip -v -o $destdir/libcdcwcs.dll skychart/library/wcs/libcdcwcs.dll
-  strip -v -o $destdir/libgetdss.dll skychart/library/getdss/libgetdss.dll
   strip -v -o $destdir/libchealpix.dll skychart/library/chealpix/libchealpix.dll
   strip -v -o $destdir/libcalceph.dll skychart/library/calceph/libcalceph.dll
   unzip -d $destdir system_integration/Windows/data/sqlite3.zip
@@ -38,7 +37,6 @@ if [ $OS_TARGET = win64 ]; then
   strip -v -o $destdir/varobs.exe varobs/varobs.exe
   strip -v -o $destdir/libplan404.dll skychart/library/plan404/libplan404.dll
   strip -v -o $destdir/libcdcwcs.dll skychart/library/wcs/libcdcwcs.dll
-  strip -v -o $destdir/libgetdss.dll skychart/library/getdss/libgetdss.dll
   strip -v -o $destdir/libchealpix.dll skychart/library/chealpix/libchealpix.dll
   strip -v -o $destdir/libcalceph.dll skychart/library/calceph/libcalceph.dll
   unzip -d $destdir system_integration/Windows/data/sqlite3_x64.zip

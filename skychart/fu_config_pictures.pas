@@ -62,12 +62,9 @@ type
     Label3: TLabel;
     Label4: TLabel;
     Label5: TLabel;
-    Label6: TLabel;
     Label7: TLabel;
-    Panel2: TPanel;
     Panel3: TPanel;
     ResetLum: TButton;
-    OnlineDSS: TCheckBox;
     OnlineDSSList: TComboBox;
     GroupBox1: TGroupBox;
     imgpath: TDirectoryEdit;
@@ -100,24 +97,8 @@ type
     Label1: TLabel;
     Label2: TLabel;
     ImageTimer1: TTimer;
-    GroupBox3: TGroupBox;
-    Label72: TLabel;
-    Label73: TLabel;
-    Label74: TLabel;
-    Label75: TLabel;
-    Label77: TLabel;
-    realskydir: TEdit;
-    realskydrive: TEdit;
-    realskyfile: TEdit;
-    RealSkyNorth: TCheckBox;
-    RealSkySouth: TCheckBox;
-    DSS102CD: TCheckBox;
     Page4: TTabSheet;
     StringGrid1: TStringGrid;
-    usesubsample: TCheckBox;
-    reallist: TCheckBox;
-    realskymax: TLongEdit;
-    realskymb: TLongEdit;
     PageControl1: TPageControl;
     procedure ArchiveBoxChange(Sender: TObject);
     procedure ArchiveDirectory1Change(Sender: TObject);
@@ -133,7 +114,6 @@ type
     procedure ResetLumClick(Sender: TObject);
     procedure PageControl1PageChanged(Sender: TObject);
     procedure imgpathChange(Sender: TObject);
-    procedure OnlineDSSChange(Sender: TObject);
     procedure OnlineDSSListChange(Sender: TObject);
     procedure ScanArchiveClick(Sender: TObject);
     procedure ScanImagesClick(Sender: TObject);
@@ -147,14 +127,6 @@ type
     procedure ImgLumBar2Change(Sender: TObject);
     procedure ImgContrastBar2Change(Sender: TObject);
     procedure ImageTimer1Timer(Sender: TObject);
-    procedure RealSkyNorthClick(Sender: TObject);
-    procedure DSS102CDClick(Sender: TObject);
-    procedure RealSkySouthClick(Sender: TObject);
-    procedure realskymaxChange(Sender: TObject);
-    procedure realskydirChange(Sender: TObject);
-    procedure realskydriveChange(Sender: TObject);
-    procedure realskyfileChange(Sender: TObject);
-    procedure reallistClick(Sender: TObject);
     procedure StringGrid1DrawCell(Sender: TObject; aCol, aRow: integer;
       aRect: TRect; aState: TGridDrawState);
     procedure StringGrid1MouseUp(Sender: TObject; Button: TMouseButton;
@@ -163,7 +135,6 @@ type
       var CanSelect: boolean);
     procedure StringGrid1SetEditText(Sender: TObject; ACol, ARow: integer;
       const Value: string);
-    procedure usesubsampleClick(Sender: TObject);
   private
     { Private declarations }
     LockChange: boolean;
@@ -230,18 +201,7 @@ begin
   Label2.Caption := rsContrast;
   label4.Caption := rsTransparency;
   Page3.Caption := rsDSSRealsky;
-  Label72.Caption := rsAuxiliaryFil;
-  Label73.Caption := rsDataFilesCDr;
-  Label74.Caption := rsTemporaryFil;
-  Label75.Caption := rsPixels;
-  Label77.Caption := rsMBytes;
-  RealSkyNorth.Caption := rsRealSkyNorth;
-  RealSkySouth.Caption := rsRealSkySouth;
-  DSS102CD.Caption := rs102CDDSS;
-  usesubsample.Caption := rsUseSubsampli;
-  reallist.Caption := rsSelectPlateF;
   GroupBox1.Caption := rsOnlineDSS;
-  OnlineDSS.Caption := rsUseOnlineDSS;
   groupbox2.Caption := rsDownloadArch;
   ArchiveBox.Caption := rsArchiveToDir;
   ConfirmArchive.Caption := rsConfirmation;
@@ -280,7 +240,6 @@ begin
   Image1.canvas.brush.color := clBlack;
   Image1.canvas.pen.color := clBlack;
   Image1.canvas.rectangle(0, 0, Image1.Width, Image1.Height);
-  label6.Visible := False;
   StringGrid1.RowCount := MaxArchiveDir + 1;
   {$ifdef lclcocoa}
     { TODO : check cocoa dark theme color}
@@ -331,17 +290,7 @@ begin
   ShowBackImg.Checked := save;
   cmain.NewBackgroundImage := False;
   ImageTimer1.Enabled := False;
-  RealSkyNorth.Checked := cdss.dssnorth;
-  RealSkySouth.Checked := cdss.dsssouth;
-  DSS102CD.Checked := cdss.dss102;
-  realskydir.Text := SysToUTF8(cdss.dssdir);
-  realskydrive.Text := SysToUTF8(cdss.dssdrive);
-  realskyfile.Text := SysToUTF8(cdss.dssfile);
-  reallist.Checked := cdss.dssplateprompt;
-  usesubsample.Checked := cdss.dsssampling;
-  realskymax.Value := cdss.dssmaxsize;
-  GroupBox3.Visible := (not cdss.OnlineDSS);
-  OnlineDSS.Checked := cdss.OnlineDSS;
+  cdss.OnlineDSS := True;
   OnlineDSSList.Clear;
   for i := 1 to MaxDSSurl do
     if cdss.DSSurl[i, 1] <> '' then
@@ -660,74 +609,13 @@ begin
   backimgChange(Sender);
 end;
 
-procedure Tf_config_pictures.DSS102CDClick(Sender: TObject);
-begin
-  cdss.dss102 := DSS102CD.Checked;
-  if DSS102CD.Checked then
-  begin
-    RealSkyNorth.Checked := False;
-    RealSkySouth.Checked := False;
-  end;
-end;
-
-procedure Tf_config_pictures.RealSkyNorthClick(Sender: TObject);
-begin
-  cdss.dssnorth := RealSkyNorth.Checked;
-  if RealSkyNorth.Checked then
-  begin
-    DSS102CD.Checked := False;
-  end;
-end;
-
-procedure Tf_config_pictures.RealSkySouthClick(Sender: TObject);
-begin
-  cdss.dsssouth := RealSkySouth.Checked;
-  if RealSkySouth.Checked then
-  begin
-    DSS102CD.Checked := False;
-  end;
-end;
-
-procedure Tf_config_pictures.realskymaxChange(Sender: TObject);
-begin
-  if LockChange then
-    exit;
-  cdss.dssmaxsize := realskymax.Value;
-  realskymb.Value := round(sqr(realskymax.Value) * 2 / 1024 / 1024);
-end;
 
 
-procedure Tf_config_pictures.realskydirChange(Sender: TObject);
-begin
-  if LockChange then
-    exit;
-  cdss.dssdir := utf8tosys(realskydir.Text);
-  if fileexists(slash(cdss.dssdir) + 'hi_comp.lis') then
-    realskydir.color := realskydrive.color
-  else
-    realskydir.color := clRed;
-end;
 
-procedure Tf_config_pictures.realskydriveChange(Sender: TObject);
-begin
-  if LockChange then
-    exit;
-  cdss.dssdrive := utf8tosys(realskydrive.Text);
-end;
 
-procedure Tf_config_pictures.realskyfileChange(Sender: TObject);
-begin
-  if LockChange then
-    exit;
-  cdss.dssfile := utf8tosys(realskyfile.Text);
-end;
 
-procedure Tf_config_pictures.reallistClick(Sender: TObject);
-begin
-  if LockChange then
-    exit;
-  cdss.dssplateprompt := reallist.Checked;
-end;
+
+
 
 procedure Tf_config_pictures.StringGrid1DrawCell(Sender: TObject;
   aCol, aRow: integer; aRect: TRect; aState: TGridDrawState);
@@ -828,20 +716,7 @@ begin
     end;
 end;
 
-procedure Tf_config_pictures.usesubsampleClick(Sender: TObject);
-begin
-  if LockChange then
-    exit;
-  cdss.dsssampling := usesubsample.Checked;
-end;
 
-procedure Tf_config_pictures.OnlineDSSChange(Sender: TObject);
-begin
-  if LockChange then
-    exit;
-  cdss.OnlineDSS := OnlineDSS.Checked;
-  GroupBox3.Visible := (not cdss.OnlineDSS);
-end;
 
 procedure Tf_config_pictures.OnlineDSSListChange(Sender: TObject);
 begin

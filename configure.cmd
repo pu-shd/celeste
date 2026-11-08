@@ -4,7 +4,7 @@ rem create freepascal Makefile to build skychart
 rem
 rem set the variable below before to run
 rem
-rem To compile the C libraries getdss and plan404 
+rem To compile the C library plan404 
 rem you need to install Mingw and add them to your PATH
 rem I have success with http://mingw-w64.sourceforge.net
 

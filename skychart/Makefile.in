@@ -96,3 +96,10 @@ all: vo-samp-check
 vo-samp-check: cdc$(EXEEXT)
 	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/vo-samp-vectors.sh
 endif
+
+ifeq ($(OS_TARGET),darwin)
+.PHONY: dss-check
+all: dss-check
+dss-check: cdc$(EXEEXT)
+	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/dss-vectors.sh
+endif
