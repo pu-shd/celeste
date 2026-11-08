@@ -140,4 +140,5 @@ jobs:
             build/compile-summary.json
             build/compile/*-elf.txt
             build/html/ipro-observed.json
+            build/vo-samp/report.json
           if-no-files-found: error

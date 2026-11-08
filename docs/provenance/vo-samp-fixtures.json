@@ -1,0 +1,18 @@
+{
+  "recorded": "2026-11-08",
+  "vizier": {
+    "url": "https://github.com/astropy/astroquery/blob/74b6cd23de2f3931498a650ff81b97bcf2818b82/astroquery/vizier/tests/data/afgl2591_iram.xml",
+    "commit": "74b6cd23de2f3931498a650ff81b97bcf2818b82",
+    "sha256": "0b93f57fe7daa98917dc0afeafa1cf3c2fe5f443419dbae88f69c65bfc397df5",
+    "license": "BSD-3-Clause",
+    "notice": "tests/vo-samp/ASTROQUERY-LICENSE.rst",
+    "note": "Published recorded VizieR response; preserve its embedded catalogue references."
+  },
+  "tap": {
+    "url": "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable%2Ftd&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag+FROM+gaia.dr3lite+WHERE+source_id%3D739117829592206080",
+    "sha256": "954d1746c2461ef633e9a269ce8ac34c01772c184b88861e6c90e3f664b780f2",
+    "credit": "ESA/Gaia/DPAC",
+    "license": "LicenseRef-ESA-Gaia-Data-Use",
+    "rights_reference": "https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/"
+  }
+}
