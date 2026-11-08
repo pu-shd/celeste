@@ -5,13 +5,14 @@
 
 ## Evidence and clean-room boundary
 
-This is a source-derived behavioral specification for review, dated 2026-11-08.
+This specification was initially written from source for review on 2026-11-08.
 The inspected baseline is `2f605438a1c7502c9c68f728e80e25cba0ad7292`, in
-`ws/T5.1-sort-spec`. No application, component, build, test, or recording was
-executed for this document. There are **no runtime-recorded vectors** here.
+`ws/T5.1-sort-spec`. The original spec-author process executed no application, component, build,
+test, or recording. Runtime captures were subsequently added by the orchestrator
+in the final section below.
 Hex bytes and file inventories below are predictions from source inspection,
-not files captured from a current executable. Runtime confirmation remains an
-acceptance prerequisite; review and the other workstream gates are not claimed.
+not files captured from a current executable. The initial content review is recorded separately; runtime and remaining
+workstream evidence must be assessed separately.
 
 Evidence was read locally from `skychart/catgen.lpr`, `skychart/pu_catgen.pas`,
 `skychart/pu_catgen.lfm`, `skychart/library/catalog/gcatunit.pas`,
@@ -275,7 +276,9 @@ do not bypass architecture or compiler checks. Prepare any required toolchain
 image in the permitted environment under the owner's dependency policy.
 
 After the existing build succeeds, launch the built `skychart/catgen` directly
-inside that environment with `--project` and an absolute fixture-project path.
+inside that environment with the single argument `--project=ABSOLUTE_PATH`.
+The separate-argument long-option form failed in the macOS baseline run; the
+explicit equals form produced the complete expected outputs.
 The equivalent short option is `-p`. `--input`/`-i` optionally replaces the
 project's complete input file list with one file; it must not be used for F3.
 The program still needs an LCL graphical environment despite automatic mode.
@@ -330,3 +333,43 @@ implementer. A later shipped replacement test suite must run locally and in a
 container, report explicit results, and use approved fixtures without depending
 on the restricted component. This document does not waive CI, packaging, native
 automation, provenance, or review requirements and does not claim they passed.
+
+## Runtime captures added after the independent content review
+
+The original sorting component and catgen implementation remain unchanged from
+source main `961c7ad53db4bddba6f0a6afd930b3525cfe5057`. The recorder is independently
+authored test code based on this reviewed specification. Actual recording source
+is `ee5132dfa5c677261a0898c61b69533d3f2d1811`.
+
+`tests/sort/recorded-vectors.json` freezes the actual full relative path list,
+byte count and SHA-256 for every F1–F5 output, including all zero-byte files,
+plus exact hex for small files. Each fixture ran twice in the macOS c27 build
+VM and twice in the Linux AArch64 compiler container. All four manifests for
+each fixture are identical, and every source-derived byte prediction above
+was confirmed, including the complete header. F4 preserves 30,000 records and
+stable equal-key payload order. No output expectation was changed to obtain a
+pass. These are runtime-recorded interoperability facts, not implementation code.
+
+The original macOS c26 attempt failed before conversion when the separate-argument
+long option produced a nonzero status and no outputs. c27 uses the explicit
+equals form and passes the five fixtures twice, 552 fixture checks plus the
+nonempty-run guard, and the repository VM/native automated candidate gates.
+The c27 catgen executable SHA-256 is
+`f0c1b402b96390b44ab6334808284b6ae2a6655bc78418cf091a68cd0090c66d`.
+Log: `/Users/bino/cartes-work/sign/4.3-5054-c27/arm64/logs/build.log`; candidate
+report: the sibling `reports/native-candidate.json`.
+
+Linux run https://github.com/pu-shd/catoastro/actions/runs/42530378659 passed
+all native fixture comparisons, but artifact upload failed because a private
+`mktemp` directory blocked host-runner traversal. That upload gate was not waived;
+the recorder script now makes the public synthetic evidence directory traversable,
+and a fully green CI rerun remains required. No unrelated paths or permissions
+are changed. The complete captured file manifests are retained locally. Successful subsequent
+CI artifact upload and retrieval are still required and have not yet been
+verified; compiled executables and binary catalog output are not committed. The JSON manifests are the requested recorded test vectors.
+
+The earlier remaining-characterization list describes additional cases outside
+F1–F5 and remains explicitly unconfirmed. The implementer must not receive or
+read restricted source, other checkouts, or original source history. Only this
+approved specification, the approved fixture data, public mathematical/API
+references and the issue requirements may inform the replacement.
