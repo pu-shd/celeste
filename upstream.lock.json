@@ -5,8 +5,8 @@
     {
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
-      "ref": "refs/heads/main",
-      "commit": "6724028bbe8baf68b6a68dc7a881b9d2802e3c47",
+      "ref": "refs/heads/ws/T4.2-planfit",
+      "commit": "ad6214d646ac7d1b869975e07ff7d021b3b54985",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -43,6 +43,17 @@
       "format": "spk-subset",
       "recipe": "skychart/data/ephemerides/default-de441-2.json",
       "recipe_sha256": "702219f9984ce3d713a1e9f6aaf72c8feb3122e10189e7c698f0894b8945f0bc"
+    },
+    {
+      "name": "catoastro-planfit",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/",
+      "version": "de441-fit-v1",
+      "sha256": "b661ff5cedd47e2a3b88d5efcc355f58226d9b6eaa24da2bc8a02f5a64fcb042",
+      "license": "LicenseRef-NAIF-Kernels",
+      "extract_to": "skychart/tools/data/jpleph/catoastro-planfit.bin",
+      "format": "planfit",
+      "recipe": "skychart/data/ephemerides/planfit.json",
+      "recipe_sha256": "f705063dffa0c1acf056e603f8ea95bac8fd14099ef7bd5d876f13c7ab51a0c6"
     }
   ],
   "patches": [],
