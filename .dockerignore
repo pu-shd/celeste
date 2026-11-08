@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+.git
+.venv
+.env*
+node_modules
+**/__pycache__
+build
+.pytest_cache
+.ruff_cache
+.mypy_cache
+CLAUDE.md
+.claude

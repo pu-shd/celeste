@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.tests
+    image: catoastro-compliance:local
+    network_mode: none
+    environment:
+      CATOASTRO_REUSE_BASELINE: ${CATOASTRO_REUSE_BASELINE:-}
+    volumes:
+      - ./build:/work/build

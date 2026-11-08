@@ -1,0 +1,27 @@
+[project]
+name = "catoastro-compliance"
+version = "0.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["reuse[charset-normalizer]==6.3.0"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.4", "mypy==2.4.1", "shellcheck-py==0.11.0.1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests/compliance"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF", "PTH"]
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+files = ["tools/compliance", "tests/compliance"]

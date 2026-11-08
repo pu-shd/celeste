@@ -95,3 +95,20 @@ bin-*.zip
 update-bin-*.zip
 system_integration/Windows/data/zoneinfo.zip
 system_integration/Windows/data/zoneinfo
+
+# Local tooling and generated evidence
+.venv
+.env*
+!example.env
+node_modules/
+__pycache__/
+*.db
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+CLAUDE.md
+.claude/
+
+# CI comparison input; never part of source
+.reuse/base-known-exceptions.json
