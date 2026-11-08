@@ -85,6 +85,16 @@ class SortTests(unittest.TestCase):
         entries = [expected[i : i + 10] for i in range(0, len(expected), 10)]
         self.assert_vector("F1", "w5a.ixr", self.sort(b"".join(reversed(entries)), 10, "index"))
 
+    def test_collision_prone_temp_names_across_external_runs(self) -> None:
+        a, _, b, c, _, _ = self.records()
+        # F4 crosses a chunk boundary. Force unused-name calls to coincide
+        # unless the caller reserves its first path before requesting another.
+        source = (b + a + c) * 10000
+        expected = a * 10000 + (b + c) * 10000
+        actual = self.sort(source, mode="collision")
+        self.assertEqual(actual, expected)
+        self.assert_vector("F4", "w5a01.dat", actual)
+
     def test_signed_unaligned_keys_and_stability_across_runs(self) -> None:
         rng = random.Random(520)
         keys = [rng.choice([-32768, -1, 0, 1, 32767]) for _ in range(80001)]
@@ -121,6 +131,6 @@ class SortTests(unittest.TestCase):
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(SortTests)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if result.testsRun != 7 or result.skipped or not result.wasSuccessful():
-        raise SystemExit("FAILED: expected seven passing, unskipped sorter tests")
-    print("PASS sorter behavior suite: 7 tests", flush=True)
+    if result.testsRun != 8 or result.skipped or not result.wasSuccessful():
+        raise SystemExit("FAILED: expected eight passing, unskipped sorter tests")
+    print("PASS sorter behavior suite: 8 tests", flush=True)

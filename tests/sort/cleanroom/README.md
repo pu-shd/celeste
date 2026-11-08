@@ -66,3 +66,36 @@ adjacent include. This diagnostic test is additional handoff work; the existing
 suite runner and all acceptance gates are unchanged. Neither the diagnostic
 test nor the modified recording harness has been compiled or executed by this
 investigator.
+
+Scratch-name collision regression (2026-11-08): the Python suite now requires
+**eight passing, unskipped tests**, retaining all seven previous cases. The new
+case supplies an `OnGetTempFile` callback that repeats an unused name until a
+file is created, then checks the complete F4 output bytes and frozen size/hash.
+It was authored before changing the sorter and is expected to fail against the
+previous two-unreserved-names implementation; it has not been executed against
+either version. The replacement now reserves an owned directory using
+`CreateGUID` and `CreateDir`, places two distinct run paths inside it, and
+attempts both file removals and directory removal on success or failure.
+Failure to reserve a directory raises without deleting the unowned candidate.
+
+`external_sort_tests.pas` is a native Pascal regression requiring no Python. It
+uses 80,001 uniquely tagged 14-byte records (five chunks, three merge passes),
+checks every output byte including equal-key stability, input preservation,
+repeat sorting, and cleanup after success and an intentional comparison failure
+during disk merging. It explicitly demonstrates the collision-prone callback
+contract before sorting. It must finish with exit zero and the exact marker
+`PASS external sort suite: 10 checks`. The Linux container runner compiles and
+runs it in addition to the unchanged nine comparator checks and the now-eight
+Python tests.
+
+For the isolated native Apple Silicon VM, the orchestrator should compile this
+new program with the same pinned compiler and checked flags as the comparator
+suite, adding `-Fu` for `skychart/component/recordsort` and directing `-FU`/`-FE`
+to an isolated build directory. Run `external_sort_tests ABSOLUTE-SCRATCH-PARENT`
+with a 120-second deadline and require its ten-check marker and zero exit.
+The parent must already exist; the test reserves and removes its own child.
+Existing native integration scripts are outside this follow-up's edit boundary,
+so native invocation is handed off explicitly here. The full F1–F5 twice-run
+acceptance gate, all frozen vectors and diagnostic checks remain required.
+All added/changed tests and compiler/container/VM runs are **UNEXECUTED** by
+this implementer; only manual source review was performed.

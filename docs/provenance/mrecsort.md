@@ -128,3 +128,77 @@ verify or publish artifacts. This signature is textual, not cryptographic.
 
 Signed textually: Codex, independent fresh-process T5.2 F4 investigator,
 2026-11-08.
+
+## Scratch reservation correction — 2026-11-08
+
+This independent follow-up used only owner instructions and supplied c30 VM
+diagnostics, applicable AGENTS policy, the approved specification/reviews,
+previously authored replacement/tests, and this provenance file. Filename-only
+discovery listed the baseline provenance path; its contents were not read.
+Public primary runtime references additionally consulted were:
+
+- [GetTempFileName API](https://www.freepascal.org/docs-html/rtl/sysutils/gettempfilename.html).
+- [Pinned FPC runtime source](https://gitlab.com/freepascal.org/fpc/source/-/raw/12e49a77d1c5b801fe8e4a2f77df27aa3dce848b/rtl/objpas/sysutils/osutil.inc),
+  limited to validating the supplied temporary-name contract; no implementation
+  expression was copied.
+- Public APIs for [CreateGUID](https://www.freepascal.org/docs-html/rtl/sysutils/createguid.html),
+  [CreateDir](https://www.freepascal.org/docs-html/rtl/sysutils/createdir.html)
+  and [RemoveDir](https://www.freepascal.org/docs-html/rtl/sysutils/removedir.html).
+  The linked OnGetTempFile documentation was also requested but unavailable.
+
+The owner reports both c30 F4 failures at byte offset 8, record index 0, with
+equal 420,000-byte lengths: actual `00512502002a751542303031dc05` (B001),
+expected `00512502002a75154130303118fc` (A001). F1/F2/F3/F5 and all nine
+comparator and nine diagnostic checks passed. These are supplied VM results,
+not executions performed in this follow-up.
+
+The previous investigation's lack of a reliable defect is superseded by the
+public runtime contract: the pinned default temporary-name routine selects a
+currently unused name without creating/reserving a file. The replacement
+requested both names before creating either file. Consequently both could
+identify one path, and opening the merge destination could truncate its source.
+This is a confirmed unsafe allocation sequence consistent with an F4-only
+external-merge failure, not a claim that the supplied VM failure has been
+reproduced or resolved at runtime.
+
+Before modifying the replacement, a new eighth Python regression and its driver
+callback were authored to force repeat unused names and check all F4 output
+bytes plus the unchanged frozen size/SHA-256. A standalone native Pascal
+regression was also authored before the fix: 80,001 records, five chunks, three
+merge passes, full stable byte comparison, repeat sorting, input preservation,
+and scratch cleanup on success and a deliberately raised disk-merge comparator
+exception. These tests are expected to fail with the previous implementation;
+no red/green execution is claimed. The native suite requires ten explicit
+passing checks. The existing seven Python tests remain, with the enforced
+unskipped count increased to eight. The Linux container runner additionally
+requires the native regression's completion marker; native macOS compile/run
+instructions are in the test README because integration scripts are outside
+the permitted edit boundary.
+
+The replacement now reserves a GUID-named directory in the destination parent
+using public APIs. Only successful directory creation establishes ownership;
+creation failure leaves the candidate untouched. Two different fixed run paths
+inside that owned directory prevent source/destination aliasing. Cleanup runs
+on every exit, attempts both run-file removals and directory removal even if a
+prior removal fails, and reports cleanup failure explicitly. Chunk sorting,
+merging, comparators and fixture expectations were not otherwise changed.
+
+Validation status: **all tests UNCOMPILED / UNEXECUTED** in this follow-up;
+manual source review only. No host Pascal, application, compiler, container,
+VM, dependency installation or CI execution occurred. Frozen vectors,
+specifications, acceptance requirements and existing gates were not modified
+or weakened. The orchestrator must run the container/native regressions and
+unchanged full F1–F5 twice-run gate before asserting runtime resolution.
+
+Follow-up clean-room attestation (textual signature): I independently authored
+these replacement/test changes from the permitted material above. I did not
+read original application/component implementation, deleted-file diffs,
+history, object contents or another checkout. No implementation expression was
+copied from the public runtime reference. I did not execute host Pascal code,
+commit, push, initiate workflows, contact third parties beyond the explicitly
+requested public documentation/runtime reads, access secrets/Keychain, or
+perform signing, notarization, verification or publishing. This attestation is
+textual, not cryptographic; all earlier textual attestations are preserved.
+
+Signed textually: Codex, independent T5.2 scratch-reservation implementer,
+2026-11-08.

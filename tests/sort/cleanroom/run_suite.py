@@ -29,7 +29,7 @@ def main() -> None:
     units = root / "skychart/component/recordsort"
     with tempfile.TemporaryDirectory(prefix="cdc-sort-tests-") as scratch:
         build = Path(scratch)
-        for name in ("sort_driver", "compare_tests"):
+        for name in ("sort_driver", "compare_tests", "external_sort_tests"):
             subprocess.run(
                 [
                     compiler,
@@ -56,6 +56,16 @@ def main() -> None:
         print(result.stdout, end="", flush=True)
         if "PASS comparison suite: 9 checks" not in result.stdout:
             raise RuntimeError("Missing comparison-suite completion evidence")
+        result = subprocess.run(
+            [str(build / "external_sort_tests"), str(build)],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        print(result.stdout, end="", flush=True)
+        if "PASS external sort suite: 10 checks" not in result.stdout:
+            raise RuntimeError("Missing external-sort-suite completion evidence")
         environment = dict(os.environ, SORT_DRIVER=str(build / "sort_driver"))
         subprocess.run(
             [sys.executable, str(tests / "test_sort.py")], env=environment, check=True, timeout=600

@@ -62,6 +62,11 @@ grep -Fxq 'PASS comparison suite: 9 checks' "$test_root/helper-report.txt"
   "-FU$test_root/helpers" "-FE$test_root/helpers" tests/sort/cleanroom/diagnostic_tests.pas
 "$test_root/helpers/diagnostic_tests" | tee "$test_root/diagnostic-report.txt"
 grep -Fxq 'PASS catalog diagnostic suite: 9 checks' "$test_root/diagnostic-report.txt"
+"$compiler" -B -MObjFPC -Sh -Cr -Co -Ci -Sa \
+  "-Fu$project_root/skychart/component/recordsort" \
+  "-FU$test_root/helpers" "-FE$test_root/helpers" tests/sort/cleanroom/external_sort_tests.pas
+"$test_root/helpers/external_sort_tests" "$test_root/helpers" | tee "$test_root/external-report.txt"
+grep -Fxq 'PASS external sort suite: 10 checks' "$test_root/external-report.txt"
 if [ "$widget" = gtk2 ]; then
   "$project_root/.venv/bin/python" tests/sort/cleanroom/run_suite.py
 fi

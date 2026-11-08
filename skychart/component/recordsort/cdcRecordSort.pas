@@ -22,6 +22,32 @@ uses Classes, SysUtils;
 const ChunkBytes = 262144;
 type TByteBuffer = array of Byte;
 
+function ReserveScratchDirectory(const Parent: String): String;
+var Identity: TGUID;
+begin
+  if CreateGUID(Identity) <> 0 then
+    raise EOSError.Create('Cannot generate sort scratch identity');
+  Result := IncludeTrailingPathDelimiter(Parent) + 'cdc-sort-' + GUIDToString(Identity);
+  { Only successful creation establishes ownership. A collision fails closed. }
+  if not CreateDir(Result) then
+    raise EOSError.Create('Cannot reserve sort scratch directory');
+end;
+
+procedure RemoveScratch(const Directory, First, Second: String);
+var Failed: Boolean;
+begin
+  Failed := False;
+  { Attempt every removal even when an earlier one fails. Never remove an
+    unreserved candidate: these paths belong to our created directory only. }
+  if (First <> '') and FileExists(First) then
+    if not DeleteFile(First) then Failed := True;
+  if (Second <> '') and FileExists(Second) then
+    if not DeleteFile(Second) then Failed := True;
+  if Directory <> '' then
+    if not RemoveDir(Directory) then Failed := True;
+  if Failed then raise EOSError.Create('Cannot remove sort scratch');
+end;
+
 constructor TFixRecSort.Create(RecLen: Integer);
 begin
   inherited Create;
@@ -142,7 +168,7 @@ procedure TFixRecSort.Start(InFile, OutFile: String; Compare: TmSorCompare);
 var
   Input, Output: TFileStream;
   Data, Work: TByteBuffer;
-  TempA, TempB, Current, Next, Swap, Directory: String;
+  TempA, TempB, Current, Next, Swap, Directory, ScratchDirectory: String;
   Total, Remaining, Run: Int64;
   Capacity, Count: SizeInt;
 begin
@@ -152,6 +178,7 @@ begin
     raise EArgumentException.Create('Input and output paths must differ');
   TempA := '';
   TempB := '';
+  ScratchDirectory := '';
   try
     Input := TFileStream.Create(InFile, fmOpenRead or fmShareDenyWrite);
     try
@@ -161,8 +188,9 @@ begin
       if Total = 0 then
         raise EArgumentException.Create('Empty direct sort input is unsupported');
       Directory := ExtractFilePath(ExpandFileName(OutFile));
-      TempA := GetTempFileName(Directory, 'cdc-sort-');
-      TempB := GetTempFileName(Directory, 'cdc-sort-');
+      ScratchDirectory := ReserveScratchDirectory(Directory);
+      TempA := IncludeTrailingPathDelimiter(ScratchDirectory) + 'runs-a';
+      TempB := IncludeTrailingPathDelimiter(ScratchDirectory) + 'runs-b';
       Capacity := ChunkBytes div FRecLen;
       if Capacity < 1 then Capacity := 1;
       SetLength(Data, Capacity * SizeInt(FRecLen));
@@ -210,10 +238,7 @@ begin
       Input.Free;
     end;
   finally
-    if (TempA <> '') and FileExists(TempA) then
-      if not DeleteFile(TempA) then raise EOSError.Create('Cannot remove sort temporary file');
-    if (TempB <> '') and FileExists(TempB) then
-      if not DeleteFile(TempB) then raise EOSError.Create('Cannot remove sort temporary file');
+    RemoveScratch(ScratchDirectory, TempA, TempB);
   end;
 end;
 end.

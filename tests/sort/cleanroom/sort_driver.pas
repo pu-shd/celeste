@@ -20,6 +20,14 @@ begin
   raise Exception.Create('Intentional callback failure');
 end;
 
+function CollisionProneName(const Dir, Prefix: String): String;
+begin
+  { Model an unused-name API: repeated calls before creation return one path. }
+  Result := IncludeTrailingPathDelimiter(Dir) + 'collision-prone.tmp';
+  if FileExists(Result) then
+    Result := IncludeTrailingPathDelimiter(Dir) + 'collision-prone-next.tmp';
+end;
+
 var
   Sorter: TFixRecSort;
   Callback: TmSorCompare;
@@ -29,7 +37,12 @@ begin
     if ParamCount <> 4 then
       raise Exception.Create('Expected: magnitude|index|raise RECORD_BYTES INPUT OUTPUT');
     Width := StrToInt(ParamStr(2));
-    if ParamStr(1) = 'magnitude' then
+    if ParamStr(1) = 'collision' then
+    begin
+      OnGetTempFile := @CollisionProneName;
+      Callback := @Magnitude;
+    end
+    else if ParamStr(1) = 'magnitude' then
       Callback := @Magnitude
     else if ParamStr(1) = 'index' then
       Callback := @IndexKey
@@ -43,6 +56,7 @@ begin
       Sorter.Start(ParamStr(3), ParamStr(4), Callback);
     finally
       Sorter.Free;
+      OnGetTempFile := nil;
     end;
     WriteLn('PASS sort completed');
   except
