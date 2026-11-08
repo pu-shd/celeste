@@ -32,24 +32,33 @@ compiler="$CATOASTRO_FPC"
   }
 test_root="$project_root/build/dss"
 mkdir -p "$test_root/units" "$test_root/cache"
+binary_root="$test_root"
+if [ "$widget" = cocoa ]; then
+  binary_root="$test_root/MacOS"
+  mkdir -p "$binary_root" "$test_root/Frameworks"
+  # Synapse loads OpenSSL relative to the executable's ../Frameworks directory.
+  # Use the same pinned payload as the candidate; this test layout is unshipped.
+  tar -xzf "$project_root/system_integration/MacOSX/data/openssl-mac-arm64.tgz" \
+    -C "$test_root/Frameworks"
+fi
 flags=(-MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -dLCL "-dLCL$widget"
   "-Fu$test_root/units" "-Fu$project_root/tests/dss"
   "-Fu$CATOASTRO_LAZARUS/lcl/units/$target/$widget"
   "-Fu$CATOASTRO_LAZARUS/ideintf/units/$target/$widget"
   "-Fu$project_root/skychart/units/$target-$widget" "-Fu$project_root/skychart"
-  "-FU$test_root/units" "-FE$test_root")
+  "-FU$test_root/units" "-FE$binary_root")
 while IFS= read -r -d '' directory; do
   flags+=("-Fu$directory")
 done < <(find "$CATOASTRO_LAZARUS" "$project_root/skychart/component" \
   "$project_root/skychart/library/catalog" -type d \
   \( -name "$target" -o -name "$target-$widget" -o -path "*/$target/$widget" \) -print0)
 if [ "$widget" = cocoa ]; then
-  flags+=(-k-macos_version_min -k11.0 -k-framework -kCocoa -k-weak_framework -kUserNotifications -Xm)
+  flags+=(-k-macos_version_min -k11.0 -k-framework -kCocoa -k-weak_framework -kUserNotifications -k-rpath -k@executable_path/../Frameworks -Xm)
 fi
 "$compiler" "${flags[@]}" tests/dss/vectors.pas
 if [ "$widget" = gtk2 ]; then
-  xvfb-run -a "$test_root/vectors" "$test_root/cache"
+  xvfb-run -a "$binary_root/vectors" "$test_root/cache"
 else
-  "$test_root/vectors" "$test_root/cache"
+  "$binary_root/vectors" "$test_root/cache"
 fi
 echo "OK: actual DSS form plain/gzip FITS download checks passed"

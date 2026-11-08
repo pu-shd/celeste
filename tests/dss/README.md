@@ -13,3 +13,7 @@ Six 80-byte cards, space-filled 2880-byte header, sixteen eight-bit pixels (0..1
 and zero-filled data block; total 5760 bytes. These are test inputs, not sky data.
 The fixture transport is adapted from the project's newly authored VO HTTP test.
 Runs are restricted to the build VM or isolated Linux AArch64 compile container.
+
+On macOS the unshipped test executable uses a MacOS/Frameworks layout with the
+same pinned OpenSSL payload as the candidate, matching Synapse initialization.
+A missing transport fails explicitly before any modal download UI is invoked.
