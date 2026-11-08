@@ -2,8 +2,10 @@
 # Run tests.
 #   ./scripts/test.sh                 container suite via docker-compose (CI uses this)
 #   ./scripts/test.sh --local         same suite in the local .venv (fast iteration)
-#   ./scripts/test.sh --native --version <v> --report <candidate-report.json>
-#                                     native release gate (stage: tested)
+#   ./scripts/test.sh --native --version <v> [--report <candidate-report.json>]
+#                                     native release gate (stage: tested). Without
+#                                     --report (vm backend) the candidate runs in a
+#                                     throwaway VM window and you answer the manual checks.
 source "$(dirname "$0")/lib.sh"
 
 mode="${1:---container}"
@@ -21,9 +23,9 @@ case "$mode" in
     ;;
   --native)
     shift
-    [ "$#" -ge 4 ] || die "usage: $0 --native --version <v> --report <report.json>"
+    [ "$#" -ge 2 ] || die "usage: $0 --native --version <v> [--report <report.json>] [--automated-only]"
     cartes test "$@"
     ;;
-  -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
+  -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
   *) die "unknown option: $mode" ;;
 esac

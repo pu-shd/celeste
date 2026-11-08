@@ -177,19 +177,33 @@ in `toolchain.lock.json` in a reviewed PR.
 
 ## Native candidate test
 
-The candidate test launches the unsigned build in a GUI session, so run it somewhere
-without the operator's credentials: the build account's GUI session (fast user
-switching), or a separate test Mac or VM.
+The candidate test launches the unsigned build in a GUI session, so it must not run in the
+operator's session. With the VM backend it runs in a throwaway clone of the golden image
+with a visible window:
 
 ```zsh
-./scripts/run.sh report candidate \
-  "$CARTES_SIGN_ROOT/4.3-5054-c1/arm64/candidate/Cartes du Ciel" \
-  "$CARTES_SIGN_ROOT/4.3-5054-c1/arm64/candidate-manifest.json" \
-  /Users/Shared/candidate-report.json
+./scripts/test.sh --native --version 4.3-5054-c1
 ```
 
-Run it from a separate clone of this repository (with its own `./scripts/bootstrap.sh`),
-so untested code never runs with the operator's credentials. Then, as the operator:
+Run this in your own Terminal (it asks questions). It:
+
+1. archives the candidate, copies it into a fresh clone (hash-checked), and boots the
+   clone with a window; the guest logs in automatically;
+2. checks the guest boundary, launches `skychart.app` in the guest's desktop session,
+   requires it to stay alive for 20 seconds, and records which of its own libraries it
+   loaded;
+3. asks the manual questions (chart rendering, planets, catalog stars, xplanet image,
+   HTTPS download, telescope dialog, varobs) while you use the app in the VM window;
+4. collects crash reports from the guest, writes the report to
+   `$CARTES_SIGN_ROOT/<version>/arm64/reports/native-candidate.json`, imports it, and
+   deletes the clone.
+
+`--automated-only` runs steps 1, 2 and 4 without questions; the report is then incomplete
+and the stage does not complete.
+
+With the user backend, run `scripts/run.sh report candidate …` from a separate clone of
+this repository in the build account's GUI session, then pass the report with
+`--report`:
 
 ```zsh
 ./scripts/test.sh --native --version 4.3-5054-c1 --report /Users/Shared/candidate-report.json

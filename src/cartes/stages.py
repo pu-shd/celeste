@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import shutil
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -347,7 +347,17 @@ def _check_tree(manifest: Path, tree: Path) -> list[inventory.Entry]:
 # --------------------------------------------------------------------------- test
 
 
-def test_stage(ctx: Context, report: Path) -> dict[str, Any]:
+def test_stage(
+    ctx: Context, report: Path | None, *, ask: Callable[[str], str] | None = input
+) -> dict[str, Any]:
+    """Structural checks plus a native candidate report.
+
+    Without --report (vm backend) the native test runs in a throwaway clone of the golden
+    image with a visible window; ask=None runs only its automated part, which never
+    completes the stage.
+    """
+    if report is None and ctx.env.get("CARTES_BUILD_BACKEND") != "vm":
+        raise ConfigError("test requires --report unless CARTES_BUILD_BACKEND=vm")
     with ctx.store().open() as st:
         st.begin("tested")
         manifest = st.output("built", "manifest")
@@ -359,6 +369,19 @@ def test_stage(ctx: Context, report: Path) -> dict[str, Any]:
             raise IntegrityError(
                 "structural checks failed: " + "; ".join(f"{c.name}: {c.detail}" for c in failed)
             )
+        if report is None:
+            report = _vm_candidate_report(ctx, cand, sha256_file(manifest), ask)
+            if ask is None:
+                doc = load_json(report)
+                return {
+                    "automated_only": True,
+                    "report": str(report),
+                    "checks": [
+                        {"name": c["name"], "result": c["result"], "detail": c.get("detail", "")}
+                        for c in doc["checks"]
+                    ],
+                    "note": "manual checks not run; the tested stage is not complete",
+                }
         summary = nativetest.import_report(
             report,
             ctx.repo_root,
@@ -367,10 +390,24 @@ def test_stage(ctx: Context, report: Path) -> dict[str, Any]:
             arch=ctx.arch,
         )
         kept = ctx.work() / "reports" / "native-candidate.json"
-        package.copy_into(report, kept.parent).replace(kept)
+        if report.resolve() != kept.resolve():
+            package.copy_into(report, kept.parent).replace(kept)
         data = {"structural": [c.as_dict() for c in checks], "native": summary}
         st.complete("tested", {"native_report": kept}, data)
         return data
+
+
+def _vm_candidate_report(
+    ctx: Context, cand: Path, subject: str, ask: Callable[[str], str] | None
+) -> Path:
+    host, spec, tc_lock = _vm_host(ctx)
+    golden = vm.ensure_golden(host, spec, tc_lock, ctx.repo_root)
+    doc = vm.candidate_test(host, golden, ctx.version, cand, subject, ask)
+    validate("native-test", doc, ctx.repo_root, label="VM candidate report")
+    out = ctx.work() / "reports" / "native-candidate.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(out, doc)
+    return out
 
 
 # --------------------------------------------------------------------------- sign

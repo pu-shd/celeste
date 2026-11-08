@@ -312,9 +312,12 @@ link is broken, so the tooling uses `xcrun --sdk macosx` explicitly.
 2. First provisional build done (2026-11-07): `build.sh --version 4.3-5054-c1` succeeded
    in a throwaway clone of `cartes-golden-5977306eb2fd733b` (FPC 3.2.3, Lazarus 4.8,
    CLT 27.2, macOS 27.2): 1,258 files, 13 Mach-O, structural checks pass (required
-   files, no nonfree content, all arm64, only bundle/system libraries). Next: the GUI
-   candidate test away from operator credentials (dylib loading under the hardened
-   runtime is still the main open question), then mark `toolchain.lock.json` `verified`.
+   files, no nonfree content, all arm64, only bundle/system libraries). The automated part
+   of the VM candidate test passes: skychart stays running in the guest's desktop and
+   loads all five bundle dylibs plus the bundled OpenSSL. Next: the manual candidate
+   questions (`./scripts/test.sh --native --version 4.3-5054-c1` in a Terminal), then
+   mark `toolchain.lock.json` `verified`. Library loading under the hardened runtime is
+   confirmed only after signing (verify stage).
 3. Configure the Developer ID identity and `cartes-notary` profile (`docs/signing.md`).
 4. Resolve `license_review` items, especially xplanet and OpenSSL corresponding source.
 5. Run the first release (`docs/release.md`), including the quarantined final test on a

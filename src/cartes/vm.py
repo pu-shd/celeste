@@ -27,6 +27,8 @@ import shlex
 import shutil
 import string
 import subprocess
+import tarfile
+import tempfile
 import time
 import urllib.request
 from collections.abc import Callable, Iterator, Mapping, Sequence
@@ -37,11 +39,12 @@ from typing import Any, Protocol
 
 from cartes import archives, fetch, gatekeeper
 from cartes.boundary import Check
-from cartes.build import BuildPaths, build_lazarus, build_skychart
+from cartes.build import DIST_DIR_NAME, BuildPaths, build_lazarus, build_skychart
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
 from cartes.executor import env_args, sha256
 from cartes.fsutil import atomic_write_json, load_json, sha256_file
 from cartes.locks import ToolchainArch, UpstreamLock, VMSpec
+from cartes.nativetest import MANUAL_PROMPTS
 from cartes.runner import Runner
 from cartes.toolchain import TOOL_PATH, Toolchain, check_supported, detect
 
@@ -377,11 +380,17 @@ class Tart:
     def clone(self, source: str, name: str) -> None:
         self._run("clone", _check_name(source), _check_name(name))
 
-    def configure(self, name: str, res: Resources, *, random_mac: bool) -> None:
+    def configure(
+        self, name: str, res: Resources, *, random_mac: bool, display: str | None = None
+    ) -> None:
         args = ["set", _check_name(name), "--cpu", str(res.cpus)]
         args += ["--memory", str(res.memory_gb * 1024)]
         if random_mac:
             args.append("--random-mac")
+        if display is not None:
+            if not re.fullmatch(r"[0-9]{3,4}x[0-9]{3,4}", display):
+                raise ConfigError(f"invalid display size {display!r}")
+            args += ["--display", display]
         self._run(*args)
 
     def ip(self, name: str, wait: int) -> str:
@@ -399,9 +408,13 @@ class Tart:
     def rename(self, old: str, new: str) -> None:
         self._run("rename", _check_name(old), _check_name(new))
 
-    def run_argv(self, name: str, provisioning: str | None = None) -> list[str]:
+    def run_argv(
+        self, name: str, provisioning: str | None = None, *, graphics: bool = False
+    ) -> list[str]:
         # Never --dir (no host shares) and never bridged networking.
-        argv = [str(self.binary), "run", "--no-graphics", "--no-audio"]
+        argv = [str(self.binary), "run", "--no-audio"]
+        if not graphics:
+            argv.append("--no-graphics")
         if provisioning is not None:
             argv.append(f"--provisioning-opts={provisioning}")
         return [*argv, _check_name(name)]
@@ -600,13 +613,14 @@ def running(
     provisioning: str | None = None,
     boot_timeout: float = 600,
     expect_power_off: bool = False,
+    graphics: bool = False,
 ) -> Iterator[Guest]:
     """Boot a VM, wait for SSH, yield a Guest, and always shut the VM down.
 
     With expect_power_off the guest is expected to shut itself down at the end of the
     block; the VM must stop on its own (no forced power-off) or the block fails.
     """
-    argv = host.tart.run_argv(name, provisioning)
+    argv = host.tart.run_argv(name, provisioning, graphics=graphics)
     if any(a.startswith(("--dir", "--net-bridged")) for a in argv):
         raise IntegrityError("build VMs must not share host directories or bridge networks")
     proc = host.launcher.start(argv, host.tart.env, log_path)
@@ -912,14 +926,22 @@ def clone_name(version: str) -> str:
 
 @contextmanager
 def build_clone(
-    host: VMHost, golden: Golden, version: str, *, keep: bool = False
+    host: VMHost, golden: Golden, version: str, *, keep: bool = False, graphics: bool = False
 ) -> Iterator[tuple[Guest, list[str]]]:
     name = clone_name(version)
     host.tart.clone(golden.name, name)
     try:
-        host.tart.configure(name, host.resources, random_mac=True)
-        with running(host, name, alias=golden.name, log_path=host.paths.logs / f"{name}.log") as g:
-            yield g, host.tart.run_argv(name)
+        host.tart.configure(
+            name, host.resources, random_mac=True, display="1600x1000" if graphics else None
+        )
+        with running(
+            host,
+            name,
+            alias=golden.name,
+            log_path=host.paths.logs / f"{name}.log",
+            graphics=graphics,
+        ) as g:
+            yield g, host.tart.run_argv(name, graphics=graphics)
     finally:
         if keep:
             log.warning("keeping VM %s for inspection; delete it with `cartes vm-clean`", name)
@@ -997,6 +1019,157 @@ def build_in_vm(
         if not (staged / "skychart.app").is_dir():
             raise IntegrityError(f"candidate from {guest.name} lacks skychart.app")
         return VMBuild(tc, checks, staged, golden.name, guest.name)
+
+
+# --------------------------------------------------------------------------- candidate test
+
+GUEST_TEST = GUEST_HOME / "CandidateTest"
+DIAGNOSTIC_REPORTS = GUEST_HOME / "Library" / "Logs" / "DiagnosticReports"
+CRASH_PREFIXES = ("skychart", "varobs", "xplanet", "catgen")
+LAUNCH_SCRIPT = (
+    '/usr/bin/open -n "$1" || exit 2; i=0; '
+    'while [ "$i" -lt "$3" ]; do /bin/sleep 2; i=$((i + 2)); '
+    '/usr/bin/pgrep -x "$2" >/dev/null || { echo exited; exit 1; }; done; '
+    'echo "running $(/usr/bin/pgrep -nx "$2")"'
+)
+
+
+def _tar_tree(tree: Path, dest: Path, arcname: str) -> None:
+    def reset(info: tarfile.TarInfo) -> tarfile.TarInfo:
+        info.uid = info.gid = 0
+        info.uname = info.gname = ""
+        return info
+
+    with tarfile.open(dest, "w") as tf:
+        tf.add(tree, arcname=arcname, filter=reset)
+
+
+def _launch(
+    runner: Runner, guest: Guest, app: Path, process: str, seconds: int = 20
+) -> tuple[Check, str | None]:
+    """Open the app in the guest's GUI session and require it to stay alive."""
+    res = runner.run(
+        guest.command(["/bin/sh", "-c", LAUNCH_SCRIPT, "sh", str(app), process, str(seconds)]),
+        check=False,
+        timeout=seconds + 120,
+    )
+    out = res.stdout.strip()
+    match = re.fullmatch(r"running ([0-9]+)", out)
+    if res.returncode == 0 and match:
+        return Check(f"launch.{process}", "pass", f"running after {seconds}s"), match.group(1)
+    detail = out or res.stderr.strip()[-200:] or f"exit {res.returncode}"
+    return Check(f"launch.{process}", "fail", detail), None
+
+
+def _bundle_libraries(runner: Runner, guest: Guest, pid: str, dist: Path) -> list[str]:
+    res = runner.run(guest.command(["/usr/sbin/lsof", "-p", pid, "-Fn"]), check=False)
+    prefix = f"n{dist}/"
+    return sorted(
+        {
+            line[len(prefix) :]
+            for line in res.stdout.splitlines()
+            if line.startswith(prefix) and line.endswith(".dylib")
+        }
+    )
+
+
+def _crash_check(runner: Runner, guest: Guest, marker: Path) -> Check:
+    res = runner.run(
+        guest.command(
+            ["/usr/bin/find", str(DIAGNOSTIC_REPORTS), "-newer", str(marker), "-type", "f"]
+        ),
+        check=False,
+    )
+    if res.returncode != 0 and "No such file" not in res.stderr:
+        return Check("no_crash_report", "fail", f"cannot list crash reports: {res.stderr[-160:]}")
+    crashes = sorted(
+        Path(line).name
+        for line in res.stdout.splitlines()
+        if Path(line).name.startswith(CRASH_PREFIXES)
+    )
+    return Check("no_crash_report", "fail" if crashes else "pass", ", ".join(crashes) or "none")
+
+
+def candidate_test(
+    host: VMHost,
+    golden: Golden,
+    version: str,
+    candidate: Path,
+    subject_sha256: str,
+    ask: Callable[[str], str] | None,
+    *,
+    notify: Callable[[str], None] = print,
+) -> dict[str, Any]:
+    """Native candidate test in a throwaway clone with a visible window.
+
+    The unsigned candidate never runs in the operator's session. Automated checks run over
+    SSH; manual checks are answered by the operator (ask) while using the VM window. With
+    ask=None only the automated checks run, and the report is incomplete by design.
+    """
+    runner = host.runner
+    with tempfile.TemporaryDirectory() as tmp:
+        tar = Path(tmp) / "candidate.tar"
+        _tar_tree(candidate, tar, DIST_DIR_NAME)
+        digest = sha256_file(tar)
+        with build_clone(host, golden, version, graphics=True) as (guest, argv):
+            boundary = guest_checks(runner, guest, argv)
+            failed = [c for c in boundary if c.result != "pass"]
+            if failed:
+                raise CartesError(
+                    "test VM boundary not established: "
+                    + "; ".join(f"{c.name}: {c.detail}" for c in failed)
+                )
+            guest_tar = GUEST_TEST / "candidate.tar"
+            runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_TEST)]))
+            guest.put(runner, tar, guest_tar)
+            if sha256(runner, guest, guest_tar) != digest:
+                raise IntegrityError("candidate changed in transfer to the test VM")
+            runner.run(
+                guest.command(["/usr/bin/tar", "-xf", str(guest_tar), "-C", str(GUEST_TEST)])
+            )
+            marker = GUEST_TEST / ".started"
+            runner.run(guest.command(["/usr/bin/touch", str(marker)]))
+            dist = GUEST_TEST / DIST_DIR_NAME
+            launch, pid = _launch(runner, guest, dist / "skychart.app", "skychart")
+            if pid is not None:
+                libs = _bundle_libraries(runner, guest, pid, dist)
+                loaded = ", ".join(libs) or "none of its own libraries yet"
+                launch = Check(launch.name, launch.result, f"{launch.detail}; loaded: {loaded}")
+            checks = [launch]
+            if ask is not None:
+                notify(
+                    f"Cartes du Ciel is running in the VM window ({guest.name}). "
+                    "Use it there to answer each question."
+                )
+                for name, question in MANUAL_PROMPTS.items():
+                    answer = ""
+                    while answer not in ("y", "n"):
+                        answer = ask(f"{question} [y/n] ").strip().lower()
+                    note = ask("  notes (optional): ").strip()
+                    checks.append(Check(name, "pass" if answer == "y" else "fail", note))
+            for process in ("skychart", "varobs", "xplanet"):
+                runner.run(guest.command(["/usr/bin/pkill", "-x", process]), check=False)
+            checks.append(_crash_check(runner, guest, marker))
+            macos = runner.run(guest.command(["/usr/bin/sw_vers", "-productVersion"])).stdout
+            hardware = runner.run(guest.command(["/usr/bin/uname", "-m"])).stdout
+    return {
+        "schema_version": 1,
+        "kind": "candidate",
+        "subject_sha256": subject_sha256,
+        "architecture": "arm64",
+        "macos": macos.strip(),
+        "hardware_arch": hardware.strip(),
+        "operator_toolchain_present": True,  # the build image has the developer tools
+        "checks": [
+            {
+                "name": c.name,
+                "kind": "manual" if c.name in MANUAL_PROMPTS else "automated",
+                "result": c.result,
+                "detail": c.detail,
+            }
+            for c in checks
+        ],
+    }
 
 
 # --------------------------------------------------------------------------- maintenance

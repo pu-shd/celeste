@@ -155,6 +155,16 @@ class World:
             f"{FPC} -iV": (0, "3.2.3\n", ""),
             f"{FPC} -Paarch64 -iTP": (0, "aarch64\n", ""),
             "/bin/cat": (1, "", "No such file"),
+            "/usr/bin/open -n": (0, "running 4242\n", ""),
+            "/usr/sbin/lsof -p 4242": (
+                0,
+                "p4242\nn/Users/cartes/CandidateTest/Cartes du Ciel/libcalceph.dylib\n"
+                "n/Users/cartes/CandidateTest/Cartes du Ciel/libplan404.dylib\n"
+                "n/usr/lib/libSystem.B.dylib\n",
+                "",
+            ),
+            "DiagnosticReports": (0, "", ""),
+            "/usr/bin/uname -m": (0, "arm64\n", ""),
         }
         for needle, result in table.items():
             if needle in joined:
@@ -170,6 +180,9 @@ class World:
             Path(dst).write_bytes(self.candidate_tar)
         else:
             self.puts.append((src, dst))
+            remote = dst.split(":", 1)[1]
+            if remote not in self.file_hashes and Path(src).is_file():
+                self.file_hashes[remote] = hashlib.sha256(Path(src).read_bytes()).hexdigest()
         return 0, "", ""
 
     def keygen(self, argv: list[str]) -> tuple[int, str, str]:
@@ -459,7 +472,9 @@ def test_running_refuses_shares_and_early_exit(
 ) -> None:
     world = World(tmp_path)
     host, _, launcher, _ = _host(world, tmp_path)
-    monkeypatch.setattr(vm.Tart, "run_argv", lambda self, n, p=None: ["tart", "run", "--dir=/", n])
+    monkeypatch.setattr(
+        vm.Tart, "run_argv", lambda self, n, p=None, **k: ["tart", "run", "--dir=/", n]
+    )
     with (
         pytest.raises(IntegrityError, match="must not share"),
         vm.running(host, "cartes-build-x", alias="a", log_path=tmp_path / "l"),
@@ -934,3 +949,140 @@ def test_golden_image_is_boundary_checked_before_use(
         vm.ensure_golden(host2, _spec(), tc_lock, repo_root)
     assert world2.vms == {}
     assert not any(host2.paths.root.glob("golden/*.json"))
+
+
+def _candidate(tmp: Path) -> Path:
+    cand = tmp / "cand" / "Cartes du Ciel"
+    (cand / "skychart.app" / "Contents" / "MacOS").mkdir(parents=True)
+    (cand / "skychart.app" / "Contents" / "MacOS" / "skychart").write_bytes(b"bin")
+    (cand / "libcalceph.dylib").write_bytes(b"lib")
+    return cand
+
+
+def _vm_candidate_test(
+    tmp: Path, answers: str = "y", manual: bool = True, **world: Any
+) -> tuple[dict[str, Any], World, FakeLauncher, list[str]]:
+    w = World(tmp, vms={"cartes-golden-0123456789abcdef": {}}, **world)
+    host, _, launcher, _ = _host(w, tmp)
+    asked: list[str] = []
+
+    def ask(q: str) -> str:
+        asked.append(q)
+        return "" if "notes" in q else answers
+
+    report = vm.candidate_test(
+        host,
+        _golden(),
+        "4.3-5054-c1",
+        _candidate(tmp),
+        "c" * 64,
+        ask if manual else None,
+        notify=lambda _m: None,
+    )
+    return report, w, launcher, asked
+
+
+def test_vm_candidate_test_produces_complete_report(tmp_path: Path, repo_root: Path) -> None:
+    from cartes import nativetest
+    from cartes.schemas import validate
+
+    report, w, launcher, asked = _vm_candidate_test(tmp_path)
+    validate("native-test", report, repo_root, label="vm report")
+    assert report["kind"] == "candidate" and report["subject_sha256"] == "c" * 64
+    assert (report["macos"], report["hardware_arch"]) == ("27.2", "arm64")
+    results = {c["name"]: c["result"] for c in report["checks"]}
+    for name in nativetest.REQUIRED_REPORT_CHECKS["candidate"]:
+        assert results[name] == "pass", name
+    launch = next(c for c in report["checks"] if c["name"] == "launch.skychart")
+    assert "libcalceph.dylib" in launch["detail"] and "libSystem" not in launch["detail"]
+    assert len([q for q in asked if "notes" not in q]) == len(nativetest.MANUAL_PROMPTS)
+    # the test VM shows a window and is a throwaway clone
+    assert "--no-graphics" not in launcher.started[0]
+    assert not any(n.startswith(vm.BUILD_PREFIX) for n in w.vms)
+    assert any(dst.endswith("/CandidateTest/candidate.tar") for _, dst in w.puts)
+    joined = [" ".join(c) for c in w.remote]
+    assert any(j.startswith("/usr/bin/pkill -x skychart") for j in joined)
+
+
+def test_vm_candidate_test_automated_only_is_incomplete(tmp_path: Path, repo_root: Path) -> None:
+    from cartes import nativetest
+
+    report, _, _, asked = _vm_candidate_test(tmp_path, manual=False)
+    assert asked == []
+    path = tmp_path / "r.json"
+    path.write_text(json.dumps(report))
+    with pytest.raises(IntegrityError, match="incomplete or failing"):
+        nativetest.import_report(
+            path, repo_root, kind="candidate", subject_sha256="c" * 64, arch="arm64"
+        )
+
+
+@pytest.mark.parametrize(
+    "overrides,failing",
+    [
+        ({"/usr/bin/open -n": (1, "exited\n", "")}, "launch.skychart"),
+        ({"DiagnosticReports": (0, "/x/skychart-2026-11-08.ips\n", "")}, "no_crash_report"),
+        ({"DiagnosticReports": (1, "", "find: permission denied")}, "no_crash_report"),
+    ],
+)
+def test_vm_candidate_test_failures(
+    tmp_path: Path, overrides: dict[str, tuple[int, str, str]], failing: str
+) -> None:
+    report, *_ = _vm_candidate_test(tmp_path, overrides=overrides)
+    assert {c["name"]: c["result"] for c in report["checks"]}[failing] == "fail"
+
+
+def test_vm_candidate_test_manual_no_fails(tmp_path: Path) -> None:
+    report, *_ = _vm_candidate_test(tmp_path, answers="n")
+    results = {c["name"]: c["result"] for c in report["checks"]}
+    assert results["render.default_chart"] == "fail"
+
+
+def test_vm_candidate_test_requires_guest_boundary(tmp_path: Path) -> None:
+    with pytest.raises(CartesError, match="boundary"):
+        _vm_candidate_test(tmp_path, overrides={"kern.hv_vmm_present": (0, "0\n", "")})
+
+
+def test_test_stage_runs_vm_candidate_test(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+) -> None:
+    from cartes import inventory, nativetest, stages
+    from cartes.boundary import Check
+    from cartes.state import StateStore
+
+    w = World(tmp_path, vms={"cartes-golden-0123456789abcdef": {}})
+    host, *_ = _host(w, tmp_path)
+    monkeypatch.setattr(vm, "make_host", lambda *a, **k: host)
+    monkeypatch.setattr(vm, "ensure_golden", lambda *a, **k: _golden())
+    monkeypatch.setattr(
+        nativetest, "structural_checks", lambda *a: [Check("required_files", "pass", "")]
+    )
+    env = {
+        "CARTES_STATE_ROOT": str(tmp_path / "state"),
+        "CARTES_SIGN_ROOT": str(tmp_path / "sign"),
+        "CARTES_BUILD_ROOT": str(tmp_path / "build"),
+        "CARTES_BUILD_BACKEND": "vm",
+        "CARTES_VM_ROOT": str(tmp_path / "vmroot"),
+        "CARTES_VM_CPUS": "8",
+        "CARTES_VM_MEMORY_GB": "16",
+    }
+    ctx = stages.Context(repo_root, w.runner(), env, "4.3-5054-c1")
+    cand = _candidate(tmp_path)
+    manifest = tmp_path / "candidate-manifest.json"
+    inventory.write_manifest(cand, inventory.scan(cand), manifest, {"kind": "candidate"})
+    prepared = tmp_path / "in.tar"
+    prepared.write_bytes(b"x")
+    with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
+        st.complete("prepared", {"build_input": prepared}, {"provisional": True})
+        st.complete("built", {"manifest": manifest}, {"candidate_dir": str(cand)})
+    partial = stages.test_stage(ctx, None, ask=None)
+    assert partial["automated_only"] is True
+    with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:
+        assert not st.completed("tested")
+    data = stages.test_stage(ctx, None, ask=lambda q: "" if "notes" in q else "y")
+    assert data["native"]["failed"] == 0
+    with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:
+        assert st.completed("tested")
+    env.pop("CARTES_BUILD_BACKEND")
+    with pytest.raises(ConfigError, match="--report"):
+        stages.test_stage(stages.Context(repo_root, w.runner(), env, "4.3-5054-c1"), None)
