@@ -28,7 +28,7 @@ brew install uv fpc
 
 | Document | Contents |
 | --- | --- |
-| [docs/build.md](docs/build.md) | Build account, boundary checks, provisional builds, candidate tests |
+| [docs/build.md](docs/build.md) | Build VM (or build account), boundary checks, provisional builds, candidate tests |
 | [docs/signing.md](docs/signing.md) | Identity selection, notarization sequence, entitlements |
 | [docs/release.md](docs/release.md) | End-to-end release and what a release contains |
 | [docs/recovery.md](docs/recovery.md) | Interruptions, outages, credential changes, defective releases |

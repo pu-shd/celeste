@@ -18,7 +18,7 @@ Packaging follows tags only, never branch heads.
 | --- | --- | --- |
 | `buildpkg_macarm.sh` | `configure target=aarch64-darwin`, `make CPU_TARGET=aarch64` with `fpcopts="-CX -XX -Xs -Cs8388608"`, `make install install_data install_doc install_nonfree`, then `packagesbuild` and `hdiutil` | Reimplemented in `src/cartes/build.py` without `install_nonfree`, `packagesbuild`, `/tmp/skychart`, or `last.build` state |
 | `configure` | Generates `Makefile.fpc` from `Makefile.in` via `fpcmake`; needs `fpcbin`, `fpc` (FPCDIR) and `lazarus` paths | Called with explicit paths; its `locate` fallbacks and interactive prompts are never reached |
-| `install_darwin.sh` | Builds the “Cartes du Ciel” folder: `skychart.app`, `varobs.app`, five dylibs beside the apps, OpenSSL into `skychart.app/Contents/Frameworks`, xplanet into `data/planet` | Run unchanged by `make install` as the build account |
+| `install_darwin.sh` | Builds the “Cartes du Ciel” folder: `skychart.app`, `varobs.app`, five dylibs beside the apps, OpenSSL into `skychart.app/Contents/Frameworks`, xplanet into `data/planet` | Run unchanged by `make install` in the build VM (or build account) |
 | `tools/install_*_darwin.sh` | Data, documentation, and nonfree files | `install_data`, `install_doc` only |
 | `install_darwin_cat*.sh`, `*_pict.sh`, `*_spice_*.sh` | Optional large catalog/picture/ephemeris packages | Out of scope for the first release |
 
@@ -27,9 +27,22 @@ Packaging follows tags only, never branch heads.
 | Component | Version | Source |
 | --- | --- | --- |
 | Free Pascal | 3.2.2 (aarch64-darwin) | Homebrew bottle; the compiler hash is recorded per build |
-| Lazarus / LCL | 4.8, cocoa widgetset, commit `62c14a4d…` | Built from the pinned GitLab tag by the build account |
-| Xcode / SDK | 27.2 / macOS SDK 27.2 | Build Mac; `xcrun --sdk macosx` is used explicitly because the Command Line Tools `MacOSX.sdk` link on the build Mac is broken |
-| Build macOS | 27.0 | Build Mac |
+| Lazarus / LCL | 4.8, cocoa widgetset, commit `62c14a4d…` | Built from the pinned GitLab tag inside the golden VM image (or by the build account) |
+| Developer tools / SDK | Command Line Tools 27.2 (VM) or Xcode 27.2 (user backend) / macOS SDK 27.2 | `xcrun --sdk macosx` is used explicitly because the Command Line Tools `MacOSX.sdk` link on the operator's Mac is broken |
+| Build macOS | 27.2 (VM guest, from IPSW `26B123`) or 27.0 (operator's Mac) | `toolchain.lock.json` |
+
+### Build VM inputs (`toolchain.lock.json` → `vm`)
+
+| Input | Pin | Verified by |
+| --- | --- | --- |
+| Tart 2.41.1 | `tart.tar.gz` SHA-256 `e680a734…` | Hash, `codesign --verify --strict`, Team ID `9M2P8L4D89`, Gatekeeper “Notarized Developer ID”. License FSL-1.1-ALv2 (internal use permitted; copyright now OpenAI). |
+| macOS 27.2 IPSW (`26B123`) | Apple CDN URL, SHA-1 `617360e5…` from Apple's IPSW catalog (`mesu.apple.com`) | Hash; the Virtualization framework also validates Apple's signature on restore |
+| Homebrew 7.0.12 | `Homebrew.pkg` SHA-256 `a9825310…` | Hash on the Mac; `pkgutil --check-signature` (Developer ID + notarized) on the Mac and in the guest |
+| Command Line Tools | Whatever `softwareupdate` offers for the guest macOS | Detected version must match `developer_tools.command_line_tools` |
+| `fpc` formula | Current Homebrew bottle | Detected version must equal the locked 3.2.2; binary hash recorded |
+
+The golden image name hashes all of these plus `vm/provision.sh`, so any change produces a
+new image instead of mutating an existing one.
 
 `toolchain.lock.json` is `provisional` until a native build and test with exactly these
 versions succeeds.

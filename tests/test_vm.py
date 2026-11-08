@@ -1,0 +1,748 @@
+"""VM build backend, driven entirely by fakes (no Tart, no VM, no network)."""
+
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import shlex
+import tarfile
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field, replace
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from cartes import config, locks, vm
+from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
+from cartes.toolchain import Toolchain
+from tests.fakes import FakeRunner
+
+TART = Path("/vmroot/tools/tart-2.41.1/tart.app/Contents/MacOS/tart")
+IP = "192.168.64.7"
+FPC = "/opt/homebrew/Cellar/fpc/3.2.2/bin/fpc"
+
+
+# --------------------------------------------------------------------------- fakes
+
+
+@dataclass
+class FakeProcess:
+    alive: bool = True
+    terminated: bool = False
+
+    def poll(self) -> int | None:
+        return None if self.alive else 0
+
+    def terminate(self) -> None:
+        self.terminated = True
+        self.alive = False
+
+    def wait(self, timeout: float | None = None) -> int:
+        self.alive = False
+        return 0
+
+
+@dataclass
+class FakeLauncher:
+    started: list[list[str]] = field(default_factory=list)
+    procs: list[FakeProcess] = field(default_factory=list)
+    exit_immediately: bool = False
+
+    def start(self, argv: Sequence[str], env: Mapping[str, str], log_path: Path) -> FakeProcess:
+        assert env["TART_HOME"].endswith("/tart")
+        self.started.append(list(argv))
+        proc = FakeProcess(alive=not self.exit_immediately)
+        self.procs.append(proc)
+        return proc
+
+
+@dataclass
+class FakeClock:
+    now: float = 0.0
+    slept: list[float] = field(default_factory=list)
+
+    def sleep(self, seconds: float) -> None:
+        self.slept.append(seconds)
+        self.now += seconds
+
+    def monotonic(self) -> float:
+        return self.now
+
+
+@dataclass
+class World:
+    """Scripted Tart + guest. Handlers receive the full argv."""
+
+    tmp: Path
+    vms: dict[str, dict[str, Any]] = field(default_factory=dict)
+    tart_calls: list[list[str]] = field(default_factory=list)
+    remote: list[list[str]] = field(default_factory=list)
+    raw: list[str] = field(default_factory=list)
+    puts: list[tuple[str, str]] = field(default_factory=list)
+    candidate_tar: bytes = b""
+    file_hashes: dict[str, str] = field(default_factory=dict)
+    overrides: dict[str, tuple[int, str, str]] = field(default_factory=dict)
+    fail_on: str | None = None
+    ssh_failures: int = 0
+
+    def tart(self, argv: list[str]) -> tuple[int, str, str]:
+        args = argv[1:]
+        self.tart_calls.append(args)
+        cmd = args[0]
+        if cmd == "list":
+            items = [
+                {"Name": n, "Running": False, "State": "stopped", **v} for n, v in self.vms.items()
+            ]
+            return 0, json.dumps(items), ""
+        if cmd == "create":
+            self.vms[args[-1]] = {}
+        elif cmd == "clone":
+            self.vms[args[2]] = {}
+        elif cmd == "delete":
+            self.vms.pop(args[1], None)
+        elif cmd == "rename":
+            self.vms[args[2]] = self.vms.pop(args[1])
+        elif cmd == "ip":
+            return 0, IP + "\n", ""
+        return 0, "", ""
+
+    def ssh(self, argv: list[str]) -> tuple[int, str, str]:
+        self.raw.append(argv[-1])
+        remote = shlex.split(argv[-1])
+        assert remote[:2] == ["/usr/bin/env", "-i"]
+        i = 2  # skip the environment assignments that precede the command
+        while i < len(remote) and "=" in remote[i] and not remote[i].startswith("/"):
+            i += 1
+        cmd = remote[i:]
+        self.remote.append(cmd)
+        joined = " ".join(cmd)
+        if self.fail_on and self.fail_on in joined:
+            return 2, "", "Fatal: Compilation aborted"
+        for needle, result in self.overrides.items():
+            if needle in joined:
+                return result
+        if cmd == ["/usr/bin/true"]:
+            if self.ssh_failures:
+                self.ssh_failures -= 1
+                return 255, "", "Connection refused"
+            return 0, "", ""
+        table: dict[str, tuple[int, str, str]] = {
+            "kern.hv_vmm_present": (0, "1\n", ""),
+            "/usr/bin/id -un": (0, "cartes\n", ""),
+            f"/bin/ls -d {vm.SHARED_FOLDERS}": (1, "", "ls: No such file or directory"),
+            "/usr/bin/sudo -n /usr/bin/true": (1, "", "sudo: a password is required"),
+            "find-identity": (0, "     0 valid identities found\n", ""),
+            "/bin/sh -c for p in": (0, "authorized_keys\n", ""),
+            "notarytool": (1, "", "No Keychain password item found"),
+            "sw_vers": (0, "27.2\n", ""),
+            "xcode-select -p": (0, "/Library/Developer/CommandLineTools\n", ""),
+            "pkgutil": (0, "version: 27.2.0.0.1.1761\n", ""),
+            "--show-sdk-version": (0, "27.2\n", ""),
+            "--show-sdk-path": (0, "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk\n", ""),
+            "/usr/bin/which fpc": (0, "/opt/homebrew/bin/fpc\n", ""),
+            "/bin/realpath": (0, FPC + "\n", ""),
+            f"{FPC} -iV": (0, "3.2.2\n", ""),
+            f"{FPC} -Paarch64 -iTP": (0, "aarch64\n", ""),
+            "/bin/cat": (1, "", "No such file"),
+        }
+        for needle, result in table.items():
+            if needle in joined:
+                return result
+        if cmd[:3] == ["/usr/bin/shasum", "-a", "256"]:
+            digest = self.file_hashes.get(cmd[3], "a" * 64)
+            return 0, f"{digest}  {cmd[3]}\n", ""
+        return 0, "", ""
+
+    def scp(self, argv: list[str]) -> tuple[int, str, str]:
+        src, dst = argv[-2], argv[-1]
+        if src.startswith("cartes@"):
+            Path(dst).write_bytes(self.candidate_tar)
+        else:
+            self.puts.append((src, dst))
+        return 0, "", ""
+
+    def keygen(self, argv: list[str]) -> tuple[int, str, str]:
+        if "-f" in argv:
+            key = Path(argv[argv.index("-f") + 1])
+            key.write_text("PRIVATE")
+            key.with_suffix(".pub").write_text(
+                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA cartes-build-vm\n"
+            )
+        return 0, "", ""
+
+    def runner(self) -> FakeRunner:
+        return (
+            FakeRunner()
+            .on("/usr/bin/ssh-keygen", fn=self.keygen)
+            .on(str(TART), fn=self.tart)
+            .on("/usr/bin/env", "-u", "SSH_AUTH_SOCK", fn=self._client)
+        )
+
+    def _client(self, argv: list[str]) -> tuple[int, str, str]:
+        if vm.SCP in argv:
+            return self.scp(argv)
+        return self.ssh(argv)
+
+
+def _spec() -> locks.VMSpec:
+    return locks.VMSpec(
+        "2.41.1",
+        "https://github.com/openai/tart/releases/download/2.41.1/tart.tar.gz",
+        "e" * 64,
+        "9M2P8L4D89",
+        "https://updates.cdn-apple.com/x/UniversalMac_27.2_26B123_Restore.ipsw",
+        "1" * 40,
+        "27.2",
+        "26B123",
+        "7.0.12",
+        "https://github.com/Homebrew/brew/releases/download/7.0.12/Homebrew.pkg",
+        "b" * 64,
+        100,
+    )
+
+
+def _host(world: World, tmp: Path) -> tuple[vm.VMHost, FakeRunner, FakeLauncher, FakeClock]:
+    runner = world.runner()
+    paths = vm.VMPaths(tmp / "vmroot")
+    launcher, clock = FakeLauncher(), FakeClock()
+    host = vm.VMHost(runner, vm.Tart(runner, TART, paths), paths, vm.Resources(8, 16))
+    host.launcher, host.clock = launcher, vm.Clock(clock.sleep, clock.monotonic)
+    return host, runner, launcher, clock
+
+
+def _tc_dict() -> dict[str, str]:
+    return Toolchain(
+        "arm64",
+        "27.2",
+        "command_line_tools",
+        "27.2.0.0.1.1761",
+        "27.2",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "3.2.2",
+        FPC,
+        "a" * 64,
+        "/opt/homebrew/Cellar/fpc/3.2.2/lib/fpc/3.2.2",
+    ).as_dict()
+
+
+def _golden(name: str = "cartes-golden-0123456789abcdef") -> vm.Golden:
+    return vm.Golden(name, _tc_dict(), "/Users/cartes/toolchain/lazarus-x", "2026-11-07T00:00:00Z")
+
+
+def _candidate_tar(with_app: bool = True, link: bool = False) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as tf:
+        names = ["Cartes du Ciel/skychart.app/Contents/Info.plist"] if with_app else ["x/y"]
+        for name in names:
+            data = b"<plist/>"
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+        if link:
+            info = tarfile.TarInfo("Cartes du Ciel/evil")
+            info.type = tarfile.SYMTYPE
+            info.linkname = "/Users/operator/.ssh"
+            tf.addfile(info)
+    return buf.getvalue()
+
+
+def _build_world(tmp: Path, **kwargs: Any) -> tuple[World, Path, bytes]:
+    world = World(tmp, vms={"cartes-golden-0123456789abcdef": {}}, **kwargs)
+    tar = world.candidate_tar or _candidate_tar()
+    world.candidate_tar = tar
+    build_input = tmp / "build-input.tar"
+    build_input.write_bytes(b"input")
+    world.file_hashes[str(vm.GUEST_INBOX / "build-input.tar")] = hashlib.sha256(
+        b"input"
+    ).hexdigest()
+    world.file_hashes[str(vm.GUEST_INBOX / "candidate.tar")] = hashlib.sha256(tar).hexdigest()
+    return world, build_input, tar
+
+
+def _build(world: World, tmp: Path, repo_root: Path, **kwargs: Any) -> vm.VMBuild:
+    host, *_ = _host(world, tmp)
+    host_out = tmp / "out"
+    host_out.mkdir(exist_ok=True)
+    return vm.build_in_vm(
+        host,
+        _golden(),
+        version="4.3-5054-c1",
+        arch="arm64",
+        upstream=locks.load_upstream(repo_root),
+        tc_lock=locks.load_toolchain(repo_root).for_arch("arm64"),
+        build_input=tmp / "build-input.tar",
+        host_out=host_out,
+        log_path=tmp / "build.log",
+        notary_profile="cartes-notary",
+        **kwargs,
+    )
+
+
+# --------------------------------------------------------------------------- tests
+
+
+def test_lock_has_vm_spec(repo_root: Path) -> None:
+    spec = locks.load_toolchain(repo_root).for_arch("arm64").vm
+    assert spec is not None
+    assert spec.ipsw_url.startswith("https://updates.cdn-apple.com/")
+    assert spec.tart_team_id == "9M2P8L4D89" and len(spec.ipsw_sha1) == 40
+
+
+def test_golden_name_tracks_every_input(repo_root: Path) -> None:
+    tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
+    base = vm.golden_key(_spec(), tc_lock, b"script")
+    assert base == vm.golden_key(_spec(), tc_lock, b"script")
+    assert base != vm.golden_key(_spec(), tc_lock, b"script v2")
+    assert base != vm.golden_key(replace(_spec(), homebrew_sha256="c" * 64), tc_lock, b"script")
+    other_laz = replace(tc_lock, lazarus_commit="0" * 40)
+    assert base != vm.golden_key(_spec(), other_laz, b"script")
+    assert vm.golden_name(_spec(), tc_lock, repo_root).startswith(vm.GOLDEN_PREFIX)
+
+
+def test_vm_names_are_validated() -> None:
+    with pytest.raises(ConfigError, match="unexpected name"):
+        vm._check_name("my-personal-vm")
+    with pytest.raises(ConfigError):
+        vm._check_name("cartes-build-x;rm -rf ~")
+    assert vm.clone_name("4.3-5054-c1").startswith("cartes-build-4.3-5054-c1-")
+
+
+def test_run_argv_never_shares_host_directories(tmp_path: Path) -> None:
+    tart = vm.Tart(FakeRunner(), TART, vm.VMPaths(tmp_path))
+    argv = tart.run_argv("cartes-build-x")
+    assert "--no-graphics" in argv and not any(a.startswith("--dir") for a in argv)
+    with_prov = tart.run_argv("cartes-provision-x", vm.provisioning_opts("A" * 32))
+    assert any(
+        a.startswith("--provisioning-opts=") and "enablesRemoteLogin=true" in a for a in with_prov
+    )
+
+
+@pytest.mark.parametrize("password", ["short", "has,comma" * 3, "x=y" * 8, ""])
+def test_provisioning_password_is_validated(password: str) -> None:
+    with pytest.raises(ConfigError):
+        vm.provisioning_opts(password)
+
+
+def test_guest_ssh_command_is_locked_down(tmp_path: Path) -> None:
+    guest = vm.Guest(IP, vm.VMPaths(tmp_path), "cartes-golden-x", "cartes-build-x")
+    hostile = '"; rm -rf ~; echo "'
+    argv = guest.command(["/bin/echo", hostile, "$(id)"], {"FOO": "a b"})
+    assert argv[:3] == ["/usr/bin/env", "-u", "SSH_AUTH_SOCK"]
+    assert vm.SSH in argv and "-n" in argv and argv[argv.index("-F") + 1] == "/dev/null"
+    opts = set(argv)
+    for o in (
+        "ForwardAgent=no",
+        "IdentitiesOnly=yes",
+        "StrictHostKeyChecking=yes",
+        "BatchMode=yes",
+    ):
+        assert o in opts
+    assert "HostKeyAlias=cartes-golden-x" in opts
+    remote = shlex.split(argv[-1])
+    assert remote[-3:] == ["/bin/echo", hostile, "$(id)"]
+    assert "FOO=a b" in remote and "HOME=/Users/cartes" in remote
+    with pytest.raises(IntegrityError):
+        vm.Guest("192.168.64.7; id", vm.VMPaths(tmp_path), "a", "b")
+
+
+def test_wait_for_ssh_retries_then_times_out(tmp_path: Path) -> None:
+    world = World(tmp_path, ssh_failures=2)
+    host, runner, _, clock = _host(world, tmp_path)
+    guest = vm.Guest(IP, host.paths, "cartes-golden-x", "cartes-build-x")
+    vm.wait_for_ssh(runner, guest, host.clock, 600)
+    assert len(clock.slept) == 2
+    world.ssh_failures = 10**6
+    with pytest.raises(CartesError, match=r"did not accept SSH within 60s.*Connection refused"):
+        vm.wait_for_ssh(runner, guest, host.clock, 60)
+
+
+def test_guest_checks_pass(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    host, runner, *_ = _host(world, tmp_path)
+    guest = vm.Guest(IP, host.paths, "a", "cartes-build-x")
+    checks = vm.guest_checks(runner, guest, host.tart.run_argv("cartes-build-x"), "cartes-notary")
+    assert {c.result for c in checks} == {"pass"}
+    names = {c.name for c in checks}
+    assert {
+        "virtual_machine",
+        "no_shared_folders",
+        "no_passwordless_sudo",
+        "no_notary_profile",
+    } <= names
+
+
+@pytest.mark.parametrize(
+    "needle,result,failing",
+    [
+        ("kern.hv_vmm_present", (0, "0\n", ""), "virtual_machine"),
+        (f"/bin/ls -d {vm.SHARED_FOLDERS}", (0, vm.SHARED_FOLDERS, ""), "no_shared_folders"),
+        ("/usr/bin/sudo -n /usr/bin/true", (0, "", ""), "no_passwordless_sudo"),
+        ("find-identity", (0, "  1 valid identities found\n", ""), "no_signing_identities"),
+        ("find-identity", (1, "", "error"), "no_signing_identities"),
+        (
+            "/bin/sh -c for p in",
+            (0, "/Users/cartes/.config/gh\nauthorized_keys\n", ""),
+            "no_credentials",
+        ),
+        ("/bin/sh -c for p in", (0, "authorized_keys\nid_rsa\n", ""), "no_credentials"),
+        ("/usr/bin/id -un", (0, "root\n", ""), "guest_account"),
+        ("notarytool", (0, "history", ""), "no_notary_profile"),
+    ],
+)
+def test_guest_checks_fail_closed(
+    tmp_path: Path, needle: str, result: tuple[int, str, str], failing: str
+) -> None:
+    world = World(tmp_path, overrides={needle: result})
+    host, runner, *_ = _host(world, tmp_path)
+    guest = vm.Guest(IP, host.paths, "a", "cartes-build-x")
+    checks = {c.name: c.result for c in vm.guest_checks(runner, guest, [], "cartes-notary")}
+    assert checks[failing] == "fail"
+
+
+def test_shared_directory_argv_fails_boundary(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    host, runner, *_ = _host(world, tmp_path)
+    guest = vm.Guest(IP, host.paths, "a", "cartes-build-x")
+    checks = {
+        c.name: c.result for c in vm.guest_checks(runner, guest, ["tart", "run", "--dir=/Users"])
+    }
+    assert checks["no_host_shares"] == "fail"
+
+
+def test_running_refuses_shares_and_early_exit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    world = World(tmp_path)
+    host, _, launcher, _ = _host(world, tmp_path)
+    monkeypatch.setattr(vm.Tart, "run_argv", lambda self, n, p=None: ["tart", "run", "--dir=/", n])
+    with (
+        pytest.raises(IntegrityError, match="must not share"),
+        vm.running(host, "cartes-build-x", alias="a", log_path=tmp_path / "l"),
+    ):
+        pass
+    assert launcher.started == []
+    monkeypatch.undo()
+    launcher.exit_immediately = True
+    with (
+        pytest.raises(CartesError, match="exited immediately"),
+        vm.running(host, "cartes-build-x", alias="a", log_path=tmp_path / "l"),
+    ):
+        pass
+
+
+def test_build_in_vm_end_to_end(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path)
+    result = _build(world, tmp_path, repo_root)
+    assert (result.staged / "skychart.app" / "Contents" / "Info.plist").read_bytes() == b"<plist/>"
+    assert {c.result for c in result.checks} == {"pass"}
+    assert result.toolchain.developer_tools_kind == "command_line_tools"
+    # the clone was created from the golden image, stopped, and deleted
+    clone = result.clone
+    assert ["clone", "cartes-golden-0123456789abcdef", clone] in world.tart_calls
+    assert any(c[0] == "stop" and c[-1] == clone for c in world.tart_calls)
+    assert world.tart_calls[-1] == ["delete", clone] and clone not in world.vms
+    # upstream build ran in the guest, never on the host
+    assert any("'fpcopts=-CX -XX -Xs -Cs8388608'" in r for r in world.raw)
+    assert not any("install_nonfree" in r for r in world.raw)
+    assert world.puts == [
+        (str(tmp_path / "build-input.tar"), f"cartes@{IP}:{vm.GUEST_INBOX}/build-input.tar")
+    ]
+
+
+def test_build_failure_still_deletes_clone(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path, fail_on="/usr/bin/make CPU_TARGET=aarch64")
+    with pytest.raises(CommandError):
+        _build(world, tmp_path, repo_root)
+    assert not any(n.startswith(vm.BUILD_PREFIX) for n in world.vms)
+
+
+def test_keep_vm_leaves_clone(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path)
+    result = _build(world, tmp_path, repo_root, keep=True)
+    assert result.clone in world.vms
+
+
+def test_boundary_failure_stops_build(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path, overrides={"kern.hv_vmm_present": (0, "0\n", "")})
+    with pytest.raises(CartesError, match="boundary not established: virtual_machine"):
+        _build(world, tmp_path, repo_root)
+    assert not any("configure" in " ".join(c) for c in world.remote)
+    assert not any(n.startswith(vm.BUILD_PREFIX) for n in world.vms)
+
+
+def test_toolchain_drift_from_golden_rejected(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(
+        tmp_path, overrides={"/usr/bin/shasum -a 256 " + FPC: (0, "f" * 64 + "  x\n", "")}
+    )
+    with pytest.raises(IntegrityError, match="differs from golden"):
+        _build(world, tmp_path, repo_root)
+
+
+def test_transfer_corruption_rejected(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path)
+    world.file_hashes[str(vm.GUEST_INBOX / "candidate.tar")] = "0" * 64
+    with pytest.raises(IntegrityError, match="hash mismatch"):
+        _build(world, tmp_path, repo_root)
+    (tmp_path / "2").mkdir()
+    world2, _, _ = _build_world(tmp_path / "2")
+    world2.file_hashes[str(vm.GUEST_INBOX / "build-input.tar")] = "0" * 64
+    with pytest.raises(IntegrityError, match="build input changed"):
+        _build(world2, tmp_path / "2", repo_root)
+
+
+def test_candidate_with_symlink_rejected(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path, candidate_tar=_candidate_tar(link=True))
+    with pytest.raises(IntegrityError, match="unsupported member type"):
+        _build(world, tmp_path, repo_root)
+
+
+def _provision_setup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path, **kwargs: Any
+) -> tuple[World, vm.VMHost, FakeLauncher, FakeRunner]:
+    world = World(tmp_path, **kwargs)
+    host, runner, launcher, _ = _host(world, tmp_path)
+    for name in ("ipsw", "pkg", "laz.tar.gz"):
+        (tmp_path / name).write_bytes(b"x")
+    monkeypatch.setattr(vm, "ensure_ipsw", lambda spec, paths: tmp_path / "ipsw")
+    monkeypatch.setattr(vm, "ensure_homebrew_pkg", lambda r, spec, paths: tmp_path / "pkg")
+    monkeypatch.setattr(vm, "ensure_lazarus_snapshot", lambda r, tc, paths: tmp_path / "laz.tar.gz")
+    return world, host, launcher, runner
+
+
+def test_golden_image_provisioning(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+) -> None:
+    world, host, launcher, runner = _provision_setup(tmp_path, monkeypatch, repo_root)
+    tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
+    golden = vm.ensure_golden(host, _spec(), tc_lock, repo_root)
+    name = vm.golden_name(_spec(), tc_lock, repo_root)
+    tmp_name = vm.PROVISION_PREFIX + name.removeprefix(vm.GOLDEN_PREFIX)
+    assert golden.name == name and list(world.vms) == [name]
+    assert ["rename", tmp_name, name] in world.tart_calls
+    assert any(c[0] == "create" and "--from-ipsw" in c for c in world.tart_calls)
+    # first boot used guest provisioning; the password never appeared in runner argv
+    password = host.paths.password.read_text().strip()
+    assert any(f"password={password}" in " ".join(a) for a in launcher.started)
+    assert not any(password in " ".join(c) for c in runner.calls)
+    assert host.paths.password in runner.stdins  # sudo password went through stdin
+    assert (host.paths.password.stat().st_mode & 0o777) == 0o600
+    joined = [" ".join(c) for c in world.remote]
+    assert any("provision.sh toolchain" in j for j in joined)
+    assert any("lazbuild" in j for j in joined)
+    assert joined[-1].endswith("provision.sh finish")
+    meta = json.loads(host.paths.golden_meta(name).read_text())
+    assert meta["toolchain"]["developer_tools_kind"] == "command_line_tools"
+    # reused on the next call
+    world.tart_calls.clear()
+    assert vm.ensure_golden(host, _spec(), tc_lock, repo_root) == golden
+    assert not any(c[0] == "create" for c in world.tart_calls)
+
+
+def test_failed_provisioning_deletes_partial_image(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+) -> None:
+    world, host, _, _ = _provision_setup(
+        tmp_path, monkeypatch, repo_root, fail_on="provision.sh toolchain"
+    )
+    tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
+    with pytest.raises(CommandError):
+        vm.ensure_golden(host, _spec(), tc_lock, repo_root)
+    assert world.vms == {}
+    assert not any(host.paths.root.glob("golden/*.json"))
+
+
+def test_unsupported_guest_toolchain_fails_provisioning(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+) -> None:
+    world, host, _, _ = _provision_setup(
+        tmp_path, monkeypatch, repo_root, overrides={f"{FPC} -iV": (0, "3.3.1\n", "")}
+    )
+    tc_lock = locks.load_toolchain(repo_root).for_arch("arm64")
+    with pytest.raises(IntegrityError, match=r"fpc 3\.3\.1"):
+        vm.ensure_golden(host, _spec(), tc_lock, repo_root)
+    assert world.vms == {}
+
+
+def test_clean_removes_only_stale_vms(tmp_path: Path) -> None:
+    world = World(
+        tmp_path,
+        vms={
+            "cartes-build-4.3-5054-c1-aaaa": {},
+            "cartes-provision-0123": {},
+            "cartes-golden-current": {},
+            "cartes-golden-old": {},
+            "cartes-build-running": {"Running": True},
+            "personal-vm": {},
+        },
+    )
+    host, *_ = _host(world, tmp_path)
+    removed = vm.clean(host, "cartes-golden-current", goldens=False)
+    assert sorted(removed) == ["cartes-build-4.3-5054-c1-aaaa", "cartes-provision-0123"]
+    assert vm.clean(host, "cartes-golden-current", goldens=True) == ["cartes-golden-old"]
+    assert sorted(world.vms) == ["cartes-build-running", "cartes-golden-current", "personal-vm"]
+
+
+def test_tart_signature_must_match_team(tmp_path: Path) -> None:
+    paths = vm.VMPaths(tmp_path)
+    paths.tart_app("2.41.1").mkdir(parents=True)
+    ok = (
+        FakeRunner()
+        .on("/usr/bin/codesign", "--verify")
+        .on("/usr/bin/codesign", "-dv", err="Identifier=x\nTeamIdentifier=9M2P8L4D89\n")
+        .on("/usr/sbin/spctl", out="accepted\nsource=Notarized Developer ID\n", err=": accepted")
+    )
+    assert vm.ensure_tart(ok, _spec(), paths).name == "tart"
+    wrong = ok.on("/usr/bin/codesign", "-dv", err="TeamIdentifier=AAAAAAAAAA\n")
+    with pytest.raises(IntegrityError, match="not signed by Team 9M2P8L4D89"):
+        vm.ensure_tart(wrong, _spec(), paths)
+    rejected = (
+        FakeRunner()
+        .on("/usr/bin/codesign", "--verify")
+        .on("/usr/bin/codesign", "-dv", err="TeamIdentifier=9M2P8L4D89\n")
+        .on("/usr/sbin/spctl", rc=3, err="rejected")
+    )
+    with pytest.raises(IntegrityError, match="Gatekeeper rejects"):
+        vm.ensure_tart(rejected, _spec(), paths)
+
+
+def test_download_verified(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    with pytest.raises(IntegrityError, match="non-HTTPS"):
+        vm.download_verified("http://x/y", tmp_path / "y", algorithm="sha1", digest="0" * 40)
+    existing = tmp_path / "f.ipsw"
+    existing.write_bytes(b"image")
+    digest = hashlib.sha1(b"image").hexdigest()  # noqa: S324 - Apple publishes SHA-1
+    assert (
+        vm.download_verified("https://x/f", existing, algorithm="sha1", digest=digest) == existing
+    )
+
+    class Resp(io.BytesIO):
+        status = 206
+
+        def __enter__(self) -> Resp:
+            return self
+
+        def __exit__(self, *a: object) -> None:
+            return None
+
+    seen: list[dict[str, str]] = []
+
+    def urlopen(req: Any, timeout: float) -> Resp:
+        seen.append(dict(req.headers))
+        return Resp(b"age")
+
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+    dest = tmp_path / "g.ipsw"
+    dest.with_name("g.ipsw.partial").write_bytes(b"im")
+    assert vm.download_verified("https://x/g", dest, algorithm="sha1", digest=digest) == dest
+    assert seen[0]["Range"] == "bytes=2-" and dest.read_bytes() == b"image"
+    with pytest.raises(IntegrityError, match="sha1 mismatch"):
+        vm.download_verified("https://x/h", tmp_path / "h", algorithm="sha1", digest="0" * 40)
+    assert not (tmp_path / "h.partial").exists()
+
+
+def test_vm_config_validation(tmp_path: Path) -> None:
+    env = {
+        "CARTES_BUILD_BACKEND": "vm",
+        "CARTES_VM_ROOT": str(tmp_path / "vm"),
+        "CARTES_BUILD_ROOT": str(tmp_path / "build"),
+        "CARTES_VM_CPUS": "8",
+        "CARTES_VM_MEMORY_GB": "16",
+    }
+    cfg = config.vm(env)
+    assert (cfg.cpus, cfg.memory_gb) == (8, 16)
+    for key, bad in [
+        ("CARTES_VM_CPUS", "1"),
+        ("CARTES_VM_CPUS", "eight"),
+        ("CARTES_VM_MEMORY_GB", "4"),
+        ("CARTES_VM_ROOT", "relative/vm"),
+    ]:
+        with pytest.raises(ConfigError):
+            config.vm({**env, key: bad})
+    with pytest.raises(ConfigError, match="CARTES_BUILD_BACKEND"):
+        config.backend({"CARTES_BUILD_BACKEND": "docker"})
+    with pytest.raises(
+        ConfigError, match=r"CARTES_(SIGN|VM)_ROOT and CARTES_(SIGN|VM)_ROOT must not overlap"
+    ):
+        config.check_root_separation(
+            tmp_path / "b", tmp_path / "s", tmp_path / "state", tmp_path / "s" / "vm"
+        )
+
+
+def test_provision_script_refuses_to_run_on_the_host(repo_root: Path) -> None:
+    import subprocess
+
+    # An unknown mode makes this harmless even when the test itself runs inside a VM.
+    in_vm = (
+        subprocess.run(
+            ["/usr/sbin/sysctl", "-n", "kern.hv_vmm_present"],
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.strip()
+        == "1"
+        if Path("/usr/sbin/sysctl").exists()
+        else False
+    )
+    res = subprocess.run(
+        ["bash", str(repo_root / "vm" / "provision.sh"), "not-a-mode"],
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/bin:/bin"},
+    )
+    assert res.returncode != 0
+    assert ("usage" if in_vm else "refusing to run outside a VM") in res.stderr
+
+
+def test_build_stage_with_vm_backend_records_boundary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+) -> None:
+    import plistlib
+
+    from cartes import stages
+    from cartes.state import StateStore
+
+    plist = plistlib.dumps({"CFBundleShortVersionString": "1.0"})
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as tf:
+        info = tarfile.TarInfo("Cartes du Ciel/skychart.app/Contents/Info.plist")
+        info.size = len(plist)
+        tf.addfile(info, io.BytesIO(plist))
+    world, build_input, _ = _build_world(tmp_path, candidate_tar=buf.getvalue())
+    host, *_ = _host(world, tmp_path)
+    monkeypatch.setattr(vm, "make_host", lambda *a, **k: host)
+    monkeypatch.setattr(vm, "ensure_golden", lambda *a, **k: _golden())
+    env = {
+        "CARTES_STATE_ROOT": str(tmp_path / "state"),
+        "CARTES_SIGN_ROOT": str(tmp_path / "sign"),
+        "CARTES_BUILD_ROOT": str(tmp_path / "build"),
+        "CARTES_BUILD_BACKEND": "vm",
+        "CARTES_VM_ROOT": str(tmp_path / "vmroot"),
+        "CARTES_VM_CPUS": "8",
+        "CARTES_VM_MEMORY_GB": "16",
+    }
+    ctx = stages.Context(repo_root, world.runner(), env, "4.3-5054-c1")
+    with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
+        st.complete("prepared", {"build_input": build_input}, {"provisional": True})
+    data = stages.build_stage(ctx)
+    assert data["boundary"]["backend"] == "vm"
+    assert data["boundary"]["environment"] == "cartes-golden-0123456789abcdef"
+    assert {c["result"] for c in data["boundary"]["checks"]} == {"pass"}
+    assert data["toolchain"]["developer_tools_kind"] == "command_line_tools"
+    assert data["candidate"]["version_plists"] == ["skychart.app/Contents/Info.plist"]
+    assert Path(data["candidate_dir"]).is_relative_to(tmp_path / "sign")
+
+
+def test_stage_without_backend_fails_fast(tmp_path: Path, repo_root: Path) -> None:
+    from cartes import stages
+
+    env = {"CARTES_STATE_ROOT": str(tmp_path / "s"), "CARTES_SIGN_ROOT": str(tmp_path / "w")}
+    ctx = stages.Context(repo_root, FakeRunner(), env, "4.3-5054-c1")
+    with pytest.raises(ConfigError, match="CARTES_BUILD_BACKEND is not set"):
+        stages.build_stage(ctx)
+    with pytest.raises(ConfigError, match="CARTES_VM_ROOT is not set"):
+        stages.vm_status(stages.Context(repo_root, FakeRunner(), env, ""))
+    with pytest.raises(ConfigError, match="requires --version"):
+        stages.Context(repo_root, FakeRunner(), env, "").store()

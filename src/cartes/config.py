@@ -18,6 +18,9 @@ VERSION_RE = re.compile(r"^(?P<upstream>[0-9]+\.[0-9]+-[0-9]+)-c(?P<n>[0-9]+)$")
 ARCH = "arm64"  # Apple Silicon only
 
 _PATTERNS: dict[str, tuple[str, str]] = {
+    "CARTES_BUILD_BACKEND": (r"^(vm|user)$", "vm (disposable macOS VM) or user (build account)"),
+    "CARTES_VM_CPUS": (r"^[0-9]{1,3}$", "a number of virtual CPUs"),
+    "CARTES_VM_MEMORY_GB": (r"^[0-9]{1,4}$", "guest memory in GB"),
     "CARTES_BUILD_USER": (r"^_?[a-z][a-z0-9_]{1,30}$", "a local macOS account short name"),
     "CARTES_SIGN_IDENTITY": (r"^[0-9A-F]{40}$", "the 40-hex SHA-1 fingerprint of the certificate"),
     "CARTES_TEAM_ID": (r"^[A-Z0-9]{10}$", "a 10-character Apple Team ID"),
@@ -25,7 +28,7 @@ _PATTERNS: dict[str, tuple[str, str]] = {
     "CARTES_GITHUB_REPO": (r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", "owner/name"),
     "CARTES_REQUIRED_CHECKS": (r"^[A-Za-z0-9 _./()-]+(,[A-Za-z0-9 _./()-]+)*$", "comma list"),
 }
-_PATH_VARS = ("CARTES_BUILD_ROOT", "CARTES_SIGN_ROOT", "CARTES_STATE_ROOT")
+_PATH_VARS = ("CARTES_BUILD_ROOT", "CARTES_SIGN_ROOT", "CARTES_STATE_ROOT", "CARTES_VM_ROOT")
 
 
 def _get(env: Mapping[str, str], name: str) -> str:
@@ -71,6 +74,14 @@ class BuildConfig:
 
 
 @dataclass(frozen=True)
+class VMConfig:
+    root: Path  # Tart home, golden image metadata, caches, VM-only SSH key
+    build_root: Path  # host directory that receives candidates from the VM
+    cpus: int
+    memory_gb: int
+
+
+@dataclass(frozen=True)
 class SignConfig:
     sign_root: Path
     identity: str
@@ -98,6 +109,26 @@ def build(env: Mapping[str, str]) -> BuildConfig:
     )
 
 
+def backend(env: Mapping[str, str]) -> str:
+    return _get(env, "CARTES_BUILD_BACKEND")
+
+
+def _int(env: Mapping[str, str], name: str, low: int, high: int) -> int:
+    value = int(_get(env, name))
+    if not low <= value <= high:
+        raise ConfigError(f"{name} must be between {low} and {high}")
+    return value
+
+
+def vm(env: Mapping[str, str]) -> VMConfig:
+    return VMConfig(
+        root=_path(env, "CARTES_VM_ROOT"),
+        build_root=_path(env, "CARTES_BUILD_ROOT"),
+        cpus=_int(env, "CARTES_VM_CPUS", 2, 64),
+        memory_gb=_int(env, "CARTES_VM_MEMORY_GB", 8, 512),
+    )
+
+
 def sign(env: Mapping[str, str]) -> SignConfig:
     return SignConfig(
         sign_root=_path(env, "CARTES_SIGN_ROOT"),
@@ -119,8 +150,12 @@ def sign_root(env: Mapping[str, str]) -> Path:
     return _path(env, "CARTES_SIGN_ROOT")
 
 
-def check_root_separation(build_root: Path, sign_root_: Path, state_root: Path) -> None:
+def check_root_separation(
+    build_root: Path, sign_root_: Path, state_root: Path, vm_root: Path | None = None
+) -> None:
     roots = {"CARTES_BUILD_ROOT": build_root, "CARTES_SIGN_ROOT": sign_root_}
+    if vm_root is not None:
+        roots["CARTES_VM_ROOT"] = vm_root
     for name, root in roots.items():
         for other_name, other in {**roots, "CARTES_STATE_ROOT": state_root}.items():
             if name != other_name and (

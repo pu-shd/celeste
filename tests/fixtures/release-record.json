@@ -35,7 +35,8 @@
     "lazarus_commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf"
   },
   "build_boundary": {
-    "build_user": "_cartesbuild",
+    "backend": "vm",
+    "environment": "cartes-golden-0123456789abcdef",
     "checks": [
       {
         "name": "not_admin",

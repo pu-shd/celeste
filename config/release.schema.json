@@ -73,9 +73,10 @@
     "build_boundary": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["build_user", "checks"],
+      "required": ["backend", "environment", "checks"],
       "properties": {
-        "build_user": {"type": "string"},
+        "backend": {"enum": ["vm", "user"]},
+        "environment": {"type": "string", "minLength": 1},
         "checks": {"$ref": "#/$defs/checks"}
       }
     },

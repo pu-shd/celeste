@@ -51,7 +51,7 @@ def cmd_verify_inputs(args: argparse.Namespace) -> Any:
     runner = SubprocessRunner()
     up = locks.load_upstream(args.repo_root)
     tc = locks.load_toolchain(args.repo_root).for_arch("arm64")
-    laz_ref = f"refs/tags/lazarus_{tc.lazarus_version.replace('.', '_')}"
+    laz_ref = tc.lazarus_ref
     laz_commit = fetch.resolve_remote_ref(runner, tc.lazarus_url, laz_ref)
     if laz_commit != tc.lazarus_commit:
         raise CartesError(f"{laz_ref} resolves to {laz_commit}, lock pins {tc.lazarus_commit}")
@@ -129,7 +129,7 @@ def cmd_stage(args: argparse.Namespace) -> Any:
                 raise CartesError("build credential boundary check failed")
             return result
         case "build":
-            return stages.build_stage(ctx)
+            return stages.build_stage(ctx, keep_vm=args.keep_vm)
         case "test":
             return stages.test_stage(ctx, _required_report(args))
         case "sign":
@@ -143,6 +143,18 @@ def cmd_stage(args: argparse.Namespace) -> Any:
         case "status":
             return stages.status(ctx)
     raise CartesError(f"unknown stage {args.stage}")
+
+
+def cmd_vm(args: argparse.Namespace) -> Any:
+    ctx = stages.Context(args.repo_root, SubprocessRunner(), os.environ, "")
+    match args.vm_command:
+        case "vm-provision":
+            return stages.vm_provision(ctx, force=args.force, keep_failed=args.keep_failed)
+        case "vm-status":
+            return stages.vm_status(ctx)
+        case "vm-clean":
+            return stages.vm_clean(ctx, goldens=args.goldens)
+    raise CartesError(f"unknown command {args.vm_command}")
 
 
 def _required_report(args: argparse.Namespace) -> Path:
@@ -231,6 +243,25 @@ def parser() -> argparse.ArgumentParser:
             sp.add_argument("--report", help="native test report from scripts/run.sh")
         if stage in ("notarize", "publish"):
             sp.add_argument("--dry-run", action="store_true")
+        if stage == "build":
+            sp.add_argument(
+                "--keep-vm",
+                action="store_true",
+                help="keep the build VM clone for inspection (vm backend)",
+            )
+
+    vp = sub.add_parser("vm-provision", help="create the golden build VM for the locked inputs")
+    vp.add_argument("--force", action="store_true", help="re-create it even if it exists")
+    vp.add_argument(
+        "--keep-failed", action="store_true", help="keep a failed provisioning VM for inspection"
+    )
+    vp.set_defaults(func=cmd_vm, vm_command="vm-provision")
+    sub.add_parser("vm-status", help="show Tart, golden image, and VMs").set_defaults(
+        func=cmd_vm, vm_command="vm-status"
+    )
+    vc = sub.add_parser("vm-clean", help="delete leftover build and provisioning VMs")
+    vc.add_argument("--goldens", action="store_true", help="also delete outdated golden images")
+    vc.set_defaults(func=cmd_vm, vm_command="vm-clean")
 
     nr = sub.add_parser("native-report", help="interactive native test (run.sh)")
     nr.add_argument("--kind", choices=("candidate", "final"), required=True)

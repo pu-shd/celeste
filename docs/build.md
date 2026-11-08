@@ -1,20 +1,108 @@
 # Building
 
-Apple Silicon (arm64) only. Upstream build scripts run arbitrary code, so compilation runs
-as a separate, non-administrator macOS account that cannot reach signing keys,
-notarization credentials, or GitHub tokens. The tooling checks this boundary before every
-build and refuses to build if any check fails.
+Apple Silicon (arm64) only. Upstream build scripts run arbitrary code, so compilation must
+never run with access to signing keys, notarization credentials, or GitHub tokens. Two
+build backends provide that boundary; choose one with `CARTES_BUILD_BACKEND`:
 
-## One-time setup
+| Backend | Isolation | Setup |
+| --- | --- | --- |
+| `vm` (recommended) | A throwaway macOS VM per build: separate disk, Keychain, and accounts; no shared folders; nothing from the Mac is visible inside it | Automatic (needs about 130 GB of disk the first time) |
+| `user` | A separate non-administrator macOS account on the same Mac | Manual one-time account setup |
+
+Both record the boundary checks in the release record and refuse to build if any check
+fails.
+
+## One-time setup (both backends)
+
+```zsh
+./scripts/bootstrap.sh --dev   # creates .venv from uv.lock; never system Python
+cp example.env .env            # then edit; .env is gitignored
+```
+
+## VM backend
+
+Requirements: an Apple Silicon Mac on macOS 27 or later (for automated guest
+provisioning), and room under `CARTES_VM_ROOT` for the IPSW (about 26 GB), the golden image
+(up to `disk_gb`, 100 GB, allocated sparsely), and one build clone at a time (copy on
+write).
+
+Settings in `.env`:
+
+```
+CARTES_BUILD_BACKEND=vm
+CARTES_VM_ROOT=/Users/OPERATOR/cartes-vm      # Tart home, caches, VM-only SSH key
+CARTES_BUILD_ROOT=/Users/OPERATOR/cartes-work/build   # receives candidates from the VM
+CARTES_VM_CPUS=8
+CARTES_VM_MEMORY_GB=16
+```
+
+That is all. The first `build.sh` (or `./scripts/vm.sh provision`) does everything else:
+
+1. **Tart.** Downloads the pinned Tart release (`toolchain.lock.json` → `vm.tart`), checks
+   its SHA-256, Developer ID Team ID (`9M2P8L4D89`), and Gatekeeper/notarization status,
+   and installs it under `$CARTES_VM_ROOT/tools`. It does not touch Homebrew or your own
+   Tart VMs: `TART_HOME` points at `$CARTES_VM_ROOT/tart`. Tart is licensed under
+   FSL-1.1-ALv2, which permits internal use.
+2. **macOS.** Downloads Apple's IPSW (`vm.ipsw`) with resume, checks it against the SHA-1
+   published in Apple's IPSW catalog, and creates a VM from it.
+3. **First boot.** Uses macOS 27 guest provisioning (`tart run --provisioning-opts`) to
+   create the `cartes` account with a random password stored in
+   `$CARTES_VM_ROOT/ssh/guest-password` (mode 0600) and to enable SSH. No Setup Assistant
+   and no Apple Account.
+4. **Access.** Installs a dedicated SSH key (`$CARTES_VM_ROOT/ssh/id_ed25519`) and pins
+   the guest host key. The password reaches `sudo` only on stdin, never in a command line.
+   SSH always runs with `-F /dev/null`, no agent, no forwarding.
+5. **Toolchain.** Copies `vm/provision.sh` into the guest and runs it: Command Line Tools
+   through `softwareupdate`, Homebrew from the pinned, hash-checked, notarized `Homebrew.pkg`
+   (`vm.homebrew`), and `brew install fpc`. The detected versions must match
+   `toolchain.lock.json`.
+6. **Lazarus.** Fetches the pinned Lazarus commit on the Mac (fetching only, no
+   execution), copies the snapshot in, and builds `lazbuild` + LCL (cocoa) in the guest.
+7. **Seal.** Removes the provisioning files and the guest's passwordless `sudo`, shuts
+   down, and saves the result as the golden image `cartes-golden-<key>`. `<key>` is a hash
+   of every provisioning input (lock `vm` section, Lazarus commit, FPC version,
+   `vm/provision.sh`), so changing any of them provisions a new image on the next build.
+
+A failed provisioning run deletes its partial VM (`--keep-failed` keeps it for
+inspection; the log is in `$CARTES_VM_ROOT/logs/`).
+
+Every build then:
+
+1. clones the golden image (APFS copy on write) and boots it headless, with no `--dir`
+   shares and NAT networking;
+2. runs the guest boundary checks: it is a VM (`kern.hv_vmm_present=1`), the account is
+   `cartes`, there is no shared-folder mount, `sudo -n` is denied, zero signing identities,
+   no credential files (`gh`, App Store Connect, `.netrc`, git credentials, SSH keys), and
+   the notarization profile is unusable;
+3. checks the guest toolchain against the lock and against the golden image's record;
+4. copies the prepared build input in (hash-checked on both sides), runs configure, make,
+   and the install targets as in upstream's `buildpkg_macarm.sh`;
+5. archives `Cartes du Ciel`, hashes it in the guest, copies it out, and extracts it with
+   the strict archive checks (no links, devices, absolute paths, or `..`) into
+   `$CARTES_BUILD_ROOT/<version>/arm64/staged`;
+6. stops and deletes the clone, even on failure (`build.sh --keep-vm` keeps it).
+
+Maintenance:
+
+```zsh
+./scripts/vm.sh status            # Tart path, current golden image, VMs
+./scripts/vm.sh provision --force # rebuild the golden image
+./scripts/vm.sh clean             # delete leftover build/provisioning clones
+./scripts/vm.sh clean --goldens   # also delete golden images for old inputs
+```
+
+To move to a new macOS or tool version, update the `vm` section of `toolchain.lock.json`
+(IPSW URL and SHA-1 from Apple's catalog, Tart or Homebrew release and SHA-256) and the
+accepted versions, in a reviewed PR. The next build provisions a new golden image.
+
+## User backend (fallback)
 
 1. **Toolchain** (operator account):
 
    ```zsh
-   xcode-select -p                      # full Xcode 27.2
+   xcode-select -p                        # Xcode 27.2 or Command Line Tools 27.2
    xcrun --sdk macosx --show-sdk-version  # 27.2
-   brew install fpc uv                  # fpc 3.2.2
-   ./scripts/bootstrap.sh --dev         # creates .venv from uv.lock; never system Python
-   cp example.env .env                  # then edit; .env is gitignored
+   brew install fpc uv                    # fpc 3.2.2
    ```
 
 2. **Build account.** A standard account (not admin) that can also log in to a GUI
@@ -51,15 +139,17 @@ build and refuses to build if any check fails.
    or read anything else in the operator's home; the boundary check verifies that the
    keychains, `gh` configuration, `.ssh`, and App Store Connect keys stay unreadable.
 
-5. **Verify the boundary:**
+5. Set `CARTES_BUILD_BACKEND=user`, `CARTES_BUILD_USER=cartesbuild`, and
+   `CARTES_BUILD_ROOT=/Users/Shared/cartes-build` in `.env`.
 
-   ```zsh
-   ./scripts/release.sh boundary-check --version 4.3-5054-c1
-   ```
+## Verify the boundary
 
-   Every check must report `pass`: separate account, non-interactive `sudo`, not an
-   administrator, no `sudo` for the build account, zero visible signing identities,
-   operator secrets unreadable, and the notarization profile unusable.
+```zsh
+./scripts/release.sh boundary-check --version 4.3-5054-c1
+```
+
+Every check must report `pass`. With the VM backend this boots a clone of the golden image
+(provisioning it first if needed), runs the guest checks, and deletes the clone.
 
 ## Development (provisional) build
 
@@ -73,17 +163,19 @@ and verified-toolchain gates and can never be published.
 
 `fetch.sh` verifies that every pinned ref still resolves to the pinned commit, checks the
 vendored-binary hashes and license files, applies `patches/` in order, and writes
-reproducible snapshots. `build.sh` builds Lazarus (once per Lazarus commit and compiler
-hash) and SkyChart as the build account, copies the result into
-`$CARTES_SIGN_ROOT/<version>/arm64/candidate/Cartes du Ciel`, and records a manifest and
-the actual toolchain versions. The full log is in `…/logs/build.log`.
+reproducible snapshots. `build.sh` builds SkyChart in the isolated environment, copies the
+result into `$CARTES_SIGN_ROOT/<version>/arm64/candidate/Cartes du Ciel`, and records a
+manifest, the boundary checks, and the actual toolchain versions. The full log is in
+`…/logs/build.log`.
 
 When a build and native test succeed with the locked versions, set `"status": "verified"`
 in `toolchain.lock.json` in a reviewed PR.
 
 ## Native candidate test
 
-Log in to the build account's GUI session (fast user switching) and run:
+The candidate test launches the unsigned build in a GUI session, so run it somewhere
+without the operator's credentials: the build account's GUI session (fast user
+switching), or a separate test Mac or VM.
 
 ```zsh
 ./scripts/run.sh report candidate \
@@ -92,9 +184,8 @@ Log in to the build account's GUI session (fast user switching) and run:
   /Users/Shared/candidate-report.json
 ```
 
-Run it from a separate clone of this repository in the build account (with its own
-`./scripts/bootstrap.sh`), so untested code never runs with the operator's credentials.
-Then, as the operator:
+Run it from a separate clone of this repository (with its own `./scripts/bootstrap.sh`),
+so untested code never runs with the operator's credentials. Then, as the operator:
 
 ```zsh
 ./scripts/test.sh --native --version 4.3-5054-c1 --report /Users/Shared/candidate-report.json

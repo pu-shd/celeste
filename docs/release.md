@@ -25,7 +25,7 @@ for that exact commit. `prepare` enforces all of this and records the commit.
 V=4.3-5054-c1
 ./scripts/release.sh prepare  --version $V
 ./scripts/release.sh build    --version $V
-# candidate test in the build account's GUI session (docs/build.md), then:
+# candidate test away from operator credentials (docs/build.md), then:
 ./scripts/release.sh test     --version $V --report /Users/Shared/candidate-report.json
 ./scripts/release.sh sign     --version $V
 ./scripts/release.sh notarize --version $V --dry-run

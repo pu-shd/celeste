@@ -102,6 +102,13 @@ def test_stage_scripts_require_version() -> None:
         assert "usage" in res.stderr
 
 
+def test_vm_script_usage_and_unknown_command() -> None:
+    res = _sh(["scripts/vm.sh"], env_file=Path("/nonexistent"))
+    assert res.returncode == 2 and "provision" in res.stderr
+    res = _sh(["scripts/vm.sh", "destroy-everything"], env_file=Path("/nonexistent"))
+    assert res.returncode != 0 and "unknown command" in res.stderr
+
+
 def test_env_file_is_parsed_not_executed(tmp_path: Path) -> None:
     marker = tmp_path / "pwned"
     env_file = tmp_path / ".env"

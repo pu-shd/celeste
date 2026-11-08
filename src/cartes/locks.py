@@ -61,6 +61,22 @@ class UpstreamLock:
 
 
 @dataclass(frozen=True)
+class VMSpec:
+    tart_version: str
+    tart_url: str
+    tart_sha256: str
+    tart_team_id: str
+    ipsw_url: str
+    ipsw_sha1: str
+    ipsw_version: str
+    ipsw_build: str
+    homebrew_version: str
+    homebrew_url: str
+    homebrew_sha256: str
+    disk_gb: int
+
+
+@dataclass(frozen=True)
 class ToolchainArch:
     arch: str
     fpc_target: str
@@ -72,6 +88,16 @@ class ToolchainArch:
     macos_sdk: tuple[str, ...]
     build_macos: tuple[str, ...]
     min_macos: str
+    vm: VMSpec | None = None
+
+    @property
+    def lazarus_ref(self) -> str:
+        return f"refs/tags/lazarus_{self.lazarus_version.replace('.', '_')}"
+
+    def lazarus_source(self) -> GitSource:
+        return GitSource(
+            "lazarus", self.lazarus_url, self.lazarus_ref, self.lazarus_commit, ("COPYING.txt",)
+        )
 
 
 @dataclass(frozen=True)
@@ -133,11 +159,30 @@ def load_toolchain(repo_root: Path) -> ToolchainLock:
             macos_sdk=tuple(spec["macos_sdk"]),
             build_macos=tuple(spec["build_macos"]),
             min_macos=spec["min_macos"],
+            vm=_vm_spec(spec["vm"]) if "vm" in spec else None,
         )
         expected = {"arm64": "aarch64-darwin"}[arch]
         if spec["fpc_target"] != expected:
             raise ConfigError(f"toolchain {arch} must use fpc_target {expected}")
     return ToolchainLock(status=raw["status"], architectures=archs)
+
+
+def _vm_spec(raw: dict[str, Any]) -> VMSpec:
+    tart, ipsw, brew = raw["tart"], raw["ipsw"], raw["homebrew"]
+    return VMSpec(
+        tart_version=tart["version"],
+        tart_url=tart["url"],
+        tart_sha256=tart["sha256"],
+        tart_team_id=tart["team_id"],
+        ipsw_url=ipsw["url"],
+        ipsw_sha1=ipsw["sha1"],
+        ipsw_version=ipsw["product_version"],
+        ipsw_build=ipsw["build"],
+        homebrew_version=brew["version"],
+        homebrew_url=brew["url"],
+        homebrew_sha256=brew["sha256"],
+        disk_gb=int(raw["disk_gb"]),
+    )
 
 
 def version_matches(actual: str, accepted: tuple[str, ...]) -> bool:

@@ -1,7 +1,7 @@
 # Signing and notarization
 
 Keys and notarization credentials stay in the operator's login keychain. Nothing here
-runs in GitHub Actions and the build account has no access to them.
+runs in GitHub Actions and the build VM (or build account) has no access to them.
 
 ## Credentials
 

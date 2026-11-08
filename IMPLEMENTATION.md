@@ -275,9 +275,10 @@ Updated 2026-11-07. Scope decision: Apple Silicon (arm64) only.
 | Area | Where | Verified by |
 | --- | --- | --- |
 | Pinned inputs: SkyChart `4.3-5054` at `b2e4038f…`, vendored-binary hashes, license files, exclusions, license review | `upstream.lock.json`, `config/upstream.schema.json` | `cartes verify-inputs` against real upstream (passed locally); schema tests |
-| Toolchain lock: FPC 3.2.2, Lazarus 4.8 at `62c14a4d…`, Xcode/SDK 27.2, macOS 27.0 (status `provisional`) | `toolchain.lock.json` | Lazarus tag resolved by `verify-inputs`; unsupported-combination tests |
+| Toolchain lock: FPC 3.2.2, Lazarus 4.8 at `62c14a4d…`, Xcode or Command Line Tools 27.2, SDK 27.2, macOS 27.0/27.2 (status `provisional`) | `toolchain.lock.json` | Lazarus tag resolved by `verify-inputs`; unsupported-combination tests |
 | Fetch: exact commits, no hooks, ref-moved and dirty-tree rejection, hash-verified HTTPS downloads, traversal/link/device rejection, ordered patches, reproducible snapshots | `src/cartes/fetch.py`, `archives.py` | `tests/test_archives_fetch.py` |
-| Build as separate non-admin account with explicit minimal environment; boundary checks (identities, keychains, gh, ssh, notary profile, admin, sudo) | `build.py`, `boundary.py` | `tests/test_build_boundary.py` (mocked) |
+| Build in a disposable macOS VM (default): pinned and signature-checked Tart, Apple IPSW checked against Apple's catalog SHA-1, unattended guest provisioning, golden image keyed on all inputs, per-build clone with no shares, guest boundary checks, hash-checked transfers, strict extraction, always-delete | `vm.py`, `vm/provision.sh`, `executor.py`, `scripts/vm.sh` | `tests/test_vm.py` (fake Tart, guest, and launcher) |
+| Fallback: build as separate non-admin account with explicit minimal environment; boundary checks (identities, keychains, gh, ssh, notary profile, admin, sudo) | `build.py`, `boundary.py` | `tests/test_build_boundary.py` (mocked) |
 | Candidate transfer, manifest, Mach-O architecture and linked-library policy, nonfree exclusion | `inventory.py`, `nativetest.py` | `tests/test_inventory_nativetest.py` |
 | Native test reports with required checks (candidate and quarantined final) | `nativetest.py`, `scripts/run.sh` | report import tests |
 | Explicit identity and Team ID, inside-out signing without `--deep`, strict verification | `sign.py` | `tests/test_sign_notarize.py` |
@@ -287,8 +288,8 @@ Updated 2026-11-07. Scope decision: Apple Silicon (arm64) only.
 | Publication: tag/commit check, conflict detection, draft-upload-download-compare-publish, dry run, evidence record | `publish.py`, `stages.py` | `tests/test_publish_gitcheck.py`, release schema tests |
 | Clean checkout, merged-to-main, and required-CI gates | `gitcheck.py` | gate tests |
 | Upstream monitoring with PR proposal | `upstream.py`, `.github/workflows/upstream-check.yml` | tag ordering and moved-tag tests |
-| Container suite (ruff, mypy strict, ShellCheck, schemas, pytest; skipped/empty runs fail) | `Dockerfile.tests`, `docker-compose.yml`, `tests/run_checks.sh` | 121 tests pass locally and in the container |
-| CI workflows, actions pinned to commit SHAs | `.github/workflows/` | to be confirmed on first push |
+| Container suite (ruff, mypy strict, ShellCheck, schemas, pytest; skipped/empty runs fail) | `Dockerfile.tests`, `docker-compose.yml`, `tests/run_checks.sh` | 166 tests pass locally and in the container |
+| CI workflows, actions pinned to commit SHAs | `.github/workflows/` | `checks` and `release-validation` passed on GitHub |
 | Documentation | `README.md`, `docs/*.md` | — |
 
 ### Phase 1 findings
@@ -301,9 +302,11 @@ link is broken, so the tooling uses `xcrun --sdk macosx` explicitly.
 
 ### Remaining (requires the operator)
 
-1. Create the `cartesbuild` account, sudoers rule, and workspaces (`docs/build.md`); run
-   `boundary-check`.
-2. Run the first provisional native build and candidate test; add patches if needed
+1. Set the VM settings in `.env` (`docs/build.md`) and run `./scripts/vm.sh provision`
+   (unattended; downloads about 26 GB), then `boundary-check`. The VM flow is tested only
+   with fakes so far; the first real run will confirm the macOS 27 guest provisioning,
+   `softwareupdate` Command Line Tools install, and Homebrew `fpc` in the guest.
+2. Run the first provisional build and candidate test; add patches if needed
    (most likely for dylib loading); mark `toolchain.lock.json` `verified`.
 3. Configure the Developer ID identity and `cartes-notary` profile (`docs/signing.md`).
 4. Resolve `license_review` items, especially xplanet and OpenSSL corresponding source.

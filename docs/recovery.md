@@ -20,3 +20,6 @@ earlier verified artifacts are reused if their hashes still match.
 | Upstream tag moved | `fetch` and `upstream-check` refuse to continue. Contact upstream; pin the new commit only through a reviewed PR. |
 | Vendored binary hash changed | Upstream replaced a prebuilt library. Review the change, update `upstream.lock.json` in a PR. |
 | Build account boundary check fails | Fix the account (remove admin, keychain items, credentials) before building; never bypass the check. |
+| Build VM boundary check fails | Do not build. Re-create the golden image with `./scripts/vm.sh provision --force`; if it fails again, inspect with `--keep-failed` and the log in `$CARTES_VM_ROOT/logs/`. |
+| Golden image provisioning fails | The partial VM is deleted automatically; re-run `./scripts/vm.sh provision`. Downloads resume and are re-verified. |
+| Build interrupted with the VM running | Re-run `build.sh`; then `./scripts/vm.sh clean` removes any leftover `cartes-build-*` clone. |

@@ -23,6 +23,7 @@ from cartes import (
     package,
     publish,
     sign,
+    vm,
 )
 from cartes.errors import ConfigError, IntegrityError, StateError
 from cartes.fsutil import atomic_write_json, load_json, sha256_file
@@ -38,19 +39,27 @@ class Context:
     runner: Runner
     env: Mapping[str, str]
     version: str
+    launcher: vm.Launcher | None = None
+    clock: vm.Clock | None = None
     arch: str = field(init=False)
     state_root: Path = field(init=False)
 
     def __post_init__(self) -> None:
         common = config.common(self.env)
         self.arch, self.state_root = common.arch, common.state_root
-        config.parse_version(self.version)
+        if self.version:  # empty for commands that are not tied to a release
+            config.parse_version(self.version)
+
+    def _release(self) -> str:
+        if not self.version:
+            raise ConfigError("this command requires --version")
+        return self.version
 
     def store(self) -> StateStore:
-        return StateStore(self.state_root, self.version, self.arch)
+        return StateStore(self.state_root, self._release(), self.arch)
 
     def work(self) -> Path:
-        return config.sign_root(self.env) / self.version / self.arch
+        return config.sign_root(self.env) / self._release() / self.arch
 
 
 def _fresh_dir(path: Path) -> Path:
@@ -100,13 +109,7 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
         st.begin("prepared")
         prep.mkdir(parents=True, exist_ok=True)
         trees = fetch.fetch_all(ctx.runner, upstream, ctx.repo_root, prep)
-        laz = locks.GitSource(
-            "lazarus",
-            tc_arch.lazarus_url,
-            f"refs/tags/lazarus_{tc_arch.lazarus_version.replace('.', '_')}",
-            tc_arch.lazarus_commit,
-            ("COPYING.txt",),
-        )
+        laz = tc_arch.lazarus_source()
         fetch.fetch_git(ctx.runner, laz, prep / "sources" / "lazarus")
         snaps = _fresh_dir(prep / "snapshots")
         outputs: dict[str, Path] = {}
@@ -149,15 +152,87 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
 # --------------------------------------------------------------------------- build
 
 
+def _vm_host(ctx: Context) -> tuple[vm.VMHost, locks.VMSpec, locks.ToolchainArch]:
+    vcfg = config.vm(ctx.env)
+    tc_lock = locks.load_toolchain(ctx.repo_root).for_arch(ctx.arch)
+    if tc_lock.vm is None:
+        raise ConfigError("toolchain.lock.json has no vm section for CARTES_BUILD_BACKEND=vm")
+    host = vm.make_host(ctx.runner, tc_lock.vm, vcfg.root, vm.Resources(vcfg.cpus, vcfg.memory_gb))
+    if ctx.launcher is not None:
+        host.launcher = ctx.launcher
+    if ctx.clock is not None:
+        host.clock = ctx.clock
+    return host, tc_lock.vm, tc_lock
+
+
 def boundary_check(ctx: Context) -> list[boundary.Check]:
-    bcfg = config.build(ctx.env)
     profile = ctx.env.get("CARTES_NOTARY_PROFILE") or None
+    if config.backend(ctx.env) == "vm":
+        host, spec, tc_lock = _vm_host(ctx)
+        golden = vm.ensure_golden(host, spec, tc_lock, ctx.repo_root)
+        return vm.check_boundary(host, golden, ctx.version, profile)
+    bcfg = config.build(ctx.env)
     return boundary.run_checks(
         ctx.runner, bcfg.build_user, bcfg.build_root / "home", notary_profile=profile
     )
 
 
-def build_stage(ctx: Context) -> dict[str, Any]:
+def build_stage(ctx: Context, *, keep_vm: bool = False) -> dict[str, Any]:
+    if config.backend(ctx.env) == "vm":
+        return _build_vm(ctx, keep_vm=keep_vm)
+    return _build_user(ctx)
+
+
+def _build_log(work: Path) -> Path:
+    log = work / "logs" / "build.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text("")
+    return log
+
+
+def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
+    vcfg = config.vm(ctx.env)
+    config.check_root_separation(
+        vcfg.build_root, config.sign_root(ctx.env), ctx.state_root, vcfg.root
+    )
+    upstream = locks.load_upstream(ctx.repo_root)
+    host, spec, tc_lock = _vm_host(ctx)
+    golden = vm.ensure_golden(host, spec, tc_lock, ctx.repo_root)
+    work = ctx.work()
+    with ctx.store().open() as st:
+        st.begin("built")
+        log = _build_log(work)
+        result = vm.build_in_vm(
+            host,
+            golden,
+            version=ctx.version,
+            arch=ctx.arch,
+            upstream=upstream,
+            tc_lock=tc_lock,
+            build_input=st.output("prepared", "build_input"),
+            host_out=_fresh_dir(vcfg.build_root / ctx.version / ctx.arch),
+            log_path=log,
+            notary_profile=ctx.env.get("CARTES_NOTARY_PROFILE") or None,
+            keep=keep_vm,
+        )
+        boundary_info = {
+            "backend": "vm",
+            "environment": result.golden,
+            "checks": [c.as_dict() for c in result.checks],
+            "vm": {
+                "golden": result.golden,
+                "clone": result.clone,
+                "tart": spec.tart_version,
+                "ipsw_build": spec.ipsw_build,
+                "homebrew": spec.homebrew_version,
+            },
+        }
+        return _finish_build(
+            ctx, st, upstream, tc_lock, result.toolchain, result.staged, boundary_info, log
+        )
+
+
+def _build_user(ctx: Context) -> dict[str, Any]:
     bcfg = config.build(ctx.env)
     sroot = config.sign_root(ctx.env)
     config.check_root_separation(bcfg.build_root, sroot, ctx.state_root)
@@ -171,9 +246,7 @@ def build_stage(ctx: Context) -> dict[str, Any]:
     work = ctx.work()
     with ctx.store().open() as st:
         st.begin("built")
-        log = work / "logs" / "build.log"
-        log.parent.mkdir(parents=True, exist_ok=True)
-        log.write_text("")
+        log = _build_log(work)
         paths = build.build_paths(bcfg.build_root, ctx.version, ctx.arch)
         lazdir = build.build_lazarus(
             ctx.runner,
@@ -195,24 +268,65 @@ def build_stage(ctx: Context) -> dict[str, Any]:
             tc,
             log,
         )
-        cand = build.transfer_candidate(staged, work / "candidate" / build.DIST_DIR_NAME)
-        plists = build.set_bundle_versions(cand, upstream.upstream_version)
-        entries = inventory.scan(cand)
-        manifest = work / "candidate-manifest.json"
-        inventory.write_manifest(cand, entries, manifest, {"kind": "candidate"})
-        data = {
-            "toolchain": tc.as_dict(),
-            "lazarus_commit": tc_lock.lazarus_commit,
-            "boundary": {"build_user": bcfg.build_user, "checks": [c.as_dict() for c in checks]},
-            "candidate": {
-                "file_count": sum(e.kind == "file" for e in entries),
-                "macho_count": sum(e.macho for e in entries),
-                "version_plists": plists,
-            },
-            "candidate_dir": str(cand),
+        boundary_info = {
+            "backend": "user",
+            "environment": bcfg.build_user,
+            "checks": [c.as_dict() for c in checks],
         }
-        st.complete("built", {"manifest": manifest, "build_log": log}, data)
-        return data
+        return _finish_build(ctx, st, upstream, tc_lock, tc, staged, boundary_info, log)
+
+
+def _finish_build(
+    ctx: Context,
+    st: ReleaseState,
+    upstream: locks.UpstreamLock,
+    tc_lock: locks.ToolchainArch,
+    tc: Toolchain,
+    staged: Path,
+    boundary_info: dict[str, Any],
+    log: Path,
+) -> dict[str, Any]:
+    work = ctx.work()
+    cand = build.transfer_candidate(staged, work / "candidate" / build.DIST_DIR_NAME)
+    plists = build.set_bundle_versions(cand, upstream.upstream_version)
+    entries = inventory.scan(cand)
+    manifest = work / "candidate-manifest.json"
+    inventory.write_manifest(cand, entries, manifest, {"kind": "candidate"})
+    data = {
+        "toolchain": tc.as_dict(),
+        "lazarus_commit": tc_lock.lazarus_commit,
+        "boundary": boundary_info,
+        "candidate": {
+            "file_count": sum(e.kind == "file" for e in entries),
+            "macho_count": sum(e.macho for e in entries),
+            "version_plists": plists,
+        },
+        "candidate_dir": str(cand),
+    }
+    st.complete("built", {"manifest": manifest, "build_log": log}, data)
+    return data
+
+
+# --------------------------------------------------------------------------- vm maintenance
+
+
+def vm_provision(ctx: Context, *, force: bool, keep_failed: bool) -> dict[str, Any]:
+    host, spec, tc_lock = _vm_host(ctx)
+    golden = vm.ensure_golden(
+        host, spec, tc_lock, ctx.repo_root, force=force, keep_failed=keep_failed
+    )
+    return golden.as_dict()
+
+
+def vm_status(ctx: Context) -> dict[str, Any]:
+    host, spec, tc_lock = _vm_host(ctx)
+    return vm.status(host, spec, tc_lock, ctx.repo_root)
+
+
+def vm_clean(ctx: Context, *, goldens: bool) -> dict[str, Any]:
+    host, spec, tc_lock = _vm_host(ctx)
+    current = vm.golden_name(spec, tc_lock, ctx.repo_root)
+    return {"removed": vm.clean(host, current, goldens=goldens), "kept_golden": current}
 
 
 def _check_tree(manifest: Path, tree: Path) -> list[inventory.Entry]:
@@ -489,7 +603,8 @@ def evidence(
             "lazarus_commit": built["lazarus_commit"],
         },
         "build_boundary": {
-            "build_user": built["boundary"]["build_user"],
+            "backend": built["boundary"]["backend"],
+            "environment": built["boundary"]["environment"],
             "checks": [
                 {"name": c["name"], "result": c["result"]} for c in built["boundary"]["checks"]
             ],

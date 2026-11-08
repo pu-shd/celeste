@@ -1,0 +1,972 @@
+"""Disposable macOS virtual machines for building (CARTES_BUILD_BACKEND=vm).
+
+Upstream build code runs only inside a VM that has no access to the operator's Mac: no
+shared directories, no Keychain, no credentials, no passwordless sudo. The pieces:
+
+* Tart (pinned release, hash and Developer ID Team verified) manages the VMs. Its state
+  lives under CARTES_VM_ROOT, separate from the operator's own Tart VMs.
+* A golden image is created from Apple's IPSW (hash from Apple's catalog) with macOS 27
+  guest provisioning (account + SSH, no Setup Assistant), then provisioned over SSH with
+  Command Line Tools, Homebrew (pinned pkg), Free Pascal, and the pinned Lazarus. Its name
+  is derived from every provisioning input, so changing an input creates a new image.
+* Each build boots a throwaway clone, verifies the guest boundary, copies the prepared
+  build input in, builds, hashes the result, copies it out, extracts it with the strict
+  archive checks, and deletes the clone.
+
+Everything goes through Runner/Launcher so the whole flow is testable without a VM.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import re
+import secrets
+import shlex
+import shutil
+import string
+import subprocess
+import time
+import urllib.request
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any, Protocol
+
+from cartes import archives, fetch, gatekeeper
+from cartes.boundary import Check
+from cartes.build import DIST_DIR_NAME, BuildPaths, build_lazarus, build_skychart
+from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
+from cartes.executor import env_args, sha256
+from cartes.fsutil import atomic_write_json, load_json, sha256_file
+from cartes.locks import ToolchainArch, UpstreamLock, VMSpec
+from cartes.runner import Runner
+from cartes.toolchain import TOOL_PATH, Toolchain, check_supported, detect
+
+log = logging.getLogger(__name__)
+
+PROVISION_REVISION = 1  # bump when vm/provision.sh or the provisioning flow changes
+GUEST_USER = "cartes"
+GUEST_HOME = Path("/Users") / GUEST_USER
+GUEST_INBOX = GUEST_HOME / "inbox"
+GUEST_PROVISION = GUEST_HOME / "cartes-provision"
+GOLDEN_PREFIX = "cartes-golden-"
+BUILD_PREFIX = "cartes-build-"
+PROVISION_PREFIX = "cartes-provision-"
+SHARED_FOLDERS = "/Volumes/My Shared Files"
+IPV4_RE = re.compile(r"^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$")
+NAME_RE = re.compile(r"^cartes-[a-z]+-[A-Za-z0-9_.-]+$")
+SSH = "/usr/bin/ssh"
+SCP = "/usr/bin/scp"
+
+
+# --------------------------------------------------------------------------- settings
+
+
+@dataclass(frozen=True)
+class VMPaths:
+    """Host-side VM state under CARTES_VM_ROOT (owned by the operator)."""
+
+    root: Path
+
+    @property
+    def tools(self) -> Path:
+        return self.root / "tools"
+
+    @property
+    def cache(self) -> Path:
+        return self.root / "cache"
+
+    @property
+    def tart_home(self) -> Path:
+        return self.root / "tart"
+
+    @property
+    def ssh_dir(self) -> Path:
+        return self.root / "ssh"
+
+    @property
+    def key(self) -> Path:
+        return self.ssh_dir / "id_ed25519"
+
+    @property
+    def known_hosts(self) -> Path:
+        return self.ssh_dir / "known_hosts"
+
+    @property
+    def password(self) -> Path:
+        return self.ssh_dir / "guest-password"
+
+    @property
+    def askpass(self) -> Path:
+        return self.ssh_dir / "askpass"
+
+    @property
+    def logs(self) -> Path:
+        return self.root / "logs"
+
+    def golden_meta(self, name: str) -> Path:
+        return self.root / "golden" / f"{name}.json"
+
+    def tart_app(self, version: str) -> Path:
+        return self.tools / f"tart-{version}" / "tart.app"
+
+
+@dataclass(frozen=True)
+class Resources:
+    cpus: int
+    memory_gb: int
+
+
+@dataclass
+class Clock:
+    sleep: Callable[[float], None] = time.sleep
+    monotonic: Callable[[], float] = time.monotonic
+
+
+def golden_key(spec: VMSpec, tc_lock: ToolchainArch, script: bytes) -> str:
+    material = {
+        "spec": asdict(spec),
+        "lazarus": tc_lock.lazarus_commit,
+        "fpc": tc_lock.fpc_version,
+        "script": hashlib.sha256(script).hexdigest(),
+        "revision": PROVISION_REVISION,
+    }
+    return hashlib.sha256(json.dumps(material, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def _check_name(name: str) -> str:
+    if not NAME_RE.fullmatch(name):
+        raise ConfigError(f"refusing to manage VM with unexpected name {name!r}")
+    return name
+
+
+# --------------------------------------------------------------------------- downloads
+
+
+def download_verified(
+    url: str, dest: Path, *, algorithm: str, digest: str, timeout: float = 120
+) -> Path:
+    """HTTPS download with resume (Range) and hash verification. Reuses a verified file."""
+    if not url.startswith("https://"):
+        raise IntegrityError(f"refusing non-HTTPS download {url}")
+    if dest.is_file() and _file_digest(dest, algorithm) == digest:
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    partial = dest.with_name(dest.name + ".partial")
+    offset = partial.stat().st_size if partial.is_file() else 0
+    headers = {"User-Agent": "cartes-release-tooling"}
+    if offset:
+        headers["Range"] = f"bytes={offset}-"
+    req = urllib.request.Request(url, headers=headers)  # noqa: S310
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        mode = "ab" if offset and resp.status == 206 else "wb"
+        with partial.open(mode) as fh:
+            while chunk := resp.read(1 << 22):
+                fh.write(chunk)
+    actual = _file_digest(partial, algorithm)
+    if actual != digest:
+        partial.unlink()
+        raise IntegrityError(
+            f"{algorithm} mismatch for {url}\n  expected {digest}\n  actual   {actual}"
+        )
+    partial.replace(dest)
+    return dest
+
+
+def _file_digest(path: Path, algorithm: str) -> str:
+    h = hashlib.new(algorithm)
+    with path.open("rb") as fh:
+        while chunk := fh.read(1 << 22):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def ensure_tart(runner: Runner, spec: VMSpec, paths: VMPaths) -> Path:
+    """Install the pinned Tart release under CARTES_VM_ROOT and verify its signature."""
+    app = paths.tart_app(spec.tart_version)
+    if not app.is_dir():
+        tarball = archives.download(
+            spec.tart_url, paths.cache / f"tart-{spec.tart_version}.tar.gz", spec.tart_sha256
+        )
+        staging = app.parent.with_name(app.parent.name + ".partial")
+        if staging.exists():
+            shutil.rmtree(staging)
+        archives.safe_extract(tarball, staging, spec.tart_sha256)
+        if not (staging / "tart.app").is_dir():
+            raise IntegrityError(f"{spec.tart_url} does not contain tart.app")
+        staging.replace(app.parent)
+    _verify_tart(runner, app, spec)
+    return app / "Contents" / "MacOS" / "tart"
+
+
+def _verify_tart(runner: Runner, app: Path, spec: VMSpec) -> None:
+    runner.run(["/usr/bin/codesign", "--verify", "--strict", str(app)])
+    info = runner.run(["/usr/bin/codesign", "-dv", "--verbose=2", str(app)]).stderr
+    if f"TeamIdentifier={spec.tart_team_id}" not in info.splitlines():
+        raise IntegrityError(f"{app} is not signed by Team {spec.tart_team_id}")
+    check = gatekeeper.assess(runner, app, kind="execute")
+    if check.result != "pass":
+        raise IntegrityError(f"Gatekeeper rejects {app}: {check.detail}")
+
+
+def ensure_ipsw(spec: VMSpec, paths: VMPaths) -> Path:
+    name = spec.ipsw_url.rsplit("/", 1)[-1]
+    return download_verified(
+        spec.ipsw_url, paths.cache / name, algorithm="sha1", digest=spec.ipsw_sha1, timeout=300
+    )
+
+
+def ensure_homebrew_pkg(runner: Runner, spec: VMSpec, paths: VMPaths) -> Path:
+    pkg = archives.download(
+        spec.homebrew_url,
+        paths.cache / f"Homebrew-{spec.homebrew_version}.pkg",
+        spec.homebrew_sha256,
+    )
+    sig = runner.run(["/usr/sbin/pkgutil", "--check-signature", str(pkg)]).stdout
+    for needle in (
+        "signed by a developer certificate issued by Apple for distribution",
+        "Notarization: trusted by the Apple notary service",
+    ):
+        if needle not in sig:
+            raise IntegrityError(f"{pkg.name}: signature check lacks {needle!r}")
+    return pkg
+
+
+def ensure_lazarus_snapshot(runner: Runner, tc_lock: ToolchainArch, paths: VMPaths) -> Path:
+    out = paths.cache / f"lazarus-{tc_lock.lazarus_commit}.tar.gz"
+    if out.is_file():
+        return out
+    src = tc_lock.lazarus_source()
+    tree = paths.cache / "src" / "lazarus"
+    fetch.fetch_git(runner, src, tree)
+    fetch.git_snapshot(runner, tree, src.commit, f"lazarus-{src.commit[:12]}", out)
+    return out
+
+
+def ensure_ssh_material(runner: Runner, paths: VMPaths) -> None:
+    """Dedicated key and guest password; useful only for reaching these local VMs."""
+    paths.ssh_dir.mkdir(parents=True, exist_ok=True)
+    paths.ssh_dir.chmod(0o700)
+    if not paths.key.is_file():
+        runner.run(
+            [
+                "/usr/bin/ssh-keygen",
+                "-q",
+                "-t",
+                "ed25519",
+                "-N",
+                "",
+                "-C",
+                "cartes-build-vm",
+                "-f",
+                str(paths.key),
+            ]
+        )
+    if not paths.password.is_file():
+        alphabet = string.ascii_letters + string.digits
+        paths.password.touch(mode=0o600)
+        paths.password.write_text("".join(secrets.choice(alphabet) for _ in range(32)) + "\n")
+    paths.password.chmod(0o600)
+    paths.askpass.write_text('#!/bin/sh\nexec /bin/cat -- "$CARTES_VM_PASSWORD_FILE"\n')
+    paths.askpass.chmod(0o700)
+
+
+def forget_host_key(runner: Runner, paths: VMPaths, alias: str) -> None:
+    """A new golden image has new host keys; drop any key pinned for its alias."""
+    if paths.known_hosts.is_file():
+        runner.run(
+            ["/usr/bin/ssh-keygen", "-q", "-R", alias, "-f", str(paths.known_hosts)], check=False
+        )
+
+
+# --------------------------------------------------------------------------- tart
+
+
+class Process(Protocol):
+    def poll(self) -> int | None: ...
+
+    def terminate(self) -> None: ...
+
+    def wait(self, timeout: float | None = None) -> int: ...
+
+
+class Launcher(Protocol):
+    def start(self, argv: Sequence[str], env: Mapping[str, str], log_path: Path) -> Process: ...
+
+
+class PopenLauncher:
+    """Starts `tart run` in the background. argv is not logged (it may hold the guest
+    password during first-boot provisioning)."""
+
+    def start(self, argv: Sequence[str], env: Mapping[str, str], log_path: Path) -> Process:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open("ab") as fh:
+            return subprocess.Popen(
+                list(argv),
+                env=dict(env),
+                stdin=subprocess.DEVNULL,
+                stdout=fh,
+                stderr=subprocess.STDOUT,
+                start_new_session=True,
+            )
+
+
+@dataclass(frozen=True)
+class Tart:
+    runner: Runner
+    binary: Path
+    paths: VMPaths
+
+    @property
+    def env(self) -> dict[str, str]:
+        return {
+            "HOME": str(Path.home()),
+            "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+            "TART_HOME": str(self.paths.tart_home),
+            "TART_NO_AUTO_PRUNE": "1",
+        }
+
+    def _run(self, *args: str, check: bool = True, timeout: float | None = None) -> str:
+        return self.runner.run(
+            [str(self.binary), *args], env=self.env, check=check, timeout=timeout
+        ).stdout
+
+    def vms(self) -> dict[str, dict[str, Any]]:
+        raw = self._run("list", "--source", "local", "--format", "json")
+        try:
+            items = json.loads(raw or "[]")
+        except json.JSONDecodeError as exc:
+            raise IntegrityError(f"cannot parse tart list output: {raw[:120]!r}") from exc
+        return {str(i["Name"]): i for i in items if isinstance(i, dict) and "Name" in i}
+
+    def create(self, name: str, ipsw: Path, disk_gb: int) -> None:
+        self._run(
+            "create",
+            "--from-ipsw",
+            str(ipsw),
+            "--disk-size",
+            str(disk_gb),
+            "--disk-format",
+            "asif",
+            _check_name(name),
+            timeout=3600,
+        )
+
+    def clone(self, source: str, name: str) -> None:
+        self._run("clone", _check_name(source), _check_name(name))
+
+    def configure(self, name: str, res: Resources, *, random_mac: bool) -> None:
+        args = ["set", _check_name(name), "--cpu", str(res.cpus)]
+        args += ["--memory", str(res.memory_gb * 1024)]
+        if random_mac:
+            args.append("--random-mac")
+        self._run(*args)
+
+    def ip(self, name: str, wait: int) -> str:
+        out = self._run("ip", "--wait", str(wait), _check_name(name), timeout=wait + 30).strip()
+        if not IPV4_RE.fullmatch(out):
+            raise IntegrityError(f"tart ip returned an unexpected address: {out[:40]!r}")
+        return out
+
+    def stop(self, name: str) -> None:
+        self._run("stop", "--timeout", "60", _check_name(name), check=False, timeout=120)
+
+    def delete(self, name: str) -> None:
+        self._run("delete", _check_name(name))
+
+    def rename(self, old: str, new: str) -> None:
+        self._run("rename", _check_name(old), _check_name(new))
+
+    def run_argv(self, name: str, provisioning: str | None = None) -> list[str]:
+        # Never --dir (no host shares) and never bridged networking.
+        argv = [str(self.binary), "run", "--no-graphics", "--no-audio"]
+        if provisioning is not None:
+            argv.append(f"--provisioning-opts={provisioning}")
+        return [*argv, _check_name(name)]
+
+
+def provisioning_opts(password: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9]{16,64}", password):
+        raise ConfigError("guest password must be 16-64 alphanumeric characters")
+    return ",".join(
+        [
+            "fullName=Cartes Build",
+            f"username={GUEST_USER}",
+            f"password={password}",
+            "logsInAutomatically=true",
+            "enablesRemoteLogin=true",
+        ]
+    )
+
+
+# --------------------------------------------------------------------------- guest
+
+
+@dataclass(frozen=True)
+class Guest:
+    """SSH access to a running VM. Also an Executor for cartes.build and detect()."""
+
+    ip: str
+    paths: VMPaths
+    host_key_alias: str
+    name: str
+    password_auth: bool = False
+
+    def __post_init__(self) -> None:
+        if not IPV4_RE.fullmatch(self.ip):
+            raise IntegrityError(f"invalid guest address {self.ip!r}")
+
+    @property
+    def label(self) -> str:
+        return f"vm:{self.name}"
+
+    def _opts(self) -> list[str]:
+        opts = {
+            "UserKnownHostsFile": str(self.paths.known_hosts),
+            "GlobalKnownHostsFile": "/dev/null",
+            "HostKeyAlias": self.host_key_alias,
+            "ForwardAgent": "no",
+            "ForwardX11": "no",
+            "ClearAllForwardings": "yes",
+            "PermitLocalCommand": "no",
+            "ConnectTimeout": "10",
+            "ServerAliveInterval": "30",
+            "ServerAliveCountMax": "10",
+            "LogLevel": "ERROR",
+        }
+        if self.password_auth:
+            opts |= {
+                "BatchMode": "no",
+                "PubkeyAuthentication": "no",
+                "PreferredAuthentications": "keyboard-interactive,password",
+                "NumberOfPasswordPrompts": "1",
+                "StrictHostKeyChecking": "accept-new",
+            }
+        else:
+            opts |= {
+                "BatchMode": "yes",
+                "IdentitiesOnly": "yes",
+                "PasswordAuthentication": "no",
+                "KbdInteractiveAuthentication": "no",
+                "StrictHostKeyChecking": "yes",
+            }
+        args = ["-F", "/dev/null"]
+        if not self.password_auth:
+            args += ["-i", str(self.paths.key)]
+        for k, v in opts.items():
+            args += ["-o", f"{k}={v}"]
+        return args
+
+    def _client_env(self) -> list[str]:
+        # The operator's agent socket never reaches ssh; askpass only in password mode.
+        env = ["/usr/bin/env", "-u", "SSH_AUTH_SOCK"]
+        if self.password_auth:
+            env += [
+                f"SSH_ASKPASS={self.paths.askpass}",
+                "SSH_ASKPASS_REQUIRE=force",
+                "DISPLAY=cartes",
+                f"CARTES_VM_PASSWORD_FILE={self.paths.password}",
+            ]
+        return env
+
+    def command(
+        self, argv: Sequence[str], env: Mapping[str, str] | None = None, *, stdin: bool = False
+    ) -> list[str]:
+        base = {
+            "HOME": str(GUEST_HOME),
+            "USER": GUEST_USER,
+            "LOGNAME": GUEST_USER,
+            "PATH": TOOL_PATH,
+            "LANG": "C",
+            "LC_ALL": "C",
+        }
+        remote = shlex.join(["/usr/bin/env", "-i", *env_args({**base, **(env or {})}), *argv])
+        return [
+            *self._client_env(),
+            SSH,
+            *([] if stdin else ["-n"]),
+            *self._opts(),
+            f"{GUEST_USER}@{self.ip}",
+            "--",
+            remote,
+        ]
+
+    def put(self, runner: Runner, local: Path, remote: Path) -> None:
+        runner.run(
+            [
+                *self._client_env(),
+                SCP,
+                "-q",
+                *self._opts(),
+                str(local),
+                f"{GUEST_USER}@{self.ip}:{remote}",
+            ],
+            timeout=3600,
+        )
+
+    def get(self, runner: Runner, remote: Path, local: Path) -> None:
+        local.parent.mkdir(parents=True, exist_ok=True)
+        runner.run(
+            [
+                *self._client_env(),
+                SCP,
+                "-q",
+                *self._opts(),
+                f"{GUEST_USER}@{self.ip}:{remote}",
+                str(local),
+            ],
+            timeout=3600,
+        )
+
+    def with_key(self) -> Guest:
+        return Guest(self.ip, self.paths, self.host_key_alias, self.name, password_auth=False)
+
+
+def wait_for_ssh(runner: Runner, guest: Guest, clock: Clock, timeout: float) -> None:
+    deadline = clock.monotonic() + timeout
+    last = ""
+    while True:
+        try:
+            res = runner.run(guest.command(["/usr/bin/true"]), check=False, timeout=60)
+            if res.returncode == 0:
+                return
+            last = (res.stderr or "").strip()[-200:]
+        except subprocess.TimeoutExpired:
+            last = "ssh timed out"
+        if clock.monotonic() >= deadline:
+            raise CartesError(f"VM {guest.name} did not accept SSH within {timeout:.0f}s: {last}")
+        clock.sleep(10)
+
+
+@dataclass
+class VMHost:
+    """Everything needed to drive VMs on this Mac."""
+
+    runner: Runner
+    tart: Tart
+    paths: VMPaths
+    resources: Resources
+    launcher: Launcher = field(default_factory=PopenLauncher)
+    clock: Clock = field(default_factory=Clock)
+
+
+def _stop(host: VMHost, name: str, proc: Process) -> None:
+    if proc.poll() is None:
+        host.tart.stop(name)
+    try:
+        proc.wait(timeout=120)
+    except subprocess.TimeoutExpired:
+        proc.terminate()
+        proc.wait(timeout=30)
+
+
+@contextmanager
+def running(
+    host: VMHost,
+    name: str,
+    *,
+    alias: str,
+    log_path: Path,
+    provisioning: str | None = None,
+    boot_timeout: float = 600,
+) -> Iterator[Guest]:
+    """Boot a VM, wait for SSH, yield a Guest, and always shut the VM down."""
+    argv = host.tart.run_argv(name, provisioning)
+    if any(a.startswith(("--dir", "--net-bridged")) for a in argv):
+        raise IntegrityError("build VMs must not share host directories or bridge networks")
+    proc = host.launcher.start(argv, host.tart.env, log_path)
+    try:
+        host.clock.sleep(5)
+        if proc.poll() is not None:
+            raise CartesError(f"tart run exited immediately; see {log_path}")
+        ip = host.tart.ip(name, wait=int(boot_timeout))
+        guest = Guest(ip, host.paths, alias, name, password_auth=provisioning is not None)
+        wait_for_ssh(host.runner, guest, host.clock, boot_timeout)
+        yield guest
+    finally:
+        _stop(host, name, proc)
+
+
+# --------------------------------------------------------------------------- boundary
+
+
+def guest_checks(
+    runner: Runner, guest: Guest, run_argv: Sequence[str], notary_profile: str | None = None
+) -> list[Check]:
+    """Positive evidence that the build VM cannot reach operator credentials."""
+    checks: list[Check] = []
+
+    def run(argv: list[str]) -> tuple[int, str, str]:
+        res = runner.run(guest.command(argv), check=False, timeout=120)
+        return res.returncode, res.stdout.strip(), res.stderr.strip()
+
+    shares = [a for a in run_argv if a.startswith(("--dir", "--net-bridged"))]
+    checks.append(
+        Check(
+            "no_host_shares",
+            "fail" if shares else "pass",
+            ", ".join(shares) or "tart run without --dir or bridged networking",
+        )
+    )
+    rc, out, _ = run(["/usr/sbin/sysctl", "-n", "kern.hv_vmm_present"])
+    checks.append(
+        Check(
+            "virtual_machine",
+            "pass" if rc == 0 and out == "1" else "fail",
+            "kern.hv_vmm_present=1" if out == "1" else f"not a VM guest ({out!r})",
+        )
+    )
+    rc, out, _ = run(["/usr/bin/id", "-un"])
+    checks.append(
+        Check(
+            "guest_account",
+            "pass" if rc == 0 and out == GUEST_USER else "fail",
+            out or "id failed",
+        )
+    )
+    rc, _, err = run(["/bin/ls", "-d", SHARED_FOLDERS])
+    checks.append(
+        Check(
+            "no_shared_folders",
+            "pass" if rc != 0 and "No such file" in err else "fail",
+            "no shared folder mount" if rc != 0 else f"{SHARED_FOLDERS} exists",
+        )
+    )
+    rc, _, _ = run(["/usr/bin/sudo", "-n", "/usr/bin/true"])
+    checks.append(
+        Check(
+            "no_passwordless_sudo",
+            "pass" if rc != 0 else "fail",
+            "sudo -n denied" if rc != 0 else "build account has passwordless sudo",
+        )
+    )
+    rc, out, _ = run(["/usr/bin/security", "find-identity", "-v", "-p", "codesigning"])
+    m = re.search(r"(\d+) valid identities found", out)
+    checks.append(
+        Check(
+            "no_signing_identities",
+            "pass" if m and m.group(1) == "0" else "fail",
+            "0 valid identities" if m and m.group(1) == "0" else "identities visible or unknown",
+        )
+    )
+    probe = (
+        'for p in "$HOME/.config/gh" "$HOME/.appstoreconnect" "$HOME/.netrc" '
+        '"$HOME/.gitconfig" "$HOME/.git-credentials"; do [ ! -e "$p" ] || echo "$p"; done; '
+        '/bin/ls -A "$HOME/.ssh"'
+    )
+    rc, out, _ = run(["/bin/sh", "-c", probe])
+    found = [line for line in out.splitlines() if line and line != "authorized_keys"]
+    checks.append(
+        Check(
+            "no_credentials",
+            "pass" if rc == 0 and not found else "fail",
+            "no credential files" if rc == 0 and not found else ", ".join(found) or "probe failed",
+        )
+    )
+    if notary_profile:
+        rc, _, _ = run(
+            ["/usr/bin/xcrun", "notarytool", "history", "--keychain-profile", notary_profile]
+        )
+        checks.append(
+            Check(
+                "no_notary_profile",
+                "pass" if rc != 0 else "fail",
+                "profile unavailable" if rc != 0 else "notary profile usable in VM",
+            )
+        )
+    return checks
+
+
+# --------------------------------------------------------------------------- golden image
+
+
+@dataclass(frozen=True)
+class Golden:
+    name: str
+    toolchain: dict[str, str]
+    lazarus_dir: str
+    created: str
+
+    def as_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def golden_name(spec: VMSpec, tc_lock: ToolchainArch, repo_root: Path) -> str:
+    script = (repo_root / "vm" / "provision.sh").read_bytes()
+    return GOLDEN_PREFIX + golden_key(spec, tc_lock, script)
+
+
+def find_golden(host: VMHost, name: str) -> Golden | None:
+    meta = host.paths.golden_meta(name)
+    if name in host.tart.vms() and meta.is_file():
+        raw = load_json(meta)
+        return Golden(raw["name"], raw["toolchain"], raw["lazarus_dir"], raw["created"])
+    return None
+
+
+def ensure_golden(
+    host: VMHost,
+    spec: VMSpec,
+    tc_lock: ToolchainArch,
+    repo_root: Path,
+    *,
+    force: bool = False,
+    keep_failed: bool = False,
+) -> Golden:
+    """Return the golden image for the current inputs, creating it if needed."""
+    name = golden_name(spec, tc_lock, repo_root)
+    existing = find_golden(host, name)
+    if existing and not force:
+        return existing
+    vms = host.tart.vms()
+    if name in vms:
+        host.tart.delete(name)  # incomplete (no metadata) or forced
+    tmp = PROVISION_PREFIX + name.removeprefix(GOLDEN_PREFIX)
+    if tmp in vms:
+        host.tart.delete(tmp)
+    runner, paths = host.runner, host.paths
+    ipsw = ensure_ipsw(spec, paths)
+    brew_pkg = ensure_homebrew_pkg(runner, spec, paths)
+    laz_snapshot = ensure_lazarus_snapshot(runner, tc_lock, paths)
+    ensure_ssh_material(runner, paths)
+    forget_host_key(runner, paths, name)
+    password = paths.password.read_text().strip()
+    log_path = paths.logs / f"{tmp}.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    host.tart.create(tmp, ipsw, spec.disk_gb)
+    host.tart.configure(tmp, host.resources, random_mac=False)
+    try:
+        with running(
+            host,
+            tmp,
+            alias=name,
+            log_path=log_path,
+            provisioning=provisioning_opts(password),
+            boot_timeout=1800,
+        ) as pw_guest:
+            _bootstrap(runner, pw_guest, paths)
+            guest = pw_guest.with_key()
+            wait_for_ssh(runner, guest, host.clock, 120)
+            tc, lazdir = _provision(
+                runner, guest, repo_root, tc_lock, brew_pkg, laz_snapshot, log_path
+            )
+        golden = Golden(name, tc.as_dict(), str(lazdir), time.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        host.tart.rename(tmp, name)
+        atomic_write_json(paths.golden_meta(name), golden.as_dict())
+        return golden
+    except BaseException:
+        if not keep_failed and tmp in host.tart.vms():
+            host.tart.delete(tmp)
+        raise
+
+
+def _bootstrap(runner: Runner, guest: Guest, paths: VMPaths) -> None:
+    """Install the dedicated SSH key and temporary passwordless sudo (password via stdin)."""
+    pubkey = paths.key.with_suffix(".pub").read_text().strip()
+    if not re.fullmatch(r"ssh-ed25519 [A-Za-z0-9+/=]+ cartes-build-vm", pubkey):
+        raise IntegrityError("unexpected SSH public key format")
+    runner.run(
+        guest.command(
+            [
+                "/bin/sh",
+                "-c",
+                'umask 077 && /bin/mkdir -p "$HOME/.ssh" && '
+                'printf "%s\\n" "$1" > "$HOME/.ssh/authorized_keys"',
+                "sh",
+                pubkey,
+            ]
+        )
+    )
+    runner.run(
+        guest.command(
+            [
+                "/bin/sh",
+                "-c",
+                'printf "%s ALL=(ALL) NOPASSWD: ALL\\n" "$1" > "$HOME/cartes-sudoers" && '
+                '/usr/sbin/visudo -cf "$HOME/cartes-sudoers" >/dev/null && '
+                "/usr/bin/sudo -S -p '' /usr/bin/install -m 0440 -o root -g wheel "
+                '"$HOME/cartes-sudoers" /etc/sudoers.d/cartes && /bin/rm "$HOME/cartes-sudoers"',
+                "sh",
+                GUEST_USER,
+            ],
+            stdin=True,
+        ),
+        stdin_path=paths.password,
+    )
+
+
+def _provision(
+    runner: Runner,
+    guest: Guest,
+    repo_root: Path,
+    tc_lock: ToolchainArch,
+    brew_pkg: Path,
+    laz_snapshot: Path,
+    log_path: Path,
+) -> tuple[Toolchain, Path]:
+    runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_PROVISION), str(GUEST_INBOX)]))
+    script = GUEST_PROVISION / "provision.sh"
+    guest_pkg = GUEST_PROVISION / "Homebrew.pkg"
+    guest_laz = GUEST_PROVISION / laz_snapshot.name
+    guest.put(runner, repo_root / "vm" / "provision.sh", script)
+    guest.put(runner, brew_pkg, guest_pkg)
+    guest.put(runner, laz_snapshot, guest_laz)
+    runner.run(
+        guest.command(["/bin/bash", str(script), "toolchain", str(guest_pkg)]),
+        stdout_path=log_path,
+        timeout=7200,
+    )
+    tc = detect(runner, guest, tc_lock.arch)
+    check_supported(tc, tc_lock)
+    lazdir = GUEST_HOME / "toolchain" / f"lazarus-{tc_lock.lazarus_commit}"
+    build_lazarus(runner, guest, lazdir, tc_lock, guest_laz, tc, log_path)
+    runner.run(guest.command(["/bin/bash", str(script), "finish"]), stdout_path=log_path)
+    return tc, lazdir
+
+
+# --------------------------------------------------------------------------- build
+
+
+@dataclass(frozen=True)
+class VMBuild:
+    toolchain: Toolchain
+    checks: list[Check]
+    staged: Path
+    golden: str
+    clone: str
+
+
+def clone_name(version: str) -> str:
+    return f"{BUILD_PREFIX}{version}-{secrets.token_hex(4)}"
+
+
+@contextmanager
+def build_clone(
+    host: VMHost, golden: Golden, version: str, *, keep: bool = False
+) -> Iterator[tuple[Guest, list[str]]]:
+    name = clone_name(version)
+    host.tart.clone(golden.name, name)
+    try:
+        host.tart.configure(name, host.resources, random_mac=True)
+        with running(host, name, alias=golden.name, log_path=host.paths.logs / f"{name}.log") as g:
+            yield g, host.tart.run_argv(name)
+    finally:
+        if keep:
+            log.warning("keeping VM %s for inspection; delete it with `cartes vm-clean`", name)
+        elif name in host.tart.vms():
+            host.tart.delete(name)
+
+
+def check_boundary(
+    host: VMHost, golden: Golden, version: str, notary_profile: str | None
+) -> list[Check]:
+    with build_clone(host, golden, version) as (guest, argv):
+        return guest_checks(host.runner, guest, argv, notary_profile)
+
+
+def build_in_vm(
+    host: VMHost,
+    golden: Golden,
+    *,
+    version: str,
+    arch: str,
+    upstream: UpstreamLock,
+    tc_lock: ToolchainArch,
+    build_input: Path,
+    host_out: Path,
+    log_path: Path,
+    notary_profile: str | None = None,
+    keep: bool = False,
+) -> VMBuild:
+    runner = host.runner
+    with build_clone(host, golden, version, keep=keep) as (guest, argv):
+        checks = guest_checks(runner, guest, argv, notary_profile)
+        failed = [c for c in checks if c.result != "pass"]
+        if failed:
+            raise CartesError(
+                "build VM boundary not established: "
+                + "; ".join(f"{c.name}: {c.detail}" for c in failed)
+            )
+        tc = detect(runner, guest, arch)
+        check_supported(tc, tc_lock)
+        if tc.as_dict() != golden.toolchain:
+            raise IntegrityError(f"toolchain in {guest.name} differs from golden {golden.name}")
+        runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_INBOX)]))
+        guest_input = GUEST_INBOX / "build-input.tar"
+        guest.put(runner, build_input, guest_input)
+        if sha256(runner, guest, guest_input) != sha256_file(build_input):
+            raise IntegrityError("build input changed in transfer to the VM")
+        gpaths = BuildPaths(
+            GUEST_HOME / "build" / version / arch, GUEST_HOME, GUEST_HOME / "toolchain"
+        )
+        prefix = build_skychart(
+            runner,
+            guest,
+            gpaths,
+            upstream,
+            tc_lock,
+            guest_input,
+            Path(golden.lazarus_dir),
+            tc,
+            log_path,
+        )
+        guest_tar = GUEST_INBOX / "candidate.tar"
+        runner.run(
+            guest.command(
+                ["/usr/bin/tar", "-cf", str(guest_tar), "-C", str(prefix.parent), prefix.name]
+            )
+        )
+        digest = sha256(runner, guest, guest_tar)
+        host_tar = host_out / "candidate.tar"
+        guest.get(runner, guest_tar, host_tar)
+        staged_root = host_out / "staged"
+        if staged_root.exists():
+            shutil.rmtree(staged_root)
+        archives.safe_extract(host_tar, staged_root, digest)
+        staged = staged_root / DIST_DIR_NAME
+        if not (staged / "skychart.app").is_dir():
+            raise IntegrityError(f"candidate from {guest.name} lacks skychart.app")
+        return VMBuild(tc, checks, staged, golden.name, guest.name)
+
+
+# --------------------------------------------------------------------------- maintenance
+
+
+def status(host: VMHost, spec: VMSpec, tc_lock: ToolchainArch, repo_root: Path) -> dict[str, Any]:
+    name = golden_name(spec, tc_lock, repo_root)
+    vms = host.tart.vms()
+    return {
+        "tart": str(host.tart.binary),
+        "golden": name,
+        "golden_ready": find_golden(host, name) is not None,
+        "vms": {
+            n: {"running": bool(v.get("Running")), "state": v.get("State")} for n, v in vms.items()
+        },
+    }
+
+
+def clean(host: VMHost, current_golden: str, *, goldens: bool) -> list[str]:
+    """Delete leftover build/provisioning clones (and old golden images if asked)."""
+    removed = []
+    for name, info in host.tart.vms().items():
+        if info.get("Running"):
+            continue
+        stale = name.startswith((BUILD_PREFIX, PROVISION_PREFIX))
+        old_golden = goldens and name.startswith(GOLDEN_PREFIX) and name != current_golden
+        if stale or old_golden:
+            host.tart.delete(name)
+            host.paths.golden_meta(name).unlink(missing_ok=True)
+            removed.append(name)
+    return removed
+
+
+def make_host(runner: Runner, spec: VMSpec, root: Path, resources: Resources) -> VMHost:
+    paths = VMPaths(root)
+    try:
+        binary = ensure_tart(runner, spec, paths)
+    except CommandError as exc:
+        raise IntegrityError(f"Tart verification failed: {exc}") from exc
+    return VMHost(runner, Tart(runner, binary, paths), paths, resources)
