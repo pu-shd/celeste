@@ -49,7 +49,7 @@ for directory in \
   flags+=("-Fu$directory")
 done
 if [ "$widget" = cocoa ]; then
-  flags+=(-k-macos_version_min -k11.0 -k-framework -kCocoa -Xm)
+  flags+=(-k-macos_version_min -k11.0 -k-framework -kCocoa -k-weak_framework -kUserNotifications -Xm)
 fi
 # Compile the real, unchanged client against the explicit transport test double.
 # The test unit directory precedes the application package directories.
