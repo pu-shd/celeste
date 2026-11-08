@@ -7,7 +7,8 @@ unit cu_htmlview;
 
 interface
 
-uses Classes, SysUtils, Controls, StdCtrls, ExtCtrls;
+uses Classes, SysUtils, Controls, StdCtrls, ExtCtrls
+  {$ifndef LCLCocoa}, Forms{$endif};
 
 type
   THTMLLinkEvent = procedure(Sender: TObject; const URL: string) of object;
