@@ -309,8 +309,12 @@ link is broken, so the tooling uses `xcrun --sdk macosx` explicitly.
    FPC 3.2.2 cannot link Cocoa apps with the current Apple linker; the toolchain now builds
    FPC 3.2.3 from `fixes_3_2` in the golden image, with one BGRABitmap patch
    (`docs/dependencies.md`, "First native build").
-2. Run the first provisional build and candidate test; add patches if needed
-   (most likely for dylib loading); mark `toolchain.lock.json` `verified`.
+2. First provisional build done (2026-11-07): `build.sh --version 4.3-5054-c1` succeeded
+   in a throwaway clone of `cartes-golden-5977306eb2fd733b` (FPC 3.2.3, Lazarus 4.8,
+   CLT 27.2, macOS 27.2): 1,258 files, 13 Mach-O, structural checks pass (required
+   files, no nonfree content, all arm64, only bundle/system libraries). Next: the GUI
+   candidate test away from operator credentials (dylib loading under the hardened
+   runtime is still the main open question), then mark `toolchain.lock.json` `verified`.
 3. Configure the Developer ID identity and `cartes-notary` profile (`docs/signing.md`).
 4. Resolve `license_review` items, especially xplanet and OpenSSL corresponding source.
 5. Run the first release (`docs/release.md`), including the quarantined final test on a
