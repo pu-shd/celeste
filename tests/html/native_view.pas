@@ -132,7 +132,7 @@ begin
       Attribute := Storage.attribute_atIndex_effectiveRange(NSLinkAttributeName, Index, @Range);
       Require(Range.length > 0, 'link attribute range parsed');
       if Attribute <> nil then
-        Require(Text.delegate.textView_clickedOnLink_atIndex(Text, Attribute, Index),
+        Require(NSTextViewDelegateProtocol(Text.delegate).textView_clickedOnLink_atIndex(Text, Attribute, Index),
           'native delegate consumes link navigation');
       Inc(Index, Range.length);
     end;

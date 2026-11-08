@@ -92,7 +92,7 @@ begin
 end;
 
 procedure TCatoHTMLView.CreateNative;
-var Scroll: NSScrollView; Text: NSTextView; Handler: TCatoHTMLDelegate;
+var Scroll: NSScrollView; NativeText: NSTextView; Handler: TCatoHTMLDelegate;
   Frame: NSRect;
 begin
   if FNativeScroll <> nil then Exit;
@@ -102,24 +102,24 @@ begin
   Scroll.setAutoresizingMask(NSViewWidthSizable or NSViewHeightSizable);
   Scroll.setHasVerticalScroller(True);
   Scroll.setHasHorizontalScroller(False);
-  Text := NSTextView.alloc.initWithFrame(Frame);
-  FNativeText := Pointer(Text);
-  Text.setEditable(False);
-  Text.setSelectable(True);
-  Text.setRichText(True);
-  Text.setImportsGraphics(True);
-  Text.setVerticallyResizable(True);
-  Text.setHorizontallyResizable(False);
-  Text.setMinSize(NSMakeSize(0, ClientHeight));
-  Text.setMaxSize(NSMakeSize(10000000, 10000000));
-  Text.setAutoresizingMask(NSViewWidthSizable);
-  Text.textContainer.setContainerSize(NSMakeSize(ClientWidth, 10000000));
-  Text.textContainer.setWidthTracksTextView(True);
+  NativeText := NSTextView.alloc.initWithFrame(Frame);
+  FNativeText := Pointer(NativeText);
+  NativeText.setEditable(False);
+  NativeText.setSelectable(True);
+  NativeText.setRichText(True);
+  NativeText.setImportsGraphics(True);
+  NativeText.setVerticallyResizable(True);
+  NativeText.setHorizontallyResizable(False);
+  NativeText.setMinSize(NSMakeSize(0, ClientHeight));
+  NativeText.setMaxSize(NSMakeSize(10000000, 10000000));
+  NativeText.setAutoresizingMask(NSViewWidthSizable);
+  NativeText.textContainer.setContainerSize(NSMakeSize(ClientWidth, 10000000));
+  NativeText.textContainer.setWidthTracksTextView(True);
   Handler := TCatoHTMLDelegate.alloc.init;
   Handler.ViewOwner := Pointer(Self);
   FNativeDelegate := Pointer(Handler);
-  Text.setDelegate(Handler);
-  Scroll.setDocumentView(Text);
+  NativeText.setDelegate(NSTextDelegateProtocol(Handler));
+  Scroll.setDocumentView(NativeText);
   NSView(Handle).addSubview(Scroll);
 end;
 
@@ -327,7 +327,7 @@ end;
 procedure TCatoHTMLView.CopyToClipboard;
 begin
   {$ifdef LCLCocoa}
-  if FNativeText <> nil then NSTextView(FNativeText).copy(nil);
+  if FNativeText <> nil then NSTextView(FNativeText).copy_(nil);
   {$else}
   FPortableText.CopyToClipboard;
   {$endif}
