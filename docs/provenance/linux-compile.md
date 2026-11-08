@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 catoastro contributors -->
 # Linux compile gate (T0.7)
 
-The Linux check builds cdc, varobs and catgen for AArch64 with LCL nogui in a
+The Linux check builds cdc, varobs and catgen for AArch64 with LCL gtk2 in a
 pinned Docker image. It builds FPC 3.2.3 from commit
 `12e49a77d1c5b801fe8e4a2f77df27aa3dce848b` using the Debian bootstrap compiler,
 and Lazarus 4.8 from `62c14a4d18c81f222127d42ce9b89b922c63fcbf`, matching the

@@ -21,11 +21,11 @@ case "${1:---container}" in
     {
       ./configure fpcbin=/opt/fpc/bin fpc=/opt/fpc/lib/fpc/3.2.3 \
         lazarus=/opt/lazarus prefix=/work/build/stage target=aarch64-linux
-      make CPU_TARGET=aarch64 LCL_PLATFORM=nogui clean
-      make -C skychart/component CPU_TARGET=aarch64 LCL_PLATFORM=nogui
-      make -C skychart/library/catalog CPU_TARGET=aarch64 LCL_PLATFORM=nogui
-      make -C skychart cdc catgen CPU_TARGET=aarch64 LCL_PLATFORM=nogui
-      make -C varobs varobs CPU_TARGET=aarch64 LCL_PLATFORM=nogui
+      make CPU_TARGET=aarch64 LCL_PLATFORM=gtk2 clean
+      make -C skychart/component CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
+      make -C skychart/library/catalog CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
+      make -C skychart cdc catgen CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
+      make -C varobs varobs CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
       for program in cdc varobs catgen; do
         case "$program" in varobs) binary=varobs/varobs ;; *) binary=skychart/$program ;; esac
         test -x "$binary"

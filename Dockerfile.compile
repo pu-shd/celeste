@@ -3,7 +3,7 @@
 FROM python:3.13.15-slim-bookworm@sha256:2325bb286ec344af3e5898cc224b5844e2707ac6e26b1632516fd3edc84a5e26
 ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 LC_ALL=C
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git build-essential binutils fp-compiler fp-units-base fp-units-fcl fp-units-net fp-units-gfx fp-units-misc \
+ && apt-get install -y --no-install-recommends git build-essential binutils fp-compiler fp-units-base fp-units-fcl fp-units-net fp-units-gfx fp-units-misc libgtk2.0-dev libcups2-dev \
  && rm -rf /var/lib/apt/lists/*
 RUN test "$(uname -m)" = aarch64 && test "$(fpc -iTP)" = aarch64
 RUN useradd --create-home --uid 10001 builder \
@@ -27,7 +27,7 @@ WORKDIR /opt/lazarus
 RUN ["git", "remote", "add", "origin", "https://gitlab.com/freepascal.org/lazarus/lazarus.git"]
 RUN ["git", "fetch", "--depth", "1", "origin", "62c14a4d18c81f222127d42ce9b89b922c63fcbf"]
 RUN ["git", "checkout", "--detach", "62c14a4d18c81f222127d42ce9b89b922c63fcbf"]
-RUN ["make", "lazbuild", "lcl", "basecomponents", "bigidecomponents", "tools", "LCL_PLATFORM=nogui", "CPU_TARGET=aarch64", "FPC=/opt/fpc/bin/fpc"]
+RUN ["make", "lazbuild", "lcl", "basecomponents", "bigidecomponents", "tools", "LCL_PLATFORM=gtk2", "CPU_TARGET=aarch64", "FPC=/opt/fpc/bin/fpc"]
 WORKDIR /work
 COPY --chown=builder:builder requirements-dev.lock .
 RUN python -m venv /work/.venv \
