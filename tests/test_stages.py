@@ -193,3 +193,34 @@ def test_notarize_refuses_a_workspace_with_different_code(repo_copy: Path, tmp_p
         stages.notarize_stage(
             stages.Context(repo_copy, apple.runner(), env, "4.3-5054-c1"), dry_run=False
         )
+
+
+def _publishable_state(repo: Path, tmp: Path) -> stages.Context:
+    env = {
+        "CARTES_STATE_ROOT": str(tmp / "state"),
+        "CARTES_SIGN_ROOT": str(tmp / "sign"),
+        "CARTES_GITHUB_REPO": "pu-shd/cartes",
+        "CARTES_REQUIRED_CHECKS": "x",
+    }
+    ctx = stages.Context(repo, FakeRunner(), env, "4.3-5054-c1")
+    artifact = tmp / "a"
+    artifact.write_text("x")
+    with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
+        for s in ("prepared", "built", "tested", "signed", "notarized", "verified"):
+            data = {"provisional": False, "toolchain_status": "verified"}
+            st.complete(s, {"a": artifact}, data if s == "prepared" else {})
+    return ctx
+
+
+def test_publish_refuses_while_license_review_is_open(repo_copy: Path, tmp_path: Path) -> None:
+    ctx = _publishable_state(repo_copy, tmp_path)
+    with pytest.raises(StateError, match=r"license review.*open"):
+        stages.publish_stage(ctx, dry_run=True)
+    lock = repo_copy / "upstream.lock.json"
+    doc = json.loads(lock.read_text())
+    for item in doc["license_review"]:
+        if item["status"] == "open":
+            item["status"] = "approved"
+    lock.write_text(json.dumps(doc))
+    with pytest.raises(StateError, match="UNRESOLVED"):
+        stages.publish_stage(ctx, dry_run=True)

@@ -649,6 +649,23 @@ def _vm_final_report(ctx: Context, dmg: Path, ask: Callable[[str], str] | None) 
 # --------------------------------------------------------------------------- publish
 
 
+def _require_license_clearance(repo_root: Path) -> None:
+    """Public releases wait until the license review is closed (docs/licenses.md)."""
+    lock = locks.load_upstream(repo_root)
+    open_items = [i["component"] for i in lock.raw["license_review"] if i["status"] == "open"]
+    if open_items:
+        raise StateError(
+            "license review has open items: " + "; ".join(open_items) + " (see docs/licenses.md)"
+        )
+    unresolved = [
+        v["path"]
+        for v in lock.raw["vendored_binaries"]
+        if v["corresponding_source"].startswith("UNRESOLVED")
+    ]
+    if unresolved:
+        raise StateError("corresponding source is UNRESOLVED for: " + ", ".join(unresolved))
+
+
 def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
     pcfg = config.publish(ctx.env)
     tag = f"v{ctx.version}"
@@ -658,6 +675,7 @@ def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
         prepared = st.data("prepared")
         if prepared["provisional"] or prepared["toolchain_status"] != "verified":
             raise StateError("provisional builds cannot be published")
+        _require_license_clearance(ctx.repo_root)
         assets = [
             publish.Asset(st.output("verified", k), st.stage("verified")["outputs"][k]["sha256"])
             for k in ("dmg", "source", "notices", "sums")
