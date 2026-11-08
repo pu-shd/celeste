@@ -1,71 +1,30 @@
-#
-#   Makefile.fpc for CDClibrary 0.0
-#
-
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+# Regenerated native library build configuration for catoastro.
 [package]
 name=cdclibrary
 version=0.0
 
 [target]
-dirs= catalog
+dirs=catalog
 
 [rules]
-.PHONY: all
-
+.PHONY: all clean
 all: catalog_all
-ifeq ($(OS_TARGET),win32)
-        $(MAKE) -C getdss -f Makefile.win32 all 
-        $(MAKE) -C plan404 -f Makefile.win32 all 
-        $(MAKE) -C wcs -f Makefile.win32 all
-        $(MAKE) -C chealpix -f Makefile.win32 all
-        $(MAKE) -C calceph -f Makefile.win32 all
- else
- ifeq ($(OS_TARGET),win64)
-        $(MAKE) -C getdss -f Makefile.win64 all 
-        $(MAKE) -C plan404 -f Makefile.win64 all 
-        $(MAKE) -C wcs -f Makefile.win64 all
-        $(MAKE) -C chealpix -f Makefile.win64 all
-        $(MAKE) -C calceph -f Makefile.win64 all
- else
- ifeq ($(OS_TARGET),darwin)
-   ifeq ($(CPU_TARGET),i386)
-        $(MAKE) -C getdss all arch_flags=-m32
-        $(MAKE) -C plan404 all arch_flags=-m32
-        $(MAKE) -C wcs all arch_flags=-m32
-        $(MAKE) -C chealpix -f Makefile.darwin all
-        $(MAKE) -C calceph all arch_flags=-m32
-   else
-        $(MAKE) -C getdss all arch_flags=-m64
-        $(MAKE) -C plan404 all arch_flags=-m64
-        $(MAKE) -C wcs all arch_flags=-m64
-        $(MAKE) -C chealpix -f Makefile.darwin64 all
-        $(MAKE) -C calceph all arch_flags=-m64
-   endif
- endif
- endif
+ifeq ($(OS_TARGET),darwin)
+ifneq ($(CPU_TARGET),aarch64)
+$(error Native library builds require Apple Silicon)
+endif
+	$(MAKE) -C plan404 all arch_flags="-arch arm64"
+	$(MAKE) -C wcs all arch_flags="-arch arm64"
+	$(MAKE) -C chealpix -f Makefile.darwin64 all
+	$(MAKE) -C calceph all arch_flags="-arch arm64"
 endif
 
 clean: catalog_clean
-ifeq ($(OS_TARGET),win32)
-        $(MAKE) -C getdss -f Makefile.win32 clean
-        $(MAKE) -C plan404 -f Makefile.win32 clean
-        $(MAKE) -C wcs -f Makefile.win32 clean
-        $(MAKE) -C chealpix -f Makefile.win32 clean
-        $(MAKE) -C calceph -f Makefile.win32 clean
-else
-ifeq ($(OS_TARGET),win64)
-        $(MAKE) -C getdss -f Makefile.win64 clean 
-        $(MAKE) -C plan404 -f Makefile.win64 clean
-        $(MAKE) -C wcs -f Makefile.win64 clean
-        $(MAKE) -C chealpix -f Makefile.win64 clean
-        $(MAKE) -C calceph -f Makefile.win64 clean
-else
 ifeq ($(OS_TARGET),darwin)
-	$(MAKE) -C getdss clean
 	$(MAKE) -C plan404 clean
 	$(MAKE) -C wcs clean
-	$(MAKE) -C chealpix -f Makefile.darwin clean
+	$(MAKE) -C chealpix -f Makefile.darwin64 clean
 	$(MAKE) -C calceph clean
-endif
-endif
 endif

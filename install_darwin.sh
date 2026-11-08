@@ -34,7 +34,6 @@ install -v -m 755 -s varobs/varobs  $destdir/varobs.app/Contents/MacOS/varobs
 install -v -m 644 system_integration/MacOSX/pkg/varobs.app/Contents/Resources/README.rtf $destdir/varobs.app/Contents/Resources/
 install -v -m 644 system_integration/MacOSX/pkg/varobs.app/Contents/Resources/varobs.icns $destdir/varobs.app/Contents/Resources/
 
-install -v -m 755 skychart/library/getdss/libgetdss.dylib  $destdir/libgetdss.dylib
 install -v -m 755 skychart/library/plan404/libplan404.dylib  $destdir/libplan404.dylib
 install -v -m 755 skychart/library/wcs/libcdcwcs.dylib  $destdir/libcdcwcs.dylib
 install -v -m 755 skychart/library/chealpix/libchealpix.dylib  $destdir/libchealpix.dylib

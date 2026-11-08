@@ -31,7 +31,6 @@ strip -v %destdir%\cdcicon.exe
 strip -v %destdir%\varobs.exe
 strip -v %destdir%\varobs_lpv_bulletin.exe
 
-xcopy /Y /F skychart\library\getdss\libgetdss.dll  %destdir%\
 xcopy /Y /F skychart\library\plan404\libplan404.dll  %destdir%\
 
 unzip -o -d %destdir% system_integration\Windows\data\sqlite3.zip 

@@ -8382,19 +8382,10 @@ begin
       end;
       try
         section := 'dss';
-        f_getdss.cfgdss.dssnorth := ReadBool(section, 'dssnorth', False);
-        f_getdss.cfgdss.dsssouth := ReadBool(section, 'dsssouth', False);
-        f_getdss.cfgdss.dss102 := ReadBool(section, 'dss102', False);
-        f_getdss.cfgdss.dsssampling := ReadBool(section, 'dsssampling', True);
-        f_getdss.cfgdss.dssplateprompt := ReadBool(section, 'dssplateprompt', True);
         f_getdss.cfgdss.dssarchive := ReadBool(section, 'dssarchive', False);
         f_getdss.cfgdss.dssarchiveprompt := ReadBool(section, 'dssarchiveprompt', True);
         f_getdss.cfgdss.dssarchivedir :=
           ReadString(section, 'dssarchivedir', ArchiveDir);
-        f_getdss.cfgdss.dssmaxsize := ReadInteger(section, 'dssmaxsize', 2048);
-        f_getdss.cfgdss.dssdir :=
-          ReadString(section, 'dssdir', slash('cat') + 'RealSky');
-        f_getdss.cfgdss.dssdrive := ReadString(section, 'dssdrive', default_dssdrive);
         f_getdss.cfgdss.dssfile := slash(PictureDir) + '$temp.fit';
         for i := 1 to MaxDSSurl do
         begin
@@ -8404,8 +8395,7 @@ begin
           f_getdss.cfgdss.DSSurl[i, 1] :=
             ReadString(section, 'DSSurl' + IntToStr(i), f_getdss.cfgdss.DSSurl[i, 1]);
         end;
-        f_getdss.cfgdss.OnlineDSS :=
-          ReadBool(section, 'OnlineDSS', f_getdss.cfgdss.OnlineDSS);
+        f_getdss.cfgdss.OnlineDSS := True;
         f_getdss.cfgdss.OnlineDSSid :=
           ReadInteger(section, 'OnlineDSSid', f_getdss.cfgdss.OnlineDSSid);
         section := 'jpleph';
@@ -9680,17 +9670,9 @@ begin
           WriteString(section, 'nebcatpath' + IntToStr(i), catalog.cfgcat.nebcatpath[i]);
         end;
         section := 'dss';
-        WriteBool(section, 'dssnorth', f_getdss.cfgdss.dssnorth);
-        WriteBool(section, 'dsssouth', f_getdss.cfgdss.dsssouth);
-        WriteBool(section, 'dss102', f_getdss.cfgdss.dss102);
-        WriteBool(section, 'dsssampling', f_getdss.cfgdss.dsssampling);
-        WriteBool(section, 'dssplateprompt', f_getdss.cfgdss.dssplateprompt);
         WriteBool(section, 'dssarchive', f_getdss.cfgdss.dssarchive);
         WriteBool(section, 'dssarchiveprompt', f_getdss.cfgdss.dssarchiveprompt);
         WriteString(section, 'dssarchivedir', f_getdss.cfgdss.dssarchivedir);
-        WriteInteger(section, 'dssmaxsize', f_getdss.cfgdss.dssmaxsize);
-        WriteString(section, 'dssdir', f_getdss.cfgdss.dssdir);
-        WriteString(section, 'dssdrive', f_getdss.cfgdss.dssdrive);
         for i := 1 to MaxDSSurl do
         begin
           WriteString(section, 'DSSurlName' + IntToStr(i), f_getdss.cfgdss.DSSurl[i, 0]);
