@@ -129,7 +129,7 @@ def test_lazarus_reused_only_for_same_inputs(tmp_path: Path, repo_root: Path) ->
     paths = build.build_paths(tmp_path / "b", "4.3-5054-c1", "arm64")
     lock = _tc_lock(repo_root)
     lazdir = paths.lazarus(lock.lazarus_commit)
-    marker = f"{lock.lazarus_commit} {'f' * 64}\n"
+    marker = build.lazarus_marker(lock, _tc()) + "\n"
     r = FakeRunner().on("sudo", fn=lambda a: (1, "", "unexpected")).on("/bin/cat", out=marker)
     assert build.build_lazarus(r, EX, lazdir, lock, tmp_path / "s", _tc(), tmp_path / "l") == lazdir
     assert len(r.calls) == 1 and r.calls[0][-1] == str(lazdir / ".cartes-built")
@@ -141,6 +141,41 @@ def test_lazarus_reused_only_for_same_inputs(tmp_path: Path, repo_root: Path) ->
     missing = FakeRunner().on("sudo").on("/bin/cat", rc=1, err="No such file")
     build.build_lazarus(missing, EX, lazdir, lock, tmp_path / "s", _tc(), tmp_path / "l")
     assert missing.called("lazbuild")
+
+
+def test_install_prefix_has_no_spaces(tmp_path: Path) -> None:
+    # upstream install_darwin.sh uses $destdir unquoted
+    paths = build.build_paths(tmp_path / "b", "4.3-5054-c1", "arm64")
+    assert " " not in paths.prefix.name and paths.prefix.name == "skychart"
+
+
+def test_lazarus_builds_what_skychart_links_against(tmp_path: Path, repo_root: Path) -> None:
+    lock = _tc_lock(repo_root)
+    lazdir = tmp_path / "laz"
+    r = FakeRunner().on("sudo").on("/bin/cat", rc=1, err="No such file")
+    build.build_lazarus(r, EX, lazdir, lock, tmp_path / "s", _tc(), tmp_path / "l")
+    make = next(c for c in r.calls if "/usr/bin/make" in c)
+    for target in ("lazbuild", "lcl", "basecomponents", "bigidecomponents", "tools"):
+        assert target in make
+    assert "LCL_PLATFORM=cocoa" in make
+    probed = {c[-1] for c in r.calls if "/bin/test" in c and "-e" in c}
+    assert str(lazdir / "lcl/units/aarch64-darwin/cocoa/interfaces.ppu") in probed
+    assert str(lazdir / "tools/svn2revisioninc") in probed
+
+
+def test_lazarus_build_missing_units_fails(tmp_path: Path, repo_root: Path) -> None:
+    lock = _tc_lock(repo_root)
+    lazdir = tmp_path / "laz"
+    missing = str(lazdir / "components/printers/lib/aarch64-darwin/cocoa")
+    r = (
+        FakeRunner()
+        .on("sudo")
+        .on("/bin/cat", rc=1, err="No such file")
+        .on("/bin/test", "-e", missing, rc=1)
+    )
+    with pytest.raises(IntegrityError, match="printers"):
+        build.build_lazarus(r, EX, lazdir, lock, tmp_path / "s", _tc(), tmp_path / "l")
+    assert not r.called(".cartes-built")
 
 
 def _detect_runner(

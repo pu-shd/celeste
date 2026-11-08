@@ -243,14 +243,14 @@ def _golden(name: str = "cartes-golden-0123456789abcdef") -> vm.Golden:
 def _candidate_tar(with_app: bool = True, link: bool = False) -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tf:
-        names = ["Cartes du Ciel/skychart.app/Contents/Info.plist"] if with_app else ["x/y"]
+        names = ["skychart/skychart.app/Contents/Info.plist"] if with_app else ["x/y"]
         for name in names:
             data = b"<plist/>"
             info = tarfile.TarInfo(name)
             info.size = len(data)
             tf.addfile(info, io.BytesIO(data))
         if link:
-            info = tarfile.TarInfo("Cartes du Ciel/evil")
+            info = tarfile.TarInfo("skychart/evil")
             info.type = tarfile.SYMTYPE
             info.linkname = "/Users/operator/.ssh"
             tf.addfile(info)
@@ -720,7 +720,7 @@ def test_build_stage_with_vm_backend_records_boundary(
     plist = plistlib.dumps({"CFBundleShortVersionString": "1.0"})
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tf:
-        info = tarfile.TarInfo("Cartes du Ciel/skychart.app/Contents/Info.plist")
+        info = tarfile.TarInfo("skychart/skychart.app/Contents/Info.plist")
         info.size = len(plist)
         tf.addfile(info, io.BytesIO(plist))
     world, build_input, _ = _build_world(tmp_path, candidate_tar=buf.getvalue())

@@ -37,7 +37,7 @@ from typing import Any, Protocol
 
 from cartes import archives, fetch, gatekeeper
 from cartes.boundary import Check
-from cartes.build import DIST_DIR_NAME, BuildPaths, build_lazarus, build_skychart
+from cartes.build import BuildPaths, build_lazarus, build_skychart
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
 from cartes.executor import env_args, sha256
 from cartes.fsutil import atomic_write_json, load_json, sha256_file
@@ -47,7 +47,7 @@ from cartes.toolchain import TOOL_PATH, Toolchain, check_supported, detect
 
 log = logging.getLogger(__name__)
 
-PROVISION_REVISION = 1  # bump when vm/provision.sh or the provisioning flow changes
+PROVISION_REVISION = 2  # bump when vm/provision.sh or the provisioning flow changes
 GUEST_USER = "cartes"
 GUEST_HOME = Path("/Users") / GUEST_USER
 GUEST_INBOX = GUEST_HOME / "inbox"
@@ -964,7 +964,7 @@ def build_in_vm(
         if staged_root.exists():
             shutil.rmtree(staged_root)
         archives.safe_extract(host_tar, staged_root, digest)
-        staged = staged_root / DIST_DIR_NAME
+        staged = staged_root / prefix.name
         if not (staged / "skychart.app").is_dir():
             raise IntegrityError(f"candidate from {guest.name} lacks skychart.app")
         return VMBuild(tc, checks, staged, golden.name, guest.name)

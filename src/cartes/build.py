@@ -24,6 +24,23 @@ DIST_DIR_NAME = "Cartes du Ciel"
 # Upstream buildpkg_macarm.sh options: smartlinking, strip, 8 MiB stack.
 UPSTREAM_FPCOPTS = "-CX -XX -Xs -Cs8388608"
 INSTALL_TARGETS = ("install", "install_data", "install_doc")
+# SkyChart's Makefile links against the cocoa LCL and these Lazarus packages, and runs
+# tools/svn2revisioninc; "lazbuild" alone builds only the nogui LCL.
+LAZARUS_TARGETS = ("lazbuild", "lcl", "basecomponents", "bigidecomponents", "tools")
+LAZARUS_REQUIRED = (
+    "lcl/units/{cpu}-darwin/cocoa/interfaces.ppu",
+    "packager/units/{cpu}-darwin",
+    "components/lazutils/lib/{cpu}-darwin",
+    "components/freetype/lib/{cpu}-darwin",
+    "components/lazcontrols/lib/{cpu}-darwin/cocoa",
+    "components/synedit/units/{cpu}-darwin/cocoa",
+    "components/turbopower_ipro/units/{cpu}-darwin/cocoa",
+    "components/printers/lib/{cpu}-darwin/cocoa",
+    "components/cairocanvas/lib/{cpu}-darwin/cocoa",
+    "components/PascalScript/Source/lib/{cpu}-darwin",
+    "components/ideintf/units/{cpu}-darwin/cocoa",
+    "tools/svn2revisioninc",
+)
 
 
 @dataclass(frozen=True)
@@ -40,7 +57,9 @@ class BuildPaths:
 
     @property
     def prefix(self) -> Path:
-        return self.root / "stage" / DIST_DIR_NAME
+        # No spaces: upstream install_darwin.sh uses $destdir unquoted. The folder is
+        # renamed to DIST_DIR_NAME when the candidate is transferred.
+        return self.root / "stage" / "skychart"
 
     def lazarus(self, commit: str) -> Path:
         return self.toolchain_root / f"lazarus-{commit}"
@@ -51,7 +70,7 @@ def build_paths(build_root: Path, version: str, arch: str) -> BuildPaths:
 
 
 def lazarus_marker(lock: ToolchainArch, tc: Toolchain) -> str:
-    return f"{lock.lazarus_commit} {tc.fpc_sha256}"
+    return f"{lock.lazarus_commit} {tc.fpc_sha256} {','.join(LAZARUS_TARGETS)}"
 
 
 def build_lazarus(
@@ -90,7 +109,7 @@ def build_lazarus(
                 "/usr/bin/make",
                 "-C",
                 str(lazdir),
-                "lazbuild",
+                *LAZARUS_TARGETS,
                 "LCL_PLATFORM=cocoa",
                 f"CPU_TARGET={cpu}",
                 f"FPC={tc.fpc_path}",
@@ -99,6 +118,13 @@ def build_lazarus(
         ),
         stdout_path=log,
     )
+    missing = [
+        rel
+        for rel in (r.format(cpu=cpu) for r in LAZARUS_REQUIRED)
+        if runner.run(ex.command(["/bin/test", "-e", str(lazdir / rel)]), check=False).returncode
+    ]
+    if missing:
+        raise IntegrityError(f"Lazarus build is missing units SkyChart needs: {missing}")
     runner.run(
         ex.command(
             [
