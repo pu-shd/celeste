@@ -15,6 +15,26 @@ BREW=/opt/homebrew/bin/brew
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_ENV_HINTS=1
 export HOMEBREW_NO_INSTALL_CLEANUP=1
 
+# Print the newest Command Line Tools label from `softwareupdate --list` output on stdin.
+# Handles both "Command Line Tools for Xcode-16.3" and "Command Line Tools for Xcode 27.2-27.2".
+select_clt_label() {
+  local listing label
+  listing="$(/bin/cat)"
+  label="$(printf '%s\n' "$listing" \
+    | /usr/bin/sed -n 's/^\* Label: \(Command Line Tools for Xcode.*-[0-9][0-9.]*\)$/\1/p' \
+    | /usr/bin/awk -F- '{ print $NF "\t" $0 }' \
+    | /usr/bin/sort -t . -k 1,1n -k 2,2n -k 3,3n \
+    | /usr/bin/tail -n 1 | /usr/bin/cut -f 2-)"
+  [ -n "$label" ] || die "softwareupdate does not offer the Command Line Tools; it listed: $(printf '%s' "$listing" | /usr/bin/grep 'Label:' | /usr/bin/tr '\n' ';')"
+  printf '%s\n' "$label"
+}
+
+# Text processing only; safe anywhere (used by the test suite).
+if [ "${1:-}" = "select-clt-label" ]; then
+  select_clt_label
+  exit 0
+fi
+
 [ "$(/usr/sbin/sysctl -n kern.hv_vmm_present)" = "1" ] || die "refusing to run outside a VM"
 
 install_clt() {
@@ -24,13 +44,9 @@ install_clt() {
     return 0
   fi
   # This marker makes softwareupdate list the Command Line Tools without a GUI prompt.
-  local marker=/tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress version label
+  local marker=/tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress label
   /usr/bin/touch "$marker"
-  version="$(/usr/sbin/softwareupdate --list 2>&1 \
-    | /usr/bin/sed -n 's/^\* Label: Command Line Tools for Xcode-\([0-9][0-9.]*\)$/\1/p' \
-    | /usr/bin/sort -t . -k 1,1n -k 2,2n -k 3,3n | /usr/bin/tail -n 1)"
-  [ -n "$version" ] || die "softwareupdate does not offer the Command Line Tools"
-  label="Command Line Tools for Xcode-$version"
+  label="$(/usr/sbin/softwareupdate --list 2>&1 | select_clt_label)"
   echo "installing $label"
   /usr/bin/sudo -n /usr/sbin/softwareupdate --install "$label" --verbose
   /bin/rm -f "$marker"

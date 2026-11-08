@@ -746,3 +746,58 @@ def test_stage_without_backend_fails_fast(tmp_path: Path, repo_root: Path) -> No
         stages.vm_status(stages.Context(repo_root, FakeRunner(), env, ""))
     with pytest.raises(ConfigError, match="requires --version"):
         stages.Context(repo_root, FakeRunner(), env, "").store()
+
+
+SOFTWAREUPDATE_27 = """Software Update Tool
+
+Finding available software
+Software Update found the following new or updated software:
+* Label: Command Line Tools for Xcode 27.2-27.2
+\tTitle: Command Line Tools for Xcode 27.2, Version: 27.2, Size: 521120KiB, Recommended: YES,
+"""
+SOFTWAREUPDATE_OLD = """* Label: Command Line Tools for Xcode-15.3
+\tTitle: Command Line Tools for Xcode, Version: 15.3
+* Label: Command Line Tools for Xcode-16.10
+\tTitle: Command Line Tools for Xcode, Version: 16.10
+* Label: Command Line Tools for Xcode-16.9
+* Label: macOS Tahoe 26.1-25B78
+"""
+
+
+@pytest.mark.parametrize(
+    "listing,label",
+    [
+        (SOFTWAREUPDATE_27, "Command Line Tools for Xcode 27.2-27.2"),
+        (SOFTWAREUPDATE_OLD, "Command Line Tools for Xcode-16.10"),
+    ],
+)
+def test_provision_script_selects_newest_clt_label(
+    repo_root: Path, listing: str, label: str
+) -> None:
+    import subprocess
+
+    res = subprocess.run(
+        ["bash", str(repo_root / "vm" / "provision.sh"), "select-clt-label"],
+        input=listing,
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/bin:/bin"},
+    )
+    assert res.returncode == 0, res.stderr
+    assert res.stdout == label + "\n"
+
+
+def test_provision_script_reports_listing_without_clt(repo_root: Path) -> None:
+    import subprocess
+
+    res = subprocess.run(
+        ["bash", str(repo_root / "vm" / "provision.sh"), "select-clt-label"],
+        input="* Label: macOS Tahoe 26.1-25B78\n",
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/bin:/bin"},
+    )
+    assert res.returncode != 0
+    assert "does not offer the Command Line Tools" in res.stderr and "macOS Tahoe" in res.stderr
