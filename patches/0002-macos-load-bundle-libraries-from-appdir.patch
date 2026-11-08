@@ -1,0 +1,130 @@
+diff --git a/skychart/cu_calceph.pas b/skychart/cu_calceph.pas
+index a3707520..2c6258ad 100644
+--- a/skychart/cu_calceph.pas
++++ b/skychart/cu_calceph.pas
+@@ -116,7 +116,7 @@ end;
+ Procedure Load_LibCalceph;
+ begin
+   try
+-  libcalceph := LoadLibrary(libname);
++  libcalceph := LoadAppLibrary(libname);
+   except
+     libcalceph:=0;
+   end;
+diff --git a/skychart/cu_healpix.pas b/skychart/cu_healpix.pas
+index 9301d6bb..44db2475 100644
+--- a/skychart/cu_healpix.pas
++++ b/skychart/cu_healpix.pas
+@@ -51,13 +51,15 @@ procedure LoadHealpixLibrary;
+ 
+ implementation
+ 
++uses u_util;
++
+ var lib: TLibHandle;
+ 
+ procedure LoadHealpixLibrary;
+ begin
+ 
+   try
+-  lib := LoadLibrary(libname);
++  lib := LoadAppLibrary(libname);
+   if lib <> 0 then
+   begin
+     ang2pix_nest64 := Tang2pix_nest64(GetProcedureAddress(lib, 'ang2pix_nest64'));
+diff --git a/skychart/pu_getdss.pas b/skychart/pu_getdss.pas
+index 3e2ebb59..749323f4 100644
+--- a/skychart/pu_getdss.pas
++++ b/skychart/pu_getdss.pas
+@@ -145,7 +145,7 @@ begin
+   cfgdss := Tconf_dss.Create;
+   if VerboseMsg then
+     WriteTrace('Loadlibrary ' + dsslibname);
+-  dsslib := LoadLibrary(dsslibname);
++  dsslib := LoadAppLibrary(dsslibname);
+   if dsslib <> 0 then
+   begin
+     ImageExtract := TImageExtract(GetProcedureAddress(dsslib, 'ImageExtract'));
+diff --git a/skychart/pu_main.pas b/skychart/pu_main.pas
+index df692cd5..72cdd453 100644
+--- a/skychart/pu_main.pas
++++ b/skychart/pu_main.pas
+@@ -2915,7 +2915,7 @@ begin
+     {$endif}
+     {$endif}
+     {$ifndef NoPlan404}
+-    Plan404lib := LoadLibrary(lib404);
++    Plan404lib := LoadAppLibrary(lib404);
+     if Plan404lib <> 0 then
+     begin
+       Plan404 := TPlan404(GetProcedureAddress(Plan404lib, 'Plan404'));
+@@ -2927,7 +2927,7 @@ begin
+     cdcwcs_initfitsfile := nil;
+     cdcwcs_release := nil;
+     cdcwcs_sky2xy := nil;
+-    cdcwcslib := LoadLibrary(libcdcwcs);
++    cdcwcslib := LoadAppLibrary(libcdcwcs);
+     if cdcwcslib <> 0 then
+     begin
+       cdcwcs_initfitsfile := Tcdcwcs_initfitsfile(
+@@ -2962,7 +2962,7 @@ begin
+       step := 'Try libpasspice';
+       if VerboseMsg then
+         WriteTrace(step);
+-      SpiceLib := LoadLibrary(libspice);
++      SpiceLib := LoadAppLibrary(libspice);
+       if SpiceLib <> 0 then  begin
+         SpiceIniterr:=Tiniterr(GetProcAddress(SpiceLib, 'initerr'));
+         SpiceLoadspk := Tloadspk(GetProcAddress(SpiceLib, 'loadspk'));
+diff --git a/skychart/pu_tray.pas b/skychart/pu_tray.pas
+index 8770578e..e08fd4f1 100644
+--- a/skychart/pu_tray.pas
++++ b/skychart/pu_tray.pas
+@@ -200,7 +200,7 @@ begin
+     inif.Free;
+   end;
+   Plan404 := nil;
+-  Plan404lib := LoadLibrary(lib404);
++  Plan404lib := LoadAppLibrary(lib404);
+   if Plan404lib <> 0 then
+   begin
+     Plan404 := TPlan404(GetProcAddress(Plan404lib, 'Plan404'));
+diff --git a/skychart/u_util.pas b/skychart/u_util.pas
+index c773086f..0a00357e 100644
+--- a/skychart/u_util.pas
++++ b/skychart/u_util.pas
+@@ -37,7 +37,7 @@ uses
+   unix, baseunix, unixutil,
+   {$endif}
+ 
+-  Math, SysUtils, Classes, u_constant,
++  Math, SysUtils, Classes, dynlibs, u_constant,
+   LazUTF8, LCLType, LazFileUtils, Controls, Process, MTPCPU,
+   MaskEdit, enhedits, Menus, Spin, CheckLst, Buttons, ExtCtrls, ActnList,
+   Forms, Graphics, StdCtrls, ComCtrls, Dialogs, Grids, PrintersDlgs, Printers;
+@@ -48,6 +48,7 @@ function sgn(x: double): double;
+ function PadZeros(x: string; l: integer): string;
+ function mm2pi(l, PrinterResolution: single): integer;
+ function Slash(nom: string): string;
++function LoadAppLibrary(const LibName: string): TLibHandle;
+ function NoSlash(nom: string): string;
+ function IsNumber(n: string): boolean;
+ function IsInteger(n: string): boolean;
+@@ -420,6 +421,17 @@ begin
+     Result := Result + PathDelim;
+ end;
+ 
++function LoadAppLibrary(const LibName: string): TLibHandle;
++begin
++{$ifdef darwin}
++  // The hardened runtime required for notarization does not search the current
++  // directory for a bare library name, so load the libraries beside the application.
++  Result := LoadLibrary(slash(Appdir) + LibName);
++  if Result = 0 then
++{$endif}
++    Result := LoadLibrary(LibName);
++end;
++
+ function IsNumber(n: string): boolean;
+ begin
+   Result := TextToFloat(PChar(n), Dummy_ext);
