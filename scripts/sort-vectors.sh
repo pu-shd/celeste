@@ -58,6 +58,10 @@ mkdir -p "$test_root/helpers"
   "-FU$test_root/helpers" "-FE$test_root/helpers" tests/sort/cleanroom/compare_tests.pas
 "$test_root/helpers/compare_tests" | tee "$test_root/helper-report.txt"
 grep -Fxq 'PASS comparison suite: 9 checks' "$test_root/helper-report.txt"
+"$compiler" -B -MObjFPC -Sh -Cr -Co -Ci -Sa \
+  "-FU$test_root/helpers" "-FE$test_root/helpers" tests/sort/cleanroom/diagnostic_tests.pas
+"$test_root/helpers/diagnostic_tests" | tee "$test_root/diagnostic-report.txt"
+grep -Fxq 'PASS catalog diagnostic suite: 9 checks' "$test_root/diagnostic-report.txt"
 if [ "$widget" = gtk2 ]; then
   "$project_root/.venv/bin/python" tests/sort/cleanroom/run_suite.py
 fi

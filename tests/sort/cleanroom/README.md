@@ -47,3 +47,22 @@ Text comparison deliberately reads only Count bytes. The original extra-byte
 equality caveat is not an approved deterministic oracle. Duplicate text keys
 therefore have stable bounded-key order here; equivalence to uncharacterized
 original duplicate-key/non-ASCII behavior is not claimed.
+
+F4 investigation diagnostic (2026-11-08): `record_vectors.pas` now includes
+`record_mismatch.inc` and prints `SORT_RECORD_MISMATCH` after a catalog-byte
+failure. Offsets and record indexes are zero-based. Each line contains only the
+first mismatching 14-byte record, both file lengths, and the first differing
+byte offset; `<eof>` identifies an absent record. A partial record prints its
+available bytes. Existing comparisons and acceptance counts are unchanged.
+
+The standalone `diagnostic_tests.pas` checks this reporting helper, including a
+420,000-byte buffer and the 262,136-byte chunk boundary. In the orchestrator's
+existing pinned compiler container or ARM64 macOS VM, compile it with FPC
+`-B -Mobjfpc -Sh -Cr -Co -Ci -Sa -gl`, directing unit/executable output to an
+isolated scratch directory with `-FU` and `-FE`, then run that executable with
+a bounded timeout. Require exit zero and the explicit marker
+`PASS catalog diagnostic suite: 9 checks`. It requires only the RTL and the
+adjacent include. This diagnostic test is additional handoff work; the existing
+suite runner and all acceptance gates are unchanged. Neither the diagnostic
+test nor the modified recording harness has been compiled or executed by this
+investigator.

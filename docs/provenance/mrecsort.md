@@ -69,3 +69,62 @@ The unexecuted auxiliary Debian/FPC-3.2.2 Docker example was replaced by integra
 with the existing pinned FPC-3.2.3 project compiler container. The new Python oracle
 helper initially treated omitted large-file hex as empty bytes; a failing helper
 check reproduced this before correction. Full size/SHA-256 comparison is retained.
+
+## Fresh-process F4 investigation — 2026-11-08
+
+This follow-up is a separate clean-room investigation. Permitted inputs read
+were the owner-supplied instructions and VM result summary, applicable AGENTS
+policy, the approved specification and its two review files, frozen
+`tests/sort/recorded-vectors.json`, the independently authored units/package
+under `skychart/component/recordsort`, the independent cleanroom tests, and
+`tests/sort/record_vectors.pas`. This provenance file was read to append the
+required attestation. Filename-only discovery also listed the baseline
+provenance path; its contents were not read. No original component, application
+source, history, other checkout or upstream implementation was read.
+
+The owner reports that the first macOS VM build compiled, passed nine comparator
+checks and the full F1/F2/F3/F5 manifests, and failed only F4's catalog SHA-256
+and exact bytes in both runs: 2,646 checks, four failures, ten cases. These are
+supplied execution results, not executions performed by this investigator.
+
+Static inspection found no reliable defect warranting a sorter change. With
+14-byte records, the 262,144-byte budget yields 18,724 records / 262,136 bytes
+per chunk. F4 has two initial runs of 18,724 and 11,276 records and one disk
+merge. Inspection covered chunk tail handling, record-based stream seeks,
+independent left/right streams, exhaustion before comparison, left-first
+selection on equal keys, run-length advancement and final copying. The code
+appears consistent with stable merging, but this is not a runtime correctness
+claim or an explanation of the observed F4 failure. No speculative sorter fix
+or claimed failing sorter regression was introduced.
+
+Changes are limited to diagnostic test work and this provenance addition:
+
+- `tests/sort/cleanroom/record_mismatch.inc` computes a diagnostic for the first
+  byte mismatch or unequal-length boundary, showing zero-based byte/record
+  offsets, lengths and at most one 14-byte record from each side.
+- `tests/sort/record_vectors.pas` emits that diagnostic after each existing
+  failed catalog comparison, with fixture, repeat and filename context.
+  It retains the original exact-byte assertion, recorded hashes, expected
+  bytes, check counting, summary, exit policy and all gates.
+- `tests/sort/cleanroom/diagnostic_tests.pas` supplies nine explicit checks for
+  equal buffers, a first mismatch at the F4 chunk boundary despite a later
+  mismatch, missing/partial records and extra bytes. The standalone test and
+  container/VM handoff are documented in the cleanroom README. The existing
+  runner is unchanged.
+
+Validation status: manual static review only. The diagnostic helper, its nine
+checks and the modified recording harness are **UNCOMPILED / UNEXECUTED** by
+this investigator. No Pascal/application execution, container/VM run, dependency
+installation or CI was performed. The orchestrator must compile/run the new
+diagnostic checks in isolation and rerun the unchanged full fixture gate; F4
+remains unresolved pending its first-mismatch evidence. Frozen specification,
+vectors, required hashes and replacement sorter units were not changed.
+
+Follow-up clean-room attestation (textual signature): I independently authored
+the diagnostic additions from the permitted material above. I did not access
+restricted implementation, secrets/Keychain, history or other checkout; execute
+host Pascal/application code; commit, push or initiate CI; or sign, notarize,
+verify or publish artifacts. This signature is textual, not cryptographic.
+
+Signed textually: Codex, independent fresh-process T5.2 F4 investigator,
+2026-11-08.
