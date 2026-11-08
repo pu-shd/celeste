@@ -5,8 +5,8 @@
     {
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
-      "ref": "refs/heads/main",
-      "commit": "f8c680768c1515ca1208d99b75dfcd31c1568c84",
+      "ref": "refs/heads/ws/T0.6-scancode-license-gate",
+      "commit": "e568f594ac2e56cb3620e4af7e360afe7fe585c9",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
