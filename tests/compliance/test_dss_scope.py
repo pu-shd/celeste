@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.parametrize("relative", ["skychart/library/getdss", "skychart/cat/RealSky"])
+def test_unlicensed_cdrom_inputs_are_removed(relative: str) -> None:
+    assert not (ROOT / relative).exists(), f"retired DSS CD-ROM input remains: {relative}"
+
+
+@pytest.mark.parametrize("relative", ["install_darwin.sh", "skychart/library/Makefile.in"])
+def test_retired_cdrom_library_is_not_built_or_installed(relative: str) -> None:
+    assert "getdss" not in (ROOT / relative).read_text().casefold()
+
+
+def test_picture_settings_expose_online_surveys_without_cdrom_controls() -> None:
+    form = (ROOT / "skychart/fu_config_pictures.lfm").read_text()
+    names = set(re.findall(r"^\s*object (\w+):", form, re.M))
+    assert "OnlineDSSList" in names, "online survey selection must remain"
+    retired = {
+        "OnlineDSS",
+        "RealSkyNorth",
+        "RealSkySouth",
+        "DSS102CD",
+        "realskydir",
+        "realskydrive",
+        "realskyfile",
+        "realskymax",
+        "realskymb",
+        "reallist",
+        "usesubsample",
+    }
+    assert not (names & retired), f"retired CD-ROM controls remain: {names & retired}"
+    assert "realsky" not in form.casefold()
+
+
+def test_download_dialog_has_no_plate_picker() -> None:
+    form = (ROOT / "skychart/pu_getdss.lfm").read_text()
+    assert "TCatoHTMLView" in form, "online error/status view must remain"
+    assert "TDownloadDialog" in form, "online HTTP downloader must remain"
+    assert "TListBox" not in form, "retired plate selection must be removed"
