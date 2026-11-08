@@ -802,6 +802,9 @@ def test_build_stage_with_vm_backend_records_boundary(
     assert data["toolchain"]["developer_tools_kind"] == "command_line_tools"
     assert data["candidate"]["version_plists"] == ["skychart.app/Contents/Info.plist"]
     assert Path(data["candidate_dir"]).is_relative_to(tmp_path / "sign")
+    import os
+
+    assert not os.access(data["candidate_dir"], os.W_OK)  # sealed after the manifest
 
 
 def test_stage_without_backend_fails_fast(tmp_path: Path, repo_root: Path) -> None:

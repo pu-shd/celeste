@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -64,7 +63,7 @@ class Context:
 
 def _fresh_dir(path: Path) -> Path:
     if path.exists():
-        shutil.rmtree(path)
+        build.remove_tree(path)
     path.mkdir(parents=True)
     return path
 
@@ -292,6 +291,7 @@ def _finish_build(
     entries = inventory.scan(cand)
     manifest = work / "candidate-manifest.json"
     inventory.write_manifest(cand, entries, manifest, {"kind": "candidate"})
+    build.seal_tree(cand)
     data = {
         "toolchain": tc.as_dict(),
         "lazarus_commit": tc_lock.lazarus_commit,
@@ -423,6 +423,8 @@ def sign_stage(ctx: Context) -> dict[str, Any]:
         _check_tree(st.output("built", "manifest"), cand)
         signed = _fresh_dir(ctx.work() / "signed") / build.DIST_DIR_NAME
         ctx.runner.run(["/usr/bin/ditto", str(cand), str(signed)])
+        if signed.exists():
+            build.unseal_tree(signed)  # the candidate is sealed; signing writes signatures
         entries = inventory.scan(signed)
         order = sign.sign_tree(ctx.runner, signed, entries, scfg.identity, entitlements)
         checks = sign.verify_tree(ctx.runner, signed, order, scfg.team_id)

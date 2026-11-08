@@ -365,3 +365,37 @@ def test_boundary_same_user_and_no_sudo() -> None:
     assert nosudo["sudo_to_build_user"] == "fail"
     with pytest.raises(CartesError):
         boundary.require_pass([])
+
+
+def test_sealed_candidate_cannot_gain_files(tmp_path: Path) -> None:
+    import os
+
+    tree = tmp_path / "Cartes du Ciel"
+    (tree / "skychart.app").mkdir(parents=True)
+    (tree / "lib.dylib").write_bytes(b"x")
+    build.seal_tree(tree)
+    for d in (tree, tree / "skychart.app"):
+        assert not os.access(d, os.W_OK)
+    with pytest.raises(PermissionError):
+        (tree / ".DS_Store").write_bytes(b"finder")
+    copy = tmp_path / "copy"
+    import shutil
+
+    shutil.copytree(tree, copy)
+    build.unseal_tree(copy)
+    (copy / "signature").write_bytes(b"ok")
+    # sealed trees can still be replaced by the tooling
+    build.remove_tree(tree)
+    assert not tree.exists()
+
+
+def test_transfer_replaces_a_sealed_candidate(tmp_path: Path) -> None:
+    staged = tmp_path / "stage"
+    staged.mkdir()
+    (staged / "a").write_bytes(b"1")
+    dest = tmp_path / "sign" / "Cartes du Ciel"
+    build.transfer_candidate(staged, dest)
+    build.seal_tree(dest)
+    (staged / "a").write_bytes(b"2")
+    build.transfer_candidate(staged, dest)
+    assert (dest / "a").read_bytes() == b"2"

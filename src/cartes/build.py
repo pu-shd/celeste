@@ -216,10 +216,38 @@ def build_skychart(
     return paths.prefix
 
 
+def seal_tree(root: Path) -> None:
+    """Remove write permission everywhere, so nothing (Finder's .DS_Store included) can
+    change the candidate after its manifest is recorded without the tooling noticing."""
+    for path in [root, *root.rglob("*")]:
+        if not path.is_symlink():
+            path.chmod(path.stat().st_mode & ~0o222)
+
+
+def unseal_tree(root: Path) -> None:
+    """Give the owner write access again (for a working copy that will be signed)."""
+    for path in [root, *root.rglob("*")]:
+        if not path.is_symlink():
+            path.chmod(path.stat().st_mode | 0o200)
+
+
+def remove_tree(root: Path) -> None:
+    """shutil.rmtree that also removes sealed trees."""
+    if not root.exists() and not root.is_symlink():
+        return
+    if root.is_dir() and not root.is_symlink():
+        for path in [root, *root.rglob("*")]:
+            if path.is_dir() and not path.is_symlink():
+                path.chmod(path.stat().st_mode | 0o700)
+        shutil.rmtree(root)
+    else:
+        root.unlink()
+
+
 def transfer_candidate(staged: Path, dest: Path) -> Path:
     """Copy the staged distribution into the operator-owned signing workspace."""
     if dest.exists():
-        shutil.rmtree(dest)
+        remove_tree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(staged, dest, symlinks=True)
     for path in [dest, *dest.rglob("*")]:
