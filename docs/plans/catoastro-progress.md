@@ -20,9 +20,9 @@ stays out of scope.
 | --- | --- | --- | --- |
 | [#2](https://github.com/pu-shd/cartes/issues/2) | T0.1 | Done | [Owner decisions](catoastro-decisions.md); private empty fork confirmed; baseline: 201 tests, zero skips, all local checks pass. Name clearance deferred by owner. |
 | [#3](https://github.com/pu-shd/cartes/issues/3) | T0.2 | Done | [Fork PR #1](https://github.com/pu-shd/catoastro/pull/1) merged; main `4cbe8f559a9e2c12e82b40fa0892ee029be05c7c`; c4 VM build/native automated and full c2/c4 parity pass. [Provenance](../provenance/upstream-import.md). |
-| [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Acceptance passed; integration pending | [PR #54](https://github.com/pu-shd/cartes/pull/54); 227 local tests pass, private source verification CI passes, fork-main c4 build/native automated pass. |
-| [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | In progress | Tests first for structural map checks and VM export; local suite passes. VM validation follows the pin merge. |
-| [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Done | [PR #54](https://github.com/pu-shd/cartes/pull/54) merged; c4 VM/native/parity and 227 local tests passed; private-source CI green. |
+| [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Acceptance passed; integration pending | [PR #55](https://github.com/pu-shd/cartes/pull/55); c5 VM/native passed; four arm64 maps parsed without errors; gate fails on all expected forbidden components. [Evidence](../provenance/linkmap-gate.md). |
+| [#6](https://github.com/pu-shd/cartes/issues/6) | T0.5 | In progress | Baseline REUSE report recorded; SPDX/license metadata and immutable known-exception policy tests underway in fork worktree. |
 | [#7](https://github.com/pu-shd/cartes/issues/7) | T0.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | T0.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | T1.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -115,3 +115,11 @@ will be sent.
 - All 227 local tests pass, zero skips; lint, format, types and schemas pass.
 - Native manual questions were not run; no signing, notarization, verification,
   publication or third-party contact occurred.
+
+## Link-map baseline 4.3-5054-c5
+
+Build and automated native test pass. Four exported arm64 maps parse with zero
+errors. The standalone gate exits 1 on all expected encumbered components,
+including confirmed linked MySQL units. See [link-map evidence](../provenance/linkmap-gate.md).
+T0.5 must distinguish documented immutable exceptions from clean licensing;
+a metadata lint result with known exceptions is never release approval.
