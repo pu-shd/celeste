@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 catoastro contributors
 program dss_vectors;
 {$mode objfpc}{$H+}
-uses cthreads, Interfaces, Forms, Classes, SysUtils, Math, gzio,
+uses cthreads, Interfaces, Forms, Classes, SysUtils, Math, gzio, blcksock,
   fixture_http, u_constant, pu_getdss;
 var Checks: Integer = 0;
 procedure Require(OK: Boolean; const LabelText: string);
@@ -50,6 +50,8 @@ begin
   Config := TConf_Main.Create;
   Form := Tf_getdss.Create(nil);
   try
+    Require(SSLImplementation <> TSSLNone, 'download transport registered before GUI calls');
+    Form.DownloadDialog1.Timeout := 10000;
     Form.cmain := Config;
     Config.ConfirmDownload := False;
     Config.HttpProxy := False;
