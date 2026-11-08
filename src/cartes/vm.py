@@ -56,6 +56,8 @@ GUEST_HOME = Path("/Users") / GUEST_USER
 GUEST_INBOX = GUEST_HOME / "inbox"
 GUEST_PROVISION = GUEST_HOME / "cartes-provision"
 GOLDEN_PREFIX = "cartes-golden-"
+CLEAN_PREFIX = "cartes-clean-"
+CLEAN_REVISION = 1
 BUILD_PREFIX = "cartes-build-"
 PROVISION_PREFIX = "cartes-provision-"
 SHARED_FOLDERS = "/Volumes/My Shared Files"
@@ -764,22 +766,77 @@ def ensure_golden(
     force: bool = False,
     keep_failed: bool = False,
 ) -> Golden:
-    """Return the golden image for the current inputs, creating it if needed."""
+    """Return the golden build image for the current inputs, creating it if needed."""
     name = golden_name(spec, tc_lock, repo_root)
     existing = find_golden(host, name)
     if existing and not force:
         return existing
+    runner, paths = host.runner, host.paths
+    brew_pkg = ensure_homebrew_pkg(runner, spec, paths)
+    laz_snapshot = ensure_lazarus_snapshot(runner, tc_lock, paths)
+    fpc_snapshot = ensure_fpc_snapshot(runner, tc_lock, paths) if tc_lock.fpc_source() else None
+
+    def work(guest: Guest, log_path: Path) -> tuple[dict[str, str], str]:
+        tc, lazdir = _provision(
+            runner, guest, repo_root, tc_lock, brew_pkg, laz_snapshot, fpc_snapshot, log_path
+        )
+        return tc.as_dict(), str(lazdir)
+
+    tmp = PROVISION_PREFIX + name.removeprefix(GOLDEN_PREFIX)
+    return _provision_image(host, spec, name, tmp, work, keep_failed=keep_failed)
+
+
+def clean_name(spec: VMSpec, repo_root: Path) -> str:
+    """The clean test image depends only on macOS and the provisioning script."""
+    material = {
+        "ipsw": [spec.ipsw_url, spec.ipsw_sha1],
+        "disk_gb": spec.disk_gb,
+        "script": hashlib.sha256((repo_root / "vm" / "provision.sh").read_bytes()).hexdigest(),
+        "revision": CLEAN_REVISION,
+    }
+    key = hashlib.sha256(json.dumps(material, sort_keys=True).encode()).hexdigest()[:16]
+    return CLEAN_PREFIX + key
+
+
+def ensure_clean(
+    host: VMHost, spec: VMSpec, repo_root: Path, *, force: bool = False, keep_failed: bool = False
+) -> Golden:
+    """A macOS image with only the test account and SSH: no developer tools, like a
+    customer's Mac. Used for the final (quarantined, notarized) test."""
+    name = clean_name(spec, repo_root)
+    existing = find_golden(host, name)
+    if existing and not force:
+        return existing
+    runner = host.runner
+
+    def work(guest: Guest, log_path: Path) -> tuple[dict[str, str], str]:
+        runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_PROVISION)]))
+        script = GUEST_PROVISION / "provision.sh"
+        guest.put(runner, repo_root / "vm" / "provision.sh", script)
+        _finish(runner, guest, script, log_path)
+        return {}, ""
+
+    tmp = PROVISION_PREFIX + "clean-" + name.removeprefix(CLEAN_PREFIX)
+    return _provision_image(host, spec, name, tmp, work, keep_failed=keep_failed)
+
+
+def _provision_image(
+    host: VMHost,
+    spec: VMSpec,
+    name: str,
+    tmp: str,
+    work: Callable[[Guest, Path], tuple[dict[str, str], str]],
+    *,
+    keep_failed: bool,
+) -> Golden:
+    """Create a VM from the IPSW, provision its account, run work(), seal, verify."""
     vms = host.tart.vms()
     if name in vms:
         host.tart.delete(name)  # incomplete (no metadata) or forced
-    tmp = PROVISION_PREFIX + name.removeprefix(GOLDEN_PREFIX)
     if tmp in vms:
         host.tart.delete(tmp)
     runner, paths = host.runner, host.paths
     ipsw = ensure_ipsw(spec, paths)
-    brew_pkg = ensure_homebrew_pkg(runner, spec, paths)
-    laz_snapshot = ensure_lazarus_snapshot(runner, tc_lock, paths)
-    fpc_snapshot = ensure_fpc_snapshot(runner, tc_lock, paths) if tc_lock.fpc_source() else None
     ensure_ssh_material(runner, paths)
     forget_host_key(runner, paths, name)
     password = paths.password.read_text().strip()
@@ -800,10 +857,8 @@ def ensure_golden(
             _bootstrap(runner, pw_guest, paths)
             guest = pw_guest.with_key()
             wait_for_ssh(runner, guest, host.clock, 120)
-            tc, lazdir = _provision(
-                runner, guest, repo_root, tc_lock, brew_pkg, laz_snapshot, fpc_snapshot, log_path
-            )
-        golden = Golden(name, tc.as_dict(), str(lazdir), time.strftime("%Y-%m-%dT%H:%M:%SZ"))
+            toolchain, lazdir = work(guest, log_path)
+        golden = Golden(name, toolchain, lazdir, time.strftime("%Y-%m-%dT%H:%M:%SZ"))
         host.tart.rename(tmp, name)
     except BaseException:
         if not keep_failed and tmp in host.tart.vms():
@@ -899,13 +954,17 @@ def _provision(
     check_supported(tc, tc_lock)
     lazdir = GUEST_HOME / "toolchain" / f"lazarus-{tc_lock.lazarus_commit}"
     build_lazarus(runner, guest, lazdir, tc_lock, guest_laz, tc, log_path)
+    _finish(runner, guest, script, log_path)
+    return tc, lazdir
+
+
+def _finish(runner: Runner, guest: Guest, script: Path, log_path: Path) -> None:
     # The guest shuts down at the end of "finish", so SSH may report a dropped connection.
     res = runner.run(
         guest.command(["/bin/bash", str(script), "finish"]), stdout_path=log_path, check=False
     )
     if res.returncode not in (0, 255):
         raise CommandError(res.args, res.returncode, f"see log {log_path}")
-    return tc, lazdir
 
 
 # --------------------------------------------------------------------------- build
@@ -1028,6 +1087,8 @@ DIAGNOSTIC_REPORTS = GUEST_HOME / "Library" / "Logs" / "DiagnosticReports"
 CRASH_PREFIXES = ("skychart", "varobs", "xplanet", "catgen")
 LAUNCH_SCRIPT = (
     '/usr/bin/open -n "$1" || exit 2; i=0; '
+    'while ! /usr/bin/pgrep -x "$2" >/dev/null; do /bin/sleep 2; i=$((i + 2)); '
+    '[ "$i" -lt "$4" ] || { echo "did not start within $4s"; exit 1; }; done; i=0; '
     'while [ "$i" -lt "$3" ]; do /bin/sleep 2; i=$((i + 2)); '
     '/usr/bin/pgrep -x "$2" >/dev/null || { echo exited; exit 1; }; done; '
     'echo "running $(/usr/bin/pgrep -nx "$2")"'
@@ -1045,13 +1106,31 @@ def _tar_tree(tree: Path, dest: Path, arcname: str) -> None:
 
 
 def _launch(
-    runner: Runner, guest: Guest, app: Path, process: str, seconds: int = 20
+    runner: Runner,
+    guest: Guest,
+    app: Path,
+    process: str,
+    seconds: int = 20,
+    start_within: int = 30,
 ) -> tuple[Check, str | None]:
-    """Open the app in the guest's GUI session and require it to stay alive."""
+    """Open the app in the guest's GUI session; it must start within start_within seconds
+    (first launch of a quarantined app waits for the user's confirmation) and then stay
+    alive for `seconds`."""
     res = runner.run(
-        guest.command(["/bin/sh", "-c", LAUNCH_SCRIPT, "sh", str(app), process, str(seconds)]),
+        guest.command(
+            [
+                "/bin/sh",
+                "-c",
+                LAUNCH_SCRIPT,
+                "sh",
+                str(app),
+                process,
+                str(seconds),
+                str(start_within),
+            ]
+        ),
         check=False,
-        timeout=seconds + 120,
+        timeout=seconds + start_within + 120,
     )
     out = res.stdout.strip()
     match = re.fullmatch(r"running ([0-9]+)", out)
@@ -1090,6 +1169,55 @@ def _crash_check(runner: Runner, guest: Guest, marker: Path) -> Check:
     return Check("no_crash_report", "fail" if crashes else "pass", ", ".join(crashes) or "none")
 
 
+def _manual_checks(ask: Callable[[str], str]) -> list[Check]:
+    checks = []
+    for name, question in MANUAL_PROMPTS.items():
+        answer = ""
+        while answer not in ("y", "n"):
+            answer = ask(f"{question} [y/n] ").strip().lower()
+        note = ask("  notes (optional): ").strip()
+        checks.append(Check(name, "pass" if answer == "y" else "fail", note))
+    return checks
+
+
+def _report(
+    kind: str, subject: str, macos: str, hardware: str, toolchain: bool, checks: list[Check]
+) -> dict[str, Any]:
+    return {
+        "schema_version": 1,
+        "kind": kind,
+        "subject_sha256": subject,
+        "architecture": "arm64",
+        "macos": macos.strip(),
+        "hardware_arch": hardware.strip(),
+        "operator_toolchain_present": toolchain,
+        "checks": [
+            {
+                "name": c.name,
+                "kind": "manual" if c.name in MANUAL_PROMPTS else "automated",
+                "result": c.result,
+                "detail": c.detail,
+            }
+            for c in checks
+        ],
+    }
+
+
+def _require_boundary(runner: Runner, guest: Guest, argv: Sequence[str]) -> None:
+    failed = [c for c in guest_checks(runner, guest, argv) if c.result != "pass"]
+    if failed:
+        raise CartesError(
+            "test VM boundary not established: "
+            + "; ".join(f"{c.name}: {c.detail}" for c in failed)
+        )
+
+
+def _environment(runner: Runner, guest: Guest) -> tuple[str, str]:
+    macos = runner.run(guest.command(["/usr/bin/sw_vers", "-productVersion"])).stdout
+    hardware = runner.run(guest.command(["/usr/bin/uname", "-m"])).stdout
+    return macos, hardware
+
+
 def candidate_test(
     host: VMHost,
     golden: Golden,
@@ -1112,13 +1240,7 @@ def candidate_test(
         _tar_tree(candidate, tar, DIST_DIR_NAME)
         digest = sha256_file(tar)
         with build_clone(host, golden, version, graphics=True) as (guest, argv):
-            boundary = guest_checks(runner, guest, argv)
-            failed = [c for c in boundary if c.result != "pass"]
-            if failed:
-                raise CartesError(
-                    "test VM boundary not established: "
-                    + "; ".join(f"{c.name}: {c.detail}" for c in failed)
-                )
+            _require_boundary(runner, guest, argv)
             guest_tar = GUEST_TEST / "candidate.tar"
             runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_TEST)]))
             guest.put(runner, tar, guest_tar)
@@ -1141,35 +1263,121 @@ def candidate_test(
                     f"Cartes du Ciel is running in the VM window ({guest.name}). "
                     "Use it there to answer each question."
                 )
-                for name, question in MANUAL_PROMPTS.items():
-                    answer = ""
-                    while answer not in ("y", "n"):
-                        answer = ask(f"{question} [y/n] ").strip().lower()
-                    note = ask("  notes (optional): ").strip()
-                    checks.append(Check(name, "pass" if answer == "y" else "fail", note))
+                checks += _manual_checks(ask)
             for process in ("skychart", "varobs", "xplanet"):
                 runner.run(guest.command(["/usr/bin/pkill", "-x", process]), check=False)
             checks.append(_crash_check(runner, guest, marker))
-            macos = runner.run(guest.command(["/usr/bin/sw_vers", "-productVersion"])).stdout
-            hardware = runner.run(guest.command(["/usr/bin/uname", "-m"])).stdout
-    return {
-        "schema_version": 1,
-        "kind": "candidate",
-        "subject_sha256": subject_sha256,
-        "architecture": "arm64",
-        "macos": macos.strip(),
-        "hardware_arch": hardware.strip(),
-        "operator_toolchain_present": True,  # the build image has the developer tools
-        "checks": [
-            {
-                "name": c.name,
-                "kind": "manual" if c.name in MANUAL_PROMPTS else "automated",
-                "result": c.result,
-                "detail": c.detail,
-            }
-            for c in checks
-        ],
-    }
+            macos, hardware = _environment(runner, guest)
+    # The build image has the developer tools; that is allowed for the candidate test.
+    return _report("candidate", subject_sha256, macos, hardware, True, checks)
+
+
+QUARANTINE = "com.apple.quarantine"
+GUEST_DOWNLOADS = GUEST_HOME / "Downloads"
+GUEST_MOUNT = GUEST_HOME / "dmg"
+INSTALL_DIR = Path("/Applications")
+TOOLCHAIN_PROBE = (
+    ": developer-tools-probe; "
+    "/bin/test -e /Library/Developer/CommandLineTools/usr/bin/clang && exit 0; "
+    "command -v fpc || command -v lazbuild || command -v brew"
+)
+
+
+def _quarantine(runner: Runner, guest: Guest, path: Path) -> tuple[bool, str]:
+    res = runner.run(guest.command(["/usr/bin/xattr", "-p", QUARANTINE, str(path)]), check=False)
+    value = res.stdout.strip()
+    return res.returncode == 0 and bool(value), value
+
+
+def final_test(
+    host: VMHost,
+    clean: Golden,
+    version: str,
+    dmg: Path,
+    subject_sha256: str,
+    ask: Callable[[str], str] | None,
+    *,
+    notify: Callable[[str], None] = print,
+) -> dict[str, Any]:
+    """Final test as a customer would meet the release, in a clone of the clean image:
+    the notarized DMG is quarantined like a browser download, Gatekeeper must accept it
+    and the installed app, the app is installed from the mounted image to /Applications
+    and launched (first launch may ask for confirmation in the VM window), then the
+    manual questions. The report records whether developer tools are present."""
+    runner = host.runner
+    with build_clone(host, clean, version, graphics=True) as (guest, argv):
+        _require_boundary(runner, guest, argv)
+        gdmg = GUEST_DOWNLOADS / dmg.name
+        runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_DOWNLOADS), str(GUEST_MOUNT)]))
+        guest.put(runner, dmg, gdmg)
+        if sha256(runner, guest, gdmg) != subject_sha256:
+            raise IntegrityError("DMG changed in transfer to the test VM")
+        stamp = f"0083;{int(time.time()):08x};Safari;"
+        runner.run(guest.command(["/usr/bin/xattr", "-w", QUARANTINE, stamp, str(gdmg)]))
+        ok, value = _quarantine(runner, guest, gdmg)
+        checks = [Check("quarantine.present", "pass" if ok else "fail", value or "missing")]
+        res = runner.run(guest.command([*gatekeeper.spctl_args("open"), str(gdmg)]), check=False)
+        checks.append(
+            gatekeeper.interpret("gatekeeper.assess_dmg", res.returncode, res.stdout + res.stderr)
+        )
+        runner.run(
+            guest.command(
+                [
+                    "/usr/bin/hdiutil",
+                    "attach",
+                    "-nobrowse",
+                    "-readonly",
+                    "-noautoopen",
+                    "-mountpoint",
+                    str(GUEST_MOUNT),
+                    str(gdmg),
+                ]
+            )
+        )
+        runner.run(
+            guest.command(["/bin/cp", "-R", str(GUEST_MOUNT / DIST_DIR_NAME), str(INSTALL_DIR)])
+        )
+        runner.run(guest.command(["/usr/bin/hdiutil", "detach", str(GUEST_MOUNT)]), check=False)
+        installed = INSTALL_DIR / DIST_DIR_NAME
+        app = installed / "skychart.app"
+        inherited, _ = _quarantine(runner, guest, app)
+        if not inherited:
+            # Finder propagates quarantine from a quarantined image; cp may not.
+            runner.run(guest.command(["/usr/bin/xattr", "-w", QUARANTINE, stamp, str(app)]))
+        checks[0] = Check(
+            "quarantine.present",
+            checks[0].result,
+            f"{checks[0].detail}; installed app "
+            + ("inherited it" if inherited else "quarantined as Finder would"),
+        )
+        res = runner.run(guest.command([*gatekeeper.spctl_args("execute"), str(app)]), check=False)
+        checks.append(
+            gatekeeper.interpret("gatekeeper.assess_app", res.returncode, res.stdout + res.stderr)
+        )
+        marker = GUEST_DOWNLOADS / ".started"
+        runner.run(guest.command(["/usr/bin/touch", str(marker)]))
+        if ask is not None:
+            notify(
+                f"Opening Cartes du Ciel in the VM window ({guest.name}). If macOS asks "
+                "whether to open an app downloaded from the internet, click Open there."
+            )
+        launch, pid = _launch(
+            runner, guest, app, "skychart", start_within=180 if ask is not None else 30
+        )
+        if pid is not None:
+            libs = _bundle_libraries(runner, guest, pid, installed)
+            loaded = ", ".join(libs) or "none of its own libraries yet"
+            launch = Check(launch.name, launch.result, f"{launch.detail}; loaded: {loaded}")
+        checks.append(launch)
+        if ask is not None:
+            notify("Use Cartes du Ciel in the VM window to answer each question.")
+            checks += _manual_checks(ask)
+        for process in ("skychart", "varobs", "xplanet"):
+            runner.run(guest.command(["/usr/bin/pkill", "-x", process]), check=False)
+        checks.append(_crash_check(runner, guest, marker))
+        probe = runner.run(guest.command(["/bin/sh", "-c", TOOLCHAIN_PROBE]), check=False)
+        macos, hardware = _environment(runner, guest)
+    return _report("final", subject_sha256, macos, hardware, probe.returncode == 0, checks)
 
 
 # --------------------------------------------------------------------------- maintenance
@@ -1177,25 +1385,34 @@ def candidate_test(
 
 def status(host: VMHost, spec: VMSpec, tc_lock: ToolchainArch, repo_root: Path) -> dict[str, Any]:
     name = golden_name(spec, tc_lock, repo_root)
+    clean_image = clean_name(spec, repo_root)
     vms = host.tart.vms()
     return {
         "tart": str(host.tart.binary),
         "golden": name,
         "golden_ready": find_golden(host, name) is not None,
+        "clean": clean_image,
+        "clean_ready": find_golden(host, clean_image) is not None,
         "vms": {
             n: {"running": bool(v.get("Running")), "state": v.get("State")} for n, v in vms.items()
         },
     }
 
 
-def clean(host: VMHost, current_golden: str, *, goldens: bool) -> list[str]:
-    """Delete leftover build/provisioning clones (and old golden images if asked)."""
+def clean(
+    host: VMHost, current_golden: str, *, goldens: bool, current_clean: str | None = None
+) -> list[str]:
+    """Delete leftover build/provisioning clones (and outdated images if asked)."""
     removed = []
     for name, info in host.tart.vms().items():
         if info.get("Running"):
             continue
         stale = name.startswith((BUILD_PREFIX, PROVISION_PREFIX))
-        old_golden = goldens and name.startswith(GOLDEN_PREFIX) and name != current_golden
+        old_golden = (
+            goldens
+            and name.startswith((GOLDEN_PREFIX, CLEAN_PREFIX))
+            and name not in (current_golden, current_clean)
+        )
         if stale or old_golden:
             host.tart.delete(name)
             host.paths.golden_meta(name).unlink(missing_ok=True)

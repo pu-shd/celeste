@@ -138,7 +138,8 @@ def cmd_stage(args: argparse.Namespace) -> Any:
         case "notarize":
             return stages.notarize_stage(ctx, dry_run=args.dry_run)
         case "verify":
-            return stages.verify_stage(ctx, _required_report(args))
+            report = _required_report(args) if args.report else None
+            return stages.verify_stage(ctx, report, ask=None if args.automated_only else input)
         case "publish":
             return stages.publish_stage(ctx, dry_run=args.dry_run)
         case "status":
@@ -150,7 +151,9 @@ def cmd_vm(args: argparse.Namespace) -> Any:
     ctx = stages.Context(args.repo_root, SubprocessRunner(), os.environ, "")
     match args.vm_command:
         case "vm-provision":
-            return stages.vm_provision(ctx, force=args.force, keep_failed=args.keep_failed)
+            return stages.vm_provision(
+                ctx, force=args.force, keep_failed=args.keep_failed, clean=args.clean
+            )
         case "vm-status":
             return stages.vm_status(ctx)
         case "vm-clean":
@@ -242,7 +245,7 @@ def parser() -> argparse.ArgumentParser:
             )
         if stage in ("test", "verify"):
             sp.add_argument("--report", help="native test report from scripts/run.sh")
-        if stage == "test":
+        if stage in ("test", "verify"):
             sp.add_argument(
                 "--automated-only",
                 action="store_true",
@@ -261,6 +264,9 @@ def parser() -> argparse.ArgumentParser:
     vp.add_argument("--force", action="store_true", help="re-create it even if it exists")
     vp.add_argument(
         "--keep-failed", action="store_true", help="keep a failed provisioning VM for inspection"
+    )
+    vp.add_argument(
+        "--clean", action="store_true", help="the clean test image (no developer tools) instead"
     )
     vp.set_defaults(func=cmd_vm, vm_command="vm-provision")
     sub.add_parser("vm-status", help="show Tart, golden image, and VMs").set_defaults(

@@ -25,8 +25,7 @@ for that exact commit. `prepare` enforces all of this and records the commit.
 V=4.3-5054-c1
 ./scripts/release.sh prepare  --version $V
 ./scripts/release.sh build    --version $V
-# candidate test away from operator credentials (docs/build.md), then:
-./scripts/release.sh test     --version $V --report /Users/Shared/candidate-report.json
+./scripts/test.sh --native   --version $V     # VM window; answer the questions (docs/build.md)
 ./scripts/release.sh sign     --version $V
 ./scripts/release.sh notarize --version $V --dry-run
 ./scripts/release.sh notarize --version $V
@@ -34,8 +33,34 @@ V=4.3-5054-c1
 
 ### Final native test (clean Mac, quarantine intact)
 
-The final test runs on a Mac without Xcode, Command Line Tools, FPC or Lazarus (a clean
-macOS VM is fine). Transfer the DMG so it receives a quarantine attribute (download it via
+With the VM backend this is automatic. Run in your own Terminal (it asks questions):
+
+```zsh
+./scripts/verify.sh --version $V
+```
+
+It first checks the stapled tickets, Gatekeeper, and the DMG contents on this Mac (reading
+only), then boots a clone of the **clean test image** (`cartes-clean-<key>`: the same macOS
+IPSW with only the test account and SSH; no Command Line Tools, Homebrew, FPC or Lazarus;
+created automatically the first time, or with `./scripts/vm.sh provision --clean`) with a
+window, and:
+
+1. copies the DMG to `~/Downloads` in the guest (hash-checked) and gives it the quarantine
+   attribute a browser download gets; `quarantine.present` must pass;
+2. requires Gatekeeper to accept the DMG (`gatekeeper.assess_dmg`), mounts it read-only,
+   copies “Cartes du Ciel” to `/Applications` (quarantine kept, as Finder would), and
+   requires Gatekeeper to accept the installed app (`gatekeeper.assess_app`);
+3. opens `skychart.app`. On first launch macOS may ask whether to open an app downloaded
+   from the internet: click **Open** in the VM window (the launch waits up to 3 minutes);
+4. records which bundle libraries the hardened, notarized app loaded, asks the manual
+   questions, collects crash reports, records whether any developer tools are present
+   (the import refuses a final report from a machine with them), and assembles the
+   release assets.
+
+`--automated-only` runs everything except the questions; the stage then does not complete.
+
+Without the VM backend, use a Mac without Xcode, Command Line Tools, FPC or Lazarus (a
+clean macOS VM is fine). Transfer the DMG so it receives a quarantine attribute (download it via
 a browser, or AirDrop), then:
 
 ```zsh

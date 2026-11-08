@@ -310,12 +310,17 @@ def _finish_build(
 # --------------------------------------------------------------------------- vm maintenance
 
 
-def vm_provision(ctx: Context, *, force: bool, keep_failed: bool) -> dict[str, Any]:
+def vm_provision(
+    ctx: Context, *, force: bool, keep_failed: bool, clean: bool = False
+) -> dict[str, Any]:
     host, spec, tc_lock = _vm_host(ctx)
-    golden = vm.ensure_golden(
-        host, spec, tc_lock, ctx.repo_root, force=force, keep_failed=keep_failed
-    )
-    return golden.as_dict()
+    if clean:
+        image = vm.ensure_clean(host, spec, ctx.repo_root, force=force, keep_failed=keep_failed)
+    else:
+        image = vm.ensure_golden(
+            host, spec, tc_lock, ctx.repo_root, force=force, keep_failed=keep_failed
+        )
+    return image.as_dict()
 
 
 def vm_status(ctx: Context) -> dict[str, Any]:
@@ -326,7 +331,12 @@ def vm_status(ctx: Context) -> dict[str, Any]:
 def vm_clean(ctx: Context, *, goldens: bool) -> dict[str, Any]:
     host, spec, tc_lock = _vm_host(ctx)
     current = vm.golden_name(spec, tc_lock, ctx.repo_root)
-    return {"removed": vm.clean(host, current, goldens=goldens), "kept_golden": current}
+    current_clean = vm.clean_name(spec, ctx.repo_root)
+    return {
+        "removed": vm.clean(host, current, goldens=goldens, current_clean=current_clean),
+        "kept_golden": current,
+        "kept_clean": current_clean,
+    }
 
 
 def _check_tree(manifest: Path, tree: Path) -> list[inventory.Entry]:
@@ -515,7 +525,17 @@ def _resumable(st: ReleaseState) -> bool:
 # --------------------------------------------------------------------------- verify
 
 
-def verify_stage(ctx: Context, report: Path) -> dict[str, Any]:
+def verify_stage(
+    ctx: Context, report: Path | None, *, ask: Callable[[str], str] | None = input
+) -> dict[str, Any]:
+    """Host-side Gatekeeper/staple/content checks plus the final native report.
+
+    Without --report (vm backend) the final test runs in a clone of the clean test image
+    (no developer tools) with a visible window; ask=None runs only its automated part,
+    which never completes the stage.
+    """
+    if report is None and ctx.env.get("CARTES_BUILD_BACKEND") != "vm":
+        raise ConfigError("verify requires --report unless CARTES_BUILD_BACKEND=vm")
     scfg = config.sign(ctx.env)
     upstream = locks.load_upstream(ctx.repo_root)
     names = package.dist_names(ctx.version, ctx.arch)
@@ -540,6 +560,21 @@ def verify_stage(ctx: Context, report: Path) -> dict[str, Any]:
             raise IntegrityError(
                 "verification failed: " + "; ".join(f"{c.name}: {c.detail}" for c in failed)
             )
+        if report is None:
+            report = _vm_final_report(ctx, dmg, ask)
+            if ask is None:
+                doc = load_json(report)
+                return {
+                    "automated_only": True,
+                    "report": str(report),
+                    "checks": [c.as_dict() for c in checks],
+                    "native": [
+                        {"name": c["name"], "result": c["result"], "detail": c.get("detail", "")}
+                        for c in doc["checks"]
+                    ],
+                    "operator_toolchain_present": doc["operator_toolchain_present"],
+                    "note": "manual checks not run; the verified stage is not complete",
+                }
         final = nativetest.import_report(
             report, ctx.repo_root, kind="final", subject_sha256=sha256_file(dmg), arch=ctx.arch
         )
@@ -562,7 +597,8 @@ def verify_stage(ctx: Context, report: Path) -> dict[str, Any]:
         dmg_copy = package.copy_into(dmg, dist)
         sums = package.checksums([dmg_copy, source, notices], dist / names["sums"])
         kept = ctx.work() / "reports" / "native-final.json"
-        package.copy_into(report, kept.parent).replace(kept)
+        if report.resolve() != kept.resolve():
+            package.copy_into(report, kept.parent).replace(kept)
         outputs = {
             "dmg": dmg_copy,
             "source": source,
@@ -573,6 +609,17 @@ def verify_stage(ctx: Context, report: Path) -> dict[str, Any]:
         data = {"checks": [c.as_dict() for c in checks], "native_final": final}
         st.complete("verified", outputs, data)
         return data
+
+
+def _vm_final_report(ctx: Context, dmg: Path, ask: Callable[[str], str] | None) -> Path:
+    host, spec, _ = _vm_host(ctx)
+    clean = vm.ensure_clean(host, spec, ctx.repo_root)
+    doc = vm.final_test(host, clean, ctx.version, dmg, sha256_file(dmg), ask)
+    validate("native-test", doc, ctx.repo_root, label="VM final report")
+    out = ctx.work() / "reports" / "native-final.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(out, doc)
+    return out
 
 
 # --------------------------------------------------------------------------- publish

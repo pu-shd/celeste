@@ -165,6 +165,13 @@ class World:
             ),
             "DiagnosticReports": (0, "", ""),
             "/usr/bin/uname -m": (0, "arm64\n", ""),
+            "/usr/bin/xattr -p com.apple.quarantine": (0, "0083;6750a1b2;Safari;\n", ""),
+            "/usr/sbin/spctl": (
+                0,
+                "",
+                "x: accepted\nsource=Notarized Developer ID\norigin=Developer ID Application: M\n",
+            ),
+            "developer-tools-probe": (1, "", ""),
         }
         for needle, result in table.items():
             if needle in joined:
@@ -1092,3 +1099,128 @@ def test_test_stage_runs_vm_candidate_test(
     env.pop("CARTES_BUILD_BACKEND")
     with pytest.raises(ConfigError, match="--report"):
         stages.test_stage(stages.Context(repo_root, w.runner(), env, "4.3-5054-c1"), None)
+
+
+def test_clean_image_has_no_toolchain(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+) -> None:
+    world, host, _, _ = _provision_setup(tmp_path, monkeypatch, repo_root)
+    clean = vm.ensure_clean(host, _spec(), repo_root)
+    assert clean.name.startswith(vm.CLEAN_PREFIX) and list(world.vms) == [clean.name]
+    joined = [" ".join(c) for c in world.remote]
+    assert not any("provision.sh toolchain" in j or "provision.sh fpc" in j for j in joined)
+    assert any(j.endswith("provision.sh finish") for j in joined)
+    assert any(c[0] == "clone" and c[1] == clean.name for c in world.tart_calls)  # sealed check
+    assert host.paths.golden_meta(clean.name).is_file()
+    world.tart_calls.clear()
+    assert vm.ensure_clean(host, _spec(), repo_root) == clean
+    assert not any(c[0] == "create" for c in world.tart_calls)
+    # independent of the toolchain lock: same IPSW and script -> same clean image
+    assert vm.clean_name(_spec(), repo_root) == clean.name
+
+
+def _vm_final_test(
+    tmp: Path, answers: str = "y", manual: bool = True, **world: Any
+) -> tuple[dict[str, Any], World, FakeLauncher, Path]:
+    w = World(tmp, vms={"cartes-clean-0123456789abcdef": {}}, **world)
+    host, _, launcher, _ = _host(w, tmp)
+    dmg = tmp / "cartes-du-ciel-4.3-5054-c1-macos-arm64.dmg"
+    dmg.write_bytes(b"dmg bytes")
+    clean = vm.Golden("cartes-clean-0123456789abcdef", {}, "", "2026-11-08T00:00:00Z")
+    report = vm.final_test(
+        host,
+        clean,
+        "4.3-5054-c1",
+        dmg,
+        hashlib.sha256(b"dmg bytes").hexdigest(),
+        (lambda q: "" if "notes" in q else answers) if manual else None,
+        notify=lambda _m: None,
+    )
+    return report, w, launcher, dmg
+
+
+def test_vm_final_test_produces_importable_report(tmp_path: Path, repo_root: Path) -> None:
+    from cartes import nativetest
+    from cartes.schemas import validate
+
+    report, w, launcher, dmg = _vm_final_test(tmp_path)
+    validate("native-test", report, repo_root, label="final")
+    assert report["kind"] == "final" and report["operator_toolchain_present"] is False
+    results = {c["name"]: c["result"] for c in report["checks"]}
+    for name in nativetest.REQUIRED_REPORT_CHECKS["final"]:
+        assert results[name] == "pass", name
+    path = tmp_path / "final.json"
+    path.write_text(json.dumps(report))
+    summary = nativetest.import_report(
+        path, repo_root, kind="final", subject_sha256=report["subject_sha256"], arch="arm64"
+    )
+    assert summary["failed"] == 0
+    joined = [" ".join(c) for c in w.remote]
+    # quarantined like a browser download, installed from the mounted image, launched
+    assert any(j.startswith("/usr/bin/xattr -w com.apple.quarantine 0083;") for j in joined)
+    assert any("/usr/bin/hdiutil attach" in j and "-readonly" in j for j in joined)
+    assert any(j.startswith("/bin/cp -R") and j.endswith(" /Applications") for j in joined)
+    assert any("/Applications/Cartes du Ciel/skychart.app" in r for r in w.raw)
+    assert "--no-graphics" not in launcher.started[0]
+    assert not any(n.startswith(vm.BUILD_PREFIX) for n in w.vms)
+    assert any(dst.endswith(f"/Downloads/{dmg.name}") for _, dst in w.puts)
+
+
+@pytest.mark.parametrize(
+    "overrides,failing",
+    [
+        (
+            {"/usr/sbin/spctl": (3, "", "x: rejected\nsource=Unnotarized Developer ID\n")},
+            "gatekeeper.assess_dmg",
+        ),
+        (
+            {"/usr/bin/xattr -p com.apple.quarantine": (1, "", "No such xattr")},
+            "quarantine.present",
+        ),
+        ({"/usr/bin/open -n": (1, "did not start within 180s\n", "")}, "launch.skychart"),
+    ],
+)
+def test_vm_final_test_failures(
+    tmp_path: Path, overrides: dict[str, tuple[int, str, str]], failing: str
+) -> None:
+    report, *_ = _vm_final_test(tmp_path, overrides=overrides)
+    assert {c["name"]: c["result"] for c in report["checks"]}[failing] == "fail"
+
+
+def test_vm_final_test_detects_developer_tools(tmp_path: Path, repo_root: Path) -> None:
+    from cartes import nativetest
+
+    report, *_ = _vm_final_test(
+        tmp_path, overrides={"developer-tools-probe": (0, "/usr/local/bin/fpc\n", "")}
+    )
+    assert report["operator_toolchain_present"] is True
+    path = tmp_path / "final.json"
+    path.write_text(json.dumps(report))
+    with pytest.raises(IntegrityError, match="without the development toolchain"):
+        nativetest.import_report(
+            path, repo_root, kind="final", subject_sha256=report["subject_sha256"], arch="arm64"
+        )
+
+
+def test_vm_final_test_rejects_changed_dmg(tmp_path: Path) -> None:
+    with pytest.raises(IntegrityError, match="DMG changed"):
+        _vm_final_test(
+            tmp_path,
+            file_hashes={
+                str(vm.GUEST_HOME / "Downloads/cartes-du-ciel-4.3-5054-c1-macos-arm64.dmg"): "0"
+                * 64
+            },
+        )
+
+
+def test_verify_without_report_needs_vm_backend(repo_root: Path, tmp_path: Path) -> None:
+    from cartes import stages
+
+    env = {
+        "CARTES_STATE_ROOT": str(tmp_path / "s"),
+        "CARTES_SIGN_ROOT": str(tmp_path / "w"),
+        "CARTES_SIGN_IDENTITY": "D" * 40,
+        "CARTES_TEAM_ID": "W7EJE9LZ23",
+    }
+    with pytest.raises(ConfigError, match="--report"):
+        stages.verify_stage(stages.Context(repo_root, FakeRunner(), env, "4.3-5054-c1"), None)
