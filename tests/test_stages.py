@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -15,8 +16,20 @@ def _ctx(repo: Path, tmp: Path, version: str = "4.3-5054-c1") -> stages.Context:
     return stages.Context(repo, FakeRunner(), env, version)
 
 
+def _set_toolchain_status(repo: Path, status: str) -> None:
+    lock = repo / "toolchain.lock.json"
+    doc = json.loads(lock.read_text())
+    doc["status"] = status
+    lock.write_text(json.dumps(doc))
+
+
 def test_release_requires_verified_toolchain(repo_copy: Path, tmp_path: Path) -> None:
+    _set_toolchain_status(repo_copy, "provisional")
     with pytest.raises(IntegrityError, match="provisional"):
+        stages.prepare(_ctx(repo_copy, tmp_path), provisional=False)
+    # once verified, a release build moves on to the CI gate (which needs its settings)
+    _set_toolchain_status(repo_copy, "verified")
+    with pytest.raises(ConfigError, match="CARTES_REQUIRED_CHECKS"):
         stages.prepare(_ctx(repo_copy, tmp_path), provisional=False)
 
 
