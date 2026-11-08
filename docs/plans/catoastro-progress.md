@@ -16,8 +16,8 @@ components; no license-clean or manual-tested release is claimed.
 Phase 1 is underway: T1.1's IPro memo and complete notice inventory are merged
 (PR #61). T1.2 is in source PR #5 and packaging PR #62. Original-parser vectors
 passed full fork CI before caller changes. The native renderer is undergoing
-VM/CI validation; c10 found Cocoa binding errors, now corrected for c11.
-These are active implementation fixes, not an owner or Keychain blocker.
+VM/CI validation. The c10/c11 compile errors (Cocoa binding names/types and
+one chart-to-detail font setting) are addressed in the active branch.
 
 ## Task status
 
@@ -31,7 +31,7 @@ These are active implementation fixes, not an owner or Keychain blocker.
 | [#7](https://github.com/pu-shd/cartes/issues/7) | Done | [Fork PR #4](https://github.com/pu-shd/catoastro/pull/4) merged; combined CI run 42506452388 all green; 54 local tests; c9 VM/native/parity pass; [packaging PR #59](https://github.com/pu-shd/cartes/pull/59). 221 unapproved findings remain frozen. |
 | [#8](https://github.com/pu-shd/cartes/issues/8) | Done | [Fork PR #3](https://github.com/pu-shd/catoastro/pull/3) merged; all three ELF64/AArch64 programs compiled in CI; c8 VM/native pass; packaging PR #60. |
 | [#9](https://github.com/pu-shd/cartes/issues/9) | Done | [IPro memo](../provenance/turbopower-ipro.md) and complete 97-file hash/notice inventory; O3 already directs replacement. T1.2 follows. |
-| [#10](https://github.com/pu-shd/cartes/issues/10) | In progress | [Fork PR #5](https://github.com/pu-shd/catoastro/pull/5), [packaging PR #62](https://github.com/pu-shd/cartes/pull/62); original-parser baseline CI 42508918203 passed before replacement. AppKit implementation/native control tests are under VM/CI validation; c10 binding errors corrected for c11. |
+| [#10](https://github.com/pu-shd/cartes/issues/10) | In progress | [Fork PR #5](https://github.com/pu-shd/catoastro/pull/5), [packaging PR #62](https://github.com/pu-shd/cartes/pull/62); original-parser baseline CI 42508918203 passed before replacement. AppKit implementation/native control tests are under VM/CI validation; c10/c11 compile errors are addressed. |
 | [#11](https://github.com/pu-shd/cartes/issues/11) | T2.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#12](https://github.com/pu-shd/cartes/issues/12) | T2.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -204,7 +204,8 @@ Source PR #5 adds AppKit NSTextView HTML import, private link-token routing,
 content vectors and a native control test executed during the VM build.
 Packaging PR #62 adds required manual detail/DSS checks, with four
 red-before-green cases and 263 passing tests. The renderer is not yet accepted:
-c10 failed on Cocoa binding names/types, corrected in `e7ec61d5`; c11 and source
-CI run 42510178691 are running. Failed log:
+c10 failed on Cocoa binding names/types; c11 identified one remaining chart font
+setting. Both are addressed in the active source branch; build/CI validation
+continues in PR #5. Failed log:
 `/Users/bino/cartes-work/sign/4.3-5054-c10/arm64/logs/build.log`.
 No task acceptance or manual testing is claimed prematurely.
