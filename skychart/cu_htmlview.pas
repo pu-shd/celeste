@@ -242,7 +242,7 @@ begin
   Prepared := PrepareHTML(FHTML, FLinks);
   {$ifdef LCLCocoa}
   if FNativeText = nil then Exit;
-  Prepared := '<meta charset="utf-8"><style>body {font-family: system-ui; font-size: ' +
+  Prepared := '<meta charset="utf-8"><style>body {font-family: ' + CSSFontFamily(Font.Name) + '; font-size: ' +
     IntToStr(FFontSize) + 'pt}</style>' + Prepared;
   Bytes := NSData.dataWithBytes_length(PChar(Prepared), Length(Prepared));
   Options := NSDictionary.dictionaryWithObject_forKey(
@@ -258,6 +258,7 @@ begin
   end;
   {$else}
   FPortableText.Text := HTMLPlainText(FHTML);
+  FPortableText.Font.Assign(Font);
   FPortableText.Font.Size := FFontSize;
   while FPortableLinks.ControlCount > 0 do FPortableLinks.Controls[0].Free;
   for Index := 0 to FLinks.Count - 1 do begin

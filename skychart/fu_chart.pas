@@ -3911,7 +3911,7 @@ begin
   sameobj := (f_detail.objname = sc.cfgsc.FindName);
   f_detail.objname := sc.cfgsc.FindName;
   f_detail.HtmlFontSize := sc.plot.cfgplot.FontSize[4];
-  f_detail.IpHtmlPanel1.DefaultTypeFace := sc.plot.cfgplot.FontName[4];
+  f_detail.HtmlView.Font.Name := sc.plot.cfgplot.FontName[4];
   f_detail.TextOnly := cmain.TextOnlyDetail;
   f_detail.Show;
   f_detail.Sameposition := sameobj;

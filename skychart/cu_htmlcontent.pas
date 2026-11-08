@@ -14,10 +14,34 @@ function DecodeHTMLAttribute(const Value: string): string;
 function PrepareHTML(const HTML: string; Links: TStrings): string;
 function ResolveLink(const Token: string; Links: TStrings; out URL: string): Boolean;
 function HTMLPlainText(const HTML: string): string;
+function CSSFontFamily(const Name: string): string;
 
 implementation
 
 uses SysUtils, StrUtils, HTMLDefs, LazUTF8;
+
+function CSSFontFamily(const Name: string): string;
+var Index: SizeInt; Family: string; Output: TStringBuilder;
+begin
+  Family := Name;
+  if (Family = '') or SameText(Family, 'default') then Family := '-apple-system';
+  Output := TStringBuilder.Create;
+  try
+    Output.Append('"');
+    for Index := 1 to Length(Family) do begin
+      case Family[Index] of
+        #0..#31, '<', '>', '&': Output.Append('\' + IntToHex(Ord(Family[Index]), 1) + ' ');
+        '"', '\': begin Output.Append('\'); Output.Append(Family[Index]); end;
+      else
+        Output.Append(Family[Index]);
+      end;
+    end;
+    Output.Append('"');
+    Result := Output.ToString;
+  finally
+    Output.Free;
+  end;
+end;
 
 function DecodeHTMLAttribute(const Value: string): string;
 var

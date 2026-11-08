@@ -33,6 +33,10 @@ begin
     Require(not ResolveLink(HTMLLinkPrefix + '9999', Links, URL), 'out of range token rejected');
     Require(not ResolveLink(HTMLLinkPrefix + '0x', Links, URL), 'malformed token rejected');
     Require(not ResolveLink(HTMLLinkPrefix + '+0', Links, URL), 'signed token rejected');
+    Require(CSSFontFamily('New York') = '"New York"', 'font family quoted');
+    Require(CSSFontFamily('a"b') = '"a\"b"', 'font family quote escaped');
+    Require(Pos('<', CSSFontFamily('</style>')) = 0, 'font family cannot terminate style');
+    Require(Pos(#10, CSSFontFamily('a' + #10 + 'b')) = 0, 'font family control escaped');
     Require(DecodeHTMLAttribute('&amp;lt;') = '&lt;', 'entities decoded once');
     Require(DecodeHTMLAttribute('&quot;&apos;&lt;&gt;&amp;') = '"' + #39 + '<>&', 'quoted entities');
     Require(DecodeHTMLAttribute('&#65;&#x41;') = 'AA', 'numeric entities');
