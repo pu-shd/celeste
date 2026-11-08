@@ -6,12 +6,13 @@ the runner with a fake that records calls and returns scripted results.
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import subprocess
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
+from typing import IO, Protocol
 
 from cartes.errors import CommandError
 
@@ -36,11 +37,16 @@ class Runner(Protocol):
         check: bool = True,
         timeout: float | None = None,
         stdout_path: Path | None = None,
+        stdin_path: Path | None = None,
     ) -> Result: ...
 
 
 class SubprocessRunner:
-    """Runs commands with subprocess. Output may be streamed to a log file."""
+    """Runs commands with subprocess. Output may be streamed to a log file.
+
+    stdin is /dev/null unless stdin_path names a file to feed the command, so no command
+    can read the operator's terminal and secrets never need to appear in argv.
+    """
 
     def run(
         self,
@@ -51,9 +57,28 @@ class SubprocessRunner:
         check: bool = True,
         timeout: float | None = None,
         stdout_path: Path | None = None,
+        stdin_path: Path | None = None,
     ) -> Result:
         argv = [str(a) for a in args]
         log.debug("run: %s", argv)
+        with contextlib.ExitStack() as stack:
+            stdin = (
+                stack.enter_context(stdin_path.open("rb"))
+                if stdin_path is not None
+                else subprocess.DEVNULL
+            )
+            return self._run(argv, cwd, env, check, timeout, stdout_path, stdin)
+
+    def _run(
+        self,
+        argv: list[str],
+        cwd: Path | None,
+        env: Mapping[str, str] | None,
+        check: bool,
+        timeout: float | None,
+        stdout_path: Path | None,
+        stdin: IO[bytes] | int,
+    ) -> Result:
         if stdout_path is not None:
             stdout_path.parent.mkdir(parents=True, exist_ok=True)
             with stdout_path.open("ab") as fh:
@@ -61,6 +86,7 @@ class SubprocessRunner:
                     argv,
                     cwd=cwd,
                     env=dict(env) if env is not None else None,
+                    stdin=stdin,
                     stdout=fh,
                     stderr=subprocess.STDOUT,
                     timeout=timeout,
@@ -74,6 +100,7 @@ class SubprocessRunner:
             argv,
             cwd=cwd,
             env=dict(env) if env is not None else None,
+            stdin=stdin,
             capture_output=True,
             text=True,
             timeout=timeout,
