@@ -801,3 +801,37 @@ def test_provision_script_reports_listing_without_clt(repo_root: Path) -> None:
     )
     assert res.returncode != 0
     assert "does not offer the Command Line Tools" in res.stderr and "macOS Tahoe" in res.stderr
+
+
+def test_provision_script_retries_until_clt_is_listed(repo_root: Path, tmp_path: Path) -> None:
+    import subprocess
+
+    counter = tmp_path / "count"
+    fake = tmp_path / "softwareupdate"
+    fake.write_text(
+        "#!/bin/bash\n"
+        f'n=$(cat "{counter}" 2>/dev/null || echo 0); echo $((n + 1)) > "{counter}"\n'
+        'if [ "$n" -lt 2 ]; then echo "No new software available."; exit 0; fi\n'
+        "printf '%s\\n' '* Label: Command Line Tools for Xcode 27.2-27.2'\n"
+    )
+    fake.chmod(0o755)
+    res = subprocess.run(
+        ["bash", str(repo_root / "vm" / "provision.sh"), "wait-clt-label", "5", "0"],
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/bin:/bin", "CARTES_SOFTWAREUPDATE": str(fake)},
+    )
+    assert res.returncode == 0, res.stderr
+    assert res.stdout == "Command Line Tools for Xcode 27.2-27.2\n"
+    assert counter.read_text().strip() == "3"
+    counter.write_text("-100")
+    res = subprocess.run(
+        ["bash", str(repo_root / "vm" / "provision.sh"), "wait-clt-label", "2", "0"],
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/bin:/bin", "CARTES_SOFTWAREUPDATE": str(fake)},
+    )
+    assert res.returncode != 0
+    assert "after 2 attempts" in res.stderr and "No new software available" in res.stderr

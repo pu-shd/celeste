@@ -29,11 +29,26 @@ select_clt_label() {
   printf '%s\n' "$label"
 }
 
-# Text processing only; safe anywhere (used by the test suite).
-if [ "${1:-}" = "select-clt-label" ]; then
-  select_clt_label
-  exit 0
-fi
+# Right after first boot the update catalog can be empty; retry before giving up.
+# CARTES_SOFTWAREUPDATE exists only so the test suite can substitute a fake.
+wait_clt_label() {
+  local attempts="$1" delay="$2" i out label
+  for i in $(/usr/bin/seq 1 "$attempts"); do
+    out="$("${CARTES_SOFTWAREUPDATE:-/usr/sbin/softwareupdate}" --list 2>&1 || true)"
+    if label="$(printf '%s\n' "$out" | select_clt_label 2>/dev/null)"; then
+      printf '%s\n' "$label"
+      return 0
+    fi
+    [ "$i" -lt "$attempts" ] && /bin/sleep "$delay"
+  done
+  die "softwareupdate does not offer the Command Line Tools after $attempts attempts; last output: $(printf '%s' "$out" | /usr/bin/tail -n 5 | /usr/bin/tr '\n' ' ')"
+}
+
+# Text processing and the retry loop only; safe anywhere (used by the test suite).
+case "${1:-}" in
+  select-clt-label) select_clt_label; exit 0 ;;
+  wait-clt-label) wait_clt_label "$2" "$3"; exit 0 ;;
+esac
 
 [ "$(/usr/sbin/sysctl -n kern.hv_vmm_present)" = "1" ] || die "refusing to run outside a VM"
 
@@ -46,7 +61,7 @@ install_clt() {
   # This marker makes softwareupdate list the Command Line Tools without a GUI prompt.
   local marker=/tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress label
   /usr/bin/touch "$marker"
-  label="$(/usr/sbin/softwareupdate --list 2>&1 | select_clt_label)"
+  label="$(wait_clt_label 20 30)"
   echo "installing $label"
   /usr/bin/sudo -n /usr/sbin/softwareupdate --install "$label" --verbose
   /bin/rm -f "$marker"
