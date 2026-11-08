@@ -46,6 +46,20 @@ def latest_tag(runner: Runner, url: str) -> tuple[str, str]:
 def propose(runner: Runner, lock: UpstreamLock, name: str = "skychart") -> dict[str, Any] | None:
     """Return an updated lock document, or None when the lock is current."""
     src = lock.source(name)
+    if "based_on" in lock.raw:
+        base = lock.raw["based_on"]
+        ref, commit = latest_tag(runner, base["url"])
+        if ref == base["ref"] and commit == base["commit"]:
+            return None
+        if ref == base["ref"]:
+            raise CartesError(
+                f"upstream tag {ref} was moved from {base['commit']} to {commit}; "
+                "investigate before updating"
+            )
+        raise CartesError(
+            f"upstream {ref} at {commit} requires a reviewed fork merge; "
+            "the fork pin and based_on must be updated deliberately"
+        )
     ref, commit = latest_tag(runner, src.url)
     if ref == src.ref and commit == src.commit:
         return None
