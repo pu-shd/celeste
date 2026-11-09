@@ -58,4 +58,44 @@ implemented from the DAF/SPK type-2 format:
 https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/spk.html . No plan404 source
 was consulted in writing the new numerical tooling or adapter.
 
-Native and CI validation is in progress; this document is not an acceptance claim.
+T4.1 completed with source PR #9 and c25: all 520 states passed on both
+platforms, max 6.08e-11 arcsec, 8848 native assertions; all default kernel hashes
+matched. Native automated candidate checks passed. Manual download/UI checks are
+still pending owner testing.
+
+## Independently fitted wide-span fallback (T4.2, validation pending)
+
+The fallback is newly fitted from those NAIF DE441 parents, with no plan404
+implementation consulted. `tools/data-pipeline/planfit/` documents reproduction;
+`data/ephemerides/planfit.json` pins original source identities, crop recipes,
+fit settings, arithmetic and final SHA-256. The original NAIF kernel conditions
+and producer credit above apply to these derived scientific coefficients.
+catoastro contributors performed the subsetting, fitting, quantization and
+format conversion; JPL/NAIF did not produce or endorse this modified product.
+
+The independent fitter covers JD 624967.5 through 2817152.5, including complete
+astronomical years -3000 through +3000 and boundary margin. Body records use
+ICRF axes, TDB dates, km and km/day. Degree-18 polynomials subdivide adaptively;
+constant coefficients are binary64 and higher coefficients binary32. A separate
+validation grid must stay inside half the stated kilometre budget before a
+record is accepted. The canonical `CATOEPH1` format and strict reader/writer
+have analytic math, malformed-input and deterministic reproduction tests.
+
+The model has 279457 records and 71542548 bytes. SHA-256:
+`b661ff5cedd47e2a3b88d5efcc355f58226d9b6eaa24da2bc8a02f5a64fcb042`.
+Both original-parent and byte-preserving cropped-input generation produced this
+same hash. Inputs and generated binaries are ignored, not committed.
+
+Before fitting, 2121 geometric ICRF/TDB Horizons states were recorded in 21
+requests at 101 epochs, including fixed-seed withheld dates. The serialized
+Python model passes every recorded state at 1 arcsec inner / 2 arcsec outer;
+maximum 0.049583 arcsec. Maximum recorded velocity-component difference is
+3.304e-7 AU/day, with a separate 5e-7 bound in the native test. These are geometric
+vectors, not a manual apparent-place acceptance claim.
+
+The new application provider prefers the original primary DE441 span, then the
+fitted model outside it. Existing legacy ID and unit conventions are mapped
+explicitly; unsupported bodies/ranges fail. Native tests force the fitted reader
+at all 2121 states and exercise the actual legacy API, chart provider and backend
+selection; the earlier primary 0.1 arcsec gate remains unchanged. Native and
+Linux application validation is pending; T4.2 is not accepted yet.
