@@ -15,10 +15,10 @@ def main() -> None:
         platform.system() != "Linux"
         or platform.machine() != "aarch64"
         or not Path("/.dockerenv").is_file()
-        or os.environ.get("CATOASTRO_COMPILE_CONTAINER") != "1"
+        or os.environ.get("NAVCELESTE_COMPILE_CONTAINER") != "1"
     ):
         raise RuntimeError("Isolated Linux AArch64 compiler container required")
-    compiler = os.environ["CATOASTRO_FPC"]
+    compiler = os.environ["NAVCELESTE_FPC"]
     version = subprocess.run(
         [compiler, "-iV"], check=True, capture_output=True, text=True, timeout=30
     ).stdout.strip()

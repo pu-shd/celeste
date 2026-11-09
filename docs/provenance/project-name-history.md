@@ -31,3 +31,7 @@ requires a nonstale reason in config/branding-upstream-allowlist.json. The norma
 local/container compliance run enforces this and exports build/branding-footprint.json.
 Later upstream merges must review this list and explicitly establish a new
 upstream/prebrand boundary; never silently refresh it or any license exception.
+
+The active sorter test launcher consumes the renamed container/compiler inputs;
+only these environment-variable names change. Original sorter implementation,
+recorded vectors, original recorder scripts and attestation bytes remain intact.
