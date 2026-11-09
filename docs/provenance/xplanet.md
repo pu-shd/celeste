@@ -65,3 +65,23 @@ CI support-download fixes retain the exact original shellcheck-py package hashes
 and native binary hash. Generated pending-data baselines live in the mounted
 build output and remain subject to the same shrink-only data gate. These changes
 affect CI tooling, not application algorithms or shipped dataset bytes.
+
+## Guest build and evidence corrections
+
+The deterministic SVN export stores original bytes with normalized0644modes.
+The guest restores0755for install-sh, missing, depcomp and the two GNU platform
+helpers before configure; automatic dependency tracking stays enabled.
+Renderer probes use supported per-body -config files with explicit map=paths,
+not an unsupported -map command-line option. c60 produced Earth PNG/JPEG and
+Moon PNG previews, passed all native metadata checks and the automated candidate
+launch/crash checks, and preserved installed native-library SHA256 values.
+
+The complete link-map gate then rejected JPEG9f's original libjpeg.map, which is
+a GNU version-script input, not linker output. The packaging recipe preserves
+that exact file as libjpeg.exports in the guest build directory and updates both
+Makefile.am/Makefile.in references, with original-input hash and reference-count
+checks. The original upstream tarball remains unchanged in corresponding source.
+The strict linker parser, complete collection and eleven required output maps
+are unchanged. A new full VM candidate must pass all map/render/native gates
+before acceptance. These probes are automated build tests; owner manual tests
+and all signing/notary/verify/publish stages remain unrun.
