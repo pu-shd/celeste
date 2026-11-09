@@ -885,3 +885,15 @@ Native report: /Users/bino/cartes-work/sign/4.3-5054-c64/arm64/reports/native-ca
 Map/data evidence: work/catoastro-execution/T10.6-c64-{linkmaps,installed-comparison}.json.
 Rights still1120 known pending rows; no release-wide approval. Owner manual
 tests remain excluded.
+
+### T10.4 Gaia Milky Way and T13.3 source preparation under VM validation
+
+- Source PR31 retains the exact Gaia DR3 order6 all-sky aggregation:49152 cells,
+  1811709771 sources. Offline generator produces16635 dot records and139 closed
+  contours/6137 records per catalog style. No photographic contour data reused.
+- Source includes accepted c64 retirements and NASA Earth maps;249 local checks
+  pass with zero skips. Guest Python3.9 compatibility was tested explicitly;
+  actual gcatunit vectors validate both regenerated catalog formats in CI/VM.
+- Candidate4.3-5054-c65 also exercises packaging PR99's complete source preparation,
+  including locked FPC and nested source archive completeness/hash checks.
+  Build/native/maps and1125-file installed comparison remain required.
