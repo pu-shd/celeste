@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -133,4 +134,20 @@ def build_openssl(
             raise IntegrityError(f"missing dylib self identity: {name}")
         check_dylib_metadata(architecture, version, identities[1].strip(), libraries[1:])
         runner.run(ex.command(["/bin/test", "-s", str(source / f"{name}.map")]))
+        with log.open("a") as stream:
+            stream.write(
+                "NATIVE_LIBRARY "
+                + json.dumps(
+                    {
+                        "name": name,
+                        "architecture": architecture.strip(),
+                        "minimum_macos": "11.0",
+                        "install_name": identities[1].strip(),
+                        "dependencies": libraries[1:],
+                        "link_map": str(source / f"{name}.map"),
+                    },
+                    sort_keys=True,
+                )
+                + "\n"
+            )
     return libdir

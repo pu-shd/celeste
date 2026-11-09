@@ -180,6 +180,26 @@ def build_skychart(
             ]
         )
     )
+    # Bootstrap stdlib metadata tooling before any fetched-source configuration,
+    # including native dependencies. Nothing is installed into system Python.
+    runner.run(
+        ex.command(
+            [
+                "/bin/sh",
+                "-c",
+                'cd "$1" && shift && exec "$@"',
+                "sh",
+                str(paths.src),
+                "/usr/bin/python3",
+                "-m",
+                "venv",
+                "--without-pip",
+                ".venv",
+            ],
+            env,
+        ),
+        stdout_path=log,
+    )
     from cartes.native import build_openssl, openssl_source
 
     native_source = openssl_source(lock)
@@ -191,9 +211,6 @@ def build_skychart(
         env["CATOASTRO_OPENSSL_LIBDIR"] = str(libdir)
     fpcbin = str(Path(tc.fpc_path).parent)
     steps: list[tuple[list[str], dict[str, str]]] = [
-        # Native harness metadata helpers use a project environment too. Only
-        # stdlib is needed; no package is installed into the VM's system Python.
-        (["/usr/bin/python3", "-m", "venv", "--without-pip", ".venv"], env),
         (
             [
                 "/bin/bash",
