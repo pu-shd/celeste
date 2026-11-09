@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from cartes.errors import CartesError, IntegrityError
-from cartes.executor import Executor, is_dir, read_text
+from cartes.executor import Executor, is_dir, read_text, sha256
 from cartes.locks import ToolchainArch, UpstreamLock
 from cartes.runner import Runner
 from cartes.toolchain import FPC_CPU, TOOL_PATH, Toolchain
@@ -180,11 +180,37 @@ def build_skychart(
             ]
         )
     )
+    # Bootstrap stdlib metadata tooling before any fetched-source configuration,
+    # including native dependencies. Nothing is installed into system Python.
+    runner.run(
+        ex.command(
+            [
+                "/bin/sh",
+                "-c",
+                'cd "$1" && shift && exec "$@"',
+                "sh",
+                str(paths.src),
+                "/usr/bin/python3",
+                "-m",
+                "venv",
+                "--without-pip",
+                ".venv",
+            ],
+            env,
+        ),
+        stdout_path=log,
+    )
+    from cartes.native import build_openssl, openssl_source
+
+    native_source = openssl_source(lock)
+    native_libdir: Path | None = None
+    if native_source is not None:
+        source_dir = paths.src / "native-sources" / "openssl" / f"openssl-{native_source.version}"
+        libdir = build_openssl(runner, ex, source_dir, paths.root / "native" / "openssl", env, log)
+        native_libdir = libdir
+        env["CATOASTRO_OPENSSL_LIBDIR"] = str(libdir)
     fpcbin = str(Path(tc.fpc_path).parent)
     steps: list[tuple[list[str], dict[str, str]]] = [
-        # Native harness metadata helpers use a project environment too. Only
-        # stdlib is needed; no package is installed into the VM's system Python.
-        (["/usr/bin/python3", "-m", "venv", "--without-pip", ".venv"], env),
         (
             [
                 "/bin/bash",
@@ -216,6 +242,16 @@ def build_skychart(
         )
     if not is_dir(runner, ex, paths.prefix / "skychart.app"):
         raise CartesError(f"build finished but {paths.prefix}/skychart.app was not produced")
+    if native_libdir is not None:
+        for name in ("libcrypto.3.dylib", "libssl.3.dylib"):
+            expected_hash = sha256(runner, ex, native_libdir / name)
+            installed_hash = sha256(
+                runner, ex, paths.prefix / "skychart.app/Contents/Frameworks" / name
+            )
+            if expected_hash != installed_hash:
+                raise IntegrityError(f"installed OpenSSL differs from the source build: {name}")
+            with log.open("a") as stream:
+                stream.write(f"PASS: installed source-built {name} SHA256={installed_hash}\n")
     return paths.prefix
 
 

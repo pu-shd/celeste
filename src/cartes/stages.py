@@ -124,6 +124,10 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
                 {"name": src.name, "url": src.url, "commit": src.commit, "snapshot_sha256": digest}
             )
         archive_hashes = fetch.fetch_archives(upstream.archives, prep / "cache", prep / "sources")
+        for name, path in fetch.archive_source_snapshots(
+            upstream.archives, prep / "cache", snaps
+        ).items():
+            outputs[f"snapshot:archive:{name}"] = path
         for name, tree in trees.items():
             fetch.apply_patches(ctx.runner, upstream.patches, ctx.repo_root / "patches", name, tree)
         build_input = prep / "build-input.tar"

@@ -36,7 +36,16 @@ _FORBIDDEN = re.compile(
 _OBJECT = re.compile(r"^\[\s*([0-9]+)\]\s+(.+)$")
 _SYMBOL = re.compile(r"^0x[0-9a-fA-F]+\s+0x[0-9a-fA-F]+\s+\[\s*[0-9]+\]\s+(.+)$")
 _FORBIDDEN_FILES = {"libgetdss.dylib", "libplan404.dylib"}
-REQUIRED = ("cdc.map", "varobs.map", "catgen.map")
+REQUIRED = (
+    "cdc.map",
+    "varobs.map",
+    "catgen.map",
+    "libcdcwcs.dylib.map",
+    "libchealpix.dylib.map",
+    "libcalceph.dylib.map",
+    "libcrypto.3.dylib.map",
+    "libssl.3.dylib.map",
+)
 
 
 def inspect(path: Path) -> dict[str, Any]:

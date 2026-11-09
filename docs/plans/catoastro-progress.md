@@ -9,7 +9,7 @@ publication remain out of scope.
 
 Phase 0 is complete. Phase 1 has completed W1–W7, T8.1, T8.3, T9.1
 and T9.2. The accepted source is pinned in
-[upstream.lock.json](../../upstream.lock.json). Candidate c52 passes the VM build,
+[upstream.lock.json](../../upstream.lock.json). Candidate c55 passes the VM build,
 all1695 frozen numeric-control cases and automated native tests. Its complete
 configured link-map gate passes:18arm64maps,zero parse errors,zero forbidden
 units/libraries. Prebuilt native dependency replacement remains W11 work.
@@ -65,7 +65,7 @@ stages remain unrun.
 | [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | In progress | Fork PR #23, packaging PR #89. New golden provisioned; c54 VM/native+HTTPS pass, full map gate rejects eight unshipped internal test maps. Producer-only fix under c55 validation; parser/required set unchanged. |
+| [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
 | [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Inputs recorded | Immutable SVN r224 build inputs recorded; JPEG9f and libpng1.6.59 downloaded and hashed. Implementation and VM rendering remain. |
 | [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -537,3 +537,33 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
   installer-list tests caught an attempted cleanup; original lists were restored
   without modifying those tests. No previously installed data was removed.
 - No owner manual tests or sign/notarize/verify/publish stages have run.
+
+### T11.1 source-built OpenSSL accepted
+
+- Fork PR [#23](https://github.com/pu-shd/catoastro/pull/23) merged main
+  `c8cc0d1e0685883e2fbdbce2bf6e2bfe4feb9d19`, tree-identical to the c55-tested
+  source `2287b6ec317a8a41f1dbceae7881a5770d13bd26`. Full fork CI42571465270
+  passes all four jobs after the recorded transient dependency-download retries.
+- Candidate c55 normal repository fetch/build/native automated-only tests PASS.
+  Log `/Users/bino/cartes-work/sign/4.3-5054-c55/arm64/logs/build.log`;
+  automated report `/Users/bino/cartes-work/sign/4.3-5054-c55/arm64/reports/native-candidate.json`.
+  Required original VM boundary checks pass; no host Keychain access.
+- OpenSSL3.5.9 upstream347test files/4477tests PASS; actual HTTPS payload probe
+  passes9checks/0failures and confirms the loaded runtime version. Compiled and
+  installed library hashes agree. Both dylibs: arm64, minos11.0, @rpath IDs;
+  crypto links only system libSystem; ssl links @rpath/libcrypto and libSystem.
+- Complete configured map gate PASS24arm64maps, zero parse errors, forbidden
+  units, forbidden libraries or forbidden files. Required maps now include all
+  three application maps, all three C shared libraries and both OpenSSL libraries.
+  Remaining xplanet/JPEG/PNG map coverage is explicitly T11.2, not claimed here.
+  The failed c54 gate is retained above. Its parser was never relaxed; the producer
+  fix limits OpenSSL maps to shared links. Packaging370 local checks/zero skips.
+- The repository's source_archive function produced the c55 provisional source
+  evidence bundle and independently re-hashed its OpenSSL member against
+  SHA256603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a.
+  Original source bytes/licenses are retained. Installed notice completion and
+  final release-wide license review remain T13; no release approval is claimed.
+- Reprovisioned golden `cartes-golden-bb5b12546011626c` is now verified by the
+  passing native candidate. Toolchain status returned to verified; native recipe
+  identity remains openssl-3.5.9-recipe1. No signatures, notarization, verification,
+  publication, releases or owner manual tests have run.

@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
       "ref": "refs/heads/main",
-      "commit": "696b8929aba564b05a6a523e0da099b445ba0efe",
+      "commit": "c8cc0d1e0685883e2fbdbce2bf6e2bfe4feb9d19",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -54,19 +54,18 @@
       "format": "planfit",
       "recipe": "skychart/data/ephemerides/planfit.json",
       "recipe_sha256": "f705063dffa0c1acf056e603f8ea95bac8fd14099ef7bd5d876f13c7ab51a0c6"
+    },
+    {
+      "name": "openssl",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz",
+      "version": "3.5.9",
+      "sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+      "license": "Apache-2.0",
+      "extract_to": "skychart/native-sources/openssl"
     }
   ],
   "patches": [],
   "vendored_binaries": [
-    {
-      "source": "skychart",
-      "path": "system_integration/MacOSX/data/openssl-mac-arm64.tgz",
-      "sha256": "5e7dc32963d0af2b2ad33a0b74abd922224f16dc15f97dcb8f43f450801ad13b",
-      "arch": "arm64",
-      "contents": "libcrypto.3.dylib, libssl.3.dylib (installed into skychart.app/Contents/Frameworks)",
-      "license": "Apache-2.0 (OpenSSL 3.4.0, 22 Oct 2024; built 2025-02-09)",
-      "corresponding_source": "UNRESOLVED: openssl-3.4.0 release tarball per library/openssl/make_openssl_mac.txt (Apache-2.0 has no source obligation). The 3.4 line reached end of upstream support on 2026-10-22: replace with OpenSSL 3.5 LTS built from a pinned tarball (docs/licenses.md)."
-    },
     {
       "source": "skychart",
       "path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
@@ -95,9 +94,9 @@
       "notes": "docs/licenses.md: OpenNGC CC-BY-SA-4.0 attribution missing; textures, Milky Way, Rey/Tirion/Astronomy constellation figures have undocumented rights."
     },
     {
-      "component": "Vendored OpenSSL dylibs",
+      "component": "Source-built OpenSSL3.5 LTS",
       "status": "open",
-      "notes": "OpenSSL 3.4.0 (Apache-2.0, notice required); 3.4 end of support 2026-10-22; rebuild 3.5 LTS from pinned source."
+      "notes": "T11.1 accepted: pinned Apache-2.0 OpenSSL3.5.9 source, built and self-tested in the Apple Silicon VM, macOS11 target, @rpath IDs; original tarball in corresponding source. Installed Apache notices remain T13 work; no release-wide license approval yet."
     },
     {
       "component": "Vendored xplanet and image libraries",
