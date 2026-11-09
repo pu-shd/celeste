@@ -857,6 +857,8 @@ def test_build_stage_with_vm_backend_records_boundary(
 
     legal_fixture(ctx.work() / "prepared")
     data = stages.build_stage(ctx)
+    assert data["sbom"]["result"] == "pass"
+    assert data["sbom"]["files"] > 20
     assert data["legal_assets"]["result"] == "pass"
     assert (Path(data["candidate_dir"]) / "NOTICES.txt").is_file()
     assert data["boundary"]["backend"] == "vm"

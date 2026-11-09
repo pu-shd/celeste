@@ -1154,6 +1154,32 @@ remain pending. T13.2 SBOM, strengthened T13.3 source coverage and T13.4 global
 rights review remain active work. Existing561 REUSE and186 pending data findings
 remain visible; no global rights clearance or release readiness is claimed.
 
+### T13.2 prepared: validated SPDX2.3 candidate/final inventories
+
+The new SBOM generator consumes locks, installed file hashes, per-data review
+and complete passing arm64 link maps. Full referenced LicenseRef texts are
+embedded; unresolved rights retain NOASSERTION. The official unmodified SPDX2.3
+schema is pinned to aadf3b0b8dbbabdb4d880b0fc714255fea436ff7 and SHA239208b7.
+416 local checks/zero skips. Future final assembly regenerates hashes from the
+stapled tree and includes SBOM/legal archive in checksums/assets; no release-stage
+commands were run. Real VM/native acceptance and exact-head CI remain pending.
+
+T13.1 actual c70 prepared-source collector proof:61 exact files,1,448,910bytes,
+all34 texture credits. Full Apache2 text comes from pinned OpenSSL LICENSE.txt.
+RootPR107 exact9b4758d CI42658134183 all PASS. ForkPR35/PR36 all four jobs PASS;
+c70 normal build continues. These are progress results, not global rights approval.
+
+### T13.3 strengthened: mandatory preferred regeneration inputs
+
+422 local checks/zero skips. Five missing Gaia/planet/font input regressions and
+an empty compiler-source regression fail against the previous gate. The complete
+source gate now requires54 nonempty SkyChart source/provenance/input files and
+eight explicit source components (nine complete components remain bundled).
+Actual c70 complete source archive passes this stronger gate. Proof:
+work/catoastro-execution/T13.3-c70-strengthened-source-proof.log.
+Final combined VM/native/source/SBOM/legal outputs remain next; no owner release
+stage was run. T13.4 unresolved rights remain explicit and under active review.
+
 ### T12.6 accepted: dated notices and unchanged grant evidence
 
 Candidate4.3-5054-c70 full VM build and automated-native PASS. All31 maps and
