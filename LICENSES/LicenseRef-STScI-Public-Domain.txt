@@ -1,0 +1,8 @@
+STScI Content Use Policy
+Source: https://www.stsci.edu/copyright
+
+Unless otherwise specifically stated, no claim to copyright is being asserted
+by STScI and material on its site may be freely used as in the public domain
+in accordance with NASA's contract. Credit the originating telescope, program
+and investigators. This notice covers the owner-authorized retained HST OPAL
+Jupiter map, not site logos or separately copyrighted materials.

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "tools/data/planet/ariel.jpg",
+      "size": 60542,
+      "sha256": "e8b9fd11e8c051e4339bf3ac435b917ce0c21e86b1c6cffe896bfd96e70dba82"
+    },
+    {
+      "path": "tools/data/planet/callisto.jpg",
+      "size": 206070,
+      "sha256": "eaa841a525ee77b0c0bf74132d7f665dc750f93585042980d515a799079cee50"
+    },
+    {
+      "path": "tools/data/planet/charon.jpg",
+      "size": 69533,
+      "sha256": "42931d46b6434078992a88a549d493e92473e84ff999b221fea2535cafb7d595"
+    },
+    {
+      "path": "tools/data/planet/deimos.jpg",
+      "size": 58789,
+      "sha256": "29ea5efb3c0671142d11802e0d464814b3b88f87c34f3ff5c60bb0b174d2b6cd"
+    },
+    {
+      "path": "tools/data/planet/dione.jpg",
+      "size": 177542,
+      "sha256": "a46821fe5af6fd84d7f28ae59b9e0c50296125b1cc559de44e0c81767096766c"
+    },
+    {
+      "path": "tools/data/planet/earth.jpg",
+      "size": 109540,
+      "sha256": "47fff05f7e794f9e85a874bd3de08e3561517acba908f37d873cdef71318e80e"
+    },
+    {
+      "path": "tools/data/planet/enceladus.jpg",
+      "size": 201590,
+      "sha256": "7100267694e22e78d755315bcc129b6f4bd33d35fc4494eab4ad354f0d04a9b3"
+    },
+    {
+      "path": "tools/data/planet/europa.jpg",
+      "size": 190415,
+      "sha256": "42b68b01a1fc4eaf1f597d15a3b7c81abab3bf6847bed7e5bd12cc10536b3398"
+    },
+    {
+      "path": "tools/data/planet/ganymede.jpg",
+      "size": 492394,
+      "sha256": "14484239eec41eceba49f6c60737bd78f3f235963c3e8988612606e5dfb73050"
+    },
+    {
+      "path": "tools/data/planet/hyperion.jpg",
+      "size": 20129,
+      "sha256": "85450613aee0c9c28c154b70690e34dcf8543912b95891f2e5645860c2050cb5"
+    },
+    {
+      "path": "tools/data/planet/iapetus.jpg",
+      "size": 179488,
+      "sha256": "4edde56db6fe55ca2630e323f84932864ddb79fe2e772cdb302044b89034a01e"
+    },
+    {
+      "path": "tools/data/planet/io.jpg",
+      "size": 146748,
+      "sha256": "0bf8b3a160b6d716328ce1ee6b28e3a67e0dd6567d01861cd9bf61998c129e83"
+    },
+    {
+      "path": "tools/data/planet/jupiter.jpg",
+      "size": 125383,
+      "sha256": "75575c41902e329fdebe8dc778fcc76c0d0b53b5c510f1700b6f8ec38aafe3e7"
+    },
+    {
+      "path": "tools/data/planet/mars.jpg",
+      "size": 289435,
+      "sha256": "a3bd6253862f7b909cf181af997cdd2b50e07e7060d655836285ae379704b0cb"
+    },
+    {
+      "path": "tools/data/planet/mercury.jpg",
+      "size": 223076,
+      "sha256": "29fa7d5d6c879ce696a0e75f3e3f46012989f34888dd4bd3b92cfbd48f1e44e9"
+    },
+    {
+      "path": "tools/data/planet/mimas.jpg",
+      "size": 116332,
+      "sha256": "e639294a197fd4185296e6ec80143479d998b1f906776f2b0b394d882c319b59"
+    },
+    {
+      "path": "tools/data/planet/miranda.jpg",
+      "size": 116572,
+      "sha256": "32b222e11839a12fbc2f6d0186d79271ef43093368277b60d8b6702da52a92a1"
+    },
+    {
+      "path": "tools/data/planet/moon.jpg",
+      "size": 855939,
+      "sha256": "9209dbede68ef83b6f44245ac0697c619bea64e7f6e4dd817f7e83ef256b3f23"
+    },
+    {
+      "path": "tools/data/planet/neptune.jpg",
+      "size": 2280,
+      "sha256": "88a0776380b1d2b04f117a75c3b5bcd1e1419e2832502afc82322b105608b6b4"
+    },
+    {
+      "path": "tools/data/planet/oberon.jpg",
+      "size": 28423,
+      "sha256": "24882079d6e9b3688aaa205c4b5c106463a51984877545b4837b6cbbf98e4d5c"
+    },
+    {
+      "path": "tools/data/planet/phobos.jpg",
+      "size": 100551,
+      "sha256": "2dae9f07e37986770b24c3a7a7ea8aed148ae96a39568a87f50fab9935e5350b"
+    },
+    {
+      "path": "tools/data/planet/pluto.jpg",
+      "size": 30461,
+      "sha256": "2f65f68f2a80ce4e4d8ef32833dae9dd8d2c088f5a1e4b5260d85608dc7497cf"
+    },
+    {
+      "path": "tools/data/planet/rhea.jpg",
+      "size": 213005,
+      "sha256": "e6c25a196189ab5a4c89462cd32551c349562bee65587e6496ee91fc43920de8"
+    },
+    {
+      "path": "tools/data/planet/saturn.jpg",
+      "size": 2480,
+      "sha256": "f40695a888b10b5c58a404df9567af3990787f23d575263e8c345da560a2c511"
+    },
+    {
+      "path": "tools/data/planet/saturn_ring.jpg",
+      "size": 26588,
+      "sha256": "07f88ef6fc7daccaf3001d903c21ca73d68e3afbea21be4445e0a021fe62d204"
+    },
+    {
+      "path": "tools/data/planet/sun-0.jpg",
+      "size": 280474,
+      "sha256": "70395ce5e2e6116505ca93ca709a6e39130b803428d9c155d4b95ed826163808"
+    },
+    {
+      "path": "tools/data/planet/sun.jpg",
+      "size": 14481,
+      "sha256": "f537eced1bd102ef86df213c768a120710741297c44d73ddee8fe1405cfae8fd"
+    },
+    {
+      "path": "tools/data/planet/tethys.jpg",
+      "size": 133058,
+      "sha256": "6dd0cee084e99ef2dd696a7d0c1d45869ff51c86214e292dd126ac9528977886"
+    },
+    {
+      "path": "tools/data/planet/titan.jpg",
+      "size": 118680,
+      "sha256": "627fec3c1c383d55f30850ef08aa266e5a5ce46adf98bcc481fef24edbe51da8"
+    },
+    {
+      "path": "tools/data/planet/titania.jpg",
+      "size": 24953,
+      "sha256": "2ba47670659015c00b1ba22e9b496560f3604f22f09405211bab81e5e3a1eba3"
+    },
+    {
+      "path": "tools/data/planet/triton.jpg",
+      "size": 25708,
+      "sha256": "9f70b9f7df0d0b82252c08beb4414ddb9be02c5a39c4a818eec3e51006df45ba"
+    },
+    {
+      "path": "tools/data/planet/umbriel.jpg",
+      "size": 19338,
+      "sha256": "87e77d30378750c8d2a8a03d131e19936532c5e14e5a1121fb512bf762c28228"
+    },
+    {
+      "path": "tools/data/planet/uranus.jpg",
+      "size": 1561,
+      "sha256": "d96b03d2632288bc8d59b982c0a996159284482f551ab91124068492ece68bcc"
+    },
+    {
+      "path": "tools/data/planet/venus.jpg",
+      "size": 54248,
+      "sha256": "c538871bfbc0a7483a75cba03bc085752fa11d88a04438ffbb14e9c13cdf4dd7"
+    }
+  ]
+}

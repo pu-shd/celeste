@@ -1,0 +1,8 @@
+Stooke Small Bodies Maps V3.0 public-domain statement
+Source: https://sbnarchive.psi.edu/pds3/multi_mission/MULTI_SA_MULTI_6_STOOKEMAPS_V3_0/document/00_map_guide.html
+
+These maps are in the public domain but should not be used without proper
+credit being given. Citation: Stooke, P., Stooke Small Bodies Maps V3.0.
+MULTI-SA-MULTI-6-STOOKEMAPS-V3.0. NASA Planetary Data System, 2015.
+Visualization only; extensive processing makes these maps unsuitable for
+photometric analysis. Hyperion relief uses Voyager 2 imagery and P. Thomas control.

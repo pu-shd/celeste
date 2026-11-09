@@ -70,3 +70,21 @@ https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/bas
 NASA imagery guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
 No NASA review, sponsorship or endorsement is implied. See
 docs/provenance/earthmaps.md and LICENSES/LicenseRef-NASA-Public-Domain.txt.
+
+Planet and moon textures
+
+All34 per-file licenses, credits, transformations and source URLs:
+data/images/planets.json in corresponding source; details in
+docs/provenance/planet-textures.md.
+
+Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaics.
+Hyperion: Stooke, P., Stooke Small Bodies Maps V3.0,
+MULTI-SA-MULTI-6-STOOKEMAPS-V3.0, NASA PDS,2015.
+Moon: NASA SVS/Ernie Wright(USRA); LROC/NASA/GSFC/ASU.
+Pluto/Charon: NASA/Johns Hopkins University Applied Physics Laboratory/SwRI.
+Earth: NASA Earth Observatory/NASA GSFC Blue Marble Next Generation.
+Jupiter: NASA/ESA Hubble Space Telescope, OPAL program; original bytes retained.
+Saturn/Uranus/Neptune/Sun and ring/solar previews: Solar System Scope/INOVE,
+https://atlas.solarsystemscope.com/textures/, CC BY4.0. Adapted/resized by
+catoastro contributors,2026. Solar preview is representative and static.
+No NASA/JPL/Caltech/STScI endorsement is implied.
