@@ -102,3 +102,54 @@ https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/bas
 NASA imagery guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
 No NASA review, sponsorship or endorsement is implied. See
 docs/provenance/earthmaps.md and LICENSES/LicenseRef-NASA-Public-Domain.txt.
+
+Gaia DR3 / XHIP star catalog and CDS services
+
+Credit: ESA/Gaia/DPAC. Gaia mission data are processed by the Gaia Data
+Processing and Analysis Consortium. DPAC funding comes from national
+institutions, particularly those participating in the Gaia Multilateral Agreement.
+Gaia DR3 data/release documentation: https://www.cosmos.esa.int/web/gaia/data-release-3
+https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/
+
+The bundled cat/xhip catalog combines Gaia DR3 with V/137 Extended Hipparcos
+Compilation (XHIP, Anderson and Francis2012). Original Hipparcos identifiers:
+I/239 (ESA1997); Bright Star Catalogue V/50 (Hoffleit and Warren1991);
+HD-DM-GC-HR-HIP-Bayer-Flamsteed Cross Index IV/27A (Kostjuk2002).
+Catalog access/curation: CDS, Centre de Donnees astronomiques de Strasbourg,
+France, through VizieR. https://vizier.cds.unistra.fr/
+Conversion/selection/merge into CatGen binary records and indexes: Patrick
+Chevalley / SkyChart. Original conversion source and table identifiers remain
+in tools/cat/xhip/src/Readme, makexhip.sh and the Gaia cross-match inputs.
+These credits do not assign one catalog's terms to every merged field.
+
+JPL DE440/DE441 planetary and lunar ephemerides
+
+Reference: Park et al., The Astronomical Journal161:105(2021).
+https://ssd.jpl.nasa.gov/doc/de440_de441.html
+NASA Jet Propulsion Laboratory / California Institute of Technology;
+Navigation and Ancillary Information Facility (NAIF), SPICE system.
+https://naif.jpl.nasa.gov/naif/rules.html
+
+The current default extracted kernels and long-span fitted output derive from
+DE441. Original DE440/DE406 defaults were retired; the citation above identifies
+the published DE440/DE441 family, not a claim that retired files are shipped.
+The separate cdcsun.bsp Sun kernel retains its pinned NAIF-distributed source.
+Source URLs, intervals, hashes and fitting/extraction methods are retained in
+the ephemeris provenance. NAIF license/disclaimer terms remain applicable;
+no blanket NASA public-domain grant is asserted for SPICE software.
+
+Earth rotation, leap seconds and Delta T
+
+IERS: International Earth Rotation and Reference Systems Service, Earth
+Orientation Centre / Paris Observatory and Rapid Service/Prediction Centre.
+USNO: United States Naval Observatory; BIPM: Bureau International des Poids
+et Mesures. Data include IERS finals.data Earth-orientation values, IERS leap
+second decisions and USNO historical/current/predicted Delta T series.
+https://www.iers.org/IERS/EN/DataProducts/EarthOrientationData/eop.html
+https://maia.usno.navy.mil/ser7/
+
+The bundled Delta T table was assembled/resampled by SkyChart's
+make_deltat.sh from those published series; leap-second and finals records
+retain their original content. Current application update URLs use the
+SkyChart mirror. These credits describe the retained data's documented origin;
+file-specific rights review stays separate from attribution.
