@@ -7,21 +7,18 @@ publication remain out of scope.
 
 ## Current work
 
-Phase 0 is complete. Phase 1 has completed W1–W5, T7.1, T8.1 and T9.2.
-Fork main `d0ce16c12bb0127ca8e011fcd419e62b2f7802cd` includes the primary/fitted
-DE441 providers, clean-room record sorter, plan404 removal, SQLite-only backend
-and owner-accepted licensing memo. Packaging PRs #78–#81 and #83 are merged.
-The latest completed candidate c42 passes VM/build/native automated tests from
-source `8ebf33ff0e735ac545ee62faebc360a3ca255057` (About credit branch).
-c41 independently passes110 vector checks and exports15 maps with only the
-old numeric-edit units remaining; fork CI is pending.
+Phase 0 is complete. Phase 1 has completed W1–W5, T7.1, T8.1,
+T8.3, T9.1 and T9.2. The accepted source is pinned in
+[upstream.lock.json](../../upstream.lock.json). Combined candidate c46 passes
+VM/build/native automation, including 110 vector checks and 13 actual About
+credit checks. Packaging PRs through #84 are merged; this update pins source
+PR #19's accepted main tree.
 
 T6.1 has frozen 1695 original macOS runtime cases and a reviewed measured
-addendum. Its two prose review defects are corrected and independently checked;
-Linux recording timed out after all70 resources loaded; the next diagnostic run is pending. T6.2 has not started. T8.3's independent vector
-helpers have first-red regressions for two CI integration failures; corrected
-candidate c41 passes110 vector checks and native automation; fork CI remains pending. T9.1's visible About credit and T9.2's SynEdit
-notice are under CI/native validation. T8.4, data and toolchain work remain.
+addendum. c47 matches every unchanged frozen case after fixing an unrelated
+application paint callback in the test harness. Linux CI42556121738 now passes;
+its original capture and repeat require freezing and independent review before
+T6.1 closes. T6.2 has not started. T8.4, data and toolchain work remain.
 
 REUSE and ScanCode still report explicit unresolved findings for later tasks;
 the complete link-map gate still detects pending Phase 1 components. No final
@@ -58,7 +55,7 @@ stages remain unrun.
 | [#25](https://github.com/pu-shd/cartes/issues/25) | T8.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#26](https://github.com/pu-shd/cartes/issues/26) | T8.3 | Done | Source PR #18 merged after CI42549978714 passed. c41 VM/native and110 vector checks pass;15 parsed maps contain only old edit units.168 local checks; primary SLALIB metadata grants recorded, policy unchanged. |
 | [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | In progress | Initial compiled-source exception/origin inventory recorded locally; primary grant review pending. No new grant inferred or implementation rewritten. |
-| [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | In progress | Source PR #19 under O5: c42 VM/native and13 actual-About visibility/bounds/refresh checks pass;165 local checks. CI pending; external website link never invoked. |
+| [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | Done | Source PR #19, full CI42551970145 and main CI42555948490 pass; c46 VM/native automation passes 13 real About checks. Required literal credit and official product URL are visible; original Pascal Script license retained. |
 | [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
 | [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -459,3 +456,10 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
 - c41 fetch/build/native automated tests pass;110 checked vector/matrix cases include integer products, aliases, passive quarter turns, zero/pole cases, overflow/underflow-safe normalization and composite orthogonality. Both consumers compile the independently written include; no old sofa_ identifiers remain in Pascal source. The primary/fitted scientific gates remain mandatory and pass.
 - Log `/Users/bino/cartes-work/sign/4.3-5054-c41/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c41/arm64/reports/native-candidate.json`. All15 arm64 maps parse with zero errors, no forbidden dynamic libraries, and no old math/MySQL/sort/XML/IPro code. Only enhedit/enhedits remain in the full map gate.
 - Earlier CI42548431249 failed on formal parameter names and a new ambiguous bare license acronym. Separate first-red regressions and focused fixes retain that history. Eight explicit primary GPL2-or-later SLALIB grants at immutable commit2a1ac7242eb2d595d7547b0329b066ea922d8bb7 support clarified refraction metadata. No license allowlist change or exception rehash. Source168 local checks/zero skips; REUSE2185 existing exceptions; packaging354 local checks pass.
+
+### T9.1 visible Pascal Script credit accepted
+
+- Source PR #19 merged main `285c5eeb70bfb00ecd87d221d1d0ba00d8041ed2`, tree-identical to checked source `dea479ce816aa9220f60f8c3f88541be9e9dfa49`. Full CI42551970145 and post-main CI42555948490 pass. Combined local source170 checks/zero skips; REUSE2185 existing exceptions.
+- Default About tab visibly includes `made using RemObjects Pascal Script` and `https://www.remobjects.com/ps.aspx`. The actual application form harness passes13 assertions for visibility, captions, bounds, link assignment and language refresh without opening the link. Original license and authorship remain; NOTICES/provenance record the required credit.
+- c46 fetch/build/native automated tests pass, together with110 vector checks and all existing scientific/component gates. Log `/Users/bino/cartes-work/sign/4.3-5054-c46/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c46/arm64/reports/native-candidate.json`. No human manual test or release stage ran.
+- T6.1 c47 independently passes1695 unchanged frozen original cases, with38295 repeat/comparison checks and zero failures. Its standalone report checker explicitly rejects a1694-case incomplete report. Linux CI42556121738 passes after the harness disables unrelated resource paint callbacks; no original component or expected case changed. Linux capture review/freezing remains pending.
