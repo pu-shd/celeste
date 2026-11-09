@@ -63,5 +63,8 @@ def test_removed_picture_control_has_no_pascal_reference(control: str) -> None:
 def test_install_paths_remove_only_realsky_entries(filename: str) -> None:
     before = json.loads((ROOT / "tests/dss/install-paths-before.json").read_text())[filename]
     expected = {path for path in before if "realsky" not in path.casefold()}
+    # T10.7 adds only the two mandatory catalog attribution notices.
+    if filename == "tools/cat.lst":
+        expected |= {"cat/openngc/NOTICE.txt", "cat/DSoutlines/NOTICE.txt"}
     actual = set((ROOT / filename).read_text().splitlines())
     assert actual == expected

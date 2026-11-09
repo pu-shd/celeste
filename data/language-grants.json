@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "application_notice_path": "skychart/cdc.lpr",
+  "application_notice_sha256": "a22855c2f943303d2141bf92abebac47fb8874cc1c3abe59db36ba6f439f4379",
+  "files": [
+    {
+      "path": "data/language/skychart.ar.po",
+      "source_path": "tools/data/language/skychart.ar.po",
+      "sha256": "75dd87d5616188b35c459199239cc14d9622751c10ecfab24678d0a103ea98b4",
+      "size": 113266,
+      "header_sha256": "378423ef8919f0a24a56a26984c2f37985e3b88579223bfa1a3ba5afb9945ca8",
+      "copyright": [
+        "Copyright (c) 2022 Rosetta Contributors and Canonical Ltd 2022"
+      ]
+    },
+    {
+      "path": "data/language/skychart.fa.po",
+      "source_path": "tools/data/language/skychart.fa.po",
+      "sha256": "ba72565a2d8caed48838dc79cc1acd4da9aca3c6d71563adea1e7efe50546950",
+      "size": 113587,
+      "header_sha256": "afbb9d9d0879735ea8a96ca33814db58500358381a6ff0822ce5891978c7720a",
+      "copyright": [
+        "Copyright (c) 2013 Rosetta Contributors and Canonical Ltd 2013"
+      ]
+    },
+    {
+      "path": "data/language/skychart.gu.po",
+      "source_path": "tools/data/language/skychart.gu.po",
+      "sha256": "970961c23216190945a119717942ba72a8c7029b07bfba55dac6f864a49086a7",
+      "size": 189650,
+      "header_sha256": "2415db8226caef3af9312f237ba01d5574e262cb4741c70bbf61ddd066daee4f",
+      "copyright": [
+        "Copyright (c) 2022 Rosetta Contributors and Canonical Ltd 2022"
+      ]
+    },
+    {
+      "path": "data/language/skychart.ja.po",
+      "source_path": "tools/data/language/skychart.ja.po",
+      "sha256": "e3e56cb736e1fc20b6bce1fe9ce26478602a1c8d1f67c3fb04afe3bdf9c49c0e",
+      "size": 113121,
+      "header_sha256": "5dc31684d61d94c593f0a8a8c700f021c1aa31586dcf0368f12d63a56fd67bd0",
+      "copyright": [
+        "Copyright (c) 2013 Rosetta Contributors and Canonical Ltd 2013"
+      ]
+    },
+    {
+      "path": "data/language/skychart.ku.po",
+      "source_path": "tools/data/language/skychart.ku.po",
+      "sha256": "a4b2d8a17748c45b8649c34cceffaa2960ea9d2d2322187692111dfbb70ca8bc",
+      "size": 113862,
+      "header_sha256": "e1403a6502ca3e0381060779d3f9db863bde6267a6b4dd6d6eeaf58ea0d47049",
+      "copyright": [
+        "Copyright (c) 2017 Rosetta Contributors and Canonical Ltd 2017"
+      ]
+    },
+    {
+      "path": "data/language/skychart.lo.po",
+      "source_path": "tools/data/language/skychart.lo.po",
+      "sha256": "84dac8becf58cd03726b37c93a615358b4711c51ca55e48976a8012002e2b583",
+      "size": 194191,
+      "header_sha256": "be7e2d6013707d16d850cab99e2dbb4c468de6129135a6084b326809af6b1a0f",
+      "copyright": [
+        "Copyright (c) 2026 Rosetta Contributors and Canonical Ltd 2026"
+      ]
+    },
+    {
+      "path": "data/language/skychart.ml.po",
+      "source_path": "tools/data/language/skychart.ml.po",
+      "sha256": "0657870cf148c19ff297d6325125cc037aaf34de5115d1ab8c70ac0e637ef263",
+      "size": 115786,
+      "header_sha256": "eced9c3f4e978c09e4ced2386caf8bcf57e36854ca4b3e4286e5750060829d0e",
+      "copyright": [
+        "Copyright (c) 2012 Rosetta Contributors and Canonical Ltd 2012"
+      ]
+    },
+    {
+      "path": "data/language/skychart.mr.po",
+      "source_path": "tools/data/language/skychart.mr.po",
+      "sha256": "662335249037f28ed036d5fe2073820efabd68790a6e59ee2250ee1b2adb0cec",
+      "size": 113348,
+      "header_sha256": "a1d72600e77aa3200d35013967ef83740c50b1c892568179f6606d43c6acc744",
+      "copyright": [
+        "Copyright (c) 2016 Rosetta Contributors and Canonical Ltd 2016"
+      ]
+    },
+    {
+      "path": "data/language/skychart.oc.po",
+      "source_path": "tools/data/language/skychart.oc.po",
+      "sha256": "410161cc92ea1aea444011bf45e75851731b53c9f0891c806f372c1aff95c881",
+      "size": 122476,
+      "header_sha256": "1095464191d8dcdab2f675339dfd662a64031442d590064ee348e9bcc7e044c1",
+      "copyright": [
+        "Copyright (c) 2016 Rosetta Contributors and Canonical Ltd 2016"
+      ]
+    },
+    {
+      "path": "data/language/skychart.sc.po",
+      "source_path": "tools/data/language/skychart.sc.po",
+      "sha256": "4fe62bcedc60c3b3939de457acf4e2c8ea6acf777f317434cc5eb2792dea603d",
+      "size": 118534,
+      "header_sha256": "5a983557ad493f59f2385406be9a6fb45b4f218ed1dd1279f0f14eaf9d91884e",
+      "copyright": [
+        "Copyright (c) 2019 Rosetta Contributors and Canonical Ltd 2019"
+      ]
+    },
+    {
+      "path": "data/language/skychart.si.po",
+      "source_path": "tools/data/language/skychart.si.po",
+      "sha256": "02f82cf74eb357e11dbd2d8f80dd86f0c31398901ba31beb786622a5c7255bb0",
+      "size": 112788,
+      "header_sha256": "bb32864af96b08dcdcb05d46b8507d9f8475e5baa564e7f0caf75ec91add1bc5",
+      "copyright": [
+        "Copyright (c) 2012 Rosetta Contributors and Canonical Ltd 2012"
+      ]
+    },
+    {
+      "path": "data/language/skychart.sk.po",
+      "source_path": "tools/data/language/skychart.sk.po",
+      "sha256": "908e2be4b079c1ceb8803837e7b82d4a54445f6867e2bfb79e02163d18ae6237",
+      "size": 114022,
+      "header_sha256": "dc151c7071b1ff70cce150efee4ead349638b842170e1fd3c135f751c09c7760",
+      "copyright": [
+        "Copyright (c) 2016 Rosetta Contributors and Canonical Ltd 2016"
+      ]
+    },
+    {
+      "path": "data/language/skychart.sr.po",
+      "source_path": "tools/data/language/skychart.sr.po",
+      "sha256": "59d4ee0e9f1e722f340f1b5eee206791ad8d6a130f09f78a2b3f14d93005d102",
+      "size": 140574,
+      "header_sha256": "d5f6dc39513a1a25a3ed5137f455dd10f919cf1822aa73fb4d2ffdd8d85fd178",
+      "copyright": [
+        "Copyright (c) 2022 Rosetta Contributors and Canonical Ltd 2022"
+      ]
+    },
+    {
+      "path": "data/language/skychart.sv.po",
+      "source_path": "tools/data/language/skychart.sv.po",
+      "sha256": "836f93bc2dac9176a1cdb4823e491c576626ddfdc78e8c609fcd8f329873881d",
+      "size": 144804,
+      "header_sha256": "78ceae995cdc5bf5e4a5c1359328bc3a0a9d3934d2c634c9ab69fdda40b0a3b5",
+      "copyright": [
+        "Copyright (c) 2012 Rosetta Contributors and Canonical Ltd 2012"
+      ]
+    },
+    {
+      "path": "data/language/skychart.th.po",
+      "source_path": "tools/data/language/skychart.th.po",
+      "sha256": "d6fc1b50008ff20c5ac3e228168963b828b41c61c87a1fbce655ce2ca0824690",
+      "size": 196773,
+      "header_sha256": "d113d2881df4fe747049a105aa3809a5e30afbfef6315f22f6b15410ed76eb8f",
+      "copyright": [
+        "Copyright (c) 2012 Rosetta Contributors and Canonical Ltd 2012"
+      ]
+    },
+    {
+      "path": "data/language/skychart.tr.po",
+      "source_path": "tools/data/language/skychart.tr.po",
+      "sha256": "9cb9e578e3e61efced0aad02f05d05d6040cd04d3180577a4757a5a8ac511cae",
+      "size": 112759,
+      "header_sha256": "391a540f14db834665ace44082656562c4a651db882f9974a489acb532940ae3",
+      "copyright": [
+        "Copyright (c) 2012 Rosetta Contributors and Canonical Ltd 2012"
+      ]
+    },
+    {
+      "path": "data/language/skychart.zh_CN.po",
+      "source_path": "tools/data/language/skychart.zh_CN.po",
+      "sha256": "7d178c921366f298864fe3758e0c442ce58cde48b5bf94b1c92d0a332191add9",
+      "size": 131901,
+      "header_sha256": "9d7c856aa788ed987e078d818ca3492e0b6535b18c47f997bf4b721a8c7cf9c4",
+      "copyright": [
+        "Copyright (c) 2012 Rosetta Contributors and Canonical Ltd 2012"
+      ]
+    }
+  ]
+}

@@ -27,6 +27,8 @@ DATA_LICENSES = APPROVED | frozenset(
         "LicenseRef-STScI-Public-Domain",
         "LicenseRef-NASA-Media-Use",
         "LicenseRef-Verbatim-License-Text",
+        "LicenseRef-MPC-Data",
+        "LicenseRef-Espenak-Reproduction",
     }
 )
 INITIAL_UNAVAILABLE = frozenset(
