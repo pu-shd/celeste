@@ -1,12 +1,61 @@
 {
+  "archives": [],
+  "excluded_install_targets": [
+    {
+      "reason": "Installs data/quicksat including a Windows quicksat.exe and nonfree data; not redistributable without separate review",
+      "target": "install_nonfree"
+    }
+  ],
+  "license_review": [
+    {
+      "component": "SkyChart application and libraries",
+      "notes": "docs/licenses.md: u_290.pas is GPL-3.0-or-later (skychart binary must be GPL-3.0-or-later); TurboPower IPro MPL-1.1, destructor.de XML parser (no-fee clause), getdss and plan404 (no license), mrecsort and enhedits (no grant) need rights holders; Synapse, Pascal Script, CALCEPH, libsql notices required.",
+      "status": "open"
+    },
+    {
+      "component": "Base data installed by install_data and install_doc",
+      "notes": "docs/licenses.md: OpenNGC CC-BY-SA-4.0 attribution missing; textures, Milky Way, Rey/Tirion/Astronomy constellation figures have undocumented rights.",
+      "status": "open"
+    },
+    {
+      "component": "Vendored OpenSSL dylibs",
+      "notes": "OpenSSL 3.4.0 (Apache-2.0, notice required); 3.4 end of support 2026-10-22; rebuild 3.5 LTS from pinned source.",
+      "status": "open"
+    },
+    {
+      "component": "Vendored xplanet and image libraries",
+      "notes": "xplanet svn-r224 (GPL-2.0-or-later): pin r224 source or rebuild; requires macOS 15 as shipped. libjpeg 9f (IJG credit), libpng 1.6.45, zlib 1.3.1, FreeFont (GPL-3.0+ with font exception).",
+      "status": "open"
+    },
+    {
+      "component": "Free Pascal RTL and Lazarus LCL (statically linked)",
+      "notes": "Static-linking exception (rtl/COPYING.FPC, COPYING.modifiedLGPL.txt); unmodified copies, no source obligation. Lazarus components with other licenses (IPro, Pascal Script, SynEdit) are tracked under the application entry.",
+      "status": "approved"
+    },
+    {
+      "component": "quicksat nonfree data",
+      "notes": "install_nonfree is not run",
+      "status": "excluded"
+    }
+  ],
+  "patches": [
+    {
+      "applies_to": "skychart",
+      "file": "0001-bgrabitmap-qualify-gradient-direction.patch",
+      "reason": "FPC 3.2.3 FPCanvas adds gdHorizontal/gdVertical (TFPGradientDirection), which shadow the LCL values in bgracanvas.pas; qualify them with BGRAGraphics. Same values on every FPC version.",
+      "sha256": "e497a72e9864eb90a9b8fb6fe192180aa1abe5ca23e659bdbc6b7162fed60f7a"
+    },
+    {
+      "applies_to": "skychart",
+      "file": "0002-macos-load-bundle-libraries-from-appdir.patch",
+      "reason": "Under the hardened runtime required for notarization, dlopen of a bare name no longer searches the current directory, so LoadLibrary('libcdcwcs.dylib') fails and skychart stops with 'Could not load libcdcwcs'. Add LoadAppLibrary in u_util: on macOS it loads slash(Appdir)+name first, then falls back to the bare name; elsewhere it is LoadLibrary. Used at all seven LoadLibrary call sites.",
+      "sha256": "266eb72811bff8b7ef6b4f58acbbd38f82c570aebf7c13dad0bb26bc3409c641"
+    }
+  ],
   "schema_version": 1,
-  "upstream_version": "4.3-5054",
   "sources": [
     {
-      "name": "skychart",
-      "url": "https://github.com/pchev/skychart.git",
-      "ref": "refs/tags/4.3-5054",
-      "commit": "b2e4038f70bdff0cf994846aea39dff2c05a03bc",
+      "commit": "96b9810c6a5058fa32ee307c64f409e59752800c",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -18,80 +67,31 @@
         "tools/data/Themes/src/LICENSE",
         "tools/data/Themes/src/LICENSE-KDE-BREEZE-ICONS",
         "tools/data/Themes/src/LICENSE-SKYCHART-BREEZE-ICONS"
-      ]
+      ],
+      "name": "skychart",
+      "ref": "refs/tags/4.3-5056",
+      "url": "https://github.com/pchev/skychart.git"
     }
   ],
-  "archives": [],
-  "patches": [
-    {
-      "file": "0001-bgrabitmap-qualify-gradient-direction.patch",
-      "sha256": "e497a72e9864eb90a9b8fb6fe192180aa1abe5ca23e659bdbc6b7162fed60f7a",
-      "applies_to": "skychart",
-      "reason": "FPC 3.2.3 FPCanvas adds gdHorizontal/gdVertical (TFPGradientDirection), which shadow the LCL values in bgracanvas.pas; qualify them with BGRAGraphics. Same values on every FPC version."
-    },
-    {
-      "file": "0002-macos-load-bundle-libraries-from-appdir.patch",
-      "sha256": "266eb72811bff8b7ef6b4f58acbbd38f82c570aebf7c13dad0bb26bc3409c641",
-      "applies_to": "skychart",
-      "reason": "Under the hardened runtime required for notarization, dlopen of a bare name no longer searches the current directory, so LoadLibrary('libcdcwcs.dylib') fails and skychart stops with 'Could not load libcdcwcs'. Add LoadAppLibrary in u_util: on macOS it loads slash(Appdir)+name first, then falls back to the bare name; elsewhere it is LoadLibrary. Used at all seven LoadLibrary call sites."
-    }
-  ],
+  "upstream_version": "4.3-5056",
   "vendored_binaries": [
     {
-      "source": "skychart",
-      "path": "system_integration/MacOSX/data/openssl-mac-arm64.tgz",
-      "sha256": "5e7dc32963d0af2b2ad33a0b74abd922224f16dc15f97dcb8f43f450801ad13b",
       "arch": "arm64",
       "contents": "libcrypto.3.dylib, libssl.3.dylib (installed into skychart.app/Contents/Frameworks)",
+      "corresponding_source": "UNRESOLVED: openssl-3.4.0 release tarball per library/openssl/make_openssl_mac.txt (Apache-2.0 has no source obligation). The 3.4 line reached end of upstream support on 2026-10-22: replace with OpenSSL 3.5 LTS built from a pinned tarball (docs/licenses.md).",
       "license": "Apache-2.0 (OpenSSL 3.4.0, 22 Oct 2024; built 2025-02-09)",
-      "corresponding_source": "UNRESOLVED: openssl-3.4.0 release tarball per library/openssl/make_openssl_mac.txt (Apache-2.0 has no source obligation). The 3.4 line reached end of upstream support on 2026-10-22: replace with OpenSSL 3.5 LTS built from a pinned tarball (docs/licenses.md)."
+      "path": "system_integration/MacOSX/data/openssl-mac-arm64.tgz",
+      "sha256": "5e7dc32963d0af2b2ad33a0b74abd922224f16dc15f97dcb8f43f450801ad13b",
+      "source": "skychart"
     },
     {
-      "source": "skychart",
-      "path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
-      "sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
       "arch": "arm64",
       "contents": "xplanet svn-r224, libjpeg 9f, libpng 1.6.45, zlib 1.3.1 (MacPorts), FreeMonoBold.ttf, rgb.txt, COPYING",
+      "corresponding_source": "UNRESOLVED: xplanet SVN trunk r224 (https://svn.code.sf.net/p/xplanet/code/trunk) built per library/xplanet/README-xplanet-mac.txt; not yet pinned. Binary requires macOS 15. Plan: build from pinned r224 in the build VM (docs/licenses.md).",
       "license": "xplanet GPL-2.0-or-later; libjpeg IJG; libpng libpng-2.0; zlib Zlib; FreeMono GPL-3.0-with-font-exception",
-      "corresponding_source": "UNRESOLVED: xplanet SVN trunk r224 (https://svn.code.sf.net/p/xplanet/code/trunk) built per library/xplanet/README-xplanet-mac.txt; not yet pinned. Binary requires macOS 15. Plan: build from pinned r224 in the build VM (docs/licenses.md)."
-    }
-  ],
-  "excluded_install_targets": [
-    {
-      "target": "install_nonfree",
-      "reason": "Installs data/quicksat including a Windows quicksat.exe and nonfree data; not redistributable without separate review"
-    }
-  ],
-  "license_review": [
-    {
-      "component": "SkyChart application and libraries",
-      "status": "open",
-      "notes": "docs/licenses.md: u_290.pas is GPL-3.0-or-later (skychart binary must be GPL-3.0-or-later); TurboPower IPro MPL-1.1, destructor.de XML parser (no-fee clause), getdss and plan404 (no license), mrecsort and enhedits (no grant) need rights holders; Synapse, Pascal Script, CALCEPH, libsql notices required."
-    },
-    {
-      "component": "Base data installed by install_data and install_doc",
-      "status": "open",
-      "notes": "docs/licenses.md: OpenNGC CC-BY-SA-4.0 attribution missing; textures, Milky Way, Rey/Tirion/Astronomy constellation figures have undocumented rights."
-    },
-    {
-      "component": "Vendored OpenSSL dylibs",
-      "status": "open",
-      "notes": "OpenSSL 3.4.0 (Apache-2.0, notice required); 3.4 end of support 2026-10-22; rebuild 3.5 LTS from pinned source."
-    },
-    {
-      "component": "Vendored xplanet and image libraries",
-      "status": "open",
-      "notes": "xplanet svn-r224 (GPL-2.0-or-later): pin r224 source or rebuild; requires macOS 15 as shipped. libjpeg 9f (IJG credit), libpng 1.6.45, zlib 1.3.1, FreeFont (GPL-3.0+ with font exception)."
-    },
-    {
-      "component": "Free Pascal RTL and Lazarus LCL (statically linked)",
-      "status": "approved",
-      "notes": "Static-linking exception (rtl/COPYING.FPC, COPYING.modifiedLGPL.txt); unmodified copies, no source obligation. Lazarus components with other licenses (IPro, Pascal Script, SynEdit) are tracked under the application entry."
-    },
-    {
-      "component": "quicksat nonfree data",
-      "status": "excluded",
-      "notes": "install_nonfree is not run"
+      "path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
+      "sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
+      "source": "skychart"
     }
   ]
 }
