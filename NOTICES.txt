@@ -62,3 +62,10 @@ SCAMP source revision d064c2fc7abc6cde43915ebf10a2b55c06b36ab3, poly.c/poly.h;
 imported into the WCS adapter with original notices retained.
 https://github.com/astromatic/scamp
 See docs/provenance/poly.md for original-runtime vectors and exact source hashes.
+
+CheckLst Pascal Script adapter
+Independent catoastro2026 implementation, GPL-3.0-or-later, from the reviewed
+public API specification and recorded original observations. Native control
+behavior is provided by Lazarus LCL CheckLst; Pascal Script remains credited
+separately above. Spec, process attestation and exact VM vector comparison:
+docs/specs/checklst.md and docs/provenance/checklst.md.

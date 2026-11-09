@@ -145,11 +145,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b"
     },
-    "skychart/upsi_checklst.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/28",
-      "reason": "Retained third-party-derived helper: source grant must be documented before approval.",
-      "sha256": "06046e0308f4a0ff93df05d9ee8d8f4deeed86ac3ec05752c5dbb5d6aaac2cbc"
-    },
     "system_integration/MacOSX/data/openssl-mac.tgz": {
       "issue": "https://github.com/pu-shd/cartes/issues/38",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

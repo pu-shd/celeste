@@ -151,3 +151,10 @@ all: https-check
 https-check: cdc$(EXEEXT)
 	CATOASTRO_FPC="$(FPC)" ../scripts/https-vectors.sh
 endif
+
+ifeq ($(OS_TARGET),darwin)
+.PHONY: checklst-check
+all: checklst-check
+checklst-check: cdc$(EXEEXT)
+	CATOASTRO_LAZARUS="$(LAZDIR)" ../tests/checklst/run-macos.sh
+endif

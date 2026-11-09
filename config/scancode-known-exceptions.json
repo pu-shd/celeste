@@ -882,12 +882,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "2834ce7bf0040aaab50ed82935a6eab7a0c4b178f29da7c5beadfd3269f56222"
     },
-    "skychart/upsi_checklst.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/28",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "06046e0308f4a0ff93df05d9ee8d8f4deeed86ac3ec05752c5dbb5d6aaac2cbc"
-    },
     "varobs/bitmaps/mainicon/varobs.svg": {
       "expression": "CC-BY-3.0",
       "issue": "https://github.com/pu-shd/cartes/issues/27",

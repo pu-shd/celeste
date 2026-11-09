@@ -59,3 +59,13 @@ def test_checklst_replacement_has_explicit_independent_license() -> None:
     assert "SPDX-License-Identifier: GPL-3.0-or-later" in text
     assert "UnitParser" not in text
     assert (ROOT / "docs/provenance/checklst.md").is_file()
+
+
+def test_native_vm_build_requires_exact_checklst_comparison() -> None:
+    makefile = (ROOT / "skychart/Makefile.in").read_text()
+    assert "all: checklst-check" in makefile
+    assert "../tests/checklst/run-macos.sh" in makefile
+    runner = (FIXTURES / "run-macos.sh").read_text()
+    assert "cmp tests/checklst/before-script.txt build/checklst/original-1.txt" in runner
+    assert "cmp tests/checklst/before-bindings.txt build/checklst/bindings-1.txt" in runner
+    assert "LIMITATION: pinned Pascal Script" in runner
