@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from tools.compliance import source_grants
 from tools.compliance.interpretations import AUTHORIZED, load_interpretations, notice_digest
 from tools.compliance.poly_license import resolve as resolve_poly_license
 
@@ -25,6 +26,7 @@ APPROVED = frozenset(
         "Apache-2.0",
         "BSD-3-Clause",
         "MIT",
+        "NTP-0",
         "CECILL-2.1",
         "MPL-2.0",
         "CC-BY-4.0",
@@ -114,6 +116,11 @@ def check(
     exceptions: list[str] = []
     findings: list[dict[str, Any]] = []
     interpreted: list[dict[str, str]] = []
+    try:
+        source_records = source_grants.load(root)
+    except (OSError, ValueError) as error:
+        source_records = {}
+        errors.append(str(error))
     headers, rows = report.get("headers"), report.get("files")
     if (
         not isinstance(headers, list)
@@ -204,6 +211,10 @@ def check(
         poly_grant = resolve_poly_license(path, content, expression)
         if poly_grant and compatible(poly_grant["effective_expression"], approved):
             interpreted.append(poly_grant)
+            continue
+        explicit_grant = source_grants.resolve(source_records, path, content, expression)
+        if explicit_grant and compatible(explicit_grant["effective_expression"], approved):
+            interpreted.append(explicit_grant)
             continue
         resolved = (interpretations or {}).get(path)
         if (
@@ -344,6 +355,7 @@ def main() -> int:
         return 0
     if not all((args.report, args.exceptions, args.output)):
         parser.error("--report, --exceptions and --output are required for a scan gate")
+    source_grants.load(args.root, required=True)
     report = json.loads(args.report.read_text())
     baseline = load_exceptions(args.baseline) if args.baseline else None
     result = check(

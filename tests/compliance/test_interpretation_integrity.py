@@ -54,9 +54,9 @@ def test_accepted_owner_interpretation_pins_notices_not_ordinary_caller_code(
     allowed = json.loads((ROOT / "config/scancode-known-exceptions.json").read_text())["files"]
     allowed = {key: value for key, value in allowed.items() if key in selected}
     result = check(tmp_path, report, allowed, expected=selected, interpretations=accepted)
-    assert result["result"] == "pass-with-known-exceptions", result
-    assert len(result["interpretations"]) == 6
-    assert result["exceptions"] == ["skychart/component/indiclient/indibasedevice.pas"]
+    assert result["result"] == "pass", result
+    assert {row["path"] for row in result["interpretations"]} == selected
+    assert result["exceptions"] == []
     assert not compatible("GPL-2.0-only")
 
 
