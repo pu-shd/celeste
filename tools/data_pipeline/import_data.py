@@ -21,6 +21,16 @@ def install(
     rows = manifest.get("files", [])
     if not rows or {row["path"] for row in rows} != expected or len(rows) != len(expected):
         raise ValueError("manifest does not cover all installation inputs")
+    directories = []
+    for name in safe_file(root, "tools/dir.lst").read_text().splitlines():
+        if not name:
+            continue
+        if name not in {"data", "cat", "doc"} and not safe_data_path(name):
+            raise ValueError("unsafe installation directory")
+        target = destination / name
+        if not target.resolve().is_relative_to(destination.resolve()) or target.is_symlink():
+            raise ValueError("escaping installation directory")
+        directories.append(target)
     # Validate every input before changing the destination.
     for row in rows:
         source = safe_file(root, row["source_path"])
@@ -31,6 +41,9 @@ def install(
         target = destination / row["path"]
         if not target.resolve().is_relative_to(destination.resolve()) or target.is_symlink():
             raise ValueError("escaping installation destination")
+    for directory in directories:
+        directory.mkdir(parents=True, exist_ok=True)
+        directory.chmod(0o755)
     for row in rows:
         source = root / row["source_path"]
         target = destination / row["path"]

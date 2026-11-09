@@ -226,7 +226,9 @@ def check(
                 if path.is_file() or path.is_symlink():
                     name = path.relative_to(installed).as_posix()
                     if name in native_paths:
-                        if path.is_symlink() or path.read_bytes()[:4] != b"\xcf\xfa\xed\xfe":
+                        with path.open("rb") as stream:
+                            header = stream.read(8)
+                        if path.is_symlink() or header != b"\xcf\xfa\xed\xfe\x0c\x00\x00\x01":
                             errors.append(f"native exclusion is not an arm64 Mach-O: {name}")
                     else:
                         actual.add(name)

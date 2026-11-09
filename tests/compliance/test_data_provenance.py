@@ -15,6 +15,7 @@ def fixture(root: Path) -> tuple[dict[str, Any], dict[str, str], set[str]]:
     data = root / "tools/data/example.txt"
     data.parent.mkdir(parents=True)
     data.write_bytes(b"original dataset\n")
+    (root / "tools/dir.lst").write_text("")
     pipeline = root / "tools/data-pipeline/import_data.py"
     pipeline.parent.mkdir(parents=True)
     pipeline.write_text("# inert unit-test fixture; never executed\n")
@@ -193,3 +194,35 @@ def test_data_pipeline_copies_verified_bytes_and_stops_before_partial_install(
     with pytest.raises(ValueError, match="checksum differs"):
         install(tmp_path, untouched, manifest, sources)
     assert not untouched.exists()
+
+
+def test_native_exclusion_requires_arm64_cpu_type(tmp_path: Path) -> None:
+    manifest, pending, expected = fixture(tmp_path)
+    installed = tmp_path / "installed"
+    folder = installed / "data"
+    folder.mkdir(parents=True)
+    (folder / "example.txt").write_bytes(b"original dataset\n")
+    (folder / "native").write_bytes(bytes.fromhex("cffaedfe07000001"))
+    result = check(
+        tmp_path,
+        manifest,
+        pending,
+        expected=expected,
+        installed=installed,
+        native_paths=frozenset({"data/native"}),
+    )
+    assert result["result"] == "fail" and result["errors"]
+
+
+def test_importer_preserves_empty_declared_directories(tmp_path: Path) -> None:
+    from tools.data_pipeline.import_data import install
+
+    manifest, _pending, _expected = fixture(tmp_path)
+    (tmp_path / "tools/data.lst").write_text("data/example.txt\n")
+    (tmp_path / "tools/cat.lst").write_text("")
+    (tmp_path / "tools/dir.lst").write_text("\ndata/script\ncat\n")
+    target = tmp_path / "output"
+    sources = {"schema_version": 1, "generated": [], "archives": [], "native_paths": []}
+    install(tmp_path, target, manifest, sources)
+    assert (target / "data/script").is_dir()
+    assert (target / "cat").is_dir()
