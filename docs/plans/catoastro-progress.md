@@ -755,3 +755,31 @@ retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/b
 - Integration progress PR94 merged after both CI jobs passed. Root PR93 is
   synchronized with that integration branch; no-conflict merge restores CI on
   the next push. Fork PR25 recipe documentation is updated before c61 pinning.
+
+### T11.2 accepted: c61 complete native dependency build
+
+- Fork PR25 merged at `76f8d24cdec6d36557f20ca07b415b28a516d087`; complete tree is identical to tested
+  `64b6ab125424ff83118fdf931527063d914e6130` (proof tree `e32aea8ee84a4052f9b532c76c486bcc8bd9aea3`).
+- VM candidate **4.3-5054-c61** builds every shipped native dependency from
+  pinned source. Build log: /Users/bino/cartes-work/sign/4.3-5054-c61/arm64/logs/build.log.
+  Automated native report: /Users/bino/cartes-work/sign/4.3-5054-c61/arm64/reports/native-candidate.json.
+  Launch and crash checks pass; manual tests remain unrun.
+- Complete structural map check: **27 maps PASS**, all **11 required** output
+  maps exactly once, arm64 throughout, no forbidden components/files, no errors.
+  Strict parser and complete collection unchanged. JPEG's original GNU export
+  input is byte-preserved as .exports with checked makefile references in the
+  guest; upstream tarballs are unchanged.
+- Earth PNG/JPEG and Moon PNG renders pass transferred decode/hash checks.
+  Native metadata checks prove arm64/minos11/@rpath IDs/approved dependencies;
+  PNG uses system zlib. Installed native hashes equal their compiled inputs.
+  Earth/Moon exported previews inspected; owner candidate manual tests not run.
+- Corresponding-source evidence archive rechecked exact OpenSSL3.5.9, JPEG9f,
+  libpng1.6.59, GNU auxiliary2.72 tarballs and the233file Xplanet r224 export.
+  No prebuilt native archive or UNRESOLVED lock marker remains.
+- Source CI42596497584 all four jobs pass;235local source checks/zero skips.
+  Packaging399local checks/zero skips. Root CI42596543842 passed after retrying
+  a network-unreachable download failure, with original URLs/hashes unchanged.
+  Golden871eb2ec224989d3/toolchain now verified. Main pin/final CI and packaging
+  PR93 merge complete the task; source-main workflow is monitored separately.
+- W10 data rights and T13 installed full notices remain open. This accepts the
+  source build/render boundary, not a legal-release or manual-testing approval.
