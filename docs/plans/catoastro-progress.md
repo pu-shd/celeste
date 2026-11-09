@@ -1028,3 +1028,42 @@ Native report: /Users/bino/cartes-work/sign/4.3-5054-c67/arm64/reports/native-ca
 Evidence: work/catoastro-execution/T10.3-c67-{linkmaps,installed-comparison}.json
 and T10.3-main-tree-proof.json. Source-main and final packaging CI are monitored.
 No manual candidate tests, signing, notarization or publication performed.
+
+### T10.7 complete credit inventory and preferred font source under validation
+
+Fork PR30 now includes all accepted W10 data replacements through c67. The
+complete installed credit test covers Gaia/DPAC/CDS, OpenNGC/DSoutlines, NASA/JPL,
+IERS/USNO/BIPM, MPC/eclipses, themes and retained fonts. Two mandatory installed
+OpenNGC/DSoutlines notice files are included. The unchanged FreeMono Bold font
+is traced to Debian20120503-4; its preferred SFD source, generation/package rules,
+GPL3 and Font-exception2.0 text are retained in corresponding source. Full font
+hash is unchanged; provenance comparison normalizes only historical head dates
+and checksums, never glyphs or metrics.
+
+Combined source259 local checks/zero skips;1127 installed records,186 still
+pending rights. No pending hash was rebaselined. Fork CI is monitored; provisional
+candidate4.3-5054-c68 will exercise the complete normal VM/native/map/data path
+once exact-head fork checks pass. Source archive coverage is rechecked with
+the preferred font sources. This establishes credits, not approval of unknown
+redistribution grants. Owner W12 deferral and provisional naming remain in force.
+
+### T10.7 accepted: complete required credits and preferred font sources
+
+Candidate4.3-5054-c68 full VM build and automated-native PASS. All28 maps and
+11required outputs PASS, arm64 and zero forbidden hits/errors. All37 image
+previews pass. Installed1127-file comparison is exact, including both mandatory
+catalog NOTICE.txt files. FreeMono Bold full SHA remains unchanged.
+Fork PR30 merged asd499ca413b989e50130db7578112cdaae525fa98, tree-identical to tested24895a6d.
+Fork CI42636048023 all PASS;259 local source checks/zero skips. Packaging404
+local checks/zero skips and CI42636792555 PASS before the final main pin.
+
+Corresponding-source proof covers9 complete nested components and47 exact
+pipeline/input/license files, including FreeMono preferred SFD/Makefiles and
+Debian rules, all34 planetary inputs, Earth input and Gaia density source.
+Proof: work/catoastro-execution/T13.3-c68-preferred-source-proof.json.
+Build log: /Users/bino/cartes-work/sign/4.3-5054-c68/arm64/logs/build.log.
+Native report: /Users/bino/cartes-work/sign/4.3-5054-c68/arm64/reports/native-candidate.json.
+Map/data/tree proofs: work/catoastro-execution/T10.7-c68-{linkmaps,installed-comparison}.json
+and T10.7-main-tree-proof.json.186 data-rights rows and global source exceptions
+remain visible for T13.4; credits do not imply permission. Full installed legal
+outputs remain T13.1. Owner manual testing and release stages remain unrun.
