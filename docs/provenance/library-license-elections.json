@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "path": "skychart/library/calceph/Makefile.am",
+      "original_sha256": "824d228327386087c20a769a7a62565486fe19e53c4507a0474cd7c7d76a6a50",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/Makefile.in",
+      "original_sha256": "446b4faa3d123e457e87b0fa646a2aa6176eaa4cdf159e2a87340f806261b747",
+      "scan_expression": "FSFULLRWD AND ((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1 AND FSFULLRWD"
+    },
+    {
+      "path": "skychart/library/calceph/Makefile.mingw",
+      "original_sha256": "8add8d5dcbe929adcabb9b681c8c0aca2cf1b97442e2e17a9a8b2bbceed334f6",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/Makefile.vc",
+      "original_sha256": "467bd048bec6e38c717e608981a353bdd6a5fe41017b5c38a64b89edd8142943",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calceph.c",
+      "original_sha256": "c79f15970349845008f8925cb972109d9b0eccddfea31f8666899dd0d9060972",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calceph.h",
+      "original_sha256": "91e3341710e18070057138d81cfe4add88f2f71ebd0b590206ba7072d9bf65be",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephast.c",
+      "original_sha256": "257af5a8f144c90dc935e91180e0d2cf702b9bdc7c4fc1c11ffe05d52dddb157",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephbinpckio.c",
+      "original_sha256": "755dfcc73bed52165c9500c5ea3819b8bde5716a2baa26f08771b589714a61bf",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephchebyshev.c",
+      "original_sha256": "0a41dd25a5009508f54ceadba8658d92af35f7b97ab443fd61d1e0b528eec3b7",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephchebyshev.h",
+      "original_sha256": "9fcd86d5b0851b15766b10f3b5dc170442555ef81b39365891bc3de22f5177ce",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephdebug.h",
+      "original_sha256": "52fbb2a2dc7836e550ba540db4b3dde2185095df3cc26ee7ee9c2b1e2ce332c9",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephfileversion.c",
+      "original_sha256": "40e123ae7b9e7c33ee91f348ae6b9f4c252ccb61cb52f193a209f091519a584e",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephinpop.h",
+      "original_sha256": "bf259e18e1e1a1e51658886902af070f4c25992b5cff91d4defa73d160d28827",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephinpopfileversion.c",
+      "original_sha256": "c4b18293a43736ecc93b723e9c75df2a234cebff24fcdcb621ad94d4fd97f4db",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephinpopio.c",
+      "original_sha256": "0a83f324ebed5616be367fe632592c9d0aea9d989aa62035c8682246ca4c6d4f",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephinpoporientrecord.c",
+      "original_sha256": "6122a6d763e91dfd176d24bc02efa1d385dc4b888472a4e2cdead3443979bb8d",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephinpoppositionrecord.c",
+      "original_sha256": "13a8bd4b83dd2a8670e8a8dc00bca5802f63422dcea1296a1007d45fc0adb63c",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephinpoptime.c",
+      "original_sha256": "1542390a12da6a49504f141d3272b7e81d80cf8c296762227615632ff6633cfb",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephinternal.h",
+      "original_sha256": "79590ad72285f2f4b605bbe24985bb7d1fd7e1016e92272e0b0216f2e03b2c8c",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephio.c",
+      "original_sha256": "5b89e64f911346f6b725a44ddffe826a257f41a94b3d6979681ca265cf9aae47",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephlink.c",
+      "original_sha256": "ab753f4b38a4d7af8030a87e51e3c6eb2ae940f286141d3e9de5fc5bcbc67037",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephorientrecord.c",
+      "original_sha256": "f43d62db5dd268186677af60d9e4bbb44aa23eb43aa27a37ba088c5fecbc0fb6",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephpam.c",
+      "original_sha256": "d528d0ebe6688394fd90d1e8d2d0ab415c4710943f7ddff613e7ea9e60c20a68",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephpositionrecord.c",
+      "original_sha256": "52a177bac1387a47c0f37764b07b4828a1ba51a945124bf4b246c2209710d011",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspice.c",
+      "original_sha256": "6754d8d1fe4b1c80dd72b55bdc98f8de6a85475cbeebce9dce0e7b8bd0240a38",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspice.h",
+      "original_sha256": "5dc8090ee5f061a5355dd9da3c2354eee7f476d017992f1f299532f06e56cce0",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspicefileversion.c",
+      "original_sha256": "4e8cd5e98469a21bbcdb149470899c6120de94ceb278dfcbb9d3c18099328ebc",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspiceorientrecord.c",
+      "original_sha256": "4b2e29962f623dc8d2b0ac062921f4c566339decd73026ac33467d704f0c107f",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspicepositionrecord.c",
+      "original_sha256": "c04d5fb77c68ded267b4e4c46edc4125906bb4bcf7f9677e14e825d6edbc3e26",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspicetime.c",
+      "original_sha256": "41835bdbd4b93b328d772f6215973742e2658de7af848562f48582dc0073030a",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkinterpolhermite.c",
+      "original_sha256": "e304876955ffec3f6eaf913a4b9a0404c56b702845dcfa3be0f0e5e0396e2524",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkinterpollagrange.c",
+      "original_sha256": "8bf8f75ff14876fa565dedd67e77f05a1155952e368a38c0dcc723d8b8afc0d9",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkio.c",
+      "original_sha256": "532831c43302266803a819f208e2f5ace6861517bfafdfd262083ce7ea8b8a96",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkseg1.c",
+      "original_sha256": "8b776147f6cd48440d3c894a57c8ecfe9957381e9d4810b780f7622e1b3a7cf9",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkseg12.c",
+      "original_sha256": "b1b24c0a98126a05ea61d29101a8096d6955f155e27dd6f0f131308be72b074f",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkseg13.c",
+      "original_sha256": "c1b545dc992279a92098192bfc11dcc7219cb8339db05a7e1e829108e2d53801",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkseg17.c",
+      "original_sha256": "8255f0479211a9f77c5265ade378acbd3b3f178555bd4604721818ab09910e3e",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkseg18.c",
+      "original_sha256": "08d9cb8458181ec74a028cbdc7505aca81d8f40cb0841baf7736172b0d2158c1",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkseg2.c",
+      "original_sha256": "803e39555c86fa498c799e192757f93ddcd71df8a76ba46ba40444ab00918b1b",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkseg21.c",
+      "original_sha256": "e7e85d12e3d608c54a162725b3d7ba48897aed99a371db8f8b6f87a52688befa",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephspkseg5.c",
+      "original_sha256": "a12c6378682dadead3486605da9d2cde47b09f070e9e4094688f7dd1c8434638",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephstatetype.c",
+      "original_sha256": "4031cc1593014a2e855756720edf6b247ebdb4a96d8cdad70d81090715572217",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephstatetype.h",
+      "original_sha256": "77d449709e61d93ded47022a16dbec2c17c1ba3c3dec32977bd54059c4585dd7",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephtime.c",
+      "original_sha256": "82c29537ad0ffa467f1c8197def485176ef10c08f0d7d19116f5865779b73112",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephtxtfkio.c",
+      "original_sha256": "fbc26c22028a7d4decbd2643bcee1a432e99bad7f679826a405ac0bb84152054",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephtxtmkio.c",
+      "original_sha256": "a46c2cf415a521511d806126fa86b0f7e4123b5c0842e72845634f92dc8265d0",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephtxtpckio.c",
+      "original_sha256": "49f3736081a8f62043c8024fdd2cc850d520b9ce6d29a27b61a16250b6bbf4eb",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephtxtpckorient.c",
+      "original_sha256": "10ff70231abeeb89c4e4338d55af5b71dc6596a0e9c554d409e3873165aabc98",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/calcephversion.c",
+      "original_sha256": "f5301423ae2aaa37b56b39e78b074458845994c493b4c3f337d86d720ae191d6",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/f2003calceph.f",
+      "original_sha256": "79cd0e7a3635763c62b6ca90a816c00d805448c08292d5f7e821a5193baa5dd6",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/f2003calceph.f.in",
+      "original_sha256": "092dc204ae07dbbc71987d195e3ba76f1642a9449a8e861b044eaf3c89a64729",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/f2003main.f",
+      "original_sha256": "a08f3cbed79181462118d2e11214868b8f83a06f6c6337b6273741326cc689d1",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/f90calceph.h",
+      "original_sha256": "eef939e5663986b6b454b46fa59bbad1394b4ae5749163d06a783b407a0a6ef0",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/f90calceph.h.in",
+      "original_sha256": "8b06797ea5fe265de717c9ef80e0a47844937254bb1419495d66a99594a84a57",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/interfaces_C_F90.c",
+      "original_sha256": "aaaab50e273a8e56528726d3e07090b759ad8fcb86c6424baa4875258bccc355",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/real.h",
+      "original_sha256": "68b44b6f77a287109aa645dcb5ef42fb29c9ca99f3911b7ea47e54fb07ae62a8",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/util.c",
+      "original_sha256": "03165d1f8258c0c8fd647294879e1b82ea125341f6e5a1cc0640af2e284a49cf",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/calceph/util.h",
+      "original_sha256": "11f18c7e1adcbfe5f50541eca1e8ed65a1b339d94500c0ccbe61747131cfdfab",
+      "scan_expression": "((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1"
+    },
+    {
+      "path": "skychart/library/chealpix/chealpix.c",
+      "original_sha256": "fd27fd615f37ecaeddac0e14c1aff03ee98658a156a96830653389b2787e70af",
+      "scan_expression": "GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later"
+    },
+    {
+      "path": "skychart/library/chealpix/chealpix.h",
+      "original_sha256": "3b29c154d03c0ad6705bd7a25c05d72123dafa3d3ec70cd38e45937409c19149",
+      "scan_expression": "GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later"
+    },
+    {
+      "path": "skychart/library/chealpix/test_chealpix.c",
+      "original_sha256": "eb7c40019e661cb7d812ba6373f3a21d8a5e8814c9a3eb438de331d76ce98e65",
+      "scan_expression": "GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later"
+    }
+  ],
+  "evidence": {
+    "LICENSES/CECILL-2.1.txt": "4ea234937bc7b0aa5247e436690d1eb9324875bc7590ecde50befd38e35190a5",
+    "LICENSES/GPL-2.0-or-later.txt": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+    "LICENSES/FSFULLRWD.txt": "e1d905d45b956dcf22c5a7bebd382f3c8c90256ee46148dd479fc821097522d2"
+  }
+}
