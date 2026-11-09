@@ -1,15 +1,22 @@
-# Plan: catoastro, a license-clean macOS astronomy app derived from SkyChart
+# Plan: NavCeleste, a license-clean macOS astronomy app derived from SkyChart
 
 Status: proposed (2026-11-08). Owner: repository owner. Executors: one long-running agent
 or a pool of agents, coordinated as described in [Operating rules](#operating-rules-for-agents).
 
 This plan turns the independent macOS packaging of SkyChart / Cartes du Ciel into a
-separately named application, **catoastro**, that can be published without the license
+separately named application, **NavCeleste** (working name during Phases 0–1: catoastro), that can be published without the license
 blockers found in [docs/licenses.md](../licenses.md). Every blocker is resolved by
-rewriting, substituting, removing, or documenting, never by ignoring it. catoastro remains
+rewriting, substituting, removing, or documenting, never by ignoring it. NavCeleste remains
 free software: the whole is distributed under **GPL-3.0-or-later**, upstream copyright and
 attribution are kept, and it is clearly identified as a modified version of SkyChart by
 Patrick Chevalley, not endorsed by him.
+
+**Naming (owner decision, 2026-11-09).** The product name is **NavCeleste**. Until T12.8,
+the working name `catoastro` stays in existing identifiers: the fork repository
+`pu-shd/catoastro`, the packaging branch `catoastro`, the milestone, labels, the
+`CATOASTRO_SOURCE_SSH_KEY` secret, file paths such as `docs/plans/catoastro-*.md`, and code
+identifiers. Hashed or signed evidence (provenance attestations, recorded vectors, release
+records) keeps the name it was produced under and is never rewritten.
 
 ## Contents
 
@@ -25,7 +32,7 @@ Patrick Chevalley, not endorsed by him.
 
 ## Goal and definition of done
 
-catoastro 1.0 for Apple Silicon is ready to publish when **all** of these hold:
+NavCeleste 1.0 for Apple Silicon is ready to publish when **all** of these hold:
 
 1. No linked code carries a license that is unknown, absent, or incompatible with
    GPL-3.0-or-later. Proof: the FPC link map of every shipped executable and dylib (`-Xm`)
@@ -39,7 +46,7 @@ catoastro 1.0 for Apple Silicon is ready to publish when **all** of these hold:
    `NOTICES.txt` with every required credit (Synapse, CALCEPH, HEALPix, WCSTools, OpenSSL,
    IJG, libpng, OpenNGC, Gaia/CDS, JPL, IERS, MPC, Espenak, and any kept component's credit).
 4. The source tarball published beside the DMG contains the exact source of everything
-   shipped (catoastro fork commit, Lazarus, FPC, OpenSSL, xplanet, libjpeg, libpng, data
+   shipped (NavCeleste fork commit, Lazarus, FPC, OpenSSL, xplanet, libjpeg, libpng, data
    pipelines and their inputs or download manifests).
 5. Branding: no “Cartes du Ciel” or “SkyChart” product naming, bundle IDs, icons, or
    private-directory names remain, except in attribution and in the import of existing
@@ -76,7 +83,7 @@ Build and test commands (packaging repo, macOS host with the VM backend):
 ## Architecture decisions
 
 **AD1. Source of truth moves to a fork.** Rewrites are too large for a patch queue. Create
-`pu-shd/catoastro` (owner action) from `pchev/skychart` with full history, branch `main`
+`pu-shd/catoastro` (owner action; renamed to `pu-shd/navceleste` in T12.8) from `pchev/skychart` with full history, branch `main`
 from tag `4.3-5054`, and apply patches 0001 and 0002 as its first commits. The packaging
 repository pins the fork commit instead of upstream and records upstream as `based_on`.
 Upstream changes are merged into the fork deliberately (`upstream/*` tags), never
@@ -94,7 +101,7 @@ blocking). If a rights holder grants permission later, the rewrite may be kept a
 **AD4. Clean-room for anything rewritten from encumbered code.** See the protocol below.
 Code with no license grant may be read, but its expression may not be copied.
 
-**AD5. macOS first.** catoastro ships for macOS on Apple Silicon. A replacement may use
+**AD5. macOS first.** NavCeleste ships for macOS on Apple Silicon. A replacement may use
 Cocoa APIs directly through FPC's `CocoaAll` bindings. Cross-platform fallbacks are a
 non-goal unless cheap; never break compilation of the LCL code paths that remain.
 
@@ -136,7 +143,7 @@ Applies to tasks marked **clean-room** (T5, T6, T9, optional T3.2 and T8.2).
 
 * **Spec author** (one agent): may read the encumbered source and its callers. Writes
   `docs/specs/<component>.md` containing only behavior: public API surface (names,
-  signatures, published properties and events as used by catoastro), file formats,
+  signatures, published properties and events as used by NavCeleste), file formats,
   invariants, error cases, and test vectors (inputs and expected outputs captured by
   running the current build). No source code, no pseudo-code transcribed from the
   original, no comments copied.
@@ -186,7 +193,7 @@ Used by `skychart/pu_detail.pas` (object details) and `skychart/pu_getdss.pas`.
 | Task | Description | Accept |
 | --- | --- | --- |
 | T1.1 | Research memo: can recipients use the Lazarus IPro files under MPL-2.0 via MPL-1.1 §6.2 (MPL-2.0 is GPL-compatible unless marked “Incompatible With Secondary Licenses”)? Check every IPro file's notice for exclusions | `docs/provenance/turbopower-ipro.md` memo; **OWNER** decides whether to rely on it |
-| T1.2 | Regardless of T1.1, replace IPro in catoastro with `cu_htmlview.pas`: a Cocoa view (`WKWebView`, or `NSTextView` with HTML import into `NSAttributedString`) hosted in an LCL control, with link-click callbacks and the same HTML that `pu_detail` already generates | Link map has no `Ip*` units; detail window shows object data, images and working links (native test manual question added); `pu_getdss` dialog works |
+| T1.2 | Regardless of T1.1, replace IPro in NavCeleste with `cu_htmlview.pas`: a Cocoa view (`WKWebView`, or `NSTextView` with HTML import into `NSAttributedString`) hosted in an LCL control, with link-click callbacks and the same HTML that `pu_detail` already generates | Link map has no `Ip*` units; detail window shows object data, images and working links (native test manual question added); `pu_getdss` dialog works |
 
 ### W2. destructor.de XML parser (no-fee clause)
 
@@ -217,7 +224,7 @@ DE440 for 2000–2050 only (`data/jpleph/lnxp2000p2050.440`).
 | Task | Description | Accept |
 | --- | --- | --- |
 | T4.1 | Make CALCEPH plus JPL ephemerides (US-government work, public) the primary source over a wider default span (for example DE440 1550–2650 trimmed to the bodies used), with an optional in-app download of DE441 for ancient and far-future dates | Positions match JPL Horizons within 0.1″ across the span (tests with recorded Horizons vectors) |
-| T4.2 | Replace plan404 as the out-of-range fallback with catoastro's own compact model: an offline fitter (Python, in `tools/data-pipeline/planfit/`) that fits periodic or Chebyshev series to DE441 over −3000…+3000, emits coefficient tables, and a small evaluator in Pascal. Written from first principles and JPL data only; not derived from plan404 | Deviation vs DE441 within 1″ (inner planets) and 2″ (outer) over the fitted range, documented in the provenance record; `pu_tray` uses the new API |
+| T4.2 | Replace plan404 as the out-of-range fallback with NavCeleste's own compact model: an offline fitter (Python, in `tools/data-pipeline/planfit/`) that fits periodic or Chebyshev series to DE441 over −3000…+3000, emits coefficient tables, and a small evaluator in Pascal. Written from first principles and JPL data only; not derived from plan404 | Deviation vs DE441 within 1″ (inner planets) and 2″ (outer) over the fitted range, documented in the provenance record; `pu_tray` uses the new API |
 | T4.3 | Delete `library/plan404` and its loader code | Link map and app folder have no plan404 |
 
 ### W5. mrecsort (no grant) **clean-room**
@@ -246,7 +253,7 @@ Used by `cu_database.pas`, `cu_planet.pas`, `cu_fits.pas`; SQLite comes from the
 
 | Task | Description | Accept |
 | --- | --- | --- |
-| T7.1 | Exercise MAL §9a: add a fork notice stating catoastro distributes libsql under GPL-3.0-or-later; remove the Zeos-derived `libmysql.pas` and the MySQL backend from the macOS build | Notice in `NOTICES.txt`; build passes; database features work on SQLite |
+| T7.1 | Exercise MAL §9a: add a fork notice stating NavCeleste distributes libsql under GPL-3.0-or-later; remove the Zeos-derived `libmysql.pas` and the MySQL backend from the macOS build | Notice in `NOTICES.txt`; build passes; database features work on SQLite |
 | T7.2 (later) | Optional migration to FPC `sqldb` + `SQLite3Conn` to drop libsql entirely | Database tests pass |
 
 ### W8. Ambiguous grants in project code
@@ -284,17 +291,22 @@ Used by `cu_database.pas`, `cu_planet.pas`, `cu_fits.pas`; SQLite comes from the
 | T11.1 | Build OpenSSL 3.5 LTS from a pinned, hashed release tarball in the build VM (`Configure darwin64-arm64-cc shared`, macOS 11 target, `@rpath` install names); drop `openssl-mac-arm64.tgz` | HTTPS downloads work; tarball in the source archive |
 | T11.2 | Build xplanet from SVN r224 (or a newer pinned revision), libjpeg 9f and libpng from pinned tarballs, linking macOS's zlib; macOS 11 minimum; drop `xplanet-mac-arm64.tgz` | `xplanet` `minos 11.0`; planet images render; sources in the archive; `UNRESOLVED` markers gone |
 
-### W12. Rebrand to catoastro
+### W12. Rebrand to NavCeleste
+
+Deferred by the owner (2026-11-09) until after a complete, working build and the current
+run's handoff; only T12.6 runs earlier, as part of W13. Do not start T12.1–T12.5, T12.7 or
+T12.8 before the owner lifts the deferral. Name clearance (O2) must be recorded first.
 
 | Task | Description | Accept |
 | --- | --- | --- |
-| T12.1 | Product naming: `catoastro.app` (and the varobs companion), bundle IDs under the owner's prefix, executable names, DMG and asset names, Info.plist (`CFBundleName`, copyright “catoastro contributors; based on SkyChart © Patrick Chevalley and contributors”) | No product naming of SkyChart/Cartes du Ciel outside attribution |
+| T12.1 | Product naming: `NavCeleste.app` (and the varobs companion), bundle IDs under the owner's prefix, executable names, DMG and asset names, Info.plist (`CFBundleName`, copyright “NavCeleste contributors; based on SkyChart © Patrick Chevalley and contributors”) | No product naming of SkyChart/Cartes du Ciel outside attribution |
 | T12.2 | New icons that fill the squircle for macOS 26 (Tahoe) and later; catgen and varobs icons | Icons reviewed by the owner |
-| T12.3 | UI strings and translations (37 Pascal units and the `.po` files mention the old names): change product naming, keep author credits; About box lists upstream authors, catoastro contributors, and required credits | Translation files updated; About shows attribution |
-| T12.4 | Private data directory `~/Library/Application Support/catoastro`, with a one-time offer to import settings and user catalogs from `…/skychart` | Import tested on a VM with an existing SkyChart profile |
-| T12.5 | Network identity: user agent, help and update URLs point to catoastro; no requests attributed to SkyChart's servers except documented data sources | Grep plus a test of the user-agent string |
-| T12.6 | GPL §5 notices: a `CHANGES.md` and a modification notice in each modified file (“Modified by catoastro contributors, 2026”) | REUSE and a script check modified files carry notices |
-| T12.7 | Packaging repo: rename artifacts and release notes (“catoastro, a modified version of SkyChart; not endorsed by its authors”), DMG README, release record schema fields | Release notes and DMG README reviewed by the owner |
+| T12.3 | UI strings and translations (37 Pascal units and the `.po` files mention the old names): change product naming, keep author credits; About box lists upstream authors, NavCeleste contributors, and required credits | Translation files updated; About shows attribution |
+| T12.4 | Private data directory `~/Library/Application Support/NavCeleste`, with a one-time offer to import settings and user catalogs from `…/skychart` | Import tested on a VM with an existing SkyChart profile |
+| T12.5 | Network identity: user agent, help and update URLs point to NavCeleste; no requests attributed to SkyChart's servers except documented data sources | Grep plus a test of the user-agent string |
+| T12.6 | GPL §5 notices: a `CHANGES.md` and a modification notice in each modified file (“Modified by catoastro contributors, 2026”; landed during the current run under the working name, and changed to “NavCeleste contributors” in T12.8) | REUSE and a script check modified files carry notices |
+| T12.7 | Packaging repo: rename artifacts and release notes (“NavCeleste, a modified version of SkyChart; not endorsed by its authors”), DMG README, release record schema fields | Release notes and DMG README reviewed by the owner |
+| T12.8 | Repository and identifier rename: rename `pu-shd/catoastro` to `pu-shd/navceleste` (GitHub keeps a redirect; never reuse the old name); update the fork URL in `upstream.lock.json`, CI workflows and the deploy-key title; rename the secret to `NAVCELESTE_SOURCE_SSH_KEY` together with #56; rename the packaging branch `catoastro` to `navceleste`, the milestone to “NavCeleste 1.0”, the `catoastro` label, `docs/plans/catoastro-*.md` to `docs/plans/navceleste-*.md`, and code identifiers in `src/cartes` and tests; change the T12.6 notices and `CHANGES.md` to “NavCeleste contributors”, updating their pinned hashes in reviewed commits; leave hashed or signed historical evidence unchanged and add a note mapping catoastro to NavCeleste | `git grep -i catoastro` finds only historical evidence and the mapping note; both CIs, `verify-inputs`, a VM build and the native test pass; fetching via the old repo URL still resolves through the redirect |
 
 ### W13. Compliance outputs
 
@@ -309,7 +321,7 @@ Used by `cu_database.pas`, `cu_planet.pas`, `cu_fits.pas`; SQLite comes from the
 
 | Task | Description | Accept |
 | --- | --- | --- |
-| T14.1 | Full release run for catoastro 1.0: prepare (non-provisional), build, candidate test, sign, notarize, final clean-VM test, `publish --dry-run` | All stages complete; **OWNER** answers the manual questions and approves publishing |
+| T14.1 | Full release run for NavCeleste 1.0: prepare (non-provisional), build, candidate test, sign, notarize, final clean-VM test, `publish --dry-run` | All stages complete; **OWNER** answers the manual questions and approves publishing |
 
 ## Schedule and dependencies
 
@@ -341,13 +353,14 @@ finishes first.
 | ID | Decision or action | Needed by |
 | --- | --- | --- |
 | O1 | Create `pu-shd/catoastro`; bundle-ID prefix; website and source-request contact | T0.2 |
-| O2 | Name clearance for “catoastro” (trademark search in the US/EU; App Store and GitHub collisions) | T12.1 |
+| O2 | Name clearance for “NavCeleste” (trademark search in the US/EU; App Store, Mac App Store and GitHub collisions; note the similarly named celestial-navigation apps such as “Celestial Nav”) | T12.1 |
 | O3 | Whether to rely on the MPL-1.1 → MPL-2.0 path (T1.1) in addition to replacing IPro | before release |
 | O4 | Accept the “or later” interpretation for indiclient and config units (T8.1), or fund T8.2 | before release |
 | O5 | Keep or drop Pascal Script scripting (T9.1); want DSS CD-ROM support back (T3.2)? | Phase 1 |
 | O6 | Send one message to Patrick Chevalley: announce the fork and its name, offer patches 0001/0002 and future fixes, ask about plan404 and getdss terms, IPro, the truncated “or later” lines, and data sources (Milky Way, textures, constellation figures). Positive answers can retire tasks early | any time |
 | O7 | Optional legal review of `docs/licenses.md` and this plan's interpretations | before release |
 | O8 | Approve the icon, About box, release notes, and the final publish | Phase 2–3 |
+| O9 | Whether to also rename the packaging repository `pu-shd/cartes` (its name comes from “Cartes du Ciel”) | T12.8 |
 
 ## Risks
 
