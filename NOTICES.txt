@@ -1,0 +1,24 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-FileCopyrightText: 2026 catoastro contributors
+
+catoastro third-party notices (work in progress)
+
+libsql GPL fork, 2026-11-08
+--------------------------
+catoastro distributes its fork of the libsql package by Rene Tegel and the
+credited contributors under GPL-3.0-or-later. This is an explicit exercise of the
+Modified Artistic License (MAL) section 9a permission to change the fork's
+license to GPL, together with its section 9b confirmation. The original authors
+retain all rights to license their own releases. Original copyright notices and
+disclaimers are preserved; the original MAL text remains in
+skychart/component/libsql/ModifiedArtisticLicense.txt for provenance, and the
+GPL text is in LICENSES/GPL-3.0-or-later.txt.
+
+The Zeos-derived libmysql.pas and its pasmysql backend are removed, rather than
+included in this licensing election. Other separately licensed material retains
+its original terms and credits, including the utf8util contributors' notices;
+this notice asserts no ownership of third-party work.
+
+Changes: remove MySQL registration/backend references; retain the application's
+SQLite backend. Modified source files carry dated change notices. No original
+author endorsement is implied.
