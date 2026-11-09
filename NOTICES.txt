@@ -86,3 +86,9 @@ NASA/TP-2008-214170 (solar) and NASA/TP-2009-214173 (lunar).
 https://eclipse.gsfc.nasa.gov/solar.html
 https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html
 Explicit reproduction condition: LICENSES/LicenseRef-Espenak-Reproduction.txt.
+
+Seventeen SkyChart translations with explicit package-license grants:
+Copyright Rosetta Contributors and Canonical Ltd (original dated headers retained).
+GPL-2.0-or-later; original translation/contributor credits are preserved in the
+PO files in corresponding source. Exact reviewed list: data/language-grants.json.
+Other translation provenance remains separately tracked; no blanket BSD claim.

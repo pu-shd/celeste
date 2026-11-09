@@ -3108,3 +3108,24 @@ Files: tools/data/eclipses/5MKSEcatalog.txt
 Copyright: Fred Espenak and Jean Meeus, NASA GSFC
 License: LicenseRef-Espenak-Reproduction
 Comment: Explicit archived inclusion or reproduction grant; see docs/provenance/mpc-eclipses.md.
+
+Files: tools/data/language/skychart.ar.po
+ tools/data/language/skychart.fa.po
+ tools/data/language/skychart.gu.po
+ tools/data/language/skychart.ja.po
+ tools/data/language/skychart.ku.po
+ tools/data/language/skychart.lo.po
+ tools/data/language/skychart.ml.po
+ tools/data/language/skychart.mr.po
+ tools/data/language/skychart.oc.po
+ tools/data/language/skychart.sc.po
+ tools/data/language/skychart.si.po
+ tools/data/language/skychart.sk.po
+ tools/data/language/skychart.sr.po
+ tools/data/language/skychart.sv.po
+ tools/data/language/skychart.th.po
+ tools/data/language/skychart.tr.po
+ tools/data/language/skychart.zh_CN.po
+Copyright: Rosetta Contributors and Canonical Ltd; original dated notices retained per file
+License: GPL-2.0-or-later
+Comment: Explicit same-package grants; see data/language-grants.json.

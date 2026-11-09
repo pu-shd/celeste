@@ -2390,11 +2390,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "60728c86015ab66c2b0495e1f29448a139b02bd1f566c8f28117d1046ab445b3"
     },
-    "tools/data/language/skychart.ar.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "75dd87d5616188b35c459199239cc14d9622751c10ecfab24678d0a103ea98b4"
-    },
     "tools/data/language/skychart.br.po": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -2440,20 +2435,10 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "49a4b2e1d4334ec6a8241e41dd35005e39bffd518157464bffc10a1cc431c1f1"
     },
-    "tools/data/language/skychart.fa.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "ba72565a2d8caed48838dc79cc1acd4da9aca3c6d71563adea1e7efe50546950"
-    },
     "tools/data/language/skychart.fr.po": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "8d16379cab291a31e2ba0777a1a75b85fd00c0f792db4119324853ef03bfbc01"
-    },
-    "tools/data/language/skychart.gu.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "970961c23216190945a119717942ba72a8c7029b07bfba55dac6f864a49086a7"
     },
     "tools/data/language/skychart.hr.po": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
@@ -2475,35 +2460,10 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "f8c89caf9f7f1aa3ecbc1604ce1849888fa9b255839b2792ff69c8d770bcbfc2"
     },
-    "tools/data/language/skychart.ja.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "e3e56cb736e1fc20b6bce1fe9ce26478602a1c8d1f67c3fb04afe3bdf9c49c0e"
-    },
-    "tools/data/language/skychart.ku.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "a4b2d8a17748c45b8649c34cceffaa2960ea9d2d2322187692111dfbb70ca8bc"
-    },
     "tools/data/language/skychart.lang": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "456632095995ab898050999c174fe78aa54813daf570c955601da79c49b10b35"
-    },
-    "tools/data/language/skychart.lo.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "84dac8becf58cd03726b37c93a615358b4711c51ca55e48976a8012002e2b583"
-    },
-    "tools/data/language/skychart.ml.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "0657870cf148c19ff297d6325125cc037aaf34de5115d1ab8c70ac0e637ef263"
-    },
-    "tools/data/language/skychart.mr.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "662335249037f28ed036d5fe2073820efabd68790a6e59ee2250ee1b2adb0cec"
     },
     "tools/data/language/skychart.nb.po": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
@@ -2519,11 +2479,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "88f32000908aabab43f238ef8e8848f8b363b2e84851fd8477dc89b592941746"
-    },
-    "tools/data/language/skychart.oc.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "410161cc92ea1aea444011bf45e75851731b53c9f0891c806f372c1aff95c881"
     },
     "tools/data/language/skychart.pl.po": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
@@ -2550,45 +2505,10 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "1e7fee022aa99d7877efe31c2f5de35496c648a4d674dc5bba41e88f5da5a7f8"
     },
-    "tools/data/language/skychart.sc.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "4fe62bcedc60c3b3939de457acf4e2c8ea6acf777f317434cc5eb2792dea603d"
-    },
-    "tools/data/language/skychart.si.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "02f82cf74eb357e11dbd2d8f80dd86f0c31398901ba31beb786622a5c7255bb0"
-    },
-    "tools/data/language/skychart.sk.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "908e2be4b079c1ceb8803837e7b82d4a54445f6867e2bfb79e02163d18ae6237"
-    },
     "tools/data/language/skychart.sl.po": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "4af9da60e5ab2de8e3dfa08e191b84a6d7078468f2c02cec1becfd8a18324dd5"
-    },
-    "tools/data/language/skychart.sr.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "59d4ee0e9f1e722f340f1b5eee206791ad8d6a130f09f78a2b3f14d93005d102"
-    },
-    "tools/data/language/skychart.sv.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "836f93bc2dac9176a1cdb4823e491c576626ddfdc78e8c609fcd8f329873881d"
-    },
-    "tools/data/language/skychart.th.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "d6fc1b50008ff20c5ac3e228168963b828b41c61c87a1fbce655ce2ca0824690"
-    },
-    "tools/data/language/skychart.tr.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "9cb9e578e3e61efced0aad02f05d05d6040cd04d3180577a4757a5a8ac511cae"
     },
     "tools/data/language/skychart.uk.po": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
@@ -2599,11 +2519,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "da5850458be8c5dad191325841e4e780f46016855829c57cc67b471e66ec8a23"
-    },
-    "tools/data/language/skychart.zh_CN.po": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "7d178c921366f298864fe3758e0c442ce58cde48b5bf94b1c92d0a332191add9"
     },
     "tools/data/language/skychart.zh_HK.po": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
