@@ -2490,11 +2490,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "c8983e8a6d5d4ea8c1b9d9c3c2bfbf022210a53e0d93cc39e25257d8155fead4"
     },
-    "tools/data/planet/FreeMonoBold.ttf": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "dbec28400fcb0b92f0c65ed37d25d1456a2d25d332d1801695e8224a0aaf00c2"
-    },
     "tools/data/planet/ariel.jpg": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

@@ -154,3 +154,13 @@ make_deltat.sh from those published series; leap-second and finals records
 retain their original content. Current application update URLs use the
 SkyChart mirror. These credits describe the retained data's documented origin;
 file-specific rights review stays separate from attribution.
+
+GNU FreeFont: FreeMono Bold
+
+Copyright2002-2012 GNU FreeFont contributors.
+GNU GPL-3.0-or-later WITH Font-exception-2.0. Original font notice remains
+embedded in FreeMonoBold.ttf; full GPL and exception texts are supplied.
+Preferred SFD source and Debian20120503-4 generation/package rules are retained
+in corresponding source under data/sources/freefont. See data/font-source.json
+and docs/provenance/freefont.md. The embedding exception does not remove source
+obligations for redistribution of the font itself.

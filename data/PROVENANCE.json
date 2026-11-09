@@ -12345,10 +12345,12 @@
       "source_path": "tools/data/planet/FreeMonoBold.ttf",
       "sha256": "dbec28400fcb0b92f0c65ed37d25d1456a2d25d332d1801695e8224a0aaf00c2",
       "size": 299136,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/planet/FreeMonoBold.ttf",
+      "license": "GPL-3.0-or-later WITH Font-exception-2.0",
+      "origin": "https://archive.debian.org/debian/pool/main/f/fonts-freefont/",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/freefont.md",
+      "evidence_sha256": "2c285f3e78d21ede919cb2820a96f42acf5631c3bdaaf380f73c8c72a303025e"
     },
     {
       "path": "data/planet/ariel.jpg",
