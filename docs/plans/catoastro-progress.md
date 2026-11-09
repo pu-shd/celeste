@@ -1168,3 +1168,22 @@ T13.1 actual c70 prepared-source collector proof:61 exact files,1,448,910bytes,
 all34 texture credits. Full Apache2 text comes from pinned OpenSSL LICENSE.txt.
 RootPR107 exact9b4758d CI42658134183 all PASS. ForkPR35/PR36 all four jobs PASS;
 c70 normal build continues. These are progress results, not global rights approval.
+
+### T12.6 accepted: dated notices and unchanged grant evidence
+
+Candidate4.3-5054-c70 full VM build and automated-native PASS. All31 maps and
+11required outputs PASS, arm64, zero forbidden hits/errors.37 renderer previews
+PASS; installed1127 data files match exactly. No data/exception hash changed.
+ForkPR34/35/36 all four CI jobs PASS; merged mainbc5e085c61900d4548abb361ed8d6c6b4f29f3f2
+is tree-identical to testeddebf15eb. Source285 local checks/zero skips.
+CHANGES.md and dated notices cover every changed original file against the frozen
+3460-file inventory. Co-located legal companions preserve binary/serialized data
+and exact O4 evidence; independent CheckLst body hash remains unchanged.
+
+Build log: /Users/bino/cartes-work/sign/4.3-5054-c70/arm64/logs/build.log.
+Native report: /Users/bino/cartes-work/sign/4.3-5054-c70/arm64/reports/native-candidate.json.
+Proofs: work/catoastro-execution/T12.6-c70-{linkmaps,installed-comparison}.json
+and T12.6-main-tree-proof.json. Root packaging406 local checks/zero skips.
+Issue105 policy/per-product evidence is merged, but generated credits/native legal
+outputs remain required in T13.1. W12rebranding remains deferred. W13 global
+rights review/SBOM/installed legal outputs continue; no release approval is implied.
