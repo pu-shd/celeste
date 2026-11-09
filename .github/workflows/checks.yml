@@ -155,6 +155,7 @@ jobs:
             build/compile.log
             build/compile-image.log
             build/compile-summary.json
+            build/gaia-density/native-report.txt
             build/compile/*-elf.txt
             skychart/cdc.map
             skychart/catgen.map

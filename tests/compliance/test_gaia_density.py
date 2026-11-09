@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import struct
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -92,6 +93,10 @@ def test_recorded_gaia_input_regenerates_every_shipped_dot_and_contour_byte() ->
     assert recipe["dot_points"] > 10000 and recipe["catalog_loops"] > 10
     assert "all: gaia-density-check" in (ROOT / "skychart/Makefile.in").read_text()
     assert "./scripts/gaia-density-vectors.sh" in (ROOT / "scripts/compile.sh").read_text()
+    assert (
+        "build/gaia-density/native-report.txt"
+        in (ROOT / ".github/workflows/checks.yml").read_text()
+    )
     for datafile in ("mwf.dat", "mwl.dat"):
         data = generated["tools/cat/milkyway/" + datafile]
         assert len(data) == recipe["catalog_records"] * 9
@@ -99,3 +104,16 @@ def test_recorded_gaia_input_regenerates_every_shipped_dot_and_contour_byte() ->
         assert operations.count(0) == operations.count(1) == recipe["catalog_loops"]
     with pytest.raises(ValueError):
         generate(raw + b"0,1\n")
+
+
+def test_contour_holes_and_diagonally_touching_islands_remain_separate() -> None:
+    def square(x: float, y: float) -> list[tuple[float, float]]:
+        return [(x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1)]
+
+    ring = [square(float(x), float(y)) for x in range(3) for y in range(3) if (x, y) != (1, 1)]
+    loops = boundary_loops(ring)
+    assert sorted(len(loop) for loop in loops) == [5, 13]
+    areas = [sum(a[0] * b[1] - b[0] * a[1] for a, b in pairwise(loop)) / 2 for loop in loops]
+    assert sorted(areas) == [-1.0, 9.0]
+    islands = boundary_loops([square(0.0, 0.0), square(1.0, 1.0)])
+    assert sorted(len(loop) for loop in islands) == [5, 5]
