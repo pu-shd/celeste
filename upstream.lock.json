@@ -62,6 +62,14 @@
       "sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
       "license": "Apache-2.0",
       "extract_to": "skychart/native-sources/openssl"
+    },
+    {
+      "name": "spicesun",
+      "url": "https://downloads.sourceforge.net/project/skychart/4-source_data/data_spicesun.tgz",
+      "version": "legacy-archive-sha6af3e926",
+      "sha256": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
+      "license": "NOASSERTION",
+      "extract_to": "skychart/BaseData/data-spicesun"
     }
   ],
   "patches": [],
