@@ -8,6 +8,8 @@ import json
 import tarfile
 from pathlib import Path
 
+from cartes.native_images import PREVIEW_NAMES
+
 NATIVE_NAMES = {
     "libcrypto.3.dylib",
     "libssl.3.dylib",
@@ -37,7 +39,7 @@ def linked(path: str) -> str:
 
 
 def preview(name: str) -> bytes:
-    assert name in {"earth.png", "earth.jpg", "moon.png"}
+    assert name in PREVIEW_NAMES
     return b"\x89PNG\r\n\x1a\nfixture" if name.endswith("png") else b"\xff\xd8fixture"
 
 
@@ -53,7 +55,7 @@ def render(name: str) -> dict[str, str | int]:
 
 def render_output(argv: list[str]) -> tuple[int, str, str]:
     name = Path(argv[-1]).name
-    if name not in {"earth.png", "earth.jpg", "moon.png"}:
+    if name not in PREVIEW_NAMES:
         return 0, "", ""
     return 0, "NATIVE_RENDER " + json.dumps(render(name)) + "\n", ""
 
@@ -61,13 +63,13 @@ def render_output(argv: list[str]) -> tuple[int, str, str]:
 def add_render_evidence(target: tarfile.TarFile) -> None:
     from tests.test_native_images import bmp
 
-    for name in ("earth.png", "earth.jpg", "moon.png"):
+    for name in sorted(PREVIEW_NAMES):
         for filename, data in ((name, preview(name)), (name.replace(".", "-") + ".bmp", bmp())):
             member = tarfile.TarInfo("native-tests/" + filename)
             member.size = len(data)
             target.addfile(member, io.BytesIO(data))
     data = json.dumps(
-        {"result": "pass", "renders": [render(n) for n in ("earth.png", "earth.jpg", "moon.png")]}
+        {"result": "pass", "renders": [render(n) for n in sorted(PREVIEW_NAMES)]}
     ).encode()
     member = tarfile.TarInfo("native-tests/report.json")
     member.size = len(data)

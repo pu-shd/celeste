@@ -955,6 +955,30 @@ GRAPPA is an optional catalog integration, and CheckLst is a Pascal Script adapt
 Record vectors first, preserve gates and provenance; use isolated spec/review/
 implementation processes for any clean-room code. No owner response is awaited.
 
+### T10.3 complete planetary texture VM validation in progress
+
+Source PR32 includes accepted Gaia/c64 data plus34 per-texture licenses, credits,
+pinned inputs and output hashes;33 JPEGs regenerated and HST OPAL Jupiter kept
+byte-identical. Existing dimensions and the distinct solar-disk/ring formats are
+preserved.252 source local checks PASS/zero skips; original vectors recorded first.
+Packaging PR102 strengthens the native gate from3 to37 mandatory previews:
+all34 files plus the original Earth PNG/JPEG and Moon PNG probes. Each exported
+preview hash and decoded bitmap is independently rechecked.404 local checks PASS.
+Candidate4.3-5054-c66 runs the full VM/native/render/map/data path; acceptance
+requires every preview plus1125-file installed comparison and subsequent inspection.
+
+### T10.3 full texture render gate: c66 rejected; c67 correction
+
+Candidate c66 correctly failed the unchanged >16-colour image-content gate on
+Callisto. A separate boundary-checked VM repeated that failure with the original
+longitude-zero scene, then rendered all32 spherical texture maps successfully
+using a fixed local-noon view (Callisto142 colours). Xplanet documents localtime
+as the observer longitude relative to the Sun. Extra texture probes now use
+localtime12; the original Earth PNG/JPEG and Moon probes retain their exact
+scene. All37 mandatory previews, hashes, dimensions and content checks remain.
+A new regression test failed before this scene correction. Full c67 validation
+remains required. Debug evidence: work/catoastro-execution/T10.3-render-debug*.
+
 ### T8.4 authorized replacements: original evidence recorded
 
 The optional GRAPPAVar integration is retired in a focused source commit, after
@@ -987,3 +1011,20 @@ Callisto scene. A boundary-checked VM reproduced it; all32 spherical textures
 pass the unchanged content gate from a fixed illuminated local-noon view.
 Packaging PR102 preserves the original three scenes and all37 required previews;
 404 local checks and exact-head CI42631957959 pass. Full c67 VM validation runs.
+
+### T10.3 accepted: all bundled planetary textures sourced and rendered
+
+Candidate4.3-5054-c67 PASS: full VM build and automated-native launch; all37
+mandatory previews pass exact hash/decode/dimension/content checks. All28 maps
+and11required outputs PASS, arm64 and zero forbidden hits/errors. Installed
+1125-file comparison exact, no missing/extra/changed files;1080 unrelated rights
+rows remain pending. All34 planetary JPGs have bounded provenance;33 are
+regenerated reproducibly, Jupiter remains byte-identical with its HST credit.
+Fork PR32 merged asfc2ca91cdc770882ef9a93dba3907310d4c94845, tree-identical to tested6068067d.
+Fork CI42614929439 all PASS;252 local checks/zero skips. Packaging404 local
+checks/zero skips and exact-head CI42631957959 PASS before main pin.
+VM log: /Users/bino/cartes-work/sign/4.3-5054-c67/arm64/logs/build.log.
+Native report: /Users/bino/cartes-work/sign/4.3-5054-c67/arm64/reports/native-candidate.json.
+Evidence: work/catoastro-execution/T10.3-c67-{linkmaps,installed-comparison}.json
+and T10.3-main-tree-proof.json. Source-main and final packaging CI are monitored.
+No manual candidate tests, signing, notarization or publication performed.

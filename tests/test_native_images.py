@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from cartes.native_images import bmp_summary, guest_script
+from cartes.native_images import PREVIEW_NAMES, bmp_summary, guest_script
 
 
 def bmp(*, varied: bool = True) -> bytes:
@@ -39,7 +39,7 @@ def test_exported_render_evidence_requires_complete_matching_previews(
     from cartes.native_images import validate_evidence
 
     rows = []
-    for name in ["earth.png", "earth.jpg", "moon.png"]:
+    for name in sorted(PREVIEW_NAMES):
         raw = b"\x89PNG\r\n\x1a\nfixture" if name.endswith("png") else b"\xff\xd8fixture"
         (tmp_path / name).write_bytes(raw)
         (tmp_path / name.replace(".", "-")).with_suffix(".bmp").write_bytes(bmp())
@@ -66,3 +66,22 @@ def test_exported_render_evidence_requires_complete_matching_previews(
     else:
         with pytest.raises((ValueError, OSError)):
             validate_evidence(tmp_path)
+
+
+def test_planet_texture_inventory_cannot_be_replaced_by_only_three_legacy_probes(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    from cartes.native_images import validate_evidence
+    from tests.native_fixtures import preview, render
+
+    names = ["earth.png", "earth.jpg", "moon.png"]
+    for name in names:
+        (tmp_path / name).write_bytes(preview(name))
+        (tmp_path / (name.replace(".", "-") + ".bmp")).write_bytes(bmp())
+    (tmp_path / "report.json").write_text(
+        json.dumps({"result": "pass", "renders": [render(n) for n in names]})
+    )
+    with pytest.raises(ValueError, match="incomplete"):
+        validate_evidence(tmp_path)
