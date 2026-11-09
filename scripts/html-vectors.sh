@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ "$(uname -s)" = Linux ] && [ -f /.dockerenv ] && \
-  [ "${CATOASTRO_COMPILE_CONTAINER:-}" = 1 ] || {
+  [ "${NAVCELESTE_COMPILE_CONTAINER:-}" = 1 ] || {
     echo "FAILED: HTML vectors require the isolated compile container" >&2; exit 1;
   }
 mkdir -p build/html

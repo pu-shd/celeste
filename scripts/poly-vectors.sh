@@ -8,7 +8,7 @@ project_root="$PWD"
 flags=(-std=c99 -O2)
 case "$(uname -s)" in
   Linux)
-    [[ -f /.dockerenv && ${CATOASTRO_COMPILE_CONTAINER:-} == 1 && $(uname -m) == aarch64 ]] || {
+    [[ -f /.dockerenv && ${NAVCELESTE_COMPILE_CONTAINER:-} == 1 && $(uname -m) == aarch64 ]] || {
       echo "FAILED: isolated Linux AArch64 compile container required" >&2; exit 1;
     }
     compiler=cc

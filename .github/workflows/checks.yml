@@ -37,7 +37,7 @@ jobs:
             test "${#BASE_COMMIT}" -eq 40
             if git cat-file -e "$BASE_COMMIT:.reuse/known-exceptions.json" 2>/dev/null; then
               git show "$BASE_COMMIT:.reuse/known-exceptions.json" > .reuse/base-known-exceptions.json
-              echo "CATOASTRO_REUSE_BASELINE=.reuse/base-known-exceptions.json" >> "$GITHUB_ENV"
+              echo "NAVCELESTE_REUSE_BASELINE=.reuse/base-known-exceptions.json" >> "$GITHUB_ENV"
             else
               echo "Initial REUSE adoption: no prior exception inventory"
             fi
@@ -53,7 +53,7 @@ jobs:
             if git cat-file -e "$BASE_COMMIT:data/known-pending.json" 2>/dev/null; then
               mkdir -p build
               git show "$BASE_COMMIT:data/known-pending.json" > build/data-base-known-pending.json
-              echo "CATOASTRO_DATA_BASELINE=build/data-base-known-pending.json" >> "$GITHUB_ENV"
+              echo "NAVCELESTE_DATA_BASELINE=build/data-base-known-pending.json" >> "$GITHUB_ENV"
             else
               echo "Initial data coverage adoption; rights are not approved"
             fi
@@ -69,6 +69,7 @@ jobs:
             build/reuse.json
             build/reuse-summary.json
             build/data-provenance-summary.json
+            build/branding-footprint.json
             build/test-results/junit.xml
           if-no-files-found: error
   dependency-lock:
@@ -113,7 +114,7 @@ jobs:
             test "${#BASE_COMMIT}" -eq 40
             if git cat-file -e "$BASE_COMMIT:config/scancode-known-exceptions.json" 2>/dev/null; then
               git show "$BASE_COMMIT:config/scancode-known-exceptions.json" > config/scancode-base-known-exceptions.json
-              echo "CATOASTRO_SCANCODE_BASELINE=config/scancode-base-known-exceptions.json" >> "$GITHUB_ENV"
+              echo "NAVCELESTE_SCANCODE_BASELINE=config/scancode-base-known-exceptions.json" >> "$GITHUB_ENV"
             else
               echo "Initial ScanCode adoption: no prior exception inventory"
             fi

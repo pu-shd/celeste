@@ -109,7 +109,7 @@ wheels = [
 ]
 
 [[package]]
-name = "catoastro-compliance"
+name = "navceleste-compliance"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [

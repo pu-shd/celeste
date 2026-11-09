@@ -24,7 +24,7 @@ def test_mac_install_and_every_runtime_harness_use_the_source_built_libraries() 
         assert "openssl-mac" not in text
     helper = (ROOT / "scripts/copy-openssl.sh").read_text()
     assert "set -euo pipefail" in helper
-    assert "CATOASTRO_OPENSSL_LIBDIR:?" in helper
+    assert "NAVCELESTE_OPENSSL_LIBDIR:?" in helper
     assert "kern.hv_vmm_present" in helper
     assert "libcrypto.3.dylib" in helper and "libssl.3.dylib" in helper
 

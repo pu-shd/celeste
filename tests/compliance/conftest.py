@@ -15,4 +15,4 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
 def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
     passed = len(terminalreporter.stats.get("passed", []))
     skipped = len(terminalreporter.stats.get("skipped", []))
-    terminalreporter.write_line(f"catoastro compliance: passed={passed} skipped={skipped}")
+    terminalreporter.write_line(f"source compliance: passed={passed} skipped={skipped}")

@@ -68,7 +68,7 @@ def test_every_application_form_frame_and_original_control_is_in_scope() -> None
 
 def test_recording_requires_originals_and_comparison_requires_frozen_evidence() -> None:
     script = (ROOT / "scripts/edit-vectors.sh").read_text()
-    assert "kern.hv_vmm_present" in script and "CATOASTRO_COMPILE_CONTAINER" in script
+    assert "kern.hv_vmm_present" in script and "NAVCELESTE_COMPILE_CONTAINER" in script
     assert "replacement cannot record original vectors" in script
     assert '"$test_root/repeated-$target.json" "$report" --compare' in script
     source = (ROOT / "tests/edits/vectors.pas").read_text()

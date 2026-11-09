@@ -28,18 +28,19 @@ case "$mode" in
     "$py" -m reuse lint --json > build/reuse.json || reuse_rc=$?
     [ "$reuse_rc" -le 1 ] || { echo "FAILED: REUSE tool execution" >&2; exit 1; }
     set --
-    if [ -n "${CATOASTRO_REUSE_BASELINE:-}" ]; then
-      set -- --baseline "$CATOASTRO_REUSE_BASELINE"
+    if [ -n "${NAVCELESTE_REUSE_BASELINE:-}" ]; then
+      set -- --baseline "$NAVCELESTE_REUSE_BASELINE"
     fi
     "$py" -m tools.compliance.reuse_policy --report build/reuse.json \
       --exceptions .reuse/known-exceptions.json --output build/reuse-summary.json \
       "$@"
     set --
-    if [ -n "${CATOASTRO_DATA_BASELINE:-}" ]; then
-      set -- --baseline "$CATOASTRO_DATA_BASELINE"
+    if [ -n "${NAVCELESTE_DATA_BASELINE:-}" ]; then
+      set -- --baseline "$NAVCELESTE_DATA_BASELINE"
     fi
     "$py" -m tools.compliance.data_provenance "$@"
     "$py" -m tools.compliance.modification_notices
+    "$py" -m tools.compliance.branding_footprint
     echo "OK: all compliance checks passed (see explicit exception summary)"
     ;;
   *) echo "FAILED: usage: $0 [--container|--local]" >&2; exit 2 ;;
