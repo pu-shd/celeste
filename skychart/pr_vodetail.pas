@@ -32,7 +32,7 @@ interface
 uses
   u_translation, u_voconstant, UScaleDPI,
   Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls, Grids, ExtCtrls, enhedits, LResources, Buttons, Spin, ColorBox;
+  StdCtrls, Grids, ExtCtrls, cdcEdits, LResources, Buttons, Spin, ColorBox;
 
 type
 

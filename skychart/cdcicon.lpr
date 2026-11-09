@@ -9,7 +9,7 @@ uses
   {$ENDIF}{$ENDIF}
   Interfaces, // this includes the LCL widgetset
   Forms
-  { you can add units after this }, pu_tray, pu_clock, cdccatalog, enhedit,
+  { you can add units after this }, pu_tray, pu_clock, cdccatalog, catoedits,
   Printer4Lazarus, libsql, pu_calendar,
   CDCjdcalendar, zoomimage, radec, downldialog;
 

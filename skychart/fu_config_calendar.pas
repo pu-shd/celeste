@@ -5,7 +5,7 @@ unit fu_config_calendar;
 
 interface
 
-uses u_help, u_translation, u_constant, u_util, enhedits,
+uses u_help, u_translation, u_constant, u_util, cdcEdits,
   Classes, SysUtils, FileUtil, Forms, Controls, ExtCtrls, ComCtrls, StdCtrls;
 
 type

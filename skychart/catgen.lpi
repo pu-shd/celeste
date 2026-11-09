@@ -73,7 +73,7 @@
         <PackageName Value="LCL"/>
       </Item5>
       <Item6>
-        <PackageName Value="enhedit"/>
+        <PackageName Value="catoedits"/>
       </Item6>
       <Item7>
         <PackageName Value="cdccatalog"/>

@@ -29,6 +29,7 @@ case "${1:---container}" in
       make -C skychart/library/catalog CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
       make -C skychart cdc catgen CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
       make -C varobs varobs CPU_TARGET=aarch64 LCL_PLATFORM=gtk2
+      .venv/bin/python -m tools.compliance.edit_link_map skychart/cdc.map skychart/catgen.map varobs/varobs.map
       for program in cdc varobs catgen; do
         case "$program" in varobs) binary=varobs/varobs ;; *) binary=skychart/$program ;; esac
         test -x "$binary"

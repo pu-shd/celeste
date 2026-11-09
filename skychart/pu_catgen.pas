@@ -30,7 +30,7 @@ uses
   u_help, u_translation, u_constant, u_util, pu_progressbar, pu_catgenadv,
   GSCconst, skylibcat, gcatunit,
   SysUtils, Classes, Graphics, Controls, Forms, Dialogs, UScaleDPI,
-  StdCtrls, ExtCtrls, ComCtrls, CheckLst, EnhEdits,
+  StdCtrls, ExtCtrls, ComCtrls, CheckLst, cdcEdits,
   Buttons, Math, Inifiles, Grids, cdcRecordSort, cdcRecordCompare,
   LCLProc, LResources, EditBtn, Spin, LazHelpHTML_fix;
 

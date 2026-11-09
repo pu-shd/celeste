@@ -30,7 +30,7 @@ uses
   u_help, u_translation, u_constant, u_util, u_projection, cu_tz, cu_radec,
   cu_database,
   LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, Math,
-  StdCtrls, CheckLst, Buttons, ExtCtrls, enhedits, ComCtrls, LResources,
+  StdCtrls, CheckLst, Buttons, ExtCtrls, cdcEdits, ComCtrls, LResources,
   ButtonPanel, jdcalendar, Spin, LazHelpHTML_fix, EditBtn;
 
 const

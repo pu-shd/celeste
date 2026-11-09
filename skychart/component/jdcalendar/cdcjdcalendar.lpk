@@ -43,7 +43,7 @@
         <MinVersion Major="1" Valid="True"/>
       </Item2>
       <Item3>
-        <PackageName Value="enhedit"/>
+        <PackageName Value="catoedits"/>
       </Item3>
     </RequiredPkgs>
     <UsageOptions>

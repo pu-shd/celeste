@@ -30,7 +30,7 @@ uses
   u_unzip, pu_observatory_db, IniFiles, LCLType, BGRABitmap, BGRABitmapTypes,
   u_help, u_translation, u_constant, u_util, cu_database, Math, dynlibs, UScaleDPI,
   LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, FileUtil,
-  Buttons, StdCtrls, ExtCtrls, cu_zoomimage, enhedits, ComCtrls, LResources,
+  Buttons, StdCtrls, ExtCtrls, cu_zoomimage, cdcEdits, ComCtrls, LResources,
   Spin, downloaddialog, EditBtn, LazHelpHTML_fix;
 
 type

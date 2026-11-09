@@ -38,7 +38,7 @@ if [ "$widget" = cocoa ]; then
   mkdir -p "$binary_root" "$test_root/Frameworks"
   tar -xzf "$project_root/system_integration/MacOSX/data/openssl-mac-arm64.tgz" -C "$test_root/Frameworks"
 fi
-flags=(-MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -dLCL "-dLCL$widget"
+flags=(-Xm -MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -dLCL "-dLCL$widget"
   "-Fu$test_root/units" "-Fu$project_root/tests/edits"
   "-Fu$CATOASTRO_LAZARUS/lcl/units/$target/$widget"
   "-Fu$CATOASTRO_LAZARUS/ideintf/units/$target/$widget"
@@ -68,6 +68,9 @@ else
 fi
 flags+=(-Cr -Co -Ci -Sa -gl -Cs8388608)
 "$compiler" "${flags[@]}" tests/edits/vectors.pas
+if [ -d skychart/component/catoedits ]; then
+  .venv/bin/python -m tools.compliance.edit_link_map "$binary_root/vectors.map"
+fi
 "$compiler" "${flags[@]}" tests/edits/check_report.pas
 oracle="$project_root/tests/edits/original-$target.json"
 report="$test_root/observed-$target.json"

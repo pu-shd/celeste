@@ -27,7 +27,7 @@ interface
 
 uses
   u_help, u_translation, u_constant, cu_database,
-  Dialogs, Controls, Buttons, enhedits, ComCtrls, Classes,
+  Dialogs, Controls, Buttons, cdcEdits, ComCtrls, Classes,
   LCLIntf, SysUtils, Graphics, Forms, LazUTF8, LazFileUtils, Math,
   ExtCtrls, StdCtrls, LResources, EditBtn, LazHelpHTML_fix, CheckLst, Spin, Types;
 

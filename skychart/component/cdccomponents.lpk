@@ -54,8 +54,8 @@
         <PackageName Value="FCL" />
       </Item11>
       <Item12>
-        <PackageName Value="enhedit" />
-        <DefaultFilename Value="enhedits/enhedit.lpk" />
+        <PackageName Value="catoedits" />
+        <DefaultFilename Value="catoedits/catoedits.lpk" />
       </Item12>
       <Item13>
         <PackageName Value="downldialog" />

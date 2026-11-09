@@ -428,8 +428,8 @@
         <DefaultFilename Value="component/downloaddialog/downldialog.lpk"/>
       </Item14>
       <Item15>
-        <PackageName Value="enhedit"/>
-        <DefaultFilename Value="component/enhedits/enhedit.lpk"/>
+        <PackageName Value="catoedits"/>
+        <DefaultFilename Value="component/catoedits/catoedits.lpk"/>
       </Item15>
       <Item16>
         <PackageName Value="FCL"/>

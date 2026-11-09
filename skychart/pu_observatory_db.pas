@@ -7,7 +7,7 @@ interface
 
 uses
   u_help, u_unzip, u_translation, u_constant, u_util, cu_database, LCLType,
-  downloaddialog, enhedits, Classes, SysUtils, FileUtil, LResources, Forms,
+  downloaddialog, cdcEdits, Classes, SysUtils, FileUtil, LResources, Forms,
   UScaleDPI, Controls, Graphics, Dialogs, StdCtrls, ComCtrls;
 
 type
