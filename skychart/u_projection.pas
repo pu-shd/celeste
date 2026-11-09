@@ -2584,7 +2584,7 @@ end;
 // P.T.Wallace   Starlink
 // SPDX-License-Identifier: GPL-2.0-or-later
 // License metadata clarified 2026-11-08 from the eight pinned primary grants;
-// see docs/provenance/slalib-grants.json. Original short label was GPL.
+// see docs/provenance/slalib-grants.json. Historical short label recorded in the provenance memo.
 // converted from Fortran to Pascal
 /////////////////////////////////////////
 

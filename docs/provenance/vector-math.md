@@ -43,3 +43,9 @@ REFZ, GEOC and POLMO. Exact primary URLs and full source SHA256 hashes are in
 slalib-grants.json. Only the abbreviated metadata is clarified to that SPDX
 identifier; Wallace/Starlink attribution and refraction implementation remain.
 The compatible-license policy is unchanged and no exception is added or rehashed.
+
+The first clarification retained an explanatory bare acronym in a new source
+comment, so ScanCode still emitted its generic version1-or-later inference.
+CI42548431249 failed visibly. That ambiguous new comment is replaced with a
+provenance reference; the old literal `// License: GPL` remains recorded here.
+No license-policy change or exception is used to bypass this classifier failure.

@@ -51,3 +51,8 @@ def test_pascal_public_declarations_match_shared_implementation_parameters() -> 
     assert len(public) == 16
     for declaration in public:
         assert "".join(declaration[0].lower().split()) == definitions[declaration[1].lower()]
+
+
+def test_license_metadata_does_not_reintroduce_unversioned_bare_label() -> None:
+    source = (ROOT / "skychart/u_projection.pas").read_text(encoding="latin1")
+    assert not re.search(r"\bGPL\b(?!-[0-9])", source)
