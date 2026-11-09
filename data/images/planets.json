@@ -18,7 +18,7 @@
       "sha256": "99776b5e01beeb0af291af5d42b171c37d829bc5bbe4580c8099aa88aad85d9c",
       "size": 73381,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/ariel.jpg",
@@ -35,7 +35,7 @@
       "sha256": "6825c63eb3ac0bf67ee6b7faef7e97982497801d32252cfc3086e676af082ec1",
       "size": 270258,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/callisto.jpg",
@@ -69,7 +69,7 @@
       "sha256": "24e80b3b53840867a34da45be8f64affc3c0317e77067ca3659c49c47b5538d6",
       "size": 120699,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Viking.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/deimos.jpg",
@@ -86,7 +86,7 @@
       "sha256": "48db1445aeaff01f23714785c5ad5788756fccafd84cb052c7c887d65ce2d10c",
       "size": 171130,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/dione.jpg",
@@ -120,7 +120,7 @@
       "sha256": "0bf01f05057260f6118453f58f9f72a6e734b800e67f1ec9f858a6dfab7943ea",
       "size": 145159,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/enceladus.jpg",
@@ -137,7 +137,7 @@
       "sha256": "445ca741246fbbc2396ea3f2bca57dd42c6ef6f2d6b117fd81571ff6bc20ad9b",
       "size": 188543,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/europa.jpg",
@@ -154,7 +154,7 @@
       "sha256": "53ff375d1f1ee4c0bc07675c0c43542234ae3f035890f460919310509ee0ec02",
       "size": 243138,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/ganymede.jpg",
@@ -188,7 +188,7 @@
       "sha256": "e3d7589c59ced314dbbbf898e81168ae73819924743c7e45616b6b1589d9f37c",
       "size": 106550,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/iapetus.jpg",
@@ -205,7 +205,7 @@
       "sha256": "08ba420d102796a63a024f0c62e1b97755646530323cc3bce947400bf8726963",
       "size": 201523,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/io.jpg",
@@ -239,7 +239,7 @@
       "sha256": "65d3b76af9b4b0bd6708645069f5ba8aacaf51a8f9368446a709abfe92aa5b65",
       "size": 237226,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Viking.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/mars.jpg",
@@ -256,7 +256,7 @@
       "sha256": "a80e1c907d18d7139518ed524910059022f242efc13898f8ff588433dde8053a",
       "size": 158129,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Mariner 10.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/mercury.jpg",
@@ -273,7 +273,7 @@
       "sha256": "7e1fb85af8a29728f0eec10eb946537e26b560a54d74cd3fb07a045922f16195",
       "size": 158975,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/mimas.jpg",
@@ -290,7 +290,7 @@
       "sha256": "7b8e0ab924d7f5684684467e5b5fab51a4a84dcedb2b26ead09f65a6f886dc46",
       "size": 98425,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/miranda.jpg",
@@ -341,7 +341,7 @@
       "sha256": "1276ce022cf001d2156949927a7b069c82115e043bde36545360bd2bcbbcd0ff",
       "size": 24707,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/oberon.jpg",
@@ -358,7 +358,7 @@
       "sha256": "48271a71195f0da49d9769f8d4fec0da2dc5a0c0d40a11cbbc7a8b968dad3f54",
       "size": 197319,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Viking.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/phobos.jpg",
@@ -392,7 +392,7 @@
       "sha256": "fd1b953d893910e4e21a1d350baa7f7e714772cc5564e92718e89f6d57e178bc",
       "size": 143086,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/rhea.jpg",
@@ -477,7 +477,7 @@
       "sha256": "824e9e5f70212717f333a1516dd31fe4175b27af9dfa24b4293aa7fd3fcb7287",
       "size": 210103,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/tethys.jpg",
@@ -494,7 +494,7 @@
       "sha256": "dd17d095cfcbb2b49af8f4fe7f72bb3ffa4c1dd9c20c29d8f0dc5d54097c69d3",
       "size": 33143,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; David Seal (Titan representative atmosphere) / Robert McAuley (Venus composite).",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Seal / JPL/Caltech. Data source: fictitious.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/titan.jpg",
@@ -511,7 +511,7 @@
       "sha256": "b8b607cfd09952d35849fc6cdec11a73ab8fe86b0ea7a526f9b9ab53712efa08",
       "size": 26366,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/titania.jpg",
@@ -528,7 +528,7 @@
       "sha256": "93fbba0fd6aa61d7d5cb3d18d58f70262817fd33937fdea285e0e4bbede6f31c",
       "size": 17920,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/triton.jpg",
@@ -545,7 +545,7 @@
       "sha256": "136da41cb528dddcb21c912a1317549919d4f1f4106271a50862e3ea2f236846",
       "size": 19341,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: Caltech/JPL/USGS / Caltech/JPL/USGS. Data source: Voyager.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/umbriel.jpg",
@@ -579,7 +579,7 @@
       "sha256": "3c427254e772f76dff161ed2aa84096ef5d96041df42c159625bd9422241f892",
       "size": 310943,
       "license": "LicenseRef-JPL-Image-Use",
-      "credit": "Courtesy NASA/JPL-Caltech; David Seal (Titan representative atmosphere) / Robert McAuley (Venus composite).",
+      "credit": "Courtesy NASA/JPL-Caltech. Creator/owner: JPL/Caltech (McAuley) / JPL/Caltech (McAuley). Data source: Magellan/ Venera/ Pioneer.",
       "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
       "source": {
         "path": "data/sources/planets/venus.jpg",
