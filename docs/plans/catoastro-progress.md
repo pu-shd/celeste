@@ -641,3 +641,24 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
 - First fork CI42579544099 failed all three container jobs during shellcheck-py
   support-download HTTP504, before code checks. Failed jobs are retrying; no gate
   skip or dependency pin change. Native VM candidate and final CI acceptance pending.
+
+### T11.2 first native build: configure compatibility failure
+
+- c57 fetched/reconstructed every pinned input and built/self-tested OpenSSL,
+  JPEG9f and libpng1.6.59 in the new golden. It stopped in xplanet configure:
+  r224's config.guess/config.sub date from2003 and failed to identify Apple Silicon,
+  producing `-apple-darwin27.2.0`. No native/render/map acceptance is claimed.
+  Log `/Users/bino/cartes-work/sign/4.3-5054-c57/arm64/logs/build.log` retained.
+- A separate first-red packaging regression requires both modern GNU helpers to
+  be copied before xplanet configure. They come unchanged from official GNU
+  Autoconf2.72 tarball1389680bytes, SHA256
+  ba885c1319578d6c94d46e9b0dceb4014caafe2490e437a0dbca3f270a223f5a.
+  Original r224 export remains unchanged in corresponding source; the GNU input
+  is separately retained, including GPL3-or-later/configure exception notices.
+  No alternate architecture, metadata relaxation or gate reduction is introduced.
+- Fork CI's repeated HTTP504 support-download failures are handled separately in
+  [PR#26](https://github.com/pu-shd/catoastro/pull/26). The same original
+  shellcheck-py requirement/source hashes and native release hash remain mandatory;
+  only the release request's query and bounded network retries change. Local
+  Docker230test suite passes. Failed bootstrap-marker/mypy attempts are retained.
+  Main/feature integration and full CI acceptance remain pending.

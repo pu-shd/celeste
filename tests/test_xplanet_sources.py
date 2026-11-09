@@ -87,6 +87,14 @@ def test_planet_sources_build_and_render_only_in_the_isolated_executor(tmp_path:
     )
     assert all(a[:5] == ["sudo", "-n", "-u", "_cartesbuild", "-H"] for a in runner.calls)
     assert len(runner.called("/usr/bin/make", "check")) == 2
+    copies = [
+        a for a in runner.calls if "/bin/cp" in a and a[-1].endswith(("config.guess", "config.sub"))
+    ]
+    assert len(copies) == 2
+    assert all("/autoconf-2.72/build-aux/" in a[-2] for a in copies)
+    first_configure = next(i for i, a in enumerate(runner.calls) if "--with-x=no" in a)
+    assert all(runner.calls.index(a) < first_configure for a in copies)
+
     assert len(runner.called("/usr/bin/lipo", "-archs")) == 3
     assert len(runner.called("/usr/bin/sips", "-s", "format", "bmp")) == 3
     assert not runner.called("/usr/bin/install_name_tool")
@@ -186,6 +194,10 @@ def test_production_renderer_inputs_are_pinned_and_remove_every_unresolved_binar
     assert (
         inputs["libpng"].sha256
         == "86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad"
+    )
+    assert (
+        inputs["autoconf-aux"].sha256
+        == "ba885c1319578d6c94d46e9b0dceb4014caafe2490e437a0dbca3f270a223f5a"
     )
     assert not lock.vendored
     assert "UNRESOLVED" not in (repo_root / "upstream.lock.json").read_text()

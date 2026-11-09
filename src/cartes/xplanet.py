@@ -17,15 +17,16 @@ NAMES = ("libjpeg.9.dylib", "libpng16.16.dylib", "xplanet")
 
 
 def source_inputs(lock: UpstreamLock) -> bool:
-    names = {item.name for item in lock.archives} & {"xplanet", "jpeg", "libpng"}
+    names = {item.name for item in lock.archives} & {"xplanet", "jpeg", "libpng", "autoconf-aux"}
     if not names:
         return False
-    if names != {"xplanet", "jpeg", "libpng"}:
-        raise IntegrityError("all three planet renderer source inputs are required")
+    if names != {"xplanet", "jpeg", "libpng", "autoconf-aux"}:
+        raise IntegrityError("all planet renderer source inputs are required")
     expected = {
         "xplanet": ("svn-r224", "svn-snapshot"),
         "jpeg": ("9f", "archive"),
         "libpng": ("1.6.59", "archive"),
+        "autoconf-aux": ("2.72", "archive"),
     }
     for item in lock.archives:
         if item.name in expected and (
@@ -136,6 +137,11 @@ def build_xplanet(
         ("libpng16.dylib", NAMES[1]),
     ]:
         runner.run(ex.command(["/bin/ln", "-sf", target, str(libdir / alias)]))
+    # r224's 2003 config scripts predate AArch64. Keep the original snapshot,
+    # but use the separately hash-pinned GNU release's unmodified build helpers.
+    auxiliary = tree / "native-sources/autoconf-aux/autoconf-2.72/build-aux"
+    for name in ("config.guess", "config.sub"):
+        runner.run(ex.command(["/bin/cp", str(auxiliary / name), str(planet / name)]))
     planet_env = {
         "CPPFLAGS": f"-I{jpeg} -I{png}",
         "LDFLAGS": f"-L{libdir} -Wl,-rpath,@executable_path -Wl,-map,{planet}/src/xplanet.map",
