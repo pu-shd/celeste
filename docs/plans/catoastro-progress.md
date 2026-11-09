@@ -1028,3 +1028,21 @@ Native report: /Users/bino/cartes-work/sign/4.3-5054-c67/arm64/reports/native-ca
 Evidence: work/catoastro-execution/T10.3-c67-{linkmaps,installed-comparison}.json
 and T10.3-main-tree-proof.json. Source-main and final packaging CI are monitored.
 No manual candidate tests, signing, notarization or publication performed.
+
+### T10.7 complete credit inventory and preferred font source under validation
+
+Fork PR30 now includes all accepted W10 data replacements through c67. The
+complete installed credit test covers Gaia/DPAC/CDS, OpenNGC/DSoutlines, NASA/JPL,
+IERS/USNO/BIPM, MPC/eclipses, themes and retained fonts. Two mandatory installed
+OpenNGC/DSoutlines notice files are included. The unchanged FreeMono Bold font
+is traced to Debian20120503-4; its preferred SFD source, generation/package rules,
+GPL3 and Font-exception2.0 text are retained in corresponding source. Full font
+hash is unchanged; provenance comparison normalizes only historical head dates
+and checksums, never glyphs or metrics.
+
+Combined source259 local checks/zero skips;1127 installed records,186 still
+pending rights. No pending hash was rebaselined. Fork CI is monitored; provisional
+candidate4.3-5054-c68 will exercise the complete normal VM/native/map/data path
+once exact-head fork checks pass. Source archive coverage is rechecked with
+the preferred font sources. This establishes credits, not approval of unknown
+redistribution grants. Owner W12 deferral and provisional naming remain in force.
