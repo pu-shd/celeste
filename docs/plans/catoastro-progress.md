@@ -55,13 +55,13 @@ stages remain unrun.
 | [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | Done | Owner O4 accepts the recorded interpretation; source PR #14 merged after CI42547921689 passed. c39 focused VM/native pass. Memo and unsent upstream draft on catoastro; final main also includes separately validated SQLite changes. |
 | [#25](https://github.com/pu-shd/cartes/issues/25) | T8.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#26](https://github.com/pu-shd/cartes/issues/26) | T8.3 | Done | Source PR #18 merged after CI42549978714 passed. c41 VM/native and110 vector checks pass;15 parsed maps contain only old edit units.168 local checks; primary SLALIB metadata grants recorded, policy unchanged. |
-| [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | Blocked (partial provenance accepted) | Original grants remain unestablished for Bertin poly.c, GRAPPAVar-derived examples and generated UnitParser output; see remaining-grants note. |
+| [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | In progress (owner-authorized replacements) | Replace the three unresolved pieces; no permission wait. |
 | [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | Done | Source PR #19, full CI42551970145 and main CI42555948490 pass; c46 VM/native automation passes 13 real About checks. Required literal credit and official product URL are visible; original Pascal Script license retained. |
 | [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
 | [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Done | Fork PR #24/main10ce03c4, packaging PR #91; c56 VM/native+24maps pass. All1,226 datasets match installed-tree manifest;1,223 rights remain explicitly pending for W10.2–.7. No pending addition/rehash; strict release mode fails. |
 | [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Done | Fork PR27, packaging PR95. c62 VM/native and27maps PASS;1225installed datasets exact, zero extras/missing/changed.239fork/399packaging checks, full CI green. |
 | [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | In progress | Primary USGS/PDS/NASA texture research; no undocumented texture approved. Final replacement and VM evidence pending. |
-| [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | In progress | Fork draft PR31: complete recorded Gaia DR3 density table; new dots/contours,236local checks; full CI/native catalog reader and VM acceptance pending. |
+| [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | Done | Fork PR31; packaging PR101; c65 VM/native/catalogs/maps/data PASS. |
 | [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | Done | Fork PR28; packaging PR96; c63 VM/native/maps/data PASS. |
 | [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | Done | Fork PR29; packaging PR98; c64 VM/native/maps/data PASS. |
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | In progress | Fork draft PR30: Breeze/OpenNGC/MPC/eclipse attribution groups,235local checks/full CI green;347data pending and751REUSE exceptions on branch. Other groups and VM acceptance pending. |
@@ -886,6 +886,18 @@ Map/data evidence: work/catoastro-execution/T10.6-c64-{linkmaps,installed-compar
 Rights still1120 known pending rows; no release-wide approval. Owner manual
 tests remain excluded.
 
+### T10.4 Gaia Milky Way and T13.3 source preparation under VM validation
+
+- Source PR31 retains the exact Gaia DR3 order6 all-sky aggregation:49152 cells,
+  1811709771 sources. Offline generator produces16635 dot records and139 closed
+  contours/6137 records per catalog style. No photographic contour data reused.
+- Source includes accepted c64 retirements and NASA Earth maps;249 local checks
+  pass with zero skips. Guest Python3.9 compatibility was tested explicitly;
+  actual gcatunit vectors validate both regenerated catalog formats in CI/VM.
+- Candidate4.3-5054-c65 also exercises packaging PR99's complete source preparation,
+  including locked FPC and nested source archive completeness/hash checks.
+  Build/native/maps and1125-file installed comparison remain required.
+
 ### T8.4 remaining-grant blocker (2026-11-09)
 
 The completed partial work records the exact original files and primary origins
@@ -919,3 +931,26 @@ zero skips. Proof: work/catoastro-execution/T13.3-prepared-source-proof-c65.json
 Source archive: /Users/bino/cartes-work/sign/4.3-5054-c65/arm64/prepared/cartes-du-ciel-4.3-5054-c65-source.tar.gz.
 Final source-content coverage will also be checked after the T10.7 font source
 lands. This does not approve unresolved licenses or complete release stages.
+
+### T10.4 accepted and new T8.4 owner instruction (2026-11-09)
+
+Candidate4.3-5054-c65 PASS: full VM build and automated native launch; actual
+catalog reader validates139 contours/6137 records in each of two Gaia styles.
+All28 maps/11 required PASS, arm64, no forbidden hits/errors. Installed1125-file
+comparison exact, no missing/extra/changed. Source PR31 is merged, tree identical
+to tested7648af31; packaging PR101 pins that main commit. Source249 local checks
+and full fork CI42610654868/42610662776 PASS. Packaging403 checks PASS/zero skips.
+VM log: /Users/bino/cartes-work/sign/4.3-5054-c65/arm64/logs/build.log.
+Native report: /Users/bino/cartes-work/sign/4.3-5054-c65/arm64/reports/native-candidate.json.
+Evidence: work/catoastro-execution/T10.4-c65-{linkmaps,installed-comparison}.json.
+
+The owner now expressly authorizes replacement for T8.4 rather than waiting for
+permission: remove unused poly.c or use later explicitly GPL3+ SCAMP source / a
+three-process clean-room implementation; remove or replace GRAPPAVar examples
+with cited public-data examples; replace the CheckLst stand-in with LCL CheckLst,
+or independently implement its interface. Paper/spec-based replacement is
+expressly authorized. The prior permission-wait blocker is superseded; issue27
+blocked label removed. Usage trace confirms polynomial fitting is used by WCS,
+GRAPPA is an optional catalog integration, and CheckLst is a Pascal Script adapter.
+Record vectors first, preserve gates and provenance; use isolated spec/review/
+implementation processes for any clean-room code. No owner response is awaited.
