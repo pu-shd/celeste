@@ -44,3 +44,13 @@ The original dual-license notices and all copyright and contributor notices
 remain intact; this election does not remove recipients' original alternatives.
 The election applies where a unit offers the MPL-1.1 / GPL-2.0-or-later choice.
 Separately licensed units keep their own grants. See docs/provenance/synedit.md.
+
+Breeze theme icons (816 PNGs; matching544SVGs in corresponding source)
+Copyright2019Mattia Verga; KDE-derived subset Copyright2014Uri Herrera and others.
+470PNG files use MIT;346use LGPL-3.0-or-later, including the modified theme icons.
+Original grants: tools/data/Themes/src/LICENSE-SKYCHART-BREEZE-ICONS and
+LICENSE-KDE-BREEZE-ICONS. Complete mappings/hashes: data/themes.json.
+Conversion: original SVGs rendered into16/22/32pixel daylight/night-vision PNGs.
+KDE: https://invent.kde.org/frameworks/breeze-icons
+MIT: https://spdx.org/licenses/MIT.html
+LGPL: https://www.gnu.org/licenses/lgpl-3.0.html
