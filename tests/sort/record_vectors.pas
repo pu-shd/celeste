@@ -28,6 +28,7 @@ begin
     Result[I*2+2]:=Digits[(Data[I] and 15)+1];
   end;
 end;
+{$I cleanroom/record_mismatch.inc}
 function Unhex(const Text: string): TBytes;
 var I: integer;
 begin
@@ -224,7 +225,7 @@ begin
 end;
 procedure Capture(const Folder, Name: string; Fixture, RepeatRun: integer; Before: integer);
 var Search: TSearchRec; Names: TStringList; Files: TJSONArray; Item, CaseReport: TJSONObject;
-    Data, Expected: TBytes; I: integer; Filename, Encoded: string;
+    Data, Expected: TBytes; I: integer; Filename, Encoded, Mismatch: string;
 begin
   Names:=TStringList.Create;Files:=TJSONArray.Create;
   try
@@ -250,6 +251,9 @@ begin
       Filename:=Folder+'/out/w5a'+Format('%.2d',[I])+'.dat'; Data:=ReadBytes(Filename);
       Expected:=nil; if I=1 then Expected:=DataExpected(Fixture);
       Check(Hex(Data)=Hex(Expected),'exact catalog bytes '+ExtractFileName(Filename));
+      Mismatch:=CatalogMismatch(Data,Expected);
+      if Mismatch<>'' then Writeln('SORT_RECORD_MISMATCH ',Name,' run=',RepeatRun,
+        ' file=',ExtractFileName(Filename),' ',Mismatch);
     end;
     if Fixture<4 then begin
       Data:=ReadBytes(Folder+'/out/w5a.ixr');Expected:=IndexExpected(Fixture);

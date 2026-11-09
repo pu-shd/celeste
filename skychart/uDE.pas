@@ -141,7 +141,7 @@ var
 
 implementation  //all functions and procedure to use de.
 
-uses cu_primaryeph;
+uses cu_primaryeph, cu_ephemeris;
 
 function Calc_Planet_de(julian_date: double; planet_id: integer;
   var planet_arr: Array_5D; in_au: boolean;
@@ -152,8 +152,8 @@ var
   primary: TPrimaryVector;
   i: integer;
 begin
-  if PrimaryActive then begin
-    Result := PrimaryLegacy(julian_date, planet_id, planet_center, in_au, primary);
+  if EphemerisActive then begin
+    Result := EphemerisLegacy(julian_date, planet_id, planet_center, in_au, primary);
     for i := 0 to 5 do planet_arr[i] := primary[i];
     exit;
   end;

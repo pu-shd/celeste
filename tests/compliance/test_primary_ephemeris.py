@@ -46,7 +46,9 @@ def test_independently_recorded_horizons_corpus_is_complete() -> None:
 def test_only_new_ephemeris_install_paths_are_added() -> None:
     before = json.loads((ROOT / "tests/ephemeris/install-paths-before.json").read_text())
     after = (ROOT / "tools/data.lst").read_text().splitlines()
-    assert after == before + [f"data/jpleph/default-de441-{number}.bsp" for number in (1, 2)]
+    assert after == before + [f"data/jpleph/default-de441-{number}.bsp" for number in (1, 2)] + [
+        "data/jpleph/catoastro-planfit.bin"
+    ]
     assert len(after) == len(set(after))
 
 

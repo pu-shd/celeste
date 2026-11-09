@@ -45,7 +45,7 @@ uses
   pu_config_pictures, pu_config_observatory, pu_config_display, pu_config_chart,
   pu_config_internet, libsql, radec, zoomimage, CDCjdcalendar,
   cdccatalog, Printer4Lazarus, downldialog, synapse, pu_catgen,
-  pu_catgenadv, pu_progressbar, mrecsort, pu_addlabel, pu_print, u_translation,
+  pu_catgenadv, pu_progressbar, recordsort, pu_addlabel, pu_print, u_translation,
   pu_splash, pu_about, cu_tz, uniqueinstance_package, u_help, LCLProc, pu_clock,
   u_unzip, cu_tcpserver, pu_indiclient, u_satellite, pu_main, pu_observatory_db,
   pu_lx200client, cu_lx200protocol, cu_serial, pu_encoderclient, cu_taki,

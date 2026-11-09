@@ -120,8 +120,8 @@
         <DefaultFilename Value="component/libsql/libsql.lpk"/>
       </Item12>
       <Item13>
-        <PackageName Value="mrecsort"/>
-        <DefaultFilename Value="component/mrecsort/mrecsort.lpk"/>
+        <PackageName Value="recordsort"/>
+        <DefaultFilename Value="component/recordsort/recordsort.lpk"/>
       </Item13>
       <Item14>
         <PackageName Value="Printer4Lazarus"/>
