@@ -119,6 +119,11 @@ sort-check: catgen$(EXEEXT)
 endif
 
 ifeq ($(OS_TARGET),darwin)
+.PHONY: about-credit-check
+all: about-credit-check
+about-credit-check: cdc$(EXEEXT)
+	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/about-credit.sh
+
 .PHONY: vector-math-check
 all: vector-math-check
 vector-math-check: cdc$(EXEEXT)

@@ -23,6 +23,18 @@ Changes: remove MySQL registration/backend references; retain the application's
 SQLite backend. Modified source files carry dated change notices. No original
 author endorsement is implied.
 
+RemObjects Pascal Script
+
+This application is made using RemObjects Pascal Script.
+https://www.remobjects.com/ps.aspx
+Copyright (C) 2000-2014 Carlo Kok and RemObjects Software, LLC.
+The original license and all notices remain unchanged in the pinned Lazarus
+source archive: components/PascalScript/LICENSE.md, commit
+62c14a4d18c81f222127d42ce9b89b922c63fcbf. Its section3 requires this visible
+credit and a location where the software can be found. Altered versions must
+be marked and the original notice retained; catoastro does not claim authorship
+of Pascal Script. Owner O5 elects to retain scripting with this credit.
+
 SynEdit license election
 
 catoastro uses the GPL-2.0-or-later alternative for the SynEdit units supplied
