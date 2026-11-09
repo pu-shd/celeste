@@ -1198,3 +1198,43 @@ and T12.6-main-tree-proof.json. Root packaging406 local checks/zero skips.
 Issue105 policy/per-product evidence is merged, but generated credits/native legal
 outputs remain required in T13.1. W12rebranding remains deferred. W13 global
 rights review/SBOM/installed legal outputs continue; no release approval is implied.
+
+### W13 combined c71 validation and exact published library-grant correction
+
+Candidate4.3-5054-c71 full normal VM build and automated-native PASS from actual
+forkmainbc5e085c. Installed legal inventory59 LICENSES files plus NOTICES/CHANGES
+passes byte-for-byte; all34 exact texture credits are generated. SPDX2.3 schema
+and semantic validation PASS:1214 regular files/13 packages. The complete source
+archive passes the54-file/eight-required-component gate. An unsigned local DMG
+was created/mounted read-only and contains exactly the same legal files/credits.
+Proof: work/catoastro-execution/T13.1-c71-unsigned-dmg-proof.json. No owner release
+stage was run. Final acceptance follows the corrected published BGRA grant below.
+
+SourcePR37 resolves61 explicit CALCEPH/HEALPix classifier overlaps. SourcePR38
+corrects BGRABitmap11.6.6 to its exact published LGPL3/independent-module grant,
+retaining both complete author texts and original BSD2 terms. All178 pre-change
+files reconstruct byte for byte after undoing only SPDX/date metadata; no program
+body change. All four jobs on both source PRs PASS;289 local checks/zero skips.
+Merged forkmain1f28aad2c97a0924847c42975f8f571834ad81cf is tree-identical to reviewed323b821f.
+ScanCode known exceptions fall140→79→62, without baseline rehash/additions.
+Source561 REUSE and186 pending data rows remain visible. Root423 local checks
+now require the actual BGRA grant, FSFULLRWD, BSD2 and original Joe Drago credit.
+The next main build is4.3-5054-c72; final acceptance remains pending.
+
+### T13.4 blocked: default-star redistribution approval remains unestablished
+
+The actual shipped XHIP/Gaia default-star inputs explicitly include I/239Hipparcos
+and V/137XHIP. ESA's current primary Hipparcos/Tycho page labels those catalogs
+CC BY-NC3.0 IGO; no unrestricted redistribution grant is established. The primary
+page/date/SHA and exact converter-input trace are recorded in
+[the catalog review](../provenance/catalog-license-review.md). CDS primary/mirror
+retrieval attempts timed out and supplied no alternative positive grant. No
+third-party contacts were made, and no default-star functionality was removed.
+
+This prevents closing the global review under the existing plan. Application
+review also retains the62 known ScanCode/561 REUSE findings; other186 data rows
+are not silently approved. Component OpenSSL/xplanet/font/source/notices evidence
+is updated, and FPC/LCL notes no longer claim a blanket lack of source obligations.
+The public-release clearance gate stays closed. Complete the remaining independent
+W13 output/native evidence and drafts, then hand off the tested candidate and
+these blockers. Owner W12 deferral and excluded release stages remain unchanged.
