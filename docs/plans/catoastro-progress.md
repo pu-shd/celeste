@@ -909,3 +909,13 @@ The task expressly permits paper-based reimplementation only when the owner
 asks; no such instruction was given. T8.4 remains open/blocked for the unresolved
 grants; T13.4 must retain those release-rights blockers. Continue all independent
 W10/W13 work and the allowed working-build/native path.
+
+T13.3 implementation acceptance: candidate4.3-5054-c65 prepared archive PASS,
+including9 nested snapshots with exact SHA256 checks, required compiler/source
+files, data pipelines/input manifests and packaging snapshot. FPC source commit
+12e49a77d1c5b801fe8e4a2f77df27aa3dce848b is included with its original licenses.
+Full c65 VM build/native PASS;28 maps/11 required PASS. Local403 checks PASS,
+zero skips. Proof: work/catoastro-execution/T13.3-prepared-source-proof-c65.json.
+Source archive: /Users/bino/cartes-work/sign/4.3-5054-c65/arm64/prepared/cartes-du-ciel-4.3-5054-c65-source.tar.gz.
+Final source-content coverage will also be checked after the T10.7 font source
+lands. This does not approve unresolved licenses or complete release stages.
