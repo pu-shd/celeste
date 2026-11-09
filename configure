@@ -13,7 +13,7 @@ fi
 
 dirs="skychart/component/synapse \
      skychart/component/libsql \
-     skychart/component/mrecsort \
+     skychart/component/recordsort \
      skychart/component/uniqueinstance \
      skychart/component/bgrabitmap \
      skychart/component/enhedits \

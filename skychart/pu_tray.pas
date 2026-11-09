@@ -200,14 +200,8 @@ begin
   finally
     inif.Free;
   end;
-  Plan404 := nil;
-  Plan404lib := LoadAppLibrary(lib404);
-  if Plan404lib <> 0 then
-  begin
-    Plan404 := TPlan404(GetProcAddress(Plan404lib, 'Plan404'));
-  end
-  else
-    MenuItem4.Enabled := False; // no calendar
+  // Calendar uses the same primary/fitted provider as the chart.
+  MenuItem4.Enabled := f_clock.planet.load_de(jd2000);
   f_clock.cfgsc.tz.LoadZoneTab(ZoneDir + 'zone.tab');
   f_clock.cfgsc.tz.TimeZoneFile :=
     ZoneDir + StringReplace(f_clock.cfgsc.ObsTZ, '/', PathDelim, [rfReplaceAll]);

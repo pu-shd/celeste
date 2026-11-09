@@ -43,8 +43,8 @@
         <DefaultFilename Value="radec/radec.lpk" />
       </Item8>
       <Item9>
-        <PackageName Value="mrecsort" />
-        <DefaultFilename Value="mrecsort/mrecsort.lpk" />
+        <PackageName Value="recordsort" />
+        <DefaultFilename Value="recordsort/recordsort.lpk" />
       </Item9>
       <Item10>
         <PackageName Value="libsql" />

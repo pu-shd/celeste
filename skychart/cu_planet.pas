@@ -28,7 +28,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  passql, passqlite, uDE, cu_primaryeph, cu_plansat, cu_calceph, calceph, LazFileUtils,
+  passql, passqlite, uDE, cu_ephemeris, cu_plansat, cu_calceph, calceph, LazFileUtils,
   u_translation, cu_database, u_constant, u_util, u_projection,
   Classes, SysUtils, Forms, Math;
 
@@ -185,7 +185,7 @@ begin
   try
     db1.Free;
     db2.Free;
-    PrimaryClose;
+    EphemerisClose;
     if de_created then
       close_de_file;
     inherited Destroy;
@@ -218,7 +218,7 @@ begin
     qr := sqrt(x * x + y * y);
     if qr <> 0 then
       p.b := arctan(z / qr);
-    Feph_method := 'DE' + IntToStr(de_type);
+    Feph_method := EphemerisName(de_type);
   end
   else if (Plan404<>nil) and (t > jdmin404) and (t < jdmax404) then
   begin               // use Plan404
@@ -367,7 +367,7 @@ begin
       x := planet_arr[0];
       y := planet_arr[1];
       z := planet_arr[2];
-      Feph_method := 'DE' + IntToStr(de_type);
+      Feph_method := EphemerisName(de_type);
     end
     else if (Plan404<>nil) and (t0 > jdmin404) and (t0 < jdmax404) then
     begin    // use Plan404
@@ -416,7 +416,7 @@ begin
       x := planet_arr[0];
       y := planet_arr[1];
       z := planet_arr[2];
-      Feph_method := 'DE' + IntToStr(de_type);
+      Feph_method := EphemerisName(de_type);
     end
     else if (Plan404<>nil) and (t0 > jdmin404) and (t0 < jdmax404) then
     begin    // use Plan404
@@ -1451,7 +1451,7 @@ begin
     pp := sqrt(w[1] * w[1] + w[2] * w[2]);
     delta := arctan(w[3] / pp);
     dkm := dist * km_au;
-    Feph_method := 'DE' + IntToStr(de_type);
+    Feph_method := EphemerisName(de_type);
   end
   else if (Plan404<>nil) and (t0 > jdmin404) and (t0 < jdmax404) then
   begin  // use plan404
@@ -4446,15 +4446,15 @@ function TPlanet.load_de(t: double): boolean;
 var
   i: integer;
 begin
-  if PrimaryLoadDate(t, de_folder1, de_folder2, slash(Appdir) + cu_calceph.libname) then
+  if EphemerisLoadDate(t, de_folder1, de_folder2, slash(Appdir) + cu_calceph.libname) then
   begin
-    de_type := 441;
-    de_filename := PrimaryFilename;
-    de_jdstart := PrimaryStart;
-    de_jdend := PrimaryStop;
+    if EphemerisMethod='DE441' then de_type:=441 else de_type:=-1;
+    de_filename := EphemerisFilename;
+    de_jdstart := EphemerisStart;
+    de_jdend := EphemerisStop;
     exit(true);
   end;
-  if de_type = 441 then begin
+  if (de_type = 441) or (de_type = -1) then begin
     de_type := 0;
     de_jdstart := MaxInt;
     de_jdend := -MaxInt;

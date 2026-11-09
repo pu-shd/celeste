@@ -118,3 +118,5 @@ config/scancode-base-known-exceptions.json
 
 # Derived scientific kernel inputs are reconstructed from pinned recipes.
 /tools/data/jpleph/default-de441-*.bsp
+
+/tools/data/jpleph/catoastro-planfit.bin
