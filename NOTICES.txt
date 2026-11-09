@@ -60,3 +60,13 @@ https://creativecommons.org/licenses/by-sa/3.0/igo/
 Raw counts, exact query, input hashes and offline generator are included
 in corresponding source. See data/gaia-density-input.json and
 tools/data_pipeline/gaia_density.py. No PP3, Mellinger or Mourao data used.
+
+NASA Blue Marble Earth textures
+
+Source: NASA Earth Observatory / NASA Goddard Space Flight Center, Blue Marble:
+Next Generation July2004 base map. Deterministically resized for catoastro2026;
+source/output hashes and pipeline are recorded in data/images/earth.json.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/
+NASA imagery guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
+No NASA review, sponsorship or endorsement is implied. See
+docs/provenance/earthmaps.md and LICENSES/LicenseRef-NASA-Public-Domain.txt.

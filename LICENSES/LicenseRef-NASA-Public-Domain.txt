@@ -1,0 +1,14 @@
+NASA image data: U.S. public-domain material and NASA image-use guidelines
+
+This identifier applies only to the specific NASA imagery documented in
+corresponding data provenance records. NASA's image/media guidance states that
+NASA imagery generally is not subject to copyright in the United States and
+allows factual, educational and informational uses without implying endorsement.
+NASA is acknowledged as the source. Marked third-party content is outside this
+scope. NASA insignia, identifiers, portraits/publicity rights and trademarks are
+not licensed by this identifier. This is not a grant for JPL numerical kernels.
+
+Primary guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
+Specific source/identity/use: docs/provenance/earthmaps.md
+The scientific image bytes and deterministic resampling are not claimed as
+proprietary artwork by catoastro. No NASA endorsement is implied.

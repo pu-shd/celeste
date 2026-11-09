@@ -165,11 +165,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "ed46ca9aaf5e06f67de72430a31981a9be8898767ec51de03297d59cc42571d5"
     },
-    "system_integration/MacOSX/data/xplanet-mac-arm64.tgz": {
-      "issue": "https://github.com/pu-shd/cartes/issues/38",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6"
-    },
     "system_integration/MacOSX/data/xplanet-mac.tgz": {
       "issue": "https://github.com/pu-shd/cartes/issues/38",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -8865,11 +8860,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "05abf4dae80558eed444d09f5bd3136c5cb21e0f760ebcd50786a957f00730d2"
     },
-    "tools/data/constellation/AstronomyMag-ConstL.cln": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "c22cfc1db8e79258fedb05c9711be598dbd44d7ef1fb38e5f9174d43f62ae23a"
-    },
     "tools/data/constellation/DefaultConstL.cln": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -8884,26 +8874,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "528c2c6f59fdd683457f7b88e08da985d7289b8c6977a7c1358a4baae58ef421"
-    },
-    "tools/data/constellation/ReyConstL.cln": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "81297a9f0297ddbd630be13015be54544cb653013c1a471bc77ebc969efd215f"
-    },
-    "tools/data/constellation/ReyConstLCoord.cln": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "5704d73770b26be2bcfeaceb13a40dee2347da6daa1f95e281b3b2b59a3c3305"
-    },
-    "tools/data/constellation/TirionConstL.cln": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "8b968f4afad7d8becc5c2ca1ca6c5f3336f1446bb3911079ad1aa1ba4b0329f8"
-    },
-    "tools/data/constellation/TirionConstLCoord.cln": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "42ba6af3709c1fcd0f93c4bb880a6864011707e9982a77b179dbedba980b36ef"
     },
     "tools/data/constellation/constb.cby": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
@@ -9055,21 +9025,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "2d4f3bba8e128943ef556a45af330a40f0a76e0ca852bf8e6d4cad9cad041bd7"
     },
-    "tools/data/constellation/src/figures/ReyConstL.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "053d87fd462a062052bf92baea4c98e750242123358fb92e0f92b75af0f295de"
-    },
-    "tools/data/constellation/src/figures/Tirion-Constellation.readme": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "62e47f4fb0a63640543d9383815c1667aaf61196384afc09683c4385fa92339d"
-    },
-    "tools/data/constellation/src/figures/Tirion-Constellations.xls": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "b6e9dba62eb26471ad9fad8d535ae4a6c727c4a33cb9676dd58fa3ca96bf4de3"
-    },
     "tools/data/constellation/src/figures/bsc_catalog.dat": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -9159,16 +9114,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "e6d24f3afcca0bc6699c81c18e16a3014cee78d5f8ce98686bc5cbac35eec133"
-    },
-    "tools/data/earthmap/earthmap1k.jpg": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "a68ca2e06954cf320938bb3c5013f3345fb2875c780a2316216a314ea05539d0"
-    },
-    "tools/data/earthmap/earthmap4k.jpg": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "7e8b1889dc3a02c69cbd4044b65d3742644114fc419a7d8a591de2dda232a0a0"
     },
     "tools/data/eclipses/5MKLEcatalog.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
