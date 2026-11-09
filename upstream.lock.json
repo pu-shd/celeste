@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
       "ref": "refs/heads/ws/T11.2-source-xplanet",
-      "commit": "d6fe242afe92b34f63366e099b187b7ae4455dbc",
+      "commit": "64b6ab125424ff83118fdf931527063d914e6130",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
