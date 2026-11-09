@@ -9,7 +9,7 @@ publication remain out of scope.
 
 Phase 0 is complete. Phase 1 has completed W1–W7, T8.1, T8.3, T9.1
 and T9.2. The accepted source is pinned in
-[upstream.lock.json](../../upstream.lock.json). Candidate c55 passes the VM build,
+[upstream.lock.json](../../upstream.lock.json). Candidate c56 passes the VM build,
 all1695 frozen numeric-control cases and automated native tests. Its complete
 configured link-map gate passes:18arm64maps,zero parse errors,zero forbidden
 units/libraries. Prebuilt native dependency replacement remains W11 work.
@@ -58,7 +58,7 @@ stages remain unrun.
 | [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | In progress | Initial compiled-source exception/origin inventory recorded locally; primary grant review pending. No new grant inferred or implementation rewritten. |
 | [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | Done | Source PR #19, full CI42551970145 and main CI42555948490 pass; c46 VM/native automation passes 13 real About checks. Required literal credit and official product URL are visible; original Pascal Script license retained. |
 | [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
-| [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | In progress | Fork draft PR #24:1,226-file manifest matches c52;1,223 rights entries explicitly pending. Strict release approval fails. Pinned Sun input and fail-closed importer under validation. |
+| [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Done | Fork PR #24/main10ce03c4, packaging PR #91; c56 VM/native+24maps pass. All1,226 datasets match installed-tree manifest;1,223 rights remain explicitly pending for W10.2–.7. No pending addition/rehash; strict release mode fails. |
 | [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -567,3 +567,39 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
   passing native candidate. Toolchain status returned to verified; native recipe
   identity remains openssl-3.5.9-recipe1. No signatures, notarization, verification,
   publication, releases or owner manual tests have run.
+
+### T10.1 dataset coverage accepted (rights review remains open)
+
+- Fork [PR#24](https://github.com/pu-shd/catoastro/pull/24) merged main
+  `10ce03c478e4c96e6c4f8e714d254e6a65b4a42d`, tree-identical to tested
+  source `cc7270df9b821bf8e9cd4e477fb4e61c390ccc2b`. Full CI42573078530
+  passes all four jobs; downloaded compliance/ScanCode artifacts retained.
+- c56 repository fetch/build/native automated-only PASS. Log
+  `/Users/bino/cartes-work/sign/4.3-5054-c56/arm64/logs/build.log`;
+  report `/Users/bino/cartes-work/sign/4.3-5054-c56/arm64/reports/native-candidate.json`.
+  Complete configured map gate PASS24arm64maps/zero errors or forbidden findings.
+- Independently derive expected files from installer lists and archive members;
+  require every dataset's path, source identity, size/hash, origin and pipeline.
+  Actual c56 data/catalog tree exactly matches all1226manifest records, with zero
+  additional/missing/changed data files. Four existing xplanet Mach-Os are
+  explicitly native code, not excluded from both categories. Their source-build
+  and extra map coverage remain T11.2.
+- First-red and negative vectors reject absent manifests/undocumented files,
+  duplicates, changed inputs, installed extras, unsafe paths, stale/new/rehashed
+  pending entries and false arm64 exclusions. Existing frozen DSS and ephemeris
+  list tests remain unchanged. Original lists and empty directories are preserved;
+  ten already-missing references are frozen, must remain absent and cannot grow.
+- Coverage is not rights approval: the existing three DE441 products retain their
+  reviewed NAIF terms.1223legacy records are explicitly NOASSERTION/pending.
+  Strict --require-approved mode FAILS as required until W10 replacements/review
+  resolve them. Original packaging license-review, REUSE and ScanCode gates stay
+  open. No data grant was invented and no exception was added or rehashed.
+- The new nine-line GPL3 macOS wrapper replaces the unknown-license old installer;
+  that resolved REUSE exception is removed. The importer validates every input
+  before writing and downloads nothing. Legacy Sun input now uses a reviewed
+  HTTPS/hash lock entry; its original archive is retained in prepared snapshots,
+  and its kernel exactly matches c52. Remaining kernel rights review is T10.7.
+- Source221local checks/zero skips, REUSE2175existing exceptions. Downloaded scan:
+  1043files/158findings/6evidencedinterpretations/152unapprovedexceptions/zero errors;
+  release_approved=false. Packaging371local checks/zero skips. No owner manual
+  tests or release stages ran. Remaining W10 tasks are still pending.
