@@ -54,3 +54,23 @@ Conversion: original SVGs rendered into16/22/32pixel daylight/night-vision PNGs.
 KDE: https://invent.kde.org/frameworks/breeze-icons
 MIT: https://spdx.org/licenses/MIT.html
 LGPL: https://www.gnu.org/licenses/lgpl-3.0.html
+
+OpenNGC and derived catalog data
+Data credit: Mattia Verga and the OpenNGC contributors.
+https://github.com/mattiaverga/OpenNGC
+License: CC-BY-SA-4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+SkyChart conversion: CSV/catalog source values were converted to CatGen binary
+catalog records and indexes; outline/surface tables were converted to drawing
+catalogs. The existing converted data bytes are preserved. These adaptations
+retain CC-BY-SA-4.0; catoastro adds attribution and license metadata.
+Original provenance/readmes and conversion inputs are retained in corresponding
+source under tools/cat/openngc/src and tools/cat/DSoutlines.
+
+Original source acknowledgements: NASA/IPAC Extragalactic Database (NED),
+operated by JPL, California Institute of Technology, under contract with NASA;
+HyperLEDA; SIMBAD, operated at CDS, Strasbourg, France; HEASARC; and common
+names from sources including Wikipedia. See the retained original README for
+per-field provenance and the source database's detailed acknowledgements.
+No endorsement by these institutions is implied.

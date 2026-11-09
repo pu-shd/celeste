@@ -2,54 +2,76 @@
   "schema_version": 1,
   "files": [
     {
+      "path": "cat/DSoutlines/NOTICE.txt",
+      "source_path": "tools/cat/DSoutlines/NOTICE.txt",
+      "sha256": "4bc69236f21e749f19cc9008a0018abee3598732fb5796a9d340fff0e9b2f7c7",
+      "size": 1202,
+      "license": "CC-BY-SA-4.0",
+      "origin": "https://github.com/pu-shd/catoastro",
+      "pipeline": "tools/data_pipeline/import_data.py",
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
+    },
+    {
       "path": "cat/DSoutlines/README.md",
       "source_path": "tools/cat/DSoutlines/README.md",
       "sha256": "ff6e766c07555fb0ca96670b3f02159b3be08016907f50ab969ed7dccad82ce1",
       "size": 3697,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/DSoutlines/README.md",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/DSoutlines/ono.dat",
       "source_path": "tools/cat/DSoutlines/ono.dat",
       "sha256": "bafe659d680190cc62d2829be207c4154ad57dbed77e670ca7652ab47e171e5a",
       "size": 375427,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/DSoutlines/ono.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/DSoutlines/ono.hdr",
       "source_path": "tools/cat/DSoutlines/ono.hdr",
       "sha256": "a04aaba001c68730487e59d5e2dd10a1aa2d8e13013e4382cd36fe3e827b64c3",
       "size": 1251,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/DSoutlines/ono.hdr",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/DSoutlines/ons.dat",
       "source_path": "tools/cat/DSoutlines/ons.dat",
       "sha256": "bafe659d680190cc62d2829be207c4154ad57dbed77e670ca7652ab47e171e5a",
       "size": 375427,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/DSoutlines/ons.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/DSoutlines/ons.hdr",
       "source_path": "tools/cat/DSoutlines/ons.hdr",
       "sha256": "9bd657985f4428bcb31710d979805fa419c32ecb6172fa914a35f7cefbf1659a",
       "size": 1251,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/DSoutlines/ons.hdr",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/milkyway/Readme.txt",
@@ -102,524 +124,640 @@
       "review": "pending"
     },
     {
+      "path": "cat/openngc/NOTICE.txt",
+      "source_path": "tools/cat/openngc/NOTICE.txt",
+      "sha256": "4bc69236f21e749f19cc9008a0018abee3598732fb5796a9d340fff0e9b2f7c7",
+      "size": 1202,
+      "license": "CC-BY-SA-4.0",
+      "origin": "https://github.com/pu-shd/catoastro",
+      "pipeline": "tools/data_pipeline/import_data.py",
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
+    },
+    {
       "path": "cat/openngc/ongc.hdr",
       "source_path": "tools/cat/openngc/ongc.hdr",
       "sha256": "42ff1874d65ea8e4204e5df9781deb62e8167d5efcb9a215eb61e4947c38b810",
       "size": 1251,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc.hdr",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc.ixr",
       "source_path": "tools/cat/openngc/ongc.ixr",
       "sha256": "9da7d449b0e2a18c549801febd4c19ee03df21c96ca5fce2048ee015f0440fc7",
       "size": 350304,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc.ixr",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc01.dat",
       "source_path": "tools/cat/openngc/ongc01.dat",
       "sha256": "bed47fb320159a7a63f0c9feec080e58accef7467c253026c0c63c8bd5296dff",
       "size": 249484,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc01.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc02.dat",
       "source_path": "tools/cat/openngc/ongc02.dat",
       "sha256": "3e07dddfebf0c563eef09dd668d890b9c07879d8b4f9132babb0405bdbc0fb11",
       "size": 173610,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc02.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc03.dat",
       "source_path": "tools/cat/openngc/ongc03.dat",
       "sha256": "1c2bf3c32f4e1d1cfb06076774a4dbbe61ef8ef731df94d9f37a2dfc07bdc583",
       "size": 55941,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc03.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc04.dat",
       "source_path": "tools/cat/openngc/ongc04.dat",
       "sha256": "bd50e354421677c3a0cde5694ada5c8a9fe79d4a73c153f58a34ae4a6c52eea9",
       "size": 82304,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc04.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc05.dat",
       "source_path": "tools/cat/openngc/ongc05.dat",
       "sha256": "e0fa07c3c697333a3f1b510ea03d18a74057537122e8bf70d8572ab6afbce9f2",
       "size": 331145,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc05.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc06.dat",
       "source_path": "tools/cat/openngc/ongc06.dat",
       "sha256": "170998f2240756e6418a1549e462d9acb0eaa6b9bc3db5fc422a1a9c9fc46da4",
       "size": 542049,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc06.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc07.dat",
       "source_path": "tools/cat/openngc/ongc07.dat",
       "sha256": "79b1960f9b98e632eb02ffe2cc6a2e26c6a8b882b8b1aa87fa73806d096a682b",
       "size": 1168331,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc07.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc08.dat",
       "source_path": "tools/cat/openngc/ongc08.dat",
       "sha256": "8e86b2bd9665560e3390013e357a5bdae47801eb2cacea73618ceebc76ff5215",
       "size": 326001,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc08.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc09.dat",
       "source_path": "tools/cat/openngc/ongc09.dat",
       "sha256": "96a6e2bb042ddd32e7b686d59547f90177d79488bce4058e346c77c7c3213172",
       "size": 151105,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc09.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc10.dat",
       "source_path": "tools/cat/openngc/ongc10.dat",
       "sha256": "8a3f43fda83ed82379ec4c86c039eb1711f08209ff1ef1f89e60c4d58f34f01d",
       "size": 63014,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc10.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc11.dat",
       "source_path": "tools/cat/openngc/ongc11.dat",
       "sha256": "0ddec48b71a455026c9ffa1d9d4ab55811e85d3a813a80fba2a389a83d5cfca2",
       "size": 95164,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc11.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc12.dat",
       "source_path": "tools/cat/openngc/ongc12.dat",
       "sha256": "ec592b8ad64da4816d6c16bb48977461ab65d198d88e1a2b42b73fd6538189b8",
       "size": 282920,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc12.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc13.dat",
       "source_path": "tools/cat/openngc/ongc13.dat",
       "sha256": "e2526297d05f41c755736721210f8bf7446af5bcf6b75a0ddad64afb54ca0284",
       "size": 239839,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc13.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc14.dat",
       "source_path": "tools/cat/openngc/ongc14.dat",
       "sha256": "3f2a9e08b055a2c95d2728a346115c443749d990457aecee4db6e823cd2e678a",
       "size": 112525,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc14.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc15.dat",
       "source_path": "tools/cat/openngc/ongc15.dat",
       "sha256": "57fa5069c886b59ea1a3c6858aaf7978c1ec0b60565f695521a572f7176b0e06",
       "size": 84876,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc15.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc16.dat",
       "source_path": "tools/cat/openngc/ongc16.dat",
       "sha256": "83f8a03f5204c221dc2108609fc2c88d35bc728a21a98446a565bc2402c1bf94",
       "size": 174896,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc16.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc17.dat",
       "source_path": "tools/cat/openngc/ongc17.dat",
       "sha256": "bb577e583aa4fb02ebe80c646aeafd1e0cd5b82d8e8403fe34bc3b2caab28723",
       "size": 444313,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc17.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc18.dat",
       "source_path": "tools/cat/openngc/ongc18.dat",
       "sha256": "ba753511b026906513c832ad55387aae02f968e62c0caee589359868aabf4ddf",
       "size": 295137,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc18.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc19.dat",
       "source_path": "tools/cat/openngc/ongc19.dat",
       "sha256": "fa6e99f86b26c123e5fd6a0e84efb68484687883f3ad1b089b6aa0ce29e4314a",
       "size": 158178,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc19.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc20.dat",
       "source_path": "tools/cat/openngc/ongc20.dat",
       "sha256": "a7f505fe996214b0d921e823c955f855949dfebc3b0278239e225d1b50a6230b",
       "size": 65586,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc20.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc21.dat",
       "source_path": "tools/cat/openngc/ongc21.dat",
       "sha256": "26da4a13964851c9c23dcce92f577a4675dfba3a148b16e12be288ed93672392",
       "size": 85519,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc21.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc22.dat",
       "source_path": "tools/cat/openngc/ongc22.dat",
       "sha256": "49985021fa01bf1f06a1abd66a392ab1c1975a85ccf3d13200b185514a7f2416",
       "size": 39223,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc22.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc23.dat",
       "source_path": "tools/cat/openngc/ongc23.dat",
       "sha256": "7aa88db2fa53e2a6bae9a25d5c173ae3e3462b84a1767478f244e71b8062fd7c",
       "size": 109953,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc23.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc24.dat",
       "source_path": "tools/cat/openngc/ongc24.dat",
       "sha256": "83cb353c9db9c530f2139f8e39b97524f98bdc446728d8cbb888c44bf2c6852d",
       "size": 154963,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc24.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc25.dat",
       "source_path": "tools/cat/openngc/ongc25.dat",
       "sha256": "3872132ba9c7eb5d6b8b56ccf17c0737485bdb3a3605690463a10000549d0697",
       "size": 52083,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc25.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc26.dat",
       "source_path": "tools/cat/openngc/ongc26.dat",
       "sha256": "a3e3028608e9be959469af207e4205061a6949f58c753af8b2ec8e39079de80d",
       "size": 268131,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc26.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc27.dat",
       "source_path": "tools/cat/openngc/ongc27.dat",
       "sha256": "c0fc571aa81dcbce8f5eb74b52632e2b28d0f5cbd32eb6048de0249833ba7678",
       "size": 295137,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc27.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc28.dat",
       "source_path": "tools/cat/openngc/ongc28.dat",
       "sha256": "bcb656dce3b43744f28633f279539ce1d9c7cf8a95edf4a948fd3443fcc738cc",
       "size": 170395,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc28.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc29.dat",
       "source_path": "tools/cat/openngc/ongc29.dat",
       "sha256": "5c58564703c5305edfea65f239ebb35088b42c8fee18a80402c5415a7ddcaa3a",
       "size": 77160,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc29.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc30.dat",
       "source_path": "tools/cat/openngc/ongc30.dat",
       "sha256": "31ddd0c4d1ac11795b973a1cf5efb88c86d4c84507eebe8966fcdafb1ae788ce",
       "size": 126028,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc30.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc31.dat",
       "source_path": "tools/cat/openngc/ongc31.dat",
       "sha256": "955815bd351e1eadf8b770950ee0be42e7283f8a9a2412c8e0c22904511f9aea",
       "size": 198687,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc31.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc32.dat",
       "source_path": "tools/cat/openngc/ongc32.dat",
       "sha256": "6fa8e383e5d7e7cf1ffdac57684d67dd75143f2104825861c1b040eea349d91b",
       "size": 269417,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc32.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc33.dat",
       "source_path": "tools/cat/openngc/ongc33.dat",
       "sha256": "056be27b28bad05094a152d47ab70404216d1e9530e46edd1a5e53552bdffe35",
       "size": 102880,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc33.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc34.dat",
       "source_path": "tools/cat/openngc/ongc34.dat",
       "sha256": "0ec3a389b249bc55a80ddbbb52b8ff1f602e1c30c66537a7ac7c71f2dbe9a5c6",
       "size": 40509,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc34.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc35.dat",
       "source_path": "tools/cat/openngc/ongc35.dat",
       "sha256": "d54fa2e6785e045cebbddb28800f9c2606e536eaa5456cc45e41c7e2977a4071",
       "size": 73945,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc35.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc36.dat",
       "source_path": "tools/cat/openngc/ongc36.dat",
       "sha256": "5386908221c034a97cc40973ea6a4425d144d68597f5484f15e94258b049b11f",
       "size": 101594,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc36.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc37.dat",
       "source_path": "tools/cat/openngc/ongc37.dat",
       "sha256": "824d027b857e9e2eb11d9801fcc87edb48f794f1c916d9e74d9ccbf4f67e6318",
       "size": 164608,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc37.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc38.dat",
       "source_path": "tools/cat/openngc/ongc38.dat",
       "sha256": "17e77e4e7437cbbc9f7fed7f598c4230ead3d1e5517c8f992416c5b002838969",
       "size": 104809,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc38.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc39.dat",
       "source_path": "tools/cat/openngc/ongc39.dat",
       "sha256": "1a52197fe17e7f126cc5bcf7116a480b69ecb25bcaa2fcc21830f83d89f9321a",
       "size": 189042,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc39.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc40.dat",
       "source_path": "tools/cat/openngc/ongc40.dat",
       "sha256": "1dca919034d657d7288fde735e7b3f0424249a2a77a1650a7524ab22f151c1be",
       "size": 36008,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc40.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc41.dat",
       "source_path": "tools/cat/openngc/ongc41.dat",
       "sha256": "4903ed046f634d9e09d08ce336d8148eaec04c2fd37b2a547240e67107d0ac10",
       "size": 100308,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc41.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc42.dat",
       "source_path": "tools/cat/openngc/ongc42.dat",
       "sha256": "f765c2e6976471b39da08985eb4bd6d22b9dfa5e68320b76f3df89f16bea497c",
       "size": 91306,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc42.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc43.dat",
       "source_path": "tools/cat/openngc/ongc43.dat",
       "sha256": "4ff58be99e0bf5f2991a768a1125bd291bd0817ebff5badc9d460b417a919d92",
       "size": 95164,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc43.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc44.dat",
       "source_path": "tools/cat/openngc/ongc44.dat",
       "sha256": "f2ee6ae4fde88e06f3f0ee8eebb1fb915d634bc86dd68b1c92ad3a0329ea897b",
       "size": 74588,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc44.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc45.dat",
       "source_path": "tools/cat/openngc/ongc45.dat",
       "sha256": "75e7737b736e7bdb530825a0fe351dc4f5e9439f7aab9c67efe94fddaa2882b1",
       "size": 163322,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc45.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc46.dat",
       "source_path": "tools/cat/openngc/ongc46.dat",
       "sha256": "6dae634bfa2dcbe180e0c80cd327a2eba1ecb854f0154cf22a1e1d67bafcde6b",
       "size": 117669,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc46.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc47.dat",
       "source_path": "tools/cat/openngc/ongc47.dat",
       "sha256": "9be946d04f9930d22da951f150088cdf4d51507f16812c8b1851ad44e61c0682",
       "size": 280991,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc47.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc48.dat",
       "source_path": "tools/cat/openngc/ongc48.dat",
       "sha256": "d9e9ac696f2778d1d3a592e7ac51d168344cbb338757f9fa851d2e22a15d5d25",
       "size": 64943,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc48.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc49.dat",
       "source_path": "tools/cat/openngc/ongc49.dat",
       "sha256": "02cfa56ab78a846f7e169ee8bfc5366ecfe6fa8e0abe236848dd39a42e8c5d04",
       "size": 55298,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc49.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/openngc/ongc50.dat",
       "source_path": "tools/cat/openngc/ongc50.dat",
       "sha256": "d846565823bc6730e55cd70b2255f82299bcacb63fac4edeef39a2b4658b95ae",
       "size": 218620,
-      "license": "NOASSERTION",
+      "license": "CC-BY-SA-4.0",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/openngc/ongc50.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/openngc.md",
+      "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
       "path": "cat/xhip/star.hdr",
