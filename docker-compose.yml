@@ -8,6 +8,7 @@ services:
     image: catoastro-compliance:local
     network_mode: none
     environment:
+      CATOASTRO_DATA_BASELINE: ${CATOASTRO_DATA_BASELINE:-}
       CATOASTRO_REUSE_BASELINE: ${CATOASTRO_REUSE_BASELINE:-}
     volumes:
       - ./build:/work/build
