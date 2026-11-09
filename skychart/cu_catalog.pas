@@ -4894,11 +4894,11 @@ begin
     cfgsc.FindRA2000 := rec.ra;
     cfgsc.FindDec2000 := rec.Dec;
     Precession(rec.options.EquinoxJD, jd2000, cfgsc.FindRA2000, cfgsc.FindDec2000);
-    sofa_S2C(rec.ra, rec.Dec, p);
+    SphericalToVector(rec.ra, rec.Dec, p);
     PrecessionV(rec.options.EquinoxJD, cfgsc.JDChart, p);
     if cfgsc.ApparentPos then
       apparent_equatorialV(p, cfgsc, True, True);
-    sofa_c2s(p, rec.ra, rec.Dec);
+    VectorToSpherical(p, rec.ra, rec.Dec);
     rec.ra := rmod(rec.ra + pi2, pi2);
     if (rec.ra < pid4) then
       rec.ra := rec.ra + rac;
@@ -5233,11 +5233,11 @@ begin
     cfgsc.FindRA2000 := rec.ra;
     cfgsc.FindDec2000 := rec.Dec;
     Precession(rec.options.EquinoxJD, jd2000, cfgsc.FindRA2000, cfgsc.FindDec2000);
-    sofa_S2C(rec.ra, rec.Dec, p);
+    SphericalToVector(rec.ra, rec.Dec, p);
     PrecessionV(rec.options.EquinoxJD, cfgsc.JDChart, p);
     if cfgsc.ApparentPos then
       apparent_equatorialV(p, cfgsc, True, True);
-    sofa_c2s(p, rec.ra, rec.Dec);
+    VectorToSpherical(p, rec.ra, rec.Dec);
     rec.ra := rmod(rec.ra + pi2, pi2);
     projection(rec.ra, rec.Dec, xx1, yy1, True, cfgsc);
     WindowXY(xx1, yy1, xx, yy, cfgsc);

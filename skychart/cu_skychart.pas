@@ -1377,10 +1377,10 @@ begin
       dcc := 0;
     end;
   end;
-  sofa_Ir(cfgsc.EqpMAT);
-  sofa_Rz(acc, cfgsc.EqpMAT);
-  sofa_Ry(-dcc, cfgsc.EqpMAT);
-  sofa_tr(cfgsc.EqpMAT, cfgsc.EqtMAT);
+  IdentityMatrix(cfgsc.EqpMAT);
+  RotateAxesZ(acc, cfgsc.EqpMAT);
+  RotateAxesY(-dcc, cfgsc.EqpMAT);
+  TransposeMatrix(cfgsc.EqpMAT, cfgsc.EqtMAT);
   // Hammer-Aitoff center offset
   if (not cfgsc.ProjEquatorCentered) and (cfgsc.projtype = 'H') then
   begin
@@ -1613,11 +1613,11 @@ begin
         end;
         lra:=rec.ra;
         ldec:=rec.Dec;
-        sofa_S2C(rec.ra, rec.Dec, p);
+        SphericalToVector(rec.ra, rec.Dec, p);
         PrecessionV(rec.options.EquinoxJD, cfgsc.JDChart, p);
         if cfgsc.ApparentPos then
           apparent_equatorialV(p, cfgsc, True, True);
-        sofa_c2s(p, rec.ra, rec.Dec);
+        VectorToSpherical(p, rec.ra, rec.Dec);
         rec.ra := rmod(rec.ra + pi2, pi2);
         projection(rec.ra, rec.Dec, x1, y1, True, cfgsc);
         WindowXY(x1, y1, xx, yy, cfgsc);
@@ -5030,10 +5030,10 @@ begin
     // at the north pole
     a:=0;
     d:=pid2;
-    sofa_S2C(a, d, p);
+    SphericalToVector(a, d, p);
     // precession
     PrecessionV(t, cfgsc.JDChart, p);
-    sofa_c2s(p, a, d);
+    VectorToSpherical(p, a, d);
     a := rmod(a + pi2, pi2);
     // projection to chart
     projection(a, d, x1, y1, false, cfgsc);
@@ -5046,10 +5046,10 @@ begin
     // at the south pole
     a:=0;
     d:=-pid2;
-    sofa_S2C(a, d, p);
+    SphericalToVector(a, d, p);
     // precession
     PrecessionV(t, cfgsc.JDChart, p);
-    sofa_c2s(p, a, d);
+    VectorToSpherical(p, a, d);
     a := rmod(a + pi2, pi2);
     // projection to chart
     projection(a, d, x1, y1, cfgsc.horizonopaque, cfgsc);

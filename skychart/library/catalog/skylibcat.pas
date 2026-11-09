@@ -166,156 +166,7 @@ END  ;
 
 ////// Required functions adapted from the SOFA library
 
-procedure sofa_S2C(theta,phi: double; var c: coordvector);
-// Convert spherical coordinates to Cartesian.
-// THETA    d         longitude angle (radians)
-// PHI      d         latitude angle (radians)
-var sa,ca,sd,cd: extended;
-begin
-sincos(theta,sa,ca);
-sincos(phi,sd,cd);
-c[1]:=ca*cd;
-c[2]:=sa*cd;
-c[3]:=sd;
-end;
-
-procedure sofa_c2s(p: coordvector; var theta,phi: double);
-// P-vector to spherical coordinates.
-// THETA    d         longitude angle (radians)
-// PHI      d         latitude angle (radians)
-var x,y,z,d2: double;
-begin
-X := P[1];
-Y := P[2];
-Z := P[3];
-D2 := X*X + Y*Y;
-IF ( D2 = 0 ) THEN
-   theta := 0
-ELSE
-   theta := arctan2(Y,X);
-IF ( Z = 0 ) THEN
-   phi := 0
-ELSE
-   phi := arctan2(Z,SQRT(D2));
-end;
-
-procedure sofa_cp(p: coordvector; var c: coordvector);
-// Copy a p-vector.
-var i: integer;
-begin
-for i:=1 to 3 do c[i]:=p[i];
-end;
-
-procedure sofa_cr(r:rotmatrix; var c: rotmatrix);
-// Copy an r-matrix.
-var i,j: integer;
-begin
-for j:=1 to 3 do
-  for i:=1 to 3 do c[j,i]:=r[j,i];
-end;
-
-procedure sofa_rxp(r: rotmatrix; p: coordvector; var rp: coordvector);
-// Multiply a p-vector by an r-matrix.
-var w: double;
-    wrp: coordvector;
-    i,j: integer;
-begin
-// Matrix R * vector P.
-for j:=1 to 3 do begin
-   W := 0;
-   for i:=1 to 3 do begin
-      W := W + R[J,I]*P[I];
-   end; //i
-   WRP[J] := W;
-end; //j
-// Return the result.
-sofa_CP ( WRP, RP );
-end;
-
-procedure sofa_tr(r: rotmatrix; var rt: rotmatrix);
-// Transpose an r-matrix.
-var wm: rotmatrix;
-    i,j: integer;
-begin
-for i:=1 to 3 do begin
-   for j:=1 to 3 do begin
-      wm[i,j] := r[j,i];
-   end;
-end;
-sofa_cr ( wm, rt );
-end;
-
-procedure sofa_rxr(a,b: rotmatrix; var atb: rotmatrix);
-// Multiply two r-matrices.
-var i,j,k: integer;
-    w: double;
-    wm: rotmatrix;
-begin
-for i:=1 to 3 do begin
-   for j:=1 to 3 do begin
-      W := 0;
-      for k:=1 to 3 do begin
-         W := W + A[I,K]*B[K,J];
-      end; //k
-      WM[I,J] := W;
-   end; //j
-end; //i
-sofa_CR ( WM, ATB );
-end;
-
-procedure sofa_Zr(var r: rotmatrix);
-// Initialize an r-matrix to the null matrix.
-var i,j: integer;
-begin
-for i:=1 to 3 do
-  for j:=1 to 3 do
-     r[i,j]:=0;
-end;
-
-procedure sofa_Ir(var r: rotmatrix);
-//   Initialize an r-matrix to the identity matrix.
-begin
-sofa_Zr(r);
-r[1,1] := 1.0;
-r[2,2] := 1.0;
-r[3,3] := 1.0;
-end;
-
-procedure sofa_Rz(psi: double; var r: rotmatrix);
-//  Rotate an r-matrix about the z-axis.
-var s,c : extended;
-    a,w : rotmatrix;
-begin
-// Matrix representing new rotation.
-   sincos(psi,s,c);
-   sofa_Ir(a);
-   a[1,1] :=  c;
-   a[2,1] := -s;
-   a[1,2] :=  s;
-   a[2,2] :=  c;
-// Rotate.
-   sofa_Rxr(a, r, w);
-// Return result.
-   sofa_Cr(w, r);
-end;
-
-procedure sofa_Ry(theta: double; var r: rotmatrix);
-//  Rotate an r-matrix about the y-axis.
-var s,c : extended;
-    a,w : rotmatrix;
-begin
-// Matrix representing new rotation.
-   sincos(theta,s,c);
-   sofa_Ir(a);
-   a[1,1] :=  c;
-   a[3,1] :=  s;
-   a[1,3] := -s;
-   a[3,3] :=  c;
-// Rotate.
-   sofa_Rxr(a, r, w);
-// Return result.
-   sofa_Cr(w, r);
-end;
+{$I cdc_vector_math.inc}
 
 Procedure InitCatWin(ax,ay,bx,by,st,ct,ac,dc,azc,hc,jdt,jdc,sidt,lat : double;
                      pjp,xs,ys,xi,xa,yi,ya : integer; projt : char; np,sp : boolean;
@@ -378,10 +229,10 @@ begin
       acc:=0; dcc:=0;
     end;
    end;
-   sofa_Ir(EqpMAT);
-   sofa_Rz(deg2rad*acc, EqpMAT);
-   sofa_Ry(-deg2rad*dcc, EqpMAT);
-   sofa_tr(EqpMAT,EqtMAT);
+   IdentityMatrix(EqpMAT);
+   RotateAxesZ(deg2rad*acc, EqpMAT);
+   RotateAxesY(-deg2rad*dcc, EqpMAT);
+   TransposeMatrix(EqpMAT,EqtMAT);
 end;
 
 Function PadZeros(x : string ; l :integer) : string;
@@ -519,9 +370,9 @@ case projtype of
    end;
 'C' : begin                 // CAR
     if ProjEquatorCentered then begin
-      sofa_S2C(-x,-y,p);
-      sofa_rxp(EqtMAT,p,pr);
-      sofa_c2s(pr,ar,de);
+      SphericalToVector(-x,-y,p);
+      TransformVector(EqtMAT,p,pr);
+      VectorToSpherical(pr,ar,de);
     end else begin
       ar:=ac-x;
       de:=dc-y;
@@ -548,9 +399,9 @@ case projtype of
               else z:=0;
       x:=pi+2*arctan2(2*z*z-1,z*x/2);
       y:=-arcsin(y*z);
-      sofa_S2C(x,y,p);
-      sofa_rxp(EqtMAT,p,pr);
-      sofa_c2s(pr,ar,de);
+      SphericalToVector(x,y,p);
+      TransformVector(EqtMAT,p,pr);
+      VectorToSpherical(pr,ar,de);
     end else begin
       x:=x+haicx;
       y:=y+haicy;
@@ -567,9 +418,9 @@ case projtype of
 'M' : begin                 // MER
     if ProjEquatorCentered then begin
       y:=2*arctan(exp(y))-pid2;
-      sofa_S2C(-x,-y,p);
-      sofa_rxp(EqtMAT,p,pr);
-      sofa_c2s(pr,ar,de);
+      SphericalToVector(-x,-y,p);
+      TransformVector(EqtMAT,p,pr);
+      VectorToSpherical(pr,ar,de);
     end else begin
       y:=2*arctan(exp(-y+ln(tan((pid2+dc)/2))))-pid2;
       ar:=ac-x;
@@ -1910,24 +1761,24 @@ begin
   if abs(j0-j1)<0.01 then exit; // no change
   oncache:= (prec_j0=j0) and (prec_j1=j1);
   if oncache then begin
-    sofa_rxp(prec_r,p,rp);
-    sofa_cp(rp,p);
+    TransformVector(prec_r,p,rp);
+    CopyVector(rp,p);
   end else begin
     if j0=jd2000 then begin       // from j2000
       ltp_PMAT(j1,r);
     end
     else if j1=jd2000 then begin  // to j2000
       ltp_PMAT(j0,wm1);
-      sofa_tr(wm1,r);
+      TransposeMatrix(wm1,r);
     end
     else begin                    // from date0 to date1
       ltp_PMAT(j0,r);
-      sofa_tr(r,wm1);
+      TransposeMatrix(r,wm1);
       ltp_PMAT(j1,wm2);
-      sofa_rxr(wm1,wm2,r);
+      MultiplyMatrices(wm1,wm2,r);
     end;
-    sofa_rxp(r,p,rp);
-    sofa_cp(rp,p);
+    TransformVector(r,p,rp);
+    CopyVector(rp,p);
     prec_r:=r;
     prec_j0:=j0;
     prec_j1:=j1;
@@ -1938,9 +1789,9 @@ Procedure Precession_rad(j0,j1: double; var ra,de: double);
   var p: coordvector;
   begin
   if abs(j0-j1)<0.01 then exit; // no change
-  sofa_S2C(ra,de,p);
+  SphericalToVector(ra,de,p);
   PrecessionV(j0,j1,p);
-  sofa_c2s(p,ra,de);
+  VectorToSpherical(p,ra,de);
   ra:=rmod(ra+pi2,pi2);
 end;
 

@@ -131,22 +131,22 @@ procedure Time_Alt(jd, ar, de, h: double; var hp1, hp2: double;
 
 //procedure RiseSetInt(typobj:integer; jd0,ar1,de1,ar2,de2,ar3,de3:double; var hr,ht,hs,azr,azs,rar,der,rat,det,ras,des:double;var irc:integer; c: Tconf_skychart);
 procedure ltp_PMAT(epj: double; var rp: rotmatrix);
-procedure sofa_PM(p: coordvector; var r: double);
-procedure sofa_S2C(theta, phi: double; var c: coordvector);
-procedure sofa_C2S(p: coordvector; var theta, phi: double);
-procedure sofa_CP(p: coordvector; var c: coordvector);
-procedure sofa_SXP(s: double; p: coordvector; var sp: coordvector);
-procedure sofa_PN(p: coordvector; var r: double; var u: coordvector);
-procedure sofa_PMP(a, b: coordvector; var amb: coordvector);
-procedure sofa_PPP(a, b: coordvector; var apb: coordvector);
-function sofa_PDP(a, b: coordvector): double;
-procedure sofa_RXP(r: rotmatrix; p: coordvector; var rp: coordvector);
-procedure sofa_TR(r: rotmatrix; var rt: rotmatrix);
-procedure sofa_RXR(a, b: rotmatrix; var atb: rotmatrix);
-procedure sofa_Ir(var r: rotmatrix);
-procedure sofa_Rz(psi: double; var r: rotmatrix);
-procedure sofa_Ry(theta: double; var r: rotmatrix);
-procedure sofa_Rx(phi: double; var r: rotmatrix);
+procedure VectorLength(p: coordvector; var r: double);
+procedure SphericalToVector(theta, phi: double; var c: coordvector);
+procedure VectorToSpherical(p: coordvector; var theta, phi: double);
+procedure CopyVector(p: coordvector; var c: coordvector);
+procedure ScaleVector(s: double; p: coordvector; var sp: coordvector);
+procedure UnitVector(p: coordvector; var r: double; var u: coordvector);
+procedure SubtractVectors(a, b: coordvector; var amb: coordvector);
+procedure AddVectors(a, b: coordvector; var apb: coordvector);
+function DotProduct(a, b: coordvector): double;
+procedure TransformVector(r: rotmatrix; p: coordvector; var rp: coordvector);
+procedure TransposeMatrix(r: rotmatrix; var rt: rotmatrix);
+procedure MultiplyMatrices(a, b: rotmatrix; var atb: rotmatrix);
+procedure IdentityMatrix(var r: rotmatrix);
+procedure RotateAxesZ(psi: double; var r: rotmatrix);
+procedure RotateAxesY(theta: double; var r: rotmatrix);
+procedure RotateAxesX(phi: double; var r: rotmatrix);
 function ltp_Ecliptic(epj: double): double;
 procedure GCRS2J2000(var ra, de: double);
 procedure J20002GCRS(var ra, de: double);
@@ -259,9 +259,9 @@ begin
     begin                 // CAR
       if c.ProjEquatorCentered then
       begin
-        sofa_S2C(ar, de, p);
-        sofa_rxp(c.EqpMAT, p, pr);
-        sofa_c2s(pr, xx, yy);
+        SphericalToVector(ar, de, p);
+        TransformVector(c.EqpMAT, p, pr);
+        VectorToSpherical(pr, xx, yy);
       end
       else
       begin
@@ -304,9 +304,9 @@ begin
     begin                 // Hammer-Aitoff
       if c.ProjEquatorCentered then
       begin
-        sofa_S2C(ar, de, p);
-        sofa_rxp(c.EqpMAT, p, pr);
-        sofa_c2s(pr, xx, yy);
+        SphericalToVector(ar, de, p);
+        TransformVector(c.EqpMAT, p, pr);
+        VectorToSpherical(pr, xx, yy);
         g := sqrt(2 / (1 + (cos(yy) * cos(xx / 2))));
         xx := 2 * g * cos(yy) * sin(xx / 2);
         yy := g * sin(yy);
@@ -330,9 +330,9 @@ begin
     begin                 // MER
       if c.ProjEquatorCentered then
       begin
-        sofa_S2C(ar, de, p);
-        sofa_rxp(c.EqpMAT, p, pr);
-        sofa_c2s(pr, xx, yy);
+        SphericalToVector(ar, de, p);
+        TransformVector(c.EqpMAT, p, pr);
+        VectorToSpherical(pr, xx, yy);
         yy := pid2 + yy;
         yy := ln(tan((yy) / 2));
       end
@@ -569,9 +569,9 @@ begin
     begin                 // CAR
       if c.ProjEquatorCentered then
       begin
-        sofa_S2C(-x, -y, p);
-        sofa_rxp(c.EqtMAT, p, pr);
-        sofa_c2s(pr, ar, de);
+        SphericalToVector(-x, -y, p);
+        TransformVector(c.EqtMAT, p, pr);
+        VectorToSpherical(pr, ar, de);
       end
       else
       begin
@@ -608,9 +608,9 @@ begin
           z := 0;
         x := pi + 2 * arctan2(2 * z * z - 1, z * x / 2);
         y := -arcsin(y * z);
-        sofa_S2C(x, y, p);
-        sofa_rxp(c.EqtMAT, p, pr);
-        sofa_c2s(pr, ar, de);
+        SphericalToVector(x, y, p);
+        TransformVector(c.EqtMAT, p, pr);
+        VectorToSpherical(pr, ar, de);
       end
       else
       begin
@@ -638,9 +638,9 @@ begin
       if c.ProjEquatorCentered then
       begin
         y := 2 * arctan(exp(y)) - pid2;
-        sofa_S2C(-x, -y, p);
-        sofa_rxp(c.EqtMAT, p, pr);
-        sofa_c2s(pr, ar, de);
+        SphericalToVector(-x, -y, p);
+        TransformVector(c.EqtMAT, p, pr);
+        VectorToSpherical(pr, ar, de);
       end
       else
       begin
@@ -1130,15 +1130,15 @@ begin
     sincos(r0, sr0, cr0);
     sincos(d0, sd0, cd0);
     pr := pr / cd0;
-    sofa_S2C(r0, d0, p);
+    SphericalToVector(r0, d0, p);
     w := vfr * rv * px;
     em[1] := -pr * p[2] - pd * cr0 * sd0 + w * p[1];
     em[2] := pr * p[1] - pd * sr0 * sd0 + w * p[2];
     em[3] := pd * cd0 + w * p[3];
     for i := 1 to 3 do
       p[i] := p[i] + t * em[i];
-    sofa_PM(p,distfact);
-    sofa_C2S(p, r0, d0);
+    VectorLength(p,distfact);
+    VectorToSpherical(p, r0, d0);
   end
   else
   begin
@@ -1262,7 +1262,7 @@ var
   p: coordvector;
   XHD, YHD, ZHD, XHDT, YHDT, ZHDT, DIURAB, F: double;
 begin
-  sofa_S2C(A, h, p);
+  SphericalToVector(A, h, p);
   XHD := p[1];
   YHD := p[2];
   ZHD := p[3];
@@ -1274,7 +1274,7 @@ begin
   p[1] := XHDT;
   p[2] := YHDT;
   p[3] := ZHDT;
-  sofa_c2s(p, A, h);
+  VectorToSpherical(p, A, h);
   A := rmod(A + pi2, pi2);
 end;
 
@@ -1609,9 +1609,9 @@ procedure apparent_equatorial(var ra, de: double; c: Tconf_skychart;
 var
   p: coordvector;
 begin
-  sofa_S2C(ra, de, p);
+  SphericalToVector(ra, de, p);
   apparent_equatorialV(p, c, aberration, lightdeflection);
-  sofa_c2s(p, ra, de);
+  VectorToSpherical(p, ra, de);
   ra := rmod(ra + pi2, pi2);
 end;
 
@@ -1627,8 +1627,8 @@ begin
   if (c.nutl <> 0) or (c.nuto <> 0) then
   begin
     // rotate using nutation matrix
-    sofa_RXP(c.NutMAT, p1, p2);
-    sofa_CP(p2, p1);
+    TransformVector(c.NutMAT, p1, p2);
+    CopyVector(p2, p1);
   end;
   //aberration
   if aberration and (c.abm or (c.abp <> 0) or (c.abe <> 0)) then
@@ -1637,16 +1637,16 @@ begin
     begin
       // "communicated by Patrick Wallace, RAL Space, UK"
       // relativistic term
-      p1dv := sofa_Pdp(p1, c.abv);
+      p1dv := DotProduct(p1, c.abv);
       w := 1.0 + p1dv / (c.ab1 + 1.0);
       // add Earth velocity vector to star vector
       for i := 1 to 3 do
         p2[i] := c.ab1 * p1[i] + w * c.abv[i];
-      sofa_CP(p2, p1);
+      CopyVector(p2, p1);
     end
     else
     begin
-      sofa_C2S(p1, ra, de);
+      VectorToSpherical(p1, ra, de);
       //meeus91 22.3
       sincos(ra, sra, cra);
       sincos(de, sde, cde);
@@ -1660,19 +1660,19 @@ begin
         c.abe * abek * (cp * ce * (te * cde - sra * sde) + cra * sde * sp);
       ra := ra + da;
       de := de + dd;
-      sofa_S2C(ra, de, p1);
+      SphericalToVector(ra, de, p1);
     end;
   end;
   // Sun light deflection
   if lightdeflection and c.asl then
   begin
     // "communicated by Patrick Wallace, RAL Space, UK"
-    pde := sofa_Pdp(p1, c.ehn);
+    pde := DotProduct(p1, c.ehn);
     pdep1 := 1.0 + pde;
     w := c.gr2e / max(pdep1, 1.0e-5);
     for i := 1 to 3 do
       p2[i] := p1[i] + (w * (c.ehn[i] - pde * p1[i]));
-    sofa_CP(p2, p1);
+    CopyVector(p2, p1);
   end;
 end;
 
@@ -1685,17 +1685,17 @@ var
   NutMATR: rotmatrix;
   i: integer;
 begin
-  sofa_S2C(ra, de, p1);
+  SphericalToVector(ra, de, p1);
   // Sun light deflection
   if lightdeflection and c.asl then
   begin
     // "communicated by Patrick Wallace, RAL Space, UK"
-    pde := sofa_Pdp(p1, c.ehn);
+    pde := DotProduct(p1, c.ehn);
     pdep1 := 1.0 + pde;
     w := c.gr2e / max(pdep1, 1.0e-5);
     for i := 1 to 3 do
       p2[i] := p1[i] - (w * (c.ehn[i] - pde * p1[i]));
-    sofa_CP(p2, p1);
+    CopyVector(p2, p1);
   end;
   //aberration
   if aberration and (c.abm or (c.abp <> 0) or (c.abe <> 0)) then
@@ -1704,16 +1704,16 @@ begin
     begin
       // "communicated by Patrick Wallace, RAL Space, UK"
       // relativistic term
-      p1dv := sofa_Pdp(p1, c.abv);
+      p1dv := DotProduct(p1, c.abv);
       w := 1.0 + p1dv / (c.ab1 + 1.0);
       // substract Earth velocity vector from star vector
       for i := 1 to 3 do
         p2[i] := p1[i] / c.ab1 - w * c.abv[i];
-      sofa_CP(p2, p1);
+      CopyVector(p2, p1);
     end
     else
     begin
-      sofa_C2S(p1, ra, de);
+      VectorToSpherical(p1, ra, de);
       //meeus91 22.3
       sincos(ra, sra, cra);
       sincos(de, sde, cde);
@@ -1727,18 +1727,18 @@ begin
         c.abe * abek * (cp * ce * (te * cde - sra * sde) + cra * sde * sp);
       ra := ra - da;
       de := de - dd;
-      sofa_S2C(ra, de, p1);
+      SphericalToVector(ra, de, p1);
     end;
   end;
   // nutation
   if nutation and ((c.nutl <> 0) or (c.nuto <> 0)) then
   begin
     // rotate using transposed nutation matrix
-    sofa_TR(c.NutMAT, NutMATR);
-    sofa_RXP(NutMATR, p1, p2);
-    sofa_CP(p2, p1);
+    TransposeMatrix(c.NutMAT, NutMATR);
+    TransformVector(NutMATR, p1, p2);
+    CopyVector(p2, p1);
   end;
-  sofa_C2S(p1, ra, de);
+  VectorToSpherical(p1, ra, de);
   ra := rmod(ra + pi2, pi2);
 end;
 
@@ -1754,15 +1754,15 @@ begin
   if px > (1 / 3600000) then
   begin  //milli-arcsec
     // star barycentric unit vector
-    sofa_S2C(ra, de, s);
+    SphericalToVector(ra, de, s);
     // divide by parallax to get in parsec
-    sofa_SXP(1 / px, s, sp);
+    ScaleVector(1 / px, s, sp);
     // substract Earth barycenter position in parsec
-    sofa_PMP(sp, eb, s);
+    SubtractVectors(sp, eb, s);
     // star unit vector from Earth
-    sofa_PN(s, x, sp);
+    UnitVector(s, x, sp);
     // return spherical coord.
-    sofa_C2S(sp, ra, de);
+    VectorToSpherical(sp, ra, de);
     // avoid negative RA
     ra := rmod(ra + pi2, pi2);
   end;
@@ -2264,302 +2264,7 @@ end;
 
 ////// Required functions adapted from the SOFA library
 
-procedure sofa_PXP(a, b: coordvector; var axb: coordvector);
-// p-vector outer (=vector=cross) product.
-var
-  xa, ya, za, xb, yb, zb: double;
-begin
-  XA := A[1];
-  YA := A[2];
-  ZA := A[3];
-  XB := B[1];
-  YB := B[2];
-  ZB := B[3];
-  AXB[1] := YA * ZB - ZA * YB;
-  AXB[2] := ZA * XB - XA * ZB;
-  AXB[3] := XA * YB - YA * XB;
-end;
-
-procedure sofa_PM(p: coordvector; var r: double);
-// Modulus of p-vector.
-var
-  i: integer;
-  w, c: double;
-begin
-  W := 0;
-  for i := 1 to 3 do
-  begin
-    C := P[I];
-    W := W + C * C;
-  end;
-  R := SQRT(W);
-end;
-
-procedure sofa_ZP(var p: coordvector);
-// Zero a p-vector.
-var
-  i: integer;
-begin
-  for i := 1 to 3 do
-    p[i] := 0;
-end;
-
-procedure sofa_SXP(s: double; p: coordvector; var sp: coordvector);
-//  Multiply a p-vector by a scalar.
-var
-  i: integer;
-begin
-  for i := 1 to 3 do
-    sp[i] := s * p[i];
-end;
-
-procedure sofa_PMP(a, b: coordvector; var amb: coordvector);
-//  P-vector subtraction.
-var
-  i: integer;
-begin
-  for i := 1 to 3 do
-    amb[i] := a[i] - b[i];
-end;
-
-procedure sofa_PPP(a, b: coordvector; var apb: coordvector);
-//  P-vector addition.
-var
-  i: integer;
-begin
-  for i := 1 to 3 do
-    apb[i] := a[i] + b[i];
-end;
-
-procedure sofa_PN(p: coordvector; var r: double; var u: coordvector);
-// Convert a p-vector into modulus and unit vector.
-var
-  w: double;
-begin
-  // Obtain the modulus and test for zero.
-  sofa_PM(P, W);
-  if (W = 0) then
-    //  Null vector.
-    sofa_ZP(U)
-  else
-    //  Unit vector.
-    sofa_SXP(1 / W, P, U);
-  //  Return the modulus.
-  R := W;
-end;
-
-procedure sofa_S2C(theta, phi: double; var c: coordvector);
-// Convert spherical coordinates to Cartesian.
-// THETA    d         longitude angle (radians)
-// PHI      d         latitude angle (radians)
-var
-  sa, ca, sd, cd: extended;
-begin
-  sincos(theta, sa, ca);
-  sincos(phi, sd, cd);
-  c[1] := ca * cd;
-  c[2] := sa * cd;
-  c[3] := sd;
-end;
-
-procedure sofa_c2s(p: coordvector; var theta, phi: double);
-// P-vector to spherical coordinates.
-// THETA    d         longitude angle (radians)
-// PHI      d         latitude angle (radians)
-var
-  x, y, z, d2: double;
-begin
-  X := P[1];
-  Y := P[2];
-  Z := P[3];
-  D2 := X * X + Y * Y;
-  if (D2 = 0) then
-    theta := 0
-  else
-    theta := arctan2(Y, X);
-  if (Z = 0) then
-    phi := 0
-  else
-    phi := arctan2(Z, SQRT(D2));
-end;
-
-procedure sofa_cp(p: coordvector; var c: coordvector);
-// Copy a p-vector.
-var
-  i: integer;
-begin
-  for i := 1 to 3 do
-    c[i] := p[i];
-end;
-
-function sofa_PDP(a, b: coordvector): double;
-  // p-vector inner (=scalar=dot) product.
-begin
-  Result := a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
-end;
-
-procedure sofa_cr(r: rotmatrix; var c: rotmatrix);
-// Copy an r-matrix.
-var
-  i, j: integer;
-begin
-  for j := 1 to 3 do
-    for i := 1 to 3 do
-      c[j, i] := r[j, i];
-end;
-
-procedure sofa_rxp(r: rotmatrix; p: coordvector; var rp: coordvector);
-// Multiply a p-vector by an r-matrix.
-var
-  w: double;
-  wrp: coordvector;
-  i, j: integer;
-begin
-  // Matrix R * vector P.
-  for j := 1 to 3 do
-  begin
-    W := 0;
-    for i := 1 to 3 do
-    begin
-      W := W + R[J, I] * P[I];
-    end; //i
-    WRP[J] := W;
-  end; //j
-  // Return the result.
-  sofa_CP(WRP, RP);
-end;
-
-procedure sofa_tr(r: rotmatrix; var rt: rotmatrix);
-// Transpose an r-matrix.
-var
-  wm: rotmatrix;
-  i, j: integer;
-begin
-  for i := 1 to 3 do
-  begin
-    for j := 1 to 3 do
-    begin
-      wm[i, j] := r[j, i];
-    end;
-  end;
-  sofa_cr(wm, rt);
-end;
-
-procedure sofa_rxr(a, b: rotmatrix; var atb: rotmatrix);
-// Multiply two r-matrices.
-var
-  i, j, k: integer;
-  w: double;
-  wm: rotmatrix;
-begin
-  for i := 1 to 3 do
-  begin
-    for j := 1 to 3 do
-    begin
-      W := 0;
-      for k := 1 to 3 do
-      begin
-        W := W + A[I, K] * B[K, J];
-      end; //k
-      WM[I, J] := W;
-    end; //j
-  end; //i
-  sofa_CR(WM, ATB);
-end;
-
-procedure sofa_Zr(var r: rotmatrix);
-// Initialize an r-matrix to the null matrix.
-var
-  i, j: integer;
-begin
-  for i := 1 to 3 do
-    for j := 1 to 3 do
-      r[i, j] := 0;
-end;
-
-procedure sofa_Ir(var r: rotmatrix);
-//   Initialize an r-matrix to the identity matrix.
-begin
-  sofa_Zr(r);
-  r[1, 1] := 1.0;
-  r[2, 2] := 1.0;
-  r[3, 3] := 1.0;
-end;
-
-procedure sofa_Rz(psi: double; var r: rotmatrix);
-//  Rotate an r-matrix about the z-axis.
-var
-  s, c: extended;
-  a, w: rotmatrix;
-begin
-  // Matrix representing new rotation.
-  sincos(psi, s, c);
-  sofa_Ir(a);
-  a[1, 1] := c;
-  a[2, 1] := -s;
-  a[1, 2] := s;
-  a[2, 2] := c;
-  // Rotate.
-  sofa_Rxr(a, r, w);
-  // Return result.
-  sofa_Cr(w, r);
-end;
-
-procedure sofa_Ry(theta: double; var r: rotmatrix);
-//  Rotate an r-matrix about the y-axis.
-var
-  s, c: extended;
-  a, w: rotmatrix;
-begin
-  // Matrix representing new rotation.
-  sincos(theta, s, c);
-  sofa_Ir(a);
-  a[1, 1] := c;
-  a[3, 1] := s;
-  a[1, 3] := -s;
-  a[3, 3] := c;
-  // Rotate.
-  sofa_Rxr(a, r, w);
-  // Return result.
-  sofa_Cr(w, r);
-end;
-
-procedure sofa_Rx(phi: double; var r: rotmatrix);
-//  Rotate an r-matrix about the x-axis.
-var
-  s, c: extended;
-  a, w: rotmatrix;
-begin
-  // Matrix representing new rotation.
-  sincos(phi, s, c);
-  sofa_Ir(a);
-  a[2, 2] := c;
-  a[3, 2] := -s;
-  a[2, 3] := s;
-  a[3, 3] := c;
-  // Rotate.
-  sofa_Rxr(a, r, w);
-  // Return result.
-  sofa_Cr(w, r);
-end;
-
-procedure sofa_Bi00(var dpsibi, depsbi, dra: double);
-// Frame bias components of IAU 2000 precession-nutation models
-// The frame bias corrections in longitude and obliquity
-const
-  DPBIAS = -0.041775 * secarc;
-  DEBIAS = -0.0068192 * secarc;
-  // The ICRS RA of the J2000.0 equinox (Chapront et al., 2002)
-const
-  DRA0 = -0.0146 * secarc;
-begin
-  // Return the results (which are fixed).
-  dpsibi := DPBIAS;
-  depsbi := DEBIAS;
-  dra := DRA0;
-end;
-
-/////// Precession expressions
+{$I library/catalog/cdc_vector_math.inc}
 
 procedure ltp_PECL(epj: double; var vec: coordvector);
 // Precession of the ecliptic
@@ -2707,9 +2412,9 @@ var
 begin
   ltp_PEQU(epj, peqr);
   ltp_PECL(epj, pecl);
-  sofa_PXP(peqr, pecl, v);
-  sofa_pn(v, w, eqx);
-  sofa_PXP(peqr, eqx, v);
+  VectorCross(peqr, pecl, v);
+  UnitVector(v, w, eqx);
+  VectorCross(peqr, eqx, v);
   RP[1, 1] := EQX[1];
   RP[1, 2] := EQX[2];
   RP[1, 3] := EQX[3];
@@ -2729,9 +2434,9 @@ var
 begin
   if abs(j0 - j1) < 0.01 then
     exit; // no change
-  sofa_S2C(ra, de, p);
+  SphericalToVector(ra, de, p);
   PrecessionV(j0, j1, p);
-  sofa_c2s(p, ra, de);
+  VectorToSpherical(p, ra, de);
   ra := rmod(ra + pi2, pi2);
 end;
 
@@ -2746,8 +2451,8 @@ begin
   oncache := (prec_j0 = j0) and (prec_j1 = j1);
   if oncache then
   begin
-    sofa_rxp(prec_r, p, rp);
-    sofa_cp(rp, p);
+    TransformVector(prec_r, p, rp);
+    CopyVector(rp, p);
   end
   else
   begin
@@ -2758,17 +2463,17 @@ begin
     else if j1 = jd2000 then
     begin  // to j2000
       ltp_PMAT(j0, wm1);
-      sofa_tr(wm1, r);
+      TransposeMatrix(wm1, r);
     end
     else
     begin                    // from date0 to date1
       ltp_PMAT(j0, r);
-      sofa_tr(r, wm1);
+      TransposeMatrix(r, wm1);
       ltp_PMAT(j1, wm2);
-      sofa_rxr(wm1, wm2, r);
+      MultiplyMatrices(wm1, wm2, r);
     end;
-    sofa_rxp(r, p, rp);
-    sofa_cp(rp, p);
+    TransformVector(r, p, rp);
+    CopyVector(rp, p);
     prec_r := r;
     prec_j0 := j0;
     prec_j1 := j1;
@@ -2841,12 +2546,12 @@ var
 begin
   // Frame bias matrix: GCRS to J2000.0.
   eps0 := 84381.448 * secarc;
-  sofa_Bi00(dpsibi, depsbi, dra0);
-  sofa_Ir(rbw);
-  sofa_Rz(dra0, rbw);
-  sofa_Ry(dpsibi * sin(EPS0), rbw);
-  sofa_Rx(-depsbi, rbw);
-  sofa_Cr(rbw, rb);
+  FrameBias2000(dpsibi, depsbi, dra0);
+  IdentityMatrix(rbw);
+  RotateAxesZ(dra0, rbw);
+  RotateAxesY(dpsibi * sin(EPS0), rbw);
+  RotateAxesX(-depsbi, rbw);
+  CopyMatrix(rbw, rb);
 end;
 
 procedure GCRS2J2000(var ra, de: double);
@@ -2855,9 +2560,9 @@ var
   p, rp: coordvector;
 begin
   GCRS2J2000_MAT(r);
-  sofa_S2C(ra, de, p);
-  sofa_rxp(r, p, rp);
-  sofa_c2s(rp, ra, de);
+  SphericalToVector(ra, de, p);
+  TransformVector(r, p, rp);
+  VectorToSpherical(rp, ra, de);
   ra := rmod(ra + pi2, pi2);
 end;
 
@@ -2867,10 +2572,10 @@ var
   p, rp: coordvector;
 begin
   GCRS2J2000_MAT(rt);
-  sofa_tr(rt, r);
-  sofa_S2C(ra, de, p);
-  sofa_rxp(r, p, rp);
-  sofa_c2s(rp, ra, de);
+  TransposeMatrix(rt, r);
+  SphericalToVector(ra, de, p);
+  TransformVector(r, p, rp);
+  VectorToSpherical(rp, ra, de);
   ra := rmod(ra + pi2, pi2);
 end;
 

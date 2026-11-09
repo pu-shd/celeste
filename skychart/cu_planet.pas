@@ -4530,7 +4530,7 @@ begin
       abv[1] := planet_arr[3] / secday / clight;
       abv[2] := planet_arr[4] / secday / clight;
       abv[3] := planet_arr[5] / secday / clight;
-      sofa_PM(abv, v);
+      VectorLength(abv, v);
       ab1 := sqrt(1 - v * v);
       abm := True;
     end;
@@ -4550,7 +4550,7 @@ begin
     ps[2] := -sy;
     ps[3] := -sz;
     // unit vector from the Sun to the Earth
-    sofa_PN(ps, v, ehn);
+    UnitVector(ps, v, ehn);
     asl := True;
   end
   else
