@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "url": "https://www.ap-i.net/skychart/en/documentation/software_license",
+  "sha256": "1c60b32746e535f258a678a269029c12d7e884188a45ec4f1f7dab2f44ecb01e",
+  "retrieved": "2026-11-09",
+  "statement": "Maintainer publishes Cartes du Ciel software under GNU GPL version2 or any later version. This is distinct from the wiki footer content license.",
+  "scope": "Publisher-owned software only; applicability to each file requires its own authorship and role evidence."
+}

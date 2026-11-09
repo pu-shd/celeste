@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "path": "skychart/calceph.pas",
+      "original_sha256": "a639fd64236e8ed21c037b1ee27cdcece1822fe6be2d1f2fadacdedc67821c0b",
+      "scan_expression": "CECILL-2.1 AND ((CECILL-2.0 OR CECILL-C) AND CECILL-B AND CECILL-2.0) AND CECILL-B",
+      "effective_expression": "CECILL-2.1",
+      "reason": "Explicit triple-license header permits choosing CeCILLv2.1; no need to accept the scanner conjunctive overlap."
+    },
+    {
+      "path": "skychart/chealpix.pas",
+      "original_sha256": "12797be14f39845d1b6dabbb9a2d351a286d2d923556f07c27d977798a8f92ac",
+      "scan_expression": "GPL-2.0-or-later AND GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later",
+      "reason": "Original HEALPix notice explicitly permits version2 or any later version; the scanner misses the later-version clause."
+    },
+    {
+      "path": "skychart/cu_tz.pas",
+      "original_sha256": "396c95265ce5c108e848f1828005444950d740ecf96cda88c1be64249262c36d",
+      "scan_expression": "LicenseRef-scancode-unknown-spdx AND (LGPL-2.0-or-later AND LicenseRef-scancode-linking-exception-lgpl-2.0plus AND LicenseRef-scancode-other-copyleft)",
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original notice explicitly grants LGPL2-or-later and the full independent-module linking exception."
+    },
+    {
+      "path": "skychart/lazhelphtml_fix.pas",
+      "original_sha256": "952ce8005a02d6a03417be0e5ee2ccf604a17a757644e1e46b3038c2a73073b1",
+      "scan_expression": "LicenseRef-scancode-unknown-spdx",
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original LCL notice references COPYING.modifiedLGPL; the corresponding complete modified LGPL is retained."
+    },
+    {
+      "path": "skychart/mtpcpu.pas",
+      "original_sha256": "c836450b9f3dd3d9dfe4ec64ead1a651e0a17910afcdc33092002c32bef60206",
+      "scan_expression": "LicenseRef-scancode-unknown-spdx",
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original FPC RTL notice references COPYING.FPC; the modified LGPL/linking-exception grant is retained."
+    },
+    {
+      "path": "skychart/u_translation.pas",
+      "original_sha256": "2834ce7bf0040aaab50ed82935a6eab7a0c4b178f29da7c5beadfd3269f56222",
+      "scan_expression": "GPL-2.0-or-later AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference",
+      "effective_expression": "GPL-2.0-or-later",
+      "reason": "Maintainer program grant covers this project-owned English resource unit; embedded license display strings are not additional licensing terms for its implementation."
+    }
+  ],
+  "evidence": {
+    "LICENSES/CECILL-2.1.txt": "4ea234937bc7b0aa5247e436690d1eb9324875bc7590ecde50befd38e35190a5",
+    "LICENSES/GPL-2.0-or-later.txt": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+    "LICENSES/LicenseRef-LGPL-2.0-or-later-with-linking-exception.txt": "35dc89e6de6bb6d5840f8b008afa5eebac97ae48b6e0372994b19ec45c80e2f5",
+    "docs/provenance/software-license-page.json": "2e53b42a81a2eff56918ad910baa0333d2d4fc179ffeb00026d5fb9c6a4a79ed"
+  }
+}

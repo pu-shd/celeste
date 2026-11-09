@@ -18,6 +18,7 @@
     "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
     "MIT",
     "MPL-2.0",
+    "NTP-0",
     "Zlib"
   ],
   "scope": "Licenses elected/recorded in the catoastro plan; raw findings not in this allowlist need review."

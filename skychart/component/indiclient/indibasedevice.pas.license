@@ -1,0 +1,6 @@
+SPDX-FileCopyrightText: 2014 Patrick Chevalley
+SPDX-License-Identifier: GPL-2.0-or-later AND NTP-0
+
+The additional NTP-0 terms reported by ScanCode are conservatively retained,
+as in the existing O4 effective expression. This metadata does not assert a
+new authorship attribution or change the original Pascal grant notice.
