@@ -9,7 +9,7 @@ publication remain out of scope.
 
 Phase 0 is complete. Phase 1 has completed W1–W7, T8.1, T8.3, T9.1
 and T9.2. The accepted source is pinned in
-[upstream.lock.json](../../upstream.lock.json). Candidate c52 passes the VM build,
+[upstream.lock.json](../../upstream.lock.json). Candidate c55 passes the VM build,
 all1695 frozen numeric-control cases and automated native tests. Its complete
 configured link-map gate passes:18arm64maps,zero parse errors,zero forbidden
 units/libraries. Prebuilt native dependency replacement remains W11 work.
@@ -58,15 +58,15 @@ stages remain unrun.
 | [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | In progress | Initial compiled-source exception/origin inventory recorded locally; primary grant review pending. No new grant inferred or implementation rewritten. |
 | [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | Done | Source PR #19, full CI42551970145 and main CI42555948490 pass; c46 VM/native automation passes 13 real About checks. Required literal credit and official product URL are visible; original Pascal Script license retained. |
 | [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
-| [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | In progress | Fork draft PR #24:1,226-file manifest matches c52;1,223 rights entries explicitly pending. Strict release approval fails. Pinned Sun input and fail-closed importer under validation. |
 | [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
+| [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Inputs recorded | Immutable SVN r224 build inputs recorded; JPEG9f and libpng1.6.59 downloaded and hashed. Implementation and VM rendering remain. |
 | [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -498,3 +498,72 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
 - c51 compiled the application and probe but failed before comparisons because the VM lacked the project Python environment needed by the new map helper. A separate first-red packaging regression and focused bootstrap fix create `.venv` using the VM interpreter, without pip/system installation. Bootstrap failure stops before fetched-code configuration. Source implementation/oracles are unchanged between c51 and successful c52; the failure remains recorded.
 - c52 repository fetch/build/native automated tests pass:1695 cases/38296checks/zero failures and all70 application UI roots. The standalone report checker rejects incomplete counts. Log `/Users/bino/cartes-work/sign/4.3-5054-c52/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c52/arm64/reports/native-candidate.json`. Manual tests and every release stage remain unrun.
 - Full configured map gate PASS:18arm64maps,zero parse errors,zero forbidden units,zero forbidden dynamic libraries. Exported JSON is retained at ignored work/catoastro-execution/linkmap-c52.json. OpenSSL/xplanet source builds and their additional map coverage remain W11 work. Source193 local checks/zero skips, REUSE2177 existing exceptions; ScanCode1043files/158rawfindings/6evidencedinterpretations/152unapprovedexceptions/zeroerrors. Packaging355 local checks/zero skips. No release-wide license-clean claim is made.
+
+### W10/W11 active validation (no task closure yet)
+
+- OpenSSL source PR [#23](https://github.com/pu-shd/catoastro/pull/23), packaging
+  PR [#89](https://github.com/pu-shd/cartes/pull/89). Original release3.5.9 tarball
+  SHA256603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a.
+  Reprovision completed: golden `cartes-golden-bb5b12546011626c`, log
+  `/Users/bino/cartes-vm/logs/cartes-provision-bb5b12546011626c.log`; old golden
+  retained. FPC3.2.3, Lazarus4.8, SDK/macOS27.2, native target macOS11.
+- c53 failed because the new HTTPS probe searched the wrong Synapse directory.
+  A first-red regression and focused source fix corrected the search path.
+- c54 VM build and native automated tests pass. OpenSSL upstream347test files /
+  4477tests pass. Actual Synapse HTTPS download:9checks/0failures, runtime
+  OpenSSL3.5.9, immutable payload size/hash checked. Installed libraries match
+  source-built hashes, arm64/minos11/@rpath IDs/system-only dependencies.
+  Log `/Users/bino/cartes-work/sign/4.3-5054-c54/arm64/logs/build.log`;
+  native report under the same version's `reports/native-candidate.json`.
+- c54 expanded full map gate FAIL:371 parseable maps, eight non-UTF8 maps from
+  unshipped OpenSSL internal test programs, no forbidden files/units/libraries.
+  No parser relaxation or map deletion/filtering. A separate first-red packaging
+  regression restricts OpenSSL map production to shared-library links, retaining
+  every required shipped-library map. Candidate c55 is running that recipe.
+- A provisional source bundle produced with the repository's source_archive
+  function contains the original OpenSSL tarball byte-for-byte (SHA above).
+  This is source-material evidence, not a signed/published release.
+- Fork CI42566740381 failed downloading shellcheck-py support material (HTTP504).
+  Source-fix CI42571465270 compliance/dependency-lock/scancode pass; Linux compile
+  suffered the same HTTP504 and is retrying. No gate was weakened.
+- Data draft [PR#24](https://github.com/pu-shd/catoastro/pull/24) independently
+  inventories1,226 datasets; the c52 installed tree matches with zero missing,
+  changed or extra files. Existing three DE441 permissions remain approved;
+  1223entries explicitly remain NOASSERTION/pending. Strict rights mode fails.
+  New pending entries/rehashes are forbidden. Existing REUSE/ScanCode and
+  packaging license-review gates remain unchanged. Remaining W10 tasks are open.
+- The legacy Sun archive was fetched over HTTPS and its kernel exactly matches
+  c52. Packaging pin and importer validation are in progress. Existing frozen
+  installer-list tests caught an attempted cleanup; original lists were restored
+  without modifying those tests. No previously installed data was removed.
+- No owner manual tests or sign/notarize/verify/publish stages have run.
+
+### T11.1 source-built OpenSSL accepted
+
+- Fork PR [#23](https://github.com/pu-shd/catoastro/pull/23) merged main
+  `c8cc0d1e0685883e2fbdbce2bf6e2bfe4feb9d19`, tree-identical to the c55-tested
+  source `2287b6ec317a8a41f1dbceae7881a5770d13bd26`. Full fork CI42571465270
+  passes all four jobs after the recorded transient dependency-download retries.
+- Candidate c55 normal repository fetch/build/native automated-only tests PASS.
+  Log `/Users/bino/cartes-work/sign/4.3-5054-c55/arm64/logs/build.log`;
+  automated report `/Users/bino/cartes-work/sign/4.3-5054-c55/arm64/reports/native-candidate.json`.
+  Required original VM boundary checks pass; no host Keychain access.
+- OpenSSL3.5.9 upstream347test files/4477tests PASS; actual HTTPS payload probe
+  passes9checks/0failures and confirms the loaded runtime version. Compiled and
+  installed library hashes agree. Both dylibs: arm64, minos11.0, @rpath IDs;
+  crypto links only system libSystem; ssl links @rpath/libcrypto and libSystem.
+- Complete configured map gate PASS24arm64maps, zero parse errors, forbidden
+  units, forbidden libraries or forbidden files. Required maps now include all
+  three application maps, all three C shared libraries and both OpenSSL libraries.
+  Remaining xplanet/JPEG/PNG map coverage is explicitly T11.2, not claimed here.
+  The failed c54 gate is retained above. Its parser was never relaxed; the producer
+  fix limits OpenSSL maps to shared links. Packaging370 local checks/zero skips.
+- The repository's source_archive function produced the c55 provisional source
+  evidence bundle and independently re-hashed its OpenSSL member against
+  SHA256603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a.
+  Original source bytes/licenses are retained. Installed notice completion and
+  final release-wide license review remain T13; no release approval is claimed.
+- Reprovisioned golden `cartes-golden-bb5b12546011626c` is now verified by the
+  passing native candidate. Toolchain status returned to verified; native recipe
+  identity remains openssl-3.5.9-recipe1. No signatures, notarization, verification,
+  publication, releases or owner manual tests have run.

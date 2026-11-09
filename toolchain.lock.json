@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "provisional",
+  "status": "verified",
   "architectures": {
     "arm64": {
       "fpc_target": "aarch64-darwin",
