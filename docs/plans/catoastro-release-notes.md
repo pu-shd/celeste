@@ -22,6 +22,10 @@ remain deferred until after this handoff. Existing catoastro identifiers are ret
   source inputs; compliance outputs accompany the candidate as documented in
   the handoff. Unresolved redistribution rights remain explicitly identified.
 
+- Startup-phase/exit tracing and a visible provisional revision in the trace.
+  A clean-VM check creates a genuine upstream profile and tests the new build
+  against it. The owner's original c71 exit remains unconfirmed.
+
 ## Testing and known limitations
 
 Automated native launch and structural/data/render gates are recorded per
@@ -29,5 +33,14 @@ candidate. Owner manual tests remain required. The pinned Pascal Script runtime
 has an existing unsupported native-call bridge on arm64; CheckLst compiler and
 direct native binding compatibility checks do not establish successful script
 execution. Cocoa also retains its existing Header/ItemEnabled handle behavior.
-The handoff identifies any other unresolved gates; this draft is not a release
-approval.
+The default XHIP/Hipparcos catalogue still has unapproved redistribution rights.
+The owner queued a free Gaia default and optional in-app Hipparcos download in
+#117 after this handoff. Existing source/data findings leave T13.4 unresolved and the publish
+gate closed. The handoff identifies the exact candidate and remaining gates;
+this draft is not release approval.
+
+
+The full offline wiki manual is absent from the repository inputs. The upstream
+wiki-copy helper emits the same missing-input warnings as c71; release notes,
+Varobs help and the available reference HTML are installed. This candidate does
+not establish offline wiki availability.
