@@ -45,3 +45,26 @@ a deliberately incomplete1694-count fixture, and now rejects failed/partial GUI
 reports regardless of a GUI exit handler's status. Full frozen comparison remains
 mandatory before any replacement; c43's logger compile failure and c44/c45's
 explicit callback failures are retained as failed attempts, not original passes.
+
+## Linux original capture and normal frozen gates
+
+Full fork CI42556121738 passes from source
+b6f721f7b78a48ba0e51b8ba3cd50127819d302a. Its isolated Linux ARM64
+artifact records1695 cases/36598 checks/zero failures with original_recording=true;
+a second fresh process compares every observation and passes38295 checks/zero
+failures. The downloaded original and repeat case arrays are exactly equal.
+Original Linux JSON SHA256:
+`d8f43e28debe30ca6eba44fcbe11dba04b4a369e660dbc72f0835bd8f5b10de2`.
+Original macOS JSON SHA256 remains unchanged:
+`a700d2f785f34b8564a5f12bed725bcb52056029712fa7b20a550971c7697b5c`.
+All1695 Linux and macOS case objects are identical. Input and UI manifest hashes
+remain unchanged. Only platform metadata and six additional harness assertions
+differ from the earlier macOS recording. Existing historical failures above are
+retained. This is runtime evidence, not a clean-room implementation attestation.
+
+Both normal platform build hooks now use --compare against their required frozen
+original oracle. A first-red regression protects both exact oracle hashes, case
+identity/completeness and explicit comparison hooks. Recording remains a diagnostic
+mode available only for unchanged original sources; it cannot regenerate an oracle
+from a replacement. Independent Linux measured-spec review and final CI/VM frozen
+comparison evidence are recorded separately before T6.1 acceptance.
