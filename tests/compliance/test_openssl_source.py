@@ -38,3 +38,18 @@ def test_actual_https_probe_is_required_in_the_mac_build() -> None:
     assert "OpenSSL " in probe
     assert "https://" in probe
     assert "SHA256" in probe
+
+
+def test_mac_shared_c_libraries_emit_separate_linker_maps() -> None:
+    for relative in (
+        "skychart/library/wcs/Makefile",
+        "skychart/library/calceph/Makefile",
+        "skychart/library/chealpix/Makefile.darwin64",
+    ):
+        flags = [
+            line
+            for line in (ROOT / relative).read_text().splitlines()
+            if "LIBFLAGS" in line and "-mmacos-version-min=11.0" in line
+        ]
+        assert len(flags) == 1
+        assert "-Wl,-map,$@.map" in flags[0]

@@ -10,7 +10,7 @@ ifneq ($(findstring Darwin,$(OSTYPE)),)
   SO_Name       = libcdcwcs.dylib
   ifeq ($(CPU_TARGET),aarch64)
     CFLAGS= -w -fPIC $(arch_flags) -arch arm64 -std=c99 -D_XOPEN_SOURCE=500 -mmacos-version-min=11.0
-    LIBFLAGS      = $(arch_flags) -arch arm64 -Wl,-single_module -dynamiclib  -lc -lm -mmacos-version-min=11.0
+    LIBFLAGS      = $(arch_flags) -arch arm64 -Wl,-single_module -dynamiclib  -lc -lm -mmacos-version-min=11.0 -Wl,-map,$@.map
   else
     CFLAGS= -w -fPIC $(arch_flags) -arch x86_64 -std=c99 -D_XOPEN_SOURCE=500 -mmacos-version-min=10.14
     LIBFLAGS      = $(arch_flags) -arch x86_64 -Wl,-single_module -dynamiclib  -lc -lm -mmacos-version-min=10.14
