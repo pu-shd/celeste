@@ -44,3 +44,13 @@ The original dual-license notices and all copyright and contributor notices
 remain intact; this election does not remove recipients' original alternatives.
 The election applies where a unit offers the MPL-1.1 / GPL-2.0-or-later choice.
 Separately licensed units keep their own grants. See docs/provenance/synedit.md.
+
+NASA Blue Marble Earth textures
+
+Source: NASA Earth Observatory / NASA Goddard Space Flight Center, Blue Marble:
+Next Generation July2004 base map. Deterministically resized for catoastro2026;
+source/output hashes and pipeline are recorded in data/images/earth.json.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/
+NASA imagery guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
+No NASA review, sponsorship or endorsement is implied. See
+docs/provenance/earthmaps.md and LICENSES/LicenseRef-NASA-Public-Domain.txt.
