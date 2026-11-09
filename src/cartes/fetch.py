@@ -25,6 +25,7 @@ from cartes.planfit_inputs import materialize_fit
 from cartes.runner import Runner
 from cartes.spk_download import range_loader
 from cartes.spk_subset import SpkError, materialize
+from cartes.svn_snapshot import materialize as materialize_svn
 
 GIT_ENV = {
     "GIT_TERMINAL_PROMPT": "0",
@@ -192,6 +193,22 @@ def fetch_archives(archives: tuple[Archive, ...], cache: Path, tree_root: Path) 
     """Download, verify, and safely extract locked archives. Returns name -> sha256."""
     hashes: dict[str, str] = {}
     for a in archives:
+        if a.format == "svn-snapshot":
+            base = tree_root.resolve()
+            recipe_path = tree_root / a.recipe
+            destination = tree_root / a.extract_to
+            if any(base not in path.resolve().parents for path in (recipe_path, destination)):
+                raise IntegrityError("SVN recipe/output must stay within the source tree")
+            if sha256_file(recipe_path) != a.recipe_sha256:
+                raise IntegrityError("SVN recipe hash does not match the lock")
+            plan = json.loads(recipe_path.read_text())
+            if plan.get("source_url") != a.url or plan.get("sha256") != a.sha256:
+                raise IntegrityError("SVN recipe URL/output hash does not match the lock")
+            file = cache / f"{a.name}-{a.version}-{a.sha256[:12]}"
+            materialize_svn(plan, cache / a.name / "files", file)
+            safe_extract(file, destination, a.sha256)
+            hashes[a.name] = a.sha256
+            continue
         if a.format in ("spk-subset", "planfit"):
             base = tree_root.resolve()
             paths = [tree_root / a.recipe, tree_root / a.extract_to]
@@ -245,9 +262,13 @@ def archive_source_snapshots(
     outputs: dict[str, Path] = {}
     names: set[str] = {path.name for path in snapshots.iterdir()}
     for archive in archives:
-        if archive.format != "archive":
+        if archive.format not in ("archive", "svn-snapshot"):
             continue
-        name = Path(urlsplit(archive.url).path).name
+        name = (
+            f"{archive.name}-{archive.version}.tar"
+            if archive.format == "svn-snapshot"
+            else Path(urlsplit(archive.url).path).name
+        )
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]+", name) or name in names:
             raise IntegrityError("missing, unsafe or colliding source archive filename")
         names.add(name)
