@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "mirror": 0,
+      "catalogue": 0,
+      "name": "M31",
+      "expected": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxFI/N?M31"
+    },
+    {
+      "mirror": 0,
+      "catalogue": 0,
+      "name": "NGC 7000",
+      "expected": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxFI/N?NGC%207000"
+    },
+    {
+      "mirror": 0,
+      "catalogue": 1,
+      "name": "M31",
+      "expected": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxFI/S?M31"
+    },
+    {
+      "mirror": 0,
+      "catalogue": 1,
+      "name": "NGC 7000",
+      "expected": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxFI/S?NGC%207000"
+    },
+    {
+      "mirror": 0,
+      "catalogue": 2,
+      "name": "M31",
+      "expected": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxFI/V?M31"
+    },
+    {
+      "mirror": 0,
+      "catalogue": 2,
+      "name": "NGC 7000",
+      "expected": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxFI/V?NGC%207000"
+    },
+    {
+      "mirror": 0,
+      "catalogue": 3,
+      "name": "M31",
+      "expected": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxFI/~SNVA?M31"
+    },
+    {
+      "mirror": 0,
+      "catalogue": 3,
+      "name": "NGC 7000",
+      "expected": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxFI/~SNVA?NGC%207000"
+    },
+    {
+      "mirror": 1,
+      "catalogue": 0,
+      "name": "M31",
+      "expected": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxFI/N?M31"
+    },
+    {
+      "mirror": 1,
+      "catalogue": 0,
+      "name": "NGC 7000",
+      "expected": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxFI/N?NGC%207000"
+    },
+    {
+      "mirror": 1,
+      "catalogue": 1,
+      "name": "M31",
+      "expected": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxFI/S?M31"
+    },
+    {
+      "mirror": 1,
+      "catalogue": 1,
+      "name": "NGC 7000",
+      "expected": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxFI/S?NGC%207000"
+    },
+    {
+      "mirror": 1,
+      "catalogue": 2,
+      "name": "M31",
+      "expected": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxFI/S?M31"
+    },
+    {
+      "mirror": 1,
+      "catalogue": 2,
+      "name": "NGC 7000",
+      "expected": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxFI/S?NGC%207000"
+    },
+    {
+      "mirror": 1,
+      "catalogue": 3,
+      "name": "M31",
+      "expected": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxFI/SN?M31"
+    },
+    {
+      "mirror": 1,
+      "catalogue": 3,
+      "name": "NGC 7000",
+      "expected": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxFI/SN?NGC%207000"
+    },
+    {
+      "mirror": 2,
+      "catalogue": 0,
+      "name": "M31",
+      "expected": "https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?M31"
+    },
+    {
+      "mirror": 2,
+      "catalogue": 0,
+      "name": "NGC 7000",
+      "expected": "https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?NGC7000"
+    },
+    {
+      "mirror": 2,
+      "catalogue": 1,
+      "name": "M31",
+      "expected": "https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?M31"
+    },
+    {
+      "mirror": 2,
+      "catalogue": 1,
+      "name": "NGC 7000",
+      "expected": "https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?NGC7000"
+    },
+    {
+      "mirror": 2,
+      "catalogue": 2,
+      "name": "M31",
+      "expected": "https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?M31"
+    },
+    {
+      "mirror": 2,
+      "catalogue": 2,
+      "name": "NGC 7000",
+      "expected": "https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?NGC7000"
+    },
+    {
+      "mirror": 2,
+      "catalogue": 3,
+      "name": "M31",
+      "expected": "https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?M31"
+    },
+    {
+      "mirror": 2,
+      "catalogue": 3,
+      "name": "NGC 7000",
+      "expected": "https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?NGC7000"
+    }
+  ]
+}
