@@ -330,24 +330,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "d7fc22e6c0f18ef5003529c15821d8a2c9cb9798b818c78c283ab31f90778895"
     },
-    "skychart/component/mrecsort/mrecsort.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/19",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "b92939fd18d86f6d6f1c35c1f5ee2f613c5ab9d57f8fbd934c0e35f05013246e"
-    },
-    "skychart/component/mrecsort/mwCompFrom.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/19",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "8925dbaccea197c01d9c16377851eda8fa5233fb6f72656a236e986ef1ae58b8"
-    },
-    "skychart/component/mrecsort/mwFixedRecSort.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/19",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "889f43288929a070770b210eaf8091824558dacbfcc65f9c248e3de036979718"
-    },
     "skychart/component/multiframe/ChildFrame.pas": {
       "expression": "LGPL-2.0-or-later AND LicenseRef-scancode-linking-exception-lgpl-2.0plus AND LicenseRef-scancode-other-copyleft",
       "issue": "https://github.com/pu-shd/cartes/issues/27",

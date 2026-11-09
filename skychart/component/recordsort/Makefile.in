@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+[package]
+name=recordsort
+version=1.0
+[target]
+units=recordsort.pas
+[compiler]
+unittargetdir=lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)
+unitdir=./
+options=$(fpcopts) -MObjFPC -Sh
+[clean]
+files=$(wildcard lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/*$(OEXT)) $(wildcard lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/*$(PPUEXT))
+[prerules]
+fpcopts?=-O- -CX -XX -Xs
+export LCL_PLATFORM
+[rules]
+.PHONY: all outdir
+outdir:
+	mkdir -p lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)
+all: outdir recordsort$(PPUEXT)
