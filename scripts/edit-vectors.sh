@@ -73,12 +73,13 @@ oracle="$project_root/tests/edits/original-$target.json"
 report="$test_root/observed-$target.json"
 export CATOASTRO_EDIT_TEST_CONTEXT=isolated
 run_probe() {
+  probe_status=0
   if [ "$widget" = gtk2 ]; then
-    timeout --kill-after=10s 180s xvfb-run -a "$binary_root/vectors" "$project_root/tests/edits/inputs.json" "$project_root/tests/edits/ui-manifest.json" "$project_root" "$1" "$2" "$3"
+    timeout --kill-after=10s 180s xvfb-run -a "$binary_root/vectors" "$project_root/tests/edits/inputs.json" "$project_root/tests/edits/ui-manifest.json" "$project_root" "$1" "$2" "$3" || probe_status=$?
   else
-    "$binary_root/vectors" "$project_root/tests/edits/inputs.json" "$project_root/tests/edits/ui-manifest.json" "$project_root" "$1" "$2" "$3"
+    "$binary_root/vectors" "$project_root/tests/edits/inputs.json" "$project_root/tests/edits/ui-manifest.json" "$project_root" "$1" "$2" "$3" || probe_status=$?
   fi
-  if ! "$binary_root/check_report" "$project_root/tests/edits/inputs.json" "$1" "$2" "$3"; then
+  if [ "$probe_status" -ne 0 ] || ! "$binary_root/check_report" "$project_root/tests/edits/inputs.json" "$1" "$2" "$3"; then
     if [ -f "$binary_root/vectors.map" ]; then
       echo "CATOASTRO_EDIT_MAP_BEGIN"
       cat "$binary_root/vectors.map"
@@ -88,6 +89,17 @@ run_probe() {
     exit 1
   fi
 }
+if [ -f "$oracle" ]; then
+  "$binary_root/check_report" "$project_root/tests/edits/inputs.json" "$oracle" "$oracle" --record-original
+  sed 's/"completed"[ ]*:[ ]*1695/"completed":1694/' "$oracle" > "$test_root/incomplete.json"
+  if cmp -s "$oracle" "$test_root/incomplete.json"; then
+    echo "FAILED: incomplete-count negative fixture was not changed" >&2; exit 1
+  fi
+  if "$binary_root/check_report" "$project_root/tests/edits/inputs.json" "$test_root/incomplete.json" "$oracle" --record-original > "$test_root/incomplete-check.log" 2>&1; then
+    echo "FAILED: incomplete original report was accepted" >&2; exit 1
+  fi
+  echo "PASS: report checker rejects incomplete counts"
+fi
 run_probe "$report" "$oracle" "$mode"
 if [ "$mode" = --record-original ]; then
   # A second fresh process must match every observation before this can become an oracle.

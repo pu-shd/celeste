@@ -116,3 +116,5 @@ def test_report_completeness_is_checked_outside_gui_process_exit_status() -> Non
     assert "tests/edits/check_report.pas" in script
     assert '"$binary_root/check_report"' in script
     assert "CATOASTRO_EDIT_MAP_BEGIN" in script
+    assert "report checker rejects incomplete counts" in script
+    assert '[ "$probe_status" -ne 0 ]' in script
