@@ -143,3 +143,10 @@ sqlite-check: cdc$(EXEEXT)
 all: edit-link-check
 edit-link-check: cdc$(EXEEXT) catgen$(EXEEXT) cdcicon$(EXEEXT)
 	cd .. && .venv/bin/python -m tools.compliance.edit_link_map skychart/cdc.map skychart/catgen.map skychart/cdcicon.map
+
+ifeq ($(OS_TARGET),darwin)
+.PHONY: https-check
+all: https-check
+https-check: cdc$(EXEEXT)
+	CATOASTRO_FPC="$(FPC)" ../scripts/https-vectors.sh
+endif

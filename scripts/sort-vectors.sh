@@ -36,7 +36,7 @@ binary_root="$test_root"
 if [ "$widget" = cocoa ]; then
   binary_root="$test_root/MacOS"
   mkdir -p "$binary_root" "$test_root/Frameworks"
-  tar -xzf "$project_root/system_integration/MacOSX/data/openssl-mac-arm64.tgz" -C "$test_root/Frameworks"
+  "$project_root/scripts/copy-openssl.sh" "$test_root/Frameworks"
 fi
 flags=(-MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -dLCL "-dLCL$widget"
   "-Fu$test_root/units" "-Fu$project_root/tests/sort"
