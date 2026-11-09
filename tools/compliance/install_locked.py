@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import platform
 import subprocess
 import time
@@ -56,8 +57,9 @@ def install(python: Path, requirements: Path, run: Run, pause: Callable[[int], N
 
 
 def container_allowed() -> bool:
+    # BuildKit build steps do not expose the runtime /.dockerenv marker.
     return (
-        Path("/.dockerenv").is_file()
+        os.environ.get("CATOASTRO_CONTAINER_BOOTSTRAP") == "1"
         and platform.system() == "Linux"
         and platform.machine() == "aarch64"
     )

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 catoastro contributors
+import platform
 from pathlib import Path
 from subprocess import CompletedProcess
 
@@ -75,3 +76,19 @@ def test_bootstrap_refuses_the_operator_account(monkeypatch: pytest.MonkeyPatch)
 
     monkeypatch.setattr(install_locked, "container_allowed", lambda: False)
     assert install_locked.main([]) == 2
+
+
+def test_buildkit_bootstrap_requires_explicit_container_marker(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from tools.compliance import install_locked
+
+    monkeypatch.setattr(platform, "system", lambda: "Linux")
+    monkeypatch.setattr(platform, "machine", lambda: "aarch64")
+    monkeypatch.setenv("CATOASTRO_CONTAINER_BOOTSTRAP", "1")
+    assert install_locked.container_allowed() is True
+    monkeypatch.delenv("CATOASTRO_CONTAINER_BOOTSTRAP")
+    assert install_locked.container_allowed() is False
+    monkeypatch.setenv("CATOASTRO_CONTAINER_BOOTSTRAP", "1")
+    monkeypatch.setattr(platform, "system", lambda: "Darwin")
+    assert install_locked.container_allowed() is False
