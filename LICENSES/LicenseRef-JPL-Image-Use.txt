@@ -1,0 +1,16 @@
+JPL Image Use Policy
+Source: https://www.jpl.nasa.gov/jpl-image-use-policy/
+
+Unless otherwise noted, images and video on JPL public web sites (public sites
+ending with a jpl.nasa.gov address) may be used for any purpose without prior
+permission, subject to the special cases in the source policy.
+
+Use a credit line in connection with images. Unless otherwise noted, use
+"Courtesy NASA/JPL-Caltech." No endorsement by Caltech, JPL or NASA may be
+claimed or implied. Caltech makes no representations or warranties of copyright
+ownership or image quality; users release and hold Caltech harmless from
+liability arising from use. Logos require prior approval; identifiable people
+have separate privacy/publicity rights. Third-party-owned materials can have
+commercial-use restrictions and require their owner's permission. This notice
+covers only the specifically identified JPL/Caltech/USGS texture-map products,
+not third-party imagery or logos. Read the full linked policy for all terms.
