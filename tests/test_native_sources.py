@@ -99,7 +99,11 @@ def test_openssl_build_executes_only_through_isolated_executor_and_records_maps(
     assert all(call[:5] == ["sudo", "-n", "-u", "_cartesbuild", "-H"] for call in runner.calls)
     assert runner.called("/usr/bin/perl", "./Configure", "darwin64-arm64-cc", "shared")
     assert runner.called("/usr/bin/make", "test")
-    assert any("LDFLAGS=-Wl,-map,$@.map" in call for call in runner.calls)
+    assert any(
+        "LIB_LDFLAGS=-dynamiclib $(CNF_LDFLAGS) $(LDFLAGS) -Wl,-map,$@.map" in call
+        for call in runner.calls
+    )
+    assert not any("LDFLAGS=-Wl,-map,$@.map" in call for call in runner.calls)
     assert not runner.called("/usr/bin/install_name_tool")
     assert any("libdir=@rpath" in call for call in runner.calls)
     assert len(runner.called("/bin/test", "-s")) == 2

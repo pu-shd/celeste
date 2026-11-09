@@ -90,6 +90,9 @@ def build_openssl(
             f"--openssldir={prefix}/ssl",
         ]
     )
+    # Restrict maps to shared libraries; upstream internal test executables are not
+    # shipped and some contain non-text symbol bytes in Apple linker maps.
+    # Keep the pinned Darwin target's dynamiclib and configured/user link flags.
     # GNU make expands its automatic target variable separately for every link.
     # A single fixed map path would silently overwrite the earlier library maps.
     run_in(
@@ -98,7 +101,7 @@ def build_openssl(
             "-j4",
             "libdir=@rpath",
             f"LIBRPATH={prefix}/lib",
-            "LDFLAGS=-Wl,-map,$@.map",
+            "LIB_LDFLAGS=-dynamiclib $(CNF_LDFLAGS) $(LDFLAGS) -Wl,-map,$@.map",
         ]
     )
     run_in(["/usr/bin/make", "test"])
