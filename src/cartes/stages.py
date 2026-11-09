@@ -535,8 +535,16 @@ def _vm_candidate_report(
     out = ctx.work() / "reports" / "native-candidate.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_json(out, doc)
-    if profile.result != "pass":
-        raise IntegrityError(profile.name + ": " + profile.detail + "; report: " + str(out))
+    required = {"launch.skychart", "no_crash_report", "launch.with_existing_upstream_profile"}
+    automated = {c["name"]: c for c in doc["checks"] if c["kind"] == "automated"}
+    missing = required - automated.keys()
+    failed = [c for c in automated.values() if c["result"] != "pass"]
+    if missing or failed:
+        details = ["missing " + name for name in sorted(missing)]
+        details += [c["name"] + ": " + c.get("detail", c["result"]) for c in failed]
+        raise IntegrityError(
+            "native automated checks failed: " + "; ".join(details) + "; report: " + str(out)
+        )
     return out
 
 
