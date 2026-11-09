@@ -20,7 +20,6 @@ if [ $OS_TARGET = win32 ]; then
   strip -v -o $destdir/cdcicon.exe skychart/cdcicon.exe
   strip -v -o $destdir/catgen.exe skychart/catgen.exe
   strip -v -o $destdir/varobs.exe varobs/varobs.exe
-  strip -v -o $destdir/libplan404.dll skychart/library/plan404/libplan404.dll
   strip -v -o $destdir/libcdcwcs.dll skychart/library/wcs/libcdcwcs.dll
   strip -v -o $destdir/libchealpix.dll skychart/library/chealpix/libchealpix.dll
   strip -v -o $destdir/libcalceph.dll skychart/library/calceph/libcalceph.dll
@@ -35,7 +34,6 @@ if [ $OS_TARGET = win64 ]; then
   strip -v -o $destdir/cdcicon.exe skychart/cdcicon.exe
   strip -v -o $destdir/catgen.exe skychart/catgen.exe
   strip -v -o $destdir/varobs.exe varobs/varobs.exe
-  strip -v -o $destdir/libplan404.dll skychart/library/plan404/libplan404.dll
   strip -v -o $destdir/libcdcwcs.dll skychart/library/wcs/libcdcwcs.dll
   strip -v -o $destdir/libchealpix.dll skychart/library/chealpix/libchealpix.dll
   strip -v -o $destdir/libcalceph.dll skychart/library/calceph/libcalceph.dll

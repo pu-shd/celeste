@@ -2906,22 +2906,6 @@ begin
     {$endif}
     i:=round((c.red+c.green+c.blue)/3);
     DarkTheme:=(i<128);
-    step := 'Load plan404';
-    if VerboseMsg then
-      WriteTrace(step);
-    Plan404 := nil;
-    {$ifdef linux}
-    {$ifdef CPUAARCH64}
-      {$define NoPlan404}
-    {$endif}
-    {$endif}
-    {$ifndef NoPlan404}
-    Plan404lib := LoadAppLibrary(lib404);
-    if Plan404lib <> 0 then
-    begin
-      Plan404 := TPlan404(GetProcedureAddress(Plan404lib, 'Plan404'));
-    end;
-    {$endif}
     step := 'Load cdcwcs';
     if VerboseMsg then
       WriteTrace(step);
