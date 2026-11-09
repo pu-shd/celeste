@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// catoastro change 2026-11-08: remove MySQL backend; MAL section 9a GPL fork.
 unit ASyncDB;
 
 //unit implementing a background thread.
@@ -18,7 +20,7 @@ uses
   {$ENDIF}
   SysUtils, Classes,
   syncobjs,
-  pasmysql, passqlite, pasODBC, pasjansql, passql,
+  passqlite, pasODBC, pasjansql, passql,
   sqlsupport;
 
 type
@@ -231,12 +233,7 @@ begin
   dbloaded := False;
   Owner.CS.Enter;
   case Owner.FDBType of
-    dbMySQL:
-      begin
-        db := TMyDB.Create (nil);
-        dbloaded := db.Connect (Owner.FHost, Owner.FUser, Owner.FPass, Owner.FDatabase);
-        dbtype := dbMySQL;
-      end;
+    dbMySQL: dbloaded := False; // Unsupported in the catoastro SQLite build.
     dbSqlite:
       begin
         db := TLiteDB.Create (nil);

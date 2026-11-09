@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// catoastro change 2026-11-08: remove MySQL backend; MAL section 9a GPL fork.
 package libsql;
 
 {$R *.res}
@@ -37,11 +39,9 @@ contains
   utf8util in 'utf8util.pas',
   vclsql in 'vclsql.pas',
   ASyncDB in 'ASyncDB.pas',
-  libmysql in 'libmysql.pas',
   libodbc32 in 'libodbc32.pas',
   libsqlite3 in 'libsqlite3.pas',
   libsqlite in 'libsqlite.pas',
-  pasmysql in 'pasmysql.pas',
   pasodbc in 'pasodbc.pas',
   passql in 'passql.pas',
   passqlite in 'passqlite.pas',

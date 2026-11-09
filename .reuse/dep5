@@ -1654,7 +1654,7 @@ Files: skychart/component/libsql/ASyncDB.dcr
  skychart/component/libsql/utf8util.pas
  skychart/component/libsql/vclsql.pas
 Copyright: Rene Tegel and libsql contributors; see retained notices
-License: LicenseRef-Modified-Artistic
+License: GPL-3.0-or-later
 
 
 Files: requirements-dev.lock

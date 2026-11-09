@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// catoastro change 2026-11-08: remove MySQL backend; MAL section 9a GPL fork.
 unit sqlcomponentsK3;
 
 {$IFDEF FPC}
@@ -6,7 +8,7 @@ unit sqlcomponentsK3;
 
 interface
 
-uses Classes, passql, pasmysql, passqlite, pasodbc;
+uses Classes, passql, passqlite, pasodbc;
 
 procedure Register;
 
@@ -14,7 +16,7 @@ implementation
 
 procedure Register;
 begin
-  RegisterComponents('libsql', [TMyDB, TLiteDB, TODBCDB]);
+  RegisterComponents('libsql', [TLiteDB, TODBCDB]);
 end;
 
 

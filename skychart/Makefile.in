@@ -117,3 +117,8 @@ all: sort-check
 sort-check: catgen$(EXEEXT)
 	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/sort-vectors.sh
 endif
+
+.PHONY: sqlite-check
+all: sqlite-check
+sqlite-check: cdc$(EXEEXT)
+	cd .. && CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ./scripts/sqlite-vectors.sh

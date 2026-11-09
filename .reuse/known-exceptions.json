@@ -50,16 +50,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "5237711cd558de58b157ed0c36f96f403c7ad0a6c94dbd8160b4ffc716a88fce"
     },
-    "skychart/component/libsql/libmysql.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "1bfe7971f946858d2db53bd175e2ff903274b8d62c38261555b2f056c09b2985"
-    },
-    "skychart/component/libsql/pasmysql.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "7cacb92915f03e3a57044538e885cf1fb37b3db1100ae63ea8c498125bd5d355"
-    },
     "skychart/component/license.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

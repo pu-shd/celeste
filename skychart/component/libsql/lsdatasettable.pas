@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// catoastro change 2026-11-08: remove MySQL backend; MAL section 9a GPL fork.
 unit lsdatasettable;
 
 {
@@ -9,7 +11,7 @@ unit lsdatasettable;
 interface
 
 uses
-  SysUtils, Classes, Db, lsdatasetbase, passql, passqlite, pasmysql;
+  SysUtils, Classes, Db, lsdatasetbase, passql, passqlite;
 
 type
   TlsTable = class(TlsBaseDataSet)
