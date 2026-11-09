@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "forms": [
+    {
+      "path": "skychart/fu_chart.lfm",
+      "instance": "f_chart",
+      "class": "Tf_chart",
+      "unit": "fu_chart",
+      "ancestor": "TFrame",
+      "minimum_components": 105,
+      "sha256": "ee07de2ea0c00a705ac46167251bf0fd0195cd973394f97952fea03bbb2ac43c"
+    },
+    {
+      "path": "skychart/fu_config_calendar.lfm",
+      "instance": "f_config_calendar",
+      "class": "Tf_config_calendar",
+      "unit": "fu_config_calendar",
+      "ancestor": "TFrame",
+      "minimum_components": 6,
+      "sha256": "20b16f2203553122fcd5f109b27e4de8abb5c7506b0f21341676cb80bdb4541a"
+    },
+    {
+      "path": "skychart/fu_config_catalog.lfm",
+      "instance": "f_config_catalog",
+      "class": "Tf_config_catalog",
+      "unit": "fu_config_catalog",
+      "ancestor": "TFrame",
+      "minimum_components": 141,
+      "sha256": "418298fc63ab7127a11b17488c71b1cfc8bc01107b25dca4638ab6be7f21e712"
+    },
+    {
+      "path": "skychart/fu_config_chart.lfm",
+      "instance": "f_config_chart",
+      "class": "Tf_config_chart",
+      "unit": "fu_config_chart",
+      "ancestor": "TFrame",
+      "minimum_components": 226,
+      "sha256": "c7a4a41c96242c6c971f3268f1a7ebfcdfe1808ac0162d8df719081844a4bd76"
+    },
+    {
+      "path": "skychart/fu_config_display.lfm",
+      "instance": "f_config_display",
+      "class": "Tf_config_display",
+      "unit": "fu_config_display",
+      "ancestor": "TFrame",
+      "minimum_components": 373,
+      "sha256": "0774dc8bc264922c0c8f5f870260fc0f2c1435c13cfd75b889a82ce4ae046cb0"
+    },
+    {
+      "path": "skychart/fu_config_internet.lfm",
+      "instance": "f_config_internet",
+      "class": "Tf_config_internet",
+      "unit": "fu_config_internet",
+      "ancestor": "TFrame",
+      "minimum_components": 43,
+      "sha256": "7ff720cafecc09ae87e08a70265675ca6e666301c2891731951fb5ea2e52d1c0"
+    },
+    {
+      "path": "skychart/fu_config_observatory.lfm",
+      "instance": "f_config_observatory",
+      "class": "Tf_config_observatory",
+      "unit": "fu_config_observatory",
+      "ancestor": "TFrame",
+      "minimum_components": 74,
+      "sha256": "6f0bc5cf21b9ce5238c418f6cb201b343d1aa30940c0ab285cca58cce91cf1bb"
+    },
+    {
+      "path": "skychart/fu_config_pictures.lfm",
+      "instance": "f_config_pictures",
+      "class": "Tf_config_pictures",
+      "unit": "fu_config_pictures",
+      "ancestor": "TFrame",
+      "minimum_components": 62,
+      "sha256": "43ccc2ae20d9b5c406157f7529e4f3ebcd7fa960aa2d5615d59e465fff56a477"
+    },
+    {
+      "path": "skychart/fu_config_solsys.lfm",
+      "instance": "f_config_solsys",
+      "class": "Tf_config_solsys",
+      "unit": "fu_config_solsys",
+      "ancestor": "TFrame",
+      "minimum_components": 229,
+      "sha256": "b63dc0e8c68e488ec741011cde2d7bfea123173faa2de15041443780bfefd812"
+    },
+    {
+      "path": "skychart/fu_config_system.lfm",
+      "instance": "f_config_system",
+      "class": "Tf_config_system",
+      "unit": "fu_config_system",
+      "ancestor": "TFrame",
+      "minimum_components": 89,
+      "sha256": "63cb3be2e13413f4e9e58c6524541e583c87c9abe605cac8af1904ccc977974f"
+    },
+    {
+      "path": "skychart/fu_config_time.lfm",
+      "instance": "f_config_time",
+      "class": "Tf_config_time",
+      "unit": "fu_config_time",
+      "ancestor": "TFrame",
+      "minimum_components": 112,
+      "sha256": "a5aa6867b439e32ab5184905828a02e4e8cfa088b3a382d603be9ce74f5e4791"
+    },
+    {
+      "path": "skychart/fu_script.lfm",
+      "instance": "f_script",
+      "class": "Tf_script",
+      "unit": "fu_script",
+      "ancestor": "TFrame",
+      "minimum_components": 9,
+      "sha256": "67e7ceb1ab953d9e9003c8deeecc3ec72aaaeb08515e9b6125367015ad87f86a"
+    },
+    {
+      "path": "skychart/pr_vodetail.lfm",
+      "instance": "f_vodetail",
+      "class": "Tf_vodetail",
+      "unit": "pr_vodetail",
+      "ancestor": "TForm",
+      "minimum_components": 40,
+      "sha256": "2330785f2c881058ed66181fe571af651b5c221d34a36a2f7cdf4b3c8aef0848"
+    },
+    {
+      "path": "skychart/pu_about.lfm",
+      "instance": "f_about",
+      "class": "Tf_about",
+      "unit": "pu_about",
+      "ancestor": "TForm",
+      "minimum_components": 22,
+      "sha256": "93c192e7d39132a95dfd80961a2e28ccff7a252e76e8961b93493a34ceabcd2f"
+    },
+    {
+      "path": "skychart/pu_addlabel.lfm",
+      "instance": "f_addlabel",
+      "class": "Tf_addlabel",
+      "unit": "pu_addlabel",
+      "ancestor": "TForm",
+      "minimum_components": 8,
+      "sha256": "0bff185ab558db53661b2594936aaab5b6972bf2ff9c86d3c35b9dfffa5c626c"
+    },
+    {
+      "path": "skychart/pu_calendar.lfm",
+      "instance": "f_calendar",
+      "class": "Tf_calendar",
+      "unit": "pu_calendar",
+      "ancestor": "TForm",
+      "minimum_components": 84,
+      "sha256": "f7af245e626763b2f7dd0240762a2c8a808f9f718166680549834bff33666d65"
+    },
+    {
+      "path": "skychart/pu_catalog_detail.lfm",
+      "instance": "f_catalog_detail",
+      "class": "Tf_catalog_detail",
+      "unit": "pu_catalog_detail",
+      "ancestor": "TForm",
+      "minimum_components": 15,
+      "sha256": "267046fe19ee39b8c97f9868ecabb859f34886f4e13ecb300b1a784ede94379d"
+    },
+    {
+      "path": "skychart/pu_catgen.lfm",
+      "instance": "f_catgen",
+      "class": "Tf_catgen",
+      "unit": "pu_catgen",
+      "ancestor": "TForm",
+      "minimum_components": 117,
+      "sha256": "a2495ecde8a0710670b8c3bded48c743c2122279b28f2838b6fbdc76649ee0b4"
+    },
+    {
+      "path": "skychart/pu_catgenadv.lfm",
+      "instance": "f_catgenadv",
+      "class": "Tf_catgenadv",
+      "unit": "pu_catgenadv",
+      "ancestor": "TForm",
+      "minimum_components": 10,
+      "sha256": "52f65f99ac16459bc8f3dfe4ae4ec94911fc8c86b9f171eeda01ad5f99fc906a"
+    },
+    {
+      "path": "skychart/pu_clock.lfm",
+      "instance": "f_clock",
+      "class": "Tf_clock",
+      "unit": "pu_clock",
+      "ancestor": "TForm",
+      "minimum_components": 15,
+      "sha256": "af8dbf23a407f5c3b48b23367cd86e4d89493fdd65433b7c1c71655493945d5b"
+    },
+    {
+      "path": "skychart/pu_config.lfm",
+      "instance": "f_config",
+      "class": "Tf_config",
+      "unit": "pu_config",
+      "ancestor": "TForm",
+      "minimum_components": 24,
+      "sha256": "30e24906009f78ede0bae9154fc0fd981e07acf338a90d4909a9f1f0fd58991e"
+    },
+    {
+      "path": "skychart/pu_config_calendar.lfm",
+      "instance": "f_configcalendar",
+      "class": "Tf_configcalendar",
+      "unit": "pu_config_calendar",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "316d91bdafdb67a8b3cf064273da032c986d01e8ba810d02623e0ece147259f1"
+    },
+    {
+      "path": "skychart/pu_config_catalog.lfm",
+      "instance": "f_configcatalog",
+      "class": "Tf_configcatalog",
+      "unit": "pu_config_catalog",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "1c87f3bf36340fa3a7235d2ee4f9771bd082df5ffc2f6a2b167211ff123da9b4"
+    },
+    {
+      "path": "skychart/pu_config_chart.lfm",
+      "instance": "f_configchart",
+      "class": "Tf_configchart",
+      "unit": "pu_config_chart",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "df47f3a998ac05700d31ebb4f97cb84c60e439543e27ac6286d1f6e6257e11ea"
+    },
+    {
+      "path": "skychart/pu_config_display.lfm",
+      "instance": "f_configdisplay",
+      "class": "Tf_configdisplay",
+      "unit": "pu_config_display",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "ca09d7535d7864c5053b0b0d766a14fbfd3e4cdb00ffa94408ebe146c59b17fc"
+    },
+    {
+      "path": "skychart/pu_config_internet.lfm",
+      "instance": "f_configinternet",
+      "class": "Tf_configinternet",
+      "unit": "pu_config_internet",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "adc7e7f103f5604d20fee0ebd57dd80dda6ae9a37c5fdb39f25b951ac7808199"
+    },
+    {
+      "path": "skychart/pu_config_observatory.lfm",
+      "instance": "f_configobservatory",
+      "class": "Tf_configobservatory",
+      "unit": "pu_config_observatory",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "48577b5f16ac534be9d296d6d55eb7eeac772a10069f36623e74aed989718bd1"
+    },
+    {
+      "path": "skychart/pu_config_pictures.lfm",
+      "instance": "f_configpictures",
+      "class": "Tf_configpictures",
+      "unit": "pu_config_pictures",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "2a2ade2408b4b53b45a7f716f9f61865d622179343bb429fc0d1fd1c71c1d32b"
+    },
+    {
+      "path": "skychart/pu_config_solsys.lfm",
+      "instance": "f_configsolsys",
+      "class": "Tf_configsolsys",
+      "unit": "pu_config_solsys",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "49aae4240fdbd5b9b30b76aa6701c982bb9534c5da43ea5c0bb69c7fd9a5cb25"
+    },
+    {
+      "path": "skychart/pu_config_system.lfm",
+      "instance": "f_configsystem",
+      "class": "Tf_configsystem",
+      "unit": "pu_config_system",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "c424b2722bc78fb5384e79b52e49d9db7cfaf5ac905019966877c5f42125dcb3"
+    },
+    {
+      "path": "skychart/pu_config_time.lfm",
+      "instance": "f_configtime",
+      "class": "Tf_configtime",
+      "unit": "pu_config_time",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "5116e22ad3367b59ad95c6554a6353ebceef4b6df28a730fb06cb94370ec7b82"
+    },
+    {
+      "path": "skychart/pu_configdirect.lfm",
+      "instance": "f_configdirect",
+      "class": "Tf_configdirect",
+      "unit": "pu_configdirect",
+      "ancestor": "TForm",
+      "minimum_components": 25,
+      "sha256": "79c4e5003abe31b69897d67490de63c2baac2ef35ce8f9193307d080222a7492"
+    },
+    {
+      "path": "skychart/pu_detail.lfm",
+      "instance": "f_detail",
+      "class": "Tf_detail",
+      "unit": "pu_detail",
+      "ancestor": "TForm",
+      "minimum_components": 17,
+      "sha256": "c76698c9498547bf5e3efdc2c12405eb961c820b5403241f5d50147b37e05e41"
+    },
+    {
+      "path": "skychart/pu_edittoolbar.lfm",
+      "instance": "f_edittoolbar",
+      "class": "Tf_edittoolbar",
+      "unit": "pu_edittoolbar",
+      "ancestor": "TForm",
+      "minimum_components": 34,
+      "sha256": "f0ed9825935e2fbd66d13a5802ce9365c22a765eba3126858d10fc0ea1212cce"
+    },
+    {
+      "path": "skychart/pu_fov.lfm",
+      "instance": "f_fov",
+      "class": "Tf_fov",
+      "unit": "pu_fov",
+      "ancestor": "TForm",
+      "minimum_components": 40,
+      "sha256": "e35df9d60f92b7c5203dccebccc9bc1dfa1705a648a3f3a94f04165fbefbb707"
+    },
+    {
+      "path": "skychart/pu_getdss.lfm",
+      "instance": "f_getdss",
+      "class": "Tf_getdss",
+      "unit": "pu_getdss",
+      "ancestor": "TForm",
+      "minimum_components": 4,
+      "sha256": "bc9174e4b5d4a0e0b1145ee5fd280e51816ef243578ead497e7481518bbe42d9"
+    },
+    {
+      "path": "skychart/pu_image.lfm",
+      "instance": "f_image",
+      "class": "Tf_image",
+      "unit": "pu_image",
+      "ancestor": "TForm",
+      "minimum_components": 9,
+      "sha256": "daba6f03ea17c8e5de58f0cdd86966b0f0df06bb7d23454a058eb9aefab4bd79"
+    },
+    {
+      "path": "skychart/pu_imglist.lfm",
+      "instance": "f_imglist",
+      "class": "Tf_imglist",
+      "unit": "pu_imglist",
+      "ancestor": "TForm",
+      "minimum_components": 11,
+      "sha256": "5d0631b7440b7cc8f242bff7bcf84cbeca3487891e5c1186e53c4c97ebf587fa"
+    },
+    {
+      "path": "skychart/pu_info.lfm",
+      "instance": "f_info",
+      "class": "Tf_info",
+      "unit": "pu_info",
+      "ancestor": "TForm",
+      "minimum_components": 36,
+      "sha256": "0937327b16c5f94a8cf405061550ed0bc93dc4eae05ed2bb7085715f5e8623bd"
+    },
+    {
+      "path": "skychart/pu_main.lfm",
+      "instance": "f_main",
+      "class": "Tf_main",
+      "unit": "pu_main",
+      "ancestor": "TForm",
+      "minimum_components": 406,
+      "sha256": "8fd9d41bfa87a7c56c0a4c242238a78b70041c4c5658f8748ce829e955601d79"
+    },
+    {
+      "path": "skychart/pu_manualtelescope.lfm",
+      "instance": "f_manualtelescope",
+      "class": "Tf_manualtelescope",
+      "unit": "pu_manualtelescope",
+      "ancestor": "TForm",
+      "minimum_components": 4,
+      "sha256": "e6dbbe6ab8b68ede3107f33b31a35331f027ba0c20e36c08210d753be37a0957"
+    },
+    {
+      "path": "skychart/pu_mosaic.lfm",
+      "instance": "f_mosaic",
+      "class": "Tf_mosaic",
+      "unit": "pu_mosaic",
+      "ancestor": "TForm",
+      "minimum_components": 35,
+      "sha256": "9137246bbeadda0177f0fa2060473fd6c299ed9bcf92156e8c4dc433e61d6fa6"
+    },
+    {
+      "path": "skychart/pu_mount.lfm",
+      "instance": "pop_scope",
+      "class": "Tpop_scope",
+      "unit": "pu_mount",
+      "ancestor": "TForm",
+      "minimum_components": 92,
+      "sha256": "84a9b3fb852afda94ed0b1c1f10c1e5a251d1e4d99e74bddc48ffef3b8a9b131"
+    },
+    {
+      "path": "skychart/pu_observatory_db.lfm",
+      "instance": "f_observatory_db",
+      "class": "Tf_observatory_db",
+      "unit": "pu_observatory_db",
+      "ancestor": "TForm",
+      "minimum_components": 31,
+      "sha256": "d9d2460a6e71857e66922b28397b0fa45c97d57a4d726c5a0ac1cc6e905140eb"
+    },
+    {
+      "path": "skychart/pu_obslist.lfm",
+      "instance": "f_obslist",
+      "class": "Tf_obslist",
+      "unit": "pu_obslist",
+      "ancestor": "TForm",
+      "minimum_components": 43,
+      "sha256": "04c37919d63756dfdcbea2f67c1539fd39f34749cacae5a6216c5fa1d8e0988b"
+    },
+    {
+      "path": "skychart/pu_pascaleditor.lfm",
+      "instance": "f_pascaleditor",
+      "class": "Tf_pascaleditor",
+      "unit": "pu_pascaleditor",
+      "ancestor": "TForm",
+      "minimum_components": 36,
+      "sha256": "5e3446d1e3a94879e660a8f9ace0d78c9a6b66decb98a60a8aebb9ece54eccb8"
+    },
+    {
+      "path": "skychart/pu_planetinfo.lfm",
+      "instance": "f_planetinfo",
+      "class": "Tf_planetinfo",
+      "unit": "pu_planetinfo",
+      "ancestor": "TForm",
+      "minimum_components": 62,
+      "sha256": "d94dc9f2a20477aecbee8ccad75b6b4863ee5a04dcceb0b74f5ebfa3c0be36ba"
+    },
+    {
+      "path": "skychart/pu_position.lfm",
+      "instance": "f_position",
+      "class": "Tf_position",
+      "unit": "pu_position",
+      "ancestor": "TForm",
+      "minimum_components": 42,
+      "sha256": "0a9c3dbf7af333b1abfb8b0d13a6d2fde4dae6489a64a036f7410b20cc505937"
+    },
+    {
+      "path": "skychart/pu_precession.lfm",
+      "instance": "f_precession",
+      "class": "Tf_precession",
+      "unit": "pu_precession",
+      "ancestor": "TForm",
+      "minimum_components": 8,
+      "sha256": "19ac646cebe53ba8e2f82cf8db101733ab736a216cea621c69452df28279c1b7"
+    },
+    {
+      "path": "skychart/pu_prepoint.lfm",
+      "instance": "f_prepoint",
+      "class": "Tf_prepoint",
+      "unit": "pu_prepoint",
+      "ancestor": "TForm",
+      "minimum_components": 18,
+      "sha256": "30b62811f08c413f90e497c617cb57384feeef2488f9e22f6fa7ca2e4d1e8adc"
+    },
+    {
+      "path": "skychart/pu_print.lfm",
+      "instance": "f_print",
+      "class": "Tf_print",
+      "unit": "pu_print",
+      "ancestor": "TForm",
+      "minimum_components": 25,
+      "sha256": "357cc0a441b056dc3a8137ddde9796161ceed7b83823735d66a1a58a8074501e"
+    },
+    {
+      "path": "skychart/pu_printsetup.lfm",
+      "instance": "f_printsetup",
+      "class": "Tf_printsetup",
+      "unit": "pu_printsetup",
+      "ancestor": "TForm",
+      "minimum_components": 34,
+      "sha256": "2590438674a384e43b153badba5803e5db6d780b2f2413474ab274e8e545adf5"
+    },
+    {
+      "path": "skychart/pu_progressbar.lfm",
+      "instance": "f_progress",
+      "class": "Tf_progress",
+      "unit": "pu_progressbar",
+      "ancestor": "TForm",
+      "minimum_components": 5,
+      "sha256": "72fe46f9d581a9a3f84b2f93bf57ded6f206fd9a0003d1dd34cdaf970173e1bb"
+    },
+    {
+      "path": "skychart/pu_scriptconfig.lfm",
+      "instance": "f_scriptconfig",
+      "class": "Tf_scriptconfig",
+      "unit": "pu_scriptconfig",
+      "ancestor": "TForm",
+      "minimum_components": 9,
+      "sha256": "85f5abb5e08e58b7442fea97de77094cdc248795c85f12283ca687fa62c29209"
+    },
+    {
+      "path": "skychart/pu_scriptengine.lfm",
+      "instance": "f_scriptengine",
+      "class": "Tf_scriptengine",
+      "unit": "pu_scriptengine",
+      "ancestor": "TForm",
+      "minimum_components": 64,
+      "sha256": "5e95c4d6ee00668abdba4bd30118bdd35b8ad2a416acb6f75f5c5553daaf6ea6"
+    },
+    {
+      "path": "skychart/pu_search.lfm",
+      "instance": "f_search",
+      "class": "Tf_search",
+      "unit": "pu_search",
+      "ancestor": "TForm",
+      "minimum_components": 85,
+      "sha256": "1a49109248df90b11cf01f20816f54f05abda858938ae8ae98f4e918b92dfafc"
+    },
+    {
+      "path": "skychart/pu_selectlayout.lfm",
+      "instance": "f_selectlayout",
+      "class": "Tf_selectlayout",
+      "unit": "pu_selectlayout",
+      "ancestor": "TForm",
+      "minimum_components": 7,
+      "sha256": "cf238ae49c527b8f3af0154a8bc0e072118bdaa34a6315a492bacb94dd0116e5"
+    },
+    {
+      "path": "skychart/pu_splash.lfm",
+      "instance": "f_splash",
+      "class": "Tf_splash",
+      "unit": "pu_splash",
+      "ancestor": "TForm",
+      "minimum_components": 8,
+      "sha256": "5ce2a16c713756b51ee185f36db893ff6e91f52246670d7d24a37ca4aa5b42d0"
+    },
+    {
+      "path": "skychart/pu_tour.lfm",
+      "instance": "f_tour",
+      "class": "Tf_tour",
+      "unit": "pu_tour",
+      "ancestor": "TForm",
+      "minimum_components": 9,
+      "sha256": "f71444e73571a61d0e5fe5f301c27e8ff6808526e3089fe093a7bab371f1fe8b"
+    },
+    {
+      "path": "skychart/pu_tray.lfm",
+      "instance": "f_tray",
+      "class": "Tf_tray",
+      "unit": "pu_tray",
+      "ancestor": "TForm",
+      "minimum_components": 25,
+      "sha256": "ad05aa1cc6ba7779ca0f68ef1327cb5776951f22bc12069020dcbeb9a763d619"
+    },
+    {
+      "path": "skychart/pu_updcatalog.lfm",
+      "instance": "f_updcatalog",
+      "class": "Tf_updcatalog",
+      "unit": "pu_updcatalog",
+      "ancestor": "TForm",
+      "minimum_components": 29,
+      "sha256": "d3b8eb1e6438e1285d37782cece3d7262df93d7253133eb5d11e1400b21f4366"
+    },
+    {
+      "path": "skychart/pu_voconfig.lfm",
+      "instance": "f_voconfig",
+      "class": "Tf_voconfig",
+      "unit": "pu_voconfig",
+      "ancestor": "TForm",
+      "minimum_components": 35,
+      "sha256": "a3b38281f77571ce730007898735147c218ff932ded5bfc9e4965b2f84d891b3"
+    },
+    {
+      "path": "skychart/pu_zoom.lfm",
+      "instance": "f_zoom",
+      "class": "Tf_zoom",
+      "unit": "pu_zoom",
+      "ancestor": "TForm",
+      "minimum_components": 12,
+      "sha256": "a9017d90c703ddbcf1f6f2368783acaf01fc044f6727dcad7da60420531c3e9a"
+    },
+    {
+      "path": "varobs/ObsUnit.lfm",
+      "instance": "ObsForm",
+      "class": "TObsForm",
+      "unit": "ObsUnit",
+      "ancestor": "TForm",
+      "minimum_components": 46,
+      "sha256": "a97dd245986c290d0866a8eed56600e4da6fdd81df055e09914b990120fb892c"
+    },
+    {
+      "path": "varobs/SettingUnit.lfm",
+      "instance": "OptForm",
+      "class": "TOptForm",
+      "unit": "SettingUnit",
+      "ancestor": "TForm",
+      "minimum_components": 71,
+      "sha256": "00c059429d3fdcadd8649162de36f48d28d1fa51726fa4fe0b7d7076e415237d"
+    },
+    {
+      "path": "varobs/aavsob1.lfm",
+      "instance": "Form1",
+      "class": "TForm1",
+      "unit": "aavsob1",
+      "ancestor": "TForm",
+      "minimum_components": 11,
+      "sha256": "965f3984044545085ac4e1df96fc385cf6d1d42f4a4980bc5f00719d259f620e"
+    },
+    {
+      "path": "varobs/aavsochart.lfm",
+      "instance": "chartform",
+      "class": "Tchartform",
+      "unit": "aavsochart",
+      "ancestor": "TForm",
+      "minimum_components": 18,
+      "sha256": "3a917ed5f86bd361c9772d8af2db76c95db3836df7252f2424aa1369bf063d56"
+    },
+    {
+      "path": "varobs/detail1.lfm",
+      "instance": "DetailForm",
+      "class": "TDetailForm",
+      "unit": "detail1",
+      "ancestor": "TForm",
+      "minimum_components": 61,
+      "sha256": "c7c766a9f9e154c30f2d837f7842242b72981c1da1f1b709c3c42e2c1d19c8e0"
+    },
+    {
+      "path": "varobs/splashunit.lfm",
+      "instance": "splash",
+      "class": "Tsplash",
+      "unit": "splashunit",
+      "ancestor": "TForm",
+      "minimum_components": 6,
+      "sha256": "f7ca47952f42198d22f0e3dfb75981a89c61bcb2441e675a723ba7234aacced7"
+    },
+    {
+      "path": "varobs/variables1.lfm",
+      "instance": "VarForm",
+      "class": "TVarForm",
+      "unit": "variables1",
+      "ancestor": "TForm",
+      "minimum_components": 42,
+      "sha256": "113d794de2c8cb61b2609dfde37c15bdf659aaa490cc92a07b94d05afba1bdd8"
+    }
+  ]
+}
