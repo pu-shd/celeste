@@ -92,3 +92,36 @@ def test_buildkit_bootstrap_requires_explicit_container_marker(
     monkeypatch.setenv("CATOASTRO_CONTAINER_BOOTSTRAP", "1")
     monkeypatch.setattr(platform, "system", lambda: "Darwin")
     assert install_locked.container_allowed() is False
+
+
+def test_shellcheck_preinstall_keeps_original_hashes_and_changes_only_release_request(
+    tmp_path: Path,
+) -> None:
+    from tools.compliance.install_locked import prepare_shellcheck
+
+    block = (
+        "shellcheck-py==0.11.0.1 " + chr(92) + chr(10) + "    --hash=sha256:" + "a" * 64 + chr(10)
+    )
+    requirements = tmp_path / "requirements-dev.lock"
+    requirements.write_text("other==1 --hash=sha256:" + "b" * 64 + "\n" + block)
+    calls: list[list[str]] = []
+
+    def run(argv: list[str]) -> CompletedProcess[str]:
+        calls.append(argv)
+        child = Path(argv[argv.index("-r") + 1])
+        assert child.read_text() == block
+        assert "--require-hashes" in argv and "--no-deps" in argv
+        assert any("--download-scripts=" in value and "?download=1" in value for value in argv)
+        assert any(
+            "12b331c1d2db6b9eb13cfca64306b1b157a86eb69db83023e261eaa7e7c14588" in value
+            for value in argv
+        )
+        return CompletedProcess(argv, 0, "installed", "")
+
+    assert (
+        prepare_shellcheck(Path("/work/.venv/bin/python"), requirements, run, lambda _: None) == 0
+    )
+    assert len(calls) == 1 and requirements.read_text().endswith(block)
+    requirements.write_text("shellcheck-py==0.12.0 --hash=sha256:" + "a" * 64 + "\n")
+    with pytest.raises(ValueError, match="pinned shellcheck"):
+        prepare_shellcheck(Path("/work/.venv/bin/python"), requirements, run, lambda _: None)
