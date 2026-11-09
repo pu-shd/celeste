@@ -20,6 +20,7 @@ def test_kept_data_notices_include_every_required_credit() -> None:
         "CDS",
         "Strasbourg",
         "JPL DE440/DE441",
+        "lnxp2000p2050.440",
         "Park et al.",
         "NAIF",
         "IERS",
