@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "pillow_version": "13.0.0",
+  "encoder": {
+    "format": "JPEG",
+    "quality": 95,
+    "subsampling": 0,
+    "resampling": "LANCZOS",
+    "progressive": false,
+    "optimize": false
+  },
+  "textures": [
+    {
+      "path": "tools/data/planet/ariel.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "99776b5e01beeb0af291af5d42b171c37d829bc5bbe4580c8099aa88aad85d9c",
+      "size": 73381,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/ariel.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/ura1vuu2.jpg",
+        "sha256": "88e21bc6094ddd3821a58dd9552d5d8496ca7b3e69925ad5085cd561e8500c16",
+        "size": 51290
+      }
+    },
+    {
+      "path": "tools/data/planet/callisto.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "6825c63eb3ac0bf67ee6b7faef7e97982497801d32252cfc3086e676af082ec1",
+      "size": 270258,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/callisto.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/jup4vss2.jpg",
+        "sha256": "9659f85b76d5cb90cb709b32f3282f3ca94199be4d8b3b159d7d373a1887551c",
+        "size": 216624
+      }
+    },
+    {
+      "path": "tools/data/planet/charon.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "a51a42787de97dcf35d63fede10b2d01f34aec5979345df23bf9898ffcd20ffb",
+      "size": 97259,
+      "license": "LicenseRef-NASA-Media-Use",
+      "credit": "NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute; New Horizons 2015 global simple cylindrical map, PIA19866.",
+      "permission": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source": {
+        "path": "data/sources/planets/charon.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA19866/PIA19866~orig.jpg",
+        "sha256": "c8d0d094b6784ea4829cd7d229ee1fc977e46538b560d9131276202d13f351d3",
+        "size": 1156049
+      }
+    },
+    {
+      "path": "tools/data/planet/deimos.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "24e80b3b53840867a34da45be8f64affc3c0317e77067ca3659c49c47b5538d6",
+      "size": 120699,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/deimos.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/mar2kuu2.jpg",
+        "sha256": "e8902c5b34e634c5146e5d8d2bf352bb5f45181c715ed15644edb5f009826ed6",
+        "size": 71976
+      }
+    },
+    {
+      "path": "tools/data/planet/dione.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "48db1445aeaff01f23714785c5ad5788756fccafd84cb052c7c887d65ce2d10c",
+      "size": 171130,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/dione.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/sat4vss2.jpg",
+        "sha256": "42984a39ab5839ea20351d8ec9d7f9d00091c0c8f9f24683644cea5db434ef43",
+        "size": 120516
+      }
+    },
+    {
+      "path": "tools/data/planet/earth.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "874bba49678a6c9cb4d3457549204207343fe030227f3aef0ed0b950e53dae0a",
+      "size": 151184,
+      "license": "LicenseRef-NASA-Public-Domain",
+      "credit": "NASA Earth Observatory / NASA Goddard Space Flight Center; Blue Marble Next Generation, July 2004 base map.",
+      "permission": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source": {
+        "path": "data/sources/planets/earth.jpg",
+        "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x5400x2700.jpg",
+        "sha256": "f55226d46d27e05511f2118dc6aa24f5dbf9b6b2cddc87cc6e0e7dd067c00b11",
+        "size": 1617810
+      }
+    },
+    {
+      "path": "tools/data/planet/enceladus.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "0bf01f05057260f6118453f58f9f72a6e734b800e67f1ec9f858a6dfab7943ea",
+      "size": 145159,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/enceladus.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/sat2vss2.jpg",
+        "sha256": "224b4510a75dc6554cfb0802507f9f1bb959c52848b8ec9286d4253d417d6dd2",
+        "size": 101190
+      }
+    },
+    {
+      "path": "tools/data/planet/europa.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "445ca741246fbbc2396ea3f2bca57dd42c6ef6f2d6b117fd81571ff6bc20ad9b",
+      "size": 188543,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/europa.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/jup2vss2.jpg",
+        "sha256": "03164d293c46b3eff16678c20dfb73337db8a404e2d83f057bc320b95484b54f",
+        "size": 135970
+      }
+    },
+    {
+      "path": "tools/data/planet/ganymede.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "53ff375d1f1ee4c0bc07675c0c43542234ae3f035890f460919310509ee0ec02",
+      "size": 243138,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/ganymede.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/jup3vss2.jpg",
+        "sha256": "626302a877528d7eab74f4229f6c7249fffc91be8e28e8edc040433aca98cc6d",
+        "size": 183557
+      }
+    },
+    {
+      "path": "tools/data/planet/hyperion.jpg",
+      "width": 512,
+      "height": 256,
+      "transform": "map",
+      "sha256": "d4f2ae129eaa24f12985b22fa76cd2ce08b55a82d305eb98a228c074a507bbb6",
+      "size": 40780,
+      "license": "LicenseRef-PDS-Stooke-Public-Domain",
+      "credit": "Stooke, P., Stooke Small Bodies Maps V3.0, MULTI-SA-MULTI-6-STOOKEMAPS-V3.0, NASA Planetary Data System, 2015; Voyager 2, control by P. Thomas.",
+      "permission": "https://sbnarchive.psi.edu/pds3/multi_mission/MULTI_SA_MULTI_6_STOOKEMAPS_V3_0/document/00_map_guide.html",
+      "source": {
+        "path": "data/sources/planets/hyperion.jpg",
+        "url": "https://sbnarchive.psi.edu/pds3/multi_mission/MULTI_SA_MULTI_6_STOOKEMAPS_V3_0/document/s7hyperion/hyrelcyl.jpg",
+        "sha256": "b8a8094975c9d9885e78102bf952c75f967a3c23f195401b5c4c2a987d19d59d",
+        "size": 64717
+      }
+    },
+    {
+      "path": "tools/data/planet/iapetus.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "e3d7589c59ced314dbbbf898e81168ae73819924743c7e45616b6b1589d9f37c",
+      "size": 106550,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/iapetus.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/sat8vss2.jpg",
+        "sha256": "3b5054f41e9cec5d220655260930c9d31a1ec44fa43b82f2d105f3ee4daac26b",
+        "size": 64670
+      }
+    },
+    {
+      "path": "tools/data/planet/io.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "08ba420d102796a63a024f0c62e1b97755646530323cc3bce947400bf8726963",
+      "size": 201523,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/io.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/jup1vuu2.jpg",
+        "sha256": "5df86333b74641ea8ec10d6cb264a3f14cfc8fe35274e6f750c3bc26eaa17b3f",
+        "size": 106252
+      }
+    },
+    {
+      "path": "tools/data/planet/jupiter.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "identity",
+      "sha256": "75575c41902e329fdebe8dc778fcc76c0d0b53b5c510f1700b6f8ec38aafe3e7",
+      "size": 125383,
+      "license": "LicenseRef-STScI-Public-Domain",
+      "credit": "NASA/ESA Hubble Space Telescope, OPAL (Outer Planet Atmospheres Legacy) program; original SkyChart conversion retained byte-identically.",
+      "permission": "https://www.stsci.edu/copyright",
+      "source": {
+        "path": "data/sources/planets/jupiter.jpg",
+        "url": "https://archive.stsci.edu/prepds/opal/",
+        "sha256": "75575c41902e329fdebe8dc778fcc76c0d0b53b5c510f1700b6f8ec38aafe3e7",
+        "size": 125383
+      }
+    },
+    {
+      "path": "tools/data/planet/mars.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "65d3b76af9b4b0bd6708645069f5ba8aacaf51a8f9368446a709abfe92aa5b65",
+      "size": 237226,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/mars.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/mar0kuu2.jpg",
+        "sha256": "0f9a3faf586ac857623660504e63dd3e2b8358203d8d0c32c27c5fe1585548c6",
+        "size": 149687
+      }
+    },
+    {
+      "path": "tools/data/planet/mercury.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "a80e1c907d18d7139518ed524910059022f242efc13898f8ff588433dde8053a",
+      "size": 158129,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/mercury.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/mer0muu2.jpg",
+        "sha256": "4de739ff535e2537a62d4f5a01ac06a0a59b67a85ad8e5910c3357afdf76326f",
+        "size": 134039
+      }
+    },
+    {
+      "path": "tools/data/planet/mimas.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "7e1fb85af8a29728f0eec10eb946537e26b560a54d74cd3fb07a045922f16195",
+      "size": 158975,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/mimas.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/sat1vss2.jpg",
+        "sha256": "c854a36beffc806bf1b86700f427c37d19f20f74e8e6275be2b4568e6c175a39",
+        "size": 111227
+      }
+    },
+    {
+      "path": "tools/data/planet/miranda.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "7b8e0ab924d7f5684684467e5b5fab51a4a84dcedb2b26ead09f65a6f886dc46",
+      "size": 98425,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/miranda.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/ura5vuu2.jpg",
+        "sha256": "de6fab3acb9a68bcbe59b3ac0c5b985b63c5b5bf6b75b142f4749cb6eadfca36",
+        "size": 73419
+      }
+    },
+    {
+      "path": "tools/data/planet/moon.jpg",
+      "width": 2048,
+      "height": 1024,
+      "transform": "map",
+      "sha256": "aaebc42b69f4264e4504156f6dd2a76b429a4a37562481e7d898dc054a625076",
+      "size": 728377,
+      "license": "LicenseRef-NASA-Media-Use",
+      "credit": "NASA Scientific Visualization Studio / Ernie Wright (USRA); LROC / NASA/GSFC/Arizona State University. NASA CGI Moon Kit, 2025 color map.",
+      "permission": "https://svs.gsfc.nasa.gov/4720/",
+      "source": {
+        "path": "data/sources/planets/moon.jpg",
+        "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg",
+        "sha256": "f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170",
+        "size": 457942
+      }
+    },
+    {
+      "path": "tools/data/planet/neptune.jpg",
+      "width": 512,
+      "height": 256,
+      "transform": "map",
+      "sha256": "4a5c25fa25f0865c69574e756a915f0f41009cf25a1ddc0434cce158d8fb1d2f",
+      "size": 19761,
+      "license": "CC-BY-4.0",
+      "credit": "Solar System Scope / INOVE, https://atlas.solarsystemscope.com/textures/, CC BY 4.0; resized by catoastro contributors, 2026.",
+      "permission": "https://atlas.solarsystemscope.com/textures/",
+      "source": {
+        "path": "data/sources/planets/neptune.jpg",
+        "url": "https://atlas.solarsystemscope.com/textures/download/2k_neptune.jpg",
+        "sha256": "cb42ea82709741d28b0af44d8b283cbc6dbd0c521a7f0e1e1e010ade00977df6",
+        "size": 241580
+      }
+    },
+    {
+      "path": "tools/data/planet/oberon.jpg",
+      "width": 512,
+      "height": 256,
+      "transform": "map",
+      "sha256": "1276ce022cf001d2156949927a7b069c82115e043bde36545360bd2bcbbcd0ff",
+      "size": 24707,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/oberon.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/ura4vuu2.jpg",
+        "sha256": "ed29842e1b1fb96ee9626a62d4ee7bbf53756997ef33b1edda2dbead43383460",
+        "size": 51214
+      }
+    },
+    {
+      "path": "tools/data/planet/phobos.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "48271a71195f0da49d9769f8d4fec0da2dc5a0c0d40a11cbbc7a8b968dad3f54",
+      "size": 197319,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/phobos.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/mar1kuu2.jpg",
+        "sha256": "84eb21c08626a0558d1e88ccb666bd1e914606146423f9ebcf6c09953d7543af",
+        "size": 138689
+      }
+    },
+    {
+      "path": "tools/data/planet/pluto.jpg",
+      "width": 512,
+      "height": 256,
+      "transform": "map",
+      "sha256": "2e0257d25eb6a0b4040e86c7077332017c237cadb4ba5dff632d79eabe4e4717",
+      "size": 38765,
+      "license": "LicenseRef-NASA-Media-Use",
+      "credit": "NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute; New Horizons 2015 global simple cylindrical map, PIA19858.",
+      "permission": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source": {
+        "path": "data/sources/planets/pluto.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA19858/PIA19858~large.jpg",
+        "sha256": "c8942d16e3c54b98a738bf61bd5d6d045b426f94dd943934c48c4430be4f5993",
+        "size": 156957
+      }
+    },
+    {
+      "path": "tools/data/planet/rhea.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "fd1b953d893910e4e21a1d350baa7f7e714772cc5564e92718e89f6d57e178bc",
+      "size": 143086,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/rhea.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/sat5vss2.jpg",
+        "sha256": "8dd523b908012edfcb52f03e37d54bc1358f75bd1e1c04cf6223a71f2c82624c",
+        "size": 99961
+      }
+    },
+    {
+      "path": "tools/data/planet/saturn.jpg",
+      "width": 512,
+      "height": 256,
+      "transform": "map",
+      "sha256": "217a554b599e89d1513e2af9718a6a63e0f4d12848a553f44e7fb996a3746dbc",
+      "size": 27964,
+      "license": "CC-BY-4.0",
+      "credit": "Solar System Scope / INOVE, https://atlas.solarsystemscope.com/textures/, CC BY 4.0; resized by catoastro contributors, 2026.",
+      "permission": "https://atlas.solarsystemscope.com/textures/",
+      "source": {
+        "path": "data/sources/planets/saturn.jpg",
+        "url": "https://atlas.solarsystemscope.com/textures/download/2k_saturn.jpg",
+        "sha256": "54a900ca9bf7ab62e70f862852759abdf342e6d6436a95a2fe9ebdb6bcd3bbac",
+        "size": 199916
+      }
+    },
+    {
+      "path": "tools/data/planet/saturn_ring.jpg",
+      "width": 512,
+      "height": 512,
+      "transform": "ring",
+      "sha256": "d2b6a5a347672847719ada404eaeb4f8ab4466be6575fc9fd17309e4edaca5ca",
+      "size": 81275,
+      "license": "CC-BY-4.0",
+      "credit": "Solar System Scope / INOVE, https://atlas.solarsystemscope.com/textures/, CC BY 4.0; resized by catoastro contributors, 2026.",
+      "permission": "https://atlas.solarsystemscope.com/textures/",
+      "source": {
+        "path": "data/sources/planets/saturn_ring.png",
+        "url": "https://atlas.solarsystemscope.com/textures/download/2k_saturn_ring_alpha.png",
+        "sha256": "4b0644b2f3ef259fd0bfaedd9dc52f9e7d9738f65f50363e8c4dd19f650d7334",
+        "size": 12119
+      }
+    },
+    {
+      "path": "tools/data/planet/sun-0.jpg",
+      "width": 1024,
+      "height": 1024,
+      "transform": "sun-disk",
+      "sha256": "1d173726f29de35c5a531bb4f545b9821a704a1b01954fb1259462e178810710",
+      "size": 367868,
+      "license": "CC-BY-4.0",
+      "credit": "Solar System Scope / INOVE, https://atlas.solarsystemscope.com/textures/, CC BY 4.0; resized by catoastro contributors, 2026.",
+      "permission": "https://atlas.solarsystemscope.com/textures/",
+      "source": {
+        "path": "data/sources/planets/sun-0.jpg",
+        "url": "https://atlas.solarsystemscope.com/textures/download/2k_sun.jpg",
+        "sha256": "ff0f076ba65e03b5ab518451bc96699325be38e3ccbdd5869ee1c00f3a0c8816",
+        "size": 822427
+      }
+    },
+    {
+      "path": "tools/data/planet/sun.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "951cc19c196678340d21164bd7105ec021f9f3247ef10c3a56f541101200bb95",
+      "size": 351802,
+      "license": "CC-BY-4.0",
+      "credit": "Solar System Scope / INOVE, https://atlas.solarsystemscope.com/textures/, CC BY 4.0; resized by catoastro contributors, 2026.",
+      "permission": "https://atlas.solarsystemscope.com/textures/",
+      "source": {
+        "path": "data/sources/planets/sun.jpg",
+        "url": "https://atlas.solarsystemscope.com/textures/download/2k_sun.jpg",
+        "sha256": "ff0f076ba65e03b5ab518451bc96699325be38e3ccbdd5869ee1c00f3a0c8816",
+        "size": 822427
+      }
+    },
+    {
+      "path": "tools/data/planet/tethys.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "824e9e5f70212717f333a1516dd31fe4175b27af9dfa24b4293aa7fd3fcb7287",
+      "size": 210103,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/tethys.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/sat3vss2.jpg",
+        "sha256": "6510470c66bc47f3f50c4dad924c0546acaedfeefe380c101af171e78f37e5b8",
+        "size": 150474
+      }
+    },
+    {
+      "path": "tools/data/planet/titan.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "dd17d095cfcbb2b49af8f4fe7f72bb3ffa4c1dd9c20c29d8f0dc5d54097c69d3",
+      "size": 33143,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; David Seal (Titan representative atmosphere) / Robert McAuley (Venus composite).",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/titan.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/sat6fss1.jpg",
+        "sha256": "112c05c54cc32156b7f3410abe743240db5fd937a73dfcd92852056f784658d6",
+        "size": 6597
+      }
+    },
+    {
+      "path": "tools/data/planet/titania.jpg",
+      "width": 512,
+      "height": 256,
+      "transform": "map",
+      "sha256": "b8b607cfd09952d35849fc6cdec11a73ab8fe86b0ea7a526f9b9ab53712efa08",
+      "size": 26366,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/titania.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/ura3vuu2.jpg",
+        "sha256": "cde4432380f44d2cda56c0059ae8ad44b7029bc930aefadf2cbac91379dd41e7",
+        "size": 64502
+      }
+    },
+    {
+      "path": "tools/data/planet/triton.jpg",
+      "width": 512,
+      "height": 256,
+      "transform": "map",
+      "sha256": "93fbba0fd6aa61d7d5cb3d18d58f70262817fd33937fdea285e0e4bbede6f31c",
+      "size": 17920,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/triton.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/nep1vuu2.jpg",
+        "sha256": "45f107996448c2236ede95624bfb672b56f0db843f084ed61a197454050b3214",
+        "size": 58050
+      }
+    },
+    {
+      "path": "tools/data/planet/umbriel.jpg",
+      "width": 512,
+      "height": 256,
+      "transform": "map",
+      "sha256": "136da41cb528dddcb21c912a1317549919d4f1f4106271a50862e3ea2f236846",
+      "size": 19341,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; USGS Voyager/Viking mosaic.",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/umbriel.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/ura2vuu2.jpg",
+        "sha256": "fbca608955c27872c6276aa17c35b9ac7c81040614b1849b864e9ffd08e943f1",
+        "size": 37653
+      }
+    },
+    {
+      "path": "tools/data/planet/uranus.jpg",
+      "width": 512,
+      "height": 256,
+      "transform": "map",
+      "sha256": "86eac641610065b47a4e2e4355789173cf93e97421dd32c4e59e1a5f5b2353fd",
+      "size": 12116,
+      "license": "CC-BY-4.0",
+      "credit": "Solar System Scope / INOVE, https://atlas.solarsystemscope.com/textures/, CC BY 4.0; resized by catoastro contributors, 2026.",
+      "permission": "https://atlas.solarsystemscope.com/textures/",
+      "source": {
+        "path": "data/sources/planets/uranus.jpg",
+        "url": "https://atlas.solarsystemscope.com/textures/download/2k_uranus.jpg",
+        "sha256": "d15239d46f82d3ea13d2b260b5b29b2a382f42f2916dae0694d0387b1204a09d",
+        "size": 77751
+      }
+    },
+    {
+      "path": "tools/data/planet/venus.jpg",
+      "width": 1024,
+      "height": 512,
+      "transform": "map",
+      "sha256": "3c427254e772f76dff161ed2aa84096ef5d96041df42c159625bd9422241f892",
+      "size": 310943,
+      "license": "LicenseRef-JPL-Image-Use",
+      "credit": "Courtesy NASA/JPL-Caltech; David Seal (Titan representative atmosphere) / Robert McAuley (Venus composite).",
+      "permission": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "source": {
+        "path": "data/sources/planets/venus.jpg",
+        "url": "https://maps.jpl.nasa.gov/tmaps/pix/ven0ajj2.jpg",
+        "sha256": "b125eacd0cdc024fb9866ddada9cdc4ea4aa1ad7c03ebe826f9081aae91cba70",
+        "size": 195046
+      }
+    }
+  ]
+}
