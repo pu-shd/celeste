@@ -130,11 +130,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "5d7728f173abe9a61cae655f839f8ce6b4381d81f27e2eff28c15f0a6ad0da80"
     },
-    "skychart/u_grappavar.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Retained third-party-derived helper: source grant must be documented before approval.",
-      "sha256": "8266897b88603e8ec4d4945d0a54a1a8c1dc01fa149d88d9f7b714b464c1556b"
-    },
     "skychart/units/i386-linux-gtk/readme.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

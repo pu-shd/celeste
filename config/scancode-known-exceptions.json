@@ -882,12 +882,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "9a95d84405f3c454a68c907a81faa4cc64adae4c76f7fd10f29bd19df7ed5bf9"
     },
-    "skychart/u_grappavar.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "8266897b88603e8ec4d4945d0a54a1a8c1dc01fa149d88d9f7b714b464c1556b"
-    },
     "skychart/u_translation.pas": {
       "expression": "GPL-2.0-or-later AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference",
       "issue": "https://github.com/pu-shd/cartes/issues/27",
