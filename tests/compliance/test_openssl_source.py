@@ -53,3 +53,9 @@ def test_mac_shared_c_libraries_emit_separate_linker_maps() -> None:
         ]
         assert len(flags) == 1
         assert "-Wl,-map,$@.map" in flags[0]
+
+
+def test_https_probe_uses_the_existing_synapse_unit_search_path() -> None:
+    script = (ROOT / "scripts/https-vectors.sh").read_text()
+    assert '"-Fu$project_root/skychart/component/synapse"' in script
+    assert (ROOT / "skychart/component/synapse/httpsend.pas").is_file()

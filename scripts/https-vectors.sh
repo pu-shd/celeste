@@ -18,7 +18,7 @@ mkdir -p "$test_root/units" "$test_root/MacOS" "$test_root/Frameworks"
 "$project_root/scripts/copy-openssl.sh" "$test_root/Frameworks"
 "$CATOASTRO_FPC" -MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -Xm \
   "-Fu$project_root/skychart" \
-  "-Fu$project_root/skychart/component/synapse/lib/aarch64-darwin" \
+  "-Fu$project_root/skychart/component/synapse" \
   "-FU$test_root/units" "-FE$test_root/MacOS" \
   -k-macos_version_min -k11.0 -k-rpath -k@executable_path/../Frameworks \
   tests/https/vectors.pas
