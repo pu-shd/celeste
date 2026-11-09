@@ -197,7 +197,6 @@ end;
 procedure TPlanet.Plan(ipla: integer; t: double; var p: TPlanData);
 var
   v2: Array_5D;
-  pl: TPlanetData;
   x, y, z, qr: double;
 begin
   if load_de(t) then
@@ -219,19 +218,6 @@ begin
     if qr <> 0 then
       p.b := arctan(z / qr);
     Feph_method := EphemerisName(de_type);
-  end
-  else if (Plan404<>nil) and (t > jdmin404) and (t < jdmax404) then
-  begin               // use Plan404
-    pl.ipla := ipla;
-    pl.JD := t;
-    Plan404(addr(pl));
-    p.x := pl.x;
-    p.y := pl.y;
-    p.z := pl.z;
-    p.l := pl.l;
-    p.b := pl.b;
-    p.r := pl.r;
-    Feph_method := 'plan404';
   end
   else
   begin
@@ -349,7 +335,6 @@ end;
 
 procedure TPlanet.SunRect(t0: double; var x, y, z: double);
 var
-  p: TPlanetData;
   planet_arr: Array_5D;
   i: integer;
 begin
@@ -369,18 +354,6 @@ begin
       z := planet_arr[2];
       Feph_method := EphemerisName(de_type);
     end
-    else if (Plan404<>nil) and (t0 > jdmin404) and (t0 < jdmax404) then
-    begin    // use Plan404
-      p.ipla := 3;
-      p.JD := t0;
-      i := Plan404(addr(p));
-      if (i <> 0) then
-        exit;
-      x := -p.x;
-      y := -p.y;
-      z := -p.z;
-      Feph_method := 'plan404';
-    end
     else
     begin
       x := 0;
@@ -398,7 +371,6 @@ end;
 
 procedure TPlanet.Barycenter(t0: double; var x, y, z: double);
 var
-  p: TPlanetData;
   planet_arr: Array_5D;
   i: integer;
 begin
@@ -417,18 +389,6 @@ begin
       y := planet_arr[1];
       z := planet_arr[2];
       Feph_method := EphemerisName(de_type);
-    end
-    else if (Plan404<>nil) and (t0 > jdmin404) and (t0 < jdmax404) then
-    begin    // use Plan404
-      p.ipla := 3;
-      p.JD := t0;
-      i := Plan404(addr(p));
-      if (i <> 0) then
-        exit;
-      x := -p.x;
-      y := -p.y;
-      z := -p.z;
-      Feph_method := 'plan404';
     end
     else
     begin
@@ -1428,7 +1388,6 @@ procedure TPlanet.Moon(t0: double; var alpha, delta, dist, dkm, diam, phase, ill
   illum  :  Illuminated percentage
 }
 var
-  p: TPlanetData;
   q: double;
   t, sm, mm, md: double;
   w: array[1..3] of double;
@@ -1452,25 +1411,6 @@ begin
     delta := arctan(w[3] / pp);
     dkm := dist * km_au;
     Feph_method := EphemerisName(de_type);
-  end
-  else if (Plan404<>nil) and (t0 > jdmin404) and (t0 < jdmax404) then
-  begin  // use plan404
-    t0 := t0 - (1.27 / 3600 / 24); // mean lighttime
-    p.JD := t0;
-    p.ipla := 11;
-    Plan404(addr(p));
-    dist := sqrt(p.x * p.x + p.y * p.y + p.z * p.z);
-    alpha := arctan2(p.y, p.x);
-    if (alpha < 0) then
-      alpha := alpha + pi2;
-    q := sqrt(p.x * p.x + p.y * p.y);
-    delta := arctan(p.z / q);
-    // revert aberration to move position to solar system barycenter as with jpl eph
-    mean_equatorial(alpha,delta,c,true,false,false);
-    // plan404 give equinox of the date for the moon.
-    precession(t0, jd2000, alpha, delta);
-    dkm := dist * km_au;
-    Feph_method := 'plan404';
   end
   else
   begin
