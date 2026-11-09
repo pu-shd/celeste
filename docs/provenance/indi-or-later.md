@@ -38,3 +38,30 @@ notices and the intended project-wide later-version option. That message is only
 a draft; nothing has been sent. Support/source requests stay in the pu-shd fork.
 Static tests and normal CI/VM gates must pass before task closure; manual testing
 and owner-only release stages remain unrun.
+
+
+## Notice integrity during later code integration
+
+The original full-file SHA256 inventory remains historical and unchanged. It
+must not prevent ordinary caller edits that preserve the license notice, such
+as replacing a component import. Each authorized unit now also pins the exact
+original brace-comment notice bytes. All three original program-wide/GUI
+supporting evidence files retain full-file hash checks. Missing, altered or
+duplicate notices, changed supporting evidence, changed authorization and any
+newly added path fail closed. This is enforcement of the existing owner O4
+interpretation, not a new interpretation or upstream confirmation.
+
+The ScanCode policy keeps every raw detection and checks the current full source
+hash against the scan. For the exact seven O4 paths only, a validated unchanged
+notice permits the recorded GPL portion to be read as GPL-2.0-or-later. The
+report includes raw and effective expressions, current source/notice hashes and
+O4 authorization for each resolved finding. Changed scanner expressions or
+unrelated files are not covered. Global compatible-license policy is unchanged;
+GPL-2.0-only remains rejected outside this exact evidenced election.
+
+In indibasedevice, the additional NTP-0 detection is preserved in the effective
+expression and remains unresolved under the existing global policy. Its exact
+existing exception is retained unchanged. Six GPL-only classifier findings are
+resolved and removed from the exception inventory; no exception is added or
+rehashed. The previous whole-file test failed on T6.2's two import edits despite
+unchanged notices; this correction has its own focused PR and negative tests.

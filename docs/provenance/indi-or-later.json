@@ -7,43 +7,64 @@
       "path": "skychart/component/indiclient/indiapi.pas",
       "sha256": "ce6dc1ccae8720f1b085470c406026a492153b3a24d08523cfe2c128900d5ce0",
       "choice": "GPL-2.0-or-later",
-      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained",
+      "notice_sha256": "4377b0061c9c46a79776df6d648718726a06c6bc86bb40b77a4a104ca324488d",
+      "scan_expression": "GPL-2.0-or-later AND GPL-1.0-or-later",
+      "effective_expression": "GPL-2.0-or-later"
     },
     {
       "path": "skychart/component/indiclient/indibaseclient.pas",
       "sha256": "2ef8345ef31633ded844519b914ef9c2d932fc364ed6036470ea2652c9a1f829",
       "choice": "GPL-2.0-or-later",
-      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained",
+      "notice_sha256": "4377b0061c9c46a79776df6d648718726a06c6bc86bb40b77a4a104ca324488d",
+      "scan_expression": "GPL-2.0-or-later AND GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later"
     },
     {
       "path": "skychart/component/indiclient/indibasedevice.pas",
       "sha256": "7963e97314b55750df1aee0ed462f3c90735b97489c3aa11f3df23877be132e1",
       "choice": "GPL-2.0-or-later",
-      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained",
+      "notice_sha256": "4377b0061c9c46a79776df6d648718726a06c6bc86bb40b77a4a104ca324488d",
+      "scan_expression": "GPL-2.0-or-later AND GPL-2.0-only AND NTP-0",
+      "effective_expression": "GPL-2.0-or-later AND NTP-0"
     },
     {
       "path": "skychart/component/indiclient/indiblobclient.pas",
       "sha256": "763eeaf7fd87768e9833ca55edde7993c251f80d41e1534cb230596545bdafbf",
       "choice": "GPL-2.0-or-later",
-      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained",
+      "notice_sha256": "4377b0061c9c46a79776df6d648718726a06c6bc86bb40b77a4a104ca324488d",
+      "scan_expression": "GPL-2.0-or-later AND GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later"
     },
     {
       "path": "skychart/component/indiclient/indicom.pas",
       "sha256": "374f974dcfdfab04d30850f188a5e8ad3abdfa63a6eb1a60c56fbe613b9ec268",
       "choice": "GPL-2.0-or-later",
-      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained",
+      "notice_sha256": "4377b0061c9c46a79776df6d648718726a06c6bc86bb40b77a4a104ca324488d",
+      "scan_expression": "GPL-2.0-or-later AND GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later"
     },
     {
       "path": "skychart/fu_config_system.pas",
       "sha256": "2ab7c50c431eae4317e67afa6581a1cf462ca22216c1f0396c3926dd3f1107aa",
       "choice": "GPL-2.0-or-later",
-      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained",
+      "notice_sha256": "33e2c63525c036acde29afe3b133f375f1495b46ee1ab7e9b580e4a8571cb68e",
+      "scan_expression": "GPL-2.0-or-later AND GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later"
     },
     {
       "path": "skychart/pu_config_system.pas",
       "sha256": "b1dff41b0e74ad3cc165ed95b506ecd1cfb2ef263061be39b731c3e5ad222514",
       "choice": "GPL-2.0-or-later",
-      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained",
+      "notice_sha256": "33e2c63525c036acde29afe3b133f375f1495b46ee1ab7e9b580e4a8571cb68e",
+      "scan_expression": "GPL-2.0-or-later AND GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later"
     },
     {
       "path": "skychart/gpl.txt",

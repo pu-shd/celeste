@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tools.compliance.interpretations import load_interpretations, notice_digest
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -24,7 +26,7 @@ def test_or_later_interpretation_is_explicitly_owner_authorized() -> None:
         assert name + ".pas" in memo
 
 
-def test_interpretation_inventory_covers_both_system_units_and_exact_source_hashes() -> None:
+def test_interpretation_inventory_preserves_notices_and_historical_source_hashes() -> None:
     data = json.loads((ROOT / "docs/provenance/indi-or-later.json").read_text())
     rows = {row["path"]: row for row in data["records"]}
     expected = {
@@ -32,5 +34,10 @@ def test_interpretation_inventory_covers_both_system_units_and_exact_source_hash
         for name in ("indiapi", "indibaseclient", "indibasedevice", "indiblobclient", "indicom")
     } | {"skychart/fu_config_system.pas", "skychart/pu_config_system.pas"}
     assert {name for name, row in rows.items() if "choice" in row} == expected
+    assert set(load_interpretations(ROOT)) == expected
     for name, row in rows.items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == row["sha256"]
+        if "choice" in row:
+            assert notice_digest((ROOT / name).read_bytes()) == row["notice_sha256"]
+            assert len(row["sha256"]) == 64  # Original full-file identity remains historical.
+        else:
+            assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == row["sha256"]
