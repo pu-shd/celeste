@@ -100,6 +100,7 @@ begin
   if Source<>'skychart/pu_main.lfm' then Main:=GetUI('skychart/pu_main.lfm');
   for I:=0 to High(Registry) do if Registry[I].Source=Source then begin
     if Registry[I].Instance=nil then begin
+      WriteLn('CATOASTRO_EDIT_UI_BEGIN ',Source); Flush(Output);
       Info:=UIInfo(Source);
       Require(FileSHA256(ProjectRoot+Source)=Info.Get('sha256',''),'unchanged original LFM hash: '+Source);
       if Registry[I].Kind.InheritsFrom(TForm) then begin
@@ -109,6 +110,7 @@ begin
         Require(InitResourceComponent(Form,TForm),'form resource streamed: '+Source);
       end else Registry[I].Instance:=TFrameClass(Registry[I].Kind).Create(Host);
       Quiesce(Registry[I].Instance);
+      WriteLn('CATOASTRO_EDIT_UI_READY ',Source); Flush(Output);
       Require(ComponentTotal(Registry[I].Instance)>=Info.Get('minimum_components',0),'complete component inventory: '+Source);
     end;
     exit(Registry[I].Instance);

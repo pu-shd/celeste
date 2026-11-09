@@ -73,7 +73,7 @@ report="$test_root/observed-$target.json"
 export CATOASTRO_EDIT_TEST_CONTEXT=isolated
 run_probe() {
   if [ "$widget" = gtk2 ]; then
-    xvfb-run -a "$binary_root/vectors" "$project_root/tests/edits/inputs.json" "$project_root/tests/edits/ui-manifest.json" "$project_root" "$1" "$2" "$3"
+    timeout --kill-after=10s 180s xvfb-run -a "$binary_root/vectors" "$project_root/tests/edits/inputs.json" "$project_root/tests/edits/ui-manifest.json" "$project_root" "$1" "$2" "$3"
   else
     "$binary_root/vectors" "$project_root/tests/edits/inputs.json" "$project_root/tests/edits/ui-manifest.json" "$project_root" "$1" "$2" "$3"
   fi

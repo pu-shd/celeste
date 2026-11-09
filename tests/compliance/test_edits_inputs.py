@@ -83,3 +83,11 @@ def test_original_observations_are_exported_after_repeat_validation() -> None:
     assert "CATOASTRO_EDITS_ORACLE_BEGIN" in script
     assert "CATOASTRO_EDITS_ORACLE_END" in script
     assert script.index("repeated-$target.json") < script.index("CATOASTRO_EDITS_ORACLE_BEGIN")
+
+
+def test_original_linux_probe_has_bounded_execution_and_visible_ui_progress() -> None:
+    script = (ROOT / "scripts/edit-vectors.sh").read_text()
+    assert "timeout --kill-after=10s 180s xvfb-run" in script
+    source = (ROOT / "tests/edits/vectors.pas").read_text()
+    assert "CATOASTRO_EDIT_UI_BEGIN " in source
+    assert "CATOASTRO_EDIT_UI_READY " in source

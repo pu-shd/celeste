@@ -142,4 +142,5 @@ jobs:
             build/html/ipro-observed.json
             build/vo-samp/report.json
             build/sort/**
+            build/edits/*.json
           if-no-files-found: error
