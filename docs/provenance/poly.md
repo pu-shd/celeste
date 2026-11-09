@@ -53,3 +53,20 @@ macos-original.json; Linux retains its unchanged before.txt. Each platform must
 match its own original transcript exactly at the original nine-place precision
 and pass the unchanged independent polynomial error bound. There is no runtime
 fixture override or fallback. Evidence: T8.4-poly-original-macos-driver.log.
+
+## ScanCode32.5 overlapping notice detections
+
+Actual CI42636187756 rejected both imports with the combined expression
+GPL-3.0-or-later AND (GPL-1.0-or-later AND GPL-3.0-or-later AND LGPL-3.0-or-later).
+The preserved original author notice explicitly grants GNU GPL version3 or any
+later version. It names neither a GNU Lesser grant nor a separate version1 grant.
+Primary full source bodies remain byte-exact to the pinned SCAMP commit.
+
+A narrowly scoped interpretation now recognizes only the two exact imported full
+file SHA256 values and this exact scanner expression, assigning the explicit
+GPL-3.0-or-later grant. The configured compatible-license policy must still allow
+that grant. A changed source body, original notice, metadata prefix, path, raw
+scanner expression or compatible-license policy is rejected. New regression
+tests failed before the fix. No compatible-license allowlist entry, unknown
+exception, scanner input, original source notice or byte was changed to silence
+the detection. O4 interpretation scope is unchanged and is not used here.

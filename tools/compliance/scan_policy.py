@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.compliance.interpretations import AUTHORIZED, load_interpretations, notice_digest
+from tools.compliance.poly_license import resolve as resolve_poly_license
 
 APPROVED = frozenset(
     {
@@ -200,6 +201,10 @@ def check(
         record = allowed.get(path)
         finding = {"path": path, "sha256": digest, "expression": expression}
         findings.append(finding)
+        poly_grant = resolve_poly_license(path, content, expression)
+        if poly_grant and compatible(poly_grant["effective_expression"], approved):
+            interpreted.append(poly_grant)
+            continue
         resolved = (interpretations or {}).get(path)
         if (
             resolved
