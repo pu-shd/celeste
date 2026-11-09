@@ -954,3 +954,36 @@ blocked label removed. Usage trace confirms polynomial fitting is used by WCS,
 GRAPPA is an optional catalog integration, and CheckLst is a Pascal Script adapter.
 Record vectors first, preserve gates and provenance; use isolated spec/review/
 implementation processes for any clean-room code. No owner response is awaited.
+
+### T8.4 authorized replacements: original evidence recorded
+
+The optional GRAPPAVar integration is retired in a focused source commit, after
+recording its original seven source paths/hashes and catalog semantics. Normal
+Gaia stars and explicit user data are preserved. WCS uses Bertin poly.c, so it
+was replaced with SCAMP d064c2fc's explicitly GPL3-or-later poly.c/poly.h, retaining
+all original notices and the exact public source bodies. All462 frozen original
+scalar observations (degrees1..9,144-point WCS grids) match in isolated ARM64
+GCC14.2.0 Docker; full VM/CI acceptance is still required.
+
+Separate CheckLst spec and independent review processes completed. Original
+adapter observations are now frozen before an implementation process starts:
+100 cases,64 compiler successes and36 rejections, repeated in two VM processes;
+all eight native property registrations, both methods and event bindings were
+also directly observed in both Cocoa handle states with byte-identical repeats.
+The pinned Pascal Script native-call bridge is unsupported on arm64, so script
+execute=false is explicitly retained as a limitation, never credited as success.
+Cocoa's original realized Header/ItemEnabled writes are ignored; recordings
+preserve actual native behavior. A second review covers this observation appendix.
+No replacement adapter has been written by the orchestrator.
+
+Source evidence: docs/provenance/{grappa-retirement,poly}.md,
+docs/specs/checklst{,-review}.md and tests/{poly,checklst}/.
+Local evidence: work/catoastro-execution/T8.4-poly-actual-import-comparison-fullheaders.log
+and T8.4-checklst-original-{driver,vm}-attempt6.log. Issue27 remains in progress,
+not permission-blocked. No existing gate or pending exception is relaxed.
+
+T10.3 full candidate c66 was rejected by the image-content gate on a blank
+Callisto scene. A boundary-checked VM reproduced it; all32 spherical textures
+pass the unchanged content gate from a fixed illuminated local-noon view.
+Packaging PR102 preserves the original three scenes and all37 required previews;
+404 local checks and exact-head CI42631957959 pass. Full c67 VM validation runs.
