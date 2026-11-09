@@ -150,3 +150,10 @@ all: https-check
 https-check: cdc$(EXEEXT)
 	CATOASTRO_FPC="$(FPC)" ../scripts/https-vectors.sh
 endif
+
+ifeq ($(OS_TARGET),darwin)
+.PHONY: gaia-density-check
+all: gaia-density-check
+gaia-density-check: cdc$(EXEEXT) library_all
+	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/gaia-density-vectors.sh
+endif

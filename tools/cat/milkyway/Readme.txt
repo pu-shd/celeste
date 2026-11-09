@@ -1,11 +1,19 @@
-The Milky Way
- 
-The outline 1 and shade 1 are based on the book 'Uranografia, Descrição do Céu', by R.R. de Freitas Mourão, a Brazilian astronomer. The equatorial coordinates were manually taken from his maps. Then, they were converted to galactic coordinates using Microsoft Excel and manually inserted onto a bitmap as black pixels over a white background. The bitmap dimensions were 450 by 3600 pixels, making each pixel correspond to 0.1 degree. The pixels were manually connected (and their connections smoothed) using Adobe Photoshop 3.0. That created the base for outline 1. Finally, the space between the two curves defining outline 1 was filled with black pixels, creating the base for shade 1.
+SPDX-License-Identifier: CC-BY-SA-3.0-IGO
+SPDX-FileCopyrightText: ESA/Gaia/DPAC
+SPDX-FileCopyrightText: 2026 catoastro contributors
 
-The outlines and shades 2 to 5 are based on a photomosaic of the Milky Way created by the German astrophotographer Axel Mellinger. The original picture, dowloaded from his website (http://canopus.physik.uni-potsdam.de/~axm/astrophot.html), was 300 by 2400 pixels in size. It was expanded to 450 by 3600, using Adobe Photoshop. Still in Adobe Photoshop, an 1 pixel  'minimum' filter was applied to eliminate individual star images. After some adjustmests in brightness and contrast and conversion to a grayscale bitmap, a 2 pixels 'gaussian blur' filter was used to create a 'cloudy' aspect. Then, a 'trace contour' filter was applied in four brightness levels, creating the bases for outlines 2 to 5. These were filled with black pixels, creating the bases for shades 2 to 5.
-
-Once the base bitmap files had been created, an application written in Microsoft Visual Basic 6.0 was used to scan the images, find black pixels, get their coordinates in pixels, convert them to galactic coordinates and then to equatorial coordinates which were sent to text files. These are the DAT files included in MWSMP6.ZIP. 
-
-The average distance between each point in the outlines is 0.1° or 6'. For the shades, it is 0.4º or 24'.
-
-José R. Vieira, Sao Paulo, Brazil, Feb/2000
+Gaia DR3 star-density Milky Way visualization
+Credit: ESA/Gaia/DPAC. Data from the European Space Agency mission Gaia,
+processed by the Gaia Data Processing and Analysis Consortium (DPAC).
+https://www.cosmos.esa.int/web/gaia/data-release-3
+Adaptation: catoastro order-6 equal-area count map, logarithmic dot shading
+and nested isodensity contours within 20 degrees of the Galactic plane.
+This visualizes observed source counts, not a photographic brightness map.
+Original all-sky aggregation: 49,152 cells, 1,811,709,771 sources; no magnitude cut.
+Count thresholds per cell: 10000,20000,40000,80000,160000.
+The 0.6 degree display dots slightly overlap; the contours trace cell edges.
+Output adaptations: Creative Commons Attribution-ShareAlike 3.0 IGO.
+https://creativecommons.org/licenses/by-sa/3.0/igo/
+Raw counts, exact query, input hashes and offline generator are included
+in corresponding source. See data/gaia-density-input.json and
+tools/data_pipeline/gaia_density.py. No PP3, Mellinger or Mourao data used.
