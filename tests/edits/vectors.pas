@@ -52,6 +52,7 @@ end;
 procedure TRecorder.ApplicationFailure(Sender: TObject; E: Exception);
 begin
   WriteLn(StdErr,'CATOASTRO_EDIT_ASYNC_FAILURE ',CurrentID,': ',E.ClassName,': ',E.Message);
+  WriteLn(StdErr,'CATOASTRO_EDIT_HEX_ADDRESS ',IntToHex(PtrUInt(@Hex),16));
   DumpExceptionBackTrace(StdErr);
   raise EProbeFailure.Create('asynchronous GUI callback failed: '+E.ClassName+': '+E.Message);
 end;

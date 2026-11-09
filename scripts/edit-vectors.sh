@@ -68,6 +68,7 @@ else
 fi
 flags+=(-Cr -Co -Ci -Sa -gl -Cs8388608)
 "$compiler" "${flags[@]}" tests/edits/vectors.pas
+"$compiler" "${flags[@]}" tests/edits/check_report.pas
 oracle="$project_root/tests/edits/original-$target.json"
 report="$test_root/observed-$target.json"
 export CATOASTRO_EDIT_TEST_CONTEXT=isolated
@@ -76,6 +77,15 @@ run_probe() {
     timeout --kill-after=10s 180s xvfb-run -a "$binary_root/vectors" "$project_root/tests/edits/inputs.json" "$project_root/tests/edits/ui-manifest.json" "$project_root" "$1" "$2" "$3"
   else
     "$binary_root/vectors" "$project_root/tests/edits/inputs.json" "$project_root/tests/edits/ui-manifest.json" "$project_root" "$1" "$2" "$3"
+  fi
+  if ! "$binary_root/check_report" "$project_root/tests/edits/inputs.json" "$1" "$2" "$3"; then
+    if [ -f "$binary_root/vectors.map" ]; then
+      echo "CATOASTRO_EDIT_MAP_BEGIN"
+      cat "$binary_root/vectors.map"
+      echo "CATOASTRO_EDIT_MAP_END"
+    fi
+    echo "FAILED: complete original/comparison report required" >&2
+    exit 1
   fi
 }
 run_probe "$report" "$oracle" "$mode"

@@ -109,3 +109,10 @@ def test_progress_flush_qualifies_standard_output_despite_json_result_name() -> 
     source = (ROOT / "tests/edits/vectors.pas").read_text()
     assert "Flush(Output)" not in source
     assert "Flush(System.Output)" in source
+
+
+def test_report_completeness_is_checked_outside_gui_process_exit_status() -> None:
+    script = (ROOT / "scripts/edit-vectors.sh").read_text()
+    assert "tests/edits/check_report.pas" in script
+    assert '"$binary_root/check_report"' in script
+    assert "CATOASTRO_EDIT_MAP_BEGIN" in script
