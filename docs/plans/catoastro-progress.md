@@ -44,7 +44,7 @@ Manual detail/DSS checks remain for the owner, as required.
 | [#21](https://github.com/pu-shd/cartes/issues/21) | T6.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#22](https://github.com/pu-shd/cartes/issues/22) | T7.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#23](https://github.com/pu-shd/cartes/issues/23) | T7.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
-| [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | In progress | O4 already accepts the interpretation. Source PR #14 records seven exact truncated notices and corrects the INDI GUI tag to its explicit GPL-3.0-or-later grant; owner memo and unsent upstream draft prepared. VM/CI acceptance pending. |
 | [#25](https://github.com/pu-shd/cartes/issues/25) | T8.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#26](https://github.com/pu-shd/cartes/issues/26) | T8.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -378,3 +378,9 @@ Initial W4 preparation (before T4.1 implementation): 520 live-recorded Horizons 
 - [Source PR #11](https://github.com/pu-shd/catoastro/pull/11), c29 source `f1424350`, c30 diagnostic source `048a4858`: builds stop at unchanged F4 catalog SHA and byte checks, two failures per repeat / four total, 2646 assertions / ten executions. Comparator nine and diagnostic nine checks pass; all other fixture manifests pass twice. First F4 output record remains unsorted B001 rather than A001. Logs: `/Users/bino/cartes-work/sign/4.3-5054-c29/arm64/logs/build.log` and `/Users/bino/cartes-work/sign/4.3-5054-c30/arm64/logs/build.log`. Automated native stage was not reached.
 - A fresh clean-room process is investigating scratch-name aliasing against the public pinned FPC runtime contract. No original sort source is available to that process. Full frozen manifests and assertions remain unchanged. Source local 125 tests and REUSE 2226 existing exceptions pass. CI 42536276671 was canceled by the subsequent diagnostic commit; replacement run 42536916694 is monitored.
 - T6.1's second independent review found one incorrect fw0 Tag in the proposed runtime vector matrix (11 pass, one fail). That correction and previously missing TMouseUpDown coverage are in a separate spec process. Original-control runtime capture and final review remain required; T6.2 has not started.
+
+### T8.1 owner-authorized interpretation and upstream draft
+
+- Owner O4 already accepts the documented same-author project-wide later-version interpretation. [Memo](../provenance/indi-or-later.md) and exact hash inventory distinguish seven truncated notices from the complete program-wide grant; GPL text alone is not treated as a grant. No upstream confirmation has been received and no legal review is claimed.
+- Source PR #14 corrects pu_indigui.pas metadata to the retained explicit GPL-3.0-or-later notice; its earlier packaging-added GPL-2.0-or-later tag was too broad. A failing regression preceded the correction. A separate exact-path/hash test caught the initial memo's missing pu_config_system.pas; both system units are now recorded. Original notice bodies and executable statements remain unchanged.
+- [Upstream message draft](catoastro-upstream-message.md) is prepared under O6 for owner review only. Nothing has been sent. Static/local source checks pass; fork CI and a later VM candidate remain required before closure.
