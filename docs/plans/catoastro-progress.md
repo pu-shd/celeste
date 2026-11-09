@@ -7,16 +7,21 @@ publication remain out of scope.
 
 ## Current work
 
-Phase 0 is complete. The fork contains the complete upstream history and the
-validated packaging patches; packaging tracks fork main. REUSE, complete
-ScanCode reporting and native AArch64 Linux compilation run in fork CI.
-The c9 VM build, automated native checks and c8/c9 manifest parity pass.
-The separate link-map remediation gate still detects the known Phase 1
-components; no license-clean or manual-tested release is claimed.
-Phase 1: W1 is complete (T1.1 memo and T1.2 native HTML replacement).
-The c13 VM/native checks pass, all IPro units are gone from the exported maps,
-and full source CI is green. T2.1 VO/SAMP baseline is complete. T2.2 XML parser replacement is complete: source PR #7 merged, c18 VM/native and full CI pass. T3.1 DSS CD-ROM removal is complete: source PR #8 merged, c24 VM/native and full CI pass. T4.1 primary CALCEPH/DE441 is complete: source PR #9 merged, c25 VM/native and full CI pass. T4.2 wide-span fitting follows; T5.1 is complete: original catgen vectors match on macOS and Linux; c28 VM/native and full source CI pass. T5.2 source PR #11 is in validation: c29/c30 fail the unchanged F4 full-manifest gate, with a temporary-name collision under investigation. T4.2 source PR #12 is in validation; c31 is preparing. T6.1 spec review/recording is in progress.
-Manual detail/DSS checks remain for the owner, as required.
+Phase 0 is complete. Phase 1 completed W1, W2, W3, T4.1, T4.2 and T5.1.
+Fork main `4f91f72e2135b514ec6ca2c6d183d9b2f976e177` contains the independently
+fitted ephemeris. c31 VM/native and full source CI pass; 2121 wide-span states
+pass with maximum 0.049583 arcsec, alongside the unchanged primary gate.
+T5.2 c32 VM/native and original full manifests pass after the scratch-name fix;
+its source branch is incorporating current main before final integration.
+T6.1 static review passes; original-control runtime recording and all-form
+instantiation remain pending. T7.1 c33 native SQLite tests pass; the first Linux driver bypassed the new
+Makefile all hook, so its direct invocation and license annotations are being fixed. T8.1 follows accepted O4;
+its memo and unsent upstream-message draft are on this branch.
+
+REUSE and ScanCode still report explicit unresolved findings for later tasks;
+the complete link-map gate still detects pending Phase 1 components. No final
+license-clean or manual-tested build is claimed. Owner manual tests and release
+stages remain unrun.
 
 ## Task status
 
@@ -36,15 +41,15 @@ Manual detail/DSS checks remain for the owner, as required.
 | [#13](https://github.com/pu-shd/cartes/issues/13) | T3.1 | Done | [Fork PR #8](https://github.com/pu-shd/catoastro/pull/8), [packaging PR #68](https://github.com/pu-shd/cartes/pull/68); old library/extraction/UI removed, real DSS plain/gzip FITS harness added. 75 source and 268 packaging local tests pass. c24 VM/native and full CI 42521400285 pass; source PR #8 merged. |
 | [#14](https://github.com/pu-shd/cartes/issues/14) | T3.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#15](https://github.com/pu-shd/cartes/issues/15) | T4.1 | Done | Source PR #9; packaging PRs #71/#72; c25 VM/native and full CI pass; 520 Horizons states / 8848 assertions, max 6.0773e-11 arcsec. |
-| [#16](https://github.com/pu-shd/cartes/issues/16) | T4.2 | In progress | Source PR #12; deterministic tooling packaging PR #74 merged, CI 42536365065 green. Fork generator reproduces pinned model hash; 153 source tests pass. c31 native validation pending. |
-| [#17](https://github.com/pu-shd/cartes/issues/17) | T4.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#16](https://github.com/pu-shd/cartes/issues/16) | T4.2 | Done | Source PR #12 merged; packaging PR #76 pins main. c31 VM/native and full CI 42538240204 pass; 2121 states / 40111 checks, max 0.049583 arcsec. Primary gate unchanged. |
+| [#17](https://github.com/pu-shd/cartes/issues/17) | T4.3 | Done | Source PR #16 merged as `9af8401e59fbd2ec89fb2d78849221e23aa1de14`; CI 42546397649 green. c37 VM/build/native pass; no plan404 in app or 13 maps. Packaging PR #79 adds explicit exclusion regressions. |
 | [#18](https://github.com/pu-shd/cartes/issues/18) | T5.1 | Done | Source PR #10; packaging PR #73; c28 VM/native and final full CI pass. Five actual catgen fixtures twice/platform; 2646 checks; full byte/hash manifests match. |
-| [#19](https://github.com/pu-shd/cartes/issues/19) | T5.2 | In progress | Source PR #11. c29/c30 F4 exact bytes/SHA fail, other fixtures pass. Distinct scratch-path fix and regression are in a fresh isolated implementation process; no oracle relaxed. |
+| [#19](https://github.com/pu-shd/cartes/issues/19) | T5.2 | Done | Source PR #11 merged; combined CI 42540791462 and main CI 42544997315 green. Exact main c34 fetch/build/native pass; frozen 2646 checks and all sort regressions unchanged. Packaging PR #78. |
 | [#20](https://github.com/pu-shd/cartes/issues/20) | T6.1 | In progress | Separate spec and review processes; 147 Float/Long resource controls inventoried. Review found one incorrect test tag; correction and missing MouseUpDown coverage in progress. No runtime acceptance yet. |
 | [#21](https://github.com/pu-shd/cartes/issues/21) | T6.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#22](https://github.com/pu-shd/cartes/issues/22) | T7.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#22](https://github.com/pu-shd/cartes/issues/22) | T7.1 | In progress | Source PR #13; MAL section 9a election and SQLite-only package. c33 native application suite passes 32 checks. First Linux compiler job bypassed the new all hook; explicit invocation is being added. Scan rejected new ambiguous labels; clarification in progress. |
 | [#23](https://github.com/pu-shd/cartes/issues/23) | T7.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
-| [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | In progress | O4 already accepts the interpretation. Source PR #14 records seven exact truncated notices and corrects the INDI GUI tag to its explicit GPL-3.0-or-later grant; owner memo and unsent upstream draft prepared. VM/CI acceptance pending. |
 | [#25](https://github.com/pu-shd/cartes/issues/25) | T8.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#26](https://github.com/pu-shd/cartes/issues/26) | T8.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -378,3 +383,39 @@ Initial W4 preparation (before T4.1 implementation): 520 live-recorded Horizons 
 - [Source PR #11](https://github.com/pu-shd/catoastro/pull/11), c29 source `f1424350`, c30 diagnostic source `048a4858`: builds stop at unchanged F4 catalog SHA and byte checks, two failures per repeat / four total, 2646 assertions / ten executions. Comparator nine and diagnostic nine checks pass; all other fixture manifests pass twice. First F4 output record remains unsorted B001 rather than A001. Logs: `/Users/bino/cartes-work/sign/4.3-5054-c29/arm64/logs/build.log` and `/Users/bino/cartes-work/sign/4.3-5054-c30/arm64/logs/build.log`. Automated native stage was not reached.
 - A fresh clean-room process is investigating scratch-name aliasing against the public pinned FPC runtime contract. No original sort source is available to that process. Full frozen manifests and assertions remain unchanged. Source local 125 tests and REUSE 2226 existing exceptions pass. CI 42536276671 was canceled by the subsequent diagnostic commit; replacement run 42536916694 is monitored.
 - T6.1's second independent review found one incorrect fw0 Tag in the proposed runtime vector matrix (11 pass, one fail). That correction and previously missing TMouseUpDown coverage are in a separate spec process. Original-control runtime capture and final review remain required; T6.2 has not started.
+
+### T8.1 owner-authorized interpretation and upstream draft
+
+- Owner O4 already accepts the documented same-author project-wide later-version interpretation. [Memo](../provenance/indi-or-later.md) and exact hash inventory distinguish seven truncated notices from the complete program-wide grant; GPL text alone is not treated as a grant. No upstream confirmation has been received and no legal review is claimed.
+- Source PR #14 corrects pu_indigui.pas metadata to the retained explicit GPL-3.0-or-later notice; its earlier packaging-added GPL-2.0-or-later tag was too broad. A failing regression preceded the correction. A separate exact-path/hash test caught the initial memo's missing pu_config_system.pas; both system units are now recorded. Original notice bodies and executable statements remain unchanged.
+- [Upstream message draft](catoastro-upstream-message.md) is prepared under O6 for owner review only. Nothing has been sent. Static/local source checks pass; fork CI and a later VM candidate remain required before closure.
+
+### W4 / T4.2 accepted fitted ephemeris fallback
+
+- [Source PR #12](https://github.com/pu-shd/catoastro/pull/12) merged to main `4f91f72e2135b514ec6ca2c6d183d9b2f976e177`, identical tree to checked source `ef8a7931`. Native c31 source `ad6214d6` differs from that tree only in two generated dependency-lock command-comment lines (`--output-file` vs `-o`); all dependency hashes, scientific data and compiled application/test code are identical. This distinction is recorded, not claimed byte-identical Git trees. [Packaging PR #76](https://github.com/pu-shd/cartes/pull/76) uses immutable merged main and its live main ref.
+- Own pinned generator reproduces the 71542548-byte model, SHA-256 `b661ff5cedd47e2a3b88d5efcc355f58226d9b6eaa24da2bc8a02f5a64fcb042`, from both full parents and cropped inputs. Linux Docker generation requires that same output hash. No plan404 implementation was consulted.
+- c31 native fitted reader: 2121 independent Horizons states /40111 assertions, maximum 0.0495821067061753 arcsec. Actual legacy API, chart backend selection and ancient-date reselection pass. Existing primary reader: 520 states /8848 assertions, max 6.07729508992174e-11 arcsec; 0.1 arcsec requirement unchanged. Tray loads the common provider.
+- Repository fetch/build and automated native candidate checks pass; installed model hash equals the pin. Seven VM boundary checks pass and the disposable build clone is cleaned. Log `/Users/bino/cartes-work/sign/4.3-5054-c31/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c31/arm64/reports/native-candidate.json`. Manual checks remain unrun.
+- [Full source CI 42538240204](https://github.com/pu-shd/catoastro/actions/runs/42538240204) passes all four jobs. Three ELF64/AArch64 applications and both ephemeris harnesses pass on Linux. Source 153 tests /zero skips; REUSE 2231 existing exceptions. ScanCode 1085 files /192 existing unapproved findings /zero errors. Retrieved complete artifacts are under ignored `work/catoastro-execution/T4.2-{linux,scan,compliance}-final`.
+- Packaging local 349 tests /zero skips, including first-failing missing-model regression. Native installation now requires the fitted model as well as both primary kernels. No exception was added or rehashed and no gate was relaxed. c31 maps: 13 arm64 maps /zero parse errors; the full gate still detects pending sort/edit/MySQL/SOFA and libplan404. T4.3 removes plan404 separately.
+
+### T5.2 c32 resolution and remaining integration
+
+- c29/c30 failures were genuine scratch-name aliasing in the independent implementation: two name-only requests could return the same unreserved path. A fresh clean-room follow-up added collision/multi-pass/cleanup regressions, then used an owned reserved directory and distinct files. Original frozen expectations remain unchanged.
+- c32 source `18587e00`: all F1–F5 manifests match twice, 2646 assertions /zero failures /ten actual catgen executions; comparator 9, diagnostics 9, native external-merge 10 checks pass. Fetch/build and native automated candidate checks pass. Log `/Users/bino/cartes-work/sign/4.3-5054-c32/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c32/arm64/reports/native-candidate.json`.
+- [Full CI 42537733356](https://github.com/pu-shd/catoastro/actions/runs/42537733356) passes. Retrieved Linux raw report matches every frozen full file inventory/hash exactly, 2646 checks /ten runs; all eight isolated sorter tests and ten external-merge checks pass. All three apps ELF64/AArch64. Old sorter identifiers are absent from every c32 exported map; other pending global findings remain.
+- Source PR #11 merged as `d5adf77a9794c99488a12a472dd60ae3b219c9a0` after combined CI 42540791462 passed; main CI 42544997315 also passed. Combined c34 fetch/build/native automated tests pass from that exact main commit. Packaging PR #78 records the immutable pin.
+
+### Combined c34 validation and active work
+
+- T5.2 source PR #11 merged; c34 is built from exact fork main `d5adf77a9794c99488a12a472dd60ae3b219c9a0`. Full frozen sorter/catgen gates and both ephemeris suites pass together. Native automated report: `/Users/bino/cartes-work/sign/4.3-5054-c34/arm64/reports/native-candidate.json`; build log beside it under `logs/build.log`. Manual checks remain unrun.
+- c34 link-map gate: all exported maps arm64, zero parse errors; no old sorter units. The global gate still fails remaining edit/MySQL/SOFA units and plan404 library; it is not treated as release approval. T4.3 source PR #16 removes plan404, with first-red removal regression and 155 local tests; packaging adds five first-red native exclusion tests (354 total local checks).
+- T6.1 source PR #15 now includes the reviewed static API and an original-control harness covering 1695 deterministic cases, 187 direct controls and all 70 application UI roots. No frozen runtime oracle exists yet; T6.2 has not started. Original units remain unchanged. c35 is recording in the isolated VM. Earlier CI 42543588241 was superseded/canceled after integration with merged sorter main; run 42546530558 is monitored.
+- T7.1 source PR #13 is integrated with current main and passes 158 local tests. c33 native SQLite harness passed 32 checks. Linux compilation previously bypassed the new harness: an explicit hook and first-red regression now require it. Eight broad detector findings caused by newly added abbreviated licensing-election comments are clarified without changing original grant bodies or license policy; CI 42546270933 is pending.
+- T9.2 records the SynEdit GPL alternative from the pinned Lazarus source, retaining all original choices and notices; its first-red regression and 154 local checks pass. CI and VM validation remain pending.
+
+### T4.3 plan404 removal validated
+
+- Source PR #16 removes the complete unlicensed library, ABI declarations, loader and four legacy fallback branches. Existing primary and fitted ephemeris suites remain mandatory and pass. Fork CI 42546397649 passes all four jobs; local source155 tests /zero skips, REUSE2187 existing exceptions;39 deleted-file REUSE and20 ScanCode exceptions removed without additions or rehashing.
+- Candidate `4.3-5054-c37` fetch/build/native automated tests pass. Log `/Users/bino/cartes-work/sign/4.3-5054-c37/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c37/arm64/reports/native-candidate.json`. No plan404 artifact exists anywhere in the app inventory; all13 exported arm64 maps parse with zero errors and no forbidden dynamic libraries. Global map gate still fails pending edit/MySQL/SOFA units.
+- Packaging PR #79 changes the obsolete required-plan404 rule to an explicit rejection, with five first-failing nested library/directory regressions. Packaging354 tests pass /zero skips. Final pin uses the merged main tree, checked identical to the c37 source tree.
