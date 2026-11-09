@@ -2,8 +2,9 @@
 
 Updated 2026-11-09. Target: ready for manual testing. Packaging integration
 branch: `catoastro` (from `plan/catoastro`); source: `pu-shd/catoastro`.
-The future product name is NavCeleste. All W12 work except completed T12.6 is
-explicitly deferred until after this handoff, including T12.8 repository renames.
+The current owner-authorized target product is **NavCeleste**; O2 is cleared.
+W12 and T10.8 are active in this run, after the required #92 full build gate.
+The older sections below preserve the prior run and its c74 handoff.
 
 ## Current work
 
@@ -76,22 +77,25 @@ The sections below retain the first run's historical evidence; its handoff is
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | Done | Source PR30/packaging PR104; c68 VM/native, 37 renders, 1127 installed datasets and complete preferred font/pipeline sources pass. Credits complete; 186 underlying rights rows remain explicit. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
 | [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
-| [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
-| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
-| [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
-| [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
-| [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
+| [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
+| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Draft only; owner review remains required. |
+| [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
+| [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
+| [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
 | [#44](https://github.com/pu-shd/cartes/issues/44) | T12.6 | Done | Source PR36 and packaging PR109; c70 VM/native, pinned 3460-file modification inventory, dated notices and CHANGES.md pass. Later startup changes retain dated metadata. |
-| [#45](https://github.com/pu-shd/cartes/issues/45) | T12.7 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
+| [#45](https://github.com/pu-shd/cartes/issues/45) | T12.7 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Draft only; owner review remains required. |
 | [#46](https://github.com/pu-shd/cartes/issues/46) | T13.1 | Done | Root107/113; c74 exact legal/credit and mounted unsigned-DMG proof:61 license files, full NOTICES/CHANGES and34 exact texture credits. |
 | [#47](https://github.com/pu-shd/cartes/issues/47) | T13.2 | Implementation done; owner publication pending | Packaging PR108 merged; SPDX2.3 official schema/semantic CI validation and c71 full-file hash proof pass. Attaching the SBOM to a release is excluded by the owner, so #47 remains open. |
 | [#48](https://github.com/pu-shd/cartes/issues/48) | T13.3 | Done | Root110; c74 actual source archive passes9 full components/8 required groups/54 required files, including the exact startup unit. See handoff for SHA256. |
 | [#49](https://github.com/pu-shd/cartes/issues/49) | T13.4 | Blocked | Primary ESA catalogue terms and XHIP recipe traced in docs/provenance/catalog-license-review.{md,json}; app/base review stays open. Source grants corrected by Source PR37/38; no gate weakened. |
 | [#50](https://github.com/pu-shd/cartes/issues/50) | T14.1 | Partial execution authorized | Only preparation/build/automated candidate work; all owner release stages excluded. |
 | [#105](https://github.com/pu-shd/cartes/issues/105) | T10.3 follow-up | Done | Source34 verbatim policy/product evidence and Root107 credit regressions; c74 installed/mounted legal gate passes all34 required credits. |
-| [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | Deferred by owner | Future NavCeleste repository/identifier rename; W12 remains deferred after this handoff. O9 remains owner-only. |
+| [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | Queued after #92 | O9 authorizes fork-only rename; cartes keeps its name. Branch/milestone rename last; preserve historical notices/evidence. |
 | [#114](https://github.com/pu-shd/cartes/issues/114) | Existing-profile startup | Instrumented; owner manual retest pending | Source39/Root115/116; c74 required clean-VM upstream-profile and trace-revision probe passes. Original owner exit has not been reproduced or proven fixed. |
-| [#117](https://github.com/pu-shd/cartes/issues/117) | T10.8 | Deferred until after handoff by owner | Free Gaia default/compatible bright supplement plus optional user-accepted original-source Hipparcos download. No implementation started. |
+| [#117](https://github.com/pu-shd/cartes/issues/117) | T10.8 | Active research; implementation queued | Owner option1: measure Gaia gaps; fill only missing stars, prefer documented US-government public-domain facts, otherwise attributed BSC5 factual rows. No shipped Hipparcos/Tycho-derived data. |
+
+| [#92](https://github.com/pu-shd/cartes/issues/92) | Upstream4.3-5056 | VM gate in progress | Fork PR40/packaging PR121 merged; all CI green. c1 rejected by HTTPS500; unchanged native probe passes twice; full c2 retry running. |
+| [#120](https://github.com/pu-shd/cartes/issues/120) | W15 | Queued after this run | Owner explicitly defers ongoing upstream tracking/process work until after the rebrand run. |
 
 ## T0.2 manifest rule
 
@@ -1378,3 +1382,37 @@ vectors pass after recording13 expected baseline failures. Source293 local
 checks pass; no clean-room/frozen/rights exception changes occurred.
 Packaging now pins4.3-5056 and the actual merged fork commit. The next build is
 4.3-5056-c1 provisional. No rebrand starts before its complete VM/native pass.
+
+
+### #92 full-build retry; branding boundary preserved
+
+Source PR40 merged as307eb96dd4224264472e0098bdce9d66f0500dfc; post-main CI
+42704390034 passed. Root PR121 merged as a8e6dbbd2958be5e89616ba390209d604acc042c
+following CI42704790715. Root448 and source293 local checks passed with zero skips.
+
+The normal4.3-5056-c1 VM build failed the unchanged pinned HTTPS gate after three
+HTTP500 responses. The exact original probe then passed twice in a fresh VM,
+9checks/0failures each, and independent curl returned200. No URL, expected hash,
+retry bound or gate changed. Evidence: `work/catoastro-execution/92-https-preflight-{1,2}.log`
+and `92-https-preflight-results.json`; failed normal log:
+`/Users/bino/cartes-work/sign/4.3-5056-c1/arm64/logs/build.log`.
+The full normal fetch/build/automated-native retry is4.3-5056-c2 and remains in
+progress. No rebrand edits are permitted before it passes.
+
+The read-only prebrand inventory contains all3460 files in upstream/4.3-5056,
+with both upstream and accepted prebrand fork blob identities/modes:472 already
+modified files and239 previously retired files. This distinguishes the coming
+branding footprint from earlier remediation and detects unexpected resurrection.
+Inventory SHA256:0f7610075819f0615c960ca9163a1ff95dc3032f47f04acfc5481f57d346110b.
+The forthcoming gate must report every changed upstream file and require an
+explicit allowlist. T12.6 notices and CHANGES.md remain frozen during rebranding;
+the canonical branding unit owns product identity, and translation overlays keep
+upstream PO bytes intact. New upstream merges must preserve this approach.
+
+T10.8 read-only research retrieved62723 Gaia DR3 rows with G<=8 from ESA and8404
+BSC5P rows with V<=6.5 from NASA HEASARC. Preliminary epoch2000 spatial comparison
+flags73 candidates beyond30arcsec (72 beyond60arcsec). These are candidates for
+further unrestricted Gaia cone and multiple-star checks, not an approved/shipped
+supplement. Hosting at NASA does not make the Yale BSC5 compilation government
+public-domain work. Only confirmed missing-star factual rows may be selected.
+No catalog implementation or new shipped data has been committed.
