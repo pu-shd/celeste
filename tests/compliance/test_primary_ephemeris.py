@@ -46,9 +46,15 @@ def test_independently_recorded_horizons_corpus_is_complete() -> None:
 def test_only_new_ephemeris_install_paths_are_added() -> None:
     before = json.loads((ROOT / "tests/ephemeris/install-paths-before.json").read_text())
     after = (ROOT / "tools/data.lst").read_text().splitlines()
-    assert after == before + [f"data/jpleph/default-de441-{number}.bsp" for number in (1, 2)] + [
-        "data/jpleph/catoastro-planfit.bin"
-    ]
+    # T10.6 explicitly retires these frozen, undocumented sample datasets.
+    retired = {
+        row["installed_path"]
+        for row in json.loads((ROOT / "tests/data/retired-variable-data.json").read_text())["files"]
+        if row["installed_path"]
+    }
+    assert after == [p for p in before if p not in retired] + [
+        f"data/jpleph/default-de441-{number}.bsp" for number in (1, 2)
+    ] + ["data/jpleph/catoastro-planfit.bin"]
     assert len(after) == len(set(after))
 
 
