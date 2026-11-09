@@ -39,6 +39,7 @@ def dist_names(version: str, arch: str) -> dict[str, str]:
         "dmg": f"{base}-macos-{arch}.dmg",
         "source": f"{base}-source.tar.gz",
         "notices": f"{base}-LICENSE-NOTICES.txt",
+        "sbom": f"{base}-macos-{arch}-sbom.spdx.json",
         "sums": f"{base}-macos-{arch}-SHA256SUMS.txt",
     }
 

@@ -17,11 +17,13 @@ from cartes import (
     gitcheck,
     inventory,
     legalassets,
+    linkmap,
     locks,
     nativetest,
     notarize,
     package,
     publish,
+    sbom,
     sign,
     vm,
 )
@@ -341,7 +343,32 @@ def _finish_build(
     entries = inventory.scan(cand)
     manifest = work / "candidate-manifest.json"
     inventory.write_manifest(cand, entries, manifest, {"kind": "candidate"})
+    map_summary = linkmap.check(staged.parent / "linkmaps", cand)
+    if map_summary["result"] != "pass":
+        raise IntegrityError("candidate link-map gate failed: " + str(map_summary["errors"]))
+    map_report = work / "reports" / "linkmaps.json"
+    atomic_write_json(map_report, map_summary)
+    source = work / "prepared" / "sources" / "skychart"
+    document = sbom.generate(
+        cand,
+        upstream.raw,
+        load_json(ctx.repo_root / "toolchain.lock.json"),
+        load_json(source / "data/PROVENANCE.json"),
+        map_summary,
+        source / "LICENSES",
+        version=ctx.version,
+        created=now(),
+    )
+    sbom.validate(document, ctx.repo_root)
+    sbom_path = work / "prepared" / f"cartes-du-ciel-{ctx.version}-macos-{ctx.arch}-sbom.spdx.json"
+    atomic_write_json(sbom_path, document)
+
     data = {
+        "sbom": {
+            "result": "pass",
+            "files": len(document["files"]),
+            "packages": len(document["packages"]),
+        },
         "legal_assets": legal_summary,
         "toolchain": tc.as_dict(),
         "lazarus_commit": tc_lock.lazarus_commit,
@@ -359,6 +386,8 @@ def _finish_build(
             "manifest": manifest,
             "build_log": log,
             "legal_assets_report": legal_report,
+            "sbom": sbom_path,
+            "link_map_report": map_report,
             **(extra_outputs or {}),
         },
         data,
@@ -620,7 +649,7 @@ def verify_stage(
     if report is None and ctx.env.get("CARTES_BUILD_BACKEND") != "vm":
         raise ConfigError("verify requires --report unless CARTES_BUILD_BACKEND=vm")
     scfg = config.sign(ctx.env)
-    locks.load_upstream(ctx.repo_root)
+    upstream = locks.load_upstream(ctx.repo_root)
     names = package.dist_names(ctx.version, ctx.arch)
     with ctx.store().open() as st:
         st.begin("verified")
@@ -670,8 +699,28 @@ def verify_stage(
             dist,
         )
         notices, source = legal_outputs["notices"], legal_outputs["source"]
+        stapled = Path(st.data("notarized")["stapled_dir"])
+        _check_tree(st.output("notarized", "stapled_manifest"), stapled)
+        source_tree = ctx.work() / "prepared" / "sources" / "skychart"
+        final_sbom = sbom.generate(
+            stapled,
+            upstream.raw,
+            load_json(ctx.repo_root / "toolchain.lock.json"),
+            load_json(source_tree / "data/PROVENANCE.json"),
+            load_json(st.output("built", "link_map_report")),
+            source_tree / "LICENSES",
+            version=ctx.version,
+            created=now(),
+            kind="final",
+        )
+        sbom.validate(final_sbom, ctx.repo_root)
+        sbom_file = dist / names["sbom"]
+        atomic_write_json(sbom_file, final_sbom)
         dmg_copy = package.copy_into(dmg, dist)
-        sums = package.checksums([dmg_copy, *legal_outputs.values()], dist / names["sums"])
+        sums = package.checksums(
+            [dmg_copy, sbom_file, *legal_outputs.values()], dist / names["sums"]
+        )
+
         kept = ctx.work() / "reports" / "native-final.json"
         if report.resolve() != kept.resolve():
             package.copy_into(report, kept.parent).replace(kept)
@@ -680,6 +729,7 @@ def verify_stage(
             "source": source,
             "notices": notices,
             "legal_archive": legal_outputs["legal_archive"],
+            "sbom": sbom_file,
             "sums": sums,
             "native_final_report": kept,
         }
@@ -731,7 +781,7 @@ def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
         _require_license_clearance(ctx.repo_root)
         assets = [
             publish.Asset(st.output("verified", k), st.stage("verified")["outputs"][k]["sha256"])
-            for k in ("dmg", "source", "notices", "sums")
+            for k in ("dmg", "source", "notices", "legal_archive", "sbom", "sums")
         ]
         notes = ctx.work() / "release-notes.md"
         notes.write_text(release_notes(ctx.version, prepared))

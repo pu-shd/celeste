@@ -40,6 +40,8 @@ def fixture(tmp_path: Path) -> Path:
     )
     notices = sky / "NOTICES.txt"
     notices.write_text("\n".join(legalassets.REQUIRED_CREDITS) + "\n")
+    (sky / "data/PROVENANCE.json").write_text(json.dumps({"schema_version": 1, "files": []}))
+    (sky / "LICENSES/LicenseRef-NAIF-Kernels.txt").write_text("Full original NAIF fixture terms.")
     return sources
 
 
