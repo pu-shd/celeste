@@ -64,6 +64,8 @@ def test_spdx_records_lock_data_and_link_evidence_without_approving_unknowns(
     }
     lock = json.loads((repo_root / "upstream.lock.json").read_text())
     toolchain = json.loads((repo_root / "toolchain.lock.json").read_text())
+    source = next(s for s in lock["sources"] if s["name"] == "skychart")
+    source["url"] = "https://github.com/pu-shd/namespace-fixture.git"
     document = sbom.generate(
         candidate,
         lock,
@@ -75,6 +77,9 @@ def test_spdx_records_lock_data_and_link_evidence_without_approving_unknowns(
         created="2026-11-09T00:00:00Z",
     )
     sbom.validate(document, repo_root)
+    assert document["documentNamespace"].startswith(
+        "https://github.com/pu-shd/namespace-fixture/sbom/4.3-5054-c1/"
+    )
     files = {row["fileName"]: row for row in document["files"]}
     assert files["./data/pending.txt"]["licenseConcluded"] == "NOASSERTION"
     assert files["./data/approved.txt"]["licenseConcluded"] == "LicenseRef-Test-Grant"
