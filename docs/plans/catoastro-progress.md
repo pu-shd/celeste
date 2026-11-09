@@ -7,20 +7,22 @@ publication remain out of scope.
 
 ## Current work
 
-Phase 0 is complete. Phase 1 has completed W1–W5, T7.1, T8.1,
-T8.3, T9.1 and T9.2. The accepted source is pinned in
-[upstream.lock.json](../../upstream.lock.json). Combined candidate c46 passes
-VM/build/native automation, including 110 vector checks and 13 actual About
-credit checks. Packaging PRs through #84 are merged; this update pins source
-PR #19's accepted main tree.
+Phase 0 is complete. Phase 1 has completed W1–W7, T8.1, T8.3, T9.1
+and T9.2. The accepted source is pinned in
+[upstream.lock.json](../../upstream.lock.json). Candidate c52 passes the VM build,
+all1695 frozen numeric-control cases and automated native tests. Its complete
+configured link-map gate passes:18arm64maps,zero parse errors,zero forbidden
+units/libraries. Prebuilt native dependency replacement remains W11 work.
 
-T6.1 is complete: both platform oracles are frozen, independently reviewed and
-compared in normal builds. c48 VM/build/native and full fork CI42558117202 pass,
-1695 cases/38295 checks/zero failures on each platform. T6.2 implementation is
-next. T8.4 has a merged partial origin/notice PR #20; data and toolchain work remain.
+T6.2 is complete: its independent implementation session used the approved
+specification after physical removal of the encumbered directory, signed its
+attestation, and preserved every frozen input/oracle/LFM byte. Both platforms
+pass38296 checks/zero failures. T8.4 has an accepted partial origin/notice
+correction; broader provenance, data, toolchain and Phases2–3 work remain.
 
 REUSE and ScanCode still report explicit unresolved findings for later tasks;
-the complete link-map gate still detects pending Phase 1 components. No final
+the complete configured link-map gate now passes, but license/data/native-source
+work remains. No final
 license-clean or manual-tested build is claimed. Owner manual tests and release
 stages remain unrun.
 
@@ -47,7 +49,7 @@ stages remain unrun.
 | [#18](https://github.com/pu-shd/cartes/issues/18) | T5.1 | Done | Source PR #10; packaging PR #73; c28 VM/native and final full CI pass. Five actual catgen fixtures twice/platform; 2646 checks; full byte/hash manifests match. |
 | [#19](https://github.com/pu-shd/cartes/issues/19) | T5.2 | Done | Source PR #11 merged; combined CI 42540791462 and main CI 42544997315 green. Exact main c34 fetch/build/native pass; frozen 2646 checks and all sort regressions unchanged. Packaging PR #78. |
 | [#20](https://github.com/pu-shd/cartes/issues/20) | T6.1 | Done | Source PR #15; frozen1695-case original oracles on macOS/Linux, independent runtime review16PASS/0FAIL/0PENDING; c48 VM/native and full CI42558117202 pass mandatory frozen comparisons38295 checks/platform. |
-| [#21](https://github.com/pu-shd/cartes/issues/21) | T6.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#21](https://github.com/pu-shd/cartes/issues/21) | T6.2 | Done | Source PR #22/full CI42561495719; independent attestation, old directory gone, all1695 frozen cases/70 UI roots pass on macOS/Linux. c52 VM/native and18-map gate pass;193 source/355 packaging local checks, zero skips. |
 | [#22](https://github.com/pu-shd/cartes/issues/22) | T7.1 | Done | Source PR #13 merged as `ea1ecbe4006a287c515b86e4282753cd1d001913` after CI42547859424 passed; c38 VM/native and32 real SQLite checks pass,14 maps contain no MySQL units. Packaging PR #80. |
 | [#23](https://github.com/pu-shd/cartes/issues/23) | T7.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | Done | Owner O4 accepts the recorded interpretation; source PR #14 merged after CI42547921689 passed. c39 focused VM/native pass. Memo and unsent upstream draft on catoastro; final main also includes separately validated SQLite changes. |
@@ -482,3 +484,17 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
 
 - A fresh worktree based on accepted T6.1 main had the entire encumbered directory physically deleted and committed (`c8f30001e09b379d9c2aaff7d42ac81d2fea2753`) before a third independent codex exec process began. Its own venv is separate; the prompt supplied issue #21, approved spec paths/public references, strict isolation and a required signed attestation. The implementation process reports initial code and integration edits, never read the encumbered implementation, and leaves a signed provenance attestation.
 - Its local suite passes182 tests but correctly fails the preexisting T8.1 whole-file hash test after the two required caller import changes. A separate ws/T8.1-notice-integrity workstream preserves historical file identities and enforces exact original notice/supporting-grant hashes, with negative mutation tests. No original control/vector is restored or changed; T6.2 compilation, frozen runtime comparisons and full acceptance are still pending.
+
+### Notice-integrity gate corrected in its own PR
+
+- Source PR #21 merged main `a5b37ed21490c06e6657533c97c13e76a99fd6b9`, tree-identical to c50 source `2f66f661cb86f24fc90cfaeebd364a1960bf2c5a`; full CI42561195002 passes. c50 normal fetch/build/native passes, including all original frozen numeric comparisons. Separate packaging c50 pin branch is superseded by the combined accepted source pin in this PR; no additional root gate change was required.
+- Historical complete file hashes are retained. The corrected gate checks exact original notice hashes for all seven O4 units, full hashes for all three supporting evidence files, exact authorized paths/owner/scanner expressions, and current source hashes at the scan boundary. Negative tests reject changed/duplicate notices, grant/owner/path/expression changes, unrelated files and post-load notice changes. Global GPL-2.0-only compatibility remains false.
+- Six GNU-only detector findings are explicitly resolved with raw/effective expressions, source/notice hashes and O4 authorization in ScanCode evidence. NTP-0 in indibasedevice is preserved and remains unresolved; its existing exception is unchanged. No exception addition or rehash. Retrieved CI summary:1046files/160rawfindings/6evidencedinterpretations/154remainingexceptions/zeroerrors. Source190 local checks/zero skips. This applies the existing accepted interpretation; no upstream confirmation or new legal review is claimed.
+
+### T6.2 clean-room numeric edits accepted
+
+- Source PR #22 merged main `696b8929aba564b05a6a523e0da099b445ba0efe`, tree-identical to c52 source `4247d0ea89e98eaca4fe8846f693d09b12e1b59e`. Full CI42561495719 passes all four jobs. Downloaded Linux artifact explicitly passes all1695 frozen cases/38296checks/zero failures, original_recording=false; every case object equals the unchanged original oracle. All three Linux applications are ELF64/AArch64; their replacement-only map checks pass.
+- Original directory was physically deleted and committed before the independent implementation process. New catoedits/cdcEdits units preserve public classes/properties, every LFM byte, input manifest and both exact original-oracle hashes. The implementer signs docs/provenance/enhedits.md and attests the spec/public-reference boundary. The orchestrator made no numeric-control implementation edits. No old unit alias or implementation is retained.
+- c51 compiled the application and probe but failed before comparisons because the VM lacked the project Python environment needed by the new map helper. A separate first-red packaging regression and focused bootstrap fix create `.venv` using the VM interpreter, without pip/system installation. Bootstrap failure stops before fetched-code configuration. Source implementation/oracles are unchanged between c51 and successful c52; the failure remains recorded.
+- c52 repository fetch/build/native automated tests pass:1695 cases/38296checks/zero failures and all70 application UI roots. The standalone report checker rejects incomplete counts. Log `/Users/bino/cartes-work/sign/4.3-5054-c52/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c52/arm64/reports/native-candidate.json`. Manual tests and every release stage remain unrun.
+- Full configured map gate PASS:18arm64maps,zero parse errors,zero forbidden units,zero forbidden dynamic libraries. Exported JSON is retained at ignored work/catoastro-execution/linkmap-c52.json. OpenSSL/xplanet source builds and their additional map coverage remain W11 work. Source193 local checks/zero skips, REUSE2177 existing exceptions; ScanCode1043files/158rawfindings/6evidencedinterpretations/152unapprovedexceptions/zeroerrors. Packaging355 local checks/zero skips. No release-wide license-clean claim is made.
