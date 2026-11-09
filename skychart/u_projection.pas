@@ -2582,7 +2582,9 @@ end;
 /////////////////////////////////////////
 // Refraction from slalib
 // P.T.Wallace   Starlink
-// License: GPL
+// SPDX-License-Identifier: GPL-2.0-or-later
+// License metadata clarified 2026-11-08 from the eight pinned primary grants;
+// see docs/provenance/slalib-grants.json. Original short label was GPL.
 // converted from Fortran to Pascal
 /////////////////////////////////////////
 

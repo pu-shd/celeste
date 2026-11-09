@@ -19,7 +19,7 @@ The checked Pascal harness tests those cases and composite orthogonality.
 
 References consulted are mathematical and published astronomical parameters:
 - [Hilton and Hohenkerk (2004), DOI 10.1051/0004-6361:20031552](https://www.aanda.org/articles/aa/pdf/2004/02/aa3851.pdf),
-  Table 1 and the associated IAU 2000 bias parameters: longitude -41.775 mas,
+  Tables 1–2 and the associated IAU 2000 bias parameters: longitude -41.775 mas,
   obliquity -6.8192 mas, right ascension -14.6 mas. Values are converted to radians.
 - [IERS Conventions, chapter 5](https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf),
   coordinate-system and rotation conventions.
@@ -31,3 +31,15 @@ finding must still pass the unchanged compatibility gate before acceptance.
 
 Native runtime and link-map evidence is pending and must be recorded in issue #26
 and the packaging progress log. No manual-test success is claimed.
+
+## Refraction license metadata clarification
+
+The previous two-word license label in the separate SLALIB refraction section
+caused ScanCode to infer GPL-1.0-or-later in addition to this unit's complete
+GPL-2.0-or-later grant. Inspection of the primary Starlink source at immutable
+commit `2a1ac7242eb2d595d7547b0329b066ea922d8bb7` found explicit version2-or-later
+grants in all eight corresponding routines: ATMS, ATMT, REFRO, REFCO, REFCOQ,
+REFZ, GEOC and POLMO. Exact primary URLs and full source SHA256 hashes are in
+slalib-grants.json. Only the abbreviated metadata is clarified to that SPDX
+identifier; Wallace/Starlink attribution and refraction implementation remain.
+The compatible-license policy is unchanged and no exception is added or rehashed.

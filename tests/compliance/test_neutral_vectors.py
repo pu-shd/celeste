@@ -18,3 +18,19 @@ def test_legacy_vector_identifiers_and_bodies_are_removed() -> None:
 def test_independent_vector_cases_are_required_on_both_platforms() -> None:
     assert "./scripts/vector-math-tests.sh" in (ROOT / "scripts/compile.sh").read_text()
     assert "vector-math-check" in (ROOT / "skychart/Makefile.in").read_text()
+
+
+def test_slalib_short_license_label_is_backed_by_full_primary_grants() -> None:
+    import json
+
+    evidence = json.loads((ROOT / "docs/provenance/slalib-grants.json").read_text())
+    assert evidence["commit"] == "2a1ac7242eb2d595d7547b0329b066ea922d8bb7"
+    assert len(evidence["files"]) == 8
+    assert all(
+        row["grant"] == "GPL-2.0-or-later" and len(row["sha256"]) == 64 for row in evidence["files"]
+    )
+    source = (ROOT / "skychart/u_projection.pas").read_text(encoding="latin1")
+    section = source.split("// Refraction from slalib", 1)[1]
+    assert "// SPDX-License-Identifier: GPL-2.0-or-later" in section
+    assert "// P.T.Wallace   Starlink" in section
+    assert "// License: GPL\n" not in section
