@@ -785,3 +785,16 @@ retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/b
   source build/render boundary, not a legal-release or manual-testing approval.
 
 - T11.2 downloaded ScanCode evidence:1043files/158findings/6recorded interpretations/152existing exceptions/zero errors; release_approved=false while remaining licensing work is open.
+
+### T10.2 Earth replacement under VM validation
+
+- Fork draft PR27 now includes merged verified native-dependency main76f8d24c.
+  Source632c2414 has239local checks/zero skips and the previous combined CI
+  passed; refreshed CI is monitored. NASA BMNG July2004 base imagery is retained
+  with its exact input SHA and bounded primary-source rights evidence. Offline
+  regeneration produces both Earth maps byte-exactly, including in Linux CI.
+- Packaging pins that stable feature head for provisional candidate c62. The full
+  normal fetch/build/automated-native path uses the verified golden and source
+  dependency recipe. Two approved Earth records replace the undocumented images;
+  no unrelated data rights or gate is changed. Final VM/native/map and installed
+  data comparisons remain pending.
