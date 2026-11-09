@@ -155,6 +155,8 @@ class World:
             return render_output(cmd)
         if cmd[0] == "/bin/cat" and cmd[-1].endswith("/skychart/revision.inc"):
             return 0, "const RevisionStr = '';\n", ""
+        if cmd[0] == "/bin/cat" and cmd[-1].endswith("/cdc_trace.txt"):
+            return 0, "Program version : 4.3-5054-c1 g" + "a" * 12 + "\n", ""
         if cmd == ["/usr/bin/true"]:
             if self.ssh_failures:
                 self.ssh_failures -= 1

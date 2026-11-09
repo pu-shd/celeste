@@ -13,7 +13,10 @@ from cartes.fsutil import sha256_file
 from tests.fakes import FakeRunner
 
 
-@pytest.mark.parametrize("mode", ["pass", "baseline_exit", "candidate_exit", "missing_db"])
+@pytest.mark.parametrize(
+    "mode",
+    ["pass", "baseline_exit", "candidate_exit", "missing_db", "blank_revision", "missing_trace"],
+)
 def test_existing_upstream_profile_check_uses_guest_only_and_fails_closed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str
 ) -> None:
@@ -35,6 +38,14 @@ def test_existing_upstream_profile_check_uses_guest_only_and_fails_closed(
         .on("guest", "/bin/rm")
     )
     runner.on("guest", "/bin/test", "-s", rc=1 if mode == "missing_db" else 0)
+    runner.on(
+        "guest",
+        "/bin/cat",
+        rc=1 if mode == "missing_trace" else 0,
+        out="Program version : "
+        + ("4.3-" if mode == "blank_revision" else "4.3-5054-c72 g" + "a" * 12)
+        + "\n",
+    )
     host = SimpleNamespace(runner=runner)
 
     @contextmanager
