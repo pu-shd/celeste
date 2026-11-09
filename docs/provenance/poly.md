@@ -40,3 +40,16 @@ It is required in Linux compilation CI and the macOS VM build. The strict map,
 FITS/native, numeric-widget and license gates remain intact. Only the resolved
 original polynomial source's exact exception is removed; other findings are not
 rehased or waived. GPL3 text and Bertin acknowledgement are retained.
+
+## Same-compiler macOS observations
+
+The initial Mac check rejected the GCC fixture at three ninth-decimal prediction
+roundings. No precision or error bound was changed. In a fresh boundary-checked
+VM, the frozen original source (same recorded source/header/observer hashes) was
+compiled first with Apple Clang21.0.0 on macOS27.2, then the licensed source was
+compiled with the identical flags/compiler. All462 observations matched
+byte-exactly. Original macOS output is frozen separately as before-macos.txt with
+macos-original.json; Linux retains its unchanged before.txt. Each platform must
+match its own original transcript exactly at the original nine-place precision
+and pass the unchanged independent polynomial error bound. There is no runtime
+fixture override or fallback. Evidence: T8.4-poly-original-macos-driver.log.

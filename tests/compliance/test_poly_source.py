@@ -32,3 +32,18 @@ def test_polynomial_import_is_the_explicitly_licensed_recorded_version() -> None
     header = (ROOT / "skychart/library/wcs/wcslib.h").read_text()
     assert '#include "poly.h"' in header
     assert "WCS_INVACCURACY" in header and "WCS_NGRIDPOINTS" in header
+
+
+def test_macos_polynomial_fixture_comes_from_same_original_source_and_precision() -> None:
+    linux = json.loads((ROOT / "tests/poly/original.json").read_text())
+    macos = json.loads((ROOT / "tests/poly/macos-original.json").read_text())
+    for key in ("source_sha256", "header_sha256", "recorder_sha256", "observations", "comparison"):
+        assert linux[key] == macos[key]
+    assert (
+        hashlib.sha256((ROOT / "tests/poly/before-macos.txt").read_bytes()).hexdigest()
+        == macos["before_sha256"]
+    )
+    runner = (ROOT / "scripts/poly-vectors.sh").read_text()
+    assert "expected=tests/poly/before-macos.txt" in runner
+    assert "expected=tests/poly/before.txt" in runner
+    assert 'cmp "$expected" build/poly/observed.txt' in runner
