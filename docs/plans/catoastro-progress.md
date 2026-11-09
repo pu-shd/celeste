@@ -1126,6 +1126,34 @@ explicitly states this does not block the current build. It remains open work
 and is not waived by c67/c68/c69 acceptance. W12 remains deferred; proceed W13
 with T12.6 modification notices, legal assets, SBOM and source/rights gates.
 
+### W13 active: source grants, modification notices and installed legal assets
+
+Owner W12 deferral remains in force: T12.1–T12.5/T12.7 await a complete working
+build/handoff; T12.6 is retained in W13. Product name and provisional versions
+remain unchanged. The accepted c69 candidate is still the latest native PASS.
+
+Fork PR34 retains full JPL/NASA policy text and per-product ownership evidence;
+all four CI jobs PASS at72f422af. Issue105 remains open until exact generated
+credits and the next native build are proved. Fork PR35 resolves six exact source
+grant classifications already elected in the plan and retains NTP-0 terms under
+the existing O4 record. Seven exceptions are removed, none added or rehashed.
+280 local checks/zero skips; fork CI is monitored.
+
+Fork PR36 implements T12.6 with CHANGES.md, dated notices and a pinned original
+3460-file Git inventory/checker. Exact O4 evidence and serialized/binary data use
+co-located legal companions preserving bytes and existing licensing metadata.
+The isolated CheckLst implementer signed a metadata-only amendment; original
+implementation body SHAa68d8818 remains unchanged.285 local checks/zero skips.
+Normal fetch/build/native candidate4.3-5054-c70 is in progress; acceptance pending.
+
+Packaging T13.1 installs full LICENSES/generated NOTICES before sealing, retains
+full FPC/Lazarus/native notices, and generates a reproducible legal asset archive.
+All34 reviewed texture credit lines must match exactly, covering owner issue105.
+415 local checks/zero skips. CI, real native build and unsigned DMG inspection
+remain pending. T13.2 SBOM, strengthened T13.3 source coverage and T13.4 global
+rights review remain active work. Existing561 REUSE and186 pending data findings
+remain visible; no global rights clearance or release readiness is claimed.
+
 ### T12.6 accepted: dated notices and unchanged grant evidence
 
 Candidate4.3-5054-c70 full VM build and automated-native PASS. All31 maps and
