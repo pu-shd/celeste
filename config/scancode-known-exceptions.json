@@ -132,35 +132,11 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "b24a98fd140afc06b08492cddb058f8da46963598bb36b401e818294c1079ca3"
     },
-    "skychart/component/indiclient/indiapi.pas": {
-      "expression": "GPL-2.0-or-later AND GPL-1.0-or-later",
-      "issue": "https://github.com/pu-shd/cartes/issues/24",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "ce6dc1ccae8720f1b085470c406026a492153b3a24d08523cfe2c128900d5ce0"
-    },
-    "skychart/component/indiclient/indibaseclient.pas": {
-      "expression": "GPL-2.0-or-later AND GPL-2.0-only",
-      "issue": "https://github.com/pu-shd/cartes/issues/24",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "2ef8345ef31633ded844519b914ef9c2d932fc364ed6036470ea2652c9a1f829"
-    },
     "skychart/component/indiclient/indibasedevice.pas": {
       "expression": "GPL-2.0-or-later AND GPL-2.0-only AND NTP-0",
       "issue": "https://github.com/pu-shd/cartes/issues/24",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "7963e97314b55750df1aee0ed462f3c90735b97489c3aa11f3df23877be132e1"
-    },
-    "skychart/component/indiclient/indiblobclient.pas": {
-      "expression": "GPL-2.0-or-later AND GPL-2.0-only",
-      "issue": "https://github.com/pu-shd/cartes/issues/24",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "763eeaf7fd87768e9833ca55edde7993c251f80d41e1534cb230596545bdafbf"
-    },
-    "skychart/component/indiclient/indicom.pas": {
-      "expression": "GPL-2.0-or-later AND GPL-2.0-only",
-      "issue": "https://github.com/pu-shd/cartes/issues/24",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "374f974dcfdfab04d30850f188a5e8ad3abdfa63a6eb1a60c56fbe613b9ec268"
     },
     "skychart/component/libsql/ModifiedArtisticLicense.txt": {
       "expression": "(Artistic-2.0 AND Artistic-1.0) AND (Artistic-2.0 AND Artistic-1.0-Perl AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference) AND (LicenseRef-scancode-proprietary-license AND GPL-1.0-or-later) AND LicenseRef-scancode-public-domain AND ((MPL-2.0 OR GPL-2.0-only) AND LGPL-2.0-or-later AND Artistic-2.0 AND GPL-1.0-or-later) AND (LicenseRef-scancode-unknown-license-reference AND LicenseRef-scancode-proprietary-license) AND LicenseRef-scancode-warranty-disclaimer",
@@ -365,12 +341,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "396c95265ce5c108e848f1828005444950d740ecf96cda88c1be64249262c36d"
-    },
-    "skychart/fu_config_system.pas": {
-      "expression": "GPL-2.0-or-later AND GPL-2.0-only",
-      "issue": "https://github.com/pu-shd/cartes/issues/24",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "2ab7c50c431eae4317e67afa6581a1cf462ca22216c1f0396c3926dd3f1107aa"
     },
     "skychart/gpl.txt": {
       "expression": "GPL-2.0-only",
@@ -876,12 +846,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "93c192e7d39132a95dfd80961a2e28ccff7a252e76e8961b93493a34ceabcd2f"
     },
-    "skychart/pu_config_system.pas": {
-      "expression": "GPL-2.0-or-later AND GPL-2.0-only",
-      "issue": "https://github.com/pu-shd/cartes/issues/24",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "b1dff41b0e74ad3cc165ed95b506ecd1cfb2ef263061be39b731c3e5ad222514"
-    },
     "skychart/pu_splash.lfm": {
       "expression": "GPL-1.0-or-later",
       "issue": "https://github.com/pu-shd/cartes/issues/41",
@@ -929,12 +893,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "2834ce7bf0040aaab50ed82935a6eab7a0c4b178f29da7c5beadfd3269f56222"
-    },
-    "skychart/u_unzip.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "46ce45d8997471c67b8e93fabcfcccf45f9ebeb08d39bd140f7f9bbc65fb6fb8"
     },
     "skychart/upsi_checklst.pas": {
       "expression": null,

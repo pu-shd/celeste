@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "skychart/cu_plansat.pas",
+      "historical_sha256": "ff5ad0372b2f02c764e6289084a2a1e94139b931580165a53cd8a457f4d8fb5e",
+      "origin": "TASS17/GUST86 Pascal translations; retained Xplanet/Patrick Chevalley GPL-2.0-or-later notice. Published theories are origins, not an assertion of independent reimplementation.",
+      "primary": [
+        {
+          "url": "ftp://ftp.bdl.fr/pub/ephem/satel/tass17/"
+        },
+        {
+          "url": "ftp://ftp.bdl.fr/pub/ephem/satel/gust86/"
+        }
+      ]
+    },
+    {
+      "path": "skychart/tass17.inc",
+      "historical_sha256": "4de8e423077d9134b44dc92ec5437d30f682355a2fce7b72950457d4e189f2ee",
+      "origin": "TASS17 coefficients included by cu_plansat; existing project GPL-2.0-or-later metadata retained.",
+      "primary": [
+        {
+          "url": "ftp://ftp.bdl.fr/pub/ephem/satel/tass17/"
+        }
+      ]
+    },
+    {
+      "path": "skychart/u_constellation.pas",
+      "historical_sha256": "6b20b1e29dec9c728cb8c41e5743ed2add7bde1930605d59fa9e1d590a334ae1",
+      "origin": "Roman 1987 VI/42 constellation boundaries and program.c origin; existing project metadata retained, no claim of newly authored independent algorithm.",
+      "primary": [
+        {
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/VI/42?format=html&tex=true"
+        }
+      ]
+    },
+    {
+      "path": "skychart/library/wcs/poly.c",
+      "historical_sha256": "0bf27656a01e0ee70e4e8a155f5dd2941e15d54d8e2e04e0288fec8c1ac75956",
+      "origin": "E. Bertin polynomial code, last-modified header 2005-03-08. Bundled bytes exactly match WCSTools mirror. The near-identical 2009 SCAMP file lacks a per-file grant; later author SCAMP file has GPL-3.0-or-later but materially differs. No invented grant or rewrite is applied to the bundled version.",
+      "primary": [
+        {
+          "url": "https://raw.githubusercontent.com/olebole/wcstools/52b63bbae90ace3cc4ac0fc86ca148b440bf593d/libwcs/poly.c"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/astromatic/scamp/ebd2ef9b92bd9e83b1bc90d51540bcdd284a4c16/src/wcs/poly.c"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/astromatic/scamp/d064c2fc7abc6cde43915ebf10a2b55c06b36ab3/src/wcs/poly.c"
+        }
+      ]
+    },
+    {
+      "path": "skychart/component/synapse/tzutil.pas",
+      "historical_sha256": "6cf01e2b4ba51dbdf68ddf2712b39faaf4dd00e0bd88e1da41f313bbee207a40",
+      "origin": "Tomas Hajny OS/2 timezone support, included by Synapse maintainer. Exact bytes match the maintainer repository; package README explicitly grants BSD-3-Clause, consistent with existing DEP5.",
+      "primary": [
+        {
+          "url": "https://raw.githubusercontent.com/geby/synapse/725b0573baed401bc7405556de0cde34b5b6baaa/tzutil.pas"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/geby/synapse/725b0573baed401bc7405556de0cde34b5b6baaa/README.md"
+        }
+      ]
+    },
+    {
+      "path": "skychart/component/vosamp/vosamp.pas",
+      "historical_sha256": "4b4022a9541ffbbf05072a6d12410d9e49531efb111a5361dc0068aa3cfb9c4c",
+      "origin": "Lazarus generated package registration wrapper; behavior implemented in separately licensed cu_sampclient/server, existing metadata retained.",
+      "primary": [
+        {
+          "url": "https://github.com/pu-shd/catoastro"
+        }
+      ]
+    },
+    {
+      "path": "skychart/component/cdccomponents.pas",
+      "historical_sha256": "b24a98fd140afc06b08492cddb058f8da46963598bb36b401e818294c1079ca3",
+      "origin": "Lazarus generated package registration wrapper, empty Register procedure; original project history begins f598655ebc1373f6cb826b9b4f6d64fb99517450 (Patrick Chevalley, 2006-09-02). This history proves introduction, not a new grant.",
+      "primary": [
+        {
+          "url": "https://github.com/pu-shd/catoastro/commit/f598655ebc1373f6cb826b9b4f6d64fb99517450"
+        }
+      ]
+    },
+    {
+      "path": "skychart/library/spice/passpice.c",
+      "historical_sha256": "a38f9439f41df91a286dfadf34e75febecd3f36b6643f5d6b1e4b8d9bc8f1525",
+      "origin": "Project CSPICE wrapper introduced a453f9881c3593dfe0846efb8dce6b8fece61df1 (Patrick Chevalley, 2020-10-28). Calls SPICE API; not a NASA-authored or automatically public-domain implementation. Original grant remains unresolved.",
+      "primary": [
+        {
+          "url": "https://github.com/pu-shd/catoastro/commit/a453f9881c3593dfe0846efb8dce6b8fece61df1"
+        }
+      ]
+    },
+    {
+      "path": "skychart/u_grappavar.pas",
+      "historical_sha256": "8266897b88603e8ec4d4945d0a54a1a8c1dc01fa149d88d9f7b714b464c1556b",
+      "origin": "Project reader introduced bbb4753264ee4986946916b4c5942696f3044e8c, 2025-01-03, Patrick Chevalley; header says based on Marc Serrau example. Primary GRAPPA article permits free use of information/data and requires Gaia/Serrau citation for publication; that is not asserted to be an explicit software license grant for every sample expression.",
+      "primary": [
+        {
+          "url": "https://www.astrosurf.com/noctambule/GRAPPA3E_FrEn.html"
+        }
+      ]
+    },
+    {
+      "path": "skychart/u_unzip.pas",
+      "historical_sha256": "46ce45d8997471c67b8e93fabcfcccf45f9ebeb08d39bd140f7f9bbc65fb6fb8",
+      "origin": "Modified project adapter of FPC paszlib miniunz example. Pascal translation copyright 2000 Jacques Nomssi Nzali, based on Gilles Vollant demo; inherited software has explicit standard Zlib grant in same-package readme. Complete original notice restored, modified origin marked; original adapter bytes retained after notice.",
+      "primary": [
+        {
+          "url": "https://raw.githubusercontent.com/fpc/FPCSource/12e49a77d1c5b801fe8e4a2f77df27aa3dce848b/packages/paszlib/readme.txt",
+          "sha256": "0b8361cf9b0502a594a5c7007967e27ddaba7551df2ee9716ca26ecfcd8c6552"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fpc/FPCSource/12e49a77d1c5b801fe8e4a2f77df27aa3dce848b/packages/paszlib/examples/miniunz.pas",
+          "sha256": "4e2343b6a6f77773c5a1cbefa72a09a2299d163e33684835cff9346cbbab557d"
+        }
+      ]
+    },
+    {
+      "path": "skychart/upsi_checklst.pas",
+      "historical_sha256": "06046e0308f4a0ff93df05d9ee8d8f4deeed86ac3ec05752c5dbb5d6aaac2cbc",
+      "origin": "UnitParser generated CheckLst registration wrapper. Header credits M. Knight, NP. v/d Spek, George Birbilis and Carlo Kok. Historical generator README has extra library-sale and Innerfuse credit terms; current RemObjects runtime license alone is not asserted to replace every historical template term or govern generated output.",
+      "primary": [
+        {
+          "url": "https://raw.githubusercontent.com/remobjects/pascalscript/20c4c18f8b73f9b27cd912751ee3e01070158101/unit-importing/readme.txt"
+        }
+      ]
+    }
+  ]
+}
