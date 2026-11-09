@@ -76,3 +76,10 @@ def test_recording_requires_originals_and_comparison_requires_frozen_evidence() 
     assert "frozen platform oracle is mandatory" in source
     assert "only original-recording oracle accepted" in source
     assert "frozen original case mismatch" in source
+
+
+def test_original_observations_are_exported_after_repeat_validation() -> None:
+    script = (ROOT / "scripts/edit-vectors.sh").read_text()
+    assert "CATOASTRO_EDITS_ORACLE_BEGIN" in script
+    assert "CATOASTRO_EDITS_ORACLE_END" in script
+    assert script.index("repeated-$target.json") < script.index("CATOASTRO_EDITS_ORACLE_BEGIN")
