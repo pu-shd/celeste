@@ -1280,3 +1280,21 @@ Owner-review release notes and an **unsent** upstream message are now drafted
 in `docs/plans/catoastro-release-notes.md` and `catoastro-upstream-message.md`.
 They identify NavCeleste as the future name and retain current identifiers.
 Icons and About implementation remain in the explicitly deferred W12 work.
+
+
+### Startup gates accepted; guest revision transport correction
+
+Source #39 merged as `2f412ffb4cf675cf170b5512eaf0229912e30fd1` after all four
+jobs passed (42676035011); its main workflow 42677918988 also passed. Packaging
+#115 merged after CI 42679339816 passed. Local checks: 436 tests, no skips.
+The automated-only candidate path now fails on any failed automated check,
+including crash evidence, and requires all three automated checks; failed
+reports are retained. A crash regression failed before this correction.
+
+The c72 fetch was interrupted before compilation after review found that the
+new revision writer fed stdin to SSH's default `-n` invocation. A separate
+regression reproduces this transport mistake. The correction sends the text
+as an explicitly quoted guest argv value to a fixed Python writer, which
+reads it back and emits an explicit success message. Guest SSH's default
+stdin restriction remains intact. A fresh correction version will be used
+for the full build. No build/native success is claimed for c72.
