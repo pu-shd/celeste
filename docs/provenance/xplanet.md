@@ -46,3 +46,22 @@ are preserved. Their source identities now name individually pinned SVN members.
 The application's existing299,136byte FreeMonoBold.ttf is preserved unchanged;
 the unrelated old175,016byte SVN font is not imported or shipped. Remaining data
 rights and installed notice completion remain W10/T13 work, not asserted here.
+
+## Modern GNU build helpers
+
+The first native candidate c57 built/self-tested the image libraries but stopped
+in configure: r224's config.guess/config.sub date from 2003 and could not identify
+Apple Silicon. The original r224 export is retained unchanged. The build now uses
+both unmodified helpers from the official GNU Autoconf 2.72 tarball, separately
+pinned and retained in corresponding source:
+https://ftp.gnu.org/gnu/autoconf/autoconf-2.72.tar.xz
+(1,389,680 bytes; SHA-256
+`ba885c1319578d6c94d46e9b0dceb4014caafe2490e437a0dbca3f270a223f5a`).
+Their original GNU GPL-3.0-or-later notices and configure-distribution exception
+remain intact. Autoconf itself is not installed or run. This updates build-system
+identification; actual arm64/macOS 11/library/map/render gates remain mandatory.
+
+CI support-download fixes retain the exact original shellcheck-py package hashes
+and native binary hash. Generated pending-data baselines live in the mounted
+build output and remain subject to the same shrink-only data gate. These changes
+affect CI tooling, not application algorithms or shipped dataset bytes.
