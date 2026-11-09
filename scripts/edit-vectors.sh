@@ -66,7 +66,7 @@ elif [ -d skychart/component/catoedits ] && [ ! -d skychart/component/enhedits ]
 else
   echo "FAILED: exactly one original/replacement edit package required" >&2; exit 1
 fi
-flags+=(-Cr -Co -Ci -Sa -Cs8388608)
+flags+=(-Cr -Co -Ci -Sa -gl -Cs8388608)
 "$compiler" "${flags[@]}" tests/edits/vectors.pas
 oracle="$project_root/tests/edits/original-$target.json"
 report="$test_root/observed-$target.json"

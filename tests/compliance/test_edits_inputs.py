@@ -91,3 +91,10 @@ def test_original_linux_probe_has_bounded_execution_and_visible_ui_progress() ->
     source = (ROOT / "tests/edits/vectors.pas").read_text()
     assert "CATOASTRO_EDIT_UI_BEGIN " in source
     assert "CATOASTRO_EDIT_UI_READY " in source
+
+
+def test_asynchronous_gui_errors_fail_visibly_with_current_case() -> None:
+    source = (ROOT / "tests/edits/vectors.pas").read_text()
+    assert "Application.OnException:=@Recorder.ApplicationFailure" in source
+    assert "CATOASTRO_EDIT_CASE_BEGIN " in source
+    assert "CATOASTRO_EDIT_FIXTURE " in source

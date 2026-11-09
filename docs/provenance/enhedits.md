@@ -28,3 +28,9 @@ Historical B1's2075 cases remain unapproved and unexecuted; none is called passe
 T6.2 will require a separate implementation process after complete physical
 removal of the encumbered directory, followed by its own signed attestation and
 exact frozen-oracle comparisons. This document makes no such attestation yet.
+
+The first bounded Linux run42549286032 loaded all70 resources, then timed out
+without a complete original report. It is a failure, not a recording. The harness
+now prints case/fixture progress and converts asynchronous GUI callback errors
+to explicit failing reports instead of a hidden modal dialog. No oracle bytes
+or component implementation are changed by that diagnostic step.

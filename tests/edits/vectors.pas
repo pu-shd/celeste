@@ -15,6 +15,7 @@ type
     Events: TStringList;
     Permission: string;
     InsidePermission: boolean;
+    procedure ApplicationFailure(Sender: TObject; E: Exception);
     procedure Changed(Sender: TObject);
     procedure Changing(Sender: TObject; var Allow: boolean);
     procedure ChangingEx(Sender: TObject; var Allow: boolean; NewValue: smallint; Direction: TUpDownDirection);
@@ -47,6 +48,12 @@ begin
     Result[I*2-1]:=Digits[(Ord(Value[I]) shr 4)+1];
     Result[I*2]:=Digits[(Ord(Value[I]) and 15)+1];
   end;
+end;
+procedure TRecorder.ApplicationFailure(Sender: TObject; E: Exception);
+begin
+  WriteLn(StdErr,'CATOASTRO_EDIT_ASYNC_FAILURE ',CurrentID,': ',E.ClassName,': ',E.Message);
+  DumpExceptionBackTrace(StdErr);
+  raise EProbeFailure.Create('asynchronous GUI callback failed: '+E.ClassName+': '+E.Message);
 end;
 procedure TRecorder.Changed(Sender: TObject);
 begin Events.Add('change:'+Sender.ClassName+':'+Hex(TCustomEdit(Sender).Text)); end;
@@ -331,6 +338,7 @@ begin
     Application.Initialize; Application.ShowMainForm:=false;
     Application.CreateForm(TForm,Host); Host.Visible:=false;
     Recorder:=TRecorder.Create; Recorder.Events:=TStringList.Create;
+    Application.OnException:=@Recorder.ApplicationFailure;
     Dot:=DefaultFormatSettings; Dot.DecimalSeparator:='.'; Dot.ThousandSeparator:=',';
     CaseIDs:=TStringList.Create; CaseIDs.Sorted:=true; CaseIDs.Duplicates:=dupError;
     Report:=TJSONObject.Create; Results:=TJSONArray.Create;
@@ -342,6 +350,7 @@ begin
     CurrentLocale:='';
     for I:=0 to Cases.Count-1 do begin
       Item:=Cases.Objects[I]; CurrentID:=Item.Get('id',''); Require(CurrentID<>'','nonempty case id'); CaseIDs.Add(CurrentID);
+      WriteLn('CATOASTRO_EDIT_CASE_BEGIN ',CurrentID); Flush(Output);
       if CurrentLocale<>Item.Get('locale','') then begin
         ClearUI; CurrentLocale:=Item.Get('locale','');
         Require((CurrentLocale='A') or (CurrentLocale='B'),'known locale');
@@ -352,6 +361,7 @@ begin
       Output:=TJSONObject.Create; Output.Add('id',CurrentID); Results.Add(Output);
       for J:=0 to Item.Arrays['fixtures'].Count-1 do begin
         if J=0 then Output.Add('fixtures',TJSONArray.Create);
+        WriteLn('CATOASTRO_EDIT_FIXTURE ',CurrentID,' ',J); Flush(Output);
         RunFixture(Item.Arrays['fixtures'].Objects[J],Output.Arrays['fixtures']);
       end;
       if not Recording then Require(Output.AsJSON=Expected.Items[I].AsJSON,'frozen original case mismatch: '+CurrentID);
