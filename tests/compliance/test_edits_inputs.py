@@ -103,3 +103,9 @@ def test_asynchronous_gui_errors_fail_visibly_with_current_case() -> None:
 def test_existing_frozen_platform_oracle_is_checked_even_during_recording() -> None:
     script = (ROOT / "scripts/edit-vectors.sh").read_text()
     assert 'run_probe "$test_root/frozen-$target.json" "$oracle" --compare' in script
+
+
+def test_progress_flush_qualifies_standard_output_despite_json_result_name() -> None:
+    source = (ROOT / "tests/edits/vectors.pas").read_text()
+    assert "Flush(Output)" not in source
+    assert "Flush(System.Output)" in source

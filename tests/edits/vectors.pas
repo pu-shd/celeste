@@ -107,7 +107,7 @@ begin
   if Source<>'skychart/pu_main.lfm' then Main:=GetUI('skychart/pu_main.lfm');
   for I:=0 to High(Registry) do if Registry[I].Source=Source then begin
     if Registry[I].Instance=nil then begin
-      WriteLn('CATOASTRO_EDIT_UI_BEGIN ',Source); Flush(Output);
+      WriteLn('CATOASTRO_EDIT_UI_BEGIN ',Source); Flush(System.Output);
       Info:=UIInfo(Source);
       Require(FileSHA256(ProjectRoot+Source)=Info.Get('sha256',''),'unchanged original LFM hash: '+Source);
       if Registry[I].Kind.InheritsFrom(TForm) then begin
@@ -117,7 +117,7 @@ begin
         Require(InitResourceComponent(Form,TForm),'form resource streamed: '+Source);
       end else Registry[I].Instance:=TFrameClass(Registry[I].Kind).Create(Host);
       Quiesce(Registry[I].Instance);
-      WriteLn('CATOASTRO_EDIT_UI_READY ',Source); Flush(Output);
+      WriteLn('CATOASTRO_EDIT_UI_READY ',Source); Flush(System.Output);
       Require(ComponentTotal(Registry[I].Instance)>=Info.Get('minimum_components',0),'complete component inventory: '+Source);
     end;
     exit(Registry[I].Instance);
@@ -350,7 +350,7 @@ begin
     CurrentLocale:='';
     for I:=0 to Cases.Count-1 do begin
       Item:=Cases.Objects[I]; CurrentID:=Item.Get('id',''); Require(CurrentID<>'','nonempty case id'); CaseIDs.Add(CurrentID);
-      WriteLn('CATOASTRO_EDIT_CASE_BEGIN ',CurrentID); Flush(Output);
+      WriteLn('CATOASTRO_EDIT_CASE_BEGIN ',CurrentID); Flush(System.Output);
       if CurrentLocale<>Item.Get('locale','') then begin
         ClearUI; CurrentLocale:=Item.Get('locale','');
         Require((CurrentLocale='A') or (CurrentLocale='B'),'known locale');
@@ -361,7 +361,7 @@ begin
       Output:=TJSONObject.Create; Output.Add('id',CurrentID); Results.Add(Output);
       for J:=0 to Item.Arrays['fixtures'].Count-1 do begin
         if J=0 then Output.Add('fixtures',TJSONArray.Create);
-        WriteLn('CATOASTRO_EDIT_FIXTURE ',CurrentID,' ',J); Flush(Output);
+        WriteLn('CATOASTRO_EDIT_FIXTURE ',CurrentID,' ',J); Flush(System.Output);
         RunFixture(Item.Arrays['fixtures'].Objects[J],Output.Arrays['fixtures']);
       end;
       if not Recording then Require(Output.AsJSON=Expected.Items[I].AsJSON,'frozen original case mismatch: '+CurrentID);
