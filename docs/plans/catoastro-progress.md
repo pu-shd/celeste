@@ -688,3 +688,53 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
 - Separate source-archive proof for c59 passes all five exact pinned original
   archives, including233byte-preserving SVN files. Native acceptance remains
   pending until exported render evidence, global maps and automated tests pass.
+
+### W10/W11 active work and evidence (2026-11-09)
+
+Latest fully accepted VM candidate remains **4.3-5054-c56**. No manual testing,
+signing, notarization, verification or publishing has run. The VM zero-identity
+boundary check remains required and allowed; there is no host Keychain blocker.
+
+- T11.2: fork [PR25](https://github.com/pu-shd/catoastro/pull/25), packaging
+  [PR93](https://github.com/pu-shd/cartes/pull/93). All fork CI jobs passed.
+  c59 built OpenSSL, JPEG, PNG and Xplanet; all five native components passed
+  arm64/minimum-macOS11/dependency checks. Render evidence correctly failed
+  because the probe used unsupported -map. A first-red regression and supported
+  per-body -config correction pass all397packaging checks. Full candidate c60
+  is running; renderer/global-map/native acceptance remains pending.
+- c57's obsolete GNU platform helpers and c58's non-executable SVN-export
+  helpers were fixed with first-red regressions. Original source archive bytes
+  are preserved. A c59 corresponding-source proof verified the exact pinned
+  OpenSSL/JPEG/PNG/GNU auxiliary archives and233file Xplanet SVN export.
+- CI-support [fork PR26](https://github.com/pu-shd/catoastro/pull/26) merged;
+  main run42590536139 passed. Same dependency versions and original hashes;
+  bounded network retries and corrected generated-baseline location. This
+  progress pin includes only those CI/bootstrap changes above accepted c56;
+  it does not claim a new native build for that source commit.
+- T10.2: [fork draft PR27](https://github.com/pu-shd/catoastro/pull/27):
+  reproducible NASA BMNG July2004 Earth maps, byte-exact offline regeneration,
+  explicit bounded imagery grant and credit. Combined source-built renderer
+  branch passes239local checks. Final VM/native acceptance is pending.
+- T10.5: [fork draft PR28](https://github.com/pu-shd/catoastro/pull/28):
+  removes five undocumented installed constellation styles and three raw input
+  files; preserves IAU/project default hashes and generic file picker. All CI
+  jobs passed. Final VM/native acceptance is pending.
+- T10.6: [fork draft PR29](https://github.com/pu-shd/catoastro/pull/29):
+  removes95installed GCVS/AAVSO/VSX/LCDB samples plus one unused raw plan list;
+  retains explicit user-file imports and requested LCDB downloads. Frozen
+  pre-change hashes,233local checks and full fork CI passed. VM acceptance pending.
+- T10.7: [fork draft PR30](https://github.com/pu-shd/catoastro/pull/30):
+  original MIT/LGPL grants traced for816Breeze PNGs and544matching SVGs;
+  OpenNGC/outline catalog notices added with conversion/share-alike credits and
+  all57existing catalog hashes unchanged; specific archived MPC/eclipses grants
+  and credits retained. Current branch235local checks pass;1228dataset records,
+  347pending;751existing REUSE exceptions. Other attribution groups remain open.
+- T10.4: original formats and provenance inspected. ESA's anonymous aggregate
+  query hit its60second limit. The public ARI Gaia service is running the
+  equivalent order-6 all-sky DR3 count query, with results/provenance to be
+  recorded before regeneration. No old Milky Way files are relabeled or approved.
+- T10.3: primary USGS/PDS/NASA texture research continues. No undocumented
+  texture is relabeled, and no new permission claim is made.
+
+These are work-in-progress records, not task closures. Native build logs are
+retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/build.log.
