@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "license": "GPL-3.0-or-later WITH Font-exception-2.0",
+  "font": {
+    "path": "tools/data/planet/FreeMonoBold.ttf",
+    "sha256": "dbec28400fcb0b92f0c65ed37d25d1456a2d25d332d1801695e8224a0aaf00c2",
+    "size": 299136
+  },
+  "source_package": "fonts-freefont 20120503-4",
+  "inputs": [
+    {
+      "path": "data/sources/freefont/fonts-freefont_20120503.orig.tar.xz",
+      "url": "https://archive.debian.org/debian/pool/main/f/fonts-freefont/fonts-freefont_20120503.orig.tar.xz",
+      "size": 4453956,
+      "sha256": "b3850d562f2e227720b4cd67f44490bdcb7abd6482714945b9b65cdcfe8ce0d8"
+    },
+    {
+      "path": "data/sources/freefont/fonts-freefont_20120503-4.debian.tar.xz",
+      "url": "https://archive.debian.org/debian/pool/main/f/fonts-freefont/fonts-freefont_20120503-4.debian.tar.xz",
+      "size": 10468,
+      "sha256": "87217ba1f2427eb3f530f130976fff32c3a5bcd07c80b46780539897b37d13c5"
+    },
+    {
+      "path": "data/sources/freefont/fonts-freefont_20120503-4.dsc",
+      "url": "https://archive.debian.org/debian/pool/main/f/fonts-freefont/fonts-freefont_20120503-4.dsc",
+      "size": 2379,
+      "sha256": "62b5d805357762c115eeebe03d25b25a131115f383bd50db31cd715017dcfa3f"
+    }
+  ],
+  "reference_binary": {
+    "url": "https://archive.debian.org/debian/pool/main/f/fonts-freefont/fonts-freefont-ttf_20120503-4_all.deb",
+    "package_sha256": "35b2b6b3a9d9809bc9aa6e094d522b3952ec510acc241ff04df2549b1df1415b",
+    "font_sha256": "6727109eef299e5ae4a228dcfac46429071a7a34ac2dc8fc2fa26d6a72c054d9"
+  },
+  "normalization": "Only head checksumAdjustment/created/modified fields ignored; every other table byte identical",
+  "normalized_sha256": "d34950eafd0d26cec53da98bb1f87a65f5fef331e13abda38a2456fe2b29aa77"
+}

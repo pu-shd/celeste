@@ -45,6 +45,54 @@ remain intact; this election does not remove recipients' original alternatives.
 The election applies where a unit offers the MPL-1.1 / GPL-2.0-or-later choice.
 Separately licensed units keep their own grants. See docs/provenance/synedit.md.
 
+Breeze theme icons (816 PNGs; matching544SVGs in corresponding source)
+Copyright2019Mattia Verga; KDE-derived subset Copyright2014Uri Herrera and others.
+470PNG files use MIT;346use LGPL-3.0-or-later, including the modified theme icons.
+Original grants: tools/data/Themes/src/LICENSE-SKYCHART-BREEZE-ICONS and
+LICENSE-KDE-BREEZE-ICONS. Complete mappings/hashes: data/themes.json.
+Conversion: original SVGs rendered into16/22/32pixel daylight/night-vision PNGs.
+KDE: https://invent.kde.org/frameworks/breeze-icons
+MIT: https://spdx.org/licenses/MIT.html
+LGPL: https://www.gnu.org/licenses/lgpl-3.0.html
+
+OpenNGC and derived catalog data
+Data credit: Mattia Verga and the OpenNGC contributors.
+https://github.com/mattiaverga/OpenNGC
+License: CC-BY-SA-4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+SkyChart conversion: CSV/catalog source values were converted to CatGen binary
+catalog records and indexes; outline/surface tables were converted to drawing
+catalogs. The existing converted data bytes are preserved. These adaptations
+retain CC-BY-SA-4.0; catoastro adds attribution and license metadata.
+Original provenance/readmes and conversion inputs are retained in corresponding
+source under tools/cat/openngc/src and tools/cat/DSoutlines.
+
+Original source acknowledgements: NASA/IPAC Extragalactic Database (NED),
+operated by JPL, California Institute of Technology, under contract with NASA;
+HyperLEDA; SIMBAD, operated at CDS, Strasbourg, France; HEASARC; and common
+names from sources including Wikipedia. See the retained original README for
+per-field provenance and the source database's detailed acknowledgements.
+No endorsement by these institutions is implied.
+
+MPCORB sample: Minor Planet Center. The original inclusion-permission header and
+individual orbit-computer references remain in data/sample/MPCsample.dat.
+Current data and update instructions: https://minorplanetcenter.net/iau/MPCORB.html
+Permission is specific to this archived sample; other MPC products have their own terms.
+
+Five Millennium Catalogs of Solar and Lunar Eclipses: Fred Espenak and Jean Meeus.
+Eclipse Predictions by Fred Espenak, NASA's GSFC
+NASA/TP-2008-214170 (solar) and NASA/TP-2009-214173 (lunar).
+https://eclipse.gsfc.nasa.gov/solar.html
+https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html
+Explicit reproduction condition: LICENSES/LicenseRef-Espenak-Reproduction.txt.
+
+Seventeen SkyChart translations with explicit package-license grants:
+Copyright Rosetta Contributors and Canonical Ltd (original dated headers retained).
+GPL-2.0-or-later; original translation/contributor credits are preserved in the
+PO files in corresponding source. Exact reviewed list: data/language-grants.json.
+Other translation provenance remains separately tracked; no blanket BSD claim.
+
 Gaia DR3 star-density Milky Way visualization
 Credit: ESA/Gaia/DPAC. Data from the European Space Agency mission Gaia,
 processed by the Gaia Data Processing and Analysis Consortium (DPAC).
@@ -71,6 +119,68 @@ NASA imagery guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
 No NASA review, sponsorship or endorsement is implied. See
 docs/provenance/earthmaps.md and LICENSES/LicenseRef-NASA-Public-Domain.txt.
 
+Gaia DR3 / XHIP star catalog and CDS services
+
+Credit: ESA/Gaia/DPAC. Gaia mission data are processed by the Gaia Data
+Processing and Analysis Consortium. DPAC funding comes from national
+institutions, particularly those participating in the Gaia Multilateral Agreement.
+Gaia DR3 data/release documentation: https://www.cosmos.esa.int/web/gaia/data-release-3
+https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/
+
+The bundled cat/xhip catalog combines Gaia DR3 with V/137 Extended Hipparcos
+Compilation (XHIP, Anderson and Francis2012). Original Hipparcos identifiers:
+I/239 (ESA1997); Bright Star Catalogue V/50 (Hoffleit and Warren1991);
+HD-DM-GC-HR-HIP-Bayer-Flamsteed Cross Index IV/27A (Kostjuk2002).
+Catalog access/curation: CDS, Centre de Donnees astronomiques de Strasbourg,
+France, through VizieR. https://vizier.cds.unistra.fr/
+Conversion/selection/merge into CatGen binary records and indexes: Patrick
+Chevalley / SkyChart. Original conversion source and table identifiers remain
+in tools/cat/xhip/src/Readme, makexhip.sh and the Gaia cross-match inputs.
+These credits do not assign one catalog's terms to every merged field.
+
+JPL DE440/DE441 planetary and lunar ephemerides
+
+Reference: Park et al., The Astronomical Journal161:105(2021).
+https://ssd.jpl.nasa.gov/doc/de440_de441.html
+NASA Jet Propulsion Laboratory / California Institute of Technology;
+Navigation and Ancillary Information Facility (NAIF), SPICE system.
+https://naif.jpl.nasa.gov/naif/rules.html
+
+The current default extracted kernels and long-span fitted output derive from
+DE441. The legacy short-span DE440 file data/jpleph/lnxp2000p2050.440 remains
+bundled and is credited separately here; it is not the default DE441 kernel.
+The former DE406 defaults were retired.
+The separate cdcsun.bsp Sun kernel retains its pinned NAIF-distributed source.
+Source URLs, intervals, hashes and fitting/extraction methods are retained in
+the ephemeris provenance. NAIF license/disclaimer terms remain applicable;
+no blanket NASA public-domain grant is asserted for SPICE software.
+
+Earth rotation, leap seconds and Delta T
+
+IERS: International Earth Rotation and Reference Systems Service, Earth
+Orientation Centre / Paris Observatory and Rapid Service/Prediction Centre.
+USNO: United States Naval Observatory; BIPM: Bureau International des Poids
+et Mesures. Data include IERS finals.data Earth-orientation values, IERS leap
+second decisions and USNO historical/current/predicted Delta T series.
+https://www.iers.org/IERS/EN/DataProducts/EarthOrientationData/eop.html
+https://maia.usno.navy.mil/ser7/
+
+The bundled Delta T table was assembled/resampled by SkyChart's
+make_deltat.sh from those published series; leap-second and finals records
+retain their original content. Current application update URLs use the
+SkyChart mirror. These credits describe the retained data's documented origin;
+file-specific rights review stays separate from attribution.
+
+GNU FreeFont: FreeMono Bold
+
+Copyright2002-2012 GNU FreeFont contributors.
+GNU GPL-3.0-or-later WITH Font-exception-2.0. Original font notice remains
+embedded in FreeMonoBold.ttf; full GPL and exception texts are supplied.
+Preferred SFD source and Debian20120503-4 generation/package rules are retained
+in corresponding source under data/sources/freefont. See data/font-source.json
+and docs/provenance/freefont.md. The embedding exception does not remove source
+obligations for redistribution of the font itself.
+
 Planet and moon textures
 
 All34 per-file licenses, credits, transformations and source URLs:
@@ -88,3 +198,4 @@ Saturn/Uranus/Neptune/Sun and ring/solar previews: Solar System Scope/INOVE,
 https://atlas.solarsystemscope.com/textures/, CC BY4.0. Adapted/resized by
 catoastro contributors,2026. Solar preview is representative and static.
 No NASA/JPL/Caltech/STScI endorsement is implied.
+
