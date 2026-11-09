@@ -38,13 +38,20 @@ REQUIRED_PATHS = (
     "data/jpleph/catoastro-planfit.bin",
     "libcdcwcs.dylib",
     "libchealpix.dylib",
-    "libplan404.dylib",
     "data/planet/xplanet",
     "skychart.app/Contents/Frameworks/libssl.3.dylib",
     "skychart.app/Contents/Frameworks/libcrypto.3.dylib",
 )
 FORBIDDEN_PREFIXES = ("data/quicksat",)
-FORBIDDEN_NAMES = {"libgetdss.dylib", "realsky"}
+FORBIDDEN_NAMES = {
+    "libgetdss.dylib",
+    "realsky",
+    "plan404",
+    "libplan404.dylib",
+    "libpasplan404.so.1",
+    "libplan404.so",
+    "libplan404.dll",
+}
 
 REQUIRED_REPORT_CHECKS = {
     "candidate": (
