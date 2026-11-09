@@ -49,18 +49,18 @@ jobs:
           git diff --exit-code -- requirements-dev.lock
       - name: Read-only private source access
         env:
-          CATOASTRO_SOURCE_SSH_KEY: ${{ secrets.CATOASTRO_SOURCE_SSH_KEY }}
+          NAVCELESTE_SOURCE_SSH_KEY: ${{ secrets.NAVCELESTE_SOURCE_SSH_KEY }}
         run: |
           set -euo pipefail
-          test -n "$CATOASTRO_SOURCE_SSH_KEY"
+          test -n "$NAVCELESTE_SOURCE_SSH_KEY"
           umask 077
           mkdir -p "$HOME/.ssh"
-          printf '%s\n' "$CATOASTRO_SOURCE_SSH_KEY" > "$HOME/.ssh/catoastro-source"
+          printf '%s\n' "$NAVCELESTE_SOURCE_SSH_KEY" > "$HOME/.ssh/navceleste-source"
           cp config/github-known-hosts "$HOME/.ssh/known_hosts"
           cat > "$HOME/.ssh/config" <<'SSHCONFIG'
           Host github.com
             User git
-            IdentityFile ~/.ssh/catoastro-source
+            IdentityFile ~/.ssh/navceleste-source
             IdentitiesOnly yes
             ForwardAgent no
             StrictHostKeyChecking yes
@@ -69,4 +69,4 @@ jobs:
         run: uv run --frozen --no-dev python -m cartes verify-inputs
       - name: Remove private source key
         if: always()
-        run: rm -f "$HOME/.ssh/catoastro-source"
+        run: rm -f "$HOME/.ssh/navceleste-source"

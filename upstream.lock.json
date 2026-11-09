@@ -4,7 +4,7 @@
   "sources": [
     {
       "name": "skychart",
-      "url": "ssh://git@github.com/pu-shd/catoastro.git",
+      "url": "ssh://git@github.com/pu-shd/navceleste.git",
       "ref": "refs/heads/main",
       "commit": "307eb96dd4224264472e0098bdce9d66f0500dfc",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
