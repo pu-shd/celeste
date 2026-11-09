@@ -69,6 +69,7 @@ jobs:
             build/reuse.json
             build/reuse-summary.json
             build/data-provenance-summary.json
+            build/branding-footprint.json
             build/test-results/junit.xml
           if-no-files-found: error
   dependency-lock:

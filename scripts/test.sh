@@ -40,6 +40,7 @@ case "$mode" in
     fi
     "$py" -m tools.compliance.data_provenance "$@"
     "$py" -m tools.compliance.modification_notices
+    "$py" -m tools.compliance.branding_footprint
     echo "OK: all compliance checks passed (see explicit exception summary)"
     ;;
   *) echo "FAILED: usage: $0 [--container|--local]" >&2; exit 2 ;;
