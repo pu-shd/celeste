@@ -104,7 +104,8 @@ def boundary_loops(polygons: list[list[Point]]) -> list[list[Point]]:
         if len(polygon) != 4:
             raise ValueError("expected four equal-area cell corners")
         points = [(round(ra % 360, 9) % 360, round(dec, 9)) for ra, dec in polygon]
-        for start, end in zip(points, points[1:] + points[:1], strict=True):
+        for index, start in enumerate(points):
+            end = points[(index + 1) % 4]
             if start == end:
                 raise ValueError("degenerate cell edge")
             if (end, start) in edges:

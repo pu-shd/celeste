@@ -69,3 +69,13 @@ corresponding source. No owner permission request or third-party contact occurre
 
 Acceptance still requires complete fork CI, packaging CI and a full provisional
 VM build/native/map pass. No owner manual tests or release stages are claimed.
+
+## Build-guest Python compatibility
+
+The build guest's bootstrap interpreter is Python3.9.6, while development/CI
+uses the locked Python3.13environment. A recorded Python3.9venv run initially
+failed on zip(strict=True), a newer API. The generator now walks each validated
+four-corner cell by index. Re-running the entire frozen regeneration under
+Python3.9.6 passes with all seven exact output hashes unchanged. The mandatory
+VM harness invokes the same guest interpreter; no dependency installation or
+upstream application code executes in the operator account.

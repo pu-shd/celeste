@@ -61,7 +61,7 @@
       "pipeline": "tools/data_pipeline/gaia_density.py",
       "review": "approved",
       "evidence": "docs/provenance/gaia-milkyway.md",
-      "evidence_sha256": "9dfd43bbadde8457cac943630a5ac06babf9539a4dce6c0d4e8af78cd89197a6"
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/milkyway/mwf.dat",
@@ -73,7 +73,7 @@
       "pipeline": "tools/data_pipeline/gaia_density.py",
       "review": "approved",
       "evidence": "docs/provenance/gaia-milkyway.md",
-      "evidence_sha256": "9dfd43bbadde8457cac943630a5ac06babf9539a4dce6c0d4e8af78cd89197a6"
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/milkyway/mwf.hdr",
@@ -85,7 +85,7 @@
       "pipeline": "tools/data_pipeline/gaia_density.py",
       "review": "approved",
       "evidence": "docs/provenance/gaia-milkyway.md",
-      "evidence_sha256": "9dfd43bbadde8457cac943630a5ac06babf9539a4dce6c0d4e8af78cd89197a6"
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/milkyway/mwl.dat",
@@ -97,7 +97,7 @@
       "pipeline": "tools/data_pipeline/gaia_density.py",
       "review": "approved",
       "evidence": "docs/provenance/gaia-milkyway.md",
-      "evidence_sha256": "9dfd43bbadde8457cac943630a5ac06babf9539a4dce6c0d4e8af78cd89197a6"
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/milkyway/mwl.hdr",
@@ -109,7 +109,7 @@
       "pipeline": "tools/data_pipeline/gaia_density.py",
       "review": "approved",
       "evidence": "docs/provenance/gaia-milkyway.md",
-      "evidence_sha256": "9dfd43bbadde8457cac943630a5ac06babf9539a4dce6c0d4e8af78cd89197a6"
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/openngc/ongc.hdr",
@@ -10575,7 +10575,7 @@
       "pipeline": "tools/data_pipeline/gaia_density.py",
       "review": "approved",
       "evidence": "docs/provenance/gaia-milkyway.md",
-      "evidence_sha256": "9dfd43bbadde8457cac943630a5ac06babf9539a4dce6c0d4e8af78cd89197a6"
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "data/planet/COPYING",
