@@ -7,28 +7,33 @@ explicitly deferred until after this handoff, including T12.8 repository renames
 
 ## Current work
 
-Phase 0 and all required Phase 1 task scopes are complete. Phase 2 (W12) is
-deferred by the owner except completed T12.6. W13 legal assets, validated SPDX
-inventory and complete corresponding-source outputs are implemented.
-T13.4 remains blocked: unrestricted redistribution rights for incorporated
-Hipparcos/Tycho catalogue data have not been established. Source scanner and
-pending-data inventories remain explicit; no release-wide clearance is claimed.
+A new owner-authorized run follows the c74 handoff. W12 deferral is lifted;
+NavCeleste name clearance is **cleared**. First merge upstream4.3-5056 (#92) and
+pass the full VM build/native suite before any rebrand change. The tagged diff
+contains two commits changing only Sesame requests and the Celestrak endpoint;
+no removed component or clean-room implementation changes. Native original-source
+URL vectors record25 checks/13 failures before the merge and25/0 afterward.
+Source PR40 passed all four CI jobs and merged;293 local source checks pass with no skips.
 
-Candidate **4.3-5054-c74**, built from fork main
-`2f412ffb4cf675cf170b5512eaf0229912e30fd1`, passes normal fetch/build and all three
-automated native checks. It passes31 arm64 link maps,37 renders,1127 exact data
-files, the complete legal/credit inventory, SPDX schema/hash validation and the
-nine-component source archive check. The local unsigned DMG is mounted and checked.
-See [the final handoff](catoastro-handoff.md) for paths, hashes and owner commands.
+Then execute T12.8 (fork rename only; cartes keeps its repository name), T12.1/
+.3/.4/.5/.7, icon drafts, and T10.8/#117. Bundle IDs use
+`io.github.pu-shd.navceleste` and `.varobs`/`.catgen`. After #92, versions use
+`4.3-5056-cN --provisional` until T12.7 establishes product versioning. The final
+report for this run will be `docs/plans/navceleste-handoff.md`.
 
-T13.4 remains blocked; the owner explicitly queued its catalogue remediation
-(#117) after this handoff. #114 has startup diagnostics and passing VM regression
-coverage, but its original owner symptom remains for manual retest. #47 remains
-open solely for the owner-only release attachment. The allowed execution ends
-with the handoff; W12 and T10.8 remain deferred.
+Rebrand approach: one branding unit owns all product identity; other units
+reference it. Preserve upstream PO files through an overlay/build substitution.
+Preserve T12.6 notices and CHANGES.md during rebranding; this latest instruction
+supersedes the earlier notice-renaming requirement. Add a checked allowlist and
+report of upstream files changed by branding, compared with upstream4.3-5056 and
+the accepted prebrand fork. Historical evidence remains unchanged.
 
-No host profile was accessed. Signing, notarization, final verification, manual
-tests, publication and third-party contact remain outside this run.
+T10.8 measures Gaia's naked-eye gaps, fills only those from a documented US public-
+domain source if available, otherwise BSC5 factual rows with attribution. Never
+ship Hipparcos/Tycho-derived data. Previous hard limits remain in force.
+
+The sections below retain the first run's historical evidence; its handoff is
+`catoastro-handoff.md`. T13.4 global rights remain unapproved pending this work.
 
 ## Task status
 
@@ -1351,3 +1356,25 @@ explicitly deferred; manual/sign/notary/verify/publish remain owner-only.
 
 See `docs/plans/catoastro-handoff.md` for complete evidence, draft links and exact
 owner commands. No release, third-party contact or forbidden stage occurred.
+
+
+### Owner authorization for the next run (2026-11-09)
+
+The owner lifted W12, cleared O2, authorized the fork repo rename to navceleste,
+and kept cartes unchanged (O9). Rename the packaging integration branch and
+milestone last in T12.8. #92 must pass a complete VM/native run first. Icon and
+release-note/DMG README outputs are drafts for owner review. A single branding
+unit and translation overlays minimize future upstream merge costs; preserve
+T12.6 notices/CHANGES and guard the upstream-file footprint with an allowlist.
+The final report is navceleste-handoff.md. No forbidden release stage is allowed.
+
+
+### Upstream4.3-5056 accepted in the fork; full VM gate pending
+
+Source PR40 headc1c0fe1bb038288e66f23a2996a5714e9c92b0bd passed all four jobs
+(CI42701056962) and merged as307eb96dd4224264472e0098bdce9d66f0500dfc, with an identical tree.
+The peeled upstream commit96b9810c is an ancestor. Native25-case URL regression
+vectors pass after recording13 expected baseline failures. Source293 local
+checks pass; no clean-room/frozen/rights exception changes occurred.
+Packaging now pins4.3-5056 and the actual merged fork commit. The next build is
+4.3-5056-c1 provisional. No rebrand starts before its complete VM/native pass.
