@@ -105,11 +105,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "b890ed75a9f38f47003d8d3276a6b3136d72e4ef3cdf1705b2b2ee491964b9fd"
     },
-    "skychart/library/wcs/poly.c": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "0bf27656a01e0ee70e4e8a155f5dd2941e15d54d8e2e04e0288fec8c1ac75956"
-    },
     "skychart/library/xplanet/README-xplanet-mac.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

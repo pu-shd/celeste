@@ -54,3 +54,11 @@ https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/bas
 NASA imagery guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
 No NASA review, sponsorship or endorsement is implied. See
 docs/provenance/earthmaps.md and LICENSES/LicenseRef-NASA-Public-Domain.txt.
+
+AstrOmatic polynomial fitting
+
+Copyright1998-2010 Emmanuel Bertin -- IAP/CNRS/UPMC. GNU GPL-3.0-or-later.
+SCAMP source revision d064c2fc7abc6cde43915ebf10a2b55c06b36ab3, poly.c/poly.h;
+imported into the WCS adapter with original notices retained.
+https://github.com/astromatic/scamp
+See docs/provenance/poly.md for original-runtime vectors and exact source hashes.

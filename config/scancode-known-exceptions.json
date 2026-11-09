@@ -786,12 +786,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "a875ddef6ee14cfc0091ef105fa2e155134c892b4c15993f4b3233356f550460"
     },
-    "skychart/library/wcs/poly.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "0bf27656a01e0ee70e4e8a155f5dd2941e15d54d8e2e04e0288fec8c1ac75956"
-    },
     "skychart/library/wcs/shrink.c": {
       "expression": null,
       "issue": "https://github.com/pu-shd/cartes/issues/27",

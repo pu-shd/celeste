@@ -133,6 +133,7 @@ about-credit-check: cdc$(EXEEXT)
 all: vector-math-check
 vector-math-check: cdc$(EXEEXT)
 	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/vector-math-tests.sh
+	../scripts/poly-vectors.sh
 endif
 .PHONY: sqlite-check
 all: sqlite-check
