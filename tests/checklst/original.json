@@ -1,0 +1,36 @@
+{
+  "src/upsi_checklst.pas": "06046e0308f4a0ff93df05d9ee8d8f4deeed86ac3ec05752c5dbb5d6aaac2cbc",
+  "tests/checklst/vectors.pas": "1e2a6c5af47403cd1f9c76fb569256c337d587e5c1376b49bcebcc8ee6556ca7",
+  "tests/checklst/bindings.pas": "c970454f8b250ebb0863925148d4afa936e89f874b6720c64c9e4a274ac6d467",
+  "tests/checklst/run-macos.sh": "711eb4abb4bfaabefa3e6133f7ace35bd45a636febf790e0b65444e2c7170211",
+  "compiler": "FPC3.2.3 commit12e49a77d1c5b801fe8e4a2f77df27aa3dce848b",
+  "lazarus_commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf",
+  "architecture": "arm64",
+  "widgetset": "Cocoa",
+  "golden": "cartes-golden-871eb2ec224989d3",
+  "repeat_processes": 2,
+  "fixtures": {
+    "before-script.txt": "52b73dc388de4e7a0c627433b4ae09753f58680e420aa2d83a244e393930ef58",
+    "before-bindings.txt": "4c22f602d63d191e6fdf9e04f849b0898d8b3019fdd10812ca1b20d4f87fc868"
+  },
+  "limitations": [
+    "Pinned Pascal Script native-call bridge raises unsupported-CPU errors on arm64; not a successful script-execution test.",
+    "Original Cocoa Header/ItemEnabled setters are ignored after handle realization; native bindings are compared against unchanged LCL.",
+    "Mouse/keyboard GUI interaction remains manual, unrun."
+  ],
+  "recorded_runner_path": "tests/checklst/record-original-macos.sh",
+  "runner_note": "Exact original VM runner retained under record-original-macos.sh; current run-macos.sh additionally compares replacement output against the frozen fixtures. No original observations changed.",
+  "toolchain": {
+    "arch": "arm64",
+    "developer_tools": "27.2.0.0.1792721180",
+    "developer_tools_kind": "command_line_tools",
+    "fpc": "3.2.3",
+    "fpc_path": "/Users/cartes/toolchain/fpc/bin/fpc",
+    "fpc_sha256": "7f3f3599832ce357c6c083e9713b9922d52b7820619ca4bb70f3c6fa492f9ce1",
+    "fpcdir": "/Users/cartes/toolchain/fpc/lib/fpc/3.2.3",
+    "macos": "27.2",
+    "macos_sdk": "27.2",
+    "sdk_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+  },
+  "diagnostics_sha256": "4144471eb484e4f52361fac6f44f0fa4b094af05a40a0cddb8681fbefdbd10d8"
+}

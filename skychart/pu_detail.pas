@@ -30,7 +30,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  u_help, u_translation, u_util, u_constant, pu_info, Clipbrd, UScaleDPI, synacode, u_grappavar,
+  u_help, u_translation, u_util, u_constant, pu_info, Clipbrd, UScaleDPI, synacode,
   LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, LazUTF8, LazFileUtils, cu_htmlview,
   Dialogs, StdCtrls, ComCtrls, ExtCtrls, Menus, StdActns, ActnList, LResources,
   Buttons, LazHelpHTML_fix, types;
@@ -220,7 +220,7 @@ procedure Tf_detail.FormShow(Sender: TObject);
 begin
   FSameposition := False;
   FSetPos := 0;
-  Button4.Visible:=GrappavarOpen;
+  Button4.Visible:=false;
 end;
 
 procedure Tf_detail.Timer1Timer(Sender: TObject);

@@ -119,6 +119,21 @@ NASA imagery guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
 No NASA review, sponsorship or endorsement is implied. See
 docs/provenance/earthmaps.md and LICENSES/LicenseRef-NASA-Public-Domain.txt.
 
+AstrOmatic polynomial fitting
+
+Copyright1998-2010 Emmanuel Bertin -- IAP/CNRS/UPMC. GNU GPL-3.0-or-later.
+SCAMP source revision d064c2fc7abc6cde43915ebf10a2b55c06b36ab3, poly.c/poly.h;
+imported into the WCS adapter with original notices retained.
+https://github.com/astromatic/scamp
+See docs/provenance/poly.md for original-runtime vectors and exact source hashes.
+
+CheckLst Pascal Script adapter
+Independent catoastro2026 implementation, GPL-3.0-or-later, from the reviewed
+public API specification and recorded original observations. Native control
+behavior is provided by Lazarus LCL CheckLst; Pascal Script remains credited
+separately above. Spec, process attestation and exact VM vector comparison:
+docs/specs/checklst.md and docs/provenance/checklst.md.
+
 Gaia DR3 / XHIP star catalog and CDS services
 
 Credit: ESA/Gaia/DPAC. Gaia mission data are processed by the Gaia Data
@@ -180,6 +195,7 @@ Preferred SFD source and Debian20120503-4 generation/package rules are retained
 in corresponding source under data/sources/freefont. See data/font-source.json
 and docs/provenance/freefont.md. The embedding exception does not remove source
 obligations for redistribution of the font itself.
+
 
 Planet and moon textures
 

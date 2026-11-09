@@ -1,3 +1,10 @@
+/*
+ SPDX-License-Identifier: GPL-2.0-or-later
+ SPDX-FileCopyrightText: Patrick Chevalley
+ Modified by catoastro contributors, 2026.
+ Metadata only; original source body preserved.
+ Project grant and authorship: docs/provenance/project-wrappers.md
+ CATOASTRO PROJECT NOTICE END */
 /* File passpice.c
    
    Shared library for using SPICE from Skychart

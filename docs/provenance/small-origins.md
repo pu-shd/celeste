@@ -8,7 +8,7 @@ The exact historical file identities and primary references are recorded in
 separates existing notices from newly established evidence. It does not assert
 that an author history entry grants permission, that a bundled license text
 alone applies to every file, or that published equations establish independent
-implementation. No algorithms or data were rewritten for this work.
+implementation. This initial inventory predates the owner-authorized replacements summarized below.
 
 ## Established grant and preserved expression
 
@@ -58,3 +58,32 @@ remain T8.4 work. This partial provenance/notice correction does not close T8.4,
 assert release-wide license cleanliness, approve any baseline exception or waive
 REUSE, ScanCode, link-map, build or native gates. Reimplementation from papers
 requires the owner's express instruction under T8.4 and has not been performed.
+
+## Current replacement resolution (2026-11-09)
+
+The initial unresolved findings above describe the historical originals; their
+identities remain frozen in small-origins.json. The owner subsequently explicitly
+authorized replacement, superseding the earlier permission-wait state.
+
+- Used WCS polynomial implementation: replaced by the exact explicitly GPL3+
+  SCAMP2010 sources, with all462 original observations matching under identical
+  compilers on Linux ARM64 and macOS ARM64. See [poly.md](poly.md).
+- Optional GRAPPAVar integration: removed after freezing original identities,
+  preserving normal Gaia stars and explicit user data. See
+  [grappa-retirement.md](grappa-retirement.md).
+- UnitParser CheckLst adapter: replaced through separate specification, review
+  and isolated implementation processes. Its replacement matches both original
+  VM fixtures exactly, including native binding checks in both Cocoa handle
+  states. The existing unsupported arm64 Pascal Script native-call bridge is
+  explicitly retained as a limitation. See [checklst.md](checklst.md).
+- The two project integration wrappers passpice.c and CDCcomponents now have
+  bounded maintainer GPL2-or-later grant evidence and SPDX metadata; every
+  original code byte is retained. This uses the explicit published program
+  grant plus project authorship/role evidence, not history alone or a NASA
+  public-domain assertion. See [project-wrappers.md](project-wrappers.md).
+
+Only the specifically resolved exceptions were removed. Full integration CI,
+application VM build, automated-native launch and strengthened link-map checks
+remain necessary for task acceptance. Global source/data exceptions outside this
+scope remain visible for T13.4; this record does not approve them or claim a
+release-wide clean license scan.

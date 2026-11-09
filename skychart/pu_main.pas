@@ -38,7 +38,7 @@ uses
   {$endif}
   lclstrconsts, XMLConf, u_help, u_translation, cu_catalog, cu_planet, cu_fits, cu_calceph,
   cu_database, fu_chart, cu_tcpserver, pu_config_time, pu_config_observatory, pu_precession,
-  pu_config_display, pu_config_pictures, pu_indigui, pu_config_catalog, pu_prepoint, u_grappavar,
+  pu_config_display, pu_config_pictures, pu_indigui, pu_config_catalog, pu_prepoint,
   pu_config_solsys, pu_config_chart, pu_config_system, pu_config_internet, pu_updcatalog,
   cu_radec, pu_config_calendar, pu_planetinfo, cu_sampclient, cu_vodata, pu_catgen,
   pu_obslist, fu_script, pu_scriptengine, u_constant, u_util, UScaleDPI, pu_configdirect,
@@ -840,7 +840,6 @@ type
     procedure DetailToObslist(chart: string; ra, Dec: double; cat, nm, desc: string);
     procedure CenterFindObj(chart: string);
     procedure NeighborObj(chart: string);
-    procedure GrappaVarNeighborObj(chart: string);
     procedure ConnectDB(updversion: string = '');
     procedure ImageSetFocus(Sender: TObject);
     procedure SetScriptMenu(Sender: TObject);
@@ -1470,7 +1469,6 @@ begin
     f_info.OnAddToObsList:=DetailToObslist;
     f_detail.OnCenterObj := CenterFindObj;
     f_detail.OnNeighborObj := NeighborObj;
-    f_detail.OnVarNeighborObj := GrappaVarNeighborObj;
     f_detail.OnKeydown := FormKeyDown;
     f_obslist.planet := planet;
     f_obslist.FileNameEdit1.FileName := slash(HomeDir) + f_obslist.DefaultList;
@@ -1519,9 +1517,6 @@ begin
     catalog.LoadMilkywaydot(slash(appdir) + slash('data') + slash('milkyway') + 'milkyway.dat');
     catalog.LoadStarName(slash(appdir) + slash('data') + slash('common_names'), Lang);
     catalog.GetGaiaVersion;
-    // open gaia grappavar
-    if DirectoryExists(slash(PrivateCatalogDir)+'grappavar') then
-      OpenGrappavar(slash(PrivateCatalogDir)+'grappavar');
     f_search.cfgshr := catalog.cfgshr;
     f_search.showpluto := def_cfgsc.ShowPluto;
     f_search.SesameUrlNum := cfgm.SesameUrlNum;
@@ -3106,7 +3101,6 @@ begin
     configrightbar.Free;
     CloseCalcephSat;
     CloseCalcephBody;
-    CloseGrappavar;
     if NeedRestart then
       ExecNoWait(ParamStr(0));
     if VerboseMsg then
@@ -11839,25 +11833,6 @@ begin
           de:=f_detail.de;
           Precession(jd2000,sc.cfgsc.JDChart,ra,de);
           ListRaDec(ra, de, 0.5*deg2rad, false, 10,100);
-          f_info.SortRadius(ra,de);
-          break;
-        end;
-end;
-
-procedure Tf_main.GrappaVarNeighborObj(chart: string);
-var
-  i: integer;
-  ra, de: double;
-begin
-  for i := 0 to MultiFrame1.ChildCount - 1 do
-    if MultiFrame1.Childs[i].DockedObject is Tf_chart then
-      if MultiFrame1.Childs[i].Caption = chart then
-        with MultiFrame1.Childs[i].DockedObject as Tf_chart do
-        begin
-          ra:=f_detail.ra;
-          de:=f_detail.de;
-          ListGrappaVar(ra, de);
-          Precession(jd2000,sc.cfgsc.JDChart,ra,de);
           f_info.SortRadius(ra,de);
           break;
         end;

@@ -39,6 +39,8 @@ case "${1:---container}" in
       .venv/bin/python -m tools.compliance.compile_report \
         --directory build/compile --output build/compile-summary.json
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/vector-math-tests.sh
+      ./scripts/poly-vectors.sh
+
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/gaia-density-vectors.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/ephemeris-vectors.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/sort-vectors.sh

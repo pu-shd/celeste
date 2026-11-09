@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source_path": "skychart/library/wcs/poly.c",
+  "source_sha256": "0bf27656a01e0ee70e4e8a155f5dd2941e15d54d8e2e04e0288fec8c1ac75956",
+  "header_sha256": "e55f94c0110df707b72ca6d58fdc407e952057f3c99ad369bac5c472e0e1e9a3",
+  "recorder_sha256": "970ce71f895ce75e7c47bfb75b663fee9e6583079eb3c2946abd704076d1585c",
+  "before_sha256": "30d94ebfc84ff35aed6553fab3dd75463453791b750aadb38c797287c29e7aa3",
+  "compiler": {
+    "tag": "gcc:14.2.0-bookworm",
+    "digest": "sha256:ab78e7a512cead0e90364bb21f91c299a913e8b19fc481bf700d97218524f46d",
+    "platform": "linux/arm64"
+  },
+  "scope": "WCS inverse-projection polynomial APIs as used: 2 dimensions, one group, all degrees1..9,144-point fit grid, NULL weights/extbasis; seeded basis order, shifts, coefficients and interior predictions.",
+  "comparison": "Exact transcript at nine decimal places; magnitude below0.0000000005 prints positive zero. Independent known-polynomial prediction error must remain <=0.00000005. These bounds were frozen before replacing source.",
+  "observations": 462
+}

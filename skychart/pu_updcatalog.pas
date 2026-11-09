@@ -25,7 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 interface
 
-uses u_constant, u_util, u_translation, UScaleDPI, downloaddialog, cu_calceph, u_grappavar,
+uses u_constant, u_util, u_translation, UScaleDPI, downloaddialog, cu_calceph,
   cu_httpdownload, cu_catalog, FileUtil, cu_database, cu_planet, md5, zipper, LazFileUtils,
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Grids, ComCtrls, StdCtrls, Types;
 
@@ -394,6 +394,8 @@ begin
       if copy(buf,1,1)='#' then continue;
       Splitrec2(buf,';',row);
       if row.Count<14 then continue;
+      // Retired optional GRAPPA reader; preserve other variable catalogs.
+      if (row[0]='variable star')and(StrToIntDef(row[9],-1)=4) then continue;
       if row[1] > cdcver then continue; // skip catalog not supported by this version of the program
       // type of object
       if row[0]='star' then grid:=GridStar
@@ -877,14 +879,6 @@ begin
     if InstallInfo.cattype='kernel' then
     begin
       Fplanet.load_de(MaxInt); // clear current file in cache
-    end;
-  end
-  else if InstallInfo.catnum=4 then  // grappavar
-  begin
-    if InstallInfo.cattype='variable star' then
-    begin
-      CloseGrappavar;
-      OpenGrappavar(slash(PrivateCatalogDir)+'grappavar');
     end;
   end;
 end;

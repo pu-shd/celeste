@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_path": "skychart/library/wcs/poly.c",
+  "source_sha256": "0bf27656a01e0ee70e4e8a155f5dd2941e15d54d8e2e04e0288fec8c1ac75956",
+  "header_sha256": "e55f94c0110df707b72ca6d58fdc407e952057f3c99ad369bac5c472e0e1e9a3",
+  "recorder_sha256": "970ce71f895ce75e7c47bfb75b663fee9e6583079eb3c2946abd704076d1585c",
+  "before_sha256": "d712f54f9d7c4ddd7732110d7dbc9854384627cc10c8d2d04bd0b50a40403d07",
+  "observations": 462,
+  "comparison": "Exact transcript at nine decimal places; magnitude below0.0000000005 prints positive zero. Independent known-polynomial prediction error must remain <=0.00000005. These bounds were frozen before replacing source.",
+  "compiler": {
+    "version": "Apple clang21.0.0 (clang-2100.4.1.1)",
+    "platform": "darwin/arm64",
+    "macos": "27.2",
+    "flags": [
+      "-std=c99",
+      "-O2",
+      "-arch",
+      "arm64",
+      "-mmacosx-version-min=11.0"
+    ]
+  },
+  "procedure": "Original pinned source compiled and observed first, then licensed replacement compiled under the same compiler/flags in the same boundary-checked VM; transcripts matched byte-exactly.",
+  "platform_difference": "Three predictions round differently at the ninth decimal between GCC14.2.0 Linux and Apple Clang21 macOS. Each platform requires its own exact original transcript; unchanged nine-place and independent-error rules.",
+  "evidence": "work/catoastro-execution/T8.4-poly-original-macos-driver.log"
+}

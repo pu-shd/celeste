@@ -10,11 +10,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "8cc28424ea901077d17a07bdf6d76f27bb6116b93f513d4b47c7a24d401b9034"
     },
-    "skychart/component/cdccomponents.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "b24a98fd140afc06b08492cddb058f8da46963598bb36b401e818294c1079ca3"
-    },
     "skychart/component/license.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -80,11 +75,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "50d24253593bba09472a8dd2539b65002a73cc7ff98a4b3d37ccab7bebe0dc9c"
     },
-    "skychart/library/spice/passpice.c": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "a38f9439f41df91a286dfadf34e75febecd3f36b6643f5d6b1e4b8d9bc8f1525"
-    },
     "skychart/library/sqlite/Makefile.win": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -104,11 +94,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "b890ed75a9f38f47003d8d3276a6b3136d72e4ef3cdf1705b2b2ee491964b9fd"
-    },
-    "skychart/library/wcs/poly.c": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "0bf27656a01e0ee70e4e8a155f5dd2941e15d54d8e2e04e0288fec8c1ac75956"
     },
     "skychart/library/xplanet/README-xplanet-mac.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
@@ -130,11 +115,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "5d7728f173abe9a61cae655f839f8ce6b4381d81f27e2eff28c15f0a6ad0da80"
     },
-    "skychart/u_grappavar.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Retained third-party-derived helper: source grant must be documented before approval.",
-      "sha256": "8266897b88603e8ec4d4945d0a54a1a8c1dc01fa149d88d9f7b714b464c1556b"
-    },
     "skychart/units/i386-linux-gtk/readme.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -154,11 +134,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b"
-    },
-    "skychart/upsi_checklst.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/28",
-      "reason": "Retained third-party-derived helper: source grant must be documented before approval.",
-      "sha256": "06046e0308f4a0ff93df05d9ee8d8f4deeed86ac3ec05752c5dbb5d6aaac2cbc"
     },
     "system_integration/MacOSX/data/openssl-mac.tgz": {
       "issue": "https://github.com/pu-shd/cartes/issues/38",

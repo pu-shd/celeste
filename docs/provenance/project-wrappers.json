@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "license": "GPL-2.0-or-later",
+  "grant_url": "https://www.ap-i.net/skychart/en/documentation/software_license",
+  "grant_page_sha256": "161bd5608e29b4c3398628b6e5fb5679692a191102e6b127f4cf9c0c6353c438",
+  "retrieved": "2026-11-09",
+  "scope": "Two project-authored integration wrappers only; no CSPICE or Lazarus dependency grant is asserted.",
+  "files": [
+    {
+      "path": "skychart/component/cdccomponents.pas",
+      "original_sha256": "b24a98fd140afc06b08492cddb058f8da46963598bb36b401e818294c1079ca3",
+      "introduction": "f598655ebc1373f6cb826b9b4f6d64fb99517450"
+    },
+    {
+      "path": "skychart/library/spice/passpice.c",
+      "original_sha256": "a38f9439f41df91a286dfadf34e75febecd3f36b6643f5d6b1e4b8d9bc8f1525",
+      "introduction": "a453f9881c3593dfe0846efb8dce6b8fece61df1"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "owner_instruction": "Remove or replace GRAPPAVar-derived examples; removal chosen for the optional reader and its integrations.",
+  "retired_catalog": {
+    "type": "variable star",
+    "id": 4
+  },
+  "user_files": "Preserve user-owned catalog files; no runtime deletion.",
+  "files": [
+    {
+      "path": "skychart/u_grappavar.pas",
+      "size": 11920,
+      "sha256": "8266897b88603e8ec4d4945d0a54a1a8c1dc01fa149d88d9f7b714b464c1556b"
+    },
+    {
+      "path": "skychart/pu_main.pas",
+      "size": 499636,
+      "sha256": "8e920484966823327e4211d2ff3044553067987a18402c8f994c39d27b518830"
+    },
+    {
+      "path": "skychart/pu_detail.pas",
+      "size": 9658,
+      "sha256": "2e859badcbc4422a51a13480395f03fa93660bb995bfd1aeb421c14502623250"
+    },
+    {
+      "path": "skychart/fu_chart.pas",
+      "size": 254084,
+      "sha256": "c339463fc70ac0c8af509d87e5af01b004336bf83b547fc288cfc3764c6b067b"
+    },
+    {
+      "path": "skychart/pu_updcatalog.pas",
+      "size": 39496,
+      "sha256": "a414f4b404b0dafc596e0d4ac5f09c287d21a96e6bfc9217b58f67241ac27f94"
+    },
+    {
+      "path": "skychart/cdc.lpr",
+      "size": 6138,
+      "sha256": "7308a61086c3640a983648b901b5f6285a95d7a2a089df05b18c3a09122b0642"
+    },
+    {
+      "path": "skychart/cdc.lpi",
+      "size": 35675,
+      "sha256": "0026a4606fa75ffcbb234365d2a812dee35ed07aa4ae5a69479721e0fbec2e57"
+    }
+  ]
+}

@@ -133,6 +133,7 @@ about-credit-check: cdc$(EXEEXT)
 all: vector-math-check
 vector-math-check: cdc$(EXEEXT)
 	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/vector-math-tests.sh
+	../scripts/poly-vectors.sh
 endif
 .PHONY: sqlite-check
 all: sqlite-check
@@ -152,6 +153,11 @@ https-check: cdc$(EXEEXT)
 endif
 
 ifeq ($(OS_TARGET),darwin)
+.PHONY: checklst-check
+all: checklst-check
+checklst-check: cdc$(EXEEXT)
+	CATOASTRO_LAZARUS="$(LAZDIR)" ../tests/checklst/run-macos.sh
+
 .PHONY: gaia-density-check
 all: gaia-density-check
 gaia-density-check: cdc$(EXEEXT) library_all

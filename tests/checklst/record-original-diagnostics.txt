@@ -1,0 +1,96 @@
+empty: runtime Exception: This code is not supported on this CPU at the moment!
+getters: runtime Exception: This code is not supported on this CPU at the moment!
+setters: runtime Exception: This code is not supported on this CPU at the moment!
+toggle2: runtime Exception: This code is not supported on this CPU at the moment!
+toggle3: runtime Exception: This code is not supported on this CPU at the moment!
+bulk00: runtime Exception: This code is not supported on this CPU at the moment!
+bulk01: runtime Exception: This code is not supported on this CPU at the moment!
+bulk10: runtime Exception: This code is not supported on this CPU at the moment!
+bulk11: runtime Exception: This code is not supported on this CPU at the moment!
+bulk-gray: runtime Exception: This code is not supported on this CPU at the moment!
+bulk-unchecked: runtime Exception: This code is not supported on this CPU at the moment!
+inherited: runtime Exception: This code is not supported on this CPU at the moment!
+casefold: runtime Exception: This code is not supported on this CPU at the moment!
+register: runtime Exception: This code is not supported on this CPU at the moment!
+readonly: [Error] (1:27): Read-only property
+onearg: [Error] (1:38): Invalid number of parameters
+noindex: [Error] (1:25): Invalid number of parameters
+extra-property: [Error] (1:19): Unknown identifier 'HEADERCOLOR'
+bad-index-type: [Error] (1:37): Type mismatch
+bad-state-type: [Error] (1:42): Type mismatch
+bad-event-arity: [Error] (1:75): Type mismatch
+bad-click-arity: [Error] (1:91): Type mismatch
+events: runtime Exception: This code is not supported on this CPU at the moment!
+clear-events: runtime Exception: This code is not supported on this CPU at the moment!
+empty: runtime Exception: This code is not supported on this CPU at the moment!
+getters: runtime Exception: This code is not supported on this CPU at the moment!
+setters: runtime Exception: This code is not supported on this CPU at the moment!
+toggle2: runtime Exception: This code is not supported on this CPU at the moment!
+toggle3: runtime Exception: This code is not supported on this CPU at the moment!
+bulk00: runtime Exception: This code is not supported on this CPU at the moment!
+bulk01: runtime Exception: This code is not supported on this CPU at the moment!
+bulk10: runtime Exception: This code is not supported on this CPU at the moment!
+bulk11: runtime Exception: This code is not supported on this CPU at the moment!
+bulk-gray: runtime Exception: This code is not supported on this CPU at the moment!
+bulk-unchecked: runtime Exception: This code is not supported on this CPU at the moment!
+inherited: runtime Exception: This code is not supported on this CPU at the moment!
+casefold: runtime Exception: This code is not supported on this CPU at the moment!
+register: runtime Exception: This code is not supported on this CPU at the moment!
+readonly: [Error] (1:27): Read-only property
+onearg: [Error] (1:38): Invalid number of parameters
+noindex: [Error] (1:25): Invalid number of parameters
+extra-property: [Error] (1:19): Unknown identifier 'HEADERCOLOR'
+bad-index-type: [Error] (1:37): Type mismatch
+bad-state-type: [Error] (1:42): Type mismatch
+bad-event-arity: [Error] (1:75): Type mismatch
+bad-click-arity: [Error] (1:91): Type mismatch
+events: runtime Exception: This code is not supported on this CPU at the moment!
+clear-events: runtime Exception: This code is not supported on this CPU at the moment!
+empty: runtime Exception: This code is not supported on this CPU at the moment!
+getters: runtime Exception: This code is not supported on this CPU at the moment!
+setters: runtime Exception: This code is not supported on this CPU at the moment!
+toggle2: runtime Exception: This code is not supported on this CPU at the moment!
+toggle3: runtime Exception: This code is not supported on this CPU at the moment!
+bulk00: runtime Exception: This code is not supported on this CPU at the moment!
+bulk01: runtime Exception: This code is not supported on this CPU at the moment!
+bulk10: runtime Exception: This code is not supported on this CPU at the moment!
+bulk11: runtime Exception: This code is not supported on this CPU at the moment!
+bulk-gray: runtime Exception: This code is not supported on this CPU at the moment!
+bulk-unchecked: runtime Exception: This code is not supported on this CPU at the moment!
+inherited: runtime Exception: This code is not supported on this CPU at the moment!
+casefold: runtime Exception: This code is not supported on this CPU at the moment!
+register: runtime Exception: This code is not supported on this CPU at the moment!
+readonly: [Error] (1:27): Read-only property
+onearg: [Error] (1:38): Invalid number of parameters
+noindex: [Error] (1:25): Invalid number of parameters
+extra-property: [Error] (1:19): Unknown identifier 'HEADERCOLOR'
+bad-index-type: [Error] (1:37): Type mismatch
+bad-state-type: [Error] (1:42): Type mismatch
+bad-event-arity: [Error] (1:75): Type mismatch
+bad-click-arity: [Error] (1:91): Type mismatch
+events: runtime Exception: This code is not supported on this CPU at the moment!
+clear-events: runtime Exception: This code is not supported on this CPU at the moment!
+empty: runtime Exception: This code is not supported on this CPU at the moment!
+getters: runtime Exception: This code is not supported on this CPU at the moment!
+setters: runtime Exception: This code is not supported on this CPU at the moment!
+toggle2: runtime Exception: This code is not supported on this CPU at the moment!
+toggle3: runtime Exception: This code is not supported on this CPU at the moment!
+bulk00: runtime Exception: This code is not supported on this CPU at the moment!
+bulk01: runtime Exception: This code is not supported on this CPU at the moment!
+bulk10: runtime Exception: This code is not supported on this CPU at the moment!
+bulk11: runtime Exception: This code is not supported on this CPU at the moment!
+bulk-gray: runtime Exception: This code is not supported on this CPU at the moment!
+bulk-unchecked: runtime Exception: This code is not supported on this CPU at the moment!
+inherited: runtime Exception: This code is not supported on this CPU at the moment!
+casefold: runtime Exception: This code is not supported on this CPU at the moment!
+register: runtime Exception: This code is not supported on this CPU at the moment!
+readonly: [Error] (1:27): Read-only property
+onearg: [Error] (1:38): Invalid number of parameters
+noindex: [Error] (1:25): Invalid number of parameters
+extra-property: [Error] (1:19): Unknown identifier 'HEADERCOLOR'
+bad-index-type: [Error] (1:37): Type mismatch
+bad-state-type: [Error] (1:42): Type mismatch
+bad-event-arity: [Error] (1:75): Type mismatch
+bad-click-arity: [Error] (1:91): Type mismatch
+events: runtime Exception: This code is not supported on this CPU at the moment!
+clear-events: runtime Exception: This code is not supported on this CPU at the moment!

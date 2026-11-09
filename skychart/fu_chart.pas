@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  BGRABitmap, BGRABitmapTypes, u_orbits, u_grappavar,
+  BGRABitmap, BGRABitmapTypes, u_orbits,
   pu_mount, pu_getdss, pu_imglist, pu_prepoint,
   u_translation, pu_detail, cu_skychart, u_constant, u_util, pu_image,
   gcatunit, pu_obslist, pu_mosaic, synacode,
@@ -356,7 +356,6 @@ type
     procedure Identdetail(X, Y: integer);
     function ListXY(X, Y: integer; r: integer = 12; allobj:boolean=true; mincount:integer=0): boolean;
     function ListRaDec(ra, de, r: double; allobj:boolean=true; mincount:integer=0; maxcount:integer=100): boolean;
-    function ListGrappaVar(ra, de: double): boolean;
     procedure rotation(rot: double);
     procedure GetSunImage;
     procedure CKeyDown(Key: word; Shift: TShiftState);
@@ -3181,40 +3180,6 @@ begin
     FListInfo(buf, msg);
 end;
 
-function Tf_chart.ListGrappaVar(ra, de: double): boolean;
-var
-  list: TGrappaSearchList;
-  i,n:integer;
-  buf, msg: string;
-  cra,cde: double;
-begin
-  Result := False;
-  if locked then
-    exit;
-  ra := rmod(ra + pi2, pi2);
-  SearchGrappavar(ra,de, 6, list); // J2000 ,  fov=1°
-  n:=Length(list);
-  buf:='';
-  for i:=0 to n-1 do begin
-    cra:=deg2rad*list[i].ra;
-    cde:=deg2rad*list[i].dec;
-    CoordJ2000toChart(cra, cde);
-    buf:=buf + 'GrappaVar';
-    buf:=buf + tab + ARpToStr(rmod(rad2deg * cra / 15 + 24, 24));
-    buf:=buf + tab + DEpToStr(rad2deg * cde);
-    buf:=buf + tab + '  *';
-    buf:=buf + tab + sc.catalog.cfgcat.GaiaVersion+' '+IntToStr(list[i].source_id);
-    buf:=buf + tab + 'mG:'+FormatFloat(f3,list[i].g);
-    buf:=buf + tab + 'mBP:'+FormatFloat(f3,list[i].b);
-    buf:=buf + tab + 'mRP:'+FormatFloat(f3,list[i].r);
-    buf:=buf + tab + 'Class:'+list[i].variclass;
-    buf:=buf + crlf;
-  end;
-  msg:='Found '+inttostr(n)+' variable stars';
-  if assigned(FListInfo) then
-    FListInfo(buf, msg);
-end;
-
 procedure Tf_chart.Image1MouseUp(Sender: TObject; Button: TMouseButton;
   Shift: TShiftState; X, Y: integer);
 begin
@@ -3939,7 +3904,6 @@ var
   nam, ref, gaiaid: string;
   emagn,amagn: double;
   ename, enum,efam,sh,sg,sg1,sg2,ediam,albedo,eperiod,amin,amax,u: string;
-  grappavar: TStringList;
 
   function Bold(s: string): string;
   var
@@ -4429,18 +4393,6 @@ begin
       if amin<>'' then txt:=txt + html_b + rsAmplitudeMin +': ' + htms_b + amin + html_br;
       if amax<>'' then txt:=txt + html_b + rsAmplitudeMax +': ' + htms_b + amax + html_br;
       txt:=txt + html_b + rsQualityFlag +': ' + htms_b + u + html_br;
-    end;
-  end;
-
-  // Gaia variable information
-  if gaiaid>'' then begin
-    if ReadGrappavar(gaiaid,grappavar) then begin
-      txt:=txt + html_br + html_b + '<a href="' + URL_GRAPPA_Info + '">' +
-           rsGAIAVariable+ '</a>' + ':' + htms_b;
-      for i:=0 to grappavar.Count-1 do
-        txt:=txt+ html_br + grappavar[i];
-      txt:=txt+html_br;
-      grappavar.Free;
     end;
   end;
 

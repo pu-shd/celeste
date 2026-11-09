@@ -462,7 +462,7 @@
         <DefaultFilename Value="component/zoomimage/zoomimage.lpk"/>
       </Item23>
     </RequiredPackages>
-    <Units Count="99">
+    <Units Count="98">
       <Unit0>
         <Filename Value="cdc.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -1036,13 +1036,9 @@
         <IsPartOfProject Value="True"/>
       </Unit96>
       <Unit97>
-        <Filename Value="u_grappavar.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit97>
-      <Unit98>
         <Filename Value="u_constellation.pas"/>
         <IsPartOfProject Value="True"/>
-      </Unit98>
+      </Unit97>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
