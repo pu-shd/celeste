@@ -14,8 +14,8 @@ pass with maximum 0.049583 arcsec, alongside the unchanged primary gate.
 T5.2 c32 VM/native and original full manifests pass after the scratch-name fix;
 its source branch is incorporating current main before final integration.
 T6.1 static review passes; original-control runtime recording and all-form
-instantiation remain pending. T7.1's actual Linux SQLite tests pass; new license
-annotations are being clarified after a scan failure. T8.1 follows accepted O4;
+instantiation remain pending. T7.1 c33 native SQLite tests pass; the first Linux driver bypassed the new
+Makefile all hook, so its direct invocation and license annotations are being fixed. T8.1 follows accepted O4;
 its memo and unsent upstream-message draft are on this branch.
 
 REUSE and ScanCode still report explicit unresolved findings for later tasks;
@@ -47,7 +47,7 @@ stages remain unrun.
 | [#19](https://github.com/pu-shd/cartes/issues/19) | T5.2 | In progress | Source PR #11: c32 VM/native, all frozen manifests /2646 checks, native external 10 checks and Linux eight tests pass. CI 42537733356 green; integrating fitted-data main before final merge. |
 | [#20](https://github.com/pu-shd/cartes/issues/20) | T6.1 | In progress | Separate spec and review processes; 147 Float/Long resource controls inventoried. Review found one incorrect test tag; correction and missing MouseUpDown coverage in progress. No runtime acceptance yet. |
 | [#21](https://github.com/pu-shd/cartes/issues/21) | T6.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#22](https://github.com/pu-shd/cartes/issues/22) | T7.1 | In progress | Source PR #13; MAL section 9a election and SQLite-only package. Linux application CRUD/rollback tests pass; scan rejected new ambiguous license labels, which are being clarified. c33 VM candidate in progress. |
+| [#22](https://github.com/pu-shd/cartes/issues/22) | T7.1 | In progress | Source PR #13; MAL section 9a election and SQLite-only package. c33 native application suite passes 32 checks. First Linux compiler job bypassed the new all hook; explicit invocation is being added. Scan rejected new ambiguous labels; clarification in progress. |
 | [#23](https://github.com/pu-shd/cartes/issues/23) | T7.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | In progress | O4 already accepts the interpretation. Source PR #14 records seven exact truncated notices and corrects the INDI GUI tag to its explicit GPL-3.0-or-later grant; owner memo and unsent upstream draft prepared. VM/CI acceptance pending. |
 | [#25](https://github.com/pu-shd/cartes/issues/25) | T8.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
