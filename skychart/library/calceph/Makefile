@@ -14,7 +14,7 @@ ifneq ($(findstring Darwin,$(OSTYPE)),)
   SO_Name       = libcalceph.dylib
   ifeq ($(CPU_TARGET),aarch64)
     CFLAGS        = -DHAVE_CONFIG_H -I. -O2 -fPIC $(arch_flags) -arch arm64 -Wno-implicit-function-declaration -mmacos-version-min=11.0
-    LIBFLAGS      = -arch arm64 -Wl,-single_module -dynamiclib -mmacos-version-min=11.0
+    LIBFLAGS      = -arch arm64 -Wl,-single_module -dynamiclib -mmacos-version-min=11.0 -Wl,-map,$@.map
   else
     CFLAGS        = -DHAVE_CONFIG_H -I. -O2 -fPIC $(arch_flags) -arch x86_64 -Wno-implicit-function-declaration -mmacos-version-min=10.14
     LIBFLAGS      = -arch x86_64 -Wl,-single_module -dynamiclib -mmacos-version-min=10.14

@@ -1,6 +1,9 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+set -euo pipefail
 
-destdir=$1
+destdir=${1:?installation prefix is required}
 
 if [ -z "$destdir" ]; then
    export destdir=/tmp/skychart
@@ -19,11 +22,7 @@ install -v -m 644 system_integration/MacOSX/pkg/skychart.app/Contents/PkgInfo $d
 install -v -m 755 -s skychart/cdc  $destdir/skychart.app/Contents/MacOS/skychart
 install -v -m 644 system_integration/MacOSX/pkg/skychart.app/Contents/Resources/README.rtf $destdir/skychart.app/Contents/Resources/
 install -v -m 644 system_integration/MacOSX/pkg/skychart.app/Contents/Resources/cdcIcon2.icns $destdir/skychart.app/Contents/Resources/
-if [ $CPU_TARGET = aarch64 ]; then
-  tar xvzf system_integration/MacOSX/data/openssl-mac-arm64.tgz -C $destdir/skychart.app/Contents/Frameworks/
-else
-  tar xvzf system_integration/MacOSX/data/openssl-mac.tgz -C $destdir/skychart.app/Contents/Frameworks/
-fi
+./scripts/copy-openssl.sh "$destdir/skychart.app/Contents/Frameworks"
 install -d -m 755 $destdir/varobs.app
 install -d -m 755 $destdir/varobs.app/Contents
 install -d -m 755 $destdir/varobs.app/Contents/MacOS
