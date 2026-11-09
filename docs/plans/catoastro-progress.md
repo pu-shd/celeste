@@ -954,3 +954,15 @@ blocked label removed. Usage trace confirms polynomial fitting is used by WCS,
 GRAPPA is an optional catalog integration, and CheckLst is a Pascal Script adapter.
 Record vectors first, preserve gates and provenance; use isolated spec/review/
 implementation processes for any clean-room code. No owner response is awaited.
+
+### T10.3 complete planetary texture VM validation in progress
+
+Source PR32 includes accepted Gaia/c64 data plus34 per-texture licenses, credits,
+pinned inputs and output hashes;33 JPEGs regenerated and HST OPAL Jupiter kept
+byte-identical. Existing dimensions and the distinct solar-disk/ring formats are
+preserved.252 source local checks PASS/zero skips; original vectors recorded first.
+Packaging PR102 strengthens the native gate from3 to37 mandatory previews:
+all34 files plus the original Earth PNG/JPEG and Moon PNG probes. Each exported
+preview hash and decoded bitmap is independently rechecked.404 local checks PASS.
+Candidate4.3-5054-c66 runs the full VM/native/render/map/data path; acceptance
+requires every preview plus1125-file installed comparison and subsequent inspection.
