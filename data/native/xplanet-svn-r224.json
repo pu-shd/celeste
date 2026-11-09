@@ -1,0 +1,1174 @@
+{
+  "schema_version": 1,
+  "revision": 224,
+  "base_url": "https://svn.code.sf.net/p/xplanet/code/!svn/bc/224/trunk/",
+  "files": [
+    {
+      "path": "AUTHORS",
+      "sha256": "2c5a88a6dafde2de9b2a2383b774d228d00306ee967c3a3bab6c93c56de64550",
+      "size": 500
+    },
+    {
+      "path": "COPYING",
+      "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+      "size": 17992
+    },
+    {
+      "path": "ChangeLog",
+      "sha256": "3a1dfc85629e3048c442bf7959b9bea1a883a0e6a6e89a900fbad66329d17829",
+      "size": 8288
+    },
+    {
+      "path": "INSTALL",
+      "sha256": "35b0bccd2404ac53bf801fe91a7aecb135513cb3043b0d6f6f1b6c3fc7e79e65",
+      "size": 9240
+    },
+    {
+      "path": "Makefile.am",
+      "sha256": "6a80f3f8e086957088aae8dbc658cb9556aa72bec83b65a2b7c3ac3d9c41576f",
+      "size": 1402
+    },
+    {
+      "path": "Makefile.in",
+      "sha256": "59f6ae4a385d760be9cf07d46654eb50291d2a4270e01f7af247c24be49fe066",
+      "size": 31436
+    },
+    {
+      "path": "NEWS",
+      "sha256": "d93292413b3ca07ea2890eb2456cd6feb91302d8b3b3257d5624007e38e584e3",
+      "size": 3612
+    },
+    {
+      "path": "README",
+      "sha256": "48169a502af597aacb157df9efa181f68a09c4724d583473c123c16e0f7e816d",
+      "size": 20909
+    },
+    {
+      "path": "TODO",
+      "sha256": "2d097292e65106cf28a1673c2ddfcf3fec9c436b2ab7a2edeffcd5a6e4d94486",
+      "size": 285
+    },
+    {
+      "path": "acinclude.m4",
+      "sha256": "8d555da684d028bbc347912ce5b6caadd02705f6850a8663d396120079963246",
+      "size": 36139
+    },
+    {
+      "path": "aclocal.m4",
+      "sha256": "99a7bfa35b1f53cfc720e3165aaff9e34e48846107f95ba5169eabfbe105d264",
+      "size": 42924
+    },
+    {
+      "path": "compile",
+      "sha256": "cf686b3cb1f8f8ffc4f0295671f2fce476f6187e98a456dd2b71ec0c1d2a407c",
+      "size": 7383
+    },
+    {
+      "path": "config.guess",
+      "sha256": "212ed51b61056da74c6d6711a9faf43d5b5b6008fdc1c79330e49cce10d77caf",
+      "size": 41449
+    },
+    {
+      "path": "config.h.in",
+      "sha256": "726cf095a7686d8d036d14617bf170bbb6874cbe901a5baa2bec8a02e7265b31",
+      "size": 2864
+    },
+    {
+      "path": "config.sub",
+      "sha256": "39dc19dcb4de74c5ec26012d95a40c87a2553d53122d1902ed4cb3d2b1abd4c7",
+      "size": 29986
+    },
+    {
+      "path": "configure",
+      "sha256": "c2e837f826d7f39fd424a5b21b51b9c3b28b183bcec196cdea8d54ac842ba9e3",
+      "size": 269301
+    },
+    {
+      "path": "configure.ac",
+      "sha256": "e36c4473545bbffc08e5a801a9788ef6c46a3f647368e85ac9de9c6b3a92070b",
+      "size": 3069
+    },
+    {
+      "path": "depcomp",
+      "sha256": "91497ade5fdbd680e79fdff1bb932995dfa54781ce80801fe11412abad02667b",
+      "size": 13303
+    },
+    {
+      "path": "install-sh",
+      "sha256": "af166d734eb657b0a13e2b9a195127780dece079a67ee739d5013347cb4926c5",
+      "size": 6315
+    },
+    {
+      "path": "missing",
+      "sha256": "f038345dab184e538098d22a8edc423762da66a90ebe269f23bfef85287cd30c",
+      "size": 6872
+    },
+    {
+      "path": "mkinstalldirs",
+      "sha256": "83cea13a5eb25b445d916d7a2184f3513227bc3b70735f086b3446d2d4676952",
+      "size": 1988
+    },
+    {
+      "path": "pkg.m4",
+      "sha256": "a4046b4795803251f46fd9e73601d7507a269a1a2da2819f8bc9a68cd3770c6c",
+      "size": 5221
+    },
+    {
+      "path": "src/Makefile.am",
+      "sha256": "d0a01c4da058fec36f05b5982b6079a5e8c6742e0727a81ed45faf1c8d6d06bf",
+      "size": 1634
+    },
+    {
+      "path": "src/Makefile.in",
+      "sha256": "54590beadadfd97c37438281ec256426eee7ed3b6506bef9fcdac87bfdc900e8",
+      "size": 32277
+    },
+    {
+      "path": "src/Map.cpp",
+      "sha256": "ff06e690bbc3dadadccd500d2e91cc7a06a45297a5784b9700fe7d8601cbddbe",
+      "size": 33176
+    },
+    {
+      "path": "src/Map.h",
+      "sha256": "27434e52462024e472a0f0e17631993e8f2d4fbe8743bb1bb88382bef8842983",
+      "size": 2899
+    },
+    {
+      "path": "src/Options.cpp",
+      "sha256": "b8c1e27e2aba505709ee702810124818f99000839d3952c4a2fd7199f07fd9b4",
+      "size": 34056
+    },
+    {
+      "path": "src/Options.h",
+      "sha256": "493c8da6504d624d448d0126a19f9cf7f4952b641bc0d34c9f83fba78df28f57",
+      "size": 12492
+    },
+    {
+      "path": "src/ParseGeom.c",
+      "sha256": "6f48fee2b940ed7069931e1990b927566e5d95e6c5020631321eb373dcdba0a6",
+      "size": 4882
+    },
+    {
+      "path": "src/ParseGeom.h",
+      "sha256": "46eff5a53d81c25bdde7c9e824a6eed946a35622be344616d2ec0825d4fcc697",
+      "size": 2988
+    },
+    {
+      "path": "src/PlanetProperties.cpp",
+      "sha256": "e984c1222627f45aad404cc4932746751c832392c29df47c911c63d4d0e341f6",
+      "size": 3823
+    },
+    {
+      "path": "src/PlanetProperties.h",
+      "sha256": "b3b57341681f7b7cc48dbbac016e6a540fda66fd33473a18724543e8b1f18e3b",
+      "size": 7745
+    },
+    {
+      "path": "src/Ring.cpp",
+      "sha256": "1d3a737cd7914ea8c4a727bd9c28f9802002c82f8848fc1543e39d0db25cad45",
+      "size": 7647
+    },
+    {
+      "path": "src/Ring.h",
+      "sha256": "2e41f17ae6c83ca6122665a7ae1c8a5ddf31f50ffab58f31550387a438b00d47",
+      "size": 2116
+    },
+    {
+      "path": "src/Satellite.cpp",
+      "sha256": "e5ca3092551fa30970a3babeff0464127143b1c7a210f026c2d6791b87616547",
+      "size": 3821
+    },
+    {
+      "path": "src/Satellite.h",
+      "sha256": "84daf2920d6ce373a8f6aeb0dde0eac305ceac2cafee6a11e2dd74bd007fa69b",
+      "size": 606
+    },
+    {
+      "path": "src/Separation.cpp",
+      "sha256": "7ec9573bd9420e135cd129534b647c6c561d02f5b4f5ea04d099b095910819bb",
+      "size": 3657
+    },
+    {
+      "path": "src/Separation.h",
+      "sha256": "23f155818399dafe963d03519bf6121c270f320ed36e9cd8d8cc6d6f2ed266a5",
+      "size": 657
+    },
+    {
+      "path": "src/View.cpp",
+      "sha256": "abd87e4ac34201d873f3ef9361baf67d6f9551577f408663c41ade1217ea5c4d",
+      "size": 3790
+    },
+    {
+      "path": "src/View.h",
+      "sha256": "8476a7790f9d6d23fdcc7c6de2f0d730298e9d7996999d461f39331f813fd233",
+      "size": 1589
+    },
+    {
+      "path": "src/body.h",
+      "sha256": "251d759eaf7ecc83940da4dfad1ad4feafed7b4bae4c38ff96f8bcad846a5cb2",
+      "size": 1176
+    },
+    {
+      "path": "src/buildPlanetMap.cpp",
+      "sha256": "a8fb17b511b7641266f506e84cc6b111802a949aa801aac356b21a8ebc962a79",
+      "size": 2876
+    },
+    {
+      "path": "src/buildPlanetMap.h",
+      "sha256": "38d6da167604da3924c735a33c2f79acff6effcbb03e619d80b983391c628c93",
+      "size": 484
+    },
+    {
+      "path": "src/createMap.cpp",
+      "sha256": "82627e04c14b2f1fe070be7a26b516a6a87eb49de5a4abbd004dd6882d1647fb",
+      "size": 5596
+    },
+    {
+      "path": "src/createMap.h",
+      "sha256": "a53baa3b2e4963f0e218ccf96df40a35a1b91380ad667a686fef8800193b0301",
+      "size": 405
+    },
+    {
+      "path": "src/drawMultipleBodies.cpp",
+      "sha256": "a0613da22f5df2bc6ed75583eb95dfbf395ee02e57d06cc6555f105b9766fa19",
+      "size": 18528
+    },
+    {
+      "path": "src/drawProjection.cpp",
+      "sha256": "490f59a7c0c6563e871767c6d3889b44b76c4cfec21cd5c18fee434bd9c5d5f4",
+      "size": 9052
+    },
+    {
+      "path": "src/findBodyXYZ.cpp",
+      "sha256": "e9e20a006f4d1990f99dc3f921fe31ea9960fb92ba733bd9c36048fd5b736d3b",
+      "size": 2343
+    },
+    {
+      "path": "src/findBodyXYZ.h",
+      "sha256": "74f44506856636c6f78459b93924fba077122a8a46bc9e81c800e41c8e62d90c",
+      "size": 452
+    },
+    {
+      "path": "src/findFile.cpp",
+      "sha256": "551e4a3f1d17b0aeccd0d289adf6e4cf92aeef882fcbd40e86aa46aea6ade323",
+      "size": 2700
+    },
+    {
+      "path": "src/findFile.h",
+      "sha256": "d59b67ff68e68f1a31fac753110ed917b77ac44f7659cd58c9103c053001c44e",
+      "size": 284
+    },
+    {
+      "path": "src/getopt.c",
+      "sha256": "f5f4d7d382858e7c226b2b9857f4d981d4d04cfaf03d50399f2fe0c779bcc42a",
+      "size": 34090
+    },
+    {
+      "path": "src/getopt.h",
+      "sha256": "2e233c8206903a5d6dfce8b87d8595ec1af6e212c387d741f229ca2cf5627e3d",
+      "size": 6458
+    },
+    {
+      "path": "src/getopt1.c",
+      "sha256": "92d1f8b2c63a5f590be8a33f8a2657769e435f351f4ad6152333687eb0492d36",
+      "size": 4520
+    },
+    {
+      "path": "src/keywords.h",
+      "sha256": "af543e703259487df95c20b7bb282c7620ffa7ff1281073fb88a2a889a2dda6a",
+      "size": 4248
+    },
+    {
+      "path": "src/libannotate/Annotation.cpp",
+      "sha256": "ca46bccc9a58a5600e932fde1a273b04ba121e05d8681763f4eac2edadcbb144",
+      "size": 263
+    },
+    {
+      "path": "src/libannotate/Annotation.h",
+      "sha256": "afca76deaf42991417eb68517905770291574177b68c7c178fdebb1019cdf269",
+      "size": 443
+    },
+    {
+      "path": "src/libannotate/Icon.cpp",
+      "sha256": "e741c996f8d0e79048d7ffbac27da903e484725955560cc21bfa78469bbe7eb6",
+      "size": 2036
+    },
+    {
+      "path": "src/libannotate/Icon.h",
+      "sha256": "44e10a1e44a23c6c27b202c29f2f6ce09387e731ca3aefcadd3d3bd80d6919ac",
+      "size": 483
+    },
+    {
+      "path": "src/libannotate/LineSegment.cpp",
+      "sha256": "7a64fff5a684622ab75e7e631c0fe2e87ca1d246d41b83e5d553d13c6f03a518",
+      "size": 3610
+    },
+    {
+      "path": "src/libannotate/LineSegment.h",
+      "sha256": "fb64553d92e034b5d36015fd3d015dad1c142650b941baabbfa12307b15a797c",
+      "size": 501
+    },
+    {
+      "path": "src/libannotate/Makefile.am",
+      "sha256": "600e69b8517fc42a4e0ca39d14e1ac3d8c672b1cfead657d8e43fa6537ebb0c1",
+      "size": 659
+    },
+    {
+      "path": "src/libannotate/Makefile.in",
+      "sha256": "c3a7e937294e5e060acbf1093d48cb1ad94152eefbc582542c7140a19b434acd",
+      "size": 20925
+    },
+    {
+      "path": "src/libannotate/Symbol.cpp",
+      "sha256": "bed5ccc966200d7e31ca86b3672a55e4b9a2831e8437bbd662d1ce43833068ec",
+      "size": 1464
+    },
+    {
+      "path": "src/libannotate/Symbol.h",
+      "sha256": "3765395d7170948865bec2971eb757816b8950c102067c05c767e0f389bf84ec",
+      "size": 553
+    },
+    {
+      "path": "src/libannotate/Text.cpp",
+      "sha256": "50bdb79e5527a49036c0450ba0da1254649be3388869e27d3824dc2b935f85c2",
+      "size": 5850
+    },
+    {
+      "path": "src/libannotate/Text.h",
+      "sha256": "70a09d748802bdbc8831cc697b7c242496b9badd2cdcd823bb2aeb9d71f16a0c",
+      "size": 1619
+    },
+    {
+      "path": "src/libannotate/addArcs.cpp",
+      "sha256": "2c6e0cc840cab95f7ffc1a29379167ac0ae2f19b77ad0f0cbe4b2e835b80f413",
+      "size": 8971
+    },
+    {
+      "path": "src/libannotate/addMarkers.cpp",
+      "sha256": "ede679e003cbf784c592be4df46d752a1df1e6549c780d682756bcaaee316dab",
+      "size": 14959
+    },
+    {
+      "path": "src/libannotate/addSatellites.cpp",
+      "sha256": "8dfa1b3a25e91d6edf7b79291ce663430e4a1464811ece49125d8ae3561c7b82",
+      "size": 17886
+    },
+    {
+      "path": "src/libannotate/addSpiceObjects.cpp",
+      "sha256": "150fe5bf604da1782cb665d585cc0e137ae4588271189b1e4a91c994ca63c0ee",
+      "size": 17922
+    },
+    {
+      "path": "src/libannotate/arrangeMarkers.cpp",
+      "sha256": "dafd62410c3bb8e1626326b5e862e0c98f153206002e33cb161f799994090639",
+      "size": 2015
+    },
+    {
+      "path": "src/libannotate/drawArc.cpp",
+      "sha256": "fdc87dafb93773f081aa539eec9f7985c9c4653255202e2030e49cb415648814",
+      "size": 2722
+    },
+    {
+      "path": "src/libannotate/drawArc.h",
+      "sha256": "43161b687b17865acae7223e6ecd5a1f982ac6353d69e13c8d953fc778a674b1",
+      "size": 509
+    },
+    {
+      "path": "src/libannotate/drawCircle.cpp",
+      "sha256": "2c01039e6b019eac0e5bc163ea0106dfe6b2a624d6a2866d9041c8b0e0f4c156",
+      "size": 2384
+    },
+    {
+      "path": "src/libannotate/drawCircle.h",
+      "sha256": "9aba2f78475866d9f87cf3bfa06e701f10c3cfbe1f84998693c15c0946c2a965",
+      "size": 457
+    },
+    {
+      "path": "src/libannotate/libannotate.h",
+      "sha256": "799e8c35164ced807710ba1e7ea5753a05a9e28dbc486d9fa2fba1d3b5bf4589",
+      "size": 1977
+    },
+    {
+      "path": "src/libdisplay/DesktopPicture.m",
+      "sha256": "05c037ddc576097c1a527f8d0a4f008dc3ef5db0a9b7334298734111d130ab67",
+      "size": 5689
+    },
+    {
+      "path": "src/libdisplay/DisplayBase.cpp",
+      "sha256": "3e21d67387d6c00df5b3a97154e35f1986ed5aecf131fb9130df3ae191033057",
+      "size": 19746
+    },
+    {
+      "path": "src/libdisplay/DisplayBase.h",
+      "sha256": "9ae49ede2fe6afe4b79c47623b8f4f7496e5da01c1b494a7c16505493cf38827",
+      "size": 2256
+    },
+    {
+      "path": "src/libdisplay/DisplayMSWin.cpp",
+      "sha256": "451de0d03fe913140a05cd8d38a236cf22173906a8a7ba1c14dd7e1822a0252c",
+      "size": 2653
+    },
+    {
+      "path": "src/libdisplay/DisplayMSWin.h",
+      "sha256": "696318617b71e445a17d777239b464dbc6bf1bff5c67dcc0ad70fa4732f86515",
+      "size": 284
+    },
+    {
+      "path": "src/libdisplay/DisplayMacAqua.cpp",
+      "sha256": "e04664851b12d794c5d01bdd50317901bfc645f6a5d6504d1b4aaafec6275381",
+      "size": 3469
+    },
+    {
+      "path": "src/libdisplay/DisplayMacAqua.h",
+      "sha256": "9b68127699a671f36c94ab491116f29cd4a1e31dda7fa881fe8318eabf074cba",
+      "size": 278
+    },
+    {
+      "path": "src/libdisplay/DisplayOutput.cpp",
+      "sha256": "8f39e752b6a3b04704a5e7ac442967c02b99529dc789e286ae0fbfb05a59e854",
+      "size": 1905
+    },
+    {
+      "path": "src/libdisplay/DisplayOutput.h",
+      "sha256": "fac8ac90ef3febd00532031a2ad2b300f35e4471fcd5e603e1bb0816bb730afe",
+      "size": 291
+    },
+    {
+      "path": "src/libdisplay/DisplayX11.cpp",
+      "sha256": "260d835a9854dbd6009ea64264e133ab54b29692d213f45e72260132fb919765",
+      "size": 16596
+    },
+    {
+      "path": "src/libdisplay/DisplayX11.h",
+      "sha256": "79b19cac14d51d8d459c9166e6a670e1f949c059bd1f34685e33eea2e42b51e0",
+      "size": 716
+    },
+    {
+      "path": "src/libdisplay/Makefile.am",
+      "sha256": "41b9b4180ae4d38abd584778ced528cf72932bcc0c9cceb47bbe8eba7ed67a25",
+      "size": 1515
+    },
+    {
+      "path": "src/libdisplay/Makefile.in",
+      "sha256": "daa17d7da0bb33defd08eebb8dee86affbb6d6818f6579e0e99261b8d62c97e9",
+      "size": 25033
+    },
+    {
+      "path": "src/libdisplay/TextRenderer.cpp",
+      "sha256": "30f77342a7eef093c13b29ace210541db055581b96c834bb3acba3214f01e53b",
+      "size": 7371
+    },
+    {
+      "path": "src/libdisplay/TextRenderer.h",
+      "sha256": "8f6003774ebafa2dce86d1ce6ddc196ce3155f8a152831958b197d04609fc86c",
+      "size": 1455
+    },
+    {
+      "path": "src/libdisplay/TextRendererFT2.cpp",
+      "sha256": "b0a4c6437941d41ab125d0d53543a2f7ff17fb55fc19a79f12677a288db5ebd0",
+      "size": 7416
+    },
+    {
+      "path": "src/libdisplay/TextRendererFT2.h",
+      "sha256": "70f0b35e8dc2b73c58bec7eb14cc0d596aae8d5b77e3bd852aed3945bb908860",
+      "size": 918
+    },
+    {
+      "path": "src/libdisplay/TextRendererPangoFT2.cpp",
+      "sha256": "85c974cee79f320f1aeb24a80567a0865e7258394f3fd283294d499c159bb306",
+      "size": 4020
+    },
+    {
+      "path": "src/libdisplay/TextRendererPangoFT2.h",
+      "sha256": "54a15f4db92a80f2d33b21e3426264e1efdd104e529c52163b61735f0ac3f4f6",
+      "size": 977
+    },
+    {
+      "path": "src/libdisplay/Timer.cpp",
+      "sha256": "e01c7cfcacf42baa589113b3c9a7e57bfa11ad54ba834065b1054efab3c22655",
+      "size": 1570
+    },
+    {
+      "path": "src/libdisplay/Timer.h",
+      "sha256": "c4fda73449a27bfd716cdd979ae19eb373221be3912ba8a709838bbf3a1b5da9",
+      "size": 455
+    },
+    {
+      "path": "src/libdisplay/TimerMacAqua.cpp",
+      "sha256": "e05a1d92643881abb2a680b1c5be80209aa9fbb2ca02e965f0c64ffbec66b855",
+      "size": 6684
+    },
+    {
+      "path": "src/libdisplay/TimerMacAqua.h",
+      "sha256": "57ef1a1d5e44c4d5295f53d47c3b0c9c800c8fc7dddf760bb3757f551bdb1146",
+      "size": 329
+    },
+    {
+      "path": "src/libdisplay/TimerX11.cpp",
+      "sha256": "ae98cfb296fae26fc78a1fb5fca337a27f26ad9ca533235cbd9544ccbeefcd2e",
+      "size": 5212
+    },
+    {
+      "path": "src/libdisplay/TimerX11.h",
+      "sha256": "162d4ea43c12ce9e3ea54d00f3ed29fd1a236f2286b712af0d4bf2534a2eef53",
+      "size": 629
+    },
+    {
+      "path": "src/libdisplay/getDisplay.cpp",
+      "sha256": "0b6c965e27abacb485acb1d5bf418e00d6dc4f8b8ebb4ebcdf37e988fcfa7a79",
+      "size": 851
+    },
+    {
+      "path": "src/libdisplay/getTextRenderer.cpp",
+      "sha256": "e3554c2bbded1bacbd8bc72034411eeeedfebeb8b3f895eba65d82fdf5bb6e9d",
+      "size": 539
+    },
+    {
+      "path": "src/libdisplay/getTimer.cpp",
+      "sha256": "5379c4eadaa35eba049b4a7db7f402866e92d69d93d03242675444d6c05943af",
+      "size": 566
+    },
+    {
+      "path": "src/libdisplay/libdisplay.h",
+      "sha256": "1650113c17e0b9b64d981452d0a9e5b924ff95e7c606e0b086f61692f1bf88dd",
+      "size": 130
+    },
+    {
+      "path": "src/libdisplay/libtimer.h",
+      "sha256": "89bd9ec3eb45297da36dca10c7ce788a38e7574b4bca049e864487e20270dbdb",
+      "size": 178
+    },
+    {
+      "path": "src/libdisplay/vroot.h",
+      "sha256": "a19d542adff9d32f3f6a3d83e9dcc51f6c4ce9a487739cc19893f0171aa5ed49",
+      "size": 6059
+    },
+    {
+      "path": "src/libephemeris/Ephemeris.cpp",
+      "sha256": "eceec13e070896c5a2efd43675e8cba9600b70f1c061f26ea80dfb715c72b6b2",
+      "size": 81
+    },
+    {
+      "path": "src/libephemeris/Ephemeris.h",
+      "sha256": "c498da5c6f43f31d54e54745f06d64eda90e543ea684c8f97fb69a6ce62ca705",
+      "size": 251
+    },
+    {
+      "path": "src/libephemeris/EphemerisHigh.cpp",
+      "sha256": "425fdff89d0bbecdc2d5382ced3a9022c054c6d8360a82065f55a9da1bc78c15",
+      "size": 2363
+    },
+    {
+      "path": "src/libephemeris/EphemerisHigh.h",
+      "sha256": "e58453036da70a7ed3a36ff81791dc44036d2e7d887434510efe7e3ee1d129ea",
+      "size": 374
+    },
+    {
+      "path": "src/libephemeris/EphemerisLow.cpp",
+      "sha256": "cfbd01cd636a3c3361ddf262435ea9cca9ddc71d94f13e6768a1f040e50b56d3",
+      "size": 14426
+    },
+    {
+      "path": "src/libephemeris/EphemerisLow.h",
+      "sha256": "6d6522049ce63074efb9467ab4ef84ee37da37d436067ec8aad2001a5e5c9914",
+      "size": 1212
+    },
+    {
+      "path": "src/libephemeris/EphemerisSpice.cpp",
+      "sha256": "3ca1fc673898278607b6ed4780f7a0599f183a38b6bdf895f4bdd5a93279a0e9",
+      "size": 893
+    },
+    {
+      "path": "src/libephemeris/EphemerisSpice.h",
+      "sha256": "5fbb813098307724314d734192c9bae0166e85e2999b7536252180b4a681f313",
+      "size": 338
+    },
+    {
+      "path": "src/libephemeris/Makefile.am",
+      "sha256": "0e00ad3d000dce737d65cce99a1ad0718d362734bd08361b2fc463b98e766206",
+      "size": 615
+    },
+    {
+      "path": "src/libephemeris/Makefile.in",
+      "sha256": "0bcc046ff78855b6d0ce065442296dca16282462e62b736ff9c66e312f9da9bc",
+      "size": 24204
+    },
+    {
+      "path": "src/libephemeris/ephemerisWrapper.cpp",
+      "sha256": "e277ca7b50ff4f64d4ba9b91c89c9f7a89227b7ac441e1c613bfbaed07288de9",
+      "size": 3724
+    },
+    {
+      "path": "src/libephemeris/ephemerisWrapper.h",
+      "sha256": "a16d96a07ffb6c7820013a10329e902b899e007775fe81f72eb79e90b07191af",
+      "size": 436
+    },
+    {
+      "path": "src/libephemeris/jpl_int.h",
+      "sha256": "b5dfd8e714e87c4be7bf74dcd7d60a88946e745c21ee8900bcc9b757f20e1ada",
+      "size": 850
+    },
+    {
+      "path": "src/libephemeris/jpleph.cpp",
+      "sha256": "8b316c6e36733bc8ee03dae569327b6986b6fd0abfcc768901de750501c6120c",
+      "size": 32698
+    },
+    {
+      "path": "src/libephemeris/jpleph.h",
+      "sha256": "c30a9b7e4aa085000449efb30e9a140cf9f6fedf7df04be3ec72a6cefde7f117",
+      "size": 2701
+    },
+    {
+      "path": "src/libephemeris/libmoons/Makefile.am",
+      "sha256": "ec175461ba5f9b3efe29d848ad7d5419f61f460b602c9b9355171fa7a073ba11",
+      "size": 287
+    },
+    {
+      "path": "src/libephemeris/libmoons/Makefile.in",
+      "sha256": "f2c7078751fbc9434404a1e6c1a0e95089c6ee34ea19d29740d260805a545100",
+      "size": 18943
+    },
+    {
+      "path": "src/libephemeris/libmoons/earth.cpp",
+      "sha256": "5a8f6aa21135173e0b19d52ee4cbb69da4072868b15592d2e1508c745494cb3c",
+      "size": 8390
+    },
+    {
+      "path": "src/libephemeris/libmoons/elp82b.h",
+      "sha256": "efa9b05e1d4a9872672578abdc9ce29551054c68da1ec24a4f24efb7eb9a93ef",
+      "size": 25219
+    },
+    {
+      "path": "src/libephemeris/libmoons/jupiter.cpp",
+      "sha256": "fd461b9c6eefa4ebf4fc3567bf64024eccfc178dc0debc5d681e77f24be76db3",
+      "size": 23749
+    },
+    {
+      "path": "src/libephemeris/libmoons/libmoons.h",
+      "sha256": "e7c78551a0875c4551de484c369a570601eccf11f86c1a4210437ab8051ae084",
+      "size": 741
+    },
+    {
+      "path": "src/libephemeris/libmoons/mars.cpp",
+      "sha256": "ddc7965147c5078a8d0efd14a263a327210b08a97cee51cd8985f8540e47697f",
+      "size": 2766
+    },
+    {
+      "path": "src/libephemeris/libmoons/neptune.cpp",
+      "sha256": "a919c339cc184d4acc814127209b9db9779ff5de256d4396209232c82e519963",
+      "size": 3002
+    },
+    {
+      "path": "src/libephemeris/libmoons/pluto.cpp",
+      "sha256": "a3aba2be4b653b12440ced88c28c71bf8fed7f66b4778fa714d927d7b24f8659",
+      "size": 1132
+    },
+    {
+      "path": "src/libephemeris/libmoons/saturn.cpp",
+      "sha256": "9e961a17c7a612a335e83f57c3ad554ffdd62d704944f8b46cd589173e4a0498",
+      "size": 9435
+    },
+    {
+      "path": "src/libephemeris/libmoons/tass17.h",
+      "sha256": "527ab5db500c86e1109f2ec7c0eb0f22ffb706aa3a629618733bc9a13f1fe619",
+      "size": 197580
+    },
+    {
+      "path": "src/libephemeris/libmoons/uranus.cpp",
+      "sha256": "ad215e9f79de35e303b13fa2e152bbf344d399bcf28f33f5c8188f5665293fd2",
+      "size": 16300
+    },
+    {
+      "path": "src/libephemeris/pluto.cpp",
+      "sha256": "308a76679ffd11bdf6fd835871cc732a66f898ef87c62ed240b2a3a213f4695a",
+      "size": 16204
+    },
+    {
+      "path": "src/libimage/Image.cpp",
+      "sha256": "7f1f49521c0dd0a2f942cbdd5abe40afdddf528e72492ed79e71ea71391e4286",
+      "size": 7562
+    },
+    {
+      "path": "src/libimage/Image.h",
+      "sha256": "66cd47eece4235058a90a9d78589fbe69db68b15b3ddfa5d2bc3cef797bdc969",
+      "size": 998
+    },
+    {
+      "path": "src/libimage/Makefile.am",
+      "sha256": "9daa84636ffe42849534069ca3c61af891510bad8e63f570a0fc0414491880b2",
+      "size": 672
+    },
+    {
+      "path": "src/libimage/Makefile.in",
+      "sha256": "45c8c0c2ea19b736688261c1b87c2834c739a9a467575f44d58bb299515a60cf",
+      "size": 21089
+    },
+    {
+      "path": "src/libimage/ReadImage.cpp",
+      "sha256": "73039bf79d6997abce89ea11285440ac946d258bb3d564a09cb555e263edb31b",
+      "size": 3392
+    },
+    {
+      "path": "src/libimage/WriteImage.cpp",
+      "sha256": "b84aed89e3500e989d265959c63994e55cb4fd2f3e7de300feebd9f4303e78be",
+      "size": 3991
+    },
+    {
+      "path": "src/libimage/bmp.c",
+      "sha256": "54f6403f9896870cddf1628382da242d17d1904ebecce417154b5e90f3215c21",
+      "size": 4404
+    },
+    {
+      "path": "src/libimage/gif.c",
+      "sha256": "57efdecbcba3cfb79a8fbaa44aa6fbb77ee10610dbedc353851c1e63c1e32013",
+      "size": 21305
+    },
+    {
+      "path": "src/libimage/jpeg.c",
+      "sha256": "089f173be924c898f03c466db144c0a1685295f903ff86f6f51fdf6d474e787d",
+      "size": 3935
+    },
+    {
+      "path": "src/libimage/png.c",
+      "sha256": "54017d948d964f5328f17b402752f01ddfef1a8ac7c7e0002e73bb046fa90d6b",
+      "size": 7057
+    },
+    {
+      "path": "src/libimage/pnm.c",
+      "sha256": "2425539d66a97a8415b4ad2db2070058d862d98e690b338a7fcb80ba40e6c234",
+      "size": 4688
+    },
+    {
+      "path": "src/libimage/tiff.c",
+      "sha256": "372bc2aadbeea383ca82580b8741c5e62ef119bb31a9a4dc899788fbdcfe6dfd",
+      "size": 3303
+    },
+    {
+      "path": "src/libmultiple/Makefile.am",
+      "sha256": "6bcec1a37296b23f0379ce1882e0af1ae10fb8d8bfecf1a85e562c0f01d1717d",
+      "size": 396
+    },
+    {
+      "path": "src/libmultiple/Makefile.in",
+      "sha256": "3025ecf6832eccf72119baf03885b8ebf6f74554e26cfd4915d0047a693a5223",
+      "size": 19275
+    },
+    {
+      "path": "src/libmultiple/RayleighScattering.cpp",
+      "sha256": "847f2c603d2e66c345871c0ef2f97673c61ac3d9e474d22af6e7c7168ead1941",
+      "size": 26074
+    },
+    {
+      "path": "src/libmultiple/RayleighScattering.h",
+      "sha256": "bee7895efb154b640bd25ecc81795cb26045c718d9feb4467faa6e4946e465f3",
+      "size": 2220
+    },
+    {
+      "path": "src/libmultiple/addOrbits.cpp",
+      "sha256": "442b2a0dff819a7a0bde4c442c05358abb1db4bb1107267841c611f0943be799",
+      "size": 3492
+    },
+    {
+      "path": "src/libmultiple/drawEllipsoid.cpp",
+      "sha256": "843b14e22c2a009d3b3f6cafd517072c1a461378b47eaef29cb5ff41a8183345",
+      "size": 4586
+    },
+    {
+      "path": "src/libmultiple/drawRings.cpp",
+      "sha256": "4af3468936e6c0b481bffa5d78325c84fda78786ffe9e7cd56cfd8d17c91fbe9",
+      "size": 4793
+    },
+    {
+      "path": "src/libmultiple/drawSphere.cpp",
+      "sha256": "fed43ae2f020542367742b4057de11d73e8a7a6665d8e2f4edc508673cda0859",
+      "size": 8113
+    },
+    {
+      "path": "src/libmultiple/drawStars.cpp",
+      "sha256": "d088ac474faec63f13f874ad256548e4b44ca6647f6d29f754c3ff75b5ab999e",
+      "size": 3022
+    },
+    {
+      "path": "src/libmultiple/drawSunGlare.cpp",
+      "sha256": "d03f3e1a7fbe3ba977e95e738a726281af33a1a4d4bfc6fe09574945cf98e9ac",
+      "size": 1189
+    },
+    {
+      "path": "src/libmultiple/libmultiple.h",
+      "sha256": "b0d47a58d1f1ba1cf951a1eb44045da8805cd500c3b1138793ca31b1bce2a9a7",
+      "size": 1557
+    },
+    {
+      "path": "src/libplanet/Makefile.am",
+      "sha256": "db90aed134a9c658ece52667087e7f6ee9f186b56f68f13718bc6a2e295d5a49",
+      "size": 204
+    },
+    {
+      "path": "src/libplanet/Makefile.in",
+      "sha256": "ba157836fbffdf6dce1ae6523851e0ff6f547de44b8c39d179ecf4505af825c6",
+      "size": 17696
+    },
+    {
+      "path": "src/libplanet/Planet.cpp",
+      "sha256": "24abe0f8965bc8ca823dd7aff8e920d3611bc8630e0cc26bbd0cc3f7a916092a",
+      "size": 31826
+    },
+    {
+      "path": "src/libplanet/Planet.h",
+      "sha256": "489d9c4e27c1d90ed75757282b49a32e7c3c0562cbe89eb49ea7d3d1bb7b1540",
+      "size": 3727
+    },
+    {
+      "path": "src/libprojection/Makefile.am",
+      "sha256": "4729bfd6d88faf9ed394f2a08defca64237673a3414de795e89ea6533f365f2c",
+      "size": 1116
+    },
+    {
+      "path": "src/libprojection/Makefile.in",
+      "sha256": "74d5038b09acab185113a80ed9550a392ca7b6c3b5ca46fc7db548dc38e5ede8",
+      "size": 22829
+    },
+    {
+      "path": "src/libprojection/ProjectionAncient.cpp",
+      "sha256": "a70908384f6747118890e313bda586396128e8f7ea34622756ebcd4426296096",
+      "size": 2511
+    },
+    {
+      "path": "src/libprojection/ProjectionAncient.h",
+      "sha256": "df85fdf91aa42a0eb62bfbd12ef4bfe8b28dc7c6b965d3e9dd04930287740175",
+      "size": 497
+    },
+    {
+      "path": "src/libprojection/ProjectionAzimutEqualArea.cpp",
+      "sha256": "b5b2b73b32bc7f78c013173109d02c743e12a5fb03572c22c86ca2b5312f6d9d",
+      "size": 1986
+    },
+    {
+      "path": "src/libprojection/ProjectionAzimutEqualArea.h",
+      "sha256": "65a61478233a55cfc763a1cd22812ff7986fc78d88cdede3b92b5c488563be81",
+      "size": 667
+    },
+    {
+      "path": "src/libprojection/ProjectionAzimuthal.cpp",
+      "sha256": "c5b2ee956983ec22b78d551451b34ff9a36137c11b569aa52951d34287df45d4",
+      "size": 1794
+    },
+    {
+      "path": "src/libprojection/ProjectionAzimuthal.h",
+      "sha256": "58e23faf0a3bb0d93ce20db20651a2c1780ae13ec79175d6fd61ba0321509670",
+      "size": 424
+    },
+    {
+      "path": "src/libprojection/ProjectionBase.cpp",
+      "sha256": "7ea6b3871c9b8596b2e167b44565d512d718486e6171b7e6a3ce8219febf2df6",
+      "size": 6060
+    },
+    {
+      "path": "src/libprojection/ProjectionBase.h",
+      "sha256": "550d8bb0178637554af62582a63968adaadc719711c47c1e689b24601a928b01",
+      "size": 1658
+    },
+    {
+      "path": "src/libprojection/ProjectionBonne.cpp",
+      "sha256": "136a25bc3a0dc854488796fac8d639e656af50f161ab2b002f35e1e504604330",
+      "size": 4044
+    },
+    {
+      "path": "src/libprojection/ProjectionBonne.h",
+      "sha256": "0554198e0a4506c62e670c528cff0fbcc3423571451ab3d6c0429501ae4907e4",
+      "size": 499
+    },
+    {
+      "path": "src/libprojection/ProjectionGnomonic.cpp",
+      "sha256": "bb49bbbe944859c3af1d1dc1766499ad8d378f2d2a0fe1e350f912129b6403ad",
+      "size": 2804
+    },
+    {
+      "path": "src/libprojection/ProjectionGnomonic.h",
+      "sha256": "8de30eff658ab683002a7311ac8a2061556161178a1bdcb550e201aeef509852",
+      "size": 628
+    },
+    {
+      "path": "src/libprojection/ProjectionHemisphere.cpp",
+      "sha256": "1c35721b33139d154e40eaeb3ab84f0843f9e7344e58c3878851fc4660e3bd63",
+      "size": 2990
+    },
+    {
+      "path": "src/libprojection/ProjectionHemisphere.h",
+      "sha256": "32839acf39421951b62b3c2bbb832ecfa7c39651d9a46ce7870c8d8e9eccac12",
+      "size": 544
+    },
+    {
+      "path": "src/libprojection/ProjectionIcosagnomonic.cpp",
+      "sha256": "9a0d92413022974c8aab8d5b8a2d3e6b7431af401e1f6cc961cceb0335069dcb",
+      "size": 16634
+    },
+    {
+      "path": "src/libprojection/ProjectionIcosagnomonic.h",
+      "sha256": "73ed0564037b2ee1fba5f980210d44c6f9f762ae05c6be662ef9a1add242a4e5",
+      "size": 5326
+    },
+    {
+      "path": "src/libprojection/ProjectionLambert.cpp",
+      "sha256": "e2ad5a93095165cb7eca958dca292f9c9e9015780dea3cad73a3206e926db74c",
+      "size": 1220
+    },
+    {
+      "path": "src/libprojection/ProjectionLambert.h",
+      "sha256": "98f71a9c8127d004a1ce06d67052be0cc5223642b50f7076b34eb0f3b82f2987",
+      "size": 410
+    },
+    {
+      "path": "src/libprojection/ProjectionMercator.cpp",
+      "sha256": "3e1a2777c07db1b8da8dd0e0ff4285fdd94a3ee2f11b7e1cb0839cda46248a37",
+      "size": 2048
+    },
+    {
+      "path": "src/libprojection/ProjectionMercator.h",
+      "sha256": "2e8406ddf9e7a3f5a302ca422f0c381a59f8c4128c02bdd1b12099e6f9d8289b",
+      "size": 424
+    },
+    {
+      "path": "src/libprojection/ProjectionMollweide.cpp",
+      "sha256": "3a25b1491a97ef139bbba466f4e43830dd4b4653451360833efaad06a25f98c0",
+      "size": 1905
+    },
+    {
+      "path": "src/libprojection/ProjectionMollweide.h",
+      "sha256": "4d56288ef79346d65e6a5311ab18e2f79e85a9929ac140e4451e35b86a70d870",
+      "size": 397
+    },
+    {
+      "path": "src/libprojection/ProjectionOrthographic.cpp",
+      "sha256": "cb00c1844ffaf6d1279c6450c4e5b8aa4e6c08caf01828a9ac123f7913f54bf4",
+      "size": 2862
+    },
+    {
+      "path": "src/libprojection/ProjectionOrthographic.h",
+      "sha256": "a7e1fcf35fe57102358553a61171a887b51a1e42a68c6c9f6948ec4e432478a7",
+      "size": 557
+    },
+    {
+      "path": "src/libprojection/ProjectionPeters.cpp",
+      "sha256": "b1c8099f8a5b3b90b91624fd955e9c94e1de8971997b5bfa2b3929d39835b7c9",
+      "size": 2190
+    },
+    {
+      "path": "src/libprojection/ProjectionPeters.h",
+      "sha256": "b9493a03d87d36074405cae0f2967fae54867868229ddb5c778aa37b1c274f6f",
+      "size": 494
+    },
+    {
+      "path": "src/libprojection/ProjectionPolyconic.cpp",
+      "sha256": "cc1e9339f4d536e43aaf78a2967d9d8964d66b74fd5aa88ad0e10aae8718a4e4",
+      "size": 4304
+    },
+    {
+      "path": "src/libprojection/ProjectionPolyconic.h",
+      "sha256": "3234d35e52554fdc4cd85ff14c88dd0ee31a0ad46c50822dbff9825cf4d628f7",
+      "size": 705
+    },
+    {
+      "path": "src/libprojection/ProjectionRectangular.cpp",
+      "sha256": "5c5cede39d263b7d23b2d751be970793c842a606b20118005bef23f5463d5a1e",
+      "size": 1763
+    },
+    {
+      "path": "src/libprojection/ProjectionRectangular.h",
+      "sha256": "f01bae735ef1a072ae77d1b2d6e7757727510d781cce5a79cb9625a47804ec97",
+      "size": 686
+    },
+    {
+      "path": "src/libprojection/ProjectionTSC.cpp",
+      "sha256": "84a23ce21ea1764ffde98c40541565645965f3e2b80c09da3c446d8e39a45336",
+      "size": 6121
+    },
+    {
+      "path": "src/libprojection/ProjectionTSC.h",
+      "sha256": "563aaf5b0ba70dfec5ba80070beedf4ef0b7ace8a2dbdf806c29e6bd4f598024",
+      "size": 1085
+    },
+    {
+      "path": "src/libprojection/getProjection.cpp",
+      "sha256": "e250050104ae0cd526475a726efdd3ad22a2b324d3e82943835149b1323af02f",
+      "size": 5677
+    },
+    {
+      "path": "src/libprojection/libprojection.h",
+      "sha256": "5ec52e63390b36c52bbc400b2140d31414ac54484a723a2f1efee0972b8fd032",
+      "size": 358
+    },
+    {
+      "path": "src/libsgp4sdp4/1_COPYING",
+      "sha256": "d57cc1a2fb978dedabffe1206f5ffd09ea44e92781d07c37b3c493d05da2ed4f",
+      "size": 1013
+    },
+    {
+      "path": "src/libsgp4sdp4/2_README",
+      "sha256": "a317c1e0ae0674f13cccd5272a3d990dfc54415c803b95995080951875121412",
+      "size": 7220
+    },
+    {
+      "path": "src/libsgp4sdp4/Makefile.am",
+      "sha256": "ed0a27999206aee33c82ece1a9008ca5c2f352ae230867610e694e0ac747514a",
+      "size": 292
+    },
+    {
+      "path": "src/libsgp4sdp4/Makefile.in",
+      "sha256": "85a356c1b8456d06b274fae06c20ef853c44eee073700b1040443161ff65f442",
+      "size": 18545
+    },
+    {
+      "path": "src/libsgp4sdp4/README",
+      "sha256": "c292676c3c66292ca669d940a253b871bd892a44d36dac7abe34f2529bb42a0c",
+      "size": 234
+    },
+    {
+      "path": "src/libsgp4sdp4/main.c",
+      "sha256": "99c7955f5c9b5e1c6d8e11e371b4bc671b7b6709cf1f0af1f54ad0e14835d863",
+      "size": 6510
+    },
+    {
+      "path": "src/libsgp4sdp4/sgp4sdp4.c",
+      "sha256": "c2f5b47f151ebb5d4df18bcf4e3cc67f32e66a10ced0d318d0f39c2605bf01d4",
+      "size": 31824
+    },
+    {
+      "path": "src/libsgp4sdp4/sgp4sdp4.h",
+      "sha256": "94b718b255f36966d344e68ab66c7c39c8b74b5f9513f61bc80824cb5bb439be",
+      "size": 7125
+    },
+    {
+      "path": "src/libsgp4sdp4/sgp_in.c",
+      "sha256": "64c550cf641bb3c98520260e61a1f2dcd7409cf6adab61986dfef64ecd4413e9",
+      "size": 6773
+    },
+    {
+      "path": "src/libsgp4sdp4/sgp_math.c",
+      "sha256": "d7b71338cee7b412600b171394bd6a1d41f90de58cb28801d8bb7f29ea43bc57",
+      "size": 6183
+    },
+    {
+      "path": "src/libsgp4sdp4/sgp_obs.c",
+      "sha256": "9043eba7135ff9c3b256430d678270c8bf0defdec4025cecfda9cfbc6fbc4692",
+      "size": 7098
+    },
+    {
+      "path": "src/libsgp4sdp4/sgp_time.c",
+      "sha256": "99684fe6d5f637b811eaa7fc67f31440b7c127f394e5844b6aaae521ed364ae8",
+      "size": 11502
+    },
+    {
+      "path": "src/libsgp4sdp4/solar.c",
+      "sha256": "562918a05b80abeaeae5264e4ad91f97d724af4d19c8d15d27c66219e1586e1d",
+      "size": 2092
+    },
+    {
+      "path": "src/parse.cpp",
+      "sha256": "01bcf15b1f012aa86d3129efe0956c6005097481cf862162ac0b6e31df0a2d9f",
+      "size": 12041
+    },
+    {
+      "path": "src/parse.h",
+      "sha256": "8338a5e8dc84d895480e386912ca7abe337efca154ca07ed4b81bcff481b7348",
+      "size": 172
+    },
+    {
+      "path": "src/parseColor.cpp",
+      "sha256": "be3e317ca173abafb444b88e6339fa9a8ba05a8c6404b506b7126a3839ebeea1",
+      "size": 2783
+    },
+    {
+      "path": "src/parseColor.h",
+      "sha256": "d42a9d08710a90fabeb589a69a1c3c38cee51fd726a35ca9e685c69e1b591e84",
+      "size": 223
+    },
+    {
+      "path": "src/printVersion.cpp",
+      "sha256": "2e8be2d575a10925f788891b9fa0def27215b3f2ebe2456b9b4d6ec8ac7db29c",
+      "size": 1600
+    },
+    {
+      "path": "src/readConfig.cpp",
+      "sha256": "611a764d10cff0b578e40b5a800fc29dbac9d06e850253e982c3a204042c1fd8",
+      "size": 18523
+    },
+    {
+      "path": "src/readOriginFile.cpp",
+      "sha256": "e782d7bdd3922a10e55d0e6d8e5f5af6a02dc5952c7006db24708dc36b106ffc",
+      "size": 5194
+    },
+    {
+      "path": "src/readOriginFile.h",
+      "sha256": "0c0f50ecd749015cd6b180ec69ee6c09d24c40963251c10f82d3a0548b898d8e",
+      "size": 674
+    },
+    {
+      "path": "src/satrings.h",
+      "sha256": "2c57a3823479029c492d95df9f8f0de7d096fef1ca5574badac5771821fa1c2d",
+      "size": 38771
+    },
+    {
+      "path": "src/setPositions.cpp",
+      "sha256": "a1aee37c3eb0031c3a6f4a0a7d692fc60b9f5fca29f774b7a9dc0c3837e4e182",
+      "size": 18951
+    },
+    {
+      "path": "src/setPositions.h",
+      "sha256": "f154d12676d63cbac35f49b306992830bf04557c99ca09e667ca38ff922d1f2c",
+      "size": 653
+    },
+    {
+      "path": "src/sphericalToPixel.cpp",
+      "sha256": "d72b086de9ef2f443f60e6dafa05e737db64ff360dc3bfe7a964912f6abc0641",
+      "size": 1168
+    },
+    {
+      "path": "src/sphericalToPixel.h",
+      "sha256": "208423cf5d1f1a9ff148f340eea93093dba1671f9bd3b9bbfe14349736ff5031",
+      "size": 321
+    },
+    {
+      "path": "src/ssec.cpp",
+      "sha256": "325b6e520449d71647c15c5c3230788fd124fa1a6404360e27ad13b4e6fb36f3",
+      "size": 7003
+    },
+    {
+      "path": "src/xpGetopt.h",
+      "sha256": "9ebdd743d09b3f3d9461f0179905040c947fce2aced05f3dc6e84d197ff36093",
+      "size": 970
+    },
+    {
+      "path": "src/xpUtil.cpp",
+      "sha256": "8dd014c6ab5888e1da5c40ee0011329eb2f008a1bcff4d68a75795676c6b201e",
+      "size": 20830
+    },
+    {
+      "path": "src/xpUtil.h",
+      "sha256": "14cb7fcfdd2c0c4196fa5c60e3877ec87aaf207e3f849f44646ab669e1cf97c8",
+      "size": 2601
+    },
+    {
+      "path": "src/xplanet.cpp",
+      "sha256": "fdefae52997e640131ee5e8a4e134407b5da7c18abbb0ccc49ed3b7f2b953d7f",
+      "size": 8441
+    },
+    {
+      "path": "xpDefines.h.in",
+      "sha256": "3e08f137830924593f0bbcf7b018b84c1e908a09b5735fdfc1c4689d22c3ef2d",
+      "size": 328
+    },
+    {
+      "path": "xplanet.1",
+      "sha256": "8b9c484753a9edc2f8c0dc9954d372c4483fe89fc16b03c846a27dab8d3bb315",
+      "size": 22556
+    },
+    {
+      "path": "xplanet/rgb.txt",
+      "sha256": "e0c3187642ab6f10b51292dae7a2f90af0b96a64cca36ec86351dcc1f78d982e",
+      "size": 18211
+    }
+  ],
+  "source_url": "https://svn.code.sf.net/p/xplanet/code/!svn/bc/224/trunk/",
+  "sha256": "61ed184b9392a56e4c66d8ab7e852d49368d0aab4bf98c815be954ce411f4701"
+}
