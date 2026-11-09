@@ -17,44 +17,6 @@
       ]
     },
     {
-      "source_path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
-      "sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
-      "files": [
-        {
-          "member": "COPYING",
-          "path": "data/planet/COPYING"
-        },
-        {
-          "member": "FreeMonoBold.ttf",
-          "path": "data/planet/FreeMonoBold.ttf"
-        },
-        {
-          "member": "README-xplanet-mac.txt",
-          "path": "data/planet/README-xplanet-mac.txt"
-        },
-        {
-          "member": "libjpeg.9.dylib",
-          "path": "data/planet/libjpeg.9.dylib"
-        },
-        {
-          "member": "libpng16.16.dylib",
-          "path": "data/planet/libpng16.16.dylib"
-        },
-        {
-          "member": "libz.1.dylib",
-          "path": "data/planet/libz.1.dylib"
-        },
-        {
-          "member": "rgb.txt",
-          "path": "data/planet/rgb.txt"
-        },
-        {
-          "member": "xplanet",
-          "path": "data/planet/xplanet"
-        }
-      ]
-    },
-    {
       "source_path": "BaseData/data_spicesun.tgz",
       "sha256": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
       "files": [
@@ -69,8 +31,7 @@
   "native_paths": [
     "data/planet/xplanet",
     "data/planet/libjpeg.9.dylib",
-    "data/planet/libpng16.16.dylib",
-    "data/planet/libz.1.dylib"
+    "data/planet/libpng16.16.dylib"
   ],
   "unavailable": [
     "data/common_names/StarsNames_uk.txt",
@@ -83,5 +44,21 @@
     "data/planet/proteus.jpg",
     "doc/releasenotes_ru.txt",
     "doc/releasenotes_ua.txt"
+  ],
+  "prepared_files": [
+    {
+      "path": "data/planet/COPYING",
+      "source_path": "native-sources/xplanet/xplanet-r224/COPYING",
+      "recipe": "data/native/xplanet-svn-r224.json",
+      "recipe_sha256": "51c985894839000b348ea8357016762c62805fe82dd06a3e092d7fe2e788399f",
+      "member": "COPYING"
+    },
+    {
+      "path": "data/planet/rgb.txt",
+      "source_path": "native-sources/xplanet/xplanet-r224/xplanet/rgb.txt",
+      "recipe": "data/native/xplanet-svn-r224.json",
+      "recipe_sha256": "51c985894839000b348ea8357016762c62805fe82dd06a3e092d7fe2e788399f",
+      "member": "xplanet/rgb.txt"
+    }
   ]
 }

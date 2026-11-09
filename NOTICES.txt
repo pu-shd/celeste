@@ -92,3 +92,13 @@ Copyright Rosetta Contributors and Canonical Ltd (original dated headers retaine
 GPL-2.0-or-later; original translation/contributor credits are preserved in the
 PO files in corresponding source. Exact reviewed list: data/language-grants.json.
 Other translation provenance remains separately tracked; no blanket BSD claim.
+
+NASA Blue Marble Earth textures
+
+Source: NASA Earth Observatory / NASA Goddard Space Flight Center, Blue Marble:
+Next Generation July2004 base map. Deterministically resized for catoastro2026;
+source/output hashes and pipeline are recorded in data/images/earth.json.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/
+NASA imagery guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
+No NASA review, sponsorship or endorsement is implied. See
+docs/provenance/earthmaps.md and LICENSES/LicenseRef-NASA-Public-Domain.txt.

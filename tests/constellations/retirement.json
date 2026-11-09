@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "retired": [
+    {
+      "path": "tools/data/constellation/AstronomyMag-ConstL.cln",
+      "sha256": "c22cfc1db8e79258fedb05c9711be598dbd44d7ef1fb38e5f9174d43f62ae23a",
+      "size": 12818
+    },
+    {
+      "path": "tools/data/constellation/ReyConstL.cln",
+      "sha256": "81297a9f0297ddbd630be13015be54544cb653013c1a471bc77ebc969efd215f",
+      "size": 19360
+    },
+    {
+      "path": "tools/data/constellation/ReyConstLCoord.cln",
+      "sha256": "5704d73770b26be2bcfeaceb13a40dee2347da6daa1f95e281b3b2b59a3c3305",
+      "size": 31212
+    },
+    {
+      "path": "tools/data/constellation/TirionConstL.cln",
+      "sha256": "8b968f4afad7d8becc5c2ca1ca6c5f3336f1446bb3911079ad1aa1ba4b0329f8",
+      "size": 13040
+    },
+    {
+      "path": "tools/data/constellation/TirionConstLCoord.cln",
+      "sha256": "42ba6af3709c1fcd0f93c4bb880a6864011707e9982a77b179dbedba980b36ef",
+      "size": 25500
+    },
+    {
+      "path": "tools/data/constellation/src/figures/ReyConstL.txt",
+      "sha256": "053d87fd462a062052bf92baea4c98e750242123358fb92e0f92b75af0f295de",
+      "size": 19360
+    },
+    {
+      "path": "tools/data/constellation/src/figures/Tirion-Constellation.readme",
+      "sha256": "62e47f4fb0a63640543d9383815c1667aaf61196384afc09683c4385fa92339d",
+      "size": 117
+    },
+    {
+      "path": "tools/data/constellation/src/figures/Tirion-Constellations.xls",
+      "sha256": "b6e9dba62eb26471ad9fad8d535ae4a6c727c4a33cb9676dd58fa3ca96bf4de3",
+      "size": 91136
+    }
+  ],
+  "retained": [
+    {
+      "path": "tools/data/constellation/IAU_ConstL.cln",
+      "sha256": "528c2c6f59fdd683457f7b88e08da985d7289b8c6977a7c1358a4baae58ef421",
+      "size": 16113
+    },
+    {
+      "path": "tools/data/constellation/DefaultConstL.cln",
+      "sha256": "f803eb853d54700b9648c1fc34163d50dcb355450a168ba211016d9c87ff07aa",
+      "size": 12059
+    },
+    {
+      "path": "tools/data/constellation/DefaultConstLCoord.cln",
+      "sha256": "2a0d843fd9ff2271aa124ca64d68e8c8a2f1779c3903cd9d5235fbaf90b2c2d4",
+      "size": 23292
+    }
+  ]
+}
