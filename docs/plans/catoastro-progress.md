@@ -17,7 +17,7 @@ PR #19's accepted main tree.
 T6.1 is complete: both platform oracles are frozen, independently reviewed and
 compared in normal builds. c48 VM/build/native and full fork CI42558117202 pass,
 1695 cases/38295 checks/zero failures on each platform. T6.2 implementation is
-next. T8.4 has a partial origin/notice PR #20; data and toolchain work remain.
+next. T8.4 has a merged partial origin/notice PR #20; data and toolchain work remain.
 
 REUSE and ScanCode still report explicit unresolved findings for later tasks;
 the complete link-map gate still detects pending Phase 1 components. No final
@@ -470,3 +470,15 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
 - Separate Linux measured-spec author/reviewer processes produce16PASS/0FAIL/0PENDING and approve the unified H1 specification. Historical failed reviews remain intact; B1 remains unapproved/unexecuted, physical keyboard/paste/IME/focus/manual cases unrun. No replacement exists or implementation attestation is claimed by T6.1.
 - c48 normal frozen-comparison fetch/build/native automated tests pass;1695 cases/38295 checks/zero failures. The standalone checker rejects an incomplete1694-case report independently of GUI exit status. Log `/Users/bino/cartes-work/sign/4.3-5054-c48/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c48/arm64/reports/native-candidate.json`. Source180 local checks/zero skips; REUSE2185 existing exceptions, packaging354 checks pass.
 - The complete link-map gate still fails the original enhedit/enhedits units, as required before T6.2; no map parse errors or forbidden dynamic libraries. The earlier bounded Linux timeout, c43 compile failure and c44/c45 GUI callback failures remain recorded failures. Quiescing unrelated resource paint callbacks fixes the harness without changing numeric listeners, wheel handlers, original source hashes or any expected observation. Superseded CI42557915083 is canceled; accepted final run42558117202 is green.
+
+### T8.4 first provenance/notice correction
+
+- Source PR #20 merged main `14cc897db6cb367b735b75e7218c0d3e58f33950`, tree-identical to c49 source `27bcab8862080f756965f09afd153c8c69c86f48`. Feature CI42559921959 passes all four jobs after integration with T6.1; earlier focused CI42558796711 also passed. Source181 local checks/zero skips; REUSE2184 existing exceptions.
+- Eleven historical small-component origin records distinguish verified permissions from remaining questions. u_unzip's pinned FPC example/readme establishes the original Zlib grant; its complete notice is restored and the modified origin marked. A first-red regression verifies the full preexisting adapter body remains byte-identical. Only the resolved unzip REUSE/ScanCode exceptions were removed; no new or rehashed exception, global license policy change or algorithm rewrite.
+- Synapse maintainer source exactly matches bundled tzutil, corroborating existing package BSD metadata. Existing TASS17/GUST86, VI/42 and generated wrappers retain original evidence. Broader headerless scope and unresolved grants remain T8.4 work; this partial PR does not close #27 or claim release-wide license cleanliness.
+- c49 normal fetch/build/native automated tests pass, including all frozen edit comparisons. Log `/Users/bino/cartes-work/sign/4.3-5054-c49/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c49/arm64/reports/native-candidate.json`. No manual or release stage run.
+
+### T6.2 implementation and separate notice-integrity correction
+
+- A fresh worktree based on accepted T6.1 main had the entire encumbered directory physically deleted and committed (`c8f30001e09b379d9c2aaff7d42ac81d2fea2753`) before a third independent codex exec process began. Its own venv is separate; the prompt supplied issue #21, approved spec paths/public references, strict isolation and a required signed attestation. The implementation process reports initial code and integration edits, never read the encumbered implementation, and leaves a signed provenance attestation.
+- Its local suite passes182 tests but correctly fails the preexisting T8.1 whole-file hash test after the two required caller import changes. A separate ws/T8.1-notice-integrity workstream preserves historical file identities and enforces exact original notice/supporting-grant hashes, with negative mutation tests. No original control/vector is restored or changed; T6.2 compilation, frozen runtime comparisons and full acceptance are still pending.
