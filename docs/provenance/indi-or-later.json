@@ -40,6 +40,12 @@
       "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
     },
     {
+      "path": "skychart/pu_config_system.pas",
+      "sha256": "b1dff41b0e74ad3cc165ed95b506ecd1cfb2ef263061be39b731c3e5ad222514",
+      "choice": "GPL-2.0-or-later",
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+    },
+    {
       "path": "skychart/gpl.txt",
       "sha256": "c9bf7643726da4f149e9669cf6f00257e4b3a173e4ab307461b8bd42717dd9a4",
       "role": "retained original evidence / explicit GUI notice"

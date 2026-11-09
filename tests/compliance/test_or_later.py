@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 catoastro contributors
+import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,3 +22,15 @@ def test_or_later_interpretation_is_explicitly_owner_authorized() -> None:
     assert "system_integration/MacOSX/readme.txt" in memo
     for name in ("indiapi", "indibaseclient", "indibasedevice", "indiblobclient", "indicom"):
         assert name + ".pas" in memo
+
+
+def test_interpretation_inventory_covers_both_system_units_and_exact_source_hashes() -> None:
+    data = json.loads((ROOT / "docs/provenance/indi-or-later.json").read_text())
+    rows = {row["path"]: row for row in data["records"]}
+    expected = {
+        "skychart/component/indiclient/" + name + ".pas"
+        for name in ("indiapi", "indibaseclient", "indibasedevice", "indiblobclient", "indicom")
+    } | {"skychart/fu_config_system.pas", "skychart/pu_config_system.pas"}
+    assert {name for name, row in rows.items() if "choice" in row} == expected
+    for name, row in rows.items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == row["sha256"]
