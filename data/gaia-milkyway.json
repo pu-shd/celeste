@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "input": "data/gaia-density-input.json",
+  "input_sha256": "7b96c18775d0fb95d9017d5ec10c0059da94a46246e71f9d58399d85d17de93a",
+  "generator": "tools/data_pipeline/gaia_density.py",
+  "thresholds_per_equal_area_cell": [
+    10000,
+    20000,
+    40000,
+    80000,
+    160000
+  ],
+  "galactic_latitude_limit_degrees": 20,
+  "dot_radius_degrees": 0.6,
+  "dot_points": 16635,
+  "catalog_records": 6137,
+  "catalog_loops": 139,
+  "output_license": "CC-BY-SA-3.0-IGO",
+  "outputs": [
+    {
+      "path": "tools/data/milkyway/milkyway.dat",
+      "size": 479781,
+      "sha256": "e2b518348067669ed7d5ee40e2c0c814cd3f82a5ed071b0e3ec56b4e538acafd"
+    },
+    {
+      "path": "tools/data/milkyway/readme",
+      "size": 1149,
+      "sha256": "092e498408766a5c21efc1709b94144007644c7c7d8a854b48d9e6fa3ad7d9d2"
+    },
+    {
+      "path": "tools/cat/milkyway/Readme.txt",
+      "size": 1149,
+      "sha256": "092e498408766a5c21efc1709b94144007644c7c7d8a854b48d9e6fa3ad7d9d2"
+    },
+    {
+      "path": "tools/cat/milkyway/mwf.hdr",
+      "size": 1251,
+      "sha256": "5cfc56a9d7d0cc9df9a7249cedd9504e59df03b3a4f6d93f15d6bdc43fc5dea1"
+    },
+    {
+      "path": "tools/cat/milkyway/mwf.dat",
+      "size": 55233,
+      "sha256": "42e58ac570515927ef3619440b24b661d9681a536306a16415a0630b6c47f8dc"
+    },
+    {
+      "path": "tools/cat/milkyway/mwl.hdr",
+      "size": 1251,
+      "sha256": "b8f1b2046f9d701f9f68c7930d4a3e3a24272aeb5120e5208225aef21eb4dfb6"
+    },
+    {
+      "path": "tools/cat/milkyway/mwl.dat",
+      "size": 55233,
+      "sha256": "42e58ac570515927ef3619440b24b661d9681a536306a16415a0630b6c47f8dc"
+    }
+  ]
+}

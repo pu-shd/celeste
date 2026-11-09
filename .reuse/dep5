@@ -1660,3 +1660,14 @@ License: GPL-3.0-or-later
 Files: requirements-dev.lock
 Copyright: 2026 catoastro contributors
 License: GPL-3.0-or-later
+
+Files: tools/cat/milkyway/Readme.txt
+ tools/cat/milkyway/mwf.dat
+ tools/cat/milkyway/mwf.hdr
+ tools/cat/milkyway/mwl.dat
+ tools/cat/milkyway/mwl.hdr
+ tools/data/milkyway/milkyway.dat
+ tools/data/milkyway/readme
+Copyright: ESA/Gaia/DPAC; 2026 catoastro contributors
+License: CC-BY-SA-3.0-IGO
+Comment: New Gaia DR3 density adaptation; raw input and generator in corresponding source.
