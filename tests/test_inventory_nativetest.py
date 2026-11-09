@@ -249,3 +249,26 @@ def test_primary_ephemerides_required_in_candidate(tmp_path: Path, name: str) ->
     }
     assert checks["required_files"].result == "fail"
     assert relative in checks["required_files"].detail
+
+
+@pytest.mark.parametrize(
+    "relative",
+    [
+        "libplan404.dylib",
+        "nested/libplan404.dylib",
+        "nested/libpasplan404.so.1",
+        "nested/libplan404.dll",
+        "nested/plan404/source.c",
+    ],
+)
+def test_structural_checks_reject_removed_plan404(tmp_path: Path, relative: str) -> None:
+    dist = _dist(tmp_path)
+    old = dist / relative
+    old.parent.mkdir(parents=True, exist_ok=True)
+    old.write_text("obsolete component")
+    results = {
+        c.name: c
+        for c in nativetest.structural_checks(_tools(), dist, inventory.scan(dist), "arm64")
+    }
+    assert results["excluded_content_absent"].result == "fail"
+    assert relative in results["excluded_content_absent"].detail
