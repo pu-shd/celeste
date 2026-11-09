@@ -98,3 +98,8 @@ def test_asynchronous_gui_errors_fail_visibly_with_current_case() -> None:
     assert "Application.OnException:=@Recorder.ApplicationFailure" in source
     assert "CATOASTRO_EDIT_CASE_BEGIN " in source
     assert "CATOASTRO_EDIT_FIXTURE " in source
+
+
+def test_existing_frozen_platform_oracle_is_checked_even_during_recording() -> None:
+    script = (ROOT / "scripts/edit-vectors.sh").read_text()
+    assert 'run_probe "$test_root/frozen-$target.json" "$oracle" --compare' in script

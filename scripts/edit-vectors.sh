@@ -82,6 +82,9 @@ run_probe "$report" "$oracle" "$mode"
 if [ "$mode" = --record-original ]; then
   # A second fresh process must match every observation before this can become an oracle.
   run_probe "$test_root/repeated-$target.json" "$report" --compare
+  if [ -f "$oracle" ]; then
+    run_probe "$test_root/frozen-$target.json" "$oracle" --compare
+  fi
   echo "CATOASTRO_EDITS_ORACLE_BEGIN $target"
   cat "$report"
   echo "CATOASTRO_EDITS_ORACLE_END $target"
