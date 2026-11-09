@@ -88,6 +88,11 @@ var I: integer;
     Name: string;
 begin
   if Component is TTimer then TTimer(Component).Enabled:=false;
+  // Resources are streamed without their application's image/chart context.
+  if Component is TPaintBox then begin
+    TPaintBox(Component).OnPaint:=nil;
+    Require(not Assigned(TPaintBox(Component).OnPaint),'resource painting is quiesced');
+  end;
   if Component is TForm then begin
     Blank.Code:=nil; Blank.Data:=nil;
     for Name in Lifecycle do begin

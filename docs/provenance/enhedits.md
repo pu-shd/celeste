@@ -34,3 +34,14 @@ without a complete original report. It is a failure, not a recording. The harnes
 now prints case/fixture progress and converts asynchronous GUI callback errors
 to explicit failing reports instead of a hidden modal dialog. No oracle bytes
 or component implementation are changed by that diagnostic step.
+
+Diagnostic c45 resolved the asynchronous fault through the exported linker map:
+pu_planetinfo.Tf_planetinfo.PaintBox1Paint ran during the first parse probe,
+without that form's normal application image context. Isolated-resource paint
+callbacks are now quiesced alongside the existing lifecycle/timer quiescence.
+Numeric event listeners and constructor-installed wheel handlers are untouched.
+The independent standalone report checker accepts the frozen original and rejects
+a deliberately incomplete1694-count fixture, and now rejects failed/partial GUI
+reports regardless of a GUI exit handler's status. Full frozen comparison remains
+mandatory before any replacement; c43's logger compile failure and c44/c45's
+explicit callback failures are retained as failed attempts, not original passes.
