@@ -16,6 +16,7 @@ EX = executor.BuildUserExecutor(USER, Path("/b/home"))
 
 
 def _native_metadata(runner: FakeRunner) -> FakeRunner:
+    runner.on("/bin/cat", fn=lambda a: (0, "const RevisionStr = '';\n", ""))
     runner.on("/usr/bin/lipo", "-archs", out="arm64\n")
     runner.on("/usr/bin/vtool", "-show-build", out="minos 11.0\n")
     runner.on(
@@ -431,6 +432,7 @@ def test_project_python_bootstrap_failure_stops_before_configuring_fetched_code(
     runner = (
         FakeRunner()
         .on("sudo")
+        .on("/bin/cat", out="const RevisionStr = '';\n")
         .on("/usr/bin/python3", "-m", "venv", rc=1, err="project Python environment unavailable")
     )
     paths = build.build_paths(tmp_path / "b", "4.3-5054-c1", "arm64")

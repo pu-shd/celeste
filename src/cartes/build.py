@@ -10,7 +10,9 @@ on that copy and never invoke upstream build code.
 from __future__ import annotations
 
 import plistlib
+import re
 import shutil
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -146,6 +148,21 @@ def build_lazarus(
     return lazdir
 
 
+def revision_include(original: str, version: str, commit: str) -> str:
+    """Stamp an archived source tree without relying on a missing .git directory."""
+    if not re.fullmatch(r"[0-9]+\.[0-9]+-([0-9]+-c[0-9]+)", version) or not re.fullmatch(
+        r"[a-f0-9]{40}", commit
+    ):
+        raise IntegrityError("invalid build revision identity")
+    revision = version.split("-", 1)[1] + " g" + commit[:12]
+    result, count = re.subn(
+        r"(?m)^const RevisionStr = '[^'\n]*';$", "const RevisionStr = '" + revision + "';", original
+    )
+    if count != 1:
+        raise IntegrityError("source must contain exactly one revision declaration")
+    return result
+
+
 def build_skychart(
     runner: Runner,
     ex: Executor,
@@ -180,6 +197,19 @@ def build_skychart(
             ]
         )
     )
+    revision_path = paths.src / "skychart" / "revision.inc"
+    original_revision = read_text(runner, ex, revision_path)
+    if original_revision is None:
+        raise IntegrityError("missing source revision.inc")
+    revision = revision_include(
+        original_revision, paths.root.parent.name, lock.source("skychart").commit
+    )
+    with tempfile.TemporaryDirectory() as temporary:
+        stamped = Path(temporary) / "revision.inc"
+        stamped.write_text(revision)
+        runner.run(
+            ex.command(["/usr/bin/tee", str(revision_path)]), stdin_path=stamped, stdout_path=log
+        )
     # Bootstrap stdlib metadata tooling before any fetched-source configuration,
     # including native dependencies. Nothing is installed into system Python.
     runner.run(

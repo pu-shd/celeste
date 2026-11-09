@@ -1238,3 +1238,27 @@ is updated, and FPC/LCL notes no longer claim a blanket lack of source obligatio
 The public-release clearance gate stays closed. Complete the remaining independent
 W13 output/native evidence and drafts, then hand off the tested candidate and
 these blockers. Owner W12 deferral and excluded release stages remain unchanged.
+
+
+### Owner deferral and future name (2026-11-09)
+
+The owner selected **NavCeleste** as the future product name in #112 and PR #111.
+W12 remains deferred until after the current build/handoff: T12.1–T12.5, T12.7
+and T12.8, including icons, About text, versioning, repository/identifier renames
+and reviewed updates to T12.6 contributor notices. Current product names,
+catoastro identifiers and historical hashed provenance remain intact. T12.6
+modification notices were completed within W13. O9 (whether to rename the
+packaging repository) remains owner-only. No rename is performed in this run.
+
+### Existing upstream profile startup (#114, in progress)
+
+A clean-image VM clone ran the retained c2 upstream candidate to create a genuine
+nonempty database, then ran c71 without an INI. Default and verbose launches
+survived 20 seconds; the reported owner exit has not been reproduced. No host
+profile was accessed. Source PR pu-shd/catoastro#39 adds startup-phase/exit
+tracing; native FPC vectors pass for normal completion and early Halt(17).
+Packaging now stamps the provisional revision from the locked source identity
+and requires `launch.with_existing_upstream_profile` using a byte-pinned retained
+baseline in a clean VM. The new probe passes on c71. Local checks: 435 tests,
+no skips. Final merged-source VM build and owner symptom resolution are pending;
+#114 remains open. No speculative cause or successful fix is claimed.

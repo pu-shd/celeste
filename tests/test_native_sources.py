@@ -184,6 +184,7 @@ def test_application_build_receives_the_source_built_library_directory(
     runner = (
         FakeRunner()
         .on("sudo", fn=make)
+        .on("/bin/cat", out="const RevisionStr = '';\n")
         .on("/usr/bin/shasum", "-a", "256", out="c" * 64 + "  library\n")
     )
     build.build_skychart(
@@ -222,7 +223,7 @@ def test_install_cannot_fall_back_to_different_prebuilt_openssl(
             (paths.prefix / "skychart.app").mkdir(parents=True, exist_ok=True)
         return 0, "", ""
 
-    runner = FakeRunner().on("sudo", fn=make)
+    runner = FakeRunner().on("sudo", fn=make).on("/bin/cat", out="const RevisionStr = '';\n")
     runner.on(
         "/usr/bin/shasum",
         "-a",
