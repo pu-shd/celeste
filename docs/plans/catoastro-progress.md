@@ -1029,6 +1029,34 @@ Evidence: work/catoastro-execution/T10.3-c67-{linkmaps,installed-comparison}.jso
 and T10.3-main-tree-proof.json. Source-main and final packaging CI are monitored.
 No manual candidate tests, signing, notarization or publication performed.
 
+### T8.4 replacements complete locally; combined application validation c69
+
+Fork PR33 now includes the tested W10 credit/source branch and all accepted data
+replacements.276 local source checks/zero skips;1127 installed manifest records,
+186 known pending rights and561 global REUSE exceptions remain explicitly visible.
+GRAPPAVar integration is retired; the map gate now rejects its unit objects and
+symbols. Original462 polynomial observations match the licensed SCAMP source in
+ARM64 Docker and AppleClang VM runs at unchanged nine-place precision. Separate
+compiler-specific original fixtures avoid three cross-platform rounding ties.
+The independent CheckLst adapter matches both original VM fixtures exactly;
+normal builds now require its compiler/native-binding comparisons. The existing
+arm64 Pascal Script native-call limitation remains recorded, never credited as
+success. Owner W12 deferral remains in effect.
+
+Two project integration wrapper notices use the maintainer's explicit published
+GPL2-or-later software grant plus bounded authorship/role evidence; all original
+code bytes are retained. The SCAMP scanner overlap is interpreted only for the
+two exact full source hashes and exact raw scanner expression, while requiring
+the explicit GPL3 choice to remain permitted. Changed inputs/policy are rejected.
+Neither the allowlist nor a pending exception was expanded. Both refreshed
+pre-integration fork CI42639411061/42639425139 passed all four jobs.
+
+Candidate4.3-5054-c69 exercises the complete combined application in the normal
+VM build and automated-native path, including all37 renderer probes. Exact-head
+integration CI and full VM/map/data acceptance remain required before merge.
+W10 credits candidate c68 is independently in flight; neither source PR is
+merged before its required acceptance evidence.
+
 ### T10.7 complete credit inventory and preferred font source under validation
 
 Fork PR30 now includes all accepted W10 data replacements through c67. The
@@ -1067,3 +1095,33 @@ Map/data/tree proofs: work/catoastro-execution/T10.7-c68-{linkmaps,installed-com
 and T10.7-main-tree-proof.json.186 data-rights rows and global source exceptions
 remain visible for T13.4; credits do not imply permission. Full installed legal
 outputs remain T13.1. Owner manual testing and release stages remain unrun.
+
+### T8.4 accepted: authorized replacements and bounded source grants
+
+Candidate4.3-5054-c69 full VM build and automated-native PASS. All31 maps and
+11required outputs PASS, arm64, zero forbidden hits/errors. The strengthened
+GRAPPAVar gate rejects the actual older c68 map as a negative control and accepts
+the complete c69 map set. Installed1127 files match exactly;37 renderer probes
+pass. Actual VM build logs show462 polynomial observations PASS and exact
+CheckLst original-fixture/native-binding comparisons PASS. Existing unsupported
+arm64 Pascal Script native calls remain an explicit limitation, not a pass.
+
+Fork PR33 merged asd62698825a0350be785d6fc4616e6b85b95ff7cd, tree-identical to tested e1379fc9.
+Fork CI42641704935 all four jobs PASS;276 source local checks/zero skips.
+Packaging406 local checks/zero skips; pre-main-pin CI42641816202 PASS.
+Build log: /Users/bino/cartes-work/sign/4.3-5054-c69/arm64/logs/build.log.
+Native report: /Users/bino/cartes-work/sign/4.3-5054-c69/arm64/reports/native-candidate.json.
+Evidence: work/catoastro-execution/T8.4-c69-{linkmaps,installed-comparison}.json,
+T8.4-c68-retired-unit-negative-control.json and T8.4-main-tree-proof.json.
+Source/final packaging CI is monitored. Global561 REUSE/147 ScanCode exceptions
+and186 pending data rows remain visible for W13; no release approval is implied.
+
+### Owner review follow-up105 remains required before texture-rights approval
+
+The texture merge missed review comment6739117418, now tracked in issue105.
+Before T13.4 approves those rows, retain verbatim JPL/NASA policies with retrieval
+date/page SHA, record per-product ownership evidence for the applicable images,
+and test exact credit propagation into generated NOTICES in T13.1. The owner
+explicitly states this does not block the current build. It remains open work
+and is not waived by c67/c68/c69 acceptance. W12 remains deferred; proceed W13
+with T12.6 modification notices, legal assets, SBOM and source/rights gates.
