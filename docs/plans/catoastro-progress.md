@@ -67,13 +67,13 @@ stages remain unrun.
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | In progress | Fork draft PR30: Breeze/OpenNGC/MPC/eclipse attribution groups,235local checks/full CI green;347data pending and751REUSE exceptions on branch. Other groups and VM acceptance pending. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
 | [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
-| [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#44](https://github.com/pu-shd/cartes/issues/44) | T12.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#45](https://github.com/pu-shd/cartes/issues/45) | T12.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
+| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
+| [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
+| [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
+| [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
+| [#44](https://github.com/pu-shd/cartes/issues/44) | T12.6 | Planned with W13 | Owner decision 2026-11-09: implement GPL section 5 modification notices and CHANGES.md as part of W13. |
+| [#45](https://github.com/pu-shd/cartes/issues/45) | T12.7 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
 | [#46](https://github.com/pu-shd/cartes/issues/46) | T13.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#47](https://github.com/pu-shd/cartes/issues/47) | T13.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#48](https://github.com/pu-shd/cartes/issues/48) | T13.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -819,3 +819,18 @@ retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/b
 - VM log: /Users/bino/cartes-work/sign/4.3-5054-c62/arm64/logs/build.log.
   Native report: /Users/bino/cartes-work/sign/4.3-5054-c62/arm64/reports/native-candidate.json.
   Local installed comparison and map reports retained in work/catoastro-execution.
+
+### Owner decision: W12 deferred; T12.6 moves to W13 (2026-11-09)
+
+The owner explicitly deferred T12.1-T12.5 and T12.7 until after a complete,
+working build and this handoff. Continue W10, T8.4 and W13 under the current
+product name. Keep the current provisional 4.3-5054-cN version scheme because
+T12.7 is deferred. Branding, draft icons/About redesign and new versioning are
+not required for this run's handoff and are not technical blockers.
+
+T12.6 remains required: add GPL section 5 modification notices and CHANGES.md as
+part of W13, preserving original author/license notices. Do not resume the
+deferred W12 work automatically when a candidate build passes. Finish the
+remaining authorized data/licensing/release-preparation work, then write the
+handoff under the existing hard limits. Owner manual testing, signing,
+notarization, verification and publishing remain outside this run.
