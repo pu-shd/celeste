@@ -209,6 +209,20 @@ def build_skychart(
         libdir = build_openssl(runner, ex, source_dir, paths.root / "native" / "openssl", env, log)
         native_libdir = libdir
         env["CATOASTRO_OPENSSL_LIBDIR"] = str(libdir)
+    from cartes.xplanet import build_xplanet, source_inputs
+
+    renderer_libdir: Path | None = None
+    if source_inputs(lock):
+        renderer_libdir = build_xplanet(
+            runner,
+            ex,
+            paths.src,
+            paths.root / "native" / "xplanet",
+            paths.prefix.parent / "native-tests",
+            env,
+            log,
+        )
+        env["CATOASTRO_XPLANET_LIBDIR"] = str(renderer_libdir)
     fpcbin = str(Path(tc.fpc_path).parent)
     steps: list[tuple[list[str], dict[str, str]]] = [
         (
@@ -250,6 +264,14 @@ def build_skychart(
             )
             if expected_hash != installed_hash:
                 raise IntegrityError(f"installed OpenSSL differs from the source build: {name}")
+            with log.open("a") as stream:
+                stream.write(f"PASS: installed source-built {name} SHA256={installed_hash}\n")
+    if renderer_libdir is not None:
+        for name in ("xplanet", "libjpeg.9.dylib", "libpng16.16.dylib"):
+            expected_hash = sha256(runner, ex, renderer_libdir / name)
+            installed_hash = sha256(runner, ex, paths.prefix / "data/planet" / name)
+            if expected_hash != installed_hash:
+                raise IntegrityError(f"installed renderer differs from the source build: {name}")
             with log.open("a") as stream:
                 stream.write(f"PASS: installed source-built {name} SHA256={installed_hash}\n")
     return paths.prefix

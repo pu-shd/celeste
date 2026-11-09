@@ -1,0 +1,168 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from cartes import executor
+from cartes.errors import IntegrityError
+from cartes.xplanet import build_xplanet, check_metadata
+from tests.fakes import FakeRunner
+
+
+def test_native_planet_dependencies_require_arm64_macos11_and_system_zlib() -> None:
+    check_metadata(
+        "libpng16.16.dylib",
+        "arm64",
+        "minos 11.0",
+        "@rpath/libpng16.16.dylib",
+        ["/usr/lib/libz.1.dylib", "/usr/lib/libSystem.B.dylib"],
+    )
+    for arch, minimum, identity, libs in [
+        ("arm64", "minos 15.0", "@rpath/libpng16.16.dylib", ["/usr/lib/libz.1.dylib"]),
+        ("arm64", "minos 11.0", "/opt/local/lib/libpng16.16.dylib", ["/usr/lib/libz.1.dylib"]),
+        ("arm64", "minos 11.0", "@rpath/libpng16.16.dylib", ["@rpath/libz.1.dylib"]),
+        ("arm64", "minos 11.0", "@rpath/libpng16.16.dylib", ["/usr/lib/libSystem.B.dylib"]),
+    ]:
+        with pytest.raises(IntegrityError):
+            check_metadata("libpng16.16.dylib", arch, minimum, identity, libs)
+
+
+def test_planet_sources_build_and_render_only_in_the_isolated_executor(tmp_path: Path) -> None:
+    runner = FakeRunner().on("sudo")
+    runner.on("/usr/bin/lipo", "-archs", out="arm64\n")
+    runner.on("/usr/bin/vtool", "-show-build", out="minos 11.0\n")
+    runner.on(
+        "/usr/bin/otool", "-D", fn=lambda a: (0, a[-1] + ":\n@rpath/" + Path(a[-1]).name + "\n", "")
+    )
+
+    def linked(a: list[str]) -> tuple[int, str, str]:
+        name = Path(a[-1]).name
+        libs = (["@rpath/" + name] if name.endswith(".dylib") else []) + [
+            "/usr/lib/libSystem.B.dylib"
+        ]
+        if name == "libpng16.16.dylib":
+            libs.append("/usr/lib/libz.1.dylib")
+        if name == "xplanet":
+            libs.extend(["@rpath/libjpeg.9.dylib", "@rpath/libpng16.16.dylib"])
+        return (
+            0,
+            a[-1]
+            + ":\n"
+            + "".join(
+                " " + n + " (compatibility version 1.0.0, current version 1.0.0)\n" for n in libs
+            ),
+            "",
+        )
+
+    runner.on("/usr/bin/otool", "-L", fn=linked)
+
+    def image(a: list[str]) -> tuple[int, str, str]:
+        return (
+            0,
+            "NATIVE_RENDER "
+            + json.dumps(
+                {
+                    "image": Path(a[-1]).name,
+                    "width": 128,
+                    "height": 128,
+                    "colours": 250,
+                    "sha256": "a" * 64,
+                }
+            )
+            + "\n",
+            "",
+        )
+
+    runner.on("/usr/bin/python3", "-c", fn=image)
+    build_xplanet(
+        runner,
+        executor.BuildUserExecutor("_cartesbuild", Path("/b/home")),
+        Path("/b/src"),
+        Path("/b/native/xplanet"),
+        Path("/b/stage/native-tests"),
+        {"MACOSX_DEPLOYMENT_TARGET": "11.0"},
+        tmp_path / "build.log",
+    )
+    assert all(a[:5] == ["sudo", "-n", "-u", "_cartesbuild", "-H"] for a in runner.calls)
+    assert len(runner.called("/usr/bin/make", "check")) == 2
+    assert len(runner.called("/usr/bin/lipo", "-archs")) == 3
+    assert len(runner.called("/usr/bin/sips", "-s", "format", "bmp")) == 3
+    assert not runner.called("/usr/bin/install_name_tool")
+    assert len(runner.called("-config", "/dev/null")) == 3
+    assert any("-lz" in a for a in runner.calls)
+    assert any(
+        "-dynamiclib" in a and "-Wl,-install_name,@rpath/libjpeg.9.dylib" in a for a in runner.calls
+    )
+    assert any("-Wl,-rpath,@executable_path" in arg for a in runner.calls for arg in a)
+
+
+@pytest.mark.parametrize("corrupt", [False, True])
+def test_application_install_uses_and_rechecks_all_source_built_renderer_bytes(
+    tmp_path: Path, repo_root: Path, monkeypatch: pytest.MonkeyPatch, corrupt: bool
+) -> None:
+    from cartes import build, locks, native, xplanet
+    from tests.test_build_boundary import EX, _tc, _tc_lock
+
+    paths = build.build_paths(tmp_path / "build", "4.3-5054-c1", "arm64")
+    calls: list[Path] = []
+
+    def renderer(*args: object) -> Path:
+        calls.append(Path(str(args[2])))
+        return Path("/source-built/renderer")
+
+    monkeypatch.setattr(native, "build_openssl", lambda *args: Path("/source-built/ssl"))
+    monkeypatch.setattr(xplanet, "source_inputs", lambda _: True)
+    monkeypatch.setattr(xplanet, "build_xplanet", renderer)
+
+    def make(argv: list[str]) -> tuple[int, str, str]:
+        if "install" in argv:
+            (paths.prefix / "skychart.app").mkdir(parents=True, exist_ok=True)
+        return 0, "", ""
+
+    runner = FakeRunner().on("sudo", fn=make)
+    runner.on(
+        "/usr/bin/shasum",
+        "-a",
+        "256",
+        fn=lambda a: (
+            0,
+            ("b" if corrupt and "/data/planet/" in a[-1] else "a") * 64 + "  library\n",
+            "",
+        ),
+    )
+
+    def run() -> None:
+        build.build_skychart(
+            runner,
+            EX,
+            paths,
+            locks.load_upstream(repo_root),
+            _tc_lock(repo_root),
+            tmp_path / "input.tar",
+            tmp_path / "laz",
+            _tc(),
+            tmp_path / "build.log",
+        )
+
+    if corrupt:
+        with pytest.raises(IntegrityError, match="installed renderer differs"):
+            run()
+    else:
+        run()
+        assert calls == [paths.src]
+        commands = [" ".join(a) for a in runner.calls if "/usr/bin/make" in a]
+        assert commands and all(
+            "CATOASTRO_XPLANET_LIBDIR=/source-built/renderer" in a for a in commands
+        )
+        assert (
+            len([a for a in runner.calls if "/usr/bin/shasum" in a and "/data/planet/" in a[-1]])
+            == 3
+        )
+
+
+def test_renderer_and_both_image_library_maps_are_mandatory() -> None:
+    from cartes.linkmap import REQUIRED
+
+    assert {"xplanet.map", "libjpeg.9.dylib.map", "libpng16.16.dylib.map"} <= set(REQUIRED)

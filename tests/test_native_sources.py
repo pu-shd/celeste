@@ -257,6 +257,9 @@ def test_native_library_maps_are_required_not_just_pascal_maps() -> None:
         "libcalceph.dylib.map",
         "libcrypto.3.dylib.map",
         "libssl.3.dylib.map",
+        "libjpeg.9.dylib.map",
+        "libpng16.16.dylib.map",
+        "xplanet.map",
     ],
 )
 def test_any_missing_native_library_map_fails_closed(tmp_path: Path, missing: str) -> None:

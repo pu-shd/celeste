@@ -63,7 +63,7 @@
         },
         "disk_gb": 100
       },
-      "native_build_revision": "openssl-3.5.9-recipe1"
+      "native_build_revision": "openssl-3.5.9-xplanet-r224-jpeg9f-libpng1.6.59-recipe1"
     }
   }
 }

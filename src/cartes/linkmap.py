@@ -45,6 +45,9 @@ REQUIRED = (
     "libcalceph.dylib.map",
     "libcrypto.3.dylib.map",
     "libssl.3.dylib.map",
+    "libjpeg.9.dylib.map",
+    "libpng16.16.dylib.map",
+    "xplanet.map",
 )
 
 

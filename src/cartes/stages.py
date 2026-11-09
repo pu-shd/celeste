@@ -230,6 +230,13 @@ def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
                 "homebrew": spec.homebrew_version,
             },
         }
+        extra_outputs = {"link_map_archive": result.archive}
+        from cartes.xplanet import source_inputs
+
+        if source_inputs(upstream):
+            if result.native_render_report is None:
+                raise IntegrityError("VM build lacks the required native render report")
+            extra_outputs["native_render_report"] = result.native_render_report
         return _finish_build(
             ctx,
             st,
@@ -239,7 +246,7 @@ def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
             result.staged,
             boundary_info,
             log,
-            extra_outputs={"link_map_archive": result.archive},
+            extra_outputs=extra_outputs,
         )
 
 

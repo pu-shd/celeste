@@ -981,6 +981,7 @@ class VMBuild:
     clone: str
     link_maps: Path
     archive: Path
+    native_render_report: Path | None = None
 
 
 def clone_name(version: str) -> str:
@@ -1065,6 +1066,9 @@ def build_in_vm(
             tc,
             log_path,
         )
+        from cartes.xplanet import source_inputs
+
+        renderer_built = source_inputs(upstream)
         maps = collect_link_maps(runner, guest, gpaths)
         guest_tar = GUEST_INBOX / "candidate.tar"
         runner.run(
@@ -1077,6 +1081,7 @@ def build_in_vm(
                     str(prefix.parent),
                     prefix.name,
                     maps.name,
+                    *(["native-tests"] if renderer_built else []),
                 ]
             )
         )
@@ -1094,7 +1099,19 @@ def build_in_vm(
         for name in REQUIRED_LINK_MAPS:
             if len(list(link_maps.rglob(name))) != 1:
                 raise IntegrityError(f"required link maps missing from VM archive: {name}")
-        return VMBuild(tc, checks, staged, golden.name, guest.name, link_maps, host_tar)
+        native_report = None
+        if renderer_built:
+            from cartes.native_images import validate_evidence
+
+            try:
+                native_report = validate_evidence(staged_root / "native-tests")
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                raise IntegrityError(
+                    f"missing or invalid native render evidence: {error}"
+                ) from error
+        return VMBuild(
+            tc, checks, staged, golden.name, guest.name, link_maps, host_tar, native_report
+        )
 
 
 # --------------------------------------------------------------------------- candidate test
