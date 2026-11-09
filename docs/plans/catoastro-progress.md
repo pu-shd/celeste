@@ -1,30 +1,28 @@
 # catoastro execution progress
 
-Updated 2026-11-08. Target: ready for manual testing. Packaging integration
-branch: `catoastro` (from `plan/catoastro`). Source repository:
-`pu-shd/catoastro`. Signing, notarization, verification, manual tests and
-publication remain out of scope.
+Updated 2026-11-09. Target: ready for manual testing. Packaging integration
+branch: `catoastro` (from `plan/catoastro`); source: `pu-shd/catoastro`.
+The future product name is NavCeleste. All W12 work except completed T12.6 is
+explicitly deferred until after this handoff, including T12.8 repository renames.
 
 ## Current work
 
-Phase 0 is complete. Phase 1 has completed W1–W7, T8.1, T8.3, T9.1
-and T9.2. The accepted source is pinned in
-[upstream.lock.json](../../upstream.lock.json). Candidate c56 passes the VM build,
-all1695 frozen numeric-control cases and automated native tests. Its complete
-configured link-map gate passes:18arm64maps,zero parse errors,zero forbidden
-units/libraries. Prebuilt native dependency replacement remains W11 work.
+Phase 0 and all required Phase 1 task scopes are complete. Phase 2 (W12) is
+deferred by the owner except completed T12.6. W13 legal assets, validated SPDX
+inventory and complete corresponding-source outputs are implemented.
+T13.4 remains blocked: unrestricted redistribution rights for incorporated
+Hipparcos/Tycho catalogue data have not been established. Source scanner and
+pending-data inventories remain explicit; no release-wide clearance is claimed.
 
-T6.2 is complete: its independent implementation session used the approved
-specification after physical removal of the encumbered directory, signed its
-attestation, and preserved every frozen input/oracle/LFM byte. Both platforms
-pass38296 checks/zero failures. T8.4 has an accepted partial origin/notice
-correction; broader provenance, data, toolchain and Phases2–3 work remain.
+Source `2f412ffb4cf675cf170b5512eaf0229912e30fd1` passed all four PR checks and
+its main workflow. Packaging #115/#116 passed CI and merged. The c73 normal
+fetch/build/automated-native run is in progress. The new native probe uses a
+real c2-created guest database without an INI, requires 20 seconds of survival,
+and checks the candidate revision in its trace. The owner's c71 exit has not
+been reproduced; #114 remains open pending the new candidate and manual retest.
 
-REUSE and ScanCode still report explicit unresolved findings for later tasks;
-the complete configured link-map gate now passes, but license/data/native-source
-work remains. No final
-license-clean or manual-tested build is claimed. Owner manual tests and release
-stages remain unrun.
+No host profile was accessed. Signing, notarization, final verification, manual
+tests, publication and third-party contact remain outside this run.
 
 ## Task status
 
@@ -55,16 +53,16 @@ stages remain unrun.
 | [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | Done | Owner O4 accepts the recorded interpretation; source PR #14 merged after CI42547921689 passed. c39 focused VM/native pass. Memo and unsent upstream draft on catoastro; final main also includes separately validated SQLite changes. |
 | [#25](https://github.com/pu-shd/cartes/issues/25) | T8.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#26](https://github.com/pu-shd/cartes/issues/26) | T8.3 | Done | Source PR #18 merged after CI42549978714 passed. c41 VM/native and110 vector checks pass;15 parsed maps contain only old edit units.168 local checks; primary SLALIB metadata grants recorded, policy unchanged. |
-| [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | In progress (owner-authorized replacements) | Replace the three unresolved pieces; no permission wait. |
+| [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | Done | Source PR33 and packaging PR106; c69 VM/native, 31 arm64 maps and 462 polynomial cases pass. Independent CheckLst attestation and frozen behavioral comparisons retained; see acceptance section below. |
 | [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | Done | Source PR #19, full CI42551970145 and main CI42555948490 pass; c46 VM/native automation passes 13 real About checks. Required literal credit and official product URL are visible; original Pascal Script license retained. |
 | [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
 | [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Done | Fork PR #24/main10ce03c4, packaging PR #91; c56 VM/native+24maps pass. All1,226 datasets match installed-tree manifest;1,223 rights remain explicitly pending for W10.2–.7. No pending addition/rehash; strict release mode fails. |
 | [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Done | Fork PR27, packaging PR95. c62 VM/native and27maps PASS;1225installed datasets exact, zero extras/missing/changed.239fork/399packaging checks, full CI green. |
-| [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | In progress | Primary USGS/PDS/NASA texture research; no undocumented texture approved. Final replacement and VM evidence pending. |
+| [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | Done | Source PR32/packaging PR102; c67 VM/native, all 37 render probes and exact installed data pass. Additional policy-text/ownership follow-up is #105. |
 | [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | Done | Fork PR31; packaging PR101; c65 VM/native/catalogs/maps/data PASS. |
 | [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | Done | Fork PR28; packaging PR96; c63 VM/native/maps/data PASS. |
 | [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | Done | Fork PR29; packaging PR98; c64 VM/native/maps/data PASS. |
-| [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | In progress | Fork draft PR30: Breeze/OpenNGC/MPC/eclipse attribution groups,235local checks/full CI green;347data pending and751REUSE exceptions on branch. Other groups and VM acceptance pending. |
+| [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | Done | Source PR30/packaging PR104; c68 VM/native, 37 renders, 1127 installed datasets and complete preferred font/pipeline sources pass. Credits complete; 186 underlying rights rows remain explicit. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
 | [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
 | [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
@@ -72,13 +70,16 @@ stages remain unrun.
 | [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
 | [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
 | [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
-| [#44](https://github.com/pu-shd/cartes/issues/44) | T12.6 | Planned with W13 | Owner decision 2026-11-09: implement GPL section 5 modification notices and CHANGES.md as part of W13. |
+| [#44](https://github.com/pu-shd/cartes/issues/44) | T12.6 | Done | Source PR36 and packaging PR109; c70 VM/native, pinned 3460-file modification inventory, dated notices and CHANGES.md pass. Later startup changes retain dated metadata. |
 | [#45](https://github.com/pu-shd/cartes/issues/45) | T12.7 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
-| [#46](https://github.com/pu-shd/cartes/issues/46) | T13.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#47](https://github.com/pu-shd/cartes/issues/47) | T13.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#48](https://github.com/pu-shd/cartes/issues/48) | T13.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#49](https://github.com/pu-shd/cartes/issues/49) | T13.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#46](https://github.com/pu-shd/cartes/issues/46) | T13.1 | Implemented; final proof pending | Packaging PR107/113 merged; c71 exact installed legal/credit and unsigned-DMG proof pass. Corrected actual BGRABitmap grant is included in the pending c73 build. |
+| [#47](https://github.com/pu-shd/cartes/issues/47) | T13.2 | Implementation done; owner publication pending | Packaging PR108 merged; SPDX2.3 official schema/semantic CI validation and c71 full-file hash proof pass. Attaching the SBOM to a release is excluded by the owner, so #47 remains open. |
+| [#48](https://github.com/pu-shd/cartes/issues/48) | T13.3 | Implemented; final proof pending | Packaging PR110 merged; mandatory source-component/pipeline/input coverage passes on c71. c73 adds merged startup diagnostics; final archive proof pending. |
+| [#49](https://github.com/pu-shd/cartes/issues/49) | T13.4 | Blocked | Primary ESA catalogue terms and XHIP recipe traced in docs/provenance/catalog-license-review.{md,json}; app/base review stays open. Source grants corrected by Source PR37/38; no gate weakened. |
 | [#50](https://github.com/pu-shd/cartes/issues/50) | T14.1 | Partial execution authorized | Only preparation/build/automated candidate work; all owner release stages excluded. |
+| [#105](https://github.com/pu-shd/cartes/issues/105) | T10.3 follow-up | Implemented; final proof pending | Source PR34 full policy/product grants; Root107 exact 34-credit tests. c73 artifact proof pending. |
+| [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | Deferred by owner | Future NavCeleste repository/identifier rename; W12 remains deferred after this handoff. O9 remains owner-only. |
+| [#114](https://github.com/pu-shd/cartes/issues/114) | Existing-profile startup | Instrumented; manual retest pending | Source39 and Root115/116 merged, 439 local packaging checks. c71 VM-only reproduction survives; c73 required profile/revision check pending. |
 
 ## T0.2 manifest rule
 
