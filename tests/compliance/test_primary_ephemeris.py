@@ -46,13 +46,21 @@ def test_independently_recorded_horizons_corpus_is_complete() -> None:
 def test_only_new_ephemeris_install_paths_are_added() -> None:
     before = json.loads((ROOT / "tests/ephemeris/install-paths-before.json").read_text())
     after = (ROOT / "tools/data.lst").read_text().splitlines()
-    # T10.6 explicitly retires these frozen, undocumented sample datasets.
+    # T10.5/T10.6 explicitly retire only these frozen figure/sample datasets.
+    # Keep the original T4.1 vector and the complete remaining path/order check.
     retired = {
         row["installed_path"]
         for row in json.loads((ROOT / "tests/data/retired-variable-data.json").read_text())["files"]
         if row["installed_path"]
+    } | {
+        "data/constellation/AstronomyMag-ConstL.cln",
+        "data/constellation/ReyConstL.cln",
+        "data/constellation/ReyConstLCoord.cln",
+        "data/constellation/TirionConstL.cln",
+        "data/constellation/TirionConstLCoord.cln",
     }
-    assert after == [p for p in before if p not in retired] + [
+    assert len(retired) == 100
+    assert after == [path for path in before if path not in retired] + [
         f"data/jpleph/default-de441-{number}.bsp" for number in (1, 2)
     ] + ["data/jpleph/catoastro-planfit.bin"]
     assert len(after) == len(set(after))

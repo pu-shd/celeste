@@ -81,7 +81,13 @@ def source_identity(root: Path, row: dict[str, Any]) -> tuple[str, int]:
     if (
         not isinstance(source, str)
         or not source.startswith(
-            ("tools/data/", "tools/cat/", "BaseData/", "system_integration/MacOSX/data/")
+            (
+                "tools/data/",
+                "tools/cat/",
+                "BaseData/",
+                "system_integration/MacOSX/data/",
+                "native-sources/xplanet/xplanet-r224/",
+            )
         )
         or str(Path(source)) != source
         or ".." in Path(source).parts
@@ -91,10 +97,22 @@ def source_identity(root: Path, row: dict[str, Any]) -> tuple[str, int]:
     path = root / source
     recipe = row.get("generation_recipe")
     if recipe is not None and not path.is_file():
+        if not isinstance(recipe, str) or not recipe.startswith(
+            ("data/ephemerides/", "data/native/")
+        ):
+            raise ValueError("unsafe generation recipe path")
         recipe_path = safe_file(root, recipe)
         if digest(recipe_path) != row.get("generation_recipe_sha256"):
             raise ValueError("generation recipe identity changed")
         data = json.loads(recipe_path.read_text())
+        member = row.get("generation_member")
+        if member is not None:
+            if source != "native-sources/xplanet/xplanet-r224/" + str(member):
+                raise ValueError("generation member differs from source path")
+            records = [r for r in data.get("files", []) if r.get("path") == member]
+            if len(records) != 1:
+                raise ValueError("missing or duplicate generation member")
+            return records[0]["sha256"], records[0]["size"]
         if data.get("sha256") != row.get("sha256"):
             raise ValueError("generation recipe/output checksum differs")
         return row["sha256"], row["size"]
@@ -283,6 +301,26 @@ def inventory(root: Path, sources: dict[str, Any]) -> set[str]:
             if name in expected:
                 raise ValueError(f"duplicate installer source: {name}")
             expected.add(name)
+    for entry in sources.get("prepared_files", []):
+        name = entry.get("path")
+        if not safe_data_path(name) or name in expected:
+            raise ValueError("unsafe or duplicate prepared dataset")
+        recipe_name = entry.get("recipe")
+        if not isinstance(recipe_name, str) or not recipe_name.startswith("data/native/"):
+            raise ValueError("unsafe prepared dataset recipe path")
+        metadata = safe_file(root, recipe_name)
+        if digest(metadata) != entry.get("recipe_sha256"):
+            raise ValueError("prepared dataset recipe hash changed")
+        records = [
+            r
+            for r in json.loads(metadata.read_text()).get("files", [])
+            if r.get("path") == entry.get("member")
+        ]
+        if len(records) != 1 or entry.get("source_path") != (
+            "native-sources/xplanet/xplanet-r224/" + str(entry.get("member"))
+        ):
+            raise ValueError("missing or inconsistent prepared data member")
+        expected.add(name)
     for archive in archives:
         if not isinstance(archive, dict) or not isinstance(archive.get("files"), list):
             raise ValueError("unparsed installer archive")
