@@ -53,6 +53,9 @@ REQUIRED_LICENSES = frozenset(
         "LGPL-2.1-or-later.txt",
         "CECILL-2.1.txt",
         "BSD-3-Clause.txt",
+        "BSD-2-Clause.txt",
+        "FSFULLRWD.txt",
+        "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0.txt",
         "MIT.txt",
         "CC-BY-SA-4.0.txt",
         "Font-exception-2.0.txt",
@@ -89,6 +92,8 @@ REQUIRED_CREDITS = (
     "SVG",
     "FreeMono",
     "Font-exception-2.0",
+    "BGRABitmap",
+    "Copyright 2019 Joe Drago. All rights reserved.",
 )
 IJG_CREDIT = "This software is based in part on the work of the Independent JPEG Group."
 

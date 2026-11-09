@@ -108,3 +108,24 @@ CALCEPH, OpenNGC, MPL or CeCILL texts.
 
 Items 5–8 are best raised with Patrick Chevalley in one message, together with offering
 `patches/0001-…` and `patches/0002-…`.
+
+
+## Provisional fork review status, 2026-11-09
+
+The original audit above is retained as history. The catoastro work replaces the
+listed ungranted application components and undocumented imagery/figures, builds
+native dependencies from pinned source, and supplies complete legal/source/SBOM
+outputs. Exact component PR/build evidence is in the progress log and provenance.
+
+OpenSSL and xplanet/image/font component evidence is now approved in the lock.
+FPC/Lazarus complete source and original runtime/LCL exceptions are retained;
+there is no blanket claim that unmodified dependencies lack source obligations.
+BGRABitmap uses its actual published11.6.6 modified-LGPL3 grant, with original BSD2
+material kept separately; an unrelated standalone exception text is retired.
+
+The application/global data review remains open. In particular, current ESA
+Hipparcos/Tycho terms are non-commercial, and the actual default-star conversion
+uses Hipparcos/XHIP inputs. See [the recorded primary catalog evidence](provenance/catalog-license-review.md).
+No unrestricted redistribution approval is inferred from credits, hosting, or a
+successful private build. Remaining known source/data findings stay visible and
+the existing release-clearance gate continues to fail closed.

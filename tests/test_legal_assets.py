@@ -151,3 +151,19 @@ def test_final_asset_copy_retains_prepared_legal_assets(tmp_path: Path) -> None:
     (inputs["legal_archive"]).unlink()
     with pytest.raises(IntegrityError, match="prepared legal asset"):
         package.copy_prepared_legal_assets(inputs, tmp_path / "missing")
+
+
+def test_actual_bgrabitmap_grant_and_original_bsd_credit_are_mandatory(tmp_path: Path) -> None:
+    sources = fixture(tmp_path)
+    grant = sources / "skychart/LICENSES/LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0.txt"
+    grant.write_text("Original author grant fixture")
+    grant.unlink()
+    with pytest.raises(IntegrityError, match="required full license texts"):
+        legalassets.collect(sources)
+    sources = fixture(tmp_path)
+    notices = sources / "skychart/NOTICES.txt"
+    notices.write_text(
+        notices.read_text().replace("Copyright 2019 Joe Drago. All rights reserved.", "")
+    )
+    with pytest.raises(IntegrityError, match="required credit"):
+        legalassets.collect(sources)
