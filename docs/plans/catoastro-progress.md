@@ -62,7 +62,7 @@ stages remain unrun.
 | [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Done | Fork PR27, packaging PR95. c62 VM/native and27maps PASS;1225installed datasets exact, zero extras/missing/changed.239fork/399packaging checks, full CI green. |
 | [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | In progress | Primary USGS/PDS/NASA texture research; no undocumented texture approved. Final replacement and VM evidence pending. |
 | [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | In progress | Fork draft PR31: complete recorded Gaia DR3 density table; new dots/contours,236local checks; full CI/native catalog reader and VM acceptance pending. |
-| [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | In progress | Fork draft PR28: undocumented styles retired, IAU/project hashes retained; full CI green, VM acceptance pending. |
+| [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | Done | Fork PR28; packaging PR96; c63 VM/native/maps/data PASS. |
 | [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | In progress | Fork draft PR29:95installed samples and one unused plan retired;233local checks/full CI green, VM acceptance pending. |
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | In progress | Fork draft PR30: Breeze/OpenNGC/MPC/eclipse attribution groups,235local checks/full CI green;347data pending and751REUSE exceptions on branch. Other groups and VM acceptance pending. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
@@ -820,7 +820,7 @@ retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/b
   Native report: /Users/bino/cartes-work/sign/4.3-5054-c62/arm64/reports/native-candidate.json.
   Local installed comparison and map reports retained in work/catoastro-execution.
 
-### T10.5 constellation retirement under VM validation
+### T10.5 accepted: constellation retirement (2026-11-09)
 
 - Source draft PR28 includes the accepted native dependency recipe and NASA
   Earth maps. Sourcef332523d passes241local checks/zero skips and all fork CI
@@ -831,9 +831,17 @@ retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/b
   custom files remain supported. The obsolete Tirion filename alias is removed.
   No LFM/numeric-widget changes. Installer comparison preserves every other
   original path and ordering, subtracting only the five explicit retirements.
-- Candidate c63 runs the complete VM/native/render/map path. Expected installed
-  data count is1220; complete file absence and retained hashes are checked before
-  acceptance. Owner manual tests remain unrun.
+- Candidate 4.3-5054-c63 PASS: complete VM build and automated native launch;
+  all27 link maps PASS with11 required outputs, arm64 and zero forbidden hits.
+  Installed data comparison:1220 exact files, no missing/extra/hash changes;
+  all three retained constellation hashes match and five retired files are absent.
+  Rights review still has1215 known pending rows; no release approval is claimed.
+- Fork PR28 merged as6fa28b9fe2e7f9a1c29feb3f19a227e4704aefaf, tree-identical
+  to tested f332523d. Packaging PR96 pins that main commit.
+  VM log: /Users/bino/cartes-work/sign/4.3-5054-c63/arm64/logs/build.log.
+  Native report: /Users/bino/cartes-work/sign/4.3-5054-c63/arm64/reports/native-candidate.json.
+  Map/data reports: work/catoastro-execution/T10.5-c63-{linkmaps,installed-comparison}.json.
+  Owner manual tests remain unrun.
 
 ### Owner decision: W12 deferred; T12.6 moves to W13 (2026-11-09)
 
