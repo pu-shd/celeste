@@ -63,7 +63,7 @@ stages remain unrun.
 | [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | In progress | Primary USGS/PDS/NASA texture research; no undocumented texture approved. Final replacement and VM evidence pending. |
 | [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | In progress | Fork draft PR31: complete recorded Gaia DR3 density table; new dots/contours,236local checks; full CI/native catalog reader and VM acceptance pending. |
 | [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | Done | Fork PR28; packaging PR96; c63 VM/native/maps/data PASS. |
-| [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | In progress | Fork draft PR29:95installed samples and one unused plan retired;233local checks/full CI green, VM acceptance pending. |
+| [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | Done | Fork PR29; packaging PR98; c64 VM/native/maps/data PASS. |
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | In progress | Fork draft PR30: Breeze/OpenNGC/MPC/eclipse attribution groups,235local checks/full CI green;347data pending and751REUSE exceptions on branch. Other groups and VM acceptance pending. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
 | [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
@@ -857,3 +857,21 @@ deferred W12 work automatically when a candidate build passes. Finish the
 remaining authorized data/licensing/release-preparation work, then write the
 handoff under the existing hard limits. Owner manual testing, signing,
 notarization, verification and publishing remain outside this run.
+
+### T10.6 accepted: variable-data retirement (2026-11-09)
+
+Source PR29 records 96 original inputs before removing 95 installed VarObs,
+AAVSO/VSX and LCDB sample files lacking redistribution grants. Missing optional
+plans/catalogs fail safely; user-supplied files and explicit imports remain
+supported. The original installation baseline is preserved with only the exact
+100 authorized T10.5/T10.6 retirements and three new ephemeris kernels.
+Candidate4.3-5054-c64 PASS: full VM build and automated native launch;27 maps,
+11 required, arm64, zero forbidden hits/errors. Installed comparison1125 exact
+files, no extra/missing/changed. Fork CI42607370217/42607379587 all PASS;243 local
+checks/zero skips. Fork PR29 merged as672dd1bc70d237f1ea5f66ad8e974dc95f2ea1ca, tree identical
+to tested1726e410. Packaging PR98 pins main;399 local checks/zero skips.
+VM log: /Users/bino/cartes-work/sign/4.3-5054-c64/arm64/logs/build.log.
+Native report: /Users/bino/cartes-work/sign/4.3-5054-c64/arm64/reports/native-candidate.json.
+Map/data evidence: work/catoastro-execution/T10.6-c64-{linkmaps,installed-comparison}.json.
+Rights still1120 known pending rows; no release-wide approval. Owner manual
+tests remain excluded.
