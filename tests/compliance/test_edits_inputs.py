@@ -118,3 +118,25 @@ def test_report_completeness_is_checked_outside_gui_process_exit_status() -> Non
     assert "CATOASTRO_EDIT_MAP_BEGIN" in script
     assert "report checker rejects incomplete counts" in script
     assert '[ "$probe_status" -ne 0 ]' in script
+
+
+def test_normal_builds_compare_both_frozen_original_platform_oracles() -> None:
+    import hashlib
+
+    expected = {
+        "aarch64-darwin": "a700d2f785f34b8564a5f12bed725bcb52056029712fa7b20a550971c7697b5c",
+        "aarch64-linux": "d8f43e28debe30ca6eba44fcbe11dba04b4a369e660dbc72f0835bd8f5b10de2",
+    }
+    inputs = json.loads((ROOT / "tests/edits/inputs.json").read_text())
+    for platform, digest in expected.items():
+        path = ROOT / f"tests/edits/original-{platform}.json"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+        oracle = json.loads(path.read_text())
+        assert oracle["original_recording"] is True
+        assert oracle["planned"] == oracle["completed"] == len(inputs["cases"])
+        assert oracle["failures"] == 0 and oracle["result"] == "pass"
+        assert [case["id"] for case in oracle["cases"]] == [case["id"] for case in inputs["cases"]]
+    for relative in ("skychart/Makefile.in", "scripts/compile.sh"):
+        text = (ROOT / relative).read_text()
+        assert "edit-vectors.sh --compare" in text
+        assert "edit-vectors.sh --record-original" not in text

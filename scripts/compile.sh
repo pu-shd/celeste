@@ -40,7 +40,7 @@ case "${1:---container}" in
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/vector-math-tests.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/ephemeris-vectors.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/sort-vectors.sh
-      CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/edit-vectors.sh --record-original
+      CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/edit-vectors.sh --compare
 
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/about-credit.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/sqlite-vectors.sh
