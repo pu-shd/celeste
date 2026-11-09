@@ -1028,3 +1028,31 @@ Native report: /Users/bino/cartes-work/sign/4.3-5054-c67/arm64/reports/native-ca
 Evidence: work/catoastro-execution/T10.3-c67-{linkmaps,installed-comparison}.json
 and T10.3-main-tree-proof.json. Source-main and final packaging CI are monitored.
 No manual candidate tests, signing, notarization or publication performed.
+
+### T8.4 replacements complete locally; combined application validation c69
+
+Fork PR33 now includes the tested W10 credit/source branch and all accepted data
+replacements.276 local source checks/zero skips;1127 installed manifest records,
+186 known pending rights and561 global REUSE exceptions remain explicitly visible.
+GRAPPAVar integration is retired; the map gate now rejects its unit objects and
+symbols. Original462 polynomial observations match the licensed SCAMP source in
+ARM64 Docker and AppleClang VM runs at unchanged nine-place precision. Separate
+compiler-specific original fixtures avoid three cross-platform rounding ties.
+The independent CheckLst adapter matches both original VM fixtures exactly;
+normal builds now require its compiler/native-binding comparisons. The existing
+arm64 Pascal Script native-call limitation remains recorded, never credited as
+success. Owner W12 deferral remains in effect.
+
+Two project integration wrapper notices use the maintainer's explicit published
+GPL2-or-later software grant plus bounded authorship/role evidence; all original
+code bytes are retained. The SCAMP scanner overlap is interpreted only for the
+two exact full source hashes and exact raw scanner expression, while requiring
+the explicit GPL3 choice to remain permitted. Changed inputs/policy are rejected.
+Neither the allowlist nor a pending exception was expanded. Both refreshed
+pre-integration fork CI42639411061/42639425139 passed all four jobs.
+
+Candidate4.3-5054-c69 exercises the complete combined application in the normal
+VM build and automated-native path, including all37 renderer probes. Exact-head
+integration CI and full VM/map/data acceptance remain required before merge.
+W10 credits candidate c68 is independently in flight; neither source PR is
+merged before its required acceptance evidence.
