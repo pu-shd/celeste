@@ -64,7 +64,7 @@ def test_source_grants_reject_changed_bytes_scope_expression_and_policy() -> Non
 
     records = source_grants.load(ROOT, required=True)
     for name, record in records.items():
-        original = (ROOT / name).read_bytes()
+        original = (ROOT / name).read_bytes().removeprefix(source_grants.MODIFICATION_NOTICE)
         expression = record["scan_expression"]
         assert source_grants.resolve(records, name, original, expression)
         notice = source_grants.MODIFICATION_NOTICE

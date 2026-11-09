@@ -65,3 +65,21 @@ Normal macOS builds now require the same exact fixture comparisons. The resolved
 old generated-unit entries alone are removed from REUSE/ScanCode exceptions;
 no pending exception hash or gate was relaxed. Full application CI, VM build,
 automated native launch and complete link-map checks remain required.
+
+## T12.6 metadata-only amendment
+
+Date: 2026-11-09
+
+Prepended only the exact ASCII bytes `{ Modified by catoastro contributors, 2026. }` followed by one LF to `skychart/upsi_checklst.pas`. Every remaining implementation byte is unchanged.
+
+Original implementation SHA256: `a68d881850df6e1197a646a2ece593c79ab834d355f4171ad9f952555708f02a`.
+
+New full implementation SHA256: `b0bf439c43524cf69ab270558ef150f5e7883fc18d86c91bb37c983b55e12dad`.
+
+Exact remaining-body SHA256 (unchanged): `a68d881850df6e1197a646a2ece593c79ab834d355f4171ad9f952555708f02a`.
+
+Python hashlib assertions verified the original SHA256 and that removing this single prefix yields exactly the original bytes and SHA256; the saved files were read back to verify these assertions. Only the implementation and this provenance document were read as task inputs. Python was launched through this worktree's .venv with the trusted cartes.runner from .cleanroom-tools. No compilation, native application execution, tests, commits, pushes or external messages were performed.
+
+Signed: Codex, independent CheckLst implementer process, T12.6 metadata-only amendment
+
+Date signed: 2026-11-09

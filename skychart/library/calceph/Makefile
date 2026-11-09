@@ -1,3 +1,4 @@
+# Modified by catoastro contributors, 2026.
 # Common flags
 OSTYPE = $(shell uname)
 ifneq ($(findstring BSD,$(OSTYPE)),)

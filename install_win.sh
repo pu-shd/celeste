@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by catoastro contributors, 2026.
 
 OS_TARGET=$1
 destdir=$2

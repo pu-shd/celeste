@@ -1,3 +1,4 @@
+{ Modified by catoastro contributors, 2026. }
 // SPDX-License-Identifier: GPL-3.0-or-later
 unit u_290; {version 2022-11-16}
 {Reads star databases type .290}
