@@ -67,7 +67,7 @@
         <PackageName Value="Printer4Lazarus"/>
       </Item3>
       <Item4>
-        <PackageName Value="mrecsort"/>
+        <PackageName Value="recordsort"/>
       </Item4>
       <Item5>
         <PackageName Value="LCL"/>

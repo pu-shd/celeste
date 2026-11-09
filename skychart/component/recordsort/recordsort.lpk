@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileCopyrightText: 2026 catoastro contributors -->
+<CONFIG><Package Version="5">
+<Name Value="recordsort"/><Type Value="RunTime"/>
+<CompilerOptions><Version Value="11"/><SearchPaths>
+<UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)-$(LCLWidgetType)"/>
+</SearchPaths></CompilerOptions>
+<Files Count="2">
+<Item1><Filename Value="cdcRecordSort.pas"/><UnitName Value="cdcRecordSort"/></Item1>
+<Item2><Filename Value="cdcRecordCompare.pas"/><UnitName Value="cdcRecordCompare"/></Item2>
+</Files><UsageOptions><UnitPath Value="$(PkgOutDir)"/></UsageOptions>
+</Package></CONFIG>

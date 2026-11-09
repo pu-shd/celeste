@@ -65,31 +65,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "c08d5924e6ebc8da91162aeafa563d240affb08cbcb47af147b2955715a218da"
     },
-    "skychart/component/mrecsort/Makefile.in": {
-      "issue": "https://github.com/pu-shd/cartes/issues/19",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "6170090485c60c2088e82e488b12ae4c000fe78c48316981523d888c22ee27ff"
-    },
-    "skychart/component/mrecsort/mrecsort.lpk": {
-      "issue": "https://github.com/pu-shd/cartes/issues/19",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "521fbc2e977606a3856b5edab8e60c9c5b14f4f908154154c5dd8b566f11ae3b"
-    },
-    "skychart/component/mrecsort/mrecsort.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/19",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "b92939fd18d86f6d6f1c35c1f5ee2f613c5ab9d57f8fbd934c0e35f05013246e"
-    },
-    "skychart/component/mrecsort/mwCompFrom.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/19",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "8925dbaccea197c01d9c16377851eda8fa5233fb6f72656a236e986ef1ae58b8"
-    },
-    "skychart/component/mrecsort/mwFixedRecSort.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/19",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "889f43288929a070770b210eaf8091824558dacbfcc65f9c248e3de036979718"
-    },
     "skychart/library/indi/readme.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

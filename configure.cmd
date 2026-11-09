@@ -46,7 +46,7 @@ if %ERRORLEVEL% NEQ 0 (
 
 echo skychart\component\synapse\source\lib > dirs.lst
 echo skychart\component\libsql >> dirs.lst
-echo skychart\component\mrecsort >> dirs.lst
+echo skychart\component\recordsort >> dirs.lst
 echo skychart\component\uniqueinstance >> dirs.lst
 echo skychart\component\enhedits >> dirs.lst
 echo skychart\component\radec >> dirs.lst

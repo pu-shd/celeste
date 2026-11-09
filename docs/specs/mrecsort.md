@@ -373,3 +373,31 @@ F1–F5 and remains explicitly unconfirmed. The implementer must not receive or
 read restricted source, other checkouts, or original source history. Only this
 approved specification, the approved fixture data, public mathematical/API
 references and the issue requirements may inform the replacement.
+
+## Typed API clarification for the used caller surface
+
+The following describes parameter contracts, not source declarations. Argument
+numbers give positional order. On the supported targets, Pascal `Integer` is
+signed 32-bit, `PtrInt` is a signed pointer-sized integer, and `Pointer` is an
+untyped native address. Here `String` means the managed `AnsiString` type used
+by these units, not a short string or a null-terminated character pointer.
+
+| Entry | Arguments or property value, in order | Result and indexing semantics |
+| --- | --- | --- |
+| `TFixRecSort.Create` | 1: `RecLen`, an `Integer` passed by value, giving the positive fixed record length in bytes. | Constructs a `TFixRecSort` instance. This is the only sorter constructor used: catalog callers supply the header's record length; active index callers supply six locator bytes plus key width; conditional legacy index callers supply eight coordinate bytes plus key width. Length is a byte count, not an index. |
+| `Stable` | Read/write, non-indexed `Boolean` instance property; no positional arguments. Catgen sets it to `True` before `Start`. | Reading yields the stability setting; assignment has no return value. `True` requests input-order retention for records the callback compares equal. No default-setting requirement or behavior for `False` is added here. |
+| `TFixRecSort.Start` | 1: `InFile`, input path as a by-value `String`; 2: `OutFile`, output path as a by-value `String`; 3: `Compare`, a by-value `TmSorCompare` function reference. | Synchronous instance procedure with no return value; normal return means the sorting call completed. Failure follows the exception qualifications above. Paths and the callback reference have no numeric indexing convention. |
+| `TmSorCompare` callback | 1: `Item1`, by-value `Pointer` to the first record; 2: `Item2`, by-value `Pointer` to the second record. Each points to the record's first byte (byte offset zero), not to a record number or a pointer variable. | Returns `Integer`: negative places the first record before the second, zero denotes comparison equality, positive places it after. Only the sign is required; equality does not require identical payload bytes. |
+| `mwCompFrom.CompSmallAt` | 1: `Item1`, typed constant `Pointer` for the first record; 2: `Item2`, typed constant `Pointer` for the second record; 3: `P`, by-value `PtrInt`, the zero-based byte offset of the key in each record. | Returns `Integer`, specifically -1, 0 or +1 for the first signed 16-bit key being less than, equal to or greater than the second. The caller converts its one-based header field position to this zero-based offset. The first two parameters carry record addresses, not untyped constant record buffers. |
+| `mwCompFrom.CompareTextFrom` | 1: `Item1`, an untyped constant parameter; 2: `Item2`, an untyped constant parameter; 3: `P`, by-value `Integer`, the one-based starting byte position; 4: `Count`, by-value `Integer`, the requested comparison width in bytes. The used callbacks pass their pointer-valued record variables as the first two actual arguments. | Returns `Integer`, specifically -1, 0 or +1 for case-insensitive text order, equality or reverse order. Position 1 denotes the first record byte; active index callers use position 7, conditional legacy callers position 9. `Count` is a length, not an ending position. The existing equality caveat still applies; this does not promise comparison confined to exactly that width. |
+
+`TmSorCompare` is a plain function type using the compiler's default calling
+convention, with no explicit calling-convention directive. It is not a method
+pointer (`of object`): no bound instance or hidden object argument is part of
+the callback contract. The used callbacks are standalone functions, including
+when `Start` is invoked from a form method. `Create` and `Start` themselves are
+instance operations; the two comparison helpers are standalone functions and
+also have no explicit calling-convention directive. In particular, the untyped
+constant parameters of `CompareTextFrom` must remain distinct from both the
+typed constant pointers of `CompSmallAt` and the by-value pointers of the
+callback. This clarification adds no runtime evidence or review status.
