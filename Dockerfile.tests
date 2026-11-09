@@ -5,8 +5,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 WORKDIR /work
 COPY requirements-dev.lock .
+COPY tools/compliance/install_locked.py /tmp/install-locked.py
 RUN python -m venv /work/.venv \
- && /work/.venv/bin/pip install --require-hashes --no-deps -r requirements-dev.lock
+ && python /tmp/install-locked.py --python /work/.venv/bin/python --requirements requirements-dev.lock
 RUN useradd --create-home --uid 10001 tester && chown tester:tester /work
 COPY --chown=tester:tester . .
 USER tester
