@@ -9275,16 +9275,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "e6d24f3afcca0bc6699c81c18e16a3014cee78d5f8ce98686bc5cbac35eec133"
     },
-    "tools/data/earthmap/earthmap1k.jpg": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "a68ca2e06954cf320938bb3c5013f3345fb2875c780a2316216a314ea05539d0"
-    },
-    "tools/data/earthmap/earthmap4k.jpg": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "7e8b1889dc3a02c69cbd4044b65d3742644114fc419a7d8a591de2dda232a0a0"
-    },
     "tools/data/eclipses/5MKLEcatalog.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
