@@ -172,6 +172,9 @@ def test_application_build_receives_the_source_built_library_directory(
         return Path("/source-built/lib")
 
     monkeypatch.setattr(native, "build_openssl", library)
+    from cartes import xplanet
+
+    monkeypatch.setattr(xplanet, "build_xplanet", lambda *args: Path("/source-built/renderer"))
 
     def make(argv: list[str]) -> tuple[int, str, str]:
         if "install" in argv:
@@ -210,6 +213,9 @@ def test_install_cannot_fall_back_to_different_prebuilt_openssl(
 
     paths = build.build_paths(tmp_path / "build", "4.3-5054-c1", "arm64")
     monkeypatch.setattr(native, "build_openssl", lambda *args: Path("/source-built/lib"))
+    from cartes import xplanet
+
+    monkeypatch.setattr(xplanet, "build_xplanet", lambda *args: Path("/source-built/renderer"))
 
     def make(argv: list[str]) -> tuple[int, str, str]:
         if "install" in argv:

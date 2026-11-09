@@ -132,7 +132,13 @@ class World:
         for needle, result in self.overrides.items():
             if needle in joined:
                 return result
-        if cmd and Path(cmd[-1]).name in {"libcrypto.3.dylib", "libssl.3.dylib"}:
+        if cmd and Path(cmd[-1]).name in {
+            "libcrypto.3.dylib",
+            "libssl.3.dylib",
+            "libjpeg.9.dylib",
+            "libpng16.16.dylib",
+            "xplanet",
+        }:
             if cmd[:2] == ["/usr/bin/lipo", "-archs"]:
                 return 0, "arm64\n", ""
             if cmd[:2] == ["/usr/bin/vtool", "-show-build"]:
@@ -140,18 +146,13 @@ class World:
             if cmd[:2] == ["/usr/bin/otool", "-D"]:
                 return 0, cmd[-1] + ":\n@rpath/" + Path(cmd[-1]).name + "\n", ""
             if cmd[:2] == ["/usr/bin/otool", "-L"]:
-                return (
-                    0,
-                    (
-                        cmd[-1]
-                        + ":\n @rpath/"
-                        + Path(cmd[-1]).name
-                        + " (compatibility version 3.0.0, current version 3.0.0)\n"
-                        " /usr/lib/libSystem.B.dylib "
-                        "(compatibility version 1.0.0, current version 1345.0.0)\n"
-                    ),
-                    "",
-                )
+                from tests.native_fixtures import linked
+
+                return 0, linked(cmd[-1]), ""
+        if cmd[:2] == ["/usr/bin/python3", "-c"] and "bmp_summary" in cmd[2]:
+            from tests.native_fixtures import render_output
+
+            return render_output(cmd)
         if cmd == ["/usr/bin/true"]:
             if self.ssh_failures:
                 self.ssh_failures -= 1
@@ -298,7 +299,9 @@ def _add_maps(tf: tarfile.TarFile) -> None:
         tf.addfile(info, io.BytesIO(data))
 
 
-def _candidate_tar(with_app: bool = True, link: bool = False, maps: bool = True) -> bytes:
+def _candidate_tar(
+    with_app: bool = True, link: bool = False, maps: bool = True, native_evidence: bool = True
+) -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tf:
         names = ["skychart/skychart.app/Contents/Info.plist"] if with_app else ["x/y"]
@@ -314,6 +317,10 @@ def _candidate_tar(with_app: bool = True, link: bool = False, maps: bool = True)
             tf.addfile(info)
         if maps:
             _add_maps(tf)
+        if native_evidence:
+            from tests.native_fixtures import add_render_evidence
+
+            add_render_evidence(tf)
     return buf.getvalue()
 
 
@@ -827,6 +834,9 @@ def test_build_stage_with_vm_backend_records_boundary(
         info.size = len(plist)
         tf.addfile(info, io.BytesIO(plist))
         _add_maps(tf)
+        from tests.native_fixtures import add_render_evidence
+
+        add_render_evidence(tf)
     world, build_input, _ = _build_world(tmp_path, candidate_tar=buf.getvalue())
     host, *_ = _host(world, tmp_path)
     monkeypatch.setattr(vm, "make_host", lambda *a, **k: host)

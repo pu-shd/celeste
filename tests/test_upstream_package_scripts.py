@@ -84,7 +84,24 @@ def test_license_notices_include_every_license_file(repo_root: Path, tmp_path: P
     text = package.license_notices(lock, {"skychart": tree})
     for rel in lock.source("skychart").license_files:
         assert f"TEXT OF {rel}" in text
-    assert "xplanet" in text and "UNRESOLVED" in text
+    for source in lock.raw["archives"]:
+        assert source["name"] in text and source["sha256"] in text and source["license"] in text
+    assert "xplanet" in text and "UNRESOLVED" not in text
+    from dataclasses import replace
+
+    raw = {
+        **lock.raw,
+        "vendored_binaries": [
+            {
+                "path": "test-only.tgz",
+                "contents": "inert synthetic fixture",
+                "license": "GPL-2.0-or-later",
+                "corresponding_source": "UNRESOLVED: source needed",
+            }
+        ],
+    }
+    unresolved = package.license_notices(replace(lock, raw=raw), {"skychart": tree})
+    assert "UNRESOLVED: source needed" in unresolved
 
 
 # ------------------------------------------------------------------ shell scripts

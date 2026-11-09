@@ -34,7 +34,17 @@ def _edit(root: Path, name: str, fn: object) -> None:
         lambda d: d["sources"][0].update(commit="main"),
         lambda d: d["sources"][0].update(url="http://github.com/pchev/skychart.git"),
         lambda d: d["sources"][0].update(extra=1),
-        lambda d: d["vendored_binaries"][0].update(arch="x86_64"),
+        lambda d: d["vendored_binaries"].append(
+            {
+                "source": "skychart",
+                "path": "test-only.tgz",
+                "sha256": "a" * 64,
+                "arch": "x86_64",
+                "contents": "test-only invalid architecture",
+                "license": "GPL-2.0-or-later",
+                "corresponding_source": "https://example.test/source.tar.gz",
+            }
+        ),
         lambda d: d.update(upstream_version="latest"),
     ],
 )

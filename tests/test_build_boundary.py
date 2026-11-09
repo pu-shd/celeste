@@ -21,19 +21,10 @@ def _native_metadata(runner: FakeRunner) -> FakeRunner:
     runner.on(
         "/usr/bin/otool", "-D", fn=lambda a: (0, a[-1] + ":\n@rpath/" + Path(a[-1]).name + "\n", "")
     )
-    runner.on(
-        "/usr/bin/otool",
-        "-L",
-        fn=lambda a: (
-            0,
-            a[-1]
-            + ":\n @rpath/"
-            + Path(a[-1]).name
-            + " (compatibility version 3.0.0, current version 3.0.0)\n"
-            " /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1345.0.0)\n",
-            "",
-        ),
-    )
+    from tests.native_fixtures import linked, render_output
+
+    runner.on("/usr/bin/otool", "-L", fn=lambda a: (0, linked(a[-1]), ""))
+    runner.on("/usr/bin/python3", "-c", fn=render_output)
     runner.on("/usr/bin/shasum", "-a", "256", out="c" * 64 + "  library\n")
     return runner
 

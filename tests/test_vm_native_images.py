@@ -17,7 +17,7 @@ from tests.test_vm import _build, _build_world, _candidate_tar
 def candidate(*, evidence: bool) -> bytes:
     output = io.BytesIO()
     with tarfile.open(fileobj=output, mode="w") as target:
-        with tarfile.open(fileobj=io.BytesIO(_candidate_tar())) as original:
+        with tarfile.open(fileobj=io.BytesIO(_candidate_tar(native_evidence=False))) as original:
             for member in original:
                 target.addfile(member, original.extractfile(member) if member.isfile() else None)
         if evidence:

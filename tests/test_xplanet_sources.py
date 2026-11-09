@@ -166,3 +166,26 @@ def test_renderer_and_both_image_library_maps_are_mandatory() -> None:
     from cartes.linkmap import REQUIRED
 
     assert {"xplanet.map", "libjpeg.9.dylib.map", "libpng16.16.dylib.map"} <= set(REQUIRED)
+
+
+def test_production_renderer_inputs_are_pinned_and_remove_every_unresolved_binary(
+    repo_root: Path,
+) -> None:
+    from cartes import locks, xplanet
+
+    lock = locks.load_upstream(repo_root)
+    assert xplanet.source_inputs(lock) is True
+    inputs = {a.name: a for a in lock.archives}
+    assert (
+        inputs["xplanet"].sha256
+        == "61ed184b9392a56e4c66d8ab7e852d49368d0aab4bf98c815be954ce411f4701"
+    )
+    assert (
+        inputs["jpeg"].sha256 == "04705c110cb2469caa79fb71fba3d7bf834914706e9641a4589485c1f832565b"
+    )
+    assert (
+        inputs["libpng"].sha256
+        == "86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad"
+    )
+    assert not lock.vendored
+    assert "UNRESOLVED" not in (repo_root / "upstream.lock.json").read_text()

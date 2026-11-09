@@ -66,7 +66,7 @@ stages remain unrun.
 | [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
-| [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Inputs recorded | Immutable SVN r224 build inputs recorded; JPEG9f and libpng1.6.59 downloaded and hashed. Implementation and VM rendering remain. |
+| [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | In progress | Fork draft PR #25;233 immutable SVN-r224 inputs/JPEG9f/libpng1.6.59 pinned. New golden871eb2ec reprovisioned.397packaging/225fork local checks pass. Eleven-map and three-render gates implemented; first native candidate pending. |
 | [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -603,3 +603,41 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
   1043files/158findings/6evidencedinterpretations/152unapprovedexceptions/zero errors;
   release_approved=false. Packaging371local checks/zero skips. No owner manual
   tests or release stages ran. Remaining W10 tasks are still pending.
+
+### T11.2 implementation under native validation
+
+- Fork draft [PR#25](https://github.com/pu-shd/catoastro/pull/25), source
+  `109a0e2a` on ws/T11.2-source-xplanet. Old arm64 prebuilt bundle is gone;
+  guarded installer requires three source-built native files. Existing dataset
+  COPYING/rgb bytes and pending hashes are preserved; obsolete bundle README and
+  bundled zlib path are removed. Current coverage1225files/1222pending rights.
+- Official immutable SVN-r224 build/auxiliary inputs:233files with individual
+  sizes/hashes. Reconstructed byte-preserving source tar is2242560bytes,
+  SHA25661ed184b9392a56e4c66d8ab7e852d49368d0aab4bf98c815be954ce411f4701.
+  This is explicitly a deterministic export, not a claimed upstream release.
+  JPEG9f and libpng1.6.59 are pinned to original HTTPS release tarballs; PNG's
+  hash was independently checked against its official release page. All three
+  sources are retained for corresponding-source packaging. No fetched code runs
+  in the operator account.
+- Native recipe builds/self-tests image libraries, directly links @rpath dylibs,
+  builds headless xplanet, checks arm64/minos11/dependencies (system zlib only),
+  rechecks installed hashes, and requires separate renderer/JPEG/PNG maps.
+  Complete required map set increases from8to11; strict parser unchanged.
+- Mandatory automated renderer probes produce Earth PNG/JPEG and Moon PNG;
+  each must decode to128x128 and more than16colours. Guest reports and exported
+  previews are independently checked after transfer and retained outside the app.
+  Missing/changed/duplicate evidence fails. These are build tests; owner manual
+  candidate tests remain unrun.
+- Reprovisioned via vm.sh: `cartes-golden-871eb2ec224989d3`; log
+  `/Users/bino/cartes-vm/logs/cartes-provision-871eb2ec224989d3.log`.
+  Old goldens retained. New full native recipe remains provisional until its
+  VM build and render/map/native gates pass.
+- First-red vectors cover snapshot determinism/paths/hashes/empty inventories,
+  metadata, output pixels, source copying, installed-byte mismatch, all required
+  maps and VM evidence export. Packaging397local tests/zero skips; fork225local
+  tests/zero skips and REUSE2174existing exceptions. License notice generation
+  now lists pinned source dependencies as well as any remaining prebuilt inputs;
+  synthetic unknown-source and invalid-architecture blocking vectors remain.
+- First fork CI42579544099 failed all three container jobs during shellcheck-py
+  support-download HTTP504, before code checks. Failed jobs are retrying; no gate
+  skip or dependency pin change. Native VM candidate and final CI acceptance pending.
