@@ -39,6 +39,7 @@ case "${1:---container}" in
         --directory build/compile --output build/compile-summary.json
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/ephemeris-vectors.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/sort-vectors.sh
+      CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/edit-vectors.sh --record-original
       ./scripts/html-vectors.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/vo-samp-vectors.sh
       CATOASTRO_LAZARUS=/opt/lazarus CATOASTRO_FPC=/opt/fpc/bin/fpc ./scripts/dss-vectors.sh
