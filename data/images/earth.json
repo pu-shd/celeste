@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "pillow_version": "13.0.0",
+  "projection": "equirectangular; north up; longitude -180..180",
+  "source": {
+    "path": "data/sources/blue-marble-200407.jpg",
+    "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x5400x2700.jpg",
+    "sha256": "f55226d46d27e05511f2118dc6aa24f5dbf9b6b2cddc87cc6e0e7dd067c00b11",
+    "size": 1617810,
+    "width": 5400,
+    "height": 2700,
+    "epoch": "2004-07"
+  },
+  "encoder": {
+    "format": "JPEG",
+    "quality": 95,
+    "subsampling": 0,
+    "optimize": false,
+    "progressive": false,
+    "resampling": "LANCZOS",
+    "jpeg_library": "6.2",
+    "libjpeg_turbo": "3.2.0"
+  },
+  "outputs": [
+    {
+      "path": "tools/data/earthmap/earthmap1k.jpg",
+      "width": 1024,
+      "sha256": "874bba49678a6c9cb4d3457549204207343fe030227f3aef0ed0b950e53dae0a",
+      "size": 151184
+    },
+    {
+      "path": "tools/data/earthmap/earthmap4k.jpg",
+      "width": 4096,
+      "sha256": "85c996ba8359730fdab18ed01e48b08b7f4885df0b111148edfd6c0d0472d07c",
+      "size": 1686546
+    }
+  ]
+}

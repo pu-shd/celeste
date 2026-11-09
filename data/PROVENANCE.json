@@ -9704,22 +9704,26 @@
     {
       "path": "data/earthmap/earthmap1k.jpg",
       "source_path": "tools/data/earthmap/earthmap1k.jpg",
-      "sha256": "a68ca2e06954cf320938bb3c5013f3345fb2875c780a2316216a314ea05539d0",
-      "size": 494649,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/earthmap/earthmap1k.jpg",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "874bba49678a6c9cb4d3457549204207343fe030227f3aef0ed0b950e53dae0a",
+      "size": 151184,
+      "license": "LicenseRef-NASA-Public-Domain",
+      "origin": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x5400x2700.jpg",
+      "pipeline": "tools/data_pipeline/earthmaps.py",
+      "review": "approved",
+      "evidence": "docs/provenance/earthmaps.md",
+      "evidence_sha256": "0f5eba4efbb13f9fa704093cdc35a0781a2abf5545a7b8b3cad1c680881d6250"
     },
     {
       "path": "data/earthmap/earthmap4k.jpg",
       "source_path": "tools/data/earthmap/earthmap4k.jpg",
-      "sha256": "7e8b1889dc3a02c69cbd4044b65d3742644114fc419a7d8a591de2dda232a0a0",
-      "size": 924350,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/earthmap/earthmap4k.jpg",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "85c996ba8359730fdab18ed01e48b08b7f4885df0b111148edfd6c0d0472d07c",
+      "size": 1686546,
+      "license": "LicenseRef-NASA-Public-Domain",
+      "origin": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x5400x2700.jpg",
+      "pipeline": "tools/data_pipeline/earthmaps.py",
+      "review": "approved",
+      "evidence": "docs/provenance/earthmaps.md",
+      "evidence_sha256": "0f5eba4efbb13f9fa704093cdc35a0781a2abf5545a7b8b3cad1c680881d6250"
     },
     {
       "path": "data/eclipses/5MKLEcatalog.txt",
@@ -10517,15 +10521,16 @@
     },
     {
       "path": "data/planet/COPYING",
-      "source_path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
-      "archive_member": "COPYING",
-      "source_archive_sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
+      "source_path": "native-sources/xplanet/xplanet-r224/COPYING",
       "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
       "size": 17992,
       "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
+      "origin": "https://svn.code.sf.net/p/xplanet/code/!svn/bc/224/trunk/COPYING",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "pending",
+      "generation_recipe": "data/native/xplanet-svn-r224.json",
+      "generation_recipe_sha256": "51c985894839000b348ea8357016762c62805fe82dd06a3e092d7fe2e788399f",
+      "generation_member": "COPYING"
     },
     {
       "path": "data/planet/FreeMonoBold.ttf",
@@ -10534,18 +10539,6 @@
       "size": 299136,
       "license": "NOASSERTION",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/planet/FreeMonoBold.ttf",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/planet/README-xplanet-mac.txt",
-      "source_path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
-      "archive_member": "README-xplanet-mac.txt",
-      "source_archive_sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
-      "sha256": "f113eabf2fea0d4ff565439f23ed5063bf97cc7497bd3d846c437e69af5aa034",
-      "size": 1615,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
       "pipeline": "tools/data_pipeline/import_data.py",
       "review": "pending"
     },
@@ -10771,15 +10764,16 @@
     },
     {
       "path": "data/planet/rgb.txt",
-      "source_path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
-      "archive_member": "rgb.txt",
-      "source_archive_sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
+      "source_path": "native-sources/xplanet/xplanet-r224/xplanet/rgb.txt",
       "sha256": "e0c3187642ab6f10b51292dae7a2f90af0b96a64cca36ec86351dcc1f78d982e",
       "size": 18211,
       "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
+      "origin": "https://svn.code.sf.net/p/xplanet/code/!svn/bc/224/trunk/xplanet/rgb.txt",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "pending",
+      "generation_recipe": "data/native/xplanet-svn-r224.json",
+      "generation_recipe_sha256": "51c985894839000b348ea8357016762c62805fe82dd06a3e092d7fe2e788399f",
+      "generation_member": "xplanet/rgb.txt"
     },
     {
       "path": "data/planet/rhea.jpg",
