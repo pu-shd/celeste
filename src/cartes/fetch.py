@@ -11,8 +11,11 @@ import gzip
 import io
 import json
 import os
+import re
+import shutil
 import tarfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from cartes.archives import download, safe_extract
 from cartes.errors import IntegrityError
@@ -232,3 +235,27 @@ def fetch_all(
     verify_vendored(lock.vendored, trees)
     check_patch_set(lock.patches, repo_root / "patches")
     return trees
+
+
+def archive_source_snapshots(
+    archives: tuple[Archive, ...], cache: Path, snapshots: Path
+) -> dict[str, Path]:
+    """Keep byte-exact upstream release archives for the corresponding-source bundle."""
+    snapshots.mkdir(parents=True, exist_ok=True)
+    outputs: dict[str, Path] = {}
+    names: set[str] = {path.name for path in snapshots.iterdir()}
+    for archive in archives:
+        if archive.format != "archive":
+            continue
+        name = Path(urlsplit(archive.url).path).name
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]+", name) or name in names:
+            raise IntegrityError("missing, unsafe or colliding source archive filename")
+        names.add(name)
+        original = cache / f"{archive.name}-{archive.version}-{archive.sha256[:12]}"
+        if not original.is_file() or sha256_file(original) != archive.sha256:
+            raise IntegrityError(f"source archive hash is missing or changed: {archive.name}")
+        output = snapshots / name
+        shutil.copyfile(original, output)
+        output.chmod(0o644)
+        outputs[archive.name] = output
+    return outputs

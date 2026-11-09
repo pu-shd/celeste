@@ -27,6 +27,7 @@
       "required": ["fpc_target", "fpc", "lazarus", "developer_tools", "macos_sdk", "min_macos", "build_macos"],
       "properties": {
         "fpc_target": {"const": "aarch64-darwin"},
+        "native_build_revision": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9._-]+$"},
         "fpc": {
           "type": "object",
           "additionalProperties": false,

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "verified",
+  "status": "provisional",
   "architectures": {
     "arm64": {
       "fpc_target": "aarch64-darwin",
@@ -62,7 +62,8 @@
           "sha256": "a9825310dce8d94bc97f70140700089183c3a894b1048501d933865d7c2441bd"
         },
         "disk_gb": 100
-      }
+      },
+      "native_build_revision": "openssl-3.5.9-recipe1"
     }
   }
 }

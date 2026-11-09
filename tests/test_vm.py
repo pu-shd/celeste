@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from cartes import config, fetch, locks, vm
+from cartes import config, fetch, linkmap, locks, vm
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
 from cartes.toolchain import Toolchain
 from tests.fakes import FakeRunner
@@ -132,6 +132,26 @@ class World:
         for needle, result in self.overrides.items():
             if needle in joined:
                 return result
+        if cmd and Path(cmd[-1]).name in {"libcrypto.3.dylib", "libssl.3.dylib"}:
+            if cmd[:2] == ["/usr/bin/lipo", "-archs"]:
+                return 0, "arm64\n", ""
+            if cmd[:2] == ["/usr/bin/vtool", "-show-build"]:
+                return 0, "minos 11.0\n", ""
+            if cmd[:2] == ["/usr/bin/otool", "-D"]:
+                return 0, cmd[-1] + ":\n@rpath/" + Path(cmd[-1]).name + "\n", ""
+            if cmd[:2] == ["/usr/bin/otool", "-L"]:
+                return (
+                    0,
+                    (
+                        cmd[-1]
+                        + ":\n @rpath/"
+                        + Path(cmd[-1]).name
+                        + " (compatibility version 3.0.0, current version 3.0.0)\n"
+                        " /usr/lib/libSystem.B.dylib "
+                        "(compatibility version 1.0.0, current version 1345.0.0)\n"
+                    ),
+                    "",
+                )
         if cmd == ["/usr/bin/true"]:
             if self.ssh_failures:
                 self.ssh_failures -= 1
@@ -179,7 +199,7 @@ class World:
         if cmd[0] == "/usr/bin/find" and "*.map" in cmd:
             return (
                 0,
-                "".join(f"{cmd[1]}/{name}\n" for name in ("cdc.map", "varobs.map", "catgen.map")),
+                "".join(f"{cmd[1]}/{name}\n" for name in linkmap.REQUIRED),
                 "",
             )
         if cmd[:3] == ["/usr/bin/shasum", "-a", "256"]:
@@ -267,7 +287,7 @@ def _golden(name: str = "cartes-golden-0123456789abcdef") -> vm.Golden:
 
 
 def _add_maps(tf: tarfile.TarFile) -> None:
-    for name in ("cdc.map", "varobs.map", "catgen.map"):
+    for name in linkmap.REQUIRED:
         data = (
             b"# Path: /tmp/program\n# Arch: arm64\n# Object files:\n"
             b"[  1] /tmp/cu_planet.o\n# Sections:\n# Symbols:\n"
@@ -1252,11 +1272,7 @@ def test_verify_without_report_needs_vm_backend(repo_root: Path, tmp_path: Path)
 def test_build_collects_required_maps(tmp_path: Path, repo_root: Path) -> None:
     world, _, _ = _build_world(tmp_path)
     result = _build(world, tmp_path, repo_root)
-    assert sorted(p.name for p in result.link_maps.rglob("*.map")) == [
-        "catgen.map",
-        "cdc.map",
-        "varobs.map",
-    ]
+    assert sorted(p.name for p in result.link_maps.rglob("*.map")) == sorted(linkmap.REQUIRED)
     assert any("linkmaps" in " ".join(c) for c in world.remote)
 
 

@@ -15,6 +15,29 @@ USER = "_cartesbuild"
 EX = executor.BuildUserExecutor(USER, Path("/b/home"))
 
 
+def _native_metadata(runner: FakeRunner) -> FakeRunner:
+    runner.on("/usr/bin/lipo", "-archs", out="arm64\n")
+    runner.on("/usr/bin/vtool", "-show-build", out="minos 11.0\n")
+    runner.on(
+        "/usr/bin/otool", "-D", fn=lambda a: (0, a[-1] + ":\n@rpath/" + Path(a[-1]).name + "\n", "")
+    )
+    runner.on(
+        "/usr/bin/otool",
+        "-L",
+        fn=lambda a: (
+            0,
+            a[-1]
+            + ":\n @rpath/"
+            + Path(a[-1]).name
+            + " (compatibility version 3.0.0, current version 3.0.0)\n"
+            " /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1345.0.0)\n",
+            "",
+        ),
+    )
+    runner.on("/usr/bin/shasum", "-a", "256", out="c" * 64 + "  library\n")
+    return runner
+
+
 def _tc() -> Toolchain:
     return Toolchain(
         "arm64",
@@ -64,7 +87,7 @@ def test_every_build_command_runs_as_build_user(tmp_path: Path, repo_root: Path)
     r = FakeRunner().on("sudo", fn=make)
     up = locks.load_upstream(repo_root)
     build.build_skychart(
-        r,
+        _native_metadata(r),
         EX,
         paths,
         up,
@@ -94,7 +117,7 @@ def test_compiler_failure_propagates(tmp_path: Path, repo_root: Path) -> None:
     r = FakeRunner().on("sudo", fn=make)
     with pytest.raises(CommandError):
         build.build_skychart(
-            r,
+            _native_metadata(r),
             EX,
             paths,
             locks.load_upstream(repo_root),
@@ -113,7 +136,7 @@ def test_build_without_app_fails(tmp_path: Path, repo_root: Path) -> None:
     no_app = FakeRunner().on("sudo").on("/bin/test", "-d", rc=1)
     with pytest.raises(CartesError, match="was not produced"):
         build.build_skychart(
-            no_app,
+            _native_metadata(no_app),
             EX,
             paths,
             locks.load_upstream(repo_root),
@@ -148,7 +171,7 @@ def test_build_puts_compiler_tools_first_on_path(tmp_path: Path, repo_root: Path
     paths = build.build_paths(tmp_path / "b", "4.3-5054-c1", "arm64")
     r = FakeRunner().on("sudo")
     build.build_skychart(
-        r,
+        _native_metadata(r),
         EX,
         paths,
         locks.load_upstream(repo_root),

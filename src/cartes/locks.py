@@ -96,6 +96,7 @@ class ToolchainArch:
     fpc_ref: str | None = None
     fpc_commit: str | None = None
     fpc_license_files: tuple[str, ...] = ()
+    native_build_revision: str = ""
 
     @property
     def lazarus_ref(self) -> str:
@@ -186,6 +187,7 @@ def load_toolchain(repo_root: Path) -> ToolchainLock:
             fpc_ref=spec["fpc"].get("git", {}).get("ref"),
             fpc_commit=spec["fpc"].get("git", {}).get("commit"),
             fpc_license_files=tuple(spec["fpc"].get("git", {}).get("license_files", ())),
+            native_build_revision=spec.get("native_build_revision", ""),
         )
         expected = {"arm64": "aarch64-darwin"}[arch]
         if spec["fpc_target"] != expected:

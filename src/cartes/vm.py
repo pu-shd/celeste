@@ -138,6 +138,7 @@ def golden_key(spec: VMSpec, tc_lock: ToolchainArch, script: bytes) -> str:
         "lazarus": tc_lock.lazarus_commit,
         "fpc": tc_lock.fpc_version,
         "fpc_commit": tc_lock.fpc_commit,
+        "native_build_revision": tc_lock.native_build_revision,
         "script": hashlib.sha256(script).hexdigest(),
         "revision": PROVISION_REVISION,
     }
