@@ -1169,17 +1169,6 @@ all34 texture credits. Full Apache2 text comes from pinned OpenSSL LICENSE.txt.
 RootPR107 exact9b4758d CI42658134183 all PASS. ForkPR35/PR36 all four jobs PASS;
 c70 normal build continues. These are progress results, not global rights approval.
 
-### T13.3 strengthened: mandatory preferred regeneration inputs
-
-422 local checks/zero skips. Five missing Gaia/planet/font input regressions and
-an empty compiler-source regression fail against the previous gate. The complete
-source gate now requires54 nonempty SkyChart source/provenance/input files and
-eight explicit source components (nine complete components remain bundled).
-Actual c70 complete source archive passes this stronger gate. Proof:
-work/catoastro-execution/T13.3-c70-strengthened-source-proof.log.
-Final combined VM/native/source/SBOM/legal outputs remain next; no owner release
-stage was run. T13.4 unresolved rights remain explicit and under active review.
-
 ### T12.6 accepted: dated notices and unchanged grant evidence
 
 Candidate4.3-5054-c70 full VM build and automated-native PASS. All31 maps and
@@ -1198,6 +1187,16 @@ and T12.6-main-tree-proof.json. Root packaging406 local checks/zero skips.
 Issue105 policy/per-product evidence is merged, but generated credits/native legal
 outputs remain required in T13.1. W12rebranding remains deferred. W13 global
 rights review/SBOM/installed legal outputs continue; no release approval is implied.
+### T13.3 strengthened: mandatory preferred regeneration inputs
+
+422 local checks/zero skips. Five missing Gaia/planet/font input regressions and
+an empty compiler-source regression fail against the previous gate. The complete
+source gate now requires54 nonempty SkyChart source/provenance/input files and
+eight explicit source components (nine complete components remain bundled).
+Actual c70 complete source archive passes this stronger gate. Proof:
+work/catoastro-execution/T13.3-c70-strengthened-source-proof.log.
+Final combined VM/native/source/SBOM/legal outputs remain next; no owner release
+stage was run. T13.4 unresolved rights remain explicit and under active review.
 
 ### W13 combined c71 validation and exact published library-grant correction
 
