@@ -1381,51 +1381,26 @@ type
 
 // external library
 const
-  jdmin404 = 625673.5;
-  jdmax404 = 2816787.5;
 {$ifdef linux}
-  lib404 = 'libpasplan404.so.1';
   libcdcwcs = 'libpaswcs.so.1';
   libz = 'libz.so.1';
   libspice = 'libpasspice.so.1';
 {$endif}
 {$ifdef freebsd}
-  lib404 = 'libplan404.so';
   libcdcwcs = 'libcdcwcs.so';
   libz = 'libz.so.1';
   libspice = 'libpasspice.so.1';
 {$endif}
 {$ifdef darwin}
-  lib404 = 'libplan404.dylib';
   libcdcwcs = 'libcdcwcs.dylib';
   libz = 'libz.dylib';
   libspice = 'libpasspice.dylib';
 {$endif}
 {$ifdef mswindows}
-  lib404 = 'libplan404.dll';
   libcdcwcs = 'libcdcwcs.dll';
   libz = 'zlib1.dll';
   libspice = 'libpasspice.dll';
 {$endif}
-
-// libplan404
-type
-  TPlanetData = record
-    JD: double;
-    l: double;
-    b: double;
-    r: double;
-    x: double;
-    y: double;
-    z: double;
-    ipla: integer;
-  end;
-  PPlanetData = ^TPlanetData;
-  TPlan404 = function(pla: PPlanetData): integer; cdecl;
-
-var
-  Plan404: TPlan404;
-  Plan404lib: TLibHandle;
 
 // libcdcwcs
 type
