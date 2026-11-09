@@ -16,6 +16,7 @@ from cartes import (
     gatekeeper,
     gitcheck,
     inventory,
+    legalassets,
     locks,
     nativetest,
     notarize,
@@ -145,7 +146,15 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
         outputs["packaging_snapshot"] = pkg
         names = package.dist_names(ctx.version, ctx.arch)
         notices = prep / names["notices"]
-        notices.write_text(package.license_notices(upstream, trees))
+        legal_payload = legalassets.collect(prep / "sources")
+        notices.write_text(
+            package.license_notices(upstream, trees)
+            + "\n"
+            + legalassets.full_notices(legal_payload)
+        )
+        outputs["legal_archive"] = legalassets.write_archive(
+            legal_payload, prep / f"cartes-du-ciel-{ctx.version}-legal.tar.gz"
+        )
         source_snapshots = {
             key: path for key, path in outputs.items() if key.startswith("snapshot:")
         }
@@ -323,12 +332,17 @@ def _finish_build(
 ) -> dict[str, Any]:
     work = ctx.work()
     cand = build.transfer_candidate(staged, work / "candidate" / build.DIST_DIR_NAME)
+    legal_summary = legalassets.install(work / "prepared" / "sources", cand)
+    legal_report = work / "reports" / "legal-assets.json"
+    legal_report.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(legal_report, legal_summary)
     plists = build.set_bundle_versions(cand, upstream.upstream_version)
     build.seal_tree(cand)  # before the manifest, which records permissions
     entries = inventory.scan(cand)
     manifest = work / "candidate-manifest.json"
     inventory.write_manifest(cand, entries, manifest, {"kind": "candidate"})
     data = {
+        "legal_assets": legal_summary,
         "toolchain": tc.as_dict(),
         "lazarus_commit": tc_lock.lazarus_commit,
         "boundary": boundary_info,
@@ -339,7 +353,16 @@ def _finish_build(
         },
         "candidate_dir": str(cand),
     }
-    st.complete("built", {"manifest": manifest, "build_log": log, **(extra_outputs or {})}, data)
+    st.complete(
+        "built",
+        {
+            "manifest": manifest,
+            "build_log": log,
+            "legal_assets_report": legal_report,
+            **(extra_outputs or {}),
+        },
+        data,
+    )
     return data
 
 
@@ -597,7 +620,7 @@ def verify_stage(
     if report is None and ctx.env.get("CARTES_BUILD_BACKEND") != "vm":
         raise ConfigError("verify requires --report unless CARTES_BUILD_BACKEND=vm")
     scfg = config.sign(ctx.env)
-    upstream = locks.load_upstream(ctx.repo_root)
+    locks.load_upstream(ctx.repo_root)
     names = package.dist_names(ctx.version, ctx.arch)
     with ctx.store().open() as st:
         st.begin("verified")
@@ -639,23 +662,16 @@ def verify_stage(
             report, ctx.repo_root, kind="final", subject_sha256=sha256_file(dmg), arch=ctx.arch
         )
         dist = _fresh_dir(ctx.work() / "dist")
-        trees = {s.name: ctx.work() / "prepared" / "sources" / s.name for s in upstream.sources}
-        notices = dist / names["notices"]
-        notices.write_text(package.license_notices(upstream, trees))
-        snaps = {
-            k: st.output("prepared", k)
-            for k in st.stage("prepared")["outputs"]
-            if k.startswith("snapshot:")
-        }
-        source = package.source_archive(
-            dist / names["source"],
-            ctx.version,
-            snaps,
-            st.output("prepared", "packaging_snapshot"),
-            notices,
+        legal_outputs = package.copy_prepared_legal_assets(
+            {
+                key: st.output("prepared", key)
+                for key in ("source_notices", "source_archive", "legal_archive")
+            },
+            dist,
         )
+        notices, source = legal_outputs["notices"], legal_outputs["source"]
         dmg_copy = package.copy_into(dmg, dist)
-        sums = package.checksums([dmg_copy, source, notices], dist / names["sums"])
+        sums = package.checksums([dmg_copy, *legal_outputs.values()], dist / names["sums"])
         kept = ctx.work() / "reports" / "native-final.json"
         if report.resolve() != kept.resolve():
             package.copy_into(report, kept.parent).replace(kept)
@@ -663,6 +679,7 @@ def verify_stage(
             "dmg": dmg_copy,
             "source": source,
             "notices": notices,
+            "legal_archive": legal_outputs["legal_archive"],
             "sums": sums,
             "native_final_report": kept,
         }

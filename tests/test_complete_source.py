@@ -80,8 +80,9 @@ def test_prepare_retains_locked_fpc_and_complete_bundle(
         checked.append((source.name, source.commit, check_remote_ref))
 
     def fetch_all(runner: Runner, lock: UpstreamLock, repo: Path, prep: Path) -> dict[str, Path]:
-        tree = prep / "sources/skychart"
-        tree.mkdir(parents=True)
+        from tests.test_legal_assets import fixture as legal_fixture
+
+        tree = legal_fixture(prep) / "skychart"
         return {"skychart": tree}
 
     def snapshot(runner: Runner, tree: Path, commit: str, prefix: str, destination: Path) -> str:

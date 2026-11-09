@@ -27,8 +27,9 @@ Install: drag the "Cartes du Ciel" folder onto the Applications link, then open
 "Cartes du Ciel/skychart.app". Keep the folder together: the application loads its
 libraries and data from the folder that contains it.
 
-Source code, patches, build scripts, and license notices for this build are published
-with the release as {source_name}.
+The combined application is distributed under GPL-3.0-or-later. Full component
+license texts and credits are inside "Cartes du Ciel/LICENSES" and "NOTICES.txt".
+Source code, patches and build scripts accompany the candidate as {source_name}.
 """
 
 
@@ -109,7 +110,7 @@ def mounted(runner: Runner, dmg: Path) -> Iterator[Path]:
 def license_notices(lock: UpstreamLock, trees: dict[str, Path]) -> str:
     parts = [
         "License notices for this independent macOS build of SkyChart / Cartes du Ciel.",
-        "Full source code is published alongside this file.",
+        "Full corresponding source accompanies this candidate archive.",
         "",
     ]
     for src in lock.sources:
@@ -193,3 +194,18 @@ def copy_into(src: Path, dest_dir: Path) -> Path:
     out = dest_dir / src.name
     shutil.copy2(src, out)
     return out
+
+
+def copy_prepared_legal_assets(inputs: dict[str, Path], destination: Path) -> dict[str, Path]:
+    """Retain the already gated complete source/notices/legal bundle for final assets."""
+    result = {}
+    for output, key in (
+        ("notices", "source_notices"),
+        ("source", "source_archive"),
+        ("legal_archive", "legal_archive"),
+    ):
+        source = inputs.get(key)
+        if source is None or not source.is_file() or not source.stat().st_size:
+            raise IntegrityError("missing prepared legal asset: " + key)
+        result[output] = copy_into(source, destination)
+    return result

@@ -853,7 +853,12 @@ def test_build_stage_with_vm_backend_records_boundary(
     ctx = stages.Context(repo_root, world.runner(), env, "4.3-5054-c1")
     with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
         st.complete("prepared", {"build_input": build_input}, {"provisional": True})
+    from tests.test_legal_assets import fixture as legal_fixture
+
+    legal_fixture(ctx.work() / "prepared")
     data = stages.build_stage(ctx)
+    assert data["legal_assets"]["result"] == "pass"
+    assert (Path(data["candidate_dir"]) / "NOTICES.txt").is_file()
     assert data["boundary"]["backend"] == "vm"
     assert data["boundary"]["environment"] == "cartes-golden-0123456789abcdef"
     assert {c["result"] for c in data["boundary"]["checks"]} == {"pass"}
