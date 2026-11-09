@@ -1,0 +1,9 @@
+{
+  "source": "Euclidean dot/cross products, row-column multiplication, passive quarter-turns",
+  "dot": {"a": [2, -3, 4], "b": [-5, 6, 7], "expected": 0},
+  "cross": {"a": [2, -3, 4], "b": [-5, 6, 7], "expected": [-45, -34, -3]},
+  "matrix_product": {"a": [[1,2,3],[4,5,6],[7,8,10]], "b": [[-1,0,2],[3,1,0],[4,-2,1]], "expected": [[17,-4,5],[35,-7,14],[57,-12,24]]},
+  "passive_quarter_turns": {"x_on_y": [0,0,-1], "y_on_z": [-1,0,0], "z_on_x": [0,-1,0]},
+  "normalization": {"input": [3,4,12], "length": 13, "unit": [0.23076923076923078,0.3076923076923077,0.9230769230769231]},
+  "zero": {"vector": [0,0,0], "longitude": 0, "latitude": 0}
+}

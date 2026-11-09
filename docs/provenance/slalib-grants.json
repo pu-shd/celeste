@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/Starlink/starlink",
+  "commit": "2a1ac7242eb2d595d7547b0329b066ea922d8bb7",
+  "files": [
+    {
+      "path": "libraries/sla/atms.f",
+      "url": "https://raw.githubusercontent.com/Starlink/starlink/2a1ac7242eb2d595d7547b0329b066ea922d8bb7/libraries/sla/atms.f",
+      "sha256": "493d69f5cf5af4d000d49e80e2dfa72b41fb5b5327f124dd2de9631290df68e2",
+      "grant": "GPL-2.0-or-later"
+    },
+    {
+      "path": "libraries/sla/atmt.f",
+      "url": "https://raw.githubusercontent.com/Starlink/starlink/2a1ac7242eb2d595d7547b0329b066ea922d8bb7/libraries/sla/atmt.f",
+      "sha256": "29046e551bdd31b1be1a4c8a8ec381c8b8106b918bafa1109e23e07601e966cb",
+      "grant": "GPL-2.0-or-later"
+    },
+    {
+      "path": "libraries/sla/refro.f",
+      "url": "https://raw.githubusercontent.com/Starlink/starlink/2a1ac7242eb2d595d7547b0329b066ea922d8bb7/libraries/sla/refro.f",
+      "sha256": "4475b03504f0d50d2002e08b3907d333fdecf9fd39967f02539e20c0028b714b",
+      "grant": "GPL-2.0-or-later"
+    },
+    {
+      "path": "libraries/sla/refco.f",
+      "url": "https://raw.githubusercontent.com/Starlink/starlink/2a1ac7242eb2d595d7547b0329b066ea922d8bb7/libraries/sla/refco.f",
+      "sha256": "0070593f3b78689d3606d53a6bb4dacfc7056c0934f28153a95bdabfb4f9b71f",
+      "grant": "GPL-2.0-or-later"
+    },
+    {
+      "path": "libraries/sla/refcoq.f",
+      "url": "https://raw.githubusercontent.com/Starlink/starlink/2a1ac7242eb2d595d7547b0329b066ea922d8bb7/libraries/sla/refcoq.f",
+      "sha256": "9411523bda4e296f19fc77cc15fbe13285a3a2fd7f155ef21522521c7edba5c7",
+      "grant": "GPL-2.0-or-later"
+    },
+    {
+      "path": "libraries/sla/refz.f",
+      "url": "https://raw.githubusercontent.com/Starlink/starlink/2a1ac7242eb2d595d7547b0329b066ea922d8bb7/libraries/sla/refz.f",
+      "sha256": "d042aaf8d601a77ef0b3add3fdaf0dbed2591cd8ae9b1ccb3a871e874c68a7db",
+      "grant": "GPL-2.0-or-later"
+    },
+    {
+      "path": "libraries/sla/geoc.f",
+      "url": "https://raw.githubusercontent.com/Starlink/starlink/2a1ac7242eb2d595d7547b0329b066ea922d8bb7/libraries/sla/geoc.f",
+      "sha256": "d08e423fea43b30aa659b612942370f57a70c1e335de3a21891b87c4119f9500",
+      "grant": "GPL-2.0-or-later"
+    },
+    {
+      "path": "libraries/sla/polmo.f",
+      "url": "https://raw.githubusercontent.com/Starlink/starlink/2a1ac7242eb2d595d7547b0329b066ea922d8bb7/libraries/sla/polmo.f",
+      "sha256": "e70187f42868ff17fed85f0d7f8ca3afeb0141ac1abadda47e8030bbb3c07c3a",
+      "grant": "GPL-2.0-or-later"
+    }
+  ]
+}

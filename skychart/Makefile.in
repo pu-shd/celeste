@@ -118,6 +118,12 @@ sort-check: catgen$(EXEEXT)
 	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/sort-vectors.sh
 endif
 
+ifeq ($(OS_TARGET),darwin)
+.PHONY: vector-math-check
+all: vector-math-check
+vector-math-check: cdc$(EXEEXT)
+	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/vector-math-tests.sh
+endif
 .PHONY: sqlite-check
 all: sqlite-check
 sqlite-check: cdc$(EXEEXT)
