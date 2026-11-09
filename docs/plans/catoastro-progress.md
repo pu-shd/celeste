@@ -55,7 +55,7 @@ stages remain unrun.
 | [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | Done | Owner O4 accepts the recorded interpretation; source PR #14 merged after CI42547921689 passed. c39 focused VM/native pass. Memo and unsent upstream draft on catoastro; final main also includes separately validated SQLite changes. |
 | [#25](https://github.com/pu-shd/cartes/issues/25) | T8.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#26](https://github.com/pu-shd/cartes/issues/26) | T8.3 | Done | Source PR #18 merged after CI42549978714 passed. c41 VM/native and110 vector checks pass;15 parsed maps contain only old edit units.168 local checks; primary SLALIB metadata grants recorded, policy unchanged. |
-| [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | In progress | Initial compiled-source exception/origin inventory recorded locally; primary grant review pending. No new grant inferred or implementation rewritten. |
+| [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | Blocked (partial provenance accepted) | Original grants remain unestablished for Bertin poly.c, GRAPPAVar-derived examples and generated UnitParser output; see remaining-grants note. |
 | [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | Done | Source PR #19, full CI42551970145 and main CI42555948490 pass; c46 VM/native automation passes 13 real About checks. Required literal credit and official product URL are visible; original Pascal Script license retained. |
 | [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
 | [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Done | Fork PR #24/main10ce03c4, packaging PR #91; c56 VM/native+24maps pass. All1,226 datasets match installed-tree manifest;1,223 rights remain explicitly pending for W10.2–.7. No pending addition/rehash; strict release mode fails. |
@@ -897,3 +897,37 @@ tests remain excluded.
 - Candidate4.3-5054-c65 also exercises packaging PR99's complete source preparation,
   including locked FPC and nested source archive completeness/hash checks.
   Build/native/maps and1125-file installed comparison remain required.
+
+### T8.4 remaining-grant blocker (2026-11-09)
+
+The completed partial work records the exact original files and primary origins
+in fork docs/provenance/small-origins.{md,json}; c49 VM/native/maps passed. The
+unzip adapter's original Zlib grant was restored and Synapse tzutil corroborated.
+Original author/license notices and resolved-only exception removals are retained.
+
+Remaining acceptance cannot be claimed: the bundled2005 Bertin poly.c matches
+WCSTools and nearly all2009 SCAMP tokens, but those exact versions lack an
+established per-file grant. A materially changed later SCAMP file has an explicit
+GPL3+ grant; it is not evidence licensing every byte of the old file. GRAPPAVar's
+Marc Serrau reference permits information/data use and citation but does not
+establish a software grant for the retained example-derived expression.
+Historical UnitParser conditions likewise do not establish the generated
+CheckLst output's redistribution scope. passpice/headerless-wrapper attribution
+and generated-code scope remain recorded questions rather than invented grants.
+
+Primary-source trace results are retained under work/catoastro-execution/T8.4-*.
+No third parties were contacted, no exceptions rehashed and no gate relaxed.
+The task expressly permits paper-based reimplementation only when the owner
+asks; no such instruction was given. T8.4 remains open/blocked for the unresolved
+grants; T13.4 must retain those release-rights blockers. Continue all independent
+W10/W13 work and the allowed working-build/native path.
+
+T13.3 implementation acceptance: candidate4.3-5054-c65 prepared archive PASS,
+including9 nested snapshots with exact SHA256 checks, required compiler/source
+files, data pipelines/input manifests and packaging snapshot. FPC source commit
+12e49a77d1c5b801fe8e4a2f77df27aa3dce848b is included with its original licenses.
+Full c65 VM build/native PASS;28 maps/11 required PASS. Local403 checks PASS,
+zero skips. Proof: work/catoastro-execution/T13.3-prepared-source-proof-c65.json.
+Source archive: /Users/bino/cartes-work/sign/4.3-5054-c65/arm64/prepared/cartes-du-ciel-4.3-5054-c65-source.tar.gz.
+Final source-content coverage will also be checked after the T10.7 font source
+lands. This does not approve unresolved licenses or complete release stages.
