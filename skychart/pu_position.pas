@@ -32,7 +32,7 @@ interface
 uses
   u_help, u_translation, u_constant, u_projection, u_util, cu_catalog, Clipbrd,
   LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, UScaleDPI,
-  Dialogs, StdCtrls, cu_radec, enhedits, ExtCtrls, LResources, Buttons, Spin;
+  Dialogs, StdCtrls, cu_radec, cdcEdits, ExtCtrls, LResources, Buttons, Spin;
 
 type
 

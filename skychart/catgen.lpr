@@ -8,7 +8,7 @@ uses
   cthreads,
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  Forms, printer4lazarus, pu_catgen, enhedit, radec, recordsort, cdccatalog
+  Forms, printer4lazarus, pu_catgen, catoedits, radec, recordsort, cdccatalog
   { you can add units after this };
 
 {$R *.res}

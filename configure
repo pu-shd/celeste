@@ -16,7 +16,7 @@ dirs="skychart/component/synapse \
      skychart/component/recordsort \
      skychart/component/uniqueinstance \
      skychart/component/bgrabitmap \
-     skychart/component/enhedits \
+     skychart/component/catoedits \
      skychart/component/radec \
      skychart/component/zoomimage \
      skychart/component/indiclient \

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileCopyrightText: 2026 catoastro contributors -->
+<CONFIG><Package Version="5">
+<Name Value="catoedits"/><Type Value="RunAndDesignTime"/>
+<CompilerOptions><Version Value="11"/><SearchPaths>
+<UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)-$(LCLWidgetType)"/>
+</SearchPaths></CompilerOptions>
+<Files Count="1"><Item1><Filename Value="cdcEdits.pas"/>
+<HasRegisterProc Value="True"/><UnitName Value="cdcEdits"/></Item1></Files>
+<RequiredPkgs Count="2"><Item1><PackageName Value="LCL"/></Item1>
+<Item2><PackageName Value="FCL"/></Item2></RequiredPkgs>
+<UsageOptions><UnitPath Value="$(PkgOutDir)"/></UsageOptions>
+</Package></CONFIG>

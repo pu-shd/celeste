@@ -29,7 +29,7 @@ interface
 uses
   u_help, u_translation, u_constant, u_util, u_projection, cu_database, cu_radec, cu_calceph,
   LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, Math, IniFiles, fpjson, jsonparser, base64,
-  Spin, enhedits, StdCtrls, Buttons, ExtCtrls, ComCtrls, LResources, UScaleDPI, Clipbrd, gzio,
+  Spin, cdcEdits, StdCtrls, Buttons, ExtCtrls, ComCtrls, LResources, UScaleDPI, Clipbrd, gzio,
   downloaddialog, jdcalendar, EditBtn, CheckLst, Menus, Process, LazHelpHTML_fix, LazUTF8, LazFileUtils, Types;
 
 type

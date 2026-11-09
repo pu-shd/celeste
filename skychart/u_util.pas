@@ -40,7 +40,7 @@ uses
 
   Math, SysUtils, Classes, dynlibs, u_constant,
   LazUTF8, LCLType, LazFileUtils, Controls, Process, MTPCPU,
-  MaskEdit, enhedits, Menus, Spin, CheckLst, Buttons, ExtCtrls, ActnList,
+  MaskEdit, cdcEdits, Menus, Spin, CheckLst, Buttons, ExtCtrls, ActnList,
   Forms, Graphics, StdCtrls, ComCtrls, Dialogs, Grids, PrintersDlgs, Printers;
 
 function rmod(x, y: double): double;

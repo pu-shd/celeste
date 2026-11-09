@@ -132,18 +132,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "b24a98fd140afc06b08492cddb058f8da46963598bb36b401e818294c1079ca3"
     },
-    "skychart/component/enhedits/enhedit.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/21",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "d052801d98e2ced53c0563f9fcf20e86876e4198ee5313abcadfaaf92ded93ce"
-    },
-    "skychart/component/enhedits/enhedits.pas": {
-      "expression": "LicenseRef-scancode-public-domain",
-      "issue": "https://github.com/pu-shd/cartes/issues/21",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "5237711cd558de58b157ed0c36f96f403c7ad0a6c94dbd8160b4ffc716a88fce"
-    },
     "skychart/component/indiclient/indiapi.pas": {
       "expression": "GPL-2.0-or-later AND GPL-1.0-or-later",
       "issue": "https://github.com/pu-shd/cartes/issues/24",

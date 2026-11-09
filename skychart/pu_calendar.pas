@@ -29,7 +29,7 @@ interface
 uses
   u_help, u_translation, Math, cu_database, u_satellite, Printers, LCLIntf,
   SysUtils, Classes, Graphics, Controls, Forms, FileUtil, Dialogs, StdCtrls,
-  FileCtrl, enhedits, Grids, ComCtrls, IniFiles, jdcalendar, cu_planet, u_unzip,
+  FileCtrl, cdcEdits, Grids, ComCtrls, IniFiles, jdcalendar, cu_planet, u_unzip,
   u_constant, downloaddialog, Buttons, ExtCtrls, ActnList, StdActns,
   UScaleDPI, LResources, LazHelpHTML_fix, CheckLst, types;
 

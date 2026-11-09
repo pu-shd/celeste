@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+[package]
+name=catoedits
+version=1.0
+[target]
+units=catoedits.pas
+[compiler]
+unittargetdir=lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)
+unitdir=$(LAZDIR)/lcl/units/$(CPU_TARGET)-$(OS_TARGET)/ $(LAZDIR)/lcl/units/$(CPU_TARGET)-$(OS_TARGET)/$(LCL_PLATFORM)/ $(LAZDIR)/packager/units/$(CPU_TARGET)-$(OS_TARGET)/ $(LAZDIR)/components/lazutils/lib/$(CPU_TARGET)-$(OS_TARGET)/ ./
+options=$(fpcopts) -dLCL -dLCL$(LCL_PLATFORM) -MObjFPC -Sh
+[clean]
+files=$(wildcard lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/*$(OEXT)) $(wildcard lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/*$(PPUEXT))
+[prerules]
+LAZDIR=%LAZDIR%
+fpcopts?=-O- -CX -XX -Xs
+export LCL_PLATFORM
+[rules]
+.PHONY: all outdir
+outdir:
+	mkdir -p lib/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)
+all: outdir catoedits$(PPUEXT)

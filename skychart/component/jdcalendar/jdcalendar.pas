@@ -29,7 +29,7 @@ interface
 uses
   SysUtils, Classes, Dialogs, LCLType, Grids, StdCtrls, LCLVersion,
   Controls, ExtCtrls, Types, GraphType, Graphics, Forms, Buttons, MaskEdit,
-  Math, LResources, EditBtn, enhedits;
+  Math, LResources, EditBtn, cdcEdits;
 
 type
   TDatesLabelsArray = record

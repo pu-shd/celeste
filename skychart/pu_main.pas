@@ -46,7 +46,7 @@ uses
   InterfaceBase, LCLIntf, SysUtils, Classes, Graphics, Forms, Controls, Menus,
   Math, StdCtrls, Dialogs, Buttons, ExtCtrls, ComCtrls, StdActns, types, cu_httpdownload,
   Printers, ActnList, IniFiles, Spin, Clipbrd, MultiFrame, ChildFrame, pu_selectlayout,
-  BGRABitmap, BGRABitmapTypes, LResources, enhedits, cu_healpix, downloaddialog,
+  BGRABitmap, BGRABitmapTypes, LResources, cdcEdits, cu_healpix, downloaddialog,
   LazHelpHTML_fix, UniqueInstance, ButtonPanel, ExtDlgs;
 
 type

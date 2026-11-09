@@ -30,7 +30,7 @@ uses
   u_help, u_translation, u_constant, u_util, pu_fov, UScaleDPI, cu_radec,
   LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   Grids, Buttons, StdCtrls, ExtCtrls, ComCtrls, LResources,
-  EditBtn, LCLType, enhedits, Spin, LazHelpHTML_fix;
+  EditBtn, LCLType, cdcEdits, Spin, LazHelpHTML_fix;
 
 type
 

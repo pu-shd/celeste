@@ -32,7 +32,7 @@ interface
 uses
   u_help, u_translation, u_constant, u_util, UScaleDPI,
   LCLIntf, SysUtils, Classes, Graphics, Controls, Forms,
-  Dialogs, ComCtrls, StdCtrls, Buttons, ExtCtrls, enhedits,
+  Dialogs, ComCtrls, StdCtrls, Buttons, ExtCtrls, cdcEdits,
   cu_fits, cu_catalog, cu_database,
   fu_config_chart, fu_config_observatory, fu_config_time, fu_config_catalog,
   fu_config_system, fu_config_pictures, fu_config_display, fu_config_solsys,

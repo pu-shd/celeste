@@ -139,6 +139,10 @@ jobs:
             build/compile-image.log
             build/compile-summary.json
             build/compile/*-elf.txt
+            skychart/cdc.map
+            skychart/catgen.map
+            varobs/varobs.map
+            build/edits/**/*.map
             build/html/ipro-observed.json
             build/vo-samp/report.json
             build/sort/**

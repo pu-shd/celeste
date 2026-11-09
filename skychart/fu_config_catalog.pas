@@ -30,7 +30,7 @@ uses
   u_ccdconfig, u_help, u_translation, u_constant, u_util, cu_catalog,
   pu_progressbar, LazUTF8, LazFileUtils, pu_voconfig, pu_catalog_detail,
   Math, LCLIntf, SysUtils, UScaleDPI,
-  Classes, Graphics, Controls, Forms, Dialogs, ExtCtrls, StdCtrls, enhedits,
+  Classes, Graphics, Controls, Forms, Dialogs, ExtCtrls, StdCtrls, cdcEdits,
   downloaddialog, Grids, Buttons, ComCtrls, LResources, EditBtn, LazHelpHTML_fix;
 
 type
