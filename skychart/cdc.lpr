@@ -50,7 +50,7 @@ uses
   fu_config_pictures, fu_config_solsys, fu_config_system, fu_config_calendar,
   pu_config_calendar, pu_planetinfo, pu_imglist, cu_plansat, cu_smallsat,
   pu_fov, pu_edittoolbar, fu_script, pu_scriptengine, pu_pascaleditor,
-  uPSI_CheckLst, upsi_translation, u_scriptsocket, pu_scriptconfig, pu_tour,
+  u_startup_trace, uPSI_CheckLst, upsi_translation, u_scriptsocket, pu_scriptconfig, pu_tour,
   pu_updcatalog, UScaleDPI, u_ccdconfig, u_orbits, u_speech, cu_healpix,
   cu_ascomrest, pu_mosaic, pu_prepoint, calceph, cu_calceph, cu_httpdownload,
   cu_alpacamanagement, pu_config, pu_catalog_detail, cu_indimount,
@@ -60,6 +60,14 @@ var i : integer;
     buf, p, step : string;
 
 {$R *.res}
+
+procedure StartupTraceLog(MessageText: string);
+begin
+  if traceon then
+    WriteTrace(MessageText)
+  else
+    WriteLn(StdErr, MessageText);
+end;
 
 begin
   {$ifdef mswindows}
@@ -89,10 +97,13 @@ begin
         Params.Add(p);
   end;
 
+  InstallStartupTrace(@StartupTraceLog);
+  SetStartupPhase('application initialization');
   Application.Title:='Skychart';
   Application.Initialize;
   try
   step:='Create main form';
+  SetStartupPhase(step);
   Application.CreateForm(Tf_main, f_main);
   if not Application.Terminated then begin
     step:='Create splash';
@@ -146,12 +157,15 @@ begin
     Application.CreateForm(Tf_prepoint, f_prepoint);
     Application.CreateForm(Tf_updcatalog, f_updcatalog);
     step:='Main Init';
+    SetStartupPhase(step);
     if VerboseMsg then WriteTrace(step);
     f_main.init;
+    if not Application.Terminated then MarkStartupComplete;
     step:='';
   end;
   except
   on E: Exception do begin
+   WriteTrace('Startup exception at ' + step + ': ' + E.ClassName);
    DebugLn(step+': '+E.Message);
    if f_splash<>nil then f_splash.Close;
    MessageDlg(step+': '+E.Message+crlf+rsSomethingGoW+crlf

@@ -31,6 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
+  u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,
   {$endif}
@@ -1526,6 +1527,7 @@ begin
     f_search.Init;
     if VerboseMsg then
       WriteTrace('Connect DB');
+    SetStartupPhase('database initialization');
     ConnectDB(Config_Version);
     if VerboseMsg then
       WriteTrace('Cursor');
@@ -1587,6 +1589,7 @@ begin
     begin // no setup forms if --daemon
       if VerboseMsg then
         WriteTrace('First setup');
+      SetStartupPhase('first-time setup');
       FirstSetup;
     end;
     application.ProcessMessages; // apply any resizing
@@ -1649,6 +1652,7 @@ begin
       else
          cname:=GetUniqueName(cname, false);
     end;
+    SetStartupPhase('chart initialization');
     CreateChild(cname, True, def_cfgsc, def_cfgplot, True);
     if InitialChartNum > 1 then
     begin

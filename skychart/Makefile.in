@@ -74,6 +74,12 @@ export LCL_PLATFORM
 outdir:
 	mkdir -p units/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)
 
+all: startup-trace-check
+
+.PHONY: startup-trace-check
+startup-trace-check:
+	cd .. && FPC="$(FPC)" ./scripts/startup-trace-vectors.sh
+
 all: outdir component_all library_all cdc$(EXEEXT) cdcicon$(EXEEXT) catgen$(EXEEXT)
 
 revision:
