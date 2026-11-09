@@ -857,3 +857,13 @@ deferred W12 work automatically when a candidate build passes. Finish the
 remaining authorized data/licensing/release-preparation work, then write the
 handoff under the existing hard limits. Owner manual testing, signing,
 notarization, verification and publishing remain outside this run.
+
+### T13.3 complete source bundle in progress
+
+- Tests first demonstrated acceptance of an omitted compiler and duplicate archive
+  members. The extended checker requires fork/Lazarus/FPC/OpenSSL/xplanet/JPEG/PNG,
+  verifies nested archive hashes and required source/pipeline/input-manifest files.
+- Preparation retains the locked FPC source plus original license files and emits
+  a complete reviewable source archive without invoking forbidden release stages.
+-403 packaging local checks PASS, zero skips. Full archive proof, packaging CI
+  and subsequent complete VM/native acceptance remain required before closure.

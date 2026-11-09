@@ -110,10 +110,16 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
         trees = fetch.fetch_all(ctx.runner, upstream, ctx.repo_root, prep)
         laz = tc_arch.lazarus_source()
         fetch.fetch_git(ctx.runner, laz, prep / "sources" / "lazarus")
+        fpc = tc_arch.fpc_source()
+        if fpc is None:
+            raise IntegrityError("complete corresponding source requires a locked FPC source")
+        fpc_tree = prep / "sources" / "fpc"
+        fetch.fetch_git(ctx.runner, fpc, fpc_tree, check_remote_ref=False)
+        fetch.verify_license_files(fpc, fpc_tree)
         snaps = _fresh_dir(prep / "snapshots")
         outputs: dict[str, Path] = {}
         sources = []
-        for src in [*upstream.sources, laz]:
+        for src in [*upstream.sources, laz, fpc]:
             tree = prep / "sources" / src.name
             out = snaps / f"{src.name}-{src.commit}.tar.gz"
             digest = fetch.git_snapshot(
@@ -137,6 +143,16 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
             ctx.runner, ctx.repo_root, commit, snaps / f"cartes-packaging-{commit}.tar.gz"
         )
         outputs["packaging_snapshot"] = pkg
+        names = package.dist_names(ctx.version, ctx.arch)
+        notices = prep / names["notices"]
+        notices.write_text(package.license_notices(upstream, trees))
+        source_snapshots = {
+            key: path for key, path in outputs.items() if key.startswith("snapshot:")
+        }
+        outputs["source_archive"] = package.source_archive(
+            prep / names["source"], ctx.version, source_snapshots, pkg, notices
+        )
+        outputs["source_notices"] = notices
         _readable_by_build_user(snaps)
         build_input.chmod(0o644)
         data = {

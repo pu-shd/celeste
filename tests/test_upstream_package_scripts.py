@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import io
 import os
 import subprocess
 import tarfile
@@ -8,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from cartes import locks, package, upstream
+from cartes import locks, package, sourcebundle, upstream
 from cartes.errors import CartesError, IntegrityError
 from tests.fakes import FakeRunner
 
@@ -49,25 +50,34 @@ def test_moved_tag_is_flagged(repo_root: Path) -> None:
 
 
 def test_source_archive_and_checksums(tmp_path: Path) -> None:
-    snap = tmp_path / "skychart-b.tar.gz"
-    snap.write_bytes(b"snap")
+    snapshots = {}
+    for key, required in sourcebundle.REQUIRED.items():
+        path = tmp_path / (key.replace(":", "-") + ".tar.gz")
+        with tarfile.open(path, "w:gz") as archive:
+            for name in required:
+                item = tarfile.TarInfo("source/" + name)
+                item.size = 1
+                archive.addfile(item, io.BytesIO(b"x"))
+        snapshots[key] = path
+    snap = snapshots["skychart"]
     pkg = tmp_path / "cartes-packaging.tar.gz"
     pkg.write_bytes(b"pkg")
     notices = tmp_path / "NOTICES.txt"
     notices.write_text("GPL")
-    out = package.source_archive(
-        tmp_path / "src.tar.gz", "4.3-5054-c1", {"skychart": snap}, pkg, notices
-    )
+    out = package.source_archive(tmp_path / "src.tar.gz", "4.3-5054-c1", snapshots, pkg, notices)
     with tarfile.open(out) as tf:
         names = sorted(tf.getnames())
     prefix = "cartes-du-ciel-4.3-5054-c1-source"
-    assert names == [
-        f"{prefix}/LICENSE-NOTICES.txt",
-        f"{prefix}/packaging/cartes-packaging.tar.gz",
-        f"{prefix}/upstream/skychart-b.tar.gz",
-    ]
+    assert names == sorted(
+        [
+            f"{prefix}/LICENSE-NOTICES.txt",
+            f"{prefix}/SOURCE-MANIFEST.json",
+            f"{prefix}/packaging/cartes-packaging.tar.gz",
+            *(f"{prefix}/upstream/{path.name}" for path in snapshots.values()),
+        ]
+    )
     first = out.read_bytes()
-    package.source_archive(tmp_path / "src.tar.gz", "4.3-5054-c1", {"skychart": snap}, pkg, notices)
+    package.source_archive(tmp_path / "src.tar.gz", "4.3-5054-c1", snapshots, pkg, notices)
     assert out.read_bytes() == first, "source archive must be reproducible"
     with pytest.raises(IntegrityError, match="mismatch"):
         package.check_source_archive(out, prefix, {f"{prefix}/missing"})
