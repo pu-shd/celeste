@@ -125,3 +125,12 @@ def test_shellcheck_preinstall_keeps_original_hashes_and_changes_only_release_re
     requirements.write_text("shellcheck-py==0.12.0 --hash=sha256:" + "a" * 64 + "\n")
     with pytest.raises(ValueError, match="pinned shellcheck"):
         prepare_shellcheck(Path("/work/.venv/bin/python"), requirements, run, lambda _: None)
+
+
+def test_generated_data_baseline_is_kept_in_the_mounted_build_output() -> None:
+    root = Path(__file__).resolve().parents[2]
+    workflow = (root / ".github/workflows/checks.yml").read_text()
+    assert "build/data-base-known-pending.json" in workflow
+    assert "CATOASTRO_DATA_BASELINE=build/data-base-known-pending.json" in workflow
+    assert "data/base-known-pending.json" not in workflow
+    assert "./build:/work/build" in (root / "docker-compose.yml").read_text()
