@@ -76,6 +76,11 @@ outdir:
 
 all: startup-trace-check
 
+.PHONY: upstream-url-check
+all: upstream-url-check
+upstream-url-check:
+	cd .. && FPC="$(FPC)" ./scripts/upstream-url-vectors.sh
+
 .PHONY: startup-trace-check
 startup-trace-check:
 	cd .. && FPC="$(FPC)" ./scripts/startup-trace-vectors.sh

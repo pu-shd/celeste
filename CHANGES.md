@@ -29,3 +29,8 @@ existing license and copyright metadata. New files carry their own dated SPDX
 attributions. Retired paths are recorded by the modification-notice check against
 the frozen original Git blob inventory. Recorded test fixtures are preserved.
 No original author endorsement is implied.
+
+On 2026-11-09, merge upstream SkyChart4.3-5056 (peeled commit96b9810c):
+correct Sesame mirror request formats/XML negotiation and update the Celestrak
+visual-TLE endpoint. Preserve all fork replacements and frozen original evidence.
+Add native URL vectors extracted from the actual application construction block.

@@ -16,8 +16,14 @@ def pascal(text: str) -> str:
 def generate(root: Path) -> str:
     constants = (root / "skychart/u_constant.pas").read_text()
     search = (root / "skychart/pu_search.pas").read_text()
-    matches = re.findall(r"sesame_maxurl\s*=.*?sesame_url:.*?\);", constants, re.DOTALL)
-    tle = re.findall(r"^\s*URL_CELESTRAK1\s*=\s*'[^']+';", constants, re.MULTILINE)
+    matches = [
+        m.group(0)
+        for m in re.finditer(r"sesame_maxurl\s*=.*?sesame_url:.*?\);", constants, re.DOTALL)
+    ]
+    tle = [
+        m.group(0)
+        for m in re.finditer(r"^\s*URL_CELESTRAK1\s*=\s*'[^']+';", constants, re.MULTILINE)
+    ]
     if len(matches) != 1 or len(tle) != 1:
         raise ValueError("URL constant boundary is missing or ambiguous")
     section = search.split("function Tf_search.SearchOnline: boolean;", 1)[1]
