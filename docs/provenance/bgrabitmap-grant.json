@@ -1,0 +1,1442 @@
+{
+  "schema_version": 1,
+  "upstream_url": "https://github.com/bgrabitmap/bgrabitmap",
+  "upstream_tag": "v11.6.6",
+  "upstream_commit": "6ada359c45fe2230b8af6e108bd6c660bf9202ec",
+  "upstream_files": {
+    "COPYING.modifiedLGPL.txt": "d5ec56594f69722176820ff115c8d889612a2326290d7ba2fddad76efd243cff",
+    "COPYING.LGPL.txt": "ea8af5e789cb2d4e9b10bce3874982ade163b749b6bfbdb32e2df21c4d106de1"
+  },
+  "records": [
+    {
+      "path": "skychart/component/bgrabitmap/avifbgra.pas",
+      "sha256": "b4b23ed95e5b340dea1432d85eca8677ba5b0ef28742ec956e37bc1c315b5f6c",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/basiccolorspace.inc",
+      "sha256": "d49e3ed4852c81a048a5286fd1ce74a4b46a31bac097c27cd2d08e786c73214d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bezier.inc",
+      "sha256": "149e6924b5940ae8641efc32b885b294e22848aa61000c06f490ef59baa15c51",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraanimatedgif.pas",
+      "sha256": "6cc18ac613fdb7865cf147af17946d0caa57e5a437ac8a2d3193b9cdb6babf04",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraarrow.pas",
+      "sha256": "9453d091851126b6f3d56b6ca26b05eced7a401d9054d886da4ed82b37d5ab57",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmap.inc",
+      "sha256": "302a91125b465cf702311b1eb6b35a4f9a36a01a309d8d72e97cb9d9df1677bf",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmap.pas",
+      "sha256": "48a78ace088e7e58d7e925deccc9f7b4a2aef8d11c6561eb2add42ce03769841",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack.pas",
+      "sha256": "b4b74d572c35932b3484f67afffd75d5480b4734312f2e35c98e58e77c097b0d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4android.pas",
+      "sha256": "bf7038a98940023da1dc7e9672abdca5b976549fc66f76eecb01dd7ff9a8749b",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4android_freetype.pas",
+      "sha256": "4fa2f12e8e6769c93d6a17531d30eda158fa21a6497552fcf9563205243a7c3f",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4fpgui.pas",
+      "sha256": "74c0ea116e158aa9baf2186fa0b42ed7c3300fe6bb4f74aabaa15355a5f24d32",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4nogui.pas",
+      "sha256": "7b033d51c16f266aff9b4568c60ac0ea7982848d09796c2de519b942ed12232c",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4nolcl.pas",
+      "sha256": "7b2420c9b826c77302bde35810d0451dfa0a1fd6ca52aefa1b56af85efd20ee7",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4nolcl_freetype.pas",
+      "sha256": "c1db02b88a43b8678c2aa65055b922aa824b0691a79228313b316895ffa27060",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmaptypes.pas",
+      "sha256": "89b7a3555c4cd093f3ef052b0cd3d2d049f1b9cc54892d5ae718d3b83bf27bf8",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrablend.pas",
+      "sha256": "83d26c55a4cd3868d7251edce43b7d1e89646da3464fa581b81ba694ecdc05e9",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrablurgl.pas",
+      "sha256": "da0bc631398a890ff38b2870f2cb91b6fc17bd217f8380c939e8a5210d09e354",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracanvas.pas",
+      "sha256": "d472ed11e2ae871922ff672406f5737c89ff2cd405e6c680f85db922613e1f1d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracanvas2d.pas",
+      "sha256": "bf5cf1d9cab06d28bc92aef27bf71175b7fc5997d41447e2d4b1429efac22874",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracanvasgl.pas",
+      "sha256": "9d3d4b6909132b03a232b21868bcb611ba95ef536943d9386e2fcfed234b6375",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraclasses.pas",
+      "sha256": "6b3dfff4d1846a196bc3099d5823bb3a04817c4558b173d8d32e840696099edf",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracolorint.pas",
+      "sha256": "6296eb3d77616ca55c982e0419528a2005d49fbd54cc5609ef8f157632b06efa",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracolorquantization.pas",
+      "sha256": "c10911bba3aec53f97dcdabb6ded02387520c9639b31c3c4388401ac668f87a1",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracompressablebitmap.pas",
+      "sha256": "f20618a002fad1e4e2810e40746aa5476d0322d33e62b91a407d6be3d3042273",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracoordpool3d.pas",
+      "sha256": "62f1dc32ba78de28c357c2ed9aadc373373b42d7e8304285b28a78e539a230ed",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracustombitmap.inc",
+      "sha256": "acd59f8eda8b0dde1496dc1a6fe14b913344f254904fbbf07157b73393d45f49",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracustomtextfx.pas",
+      "sha256": "5c16eb51d3ccf2fff9c9ddbe973dea09f3d59393f9375ea468e92fb97745e49e",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgradefaultbitmap.pas",
+      "sha256": "07d4400005ea91fb966d62a1ea48a7d170d59f072ecf5f7b5af3699da9ebbbca",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgradithering.pas",
+      "sha256": "f3000931ad1fbdb4a7d54925711c7020129dd1705ab7faf204df557a9e20e53b",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgradnetdeserial.pas",
+      "sha256": "8b99369fb007ce5a104b603ae65c53a22e63e5a0742e3e37d1f8462e641743c1",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafillinfo.pas",
+      "sha256": "bb94bd258ee2ce3fc95eec88c145edd76a78332656b2877377d9394582cf476b",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafilterblur.pas",
+      "sha256": "1ba87ece6f33ab0b9213c340d27045ff3ac4880ec35484b9d18d205212ab32b4",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafilters.pas",
+      "sha256": "858e27ee36a2b51b73306742c9e565d1a76337efdc5ba581329cb97f4d392df4",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafilterscanner.pas",
+      "sha256": "2d09c02f2b1903857f289b1c77db291510aed7c2dec0474c37505a6a6f7ec4c5",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafiltertype.pas",
+      "sha256": "06fe9f257da9332dd35d6c09348921a0474989ef458b654bc4df564bd86913d7",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafontgl.pas",
+      "sha256": "f077fecda54c3915903778cced6211ca5be3b247482e7db606ebaabb6b45cfa0",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafpcanvas.inc",
+      "sha256": "c8bdfb842b5eea9761e7c94cfd5d2b90aac544f30ff35c46279c844e7ad154fc",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafpgui.inc",
+      "sha256": "49a6c877fde2ead7c8984ce838606b346fe542c77e627b88b9b4cfdd6332678e",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafpgui_uses.inc",
+      "sha256": "a76bee67f19c6ff420189b09c49c9b7c30f39f643aa16d0680126a01b4b05ba5",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafpguibitmap.pas",
+      "sha256": "54f56abc55affc54a2e2c2603340fbb4aebd4db473ebe283a3d6c1cfc04f604b",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafreetype.pas",
+      "sha256": "1dcdc9e1e8a86a6884cbeb8823881020f45fa8b1d510ee66ccdc4acbf7934d07",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragifformat.pas",
+      "sha256": "a1185d1d0d6a5a6cdeb43e9881e91f24bef5e04a2ed4aabe34b80f8d7e52f187",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragradientoriginal.pas",
+      "sha256": "af761b9bb69051197fd4ad881770f1e04b462e30cb7afeba0387acbac29b791b",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragradients.pas",
+      "sha256": "a7918bf43733df4a0a70a216efaf5791ce2f5bfe2d857bed362f9ad4406d005c",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragradientscanner.pas",
+      "sha256": "1c010392146bcf3f8beace303178a509d39331191ab00d0e3477371696636467",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragraphics.pas",
+      "sha256": "2857e3dbb3a18c16ffb3fd1f80d5257d48c607374f8c5c883b355b4db37d78bd",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragrayscalemask.pas",
+      "sha256": "aa4ab115b08715a0d25e607a12c2432bf91db153f02b9b262aa751ef44d9e217",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragtkbitmap.pas",
+      "sha256": "48351739b019b857c7f516938764fc5af81d1e984d10f56cae29c48d44a057fa",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraiconcursor.pas",
+      "sha256": "14467a6ec234ffa2b8df4686bb16ef416694653a6414aad9f51a0e72b8c24766",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralayeroriginal.pas",
+      "sha256": "ba8b3fbf1c92c59483863a1c7d0c2118a54b3a002c4e640bb7eed507f491cf4f",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralayers.pas",
+      "sha256": "e00012abfc44980c0028f84ae8ebf1cf7b6d09a52de257e75679c0eaf1781560",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralazpaint.pas",
+      "sha256": "b1a1eb7972960a2f31c910c422afed93ce3c0a43b1e34d965427a55a13a3cc74",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralazresource.pas",
+      "sha256": "85e7ec0b57f67c52320b2e2a7fb049337dd1963c33752eb040661e2bdb28276c",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralclbitmap.pas",
+      "sha256": "5e7fb130f1b9a563620893c5099f8be4a5e9447b004a46045d7284639218dba6",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralzpcommon.pas",
+      "sha256": "511d981ee94c85ebb618b58876dace08016276a8758eb63e6ce9f24bcd649091",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramacbitmap.pas",
+      "sha256": "ee88589e782fbdfb9980894c446bb8d155231666e40ed0892d0b357b40db3ee5",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramatrix3d.pas",
+      "sha256": "ffbc1916260344d68f53c1b7d68be94cce9e1deb87bca7784a3a905b45aa9611",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramemdirectory.pas",
+      "sha256": "0bfc3fd7e0cf374813fa6bf807b3ffecec69a1914a58440ef084a0086d10a773",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramsegui.inc",
+      "sha256": "39bd823038f8cb507e536321274583fad56f4097d9a5f6fd0c20407103783956",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramsegui_text.inc",
+      "sha256": "cbed54a2086f4cc9926bfe935bb5a8530c413647d1c201919c6e08e5b7ec7c55",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramsegui_uses.inc",
+      "sha256": "36c53c1d4c8f4b1cae909f00843351e0a7c48b300c946af8944fa412c6119f1d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramseguibitmap.pas",
+      "sha256": "d4a661c63dffd998b0b5577a6cc476b6b0af22493c1e1288a5b22b181427c8ad",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramultifiletype.pas",
+      "sha256": "fb42dd3042212dac3e5b074826b24e0c1f17c2e69feb49f9021a53c34ee351e4",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgranogui.inc",
+      "sha256": "965a6d24cd321276090213db7121096665c8494b45bd287cd3dc89a443f02c6f",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgranogui_uses.inc",
+      "sha256": "2d55a9833f373710d7b6d7d79b91326b27d8f24c070821485779e0ab67ea13e0",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgranoguibitmap.pas",
+      "sha256": "83807a4c16a7054779997f7f4535ccd1fbbb999150075c1a7afa5c1a38966046",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraopengl.pas",
+      "sha256": "ce98da2a80b2fef8843042f7bb369fdf08377a7a1fb46326005ab7136b5d5a7d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraopengl3d.pas",
+      "sha256": "f5923af3f9b60db7ace256dae615fde923cb26f128a9e7fb7b6b49bdca0470e9",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraopengltype.pas",
+      "sha256": "6117899edcb3126f0522919f1c6c41ead46ff738b6c57ced26fba165fedd13b9",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraopenraster.pas",
+      "sha256": "3263597439e316f79c7dbee728187529d48a47d5d83062da461d44f52c21c6ae",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapaintnet.pas",
+      "sha256": "761e48cd7a36bbcdee3fed00ac15924d1ce46eec6f301968a032ed4bfcf1e261",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapalette.pas",
+      "sha256": "ab0f4db611731f8eb12e91a0cbe9e444b62e53f898c755c1f93b5446a9ef2660",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapapers.pas",
+      "sha256": "1b605ef5e7827029076a723bb003067b134245e3f226a2700093b8609b0fc438",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapath.pas",
+      "sha256": "2f741b61cd55736d1711b4a2a34e032086e7793af5dc54339760f1693f194d3e",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapdf.pas",
+      "sha256": "0bd49c03e6e4958a9961cd82c75bc47a5482185b57f94c3ace84f6e8a7676a1b",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapen.pas",
+      "sha256": "e4fd1ce0bbbee0e8d676d09b6b59db7407d5e33d2c62ac1513f106fcbf730226",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraphongtypes.pas",
+      "sha256": "c681774c5e7e43ccc7f25b13584bef1ec11765e64501279267552347e1c16486",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraphoxo.pas",
+      "sha256": "ea2b63874d5e55d0c164d14222a5d5e64b5553e15afb7a69b2de2cceb2b81329",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapixel.inc",
+      "sha256": "90af16ff551f2df71354b0cf9566058c7174f471990acdd641d65ff5c429ce63",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapngcomn.pas",
+      "sha256": "d9ec4ea651ccda0bc84a67c2234f7da2f8e9772dee69161d084483c567b70047",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapolygon.pas",
+      "sha256": "dc1fe45a1cdcd6d24eb2836018f66190df30e69be39a7a226dce9885b4002fe3",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapolygonaliased.pas",
+      "sha256": "a6bd60085dfa73053ac528d28606a5ac2ab8615d6d0c0a9f578ada037c817ae6",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraqtbitmap.pas",
+      "sha256": "c4e4c55ba79965e7a79a7514b7e11dde76a68859ad2566fc5c41299c67910011",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadavif.pas",
+      "sha256": "088892d0355119fb2078b9bf3e79f49cfe4a111ab23d5d440b66d4842fafae9d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadbmp.pas",
+      "sha256": "4edbb29855accc9fc070050d227df2dda6cf5b010653246869a49fa15970c996",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadbmpmiomap.pas",
+      "sha256": "16cd81a999ed80d4e4b6318f8a612c50b2774a0831d872a108d19145ab8e84b7",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadgif.pas",
+      "sha256": "32099585eeab0b13833d29aa490fd330d27aa64e5beda53ad0b771d13f3f7e62",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadico.pas",
+      "sha256": "cd000aefd252a762f80f3c3bb04b029aadd5036c3748ea263bccecdf69a96c51",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadjpeg.pas",
+      "sha256": "1b17e8dc54a9530d9728ccdf0ae1b634664c89dfbe8c87df0bb35cd2e87c4545",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadlzp.pas",
+      "sha256": "1018662aff7d50e34f4e43e4f6097a19510d42a2534d1cd053181de7fef9af9c",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadpcx.pas",
+      "sha256": "61219ebb8ffd6a129ebca8f2a0ab667f7947b910e2c2c2eb386bb4c9e140fc9a",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadpng.pas",
+      "sha256": "f283d9bc08028346f3b5da6a6b5f87078ba1f597a7792e7d4b390ed18ce41282",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadpsd.pas",
+      "sha256": "9638222f9ed64b9b9d5aec6e7752884eccfbf44030eaa80d15eeb4be2495ec98",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadtga.pas",
+      "sha256": "e814fae1d7dda008b341b0d3da79bab4d36f39b75b0c2e8b085b889051cc7998",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadtiff.pas",
+      "sha256": "d1a03b9210041a7fc9efb6f222a2da9a2a7667972e7b1ba8a2976047859b6fb3",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadwebp.pas",
+      "sha256": "41afee526e7081b51e765230b103794c839bfbc5f1a605fd5eb37d0ad7740a90",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadxpm.pas",
+      "sha256": "c9d6ea2b333cd6f18b719ae3d50662298244a230619cc3f5f394948a3a9484d1",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrarenderer3d.pas",
+      "sha256": "b786876bfc7f92a5e82d0d040a9097fff067983cbb677aa723f28c8751f7d086",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraresample.pas",
+      "sha256": "281a0369d514e6f61272f2201d052f5c56a2e100563eaf48b820c9c6615ce548",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrascanner.inc",
+      "sha256": "fe458dc9d042114595970700d94411c21ebece78130d9c0311e6597f9f5bee06",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrascene3d.pas",
+      "sha256": "cacd9f6b25c0805d100fca464f63d7fbaa7142a1e1a9a4e2eca06d816dcdbf86",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrascenetypes.pas",
+      "sha256": "1ff3af58ba7fd9163e69ceb6addc790f61c93be0e20867248f388f103f05d4c0",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraslicescaling.pas",
+      "sha256": "ff87147578be8dea37a565656738f3dbfac55540b8416c2323d5ab8d281b86bc",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraspritegl.pas",
+      "sha256": "c7021dc5f27276a01561a126f6a3528bf9460f90c72d4b1a0b6ee588128fc4c9",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasse.inc",
+      "sha256": "195e455976ba59680c4047b723da741bf1d121b08a4be0c1ccd1d5ba58ab2617",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasse.pas",
+      "sha256": "774fae379c08b5bc650dac4834e68dcbe87cc687b7ad81e610c73eab9e4d4570",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrastreamlayers.pas",
+      "sha256": "7c366cb7784c75531cc9922fd007fa08af98083cfc502d072f19ae35a53b35a7",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasvg.pas",
+      "sha256": "c77ea5a6f2af9b2905b7842fb6036f6c6937d3b8b12c4d96521fff34c1c995e3",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasvgoriginal.pas",
+      "sha256": "e58a9331612e808bc02b55972a3c0f6feed50d3f3dc75287cb0328bc280e8597",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasvgshapes.pas",
+      "sha256": "c03e6f10ae1c13eeec04996c441869f3d64321235e906f43d1c7152ff8a2cddb",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasvgtype.pas",
+      "sha256": "a8afdde2fd27b7c7802f8cbf47c2a9aefaf042571b28fc4f983dfa02bd59a5bd",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratext.pas",
+      "sha256": "c4b809f2e9a7405479b82766286e8f381f8876041369bd47fac48da277a1a263",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratextbidi.pas",
+      "sha256": "e45aab5216a9692a108bbb429a7fbfed48cee3249ea6b9cd6f2e5f1f53e816fa",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratextfx.pas",
+      "sha256": "88d4003f8115ab284389a65a2f7e62248930c3561a0a93023caa5dd8d76bb38c",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrathumbnail.pas",
+      "sha256": "1cb8319d14d698099e44e6bfcecefeb02a729f185781bb2d54e4ab47f08dbe99",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratransform.pas",
+      "sha256": "38ffc3524f51184b5e7b3d23585eef581e999cfa8b632f1272c8def5a0582081",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratypewriter.pas",
+      "sha256": "7d3f4d53583fbcebf4a4e39505585407c76002061be6ffa24090390aa439886c",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraunicode.pas",
+      "sha256": "b77a0ef8ef46f52fca022b5dfec32f3fda972b59096f4d2e7d213d4b6473d377",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraunicodetext.pas",
+      "sha256": "0d31b01810e6a8ee5a5adf94827948820cbe12e9cc95e6c675f38a10b718a8cb",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraunits.pas",
+      "sha256": "5712275d939f8541f0f26d815debc9869ce8f156c9ede7b30f0b742a3ea21942",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrautf8.pas",
+      "sha256": "94c42b3f8aca38275ddfb17a80ccd65b74db0df280e6c69519b2d0f141d1c079",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgravectorize.pas",
+      "sha256": "db2177170675859c4e5a010cd3f101df83b5264b2b6f04170fe5cf2e34f671b9",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawinbitmap.pas",
+      "sha256": "44da765fc7975ef99d43cc893925b23f64cd0f14253e0fdcb6f5948d1f5657c7",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawinresource.pas",
+      "sha256": "a09b330e60656a3dd17cd4153248cdc980958bed34fed58a76f9bae40578bf55",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawriteavif.pas",
+      "sha256": "4be64854b6014a022bf325ee489d51d82c192f1067a9b6f5f34c40bc89a585d5",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritebmp.pas",
+      "sha256": "8552ec5332dfaa25754b1de2a55d95f48c698cf70bc4ebd86e2c75bf8ac01a9c",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritebmpmiomap.pas",
+      "sha256": "ff3df082cadbd9d504c32ba2162ade1619a04e47420f5e578e4d0e8dc6e9790b",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritejpeg.pas",
+      "sha256": "b4f94750cfc9dfb414576a4bbcb2924437f112450765ac1b98725d9d866773ce",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritelzp.pas",
+      "sha256": "0bc796bcc5b13ba62c41ae81915aac8cc76e2e6074582a48aba96da9f1da9946",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritepcx.pas",
+      "sha256": "3fdf7dde4da6bcb94155ef3ecfaebbaeac29e11296898206cd4f8b98708371fc",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritepng.pas",
+      "sha256": "db83cefd18ccb078ca0ffdc1455b9bd1ecdcbfee0baa9c818a4a72281fcfef1c",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritetiff.pas",
+      "sha256": "bf3ddeb3c2beca4969e9071fc472a4f869f58f66cfcf25466fcaa517d1cde0c7",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritewebp.pas",
+      "sha256": "584b8acd425c27b8684484be27f239c2e6f1beb1a679198301c935c64a5ded13",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blendpixelinline.inc",
+      "sha256": "9726bd1a7b52255110ad91ced214cf38aa895537f5b924f66bdcc3cce349ed64",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blendpixels.inc",
+      "sha256": "465811d3500269111fe40205205747a00172cc1036ebb85f95dcc0bfebdc6e04",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blendpixelsover.inc",
+      "sha256": "2738e0b9ed56cda66bfe473061afd5b2950eef7f59570e14d1b3648058642878",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blurbox.inc",
+      "sha256": "bc1a8d640f29cad96395a2ae8867018f73ae360eb9fd4ea20eee6ecc48ff0075",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blurfast.inc",
+      "sha256": "b36c2dd7a3f5f6a13bfc5ca9c396a6bfd78aa11bbb54d3c1b42bf52614dc304a",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blurnormal.inc",
+      "sha256": "85e52736c419f5ecf1440af1396e80e8909024e0c2aa731402d9ff454b5aa9d5",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/csscolorconst.inc",
+      "sha256": "586478465233f39a42a8c3d44ac90c6dc3802b5b2c12f6acd43fa8a74e204c7b",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/darwinlib.pas",
+      "sha256": "48aff035b4b90b83e712ca4cf6472b5e21dce1ae6b0dc21d62da5d3d0f49dd91",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/density256.inc",
+      "sha256": "acfaeb89075de796e8e539a0c665645f8a197448d71c50e8ba32efc3d72b11bb",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/expandedbitmap.pas",
+      "sha256": "be87d9963efec664697c6efeda2d2cd5c8163253db0f9a4e0214457f575be003",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/extendedcolorspace.inc",
+      "sha256": "1598824a27bb0bd1dd33ba8eed9d4f013858fa2f421f37510596e07dd188c406",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/face3d.inc",
+      "sha256": "5174a4d3bc293f81dbaa438442a0b9840f2f21307958df1a9c66849436c75eb3",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/generatedcolorspace.inc",
+      "sha256": "f1ddb6146dce1201315491b7fafc37e987d2baf4f4b87b469fc54782fa0b7bfd",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/generatedunicode.inc",
+      "sha256": "7518fbc0e2b9afca468b3282a745cf485ee1a444e5dca06ac82cf9c50771edf7",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/generatedutf8.inc",
+      "sha256": "05cba71dfa4dd5919fd3faff623d71ea9ab0aabdc0fbeb75eafb7b84bd6f1eaf",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/geometrytypes.inc",
+      "sha256": "7cd923897cf6126355b37bb33702f0518afe3eef3bf6095d2c8de0e27433ffdd",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/libavif.pas",
+      "sha256": "058603e0f63336ef09610f20f3a70d68c71ae62196f82ea42356df77005cdaef",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx AND BSD-2-Clause"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0 AND BSD-2-Clause"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/lightingclasses3d.inc",
+      "sha256": "0408379c019fb4f866893933cfa5ef8b83c96f1e00b678041327c055e158986a",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/linearrgbabitmap.pas",
+      "sha256": "bc1f5ea45da80af28d5b769b1cf2077cf629d297cedbf7c6be407087e9b20878",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/lineartexscan.inc",
+      "sha256": "5654a57d7db4e69c5f65f20a1adbf5670e52cf4c87ecb43dc0999c2b8fb621af",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/lineartexscan2.inc",
+      "sha256": "9ab054e72fc8eb622e5f8c596239df89db08960dd17c651bdb3f3438847a26d5",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/linuxlib.pas",
+      "sha256": "59d8ac05de8e9a05a4cca5fc2ad553354d0412e5ff09a1c91558ab3a9ed57f27",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/multishapeline.inc",
+      "sha256": "339b61ad5b773bad2df087c622d7948c6821a58fbf826d7b7cf20278d12700cd",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/object3d.inc",
+      "sha256": "a97aa00d49bcec9f33ac618a3806963966f975a2cca4b7e2472687ba33429167",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/paletteformats.inc",
+      "sha256": "8434d5f69a1782633c276cc9e1e581b8a25fb024c60986d9f54f9bf952362b9d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/part3d.inc",
+      "sha256": "267c5aa9c3e66dcd900191313b370b25c97ff87fecf72644c5674d07bec7db58",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/perspectivecolorscan.inc",
+      "sha256": "17601ee33bacbe332b370eb165bcdd0c2f416a2c0a7b8d7368063ea71c60418d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/perspectivescan.inc",
+      "sha256": "b9f546cfdbf99380c89d13723b80eb11528f4aa3a9e9b202b4874aa6259f0b9e",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/perspectivescan2.inc",
+      "sha256": "bf5b3ba8598e5a30d22d1a11c30dd6b2898f5c6608a628e1b87af8f8bf01283e",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/phongdraw.inc",
+      "sha256": "0ca71f500fd3c78c9fc5713c928110e3c5962a4082ec77cff0cf5e6eb5f4fad9",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/phongdrawsse.inc",
+      "sha256": "34271474ff46a2600a98813a7145e7084dce43efc3c212fab45a5873abb2d3f2",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/phonglight.inc",
+      "sha256": "a58a3ab4c25108be0c57dec3dac59e1b408eafe4080a8900fa02a31265670461",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/phonglightsse.inc",
+      "sha256": "9e6ca0e961fa27b87d2868b18bb9a02f2f5ec7c12bc1ff14cd3a35a55675365f",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/polyaliaspersp.inc",
+      "sha256": "5aeaf54615f1bf334ff930ef1056dd71df4236b147f5d8c20b4381ff81c4b532",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/readme.txt",
+      "sha256": "95998d1cc3167e2460c4c1d69df1f837ba97f1482fbec395e02edef3f42cf783",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx AND (LGPL-2.0-or-later AND LicenseRef-scancode-unknown-license-reference)",
+        "LicenseRef-scancode-unknown-spdx AND LGPL-2.0-or-later AND LicenseRef-scancode-unknown-license-reference"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/shapes3d.inc",
+      "sha256": "d5bb0a9f919ac64395b9f75991793344d2804491eb2b5c00c7c677b1d8565d9d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/spectraldata.inc",
+      "sha256": "034aa80fd99777171965b7194df199e23f7a046d22a74db7a1161dca341ff763",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/unibitmap.inc",
+      "sha256": "0eb3ff04d3ce2eacbe06d91f3e9e28b0831835792e6fa548de9666f8f91d4e48",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/unibitmapgeneric.inc",
+      "sha256": "5cad00778783bc5d50f8e973be75a037774b423be8276b830a70b177d53cc8c5",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/universaldrawer.pas",
+      "sha256": "7f579e5a2d35d8ee9b5462c7aaddaa3e9ee700e087a38723575b934ffc0fa76e",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/unzipperext.pas",
+      "sha256": "6301cd96893b5a528625e8c04b41f6925a581b605257f0fa41e112805b6549a6",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/uunittest.pas",
+      "sha256": "7590c0fc7de7d4f2338e0b54ed477ee793bfb2e5b0ecf3ceb174194aa067b251",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/vertex3d.inc",
+      "sha256": "d58c5c4b413909ea467b5c2840f723e1a27b2ed50e311a2edfd64734601d54ee",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/wordxyzabitmap.pas",
+      "sha256": "8551fc83f8d8a0ae70c90d6c6b418bf2368970de1f3a68d77d20547738fc21f1",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    },
+    {
+      "path": "skychart/component/bgrabitmap/xyzabitmap.pas",
+      "sha256": "ade7e923dfbcb77c32d901cb77bcc1236c42936e2b280720a172b8540f7d390d",
+      "scan_expressions": [
+        "LicenseRef-scancode-unknown-spdx"
+      ],
+      "effective_expression": "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0"
+    }
+  ],
+  "evidence": {
+    "docs/provenance/bgrabitmap-original.json": "9cb46b9a5b6853ffb73731ce781ec333515023e5dc5391ada97dedfd639d594c",
+    "LICENSES/LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0.txt": "9fde3a7db568fce6d2e33e09c505b25de9fcbbad1d7b355546ad84bba704a8c4",
+    "LICENSES/BSD-2-Clause.txt": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df"
+  }
+}

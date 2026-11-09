@@ -1,3 +1,5 @@
+Modified by catoastro contributors, 2026.
+SPDX-License-Identifier: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 BGRABitmap - Drawing routines with transparency and antialiasing with Lazarus. Offers also various transforms.
 
 These routines allow to manipulate 32bit images in BGRA format or RGBA format (depending on the platform).

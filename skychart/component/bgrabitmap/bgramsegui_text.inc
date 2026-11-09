@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: LGPL-3.0-linking-exception
+{ Modified by catoastro contributors, 2026. }
+// SPDX-License-Identifier: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 procedure BitmapTextOut(ABitmap: TBitmap; ACoord: TPoint; AText: string);
 var sUTF16: UnicodeString;
 begin 

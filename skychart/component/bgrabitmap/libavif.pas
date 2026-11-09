@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: LGPL-3.0-linking-exception
+{ Modified by catoastro contributors, 2026. }
+// SPDX-License-Identifier: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 // Copyright 2019 Joe Drago. All rights reserved (originally as BSD-2-Clause)
 
 { For the latest libavif visit https://github.com/AOMediaCodec/libavif  }

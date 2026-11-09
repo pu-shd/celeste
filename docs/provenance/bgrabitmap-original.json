@@ -1,0 +1,1252 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "6ada359c45fe2230b8af6e108bd6c660bf9202ec",
+  "records": [
+    {
+      "path": "skychart/component/bgrabitmap/avifbgra.pas",
+      "original_sha256": "a52de47c67a92f99815ddbcb98994c301914a6187e391259d977e077c338cbfc",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/basiccolorspace.inc",
+      "original_sha256": "53ca8c560c5f884996f23c4bd3424cc3efdb7b9beadce66a92e076f86e382dd1",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bezier.inc",
+      "original_sha256": "50906e612bb6a390bd5653fc9edaca9f5fe2cce5062804a6d4cdd843e94158c3",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraanimatedgif.pas",
+      "original_sha256": "00d97cf00b9bd75c7fa0a701fa8e3549a92e47a572975358d0e6d67d0f2f5da9",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraarrow.pas",
+      "original_sha256": "4c6f5846fad20e83ddd3c46b6128d410409bfa760779e553f956ab0761f7da4c",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmap.inc",
+      "original_sha256": "df95ff73de542bc65241e412bad9d0aa358936fe72203f544d1c2a26fa7da58e",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmap.pas",
+      "original_sha256": "93d026349c9018e6adf2386334fafea588ffb3160e4057c94d3555fecd3bc2b5",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack.pas",
+      "original_sha256": "0b23a8f1fae6ff445f8c9ea9a954cabe274b9600c46ebd450545469776127c8d",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4android.pas",
+      "original_sha256": "4b44874fca98191ceaddbabb75e63d04db46dcb401d2dd3f19a6e5437f1d1e4a",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4android_freetype.pas",
+      "original_sha256": "d0ce906363e2e580151f5e7aa5b2150d1da431e30db5dc585d2ad55f101230ba",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4fpgui.pas",
+      "original_sha256": "fb1a8e0a8adfd3f0238c6122c3fbeaa76d2ab1169bc46f7ff489496230d28ba7",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4nogui.pas",
+      "original_sha256": "f9908358bfe0e70b9b8c387e9cd4aa4222db23a3fca763601319aeecc5ea644f",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4nolcl.pas",
+      "original_sha256": "969623cde51dcf53c7ecacb6ed1799752eb11fe28da39117b8ca0681bf806c30",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmappack4nolcl_freetype.pas",
+      "original_sha256": "2c53f615f01c0a0e0c0c00de00dcf86a75588ef4c49dc6ccfdf81c05d8de9275",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrabitmaptypes.pas",
+      "original_sha256": "f76071656764072b69c726a7471b3113121f01254e432391ded9a20021018020",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrablend.pas",
+      "original_sha256": "0ef310ff00d3e1ae778104ea1097b45fad426ed2f4f470541b36256b14a03838",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrablurgl.pas",
+      "original_sha256": "9472b8df0180f3f7fa6019cb1ea441634066ae4b379fe8e6ee76a8de28dcad7f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracanvas.pas",
+      "original_sha256": "e6c73e133e4e924ebe4f3e414bfe270aa1385751774c9523f22ca81cb047ab07",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": true
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracanvas2d.pas",
+      "original_sha256": "64479b96cd28e0bae6a1e9b0452a5a8b14735eda4d847cafd15690fa78d59d71",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracanvasgl.pas",
+      "original_sha256": "531c914fa8b68cb9b6e67d9d78f915ee90153319426c291aa2cff790f39570f4",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraclasses.pas",
+      "original_sha256": "a3ecc3cfc790e056268a7748641bfc9e6055201a09f25e79fd3a2faed68f8638",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracolorint.pas",
+      "original_sha256": "f23bcb3718ae9290d61d3fe94c460b9f1790fac034e629d9c0dfadd2135e3064",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracolorquantization.pas",
+      "original_sha256": "233acb21f58236aae65258829498b3650426a6f5d07c0e8977287440f47a1846",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracompressablebitmap.pas",
+      "original_sha256": "45c45e2abe929fdb2a5e3d79c971b51bbc4bd3f676d42a56a53c40f3ad64cfd2",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracoordpool3d.pas",
+      "original_sha256": "4d74702b52827b8888933d399687ea16cd8a4f0f08f16f2aaed3211be63f605b",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracustombitmap.inc",
+      "original_sha256": "f0a5fddb03ca65c07629689819c853029d4357f689f73c74b55ed4be0113bd9a",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgracustomtextfx.pas",
+      "original_sha256": "382ed99f44716f5a7e9fc1b72ca80c8fda1f2a5e188852a11c936541ed30331f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgradefaultbitmap.pas",
+      "original_sha256": "0fe0dc3b65f03019d1a789bc966b36a2a480345ee0634a30a3da426cd81a181a",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgradithering.pas",
+      "original_sha256": "38f07cdb1fdfa1de8e21ff05f3beea8e94f524c79d319eb73a8713b379cf7750",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgradnetdeserial.pas",
+      "original_sha256": "0dfa821043dfbbf814c53f877468280c99363a63dae249abfcf5ceb48068ad47",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafillinfo.pas",
+      "original_sha256": "2442cb01a3fdaaacdca58dc63c301bab502123ff88b06d4406979ab334583d4d",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafilterblur.pas",
+      "original_sha256": "cf1bbc5c81045418bef74fc844e2128806bd7c8cb501a979a61c63addac8bac6",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafilters.pas",
+      "original_sha256": "a089f1f5c670e9ed3a65931f551b3b53848524d09342c7261e34fa15d0503253",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafilterscanner.pas",
+      "original_sha256": "a822cb0a4295635c25f2978b8da42c33d1620f977bc024e4e1f4fba0d7a5ed84",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafiltertype.pas",
+      "original_sha256": "364c8ab58f23530185a389e677938c160bfa27db2492b26eeea0755049378ab0",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafontgl.pas",
+      "original_sha256": "092605197b768e79307a7484845fb7cfb122cce85f3a8c40fde342280c8dd162",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafpcanvas.inc",
+      "original_sha256": "b771650a941f4c4cdd6f6134239308a0131dd4edccba80eee2b4c4f22c328466",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafpgui.inc",
+      "original_sha256": "e0995ff40f393130f2128c29d6a77f6155619e5036d0a505fa76afe7ce9b83de",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafpgui_uses.inc",
+      "original_sha256": "5f0e507357811ed96939d4f964dca84798da54b32c38c6c8ec95b3a4ccbf7248",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafpguibitmap.pas",
+      "original_sha256": "f3eb4c0833005758dcf89943ac055b8ae5723030e9801bfd33303690f6aee66e",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrafreetype.pas",
+      "original_sha256": "778461baf448612cd9760367f368627e9014e968cca0d5c0fbfd7d14f41f7f7b",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragifformat.pas",
+      "original_sha256": "45068c6e9bbd52b8dfa273bf3ce749dba3df97397b620979067b32939a453565",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragradientoriginal.pas",
+      "original_sha256": "0841441bae85973aaa2857d99eec7b335be88788f8d34ebab96b6d73947ee545",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragradients.pas",
+      "original_sha256": "a2443a4108bc544365bf4a6c3b2bf7198c94a9cca0413250eceb97b9eadae34f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragradientscanner.pas",
+      "original_sha256": "719d39569704330513de9183ee0e54ff1bfe7d3ca7dc6dd1353544677649eab3",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragraphics.pas",
+      "original_sha256": "4d73c058ad78d6f0c34a97e0793a54b4d7bb7cd57078284813f4eaf56a398f2b",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragrayscalemask.pas",
+      "original_sha256": "3c584600ae74b5b329e4d9c75e4925f7e93dd365a26c64985ad69f1c759ea31b",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgragtkbitmap.pas",
+      "original_sha256": "c342311b3076e911c869cfb3ce793b20e51a421a1110cd3fe5b52b7383861e38",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraiconcursor.pas",
+      "original_sha256": "4fa410a89f2d6e7f8e313a480d327dffc304dda881ea5b9662637b10fc37d07e",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralayeroriginal.pas",
+      "original_sha256": "06acdfb5d20de522c8822c2d3937182cd415f47261df51658d448608b4512802",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralayers.pas",
+      "original_sha256": "b63ba8b0c4d0605c959118a837919cb519e65b3f87e1d05f37989ef5507f50ca",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralazpaint.pas",
+      "original_sha256": "39ae8e9ba5376ae79ed530ce176cc2f68609b6e99c6518313f74c33069d07d62",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralazresource.pas",
+      "original_sha256": "674cd267afe3b2d885c0a906d7fce30ea7fc2a416821d8e66ececad94da2554f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralclbitmap.pas",
+      "original_sha256": "2de32d8bd6f28d6612c4e872212af8efb31e0e79e2e4693ec35064895add0c4a",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgralzpcommon.pas",
+      "original_sha256": "7d8968c042644e08406aebe7f01be7179e100a247c0452a19a3a505053145033",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramacbitmap.pas",
+      "original_sha256": "0458ad6462422d0d2b571b235407be2509a8a80296584dcf5b07cba8919604eb",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramatrix3d.pas",
+      "original_sha256": "6f28e2231f7633a849d702c7e5cf20f6a78ab4c0f8d5fd901c9b9561a9f4808a",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramemdirectory.pas",
+      "original_sha256": "8d6c53c7f4f5063583f483da8efc27bba032f9de9bbd5001e70992f6b7fc4dfb",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramsegui.inc",
+      "original_sha256": "9ac6b8cdc831aef76446df49b1a0abba5830cccffdfe3b9ce0fd0c799d012daa",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramsegui_text.inc",
+      "original_sha256": "03e96dfb7eb459a121c8b3a3a2ca08f628ce8419a6ce838903e7e4ec760f5ecd",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramsegui_uses.inc",
+      "original_sha256": "aa7001f8f9ef8f209c262e5ba4230d9668d4fc21331621f560fc48451b266d86",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramseguibitmap.pas",
+      "original_sha256": "0d2e1e128a01eee5dcbfcf2e84cd14eb14879a8d4570be55923bc89d44cd9f77",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgramultifiletype.pas",
+      "original_sha256": "6e6dfc891947c92fd6c63e82298836b93741967698d131a849fbe94677e9563d",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgranogui.inc",
+      "original_sha256": "31b4fb1fc480d517aa595c0be9bcf26c12fe40cdbaec35e40a454410f8971c5f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgranogui_uses.inc",
+      "original_sha256": "256b452e3bfb5e6cb506fea8f6b861c6f1c3a0dfd24404aa0c54e16897c15dbd",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgranoguibitmap.pas",
+      "original_sha256": "43c8cc78d0f004ab7ab21ab28b5da7f14753c6e124cf1c57b437b504bc297ead",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraopengl.pas",
+      "original_sha256": "dc8477a2a6154ae4c4ccefa7b3207ef4e841f89ab61bd5d9bfc982a39cfa4013",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraopengl3d.pas",
+      "original_sha256": "c7ea4e1cba4534b243c1f772d6b1fb29cd55e5eede0854375c224d5dc80f1398",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraopengltype.pas",
+      "original_sha256": "431452ee4bebe4de9708d63a1be594046c4251bb2e928dcdca51316466e9a5fb",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraopenraster.pas",
+      "original_sha256": "7c82b0a159992cc1061288fd375d564baef815088688c1f841a28c7cd5235284",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapaintnet.pas",
+      "original_sha256": "74478b36a8050f54efecc97259d90a0df33348c2b188f29ac8f14ae6070d2bd4",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapalette.pas",
+      "original_sha256": "5647f96472bcef0ef09678302ed3cf10bfe39efe1b418dfdf235efb2154c57f4",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapapers.pas",
+      "original_sha256": "b0accf72b4801557322eaa49e6a01f7fa40754cd4da4f65610bf3f3c31b5fb14",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapath.pas",
+      "original_sha256": "13f231fb6a3f05fc86078751b18f12cd12dbb35ea5fad50af75ab222667360e2",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapdf.pas",
+      "original_sha256": "222fa931877f9082fd9c292fa364435ca3344baf2a128ae6e839275973623139",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapen.pas",
+      "original_sha256": "b6ce232b7ba6d3f7d69f4397c5f5b4de410830fcf034c02b29dcec434a1076e2",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraphongtypes.pas",
+      "original_sha256": "bbbbfa894c11b59b6d55531c22a254301a588eb8b0c2e4da5b9179cf6d5aa436",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraphoxo.pas",
+      "original_sha256": "c154146ae9659a065b65444139dd5e07352d714917595186b2d7ee9b064994da",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapixel.inc",
+      "original_sha256": "7f2d6e09814ed2087db2923001a340529d118b92d16ce9926ef88537f5a80c6d",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapngcomn.pas",
+      "original_sha256": "9d8ba104828f158ff8df083faf1f73cec73b09256be627f45d5aff9c3b640485",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapolygon.pas",
+      "original_sha256": "1b2f361dd4d2b03bbee52f5a7a62294135a40a2276733100ea9797c2865cde26",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrapolygonaliased.pas",
+      "original_sha256": "509f982448c17bdedc10939dd7148b1cd8149dfdc9050c2450e4729905c96910",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraqtbitmap.pas",
+      "original_sha256": "47592459fe9d47218177427c909c7f847dd7c36e1f05f559846f0ad39b7e1efb",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadavif.pas",
+      "original_sha256": "3642bd8261565f61af0e412aefe5b104b103c39f31a74a7b14725a2643f06f95",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadbmp.pas",
+      "original_sha256": "bace69f92686d43f97ef75ac2972c8efec1c79c524905821ff2ecbf63781bd23",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadbmpmiomap.pas",
+      "original_sha256": "30d8ae7a6e1dd7ecd35a5b27ae59c441f5091ae5b380382235cf041f6bac62da",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadgif.pas",
+      "original_sha256": "06178245931f627613086e85d47af9fd0cc5472ea9d96041451c1cecb768b533",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadico.pas",
+      "original_sha256": "61de181b0133ace52745417c0781960da5b49da9fdafdb4a9230610c008c4358",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadjpeg.pas",
+      "original_sha256": "1d96ad17bb90905d777470fee8a9cf43f2f2cdea4e908cfa60f33e9278e6a979",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadlzp.pas",
+      "original_sha256": "bdaedcc2466666cab22ff76d50b3a006be7d95313059f860a78d1537d3d497e8",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadpcx.pas",
+      "original_sha256": "14b9918f8bb7275203d394e83ac5b0b678af93cf2c2eb5924957b9603d6dca97",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadpng.pas",
+      "original_sha256": "0928be435fbcb3a2ce5a1e5f7def7126895b8672c337be95a9a93548c750a3fd",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadpsd.pas",
+      "original_sha256": "8e57ce685a7c6e75ac73e3f67f2fd930a0f24c14234017b44d4a86ce6a7ac2a2",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadtga.pas",
+      "original_sha256": "868eba011f29cbf09f56f1765b461d752ea56c714515bc3531d020d191b6a7b8",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadtiff.pas",
+      "original_sha256": "9ebc661db6bee79b5d35bd72d7ee8edea08667f045354bc12f3b35c962227495",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadwebp.pas",
+      "original_sha256": "48977f7c033aed7fc6b5b2ac826b02b77f5fe6172548b8c1fb15dac706bdafd9",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrareadxpm.pas",
+      "original_sha256": "dfb773a34e3653092f6eeea997617372682966b29c665ca5c0130a213deba7d8",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrarenderer3d.pas",
+      "original_sha256": "64c7f54aaebe10cf6535a2e7b4a9ff17a1fdd6c6911195d036b035117b0222e8",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraresample.pas",
+      "original_sha256": "5923dd5e88286c82b5e9f6a5905a635066d2cadc44e9934b202129262b451f33",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrascanner.inc",
+      "original_sha256": "b594df8d1897f44f061d90ea726080e556f1ba1e0987c932822ac82985b5ac04",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrascene3d.pas",
+      "original_sha256": "f7979753ba7ab5678709ff38042a825df26ba1e5bac9252057e56145b6e3b724",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrascenetypes.pas",
+      "original_sha256": "03fe1a7a86aa85af2d60f22e3b2078640f053075995c5fd1651f86aac79dbadd",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraslicescaling.pas",
+      "original_sha256": "ffa2134187c41e8d0c574b2be3f2b0b04ece0fb5b4853c938b619b720e89a9bd",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraspritegl.pas",
+      "original_sha256": "0cc9e4c8408ea9f8f63ba2b9f5a24e75becfeacb6d634d79f08fc5c2d6bf03f0",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasse.inc",
+      "original_sha256": "8e551dd5dcc6844bb1e354cc6cac40843c23fd9cd00eb4c7f6a0d988a4882185",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasse.pas",
+      "original_sha256": "4da933373bfc4eca4841b8e5134473a03348f997da6860a881fcb2a9c5826f9e",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrastreamlayers.pas",
+      "original_sha256": "729a26dac8bda39279fea6501df6a81322ab28cf5bd6228212afe730ad761af5",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasvg.pas",
+      "original_sha256": "ca0874b54b1011e7cc31e9405d4fcef6189a2765774b3395a35917c235ff31d7",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasvgoriginal.pas",
+      "original_sha256": "dbf379b9a874c070e223403b3e131405bdc4f2587eb0d1b716b82988ab6055b9",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasvgshapes.pas",
+      "original_sha256": "50a0a23ee9d468fdc541d33802f450e447fa8303208c576081977c44c9dc72dd",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrasvgtype.pas",
+      "original_sha256": "b7f50562f12e4aa828bbf7f60c5666055ec04f55716b9a36aadd5f819078671a",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratext.pas",
+      "original_sha256": "c739d4655eeaadb2453617831cc98c8c29d5bc66c6a159f22218cc031d5e0ae1",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratextbidi.pas",
+      "original_sha256": "c0c2b90d3699f5abb4806aeeb49378e004d0d878bdac04f4ba21232520f1a23b",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratextfx.pas",
+      "original_sha256": "ef9cbcf6f08a0159ae02b67363aa46a7c2afe9988da288a5af2eb8250b517f90",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrathumbnail.pas",
+      "original_sha256": "75ba943119d3869ec0e91bba1da311bdf7b74437f56835e3b82304e16779d535",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratransform.pas",
+      "original_sha256": "7969a71a8440b3e7f18a8960c7daf48e5a4a54797083e018894895c3118f1468",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgratypewriter.pas",
+      "original_sha256": "72cecd8713169d3ce805324458e3433480db52daf1bd4ec094e333f90b27be87",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraunicode.pas",
+      "original_sha256": "a843f00fe82b9fa255909c744cca3b8bf96149b1ac93f03586297e9869d34316",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraunicodetext.pas",
+      "original_sha256": "ba9f56a38ae36ace0ab099145dd600ffa7e5b2c30f4a252004f951e82ea79a49",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgraunits.pas",
+      "original_sha256": "d1397288b5da2313f707ab334d3dc0e69c1783331b7fbfe3e185d65c99c6e7b7",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrautf8.pas",
+      "original_sha256": "2eed51a7798384272c9a621405cea48550b51388f84006f28afe8359b1edea99",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgravectorize.pas",
+      "original_sha256": "ff632823a532e555e099a08a4adb1075c77ac8493eab6fd398f42b4fd6e46d26",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawinbitmap.pas",
+      "original_sha256": "17addd18b4b801ab083366de0f3920457e09a8d9978d6b0e2c441723bc7a5a82",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawinresource.pas",
+      "original_sha256": "485b126500d46535db3341a92c5d63797673c3f5a9e854d6ea3422f691d4d456",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawriteavif.pas",
+      "original_sha256": "ab777443db3ac2d4e4e3dc960e799190bd7b93ab93afb0a4debddc4f080e1fbc",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritebmp.pas",
+      "original_sha256": "22c7f77f4e18914ceaf4a463b2b4b8f7137f91471ff36c7558e82a29ad60475b",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritebmpmiomap.pas",
+      "original_sha256": "174df25492eaf84c09837941c05a12a4dac26f01ab3eab4f098ec0493ee48d6b",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritejpeg.pas",
+      "original_sha256": "fed07dca899255e869af8af3fe2560fe43666a711c6ca6d5b561c2f785aa8e90",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritelzp.pas",
+      "original_sha256": "46470892896f7fb513ef38fab785d3e1021cf5abce20940eaabf2f6b001097de",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritepcx.pas",
+      "original_sha256": "683fd5d8be0e17c4936d565c3ac2b80f9ac7c765d066d31dc979a9cb4e967689",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritepng.pas",
+      "original_sha256": "fc86f49102d1c2837f7713d31e674e4e2acd34908bfee4265d435febfc6f0d26",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritetiff.pas",
+      "original_sha256": "0ee36e12b3008aba5bf0a6c75c122f948d7b1f520948bf7c20aa621a1eb0ff8f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/bgrawritewebp.pas",
+      "original_sha256": "6b7d521ebe993e5cbea0dd8dea97a46230680135f8e1e2ec02575677c03b33be",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blendpixelinline.inc",
+      "original_sha256": "6e36366ada67ba1ba151cdc7eada398f8fdeae8ce454a761f43279d8eff0d1a6",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blendpixels.inc",
+      "original_sha256": "af40c44ab9a07804cb1bb3040441b5d94b822c8d0a1481081bd59548a9a5c496",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blendpixelsover.inc",
+      "original_sha256": "aca875536ebff11e627fcc9f11209b5a2f98d6213260e3476b253cb1daa7a1e2",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blurbox.inc",
+      "original_sha256": "5dc9225b625ab0ae4dfd58565a98fc858fc7cbddd9956282a8fb07196095e7d7",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blurfast.inc",
+      "original_sha256": "5a318068a29041b76d44164388d5c16ba07fda338774f19b13fc3193e1230da4",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/blurnormal.inc",
+      "original_sha256": "9dbf42e5f87f63d71a1eda29852a5ff087a15eadeed1624c5cca91989fb6f43f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/csscolorconst.inc",
+      "original_sha256": "245055fe9037da31e1b3ab4606ffe4e45da7d624e54fd8763b3064f88987265a",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/darwinlib.pas",
+      "original_sha256": "ca09b914f84fdab20a54fee2d05befd2241a9cc10f589accc71169d551bd9e25",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/density256.inc",
+      "original_sha256": "ee79f55f17a31c270cf0ae3b6c6bf0be141a107aa063ed424cbe2a5dcd0e084f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/expandedbitmap.pas",
+      "original_sha256": "791c7f760e6940bc13d9ba8aeaf20ff5a933a80dadc09e23bd5480a5f2e9be38",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/extendedcolorspace.inc",
+      "original_sha256": "88b5e495713d39cbbda1a16fc1a37416db21e93ebe33715957476e4ae1a4acb0",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/face3d.inc",
+      "original_sha256": "82d0ba6b9bea4139d6a2677aef2f1748467f11d37c5ffbdcc70ca0bb8dc9105a",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/generatedcolorspace.inc",
+      "original_sha256": "d6e9e8f02b4a94a891a5be22d1cdd737e84faaf2717fe0198bcfd9dfd5acf761",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/generatedunicode.inc",
+      "original_sha256": "9a9ba635cc38fc3b3a94455339043a0a0b159b695724447acdfc3fd3608839e5",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/generatedutf8.inc",
+      "original_sha256": "3c136e5e5096968905a7a29980fb53216df73dffa005f46b88337a8f5aaf6df9",
+      "original_scan_expression": null,
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/geometrytypes.inc",
+      "original_sha256": "4a5e8e6dc22d64efa200b9ef8b1c19d6e159fe8d662f56441c784595716fc345",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/libavif.pas",
+      "original_sha256": "e51efdbe81c3ba5f201f77c8ab2899559da61b6194b56680c7f88cdfac621d00",
+      "original_scan_expression": "LGPL-3.0-linking-exception AND BSD-2-Clause",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/lightingclasses3d.inc",
+      "original_sha256": "88d614336562ce3f4cf383aa8052dad900e2859a47c3830ed0568233485cd3ee",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/linearrgbabitmap.pas",
+      "original_sha256": "fa97d70cbca3d6ad5ad7d834880c5c3d4ba7b935bf3ebf110aacff147ceb8a31",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/lineartexscan.inc",
+      "original_sha256": "46dd5af8ea12e1784fee7d31187f425703d3316b43e9762ad9acad1d207d7e48",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/lineartexscan2.inc",
+      "original_sha256": "cd2f14ad1f8854b856e183970ec5933066c06884c3c5853121d70e71f461dbd3",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/linuxlib.pas",
+      "original_sha256": "c5b84f3bd5e3101c0abb9c898bd79132815e30fa954852992615640067516d40",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/multishapeline.inc",
+      "original_sha256": "bb1f38a9671fa0c43216f70cbce72fc1c977fe705747369001d7dfa031695a18",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/object3d.inc",
+      "original_sha256": "003a0ee32fbcfc2d7bac8f23352ef7a21729bf7546432d9771e9db59f2fc030f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/paletteformats.inc",
+      "original_sha256": "b342ccb4da609cf347240478e7c7114e7cb91efe4c77e3f70602a68a30d58104",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/part3d.inc",
+      "original_sha256": "aa1268b43a2678f3d1133922627b5c9a1d85df5e5a5a86143a269e6d3e08d1da",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/perspectivecolorscan.inc",
+      "original_sha256": "4f21155f801a0a3344b7c862decaa7b005689d6150488ef19aca325272a09139",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/perspectivescan.inc",
+      "original_sha256": "2c26ccfb9a5d064a2cbad71ae97940ba761720ce2adc4d68d1994bb0991eb9de",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/perspectivescan2.inc",
+      "original_sha256": "4953e2f64c4d823df9ed1929196dcd962ea273d46ef3b18753644dfbb2889659",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/phongdraw.inc",
+      "original_sha256": "9739b9bae83df5ceeef2cfa0262749eeebab5aaa536e8abeab8459225c4c0ced",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/phongdrawsse.inc",
+      "original_sha256": "2e34afbe1828b5ce2a1bbe62622e7c3ba756f82d7b8647ed50b19161c17f50f6",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/phonglight.inc",
+      "original_sha256": "08481c351d3d5c56ec8786647a60784d90959598af8f3752f130ccad974147d3",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/phonglightsse.inc",
+      "original_sha256": "4457e442a15f8baeb77ef526d328560583c521303a6e900cd58e12bc639cc4a0",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/polyaliaspersp.inc",
+      "original_sha256": "5dc7ed2e61f5b8b8b69c0f786b2f5062e2f79d7ad6d1692cd3cdc106b817ec1f",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/readme.txt",
+      "original_sha256": "6868d405eb61e4112a71decbd98d0ed468b202ba08ce83afae3f27624a86f16b",
+      "original_scan_expression": "LGPL-2.0-or-later AND LicenseRef-scancode-unknown-license-reference",
+      "had_spdx": false,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/shapes3d.inc",
+      "original_sha256": "39bbf9d2ae6311098d20fff50e4a4e3814efe75804ffd52596069f898f8f7323",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/spectraldata.inc",
+      "original_sha256": "8a35810725d5063407b5e63838fd11d878d25459d8762072b64c22e88d5d1cdc",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/unibitmap.inc",
+      "original_sha256": "66a9e3d9fe1fd0114f5d71bda2ad38f5bcb7703fb3287f484bf342e494de3397",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/unibitmapgeneric.inc",
+      "original_sha256": "253a4dfcd11e590a8e97948df893d88fac12953eeaf6dc96c23609dfe381a3d0",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/universaldrawer.pas",
+      "original_sha256": "631ae11393e8e2afd44561ea4ce06a31976e85174dffc72cacf38d79582b4993",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/unzipperext.pas",
+      "original_sha256": "682a184c81df055ff314499752eff9f637959fba6d5d4af25fd196fbc498c540",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/uunittest.pas",
+      "original_sha256": "7988136806d58fbdab4b5beec75427e5efc2921dae2b89439e530a468b5761e5",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/vertex3d.inc",
+      "original_sha256": "16c8407c00d7681e32d3d0f1579064ba82afa2e73442f47e74a767f62659a1e9",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/wordxyzabitmap.pas",
+      "original_sha256": "51211deb265a8ebe9ccc65bb495f75a54068d22d112a858ab955218440e05e9c",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    },
+    {
+      "path": "skychart/component/bgrabitmap/xyzabitmap.pas",
+      "original_sha256": "42106752169fe02e920e4e36f4e403e3708d2c4f57ea0b595a641252b5e099f6",
+      "original_scan_expression": "LGPL-3.0-linking-exception",
+      "had_spdx": true,
+      "had_notice": false
+    }
+  ]
+}

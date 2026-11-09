@@ -215,3 +215,18 @@ https://atlas.solarsystemscope.com/textures/, CC BY4.0. Adapted/resized by
 catoastro contributors,2026. Solar preview is representative and static.
 No NASA/JPL/Caltech/STScI endorsement is implied.
 
+
+BGRABitmap11.6.6 actual modified LGPL grant
+
+The exact published v11.6.6 grant applies to all BGRABitmap library units.
+The complete original COPYING.modifiedLGPL.txt and COPYING.LGPL.txt are retained
+verbatim in LICENSES/LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0.txt.
+https://github.com/bgrabitmap/bgrabitmap/tree/6ada359c45fe2230b8af6e108bd6c660bf9202ec
+Original per-file copyright and contributor notices remain intact. Corrected
+SPDX metadata and dated modification notices preserve every original code byte.
+The previous standalone LGPL3 exception text was not the author's actual grant
+and is retired. See docs/provenance/bgrabitmap-grant.md.
+
+libavif original API portions: Copyright 2019 Joe Drago. All rights reserved.
+BSD-2-Clause terms are retained alongside the BGRABitmap wrapper grant.
+Full terms: LICENSES/BSD-2-Clause.txt; original notices remain in libavif.pas.
