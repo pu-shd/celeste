@@ -11546,20 +11546,24 @@
       "source_path": "tools/data/eclipses/5MKLEcatalog.txt",
       "sha256": "d47586fc9c1c59338f234b3c6634c31744739887169f58d411ac766f3861fcf2",
       "size": 1400382,
-      "license": "NOASSERTION",
+      "license": "LicenseRef-Espenak-Reproduction",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/eclipses/5MKLEcatalog.txt",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/mpc-eclipses.md",
+      "evidence_sha256": "682ad0b8f632bc0de8646e8e09effc2a46e72122ca7761abd02b1405f7c9cfb3"
     },
     {
       "path": "data/eclipses/5MKSEcatalog.txt",
       "source_path": "tools/data/eclipses/5MKSEcatalog.txt",
       "sha256": "c07e7b5e13af61a1d74eb3bee1a1824a197dc1ca393a3ac2a91c9e73bc2e0c58",
       "size": 1380993,
-      "license": "NOASSERTION",
+      "license": "LicenseRef-Espenak-Reproduction",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/eclipses/5MKSEcatalog.txt",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/mpc-eclipses.md",
+      "evidence_sha256": "682ad0b8f632bc0de8646e8e09effc2a46e72122ca7761abd02b1405f7c9cfb3"
     },
     {
       "path": "data/horizon/horizon_Geneve.txt",
@@ -12866,10 +12870,12 @@
       "source_path": "tools/data/sample/MPCsample.dat",
       "sha256": "30d97467f56dded95bc21d6b8dcf86171435d15c32785ab533b8a3c8ab2970f3",
       "size": 1017048,
-      "license": "NOASSERTION",
+      "license": "LicenseRef-MPC-Data",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/MPCsample.dat",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/mpc-eclipses.md",
+      "evidence_sha256": "682ad0b8f632bc0de8646e8e09effc2a46e72122ca7761abd02b1405f7c9cfb3"
     },
     {
       "path": "data/sample/aavsoeasy.dat",

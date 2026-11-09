@@ -1,0 +1,10 @@
+NASA eclipse predictions reproduction permission
+
+Primary source: https://eclipse.gsfc.nasa.gov/solar.html
+Permission statement:
+Permission is freely granted to reproduce this data when accompanied by an acknowledgment:
+"Eclipse Predictions by Fred Espenak, NASA's GSFC"
+
+This identifier records that specific reproduction condition for the bundled
+Five Millennium solar and lunar catalogs by Fred Espenak and Jean Meeus.
+It does not assert general public-domain status for all NASA or third-party work.

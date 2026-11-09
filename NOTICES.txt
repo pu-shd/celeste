@@ -74,3 +74,15 @@ HyperLEDA; SIMBAD, operated at CDS, Strasbourg, France; HEASARC; and common
 names from sources including Wikipedia. See the retained original README for
 per-field provenance and the source database's detailed acknowledgements.
 No endorsement by these institutions is implied.
+
+MPCORB sample: Minor Planet Center. The original inclusion-permission header and
+individual orbit-computer references remain in data/sample/MPCsample.dat.
+Current data and update instructions: https://minorplanetcenter.net/iau/MPCORB.html
+Permission is specific to this archived sample; other MPC products have their own terms.
+
+Five Millennium Catalogs of Solar and Lunar Eclipses: Fred Espenak and Jean Meeus.
+Eclipse Predictions by Fred Espenak, NASA's GSFC
+NASA/TP-2008-214170 (solar) and NASA/TP-2009-214173 (lunar).
+https://eclipse.gsfc.nasa.gov/solar.html
+https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html
+Explicit reproduction condition: LICENSES/LicenseRef-Espenak-Reproduction.txt.

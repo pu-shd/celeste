@@ -2185,16 +2185,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "7e8b1889dc3a02c69cbd4044b65d3742644114fc419a7d8a591de2dda232a0a0"
     },
-    "tools/data/eclipses/5MKLEcatalog.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "d47586fc9c1c59338f234b3c6634c31744739887169f58d411ac766f3861fcf2"
-    },
-    "tools/data/eclipses/5MKSEcatalog.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "c07e7b5e13af61a1d74eb3bee1a1824a197dc1ca393a3ac2a91c9e73bc2e0c58"
-    },
     "tools/data/eclipses/readme": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -2904,11 +2894,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "c875e4b7d6353dcf9a0eefe03c13b4c615da7294a6695af82ce2ec17d979fa66"
-    },
-    "tools/data/sample/MPCsample.dat": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "30d97467f56dded95bc21d6b8dcf86171435d15c32785ab533b8a3c8ab2970f3"
     },
     "tools/data/sample/aavsoeasy.dat": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",

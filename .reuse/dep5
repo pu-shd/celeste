@@ -3093,3 +3093,18 @@ Files: tools/cat/DSoutlines/README.md
 Copyright: Mattia Verga and OpenNGC contributors
 License: CC-BY-SA-4.0
 Comment: Original positive grant and conversion provenance in docs/provenance/openngc.md.
+
+Files: tools/data/sample/MPCsample.dat
+Copyright: Minor Planet Center and individual orbit computers identified in the records
+License: LicenseRef-MPC-Data
+Comment: Explicit archived inclusion or reproduction grant; see docs/provenance/mpc-eclipses.md.
+
+Files: tools/data/eclipses/5MKLEcatalog.txt
+Copyright: Fred Espenak and Jean Meeus, NASA GSFC
+License: LicenseRef-Espenak-Reproduction
+Comment: Explicit archived inclusion or reproduction grant; see docs/provenance/mpc-eclipses.md.
+
+Files: tools/data/eclipses/5MKSEcatalog.txt
+Copyright: Fred Espenak and Jean Meeus, NASA GSFC
+License: LicenseRef-Espenak-Reproduction
+Comment: Explicit archived inclusion or reproduction grant; see docs/provenance/mpc-eclipses.md.
