@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import io
+import json
 import shutil
 import tarfile
 import tempfile
@@ -9,6 +11,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from cartes import sourcebundle
 from cartes.build import DIST_DIR_NAME
 from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
@@ -142,25 +145,41 @@ def source_archive(
 ) -> Path:
     """Bundle upstream snapshots, the packaging repository snapshot, and notices."""
     prefix = f"cartes-du-ciel-{version}-source"
+    manifest = (
+        json.dumps(sourcebundle.inventory(snapshots, prefix), sort_keys=True, indent=2).encode()
+        + b"\n"
+    )
     members = {f"{prefix}/upstream/{p.name}": p for p in snapshots.values()}
     members[f"{prefix}/packaging/{packaging.name}"] = packaging
     members[f"{prefix}/LICENSE-NOTICES.txt"] = notices
     partial = dest.with_name(dest.name + ".partial")
     with tarfile.open(partial, "w:gz", format=tarfile.PAX_FORMAT, compresslevel=9) as tf:
+        info = _reset(tarfile.TarInfo(f"{prefix}/SOURCE-MANIFEST.json"))
+        info.size = len(manifest)
+        info.mode = 0o644
+        tf.addfile(info, io.BytesIO(manifest))
         for arcname in sorted(members):
             tf.add(members[arcname], arcname=arcname, filter=_reset)
     partial.replace(dest)
-    check_source_archive(dest, prefix, set(members))
+    check_source_archive(dest, prefix, set(members) | {f"{prefix}/SOURCE-MANIFEST.json"})
     return dest
 
 
 def check_source_archive(path: Path, prefix: str, expected: set[str]) -> None:
     with tarfile.open(path, "r:gz") as tf:
-        names = {m.name for m in tf.getmembers() if m.isfile()}
-    if names != expected:
-        raise IntegrityError(f"source archive contents mismatch: {sorted(names ^ expected)}")
-    if f"{prefix}/LICENSE-NOTICES.txt" not in names:
-        raise IntegrityError("source archive lacks license notices")
+        members = tf.getmembers()
+        names = [m.name for m in members]
+        if len(names) != len(set(names)):
+            raise IntegrityError("duplicate source archive member")
+        if any(not m.isfile() for m in members) or set(names) != expected:
+            raise IntegrityError(
+                f"source archive contents mismatch: {sorted(set(names) ^ expected)}"
+            )
+        if f"{prefix}/LICENSE-NOTICES.txt" not in names:
+            raise IntegrityError("source archive lacks license notices")
+        if f"{prefix}/SOURCE-MANIFEST.json" not in names:
+            raise IntegrityError("source archive lacks source manifest")
+        sourcebundle.check(tf, prefix)
 
 
 def checksums(files: list[Path], dest: Path) -> Path:

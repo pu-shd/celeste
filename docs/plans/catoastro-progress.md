@@ -858,6 +858,16 @@ remaining authorized data/licensing/release-preparation work, then write the
 handoff under the existing hard limits. Owner manual testing, signing,
 notarization, verification and publishing remain outside this run.
 
+### T13.3 complete source bundle in progress
+
+- Tests first demonstrated acceptance of an omitted compiler and duplicate archive
+  members. The extended checker requires fork/Lazarus/FPC/OpenSSL/xplanet/JPEG/PNG,
+  verifies nested archive hashes and required source/pipeline/input-manifest files.
+- Preparation retains the locked FPC source plus original license files and emits
+  a complete reviewable source archive without invoking forbidden release stages.
+-403 packaging local checks PASS, zero skips. Full archive proof, packaging CI
+  and subsequent complete VM/native acceptance remain required before closure.
+
 ### T10.6 accepted: variable-data retirement (2026-11-09)
 
 Source PR29 records 96 original inputs before removing 95 installed VarObs,
@@ -899,3 +909,13 @@ The task expressly permits paper-based reimplementation only when the owner
 asks; no such instruction was given. T8.4 remains open/blocked for the unresolved
 grants; T13.4 must retain those release-rights blockers. Continue all independent
 W10/W13 work and the allowed working-build/native path.
+
+T13.3 implementation acceptance: candidate4.3-5054-c65 prepared archive PASS,
+including9 nested snapshots with exact SHA256 checks, required compiler/source
+files, data pipelines/input manifests and packaging snapshot. FPC source commit
+12e49a77d1c5b801fe8e4a2f77df27aa3dce848b is included with its original licenses.
+Full c65 VM build/native PASS;28 maps/11 required PASS. Local403 checks PASS,
+zero skips. Proof: work/catoastro-execution/T13.3-prepared-source-proof-c65.json.
+Source archive: /Users/bino/cartes-work/sign/4.3-5054-c65/arm64/prepared/cartes-du-ciel-4.3-5054-c65-source.tar.gz.
+Final source-content coverage will also be checked after the T10.7 font source
+lands. This does not approve unresolved licenses or complete release stages.
