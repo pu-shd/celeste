@@ -276,6 +276,7 @@ var
   aavsodesign, uncertain: boolean;
   varinfo: Tvarinfo;
 begin
+  if planname = '' then exit;
   if not FileExistsUTF8(planname) then
   begin
     ShowMessage('File not found : ' + planname);
@@ -865,11 +866,6 @@ var
   i: integer;
 begin
   planname := systoutf8(slash(privatedir) + 'aavsoeasy.dat');
-  if not FileExistsUTF8(planname) then
-  begin
-    CopyFile(systoutf8(slash(appdir) + slash('data') + slash('sample') + 'aavsoeasy.dat'),
-      planname, True);
-  end;
   defqlurl := 'http://www.aavso.org/cgi-bin/newql.pl?name=$star&output=votable';
   defafoevurl := 'ftp://cdsarc.u-strasbg.fr/pub/afoev/';
   defaavsocharturl :='https://www.aavso.org/apps/vsp/chart/?fov=$fov&star=$star&orientation=visual&maglimit=$mag&resolution=150&north=$north&east=$east&type=chart';
@@ -961,6 +957,7 @@ begin
   DateEdit1.date := now;
   started := True;
   DateEdit1change(Sender);
+  if not FileExistsUTF8(planname) then planname := '';
   CalculVar;
 end;
 
@@ -1456,7 +1453,12 @@ begin
   begin // cdrom
     chartlist := '';
     chdir(appdir);
-    assignfile(f, slash(appdir) + slash('data') + slash('varobs') + 'united.txt');
+    buf := slash(Optform.DirectoryEdit2.Text) + 'united.txt';
+    if not FileExistsUTF8(buf) then begin
+      ShowMessage('united.txt is not bundled; select a chart directory containing your own copy.');
+      exit;
+    end;
+    assignfile(f, SafeUTF8ToSys(buf));
     reset(f);
     try
       repeat
