@@ -51,8 +51,9 @@ jobs:
             case "$BASE_COMMIT" in *[!0-9a-f]*) echo "invalid base commit"; exit 1 ;; esac
             test "${#BASE_COMMIT}" -eq 40
             if git cat-file -e "$BASE_COMMIT:data/known-pending.json" 2>/dev/null; then
-              git show "$BASE_COMMIT:data/known-pending.json" > data/base-known-pending.json
-              echo "CATOASTRO_DATA_BASELINE=data/base-known-pending.json" >> "$GITHUB_ENV"
+              mkdir -p build
+              git show "$BASE_COMMIT:data/known-pending.json" > build/data-base-known-pending.json
+              echo "CATOASTRO_DATA_BASELINE=build/data-base-known-pending.json" >> "$GITHUB_ENV"
             else
               echo "Initial data coverage adoption; rights are not approved"
             fi
