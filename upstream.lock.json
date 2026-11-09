@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
       "ref": "refs/heads/main",
-      "commit": "bc5e085c61900d4548abb361ed8d6c6b4f29f3f2",
+      "commit": "1f28aad2c97a0924847c42975f8f571834ad81cf",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -119,27 +119,27 @@
     {
       "component": "SkyChart application and libraries",
       "status": "open",
-      "notes": "docs/licenses.md: u_290.pas is GPL-3.0-or-later (skychart binary must be GPL-3.0-or-later); TurboPower IPro MPL-1.1, destructor.de XML parser (no-fee clause), getdss and plan404 (no license), mrecsort and enhedits (no grant) need rights holders; Synapse, Pascal Script, CALCEPH, libsql notices required."
+      "notes": "Original IPro/XML/getdss/plan404/sort/edit/MySQL/SOFA/GRAPPAVar blockers are removed or replaced with tested gates. O4 remains bounded to its documented scope; Pascal Script credit retained. Source PR37/38 establish explicit library grants and correct BGRABitmap metadata; remaining ScanCode/REUSE findings still require review. No blanket application/source approval. See catoastro progress and source provenance."
     },
     {
       "component": "Base data installed by install_data and install_doc",
       "status": "open",
-      "notes": "docs/licenses.md: OpenNGC CC-BY-SA-4.0 attribution missing; textures, Milky Way, Rey/Tirion/Astronomy constellation figures have undocumented rights."
+      "notes": "OpenNGC credits, documented textures, Gaia Milky Way and retired ungranted figures are resolved. Default star data trace to Hipparcos/XHIP; current ESA page labels Hipparcos/Tycho CC BY-NC3.0 IGO. Unrestricted redistribution approval and other pending data rights remain unestablished. See docs/provenance/catalog-license-review.md; release gate stays closed."
     },
     {
       "component": "Source-built OpenSSL3.5 LTS",
-      "status": "open",
-      "notes": "T11.1 accepted: pinned Apache-2.0 OpenSSL3.5.9 source, built and self-tested in the Apple Silicon VM, macOS11 target, @rpath IDs; original tarball in corresponding source. Installed Apache notices remain T13 work; no release-wide license approval yet."
+      "status": "approved",
+      "notes": "Pinned Apache-2.0 OpenSSL3.5.9 source built/self-tested in Apple Silicon VM, macOS11 target and @rpath IDs. Complete original LICENSE.txt/AUTHORS.md installed and retained in legal/source archives; c71 VM/native/legal/SBOM gates pass. This component approval does not clear application/data review."
     },
     {
       "component": "Source-built xplanet and image libraries",
-      "status": "open",
-      "notes": "T11.2: immutable SVN-r224 build inputs, JPEG9f and libpng1.6.59 source pins; system macOS zlib. Native VM/minos11/render/map/source-archive acceptance pending. Installed notices and the unchanged application FreeMono font source/license remain T13 work; release-wide rights approval remains open."
+      "status": "approved",
+      "notes": "Pinned SVN-r224 xplanet, JPEG9f and libpng1.6.59 built/self-tested in VM with macOS11 target, strict maps and37 render probes. Full original xplanet/libsgp4sdp4/IJG/libpng/Autoconf notices, source archives and unchanged FreeMono preferred sources/font exception are retained. c71 normal VM/native/legal/source gates pass; other application/data rights stay open."
     },
     {
       "component": "Free Pascal RTL and Lazarus LCL (statically linked)",
       "status": "approved",
-      "notes": "Static-linking exception (rtl/COPYING.FPC, COPYING.modifiedLGPL.txt); unmodified copies, no source obligation. Lazarus components with other licenses (IPro, Pascal Script, SynEdit) are tracked under the application entry."
+      "notes": "Original FPC RTL/LCL static-linking exceptions retained verbatim with complete notices. Full pinned FPC compiler/RTL and Lazarus sources are in corresponding source, including compiler GPL and runtime/LCL license/exception texts. This does not claim a blanket absence of source obligations; separately licensed Lazarus components retain their own grants and credits."
     },
     {
       "component": "quicksat nonfree data",

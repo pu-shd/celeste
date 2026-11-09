@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "retrieved": "2026-11-09",
+  "primary_url": "https://www.cosmos.esa.int/web/hipparcos/catalogues",
+  "primary_representation": "raw-html",
+  "primary_sha256": "3940421c6ffd5fe76c165cb5c3492f1091af83b18e69ebb6246831c3316462bd",
+  "primary_bytes": 86821,
+  "published_license_label": "CC BY-NC 3.0 IGO",
+  "shipped_catalog_trace": {
+    "tools/cat/xhip/src/Readme": "cab98788b8616d380c3d6dd5958edcd9a5c1f6df41dbd24e7dcfd22429d75467",
+    "tools/cat/xhip/src/makexhip.sh": "d3f7d73436693712c15fd95541c170e982909065a53014be999d3c823c30404a"
+  },
+  "review": "open: unrestricted redistribution approval not established; no new interpretation or grant asserted"
+}
