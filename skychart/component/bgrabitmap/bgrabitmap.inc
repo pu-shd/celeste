@@ -1,3 +1,5 @@
+{ Modified by catoastro contributors, 2026. }
+// SPDX-License-Identifier: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 {$DEFINE BGRABITMAP}
 { You can define the following compiler directives in the package options,
   in tab Compiler options, in section Other. Directives must be prefixed with

@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from tools.compliance import library_grants, source_grants
+from tools.compliance import bgrabitmap_grant, library_grants, source_grants
 from tools.compliance.interpretations import AUTHORIZED, load_interpretations, notice_digest
 from tools.compliance.poly_license import resolve as resolve_poly_license
 
@@ -22,7 +22,8 @@ APPROVED = frozenset(
         "LGPL-2.0-or-later",
         "LGPL-2.1-or-later",
         "LGPL-3.0-or-later",
-        "LGPL-3.0-linking-exception",
+        bgrabitmap_grant.LICENSE,
+        "BSD-2-Clause",
         "Apache-2.0",
         "BSD-3-Clause",
         "MIT",
@@ -120,9 +121,11 @@ def check(
     try:
         source_records = source_grants.load(root)
         library_records = library_grants.load(root)
+        bgra_records = bgrabitmap_grant.load(root)
     except (OSError, ValueError) as error:
         source_records = {}
         library_records = {}
+        bgra_records = {}
         errors.append(str(error))
     headers, rows = report.get("headers"), report.get("files")
     if (
@@ -214,6 +217,10 @@ def check(
         poly_grant = resolve_poly_license(path, content, expression)
         if poly_grant and compatible(poly_grant["effective_expression"], approved):
             interpreted.append(poly_grant)
+            continue
+        bgra_grant = bgrabitmap_grant.resolve(bgra_records, path, content, expression)
+        if bgra_grant and compatible(bgra_grant["effective_expression"], approved):
+            interpreted.append(bgra_grant)
             continue
         library_grant = library_grants.resolve(library_records, path, content, expression)
         if library_grant and compatible(library_grant["effective_expression"], approved):
@@ -364,6 +371,7 @@ def main() -> int:
         parser.error("--report, --exceptions and --output are required for a scan gate")
     source_grants.load(args.root, required=True)
     library_grants.load(args.root, required=True)
+    bgrabitmap_grant.load(args.root, required=True)
     report = json.loads(args.report.read_text())
     baseline = load_exceptions(args.baseline) if args.baseline else None
     result = check(

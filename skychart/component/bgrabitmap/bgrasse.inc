@@ -1,3 +1,5 @@
+{ Modified by catoastro contributors, 2026. }
+// SPDX-License-Identifier: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 {$IFDEF SSE_LOADV}
   {$UNDEF SSE_LOADV}
   {$ifdef cpux86_64}

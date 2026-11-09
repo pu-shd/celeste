@@ -1,0 +1,6 @@
+SPDX-FileCopyrightText: 2019 Joe Drago
+SPDX-License-Identifier: BSD-2-Clause
+
+Additional original libavif grant retained alongside the BGRABitmap wrapper
+license. Original copyright/comment bytes are unchanged. Full text in
+LICENSES/BSD-2-Clause.txt; the BGRABitmap grant is retained separately.

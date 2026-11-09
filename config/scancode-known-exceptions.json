@@ -6,113 +6,11 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "5378507471c3ac07482f8c1d6458fc3238df5d87282943c9e0db6f830f2334c3"
     },
-    "skychart/component/bgrabitmap/bgrabitmap.inc": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "df95ff73de542bc65241e412bad9d0aa358936fe72203f544d1c2a26fa7da58e"
-    },
-    "skychart/component/bgrabitmap/bgrabitmappack.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "0b23a8f1fae6ff445f8c9ea9a954cabe274b9600c46ebd450545469776127c8d"
-    },
-    "skychart/component/bgrabitmap/bgrabitmappack4android.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "4b44874fca98191ceaddbabb75e63d04db46dcb401d2dd3f19a6e5437f1d1e4a"
-    },
-    "skychart/component/bgrabitmap/bgrabitmappack4android_freetype.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "d0ce906363e2e580151f5e7aa5b2150d1da431e30db5dc585d2ad55f101230ba"
-    },
-    "skychart/component/bgrabitmap/bgrabitmappack4fpgui.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "fb1a8e0a8adfd3f0238c6122c3fbeaa76d2ab1169bc46f7ff489496230d28ba7"
-    },
-    "skychart/component/bgrabitmap/bgrabitmappack4nogui.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "f9908358bfe0e70b9b8c387e9cd4aa4222db23a3fca763601319aeecc5ea644f"
-    },
-    "skychart/component/bgrabitmap/bgrabitmappack4nolcl.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "969623cde51dcf53c7ecacb6ed1799752eb11fe28da39117b8ca0681bf806c30"
-    },
-    "skychart/component/bgrabitmap/bgrabitmappack4nolcl_freetype.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "2c53f615f01c0a0e0c0c00de00dcf86a75588ef4c49dc6ccfdf81c05d8de9275"
-    },
-    "skychart/component/bgrabitmap/bgrafpgui_uses.inc": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "5f0e507357811ed96939d4f964dca84798da54b32c38c6c8ec95b3a4ccbf7248"
-    },
-    "skychart/component/bgrabitmap/bgramsegui_uses.inc": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "aa7001f8f9ef8f209c262e5ba4230d9668d4fc21331621f560fc48451b266d86"
-    },
-    "skychart/component/bgrabitmap/bgranogui_uses.inc": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "256b452e3bfb5e6cb506fea8f6b861c6f1c3a0dfd24404aa0c54e16897c15dbd"
-    },
-    "skychart/component/bgrabitmap/bgrasse.inc": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "8e551dd5dcc6844bb1e354cc6cac40843c23fd9cd00eb4c7f6a0d988a4882185"
-    },
-    "skychart/component/bgrabitmap/generatedcolorspace.inc": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "d6e9e8f02b4a94a891a5be22d1cdd737e84faaf2717fe0198bcfd9dfd5acf761"
-    },
-    "skychart/component/bgrabitmap/generatedunicode.inc": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "9a9ba635cc38fc3b3a94455339043a0a0b159b695724447acdfc3fd3608839e5"
-    },
-    "skychart/component/bgrabitmap/generatedutf8.inc": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "3c136e5e5096968905a7a29980fb53216df73dffa005f46b88337a8f5aaf6df9"
-    },
-    "skychart/component/bgrabitmap/libavif.pas": {
-      "expression": "LGPL-3.0-linking-exception AND BSD-2-Clause",
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "e51efdbe81c3ba5f201f77c8ab2899559da61b6194b56680c7f88cdfac621d00"
-    },
     "skychart/component/bgrabitmap/libwebp.pas": {
       "expression": "BSD-3-Clause AND LicenseRef-scancode-google-patent-license-webm",
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "4d687fa66df95b1bab55914fea2e4c2e41776fba403aa600c0ac37a2bdaac012"
-    },
-    "skychart/component/bgrabitmap/readme.txt": {
-      "expression": "LGPL-2.0-or-later AND LicenseRef-scancode-unknown-license-reference",
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "6868d405eb61e4112a71decbd98d0ed468b202ba08ce83afae3f27624a86f16b"
     },
     "skychart/component/libsql/ModifiedArtisticLicense.txt": {
       "expression": "(Artistic-2.0 AND Artistic-1.0) AND (Artistic-2.0 AND Artistic-1.0-Perl AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference) AND (LicenseRef-scancode-proprietary-license AND GPL-1.0-or-later) AND LicenseRef-scancode-public-domain AND ((MPL-2.0 OR GPL-2.0-only) AND LGPL-2.0-or-later AND Artistic-2.0 AND GPL-1.0-or-later) AND (LicenseRef-scancode-unknown-license-reference AND LicenseRef-scancode-proprietary-license) AND LicenseRef-scancode-warranty-disclaimer",

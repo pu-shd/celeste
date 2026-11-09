@@ -1,5 +1,5 @@
 { Modified by catoastro contributors, 2026. }
-// SPDX-License-Identifier: LGPL-3.0-linking-exception
+// SPDX-License-Identifier: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 
 { Equivalent of LCL Canvas but with transparency and gamma correction,
   using drawing functions of BGRABitmap. }

@@ -2,6 +2,7 @@
   "schema_version": 1,
   "licenses": [
     "Apache-2.0",
+    "BSD-2-Clause",
     "BSD-3-Clause",
     "CC-BY-4.0",
     "CC-BY-SA-4.0",
@@ -13,9 +14,9 @@
     "IJG",
     "LGPL-2.0-or-later",
     "LGPL-2.1-or-later",
-    "LGPL-3.0-linking-exception",
     "LGPL-3.0-or-later",
     "Libpng",
+    "LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0",
     "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
     "MIT",
     "MPL-2.0",

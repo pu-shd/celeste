@@ -1529,37 +1529,37 @@ Files: skychart/component/bgrabitmap/Makefile.in
  skychart/component/bgrabitmap/wordxyzabitmap.pas
  skychart/component/bgrabitmap/xyzabitmap.pas
 Copyright: BGRABitmap contributors; see retained author notices
-License: LGPL-3.0-linking-exception
+License: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 
 Files: skychart/component/bgrabitmap/bgrareadbmp.pas
  skychart/component/bgrabitmap/bgrareadtga.pas
 Copyright: Copyright (c) 2003 by Mazen NEIFER of the Free Pascal development team
-License: LGPL-3.0-linking-exception
+License: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 
 Files: skychart/component/bgrabitmap/bgrareadpng.pas
  skychart/component/bgrabitmap/bgrawritepng.pas
 Copyright: Copyright (c) 2003 by the Free Pascal development team
-License: LGPL-3.0-linking-exception
+License: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 
 Files: skychart/component/bgrabitmap/bgrareadpsd.pas
 Copyright: Copyright (c) 2008 by the Free Pascal development team; Copyright flag
-License: LGPL-3.0-linking-exception
+License: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 
 Files: skychart/component/bgrabitmap/bgrawritetiff.pas
 Copyright: Copyright (c) 2012 by the Free Pascal development team
-License: LGPL-3.0-linking-exception
+License: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 
 Files: skychart/component/bgrabitmap/bgrareadtiff.pas
 Copyright: Copyright (c) 2012-2013 by the Free Pascal development team
-License: LGPL-3.0-linking-exception
+License: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 
 Files: skychart/component/bgrabitmap/libwebp.pas
 Copyright: Copyright 2010 Google Inc.
-License: LGPL-3.0-linking-exception
+License: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 
 Files: skychart/component/bgrabitmap/libavif.pas
 Copyright: Copyright 2019 Joe Drago. All rights reserved (originally as BSD-2-Clause)
-License: LGPL-3.0-linking-exception
+License: LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0
 
 Files: skychart/component/multiframe/Makefile.in
  skychart/component/multiframe/TMultiFrame.bmp
