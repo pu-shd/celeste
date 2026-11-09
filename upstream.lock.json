@@ -5,8 +5,8 @@
     {
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
-      "ref": "refs/heads/ws/T10.4-gaia-milkyway",
-      "commit": "7648af311973db732c4115628e52727c95ce9644",
+      "ref": "refs/heads/main",
+      "commit": "d78db1c5ab5e2fa699cf15bf5006af2b70a22716",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
