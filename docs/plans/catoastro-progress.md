@@ -14,11 +14,10 @@ VM/build/native automation, including 110 vector checks and 13 actual About
 credit checks. Packaging PRs through #84 are merged; this update pins source
 PR #19's accepted main tree.
 
-T6.1 has frozen 1695 original macOS runtime cases and a reviewed measured
-addendum. c47 matches every unchanged frozen case after fixing an unrelated
-application paint callback in the test harness. Linux CI42556121738 now passes;
-its original capture and repeat require freezing and independent review before
-T6.1 closes. T6.2 has not started. T8.4, data and toolchain work remain.
+T6.1 is complete: both platform oracles are frozen, independently reviewed and
+compared in normal builds. c48 VM/build/native and full fork CI42558117202 pass,
+1695 cases/38295 checks/zero failures on each platform. T6.2 implementation is
+next. T8.4 has a partial origin/notice PR #20; data and toolchain work remain.
 
 REUSE and ScanCode still report explicit unresolved findings for later tasks;
 the complete link-map gate still detects pending Phase 1 components. No final
@@ -47,7 +46,7 @@ stages remain unrun.
 | [#17](https://github.com/pu-shd/cartes/issues/17) | T4.3 | Done | Source PR #16 merged as `9af8401e59fbd2ec89fb2d78849221e23aa1de14`; CI 42546397649 green. c37 VM/build/native pass; no plan404 in app or 13 maps. Packaging PR #79 adds explicit exclusion regressions. |
 | [#18](https://github.com/pu-shd/cartes/issues/18) | T5.1 | Done | Source PR #10; packaging PR #73; c28 VM/native and final full CI pass. Five actual catgen fixtures twice/platform; 2646 checks; full byte/hash manifests match. |
 | [#19](https://github.com/pu-shd/cartes/issues/19) | T5.2 | Done | Source PR #11 merged; combined CI 42540791462 and main CI 42544997315 green. Exact main c34 fetch/build/native pass; frozen 2646 checks and all sort regressions unchanged. Packaging PR #78. |
-| [#20](https://github.com/pu-shd/cartes/issues/20) | T6.1 | In progress | c36 frozen1695 Mac cases,36592 checks/fresh comparison38289 pass; original unchanged. Two prose corrections independently pass. Linux run42549286032 timed out after70 roots; explicit case/async-error diagnostics in next CI. No implementation yet. |
+| [#20](https://github.com/pu-shd/cartes/issues/20) | T6.1 | Done | Source PR #15; frozen1695-case original oracles on macOS/Linux, independent runtime review16PASS/0FAIL/0PENDING; c48 VM/native and full CI42558117202 pass mandatory frozen comparisons38295 checks/platform. |
 | [#21](https://github.com/pu-shd/cartes/issues/21) | T6.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#22](https://github.com/pu-shd/cartes/issues/22) | T7.1 | Done | Source PR #13 merged as `ea1ecbe4006a287c515b86e4282753cd1d001913` after CI42547859424 passed; c38 VM/native and32 real SQLite checks pass,14 maps contain no MySQL units. Packaging PR #80. |
 | [#23](https://github.com/pu-shd/cartes/issues/23) | T7.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
@@ -463,3 +462,11 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
 - Default About tab visibly includes `made using RemObjects Pascal Script` and `https://www.remobjects.com/ps.aspx`. The actual application form harness passes13 assertions for visibility, captions, bounds, link assignment and language refresh without opening the link. Original license and authorship remain; NOTICES/provenance record the required credit.
 - c46 fetch/build/native automated tests pass, together with110 vector checks and all existing scientific/component gates. Log `/Users/bino/cartes-work/sign/4.3-5054-c46/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c46/arm64/reports/native-candidate.json`. No human manual test or release stage ran.
 - T6.1 c47 independently passes1695 unchanged frozen original cases, with38295 repeat/comparison checks and zero failures. Its standalone report checker explicitly rejects a1694-case incomplete report. Linux CI42556121738 passes after the harness disables unrelated resource paint callbacks; no original component or expected case changed. Linux capture review/freezing remains pending.
+
+### T6.1 reviewed original controls accepted
+
+- Source PR #15 merged main `ef98d4c882cde4792f6d64e7ad7014eee1e0af5d`, tree-identical to checked source `db70362921b7ed8dbc32dda1d90b54232dfd1080`. Full CI42558117202 passes all four jobs; downloaded Linux comparison artifact contains1695 cases/38295 checks/zero failures, original_recording=false, and every case matches the frozen original.
+- macOS original SHA256a700d2f785f34b8564a5f12bed725bcb52056029712fa7b20a550971c7697b5c remains unchanged. Linux original SHA256d8f43e28debe30ca6eba44fcbe11dba04b4a369e660dbc72f0835bd8f5b10de2 was captured in successful CI42556121738 and matched by a second fresh process before freezing. All1695 case objects also agree across platforms. Inputs/UI manifest hashes remain frozen. Every one of70 application UI roots and187 direct controls is covered.
+- Separate Linux measured-spec author/reviewer processes produce16PASS/0FAIL/0PENDING and approve the unified H1 specification. Historical failed reviews remain intact; B1 remains unapproved/unexecuted, physical keyboard/paste/IME/focus/manual cases unrun. No replacement exists or implementation attestation is claimed by T6.1.
+- c48 normal frozen-comparison fetch/build/native automated tests pass;1695 cases/38295 checks/zero failures. The standalone checker rejects an incomplete1694-case report independently of GUI exit status. Log `/Users/bino/cartes-work/sign/4.3-5054-c48/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c48/arm64/reports/native-candidate.json`. Source180 local checks/zero skips; REUSE2185 existing exceptions, packaging354 checks pass.
+- The complete link-map gate still fails the original enhedit/enhedits units, as required before T6.2; no map parse errors or forbidden dynamic libraries. The earlier bounded Linux timeout, c43 compile failure and c44/c45 GUI callback failures remain recorded failures. Quiescing unrelated resource paint callbacks fixes the harness without changing numeric listeners, wheel handlers, original source hashes or any expected observation. Superseded CI42557915083 is canceled; accepted final run42558117202 is green.
