@@ -966,3 +966,15 @@ all34 files plus the original Earth PNG/JPEG and Moon PNG probes. Each exported
 preview hash and decoded bitmap is independently rechecked.404 local checks PASS.
 Candidate4.3-5054-c66 runs the full VM/native/render/map/data path; acceptance
 requires every preview plus1125-file installed comparison and subsequent inspection.
+
+### T10.3 full texture render gate: c66 rejected; c67 correction
+
+Candidate c66 correctly failed the unchanged >16-colour image-content gate on
+Callisto. A separate boundary-checked VM repeated that failure with the original
+longitude-zero scene, then rendered all32 spherical texture maps successfully
+using a fixed local-noon view (Callisto142 colours). Xplanet documents localtime
+as the observer longitude relative to the Sun. Extra texture probes now use
+localtime12; the original Earth PNG/JPEG and Moon probes retain their exact
+scene. All37 mandatory previews, hashes, dimensions and content checks remain.
+A new regression test failed before this scene correction. Full c67 validation
+remains required. Debug evidence: work/catoastro-execution/T10.3-render-debug*.

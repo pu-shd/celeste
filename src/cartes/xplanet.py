@@ -277,8 +277,11 @@ def build_xplanet(
                         "128x128",
                         "-latitude",
                         "0",
-                        "-longitude",
-                        "0",
+                        *(
+                            ["-localtime", "12"]
+                            if label.startswith("texture-")
+                            else ["-longitude", "0"]
+                        ),
                         "-radius",
                         "45",
                         "-date",

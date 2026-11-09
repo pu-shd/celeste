@@ -122,6 +122,14 @@ def test_planet_sources_build_and_render_only_in_the_isolated_executor(tmp_path:
     assert not runner.called("-map")
     configs = runner.called("-config")
     assert len(configs) == 35
+    for command in configs:
+        preview_path = command[command.index("-output") + 1]
+        if Path(preview_path).name.startswith("texture-"):
+            assert command[command.index("-localtime") + 1] == "12"
+            assert "-longitude" not in command
+        else:
+            assert command[command.index("-longitude") + 1] == "0"
+            assert "-localtime" not in command
     assert {a[a.index("-body") + 1] for a in configs} >= {
         "earth",
         "moon",
