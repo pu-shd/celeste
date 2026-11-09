@@ -124,3 +124,49 @@ def test_prepare_retains_locked_fpc_and_complete_bundle(
     with ctx.store().open() as state:
         assert state.output("prepared", "snapshot:fpc").is_file()
         assert state.output("prepared", "source_archive").is_file()
+
+
+@pytest.mark.parametrize(
+    "omitted",
+    [
+        "tools/data_pipeline/gaia_density.py",
+        "tools/data_pipeline/planet_textures.py",
+        "data/sources/gaia-dr3-density-order6.csv",
+        "data/sources/planets/mercury.jpg",
+        "data/sources/freefont/fonts-freefont_20120503.orig.tar.xz",
+    ],
+)
+def test_source_archive_rejects_missing_preferred_regeneration_inputs(
+    tmp_path: Path, omitted: str
+) -> None:
+    from cartes import sourcebundle
+
+    snapshots = {}
+    for key, required in sourcebundle.REQUIRED.items():
+        names = tuple(name for name in required if name != omitted)
+        snapshots[key] = _snapshot(tmp_path / (key.replace(":", "-") + ".tar.gz"), names)
+    pkg = _snapshot(tmp_path / "packaging.tar.gz", ("upstream.lock.json",))
+    notices = tmp_path / "NOTICES.txt"
+    notices.write_text("Full original legal fixture")
+    with pytest.raises(IntegrityError, match="lacks required files"):
+        package.source_archive(tmp_path / "complete.tar.gz", "4.3-5054-c1", snapshots, pkg, notices)
+
+
+def test_empty_required_source_is_not_complete_corresponding_source(tmp_path: Path) -> None:
+    from cartes import sourcebundle
+
+    snapshots = {}
+    for key, required in sourcebundle.REQUIRED.items():
+        path = tmp_path / (key.replace(":", "-") + ".tar.gz")
+        with tarfile.open(path, "w:gz") as archive:
+            for name in required:
+                content = b"" if name == "compiler/pp.pas" else b"inert source fixture"
+                info = tarfile.TarInfo("source/" + name)
+                info.size = len(content)
+                archive.addfile(info, io.BytesIO(content))
+        snapshots[key] = path
+    pkg = _snapshot(tmp_path / "packaging.tar.gz", ("upstream.lock.json",))
+    notices = tmp_path / "NOTICES.txt"
+    notices.write_text("Full original legal fixture")
+    with pytest.raises(IntegrityError, match="empty required"):
+        package.source_archive(tmp_path / "complete.tar.gz", "4.3-5054-c1", snapshots, pkg, notices)

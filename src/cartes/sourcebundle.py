@@ -18,6 +18,55 @@ REQUIRED = {
         "data/install-sources.json",
         "tools/data_pipeline/earthmaps.py",
         "data/images/earth.json",
+        "CHANGES.md",
+        "LICENSES/Font-exception-2.0.txt",
+        "data/font-source.json",
+        "data/gaia-density-input.json",
+        "data/gaia-milkyway.json",
+        "data/image-policy-evidence.json",
+        "data/images/planets.json",
+        "data/sources/blue-marble-200407.jpg",
+        "data/sources/freefont/fonts-freefont_20120503-4.debian.tar.xz",
+        "data/sources/freefont/fonts-freefont_20120503-4.dsc",
+        "data/sources/freefont/fonts-freefont_20120503.orig.tar.xz",
+        "data/sources/gaia-dr3-density-order6.csv",
+        "data/sources/planets/ariel.jpg",
+        "data/sources/planets/callisto.jpg",
+        "data/sources/planets/charon.jpg",
+        "data/sources/planets/deimos.jpg",
+        "data/sources/planets/dione.jpg",
+        "data/sources/planets/earth.jpg",
+        "data/sources/planets/enceladus.jpg",
+        "data/sources/planets/europa.jpg",
+        "data/sources/planets/ganymede.jpg",
+        "data/sources/planets/hyperion.jpg",
+        "data/sources/planets/iapetus.jpg",
+        "data/sources/planets/io.jpg",
+        "data/sources/planets/jupiter.jpg",
+        "data/sources/planets/mars.jpg",
+        "data/sources/planets/mercury.jpg",
+        "data/sources/planets/mimas.jpg",
+        "data/sources/planets/miranda.jpg",
+        "data/sources/planets/moon.jpg",
+        "data/sources/planets/neptune.jpg",
+        "data/sources/planets/oberon.jpg",
+        "data/sources/planets/phobos.jpg",
+        "data/sources/planets/pluto.jpg",
+        "data/sources/planets/rhea.jpg",
+        "data/sources/planets/saturn.jpg",
+        "data/sources/planets/saturn_ring.png",
+        "data/sources/planets/sun-0.jpg",
+        "data/sources/planets/sun.jpg",
+        "data/sources/planets/tethys.jpg",
+        "data/sources/planets/titan.jpg",
+        "data/sources/planets/titania.jpg",
+        "data/sources/planets/triton.jpg",
+        "data/sources/planets/umbriel.jpg",
+        "data/sources/planets/uranus.jpg",
+        "data/sources/planets/venus.jpg",
+        "docs/provenance/planet-textures.md",
+        "tools/data_pipeline/gaia_density.py",
+        "tools/data_pipeline/planet_textures.py",
     ),
     "lazarus": ("lcl/forms.pp", "ide/lazarus.pp"),
     "fpc": ("compiler/pp.pas", "compiler/COPYING.txt", "rtl/COPYING.FPC", "rtl/COPYING.txt"),
@@ -25,6 +74,7 @@ REQUIRED = {
     "archive:xplanet": ("configure", "COPYING", "src/xplanet.cpp"),
     "archive:jpeg": ("configure", "README", "jpeglib.h"),
     "archive:libpng": ("configure", "LICENSE", "png.h"),
+    "archive:autoconf-aux": ("configure", "COPYING", "COPYINGv3", "COPYING.EXCEPTION"),
 }
 
 
@@ -88,6 +138,13 @@ def check(archive: tarfile.TarFile, prefix: str) -> None:
                     for m in nested.getmembers()
                     if m.isfile()
                 }
+                sizes = {
+                    "/".join(PurePosixPath(m.name).parts[1:]): m.size
+                    for m in nested.getmembers()
+                    if m.isfile()
+                }
+                if any(sizes.get(name) == 0 for name in REQUIRED[key]):
+                    raise IntegrityError(f"source component {key} has empty required source")
                 absent = set(REQUIRED[key]) - files
                 if absent:
                     raise IntegrityError(

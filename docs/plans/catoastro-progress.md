@@ -1168,3 +1168,14 @@ T13.1 actual c70 prepared-source collector proof:61 exact files,1,448,910bytes,
 all34 texture credits. Full Apache2 text comes from pinned OpenSSL LICENSE.txt.
 RootPR107 exact9b4758d CI42658134183 all PASS. ForkPR35/PR36 all four jobs PASS;
 c70 normal build continues. These are progress results, not global rights approval.
+
+### T13.3 strengthened: mandatory preferred regeneration inputs
+
+422 local checks/zero skips. Five missing Gaia/planet/font input regressions and
+an empty compiler-source regression fail against the previous gate. The complete
+source gate now requires54 nonempty SkyChart source/provenance/input files and
+eight explicit source components (nine complete components remain bundled).
+Actual c70 complete source archive passes this stronger gate. Proof:
+work/catoastro-execution/T13.3-c70-strengthened-source-proof.log.
+Final combined VM/native/source/SBOM/legal outputs remain next; no owner release
+stage was run. T13.4 unresolved rights remain explicit and under active review.
