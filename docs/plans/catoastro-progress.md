@@ -54,7 +54,7 @@ stages remain unrun.
 | [#26](https://github.com/pu-shd/cartes/issues/26) | T8.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
 | [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -431,3 +431,9 @@ Initial W4 preparation (before T4.1 implementation): 520 live-recorded Horizons 
 - Owner O4 accepts the documented program-wide later-version interpretation for the five INDI units and both system-configuration units. Source PR #14 and CI42547921689 pass; the original truncated notice bodies remain intact. pu_indigui's earlier inaccurate metadata is corrected to its existing explicit GPL-3.0-or-later grant.
 - c39 source `42b3fe802df55e2e66f4d1221b7591bd410988b9` fetch/build/native automated tests pass. Log `/Users/bino/cartes-work/sign/4.3-5054-c39/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c39/arm64/reports/native-candidate.json`. No compiled application statements changed in this task. Merged main `b0d9b06f36b343dbc0eecd7f5fe5a33381ab6c6a` also includes the separately validated SQLite work; it is not claimed tree-identical to c39. Subsequent combined candidates and main CI remain required.
 - Canonical memo and exact historical inventory are in docs/provenance/indi-or-later.*. The upstream message is drafted in docs/plans/catoastro-upstream-message.md under O6; nothing was sent and no upstream confirmation or legal review is claimed. T8.2 is skipped per O4. Existing raw classifier exceptions are not rehashed or approved by this memo.
+
+### T9.2 SynEdit election accepted
+
+- Source PR #17 merged main `d0ce16c12bb0127ca8e011fcd419e62b2f7802cd`, checked tree-identical to c40 source `542d4914c970a2f07ceed8aa8a02a5667fdfb782`. Full CI42549172471 passes all four jobs. Source164 local checks/zero skips; REUSE2185 existing exceptions. No compiled code changed by this task.
+- NOTICES.txt records the express GPL-2.0-or-later alternative and its GPL3-or-later election for the combined application. Original MPL/GPL choices, copyright and contributor notices remain available; separately licensed units retain their own grants. Provenance hashes the pinned Lazarus SynEdit unit and Contributors.txt.
+- c40 normal fetch/build/native automated tests pass; log `/Users/bino/cartes-work/sign/4.3-5054-c40/arm64/logs/build.log`, report `/Users/bino/cartes-work/sign/4.3-5054-c40/arm64/reports/native-candidate.json`. Packaging354 local checks pass. Binary-distribution notice packaging remains part of the later complete-license task.
