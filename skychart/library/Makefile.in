@@ -15,7 +15,6 @@ ifeq ($(OS_TARGET),darwin)
 ifneq ($(CPU_TARGET),aarch64)
 $(error Native library builds require Apple Silicon)
 endif
-	$(MAKE) -C plan404 all arch_flags="-arch arm64"
 	$(MAKE) -C wcs all arch_flags="-arch arm64"
 	$(MAKE) -C chealpix -f Makefile.darwin64 all
 	$(MAKE) -C calceph all arch_flags="-arch arm64"
@@ -23,7 +22,6 @@ endif
 
 clean: catalog_clean
 ifeq ($(OS_TARGET),darwin)
-	$(MAKE) -C plan404 clean
 	$(MAKE) -C wcs clean
 	$(MAKE) -C chealpix -f Makefile.darwin64 clean
 	$(MAKE) -C calceph clean
