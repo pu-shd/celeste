@@ -9,6 +9,7 @@ from typing import Any
 
 from cartes.errors import IntegrityError
 from cartes.executor import Executor
+from cartes.jpeg_exports import guest_script as jpeg_export_script
 from cartes.locks import UpstreamLock
 from cartes.native_images import guest_script
 from cartes.runner import Runner
@@ -97,6 +98,7 @@ def build_xplanet(
         ).stdout
 
     runner.run(ex.command(["/bin/mkdir", "-p", str(libdir), str(evidence)]))
+    runner.run(ex.command(["/usr/bin/python3", "-c", jpeg_export_script(), str(jpeg)]))
     for source in (jpeg, png):
         run_in(
             source,

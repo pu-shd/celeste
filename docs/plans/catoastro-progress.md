@@ -738,3 +738,20 @@ boundary check remains required and allowed; there is no host Keychain blocker.
 
 These are work-in-progress records, not task closures. Native build logs are
 retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/build.log.
+
+### T11.2 c60 native pass; complete-map gate rejects a GNU input
+
+- c60 VM build and automated candidate tests pass. Exported128x128Earth
+  PNG/JPEG have5530/6684colours; Moon PNG has190colours. Earth and Moon
+  previews visually inspected. All five installed native components match
+  their compiled SHA256 values. Manual tests remain unrun.
+- Complete map check correctly failed on JPEG's original32byte libjpeg.map:
+  it is a GNU version-script input, not a linker output. All other27maps passed.
+  A first-red regression now requires preserving its exact pinned bytes under
+  libjpeg.exports and changing both makefile references in the guest. No map
+  filtering, parser relaxation or deletion of evidence is used.
+- Packaging399local tests pass/zero skips. Original dependency tarballs remain
+  intact in source snapshots. Candidate c61 reruns the full build/native/map path.
+- Integration progress PR94 merged after both CI jobs passed. Root PR93 is
+  synchronized with that integration branch; no-conflict merge restores CI on
+  the next push. Fork PR25 recipe documentation is updated before c61 pinning.

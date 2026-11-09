@@ -87,6 +87,15 @@ def test_planet_sources_build_and_render_only_in_the_isolated_executor(tmp_path:
     )
     assert all(a[:5] == ["sudo", "-n", "-u", "_cartesbuild", "-H"] for a in runner.calls)
     assert len(runner.called("/usr/bin/make", "check")) == 2
+    preparations = [
+        a
+        for a in runner.calls
+        if a[-1] == "/b/src/native-sources/jpeg/jpeg-9f" and "/usr/bin/python3" in a
+    ]
+    assert len(preparations) == 1
+    assert "libjpeg.exports" in preparations[0][-2]
+    first_jpeg_configure = next(i for i, a in enumerate(runner.calls) if "./configure" in a)
+    assert runner.calls.index(preparations[0]) < first_jpeg_configure
     copies = [
         a for a in runner.calls if "/bin/cp" in a and a[-1].endswith(("config.guess", "config.sub"))
     ]
