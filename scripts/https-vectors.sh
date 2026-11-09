@@ -13,6 +13,7 @@ project_root="$PWD"
   [ "$("$NAVCELESTE_FPC" -iTP)" = aarch64 ] || {
     echo "FAILED: native pinned FPC 3.2.3 required" >&2; exit 1;
   }
+./scripts/https-policy-vectors.sh
 test_root="$project_root/build/https"
 mkdir -p "$test_root/units" "$test_root/MacOS" "$test_root/Frameworks"
 "$project_root/scripts/copy-openssl.sh" "$test_root/Frameworks"
@@ -22,5 +23,5 @@ mkdir -p "$test_root/units" "$test_root/MacOS" "$test_root/Frameworks"
   "-FU$test_root/units" "-FE$test_root/MacOS" \
   -k-macos_version_min -k11.0 -k-rpath -k@executable_path/../Frameworks \
   tests/https/vectors.pas
-"$test_root/MacOS/vectors" tests/https/expected.json "$test_root/LICENSE.downloaded.txt"
+"$test_root/MacOS/vectors" tests/https/expected.json "$test_root/native-report.json" /etc/ssl/cert.pem
 echo "OK: pinned HTTPS payload and actual OpenSSL runtime verified"
