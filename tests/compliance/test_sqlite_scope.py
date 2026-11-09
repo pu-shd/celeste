@@ -48,3 +48,9 @@ def test_database_harness_is_mandatory_in_native_and_linux_builds() -> None:
     assert "kern.hv_vmm_present" in script
     assert "CATOASTRO_COMPILE_CONTAINER" in script
     assert "xvfb-run" in script
+
+
+def test_explicit_linux_compile_targets_still_run_application_database_suite() -> None:
+    driver = (ROOT / "scripts/compile.sh").read_text()
+    assert "make -C skychart cdc catgen" in driver
+    assert "./scripts/sqlite-vectors.sh" in driver

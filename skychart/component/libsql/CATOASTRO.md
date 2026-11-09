@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 catoastro contributors -->
 # catoastro libsql fork
 
-This fork uses the original MAL section 9a GPL election, stated in the top-level
+This fork uses the original MAL section 9a licensing election, stated in the top-level
 NOTICES.txt. Original author notices and the complete MAL text remain retained.
 
 Only SQLite is registered in the native FPC package. libmysql.pas and pasmysql.pas

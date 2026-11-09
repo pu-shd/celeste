@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// catoastro change 2026-11-08: remove MySQL backend; MAL section 9a GPL fork.
+// catoastro change 2026-11-08: remove MySQL backend; MAL section 9a licensing election; see NOTICES.txt.
 unit ASyncDB;
 
 //unit implementing a background thread.
