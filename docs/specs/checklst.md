@@ -25,7 +25,7 @@ Public references, all at that commit:
 
 The pinned compiler/runtime APIs define registration types and calling conventions; the paired standard-control imports demonstrate their supported scalar, indexed, and event binding conventions. Use those public dependency contracts for ABI details. No adapter-private helper names, helper signatures, storage design, or implementation sequence are specified here.
 
-All behavior below is a **static expectation** unless explicitly marked as an open recording question. The adapter and caller contracts were checked in this full-source worktree; native expectations were checked against public files at the pinned commit. **No native recording has occurred. There are no recorded runtime observations.** The source pin establishes the intended dependency baseline, not the identity or behavior of an uninspected installed executable. Record actual compiler, package, build settings, and widgetset with future runs.
+All behavior below is a **static expectation** unless explicitly marked as an open recording question. The adapter and caller contracts were checked in this full-source worktree; native expectations were checked against public files at the pinned commit. **Original observations are now recorded before replacement:** see the appended recording section and `tests/checklst/original.json`. The source pin establishes the intended dependency baseline, not the identity or behavior of an uninspected installed executable. Record actual compiler, package, build settings, and widgetset with future runs.
 
 ## Native public adapter API
 
@@ -121,17 +121,17 @@ Calling `Toggle`, assigning a property, or calling `CheckAll` does not explicitl
 
 ## Smallest meaningful original-runtime recording setup
 
-Use one native LCL test application with the original adapter, the actual Pascal Script package, one owning form/group, and one host-created `TCheckListBox` named `CheckList_1`. Use Classes, Controls, and StdCtrls imports with the application settings above, plus a custom plugin invoking the same CheckLst entry points. Register and bind the named object through the same compile/execute lifecycle. Translation, astronomy services, menus, network operations, and the full catoastro application are unnecessary for checklist semantics. A separate fresh script context can exercise the public `TPSImport_CheckLst` plugin route against the same fixture. These are proposed requirements only; no harness is supplied or executed here.
+Use one native LCL test application with the original adapter, the actual Pascal Script package, one owning form/group, and one host-created `TCheckListBox` named `CheckList_1`. Use Classes, Controls, and StdCtrls imports with the application settings above, plus a custom plugin invoking the same CheckLst entry points. Register and bind the named object through the same compile/execute lifecycle. Translation, astronomy services, menus, network operations, and the full catoastro application are unnecessary for checklist semantics. A separate fresh script context can exercise the public `TPSImport_CheckLst` plugin route against the same fixture. These are broader recording requirements; the supplied observers and their limited executed coverage are documented in the appendix.
 
 For each case, host-side setup supplies items and flags, and the script input performs only the operations described in the matrix. Use script output variables or a narrowly scoped recording callback to expose typed results. Record compilation success and all diagnostics, load/import success, execution success and errors, resulting native and script-visible values, object/sender identity, ordered callback labels and indices, and any host exception. Capture a snapshot immediately and another after draining pending GUI events. Every vector needs an explicit result record, including successful no-op and expected-failure cases; silence is never success.
 
 Run each applicable semantic vector on a fresh control in two modes: no allocated widget handle, and parented/realized with a functioning GUI event loop. Do not accidentally realize the first fixture while inspecting it. GUI input vectors require the realized mode. Clear script event bindings before releasing a script context. An additional run without those bindings verifies host safety independently of script callback lifetime.
 
-Record OS, architecture, FPC/Lazarus/Pascal Script versions or revisions, widgetset, relevant compile defines (especially minimal-import settings), handle mode, original-adapter identity, input/vector ID, expected outcome, actual outcome, and verdict. Prioritize macOS, then Linux. A Linux container with a pinned toolchain and virtual display can later package CI recording, but cannot establish macOS widgetset observations. This matrix is an unexecuted recording plan, not a passing test suite. A future recording task must supply executable tests and container packaging.
+Record OS, architecture, FPC/Lazarus/Pascal Script versions or revisions, widgetset, relevant compile defines (especially minimal-import settings), handle mode, original-adapter identity, input/vector ID, expected outcome, actual outcome, and verdict. Prioritize macOS, then Linux. A Linux container with a pinned toolchain and virtual display can later package CI recording, but cannot establish macOS widgetset observations. The full matrix is a recording plan, not a passing test suite. The appendix identifies the supplied executable observers; container packaging remains future work.
 
 ## Finite original-runtime vector matrix
 
-All rows are **planned, not run**. Script inputs below are specified in prose, not executable source. Unless stated otherwise, start each row fresh. U, C, and G denote the three enum states, in their declared order. For bulk rows the four item texts, in index order, are Amber, Birch, Cedar, and Dune. Initial states are U/G/C/G, enabled flags true/true/false/false, and header flags true/false/false/false. Target state is C. Record all four states and both flag arrays after each bulk case.
+These rows specify **planned full coverage**, not completed results. Some compilation and native-binding observations now cover portions of this plan; see the appendix for exact coverage and limitations. Script inputs below are specified in prose, not executable source. Unless stated otherwise, start each row fresh. U, C, and G denote the three enum states, in their declared order. For bulk rows the four item texts, in index order, are Amber, Birch, Cedar, and Dune. Initial states are U/G/C/G, enabled flags true/true/false/false, and header flags true/false/false/false. Target state is C. Record all four states and both flag arrays after each bulk case.
 
 | ID | Concrete script input or host stimulus | Static expected observation / recording question |
 | --- | --- | --- |
@@ -168,6 +168,65 @@ Each listed alternative or subcase is a separate named record. This makes the ma
 
 ## Remaining evidence gaps
 
-Confirm that the original recording build resolves LCL and bundled Pascal Script from the pinned Lazarus commit above, and record FPC identity, widgetset, compile defines, and any local dependency patches. Record event property marshalling/readback, exceptions and their script presentation, realized versus unrealized defaults, programmatic notification delivery, native mouse/header behavior, and palette-registration behavior. No compatibility result is claimed for those unrecorded details. Event callbacks surviving script disposal, malformed enum values, nil receivers, duplicate registration, and arbitrary inherited APIs have no new guarantee here.
+The appendix records dependency/compiler identity, widgetset, and partial handle-state observations. The exact recording runner is retained and hash-matched as described below. An exhaustive dependency patch inventory and OS version are absent. Script event marshalling/readback and exception presentation, ordinary new-item defaults, paired immediate/after-drain programmatic notification delivery, native mouse/keyboard/header interaction, and palette-registration behavior remain unverified. No compatibility result is claimed for those unrecorded details. Event callbacks surviving script disposal, malformed enum values, nil receivers, duplicate registration, and arbitrary inherited APIs have no new guarantee here.
 
 The documented public LCL control can supply checklist state, flags, toggling, bulk mutation, and native events. The adapter's script names/types/access rights, runtime bindings, plugin lifecycle, and distinct `Register` identity still require a compatible adapter surface. Catoastro's named-instance binding and component layout remain application responsibilities.
+
+## Original VM recordings (2026-11-09)
+
+The original adapter was compiled in the boundary-checked Apple Silicon build VM
+with the pinned Lazarus source, FPC3.2.3 and Cocoa widgetset. The observer source,
+original adapter SHA256, fixture hashes and reported toolchain identity are recorded in
+`tests/checklst/original.json`. The adapter, both Pascal observer sources and both
+fixtures match their recorded hashes. The exact runner used for recording is retained as
+`tests/checklst/record-original-macos.sh`, matching the manifest's original
+SHA256 `711eb4abb4bfaabefa3e6133f7ace35bd45a636febf790e0b65444e2c7170211`.
+It was recovered byte-exactly from the original VM input archive. The current
+`run-macos.sh` adds only comparisons against these frozen observations; this
+post-recording addition explains its different hash. Original diagnostics are
+also retained with a hash in the manifest, alongside the golden toolchain report.
+The recorded isolated-VM runs used two independent processes producing byte-identical
+`before-script.txt` (100 cases) and `before-bindings.txt` (both handle states).
+These observations supplement static expectations; they do not promise unsupported
+features or replace owner manual GUI testing. The script fixture has 24 cases
+per route/handle combination (96), plus four runtime-import omission probes.
+Route 0 uses custom hooks; route 1 uses `TPSImport_CheckLst`. Overall, 64 records
+have compile=1 and 36 have compile=0; all 100 have execute=0. The eight rejected
+member/type/arity cases per combination account for 32 failures; the other four
+are omission probes. `TPSScript.Compile` includes load/import resolution, so the
+omission records' compile=0 does not alone identify a compiler rejection stage.
+
+The script compiler accepts the observer's positive cases and rejects eight
+invalid member/type/arity cases in each route/handle combination. Native script execution
+cannot be credited: the pinned runtime's native-call bridge raises its existing
+unsupported-CPU error on arm64. The fixture retains execute=false explicitly.
+The fixture's exception=0 means no host exception escaped the observer's inner
+call, not successful execution. Error text was written to separate build
+diagnostics, not frozen in these fixtures; their contents do not independently
+establish the exact unsupported-CPU diagnostic.
+To exercise actual adapter code despite this runtime limitation, a separate
+observer invokes the registered native property and method pointers directly.
+It checks all eight property registrations, getter/setter access, Count read-only,
+Toggle, CheckAll flag combinations, event assignment/readback/sender/index/clear,
+and empty-list bulk operations, in separate unrealized and realized controls.
+Registration/access and selected value/event checks are explicit assertions;
+Toggle and bulk state sequences are snapshots for fixture comparison, not
+separate assertions of every static expectation. Both observers completed and
+both fixtures repeated exactly in the isolated macOS VM.
+The replacement must match both fixtures exactly.
+
+Script records report handle allocation before/after the case, native count,
+graying policy, selected index, and per-item tuples ordered State ordinal,
+Checked, Header, ItemEnabled, Selected; handler presence and emitted events follow.
+Native-binding tuples omit Selected. Boolean fields use 0/1. The script observer
+records one final snapshot after processing pending messages, not paired
+immediate/after-drain snapshots.
+
+Cocoa observations differ from some generic expectations above: after handle
+realization the original native Header/ItemEnabled properties ignore writes;
+the realized script setup also loses its pre-realization header/disabled flags.
+Fixture output records the actual native values. The adapter must continue to
+delegate to LCL rather than invent storage or impose alternate behavior. Native
+callback invocation here proves binding and sender/index forwarding; mouse and
+keyboard delivery, palette UI and unsupported script callback execution remain
+unrun. No skipped GUI case is represented as a pass.

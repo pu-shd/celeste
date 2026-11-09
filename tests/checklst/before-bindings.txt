@@ -1,0 +1,61 @@
+MODE realized=0
+BINDING initial count=4 gray=0 item0=0,0,1,1 item1=2,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+REGISTER AllowGrayed reader=1 writer=1
+REGISTER Checked reader=1 writer=1
+REGISTER Header reader=1 writer=1
+REGISTER ItemEnabled reader=1 writer=1
+REGISTER State reader=1 writer=1
+REGISTER Count reader=1 writer=0
+REGISTER OnClickCheck reader=1 writer=1
+REGISTER OnItemClick reader=1 writer=1
+BINDING gray count=4 gray=1 item0=0,0,1,1 item1=2,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING Checked count=4 gray=1 item0=0,0,1,1 item1=1,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING Header count=4 gray=1 item0=0,0,1,1 item1=0,0,1,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING ItemEnabled count=4 gray=1 item0=0,0,1,1 item1=0,0,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING state count=4 gray=1 item0=0,0,1,1 item1=2,1,0,0 item2=1,1,0,0 item3=2,1,0,0
+BINDING toggle2-1 count=4 gray=0 item0=0,0,1,1 item1=1,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING toggle2-2 count=4 gray=0 item0=0,0,1,1 item1=0,0,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING toggle2-3 count=4 gray=0 item0=0,0,1,1 item1=1,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING toggle3-1 count=4 gray=1 item0=0,0,1,1 item1=1,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING toggle3-2 count=4 gray=1 item0=0,0,1,1 item1=0,0,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING toggle3-3 count=4 gray=1 item0=0,0,1,1 item1=2,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING bulk-00 count=4 gray=0 item0=1,1,1,1 item1=2,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING bulk-01 count=4 gray=0 item0=1,1,1,1 item1=2,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING bulk-10 count=4 gray=0 item0=1,1,1,1 item1=1,1,0,1 item2=1,1,0,0 item3=2,1,0,0
+BINDING bulk-11 count=4 gray=0 item0=1,1,1,1 item1=1,1,0,1 item2=1,1,0,0 item3=1,1,0,0
+BINDING bulk-gray count=4 gray=0 item0=2,1,1,1 item1=2,1,0,1 item2=2,1,0,0 item3=2,1,0,0
+BINDING bulk-unchecked count=4 gray=0 item0=0,0,1,1 item1=0,0,0,1 item2=0,0,0,0 item3=0,0,0,0
+EVENT click sender=box
+EVENT item sender=box index=2
+BINDING empty count=0 gray=0
+MODE realized=1
+BINDING initial count=4 gray=0 item0=0,0,0,1 item1=2,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+REGISTER AllowGrayed reader=1 writer=1
+REGISTER Checked reader=1 writer=1
+REGISTER Header reader=1 writer=1
+REGISTER ItemEnabled reader=1 writer=1
+REGISTER State reader=1 writer=1
+REGISTER Count reader=1 writer=0
+REGISTER OnClickCheck reader=1 writer=1
+REGISTER OnItemClick reader=1 writer=1
+BINDING gray count=4 gray=1 item0=0,0,0,1 item1=2,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING Checked count=4 gray=1 item0=0,0,0,1 item1=1,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING Header count=4 gray=1 item0=0,0,0,1 item1=0,0,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING ItemEnabled count=4 gray=1 item0=0,0,0,1 item1=0,0,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING state count=4 gray=1 item0=0,0,0,1 item1=2,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING toggle2-1 count=4 gray=0 item0=0,0,0,1 item1=1,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING toggle2-2 count=4 gray=0 item0=0,0,0,1 item1=0,0,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING toggle2-3 count=4 gray=0 item0=0,0,0,1 item1=1,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING toggle3-1 count=4 gray=1 item0=0,0,0,1 item1=1,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING toggle3-2 count=4 gray=1 item0=0,0,0,1 item1=0,0,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING toggle3-3 count=4 gray=1 item0=0,0,0,1 item1=2,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING bulk-00 count=4 gray=0 item0=1,1,0,1 item1=2,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING bulk-01 count=4 gray=0 item0=1,1,0,1 item1=2,1,0,1 item2=1,1,0,1 item3=2,1,0,1
+BINDING bulk-10 count=4 gray=0 item0=1,1,0,1 item1=1,1,0,1 item2=1,1,0,1 item3=1,1,0,1
+BINDING bulk-11 count=4 gray=0 item0=1,1,0,1 item1=1,1,0,1 item2=1,1,0,1 item3=1,1,0,1
+BINDING bulk-gray count=4 gray=0 item0=2,1,0,1 item1=2,1,0,1 item2=2,1,0,1 item3=2,1,0,1
+BINDING bulk-unchecked count=4 gray=0 item0=0,0,0,1 item1=0,0,0,1 item2=0,0,0,1 item3=0,0,0,1
+EVENT click sender=box
+EVENT item sender=box index=2
+BINDING empty count=0 gray=0
+COMPLETE native-bindings modes=2
