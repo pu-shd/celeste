@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "tools/cat/milkyway/Readme.txt",
+      "size": 1965,
+      "sha256": "d6723aa85973a3db341389b3c14246f4717dc31bba7bf64570ab76583927c331"
+    },
+    {
+      "path": "tools/cat/milkyway/milkyway.dat",
+      "size": 301375,
+      "sha256": "be86bc738c0f8beeee2702e506c8afa6c60bfd633c2026754e7f5250cad27b57"
+    },
+    {
+      "path": "tools/cat/milkyway/mwf.dat",
+      "size": 84654,
+      "sha256": "5348991ee35e8e1385377cf996a23069d2397d9f5039a722c0a7a8f68fdc7263"
+    },
+    {
+      "path": "tools/cat/milkyway/mwf.hdr",
+      "size": 1251,
+      "sha256": "356bec15f4b42679e6721e61a15f39449836d10cd1fea03101d35d4fd610bf51"
+    },
+    {
+      "path": "tools/cat/milkyway/mwf.prj",
+      "size": 4399,
+      "sha256": "c0508288e89e1f29bd696ff35d9e124bfb3ebee49a778def3005f4af9fd2942e"
+    },
+    {
+      "path": "tools/cat/milkyway/mwl.dat",
+      "size": 83898,
+      "sha256": "b1a7883e19a863974482e8bda3729725178c3476be8ad6401b5a96f203f2de2a"
+    },
+    {
+      "path": "tools/cat/milkyway/mwl.hdr",
+      "size": 1251,
+      "sha256": "c60a530d79a91e0031f492edc6f56d62f4ea5e8cdd3d6a196b6b13b6ad007403"
+    },
+    {
+      "path": "tools/cat/milkyway/mwl.prj",
+      "size": 4399,
+      "sha256": "f25602a53eb1d3c4a53620d22c49bc3896e3d82a8a18daae80e76cfc6bd91f05"
+    },
+    {
+      "path": "tools/cat/milkyway/mwline.dat",
+      "size": 298351,
+      "sha256": "a40331a6fb97f621aa5e770a0aefa33314f7d76ccdde4a2966246e5c90335ef6"
+    },
+    {
+      "path": "tools/cat/milkyway/src/ReadMe.wri",
+      "size": 7764,
+      "sha256": "7e21e51ef4283d2d25313147eedebf4af226611cafbf25ad5662356e0624398e"
+    },
+    {
+      "path": "tools/cat/milkyway/src/milkyway.dat",
+      "size": 301375,
+      "sha256": "be86bc738c0f8beeee2702e506c8afa6c60bfd633c2026754e7f5250cad27b57"
+    },
+    {
+      "path": "tools/cat/milkyway/src/mw_ol1.dat",
+      "size": 151740,
+      "sha256": "7cea07dc624c69ee868b57060fa04f4ecaec2cf3a4a1b9720a378b0b23105b53"
+    },
+    {
+      "path": "tools/cat/milkyway/src/mwcat.dpr",
+      "size": 175,
+      "sha256": "269b2d0ca6b3e9972d991f90dca75096cee01d6bf02c0d0ba6f7a02cb36607bf"
+    },
+    {
+      "path": "tools/cat/milkyway/src/mwcat1.pas",
+      "size": 1881,
+      "sha256": "097ce44a349e1b334546f069f0040d8e6369e6d938ee870c1e96e2e4aad9d5ea"
+    },
+    {
+      "path": "tools/cat/milkyway/src/mwcat1.xfm",
+      "size": 660,
+      "sha256": "a125aa0884a3b468862e6f05791efb0ddece9b726ab18eb652d84d5430ce456e"
+    },
+    {
+      "path": "tools/cat/milkyway/src/mwf.prj",
+      "size": 4076,
+      "sha256": "8a4be3ba6dd6242ffd2a3d87fb40f39fea14cadfecb1e888c3d1b6b6b0331a5c"
+    },
+    {
+      "path": "tools/cat/milkyway/src/mwl.prj",
+      "size": 4076,
+      "sha256": "7890b7364439df00ab8484a8f56eeddb788142bacc4556908cf2a94b3c0f2281"
+    },
+    {
+      "path": "tools/cat/milkyway/src/mwline.dat",
+      "size": 298351,
+      "sha256": "a40331a6fb97f621aa5e770a0aefa33314f7d76ccdde4a2966246e5c90335ef6"
+    },
+    {
+      "path": "tools/cat/milkyway/src/revfile.dpr",
+      "size": 180,
+      "sha256": "dac1f8b495583aa10391e517604c10976fe910bd356f85d0fdccc7193dd93432"
+    },
+    {
+      "path": "tools/cat/milkyway/src/revfile1.dfm",
+      "size": 594,
+      "sha256": "f75c515137a02ea547bab853f1dd1c3fe36b25a5ba7860d65f6f8efa7f9cc05e"
+    },
+    {
+      "path": "tools/cat/milkyway/src/revfile1.pas",
+      "size": 766,
+      "sha256": "2dfbefd00dcb459417cc106a08e12117714cb6c6096c0925c631af8095350e88"
+    },
+    {
+      "path": "tools/cat/milkyway/src/togal.dpr",
+      "size": 175,
+      "sha256": "e1dec467c70a3faf267baddabe2f24976e7e76e983299f228b55a94adab951b2"
+    },
+    {
+      "path": "tools/cat/milkyway/src/togal1.pas",
+      "size": 5012,
+      "sha256": "0100a6eb3737efd8b3e664795af2af6e6b2ddbc4565356614ecd218a57485be5"
+    },
+    {
+      "path": "tools/cat/milkyway/src/togal1.xfm",
+      "size": 1443,
+      "sha256": "295b95055c34bd41535e14d7b0081a619aabd3df4b085a97c0a03a22f2bd86b2"
+    },
+    {
+      "path": "tools/data/milkyway/milkyway.dat",
+      "size": 1487616,
+      "sha256": "dec5f5837bd1a38f09f3f15d2e17be9e29ae7b65c06907b9eed74ed65d6c06da"
+    },
+    {
+      "path": "tools/data/milkyway/readme",
+      "size": 393,
+      "sha256": "c4b8866ddd8334e24afa4e72bcaa0c0fdb0a7e11b18dc2bf423baa58b9a1aa92"
+    }
+  ]
+}

@@ -157,4 +157,9 @@ ifeq ($(OS_TARGET),darwin)
 all: checklst-check
 checklst-check: cdc$(EXEEXT)
 	CATOASTRO_LAZARUS="$(LAZDIR)" ../tests/checklst/run-macos.sh
+
+.PHONY: gaia-density-check
+all: gaia-density-check
+gaia-density-check: cdc$(EXEEXT) library_all
+	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/gaia-density-vectors.sh
 endif

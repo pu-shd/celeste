@@ -1,0 +1,15 @@
+NASA Images and Media Usage Guidelines
+Source: https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+NASA content, including texture maps and polygon data for three-dimensional
+models, generally is not subject to copyright in the United States. NASA
+imagery may be used for educational, informational and commercial purposes
+subject to the linked guidelines. Credit NASA and the supplied mission/creator
+credit. No endorsement, sponsorship or NASA review may be implied.
+
+NASA logos and identifiers have separate legal protection. Identifiable people
+have separate rights. Third-party copyrighted material requires its owner's
+permission; NASA's general guidelines do not override such rights. This record
+applies only to the identified NASA SVS Moon Kit and NASA-published New Horizons
+planetary-map products with their complete credits, not all LROC/ASU curated
+website images, all JHUAPL images, or all data found on a NASA site.
