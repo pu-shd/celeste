@@ -675,3 +675,16 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
   its main workflow42590536139 passed all jobs. Constellation retirement is
   draft PR28; its remaining CI jobs are monitored. No task acceptance is claimed
   for the still-failing native renderer build.
+
+### T11.2 c59 builds every dependency; render probe correction
+
+- c59 built/self-tested OpenSSL, JPEG, PNG and xplanet. All five native
+  component metadata checks passed: arm64, macOS11minimum, relocatable IDs,
+  approved system/native dependencies; PNG uses system zlib. Its render probe
+  incorrectly supplied unsupported -map. The missing-image gate failed closed.
+- First-red regression now requires per-body configuration files containing
+  map=<explicit texture>, passed through supported -config. No renderer gate
+  is removed or relaxed. Candidate c60 will rerun the complete VM path.
+- Separate source-archive proof for c59 passes all five exact pinned original
+  archives, including233byte-preserving SVN files. Native acceptance remains
+  pending until exported render evidence, global maps and automated tests pass.

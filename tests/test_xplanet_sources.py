@@ -109,7 +109,13 @@ def test_planet_sources_build_and_render_only_in_the_isolated_executor(tmp_path:
     assert len(runner.called("/usr/bin/lipo", "-archs")) == 3
     assert len(runner.called("/usr/bin/sips", "-s", "format", "bmp")) == 3
     assert not runner.called("/usr/bin/install_name_tool")
-    assert len(runner.called("-config", "/dev/null")) == 3
+    assert not runner.called("-map")
+    configs = runner.called("-config")
+    assert len(configs) == 3
+    assert all(a[a.index("-config") + 1].endswith(("earth.cfg", "moon.cfg")) for a in configs)
+    writes = [a for a in runner.calls if a[-1].startswith(("[earth]", "[moon]"))]
+    assert len(writes) == 3
+    assert all("\nmap=/b/src/tools/data/" in a[-1] for a in writes)
     assert any("-lz" in a for a in runner.calls)
     assert any(
         "-dynamiclib" in a and "-Wl,-install_name,@rpath/libjpeg.9.dylib" in a for a in runner.calls

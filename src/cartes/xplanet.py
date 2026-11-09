@@ -235,16 +235,26 @@ def build_xplanet(
     ]:
         image = evidence / (body + "." + extension)
         bitmap = evidence / (body + "-" + extension + ".bmp")
+        config = evidence / (body + ".cfg")
+        runner.run(
+            ex.command(
+                [
+                    "/usr/bin/python3",
+                    "-c",
+                    "import sys;from pathlib import Path;Path(sys.argv[1]).write_text(sys.argv[2])",
+                    str(config),
+                    f"[{body}]\nmap={tree / 'tools/data' / texture}\n",
+                ]
+            )
+        )
         runner.run(
             ex.command(
                 [
                     str(libdir / "xplanet"),
                     "-config",
-                    "/dev/null",
+                    str(config),
                     "-body",
                     body,
-                    "-map",
-                    str(tree / "tools/data" / texture),
                     "-geometry",
                     "128x128",
                     "-latitude",
