@@ -10705,11 +10705,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "644f6a5a0dc70c908b8faa53ac70f07772da2fb403388b2cf8637fb827e4ad1a"
     },
-    "tools/install_data_darwin.sh": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "c7a6fb14774a768e4e62d7ac630f9b2334769473d771236b7291da0de34dfb32"
-    },
     "tools/install_doc.sh": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "generated": [
+    "data/jpleph/default-de441-1.bsp",
+    "data/jpleph/default-de441-2.bsp",
+    "data/jpleph/catoastro-planfit.bin"
+  ],
+  "archives": [
+    {
+      "source_path": "BaseData/data_jpleph.tgz",
+      "sha256": "29efbc813d41cefaa095763e061edcef4c9d0c638be18f64323b17070d10bd23",
+      "files": [
+        {
+          "member": "data/jpleph/lnxp2000p2050.440",
+          "path": "data/jpleph/lnxp2000p2050.440"
+        }
+      ]
+    },
+    {
+      "source_path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
+      "sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
+      "files": [
+        {
+          "member": "COPYING",
+          "path": "data/planet/COPYING"
+        },
+        {
+          "member": "FreeMonoBold.ttf",
+          "path": "data/planet/FreeMonoBold.ttf"
+        },
+        {
+          "member": "README-xplanet-mac.txt",
+          "path": "data/planet/README-xplanet-mac.txt"
+        },
+        {
+          "member": "libjpeg.9.dylib",
+          "path": "data/planet/libjpeg.9.dylib"
+        },
+        {
+          "member": "libpng16.16.dylib",
+          "path": "data/planet/libpng16.16.dylib"
+        },
+        {
+          "member": "libz.1.dylib",
+          "path": "data/planet/libz.1.dylib"
+        },
+        {
+          "member": "rgb.txt",
+          "path": "data/planet/rgb.txt"
+        },
+        {
+          "member": "xplanet",
+          "path": "data/planet/xplanet"
+        }
+      ]
+    },
+    {
+      "source_path": "BaseData/data_spicesun.tgz",
+      "sha256": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
+      "files": [
+        {
+          "member": "data/spice_eph/cdcsun.bsp",
+          "path": "data/spice_eph/cdcsun.bsp"
+        }
+      ],
+      "fetched_archive": true
+    }
+  ],
+  "native_paths": [
+    "data/planet/xplanet",
+    "data/planet/libjpeg.9.dylib",
+    "data/planet/libpng16.16.dylib",
+    "data/planet/libz.1.dylib"
+  ],
+  "unavailable": [
+    "data/common_names/StarsNames_uk.txt",
+    "data/language/lclstrconsts.oc.po",
+    "data/planet/amalthea.jpg",
+    "data/planet/epimetheus.jpg",
+    "data/planet/janus.jpg",
+    "data/planet/phoebe.jpg",
+    "data/planet/prometheus.jpg",
+    "data/planet/proteus.jpg",
+    "doc/releasenotes_ru.txt",
+    "doc/releasenotes_ua.txt"
+  ]
+}

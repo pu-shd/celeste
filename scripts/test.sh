@@ -34,6 +34,11 @@ case "$mode" in
     "$py" -m tools.compliance.reuse_policy --report build/reuse.json \
       --exceptions .reuse/known-exceptions.json --output build/reuse-summary.json \
       "$@"
+    set --
+    if [ -n "${CATOASTRO_DATA_BASELINE:-}" ]; then
+      set -- --baseline "$CATOASTRO_DATA_BASELINE"
+    fi
+    "$py" -m tools.compliance.data_provenance "$@"
     echo "OK: all compliance checks passed (see explicit exception summary)"
     ;;
   *) echo "FAILED: usage: $0 [--container|--local]" >&2; exit 2 ;;

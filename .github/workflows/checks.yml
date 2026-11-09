@@ -42,6 +42,21 @@ jobs:
               echo "Initial REUSE adoption: no prior exception inventory"
             fi
           fi
+      - name: Preserve base pending dataset inventory
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BASE_COMMIT" ] && [ "$BASE_COMMIT" != "0000000000000000000000000000000000000000" ]; then
+            case "$BASE_COMMIT" in *[!0-9a-f]*) echo "invalid base commit"; exit 1 ;; esac
+            test "${#BASE_COMMIT}" -eq 40
+            if git cat-file -e "$BASE_COMMIT:data/known-pending.json" 2>/dev/null; then
+              git show "$BASE_COMMIT:data/known-pending.json" > data/base-known-pending.json
+              echo "CATOASTRO_DATA_BASELINE=data/base-known-pending.json" >> "$GITHUB_ENV"
+            else
+              echo "Initial data coverage adoption; rights are not approved"
+            fi
+          fi
       - name: Container lint, types, tests and REUSE with explicit known exceptions
         run: ./scripts/test.sh --container
       - name: Upload REUSE and test evidence
@@ -52,6 +67,7 @@ jobs:
           path: |
             build/reuse.json
             build/reuse-summary.json
+            build/data-provenance-summary.json
             build/test-results/junit.xml
           if-no-files-found: error
   dependency-lock:

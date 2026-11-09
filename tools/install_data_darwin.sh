@@ -1,39 +1,8 @@
-#!/bin/bash
-
-function InstData {
-  pkg=$1.tgz
-  ddir=$2
-  pkgz=../BaseData/$pkg
-  if [ ! -e $pkgz ]; then
-     curl -L -o $pkgz http://sourceforge.net/projects/skychart/files/4-source_data/$pkg
-  fi
-  tar xvzf $pkgz -C $ddir
-}
-
-destdir=$1
-
-if [ -z "$destdir" ]; then
-   export destdir=/tmp/skychart
-fi
-
-echo Install skychart to $destdir
-
-install -v -m 755 -d $destdir
-
-for f in $(sort dir.lst)
-do
-  install -v -m 755 -d $destdir/$f
-done
-
-for f in $(cat data.lst)
-do
-  install -v -m 644  $f $destdir/$f
-done
-
-for f in $(cat cat.lst)
-do
-  install -v -m 644  $f $destdir/$f
-done
-
-InstData data_jpleph $destdir
-InstData data_spicesun $destdir
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 catoastro contributors
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${1:?installation prefix is required}"
+[ -x .venv/bin/python ] || { echo "FAILED: project Python environment missing" >&2; exit 1; }
+.venv/bin/python -m tools.data_pipeline.import_data --destination "$1"
