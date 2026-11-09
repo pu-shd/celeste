@@ -1,7 +1,8 @@
-# catoastro execution progress
+# NavCeleste execution progress
 
 Updated 2026-11-09. Target: ready for manual testing. Packaging integration
-branch: `catoastro` (from `plan/catoastro`); source: `pu-shd/catoastro`.
+branch transition: `catoastro` → `navceleste` (renamed last in T12.8); source
+transition: `pu-shd/catoastro` → `pu-shd/navceleste`.
 The current owner-authorized target product is **NavCeleste**; O2 is cleared.
 W12 and T10.8 are active in this run, after the required #92 full build gate.
 The older sections below preserve the prior run and its c74 handoff.
@@ -34,13 +35,13 @@ domain source if available, otherwise BSC5 factual rows with attribution. Never
 ship Hipparcos/Tycho-derived data. Previous hard limits remain in force.
 
 The sections below retain the first run's historical evidence; its handoff is
-`catoastro-handoff.md`. T13.4 global rights remain unapproved pending this work.
+`navceleste-handoff-c74.md`. T13.4 global rights remain unapproved pending this work.
 
 ## Task status
 
 | Issue | Task | Status | Evidence / next action |
 | --- | --- | --- | --- |
-| [#2](https://github.com/pu-shd/cartes/issues/2) | T0.1 | Done | [Owner decisions](catoastro-decisions.md); private empty fork confirmed; baseline: 201 tests, zero skips, all local checks pass. Name clearance deferred by owner. |
+| [#2](https://github.com/pu-shd/cartes/issues/2) | T0.1 | Done | [Owner decisions](navceleste-decisions.md); private empty fork confirmed; baseline: 201 tests, zero skips, all local checks pass. Name clearance deferred by owner. |
 | [#3](https://github.com/pu-shd/cartes/issues/3) | T0.2 | Done | [Fork PR #1](https://github.com/pu-shd/catoastro/pull/1) merged; main `4cbe8f559a9e2c12e82b40fa0892ee029be05c7c`; c4 VM build/native automated and full c2/c4 parity pass. [Provenance](../provenance/upstream-import.md). |
 | [#4](https://github.com/pu-shd/cartes/issues/4) | T0.3 | Done | [PR #54](https://github.com/pu-shd/cartes/pull/54) merged; c4 VM/native/parity and 227 local tests passed; private-source CI green. |
 | [#5](https://github.com/pu-shd/cartes/issues/5) | T0.4 | Done | [PR #55](https://github.com/pu-shd/cartes/pull/55) merged; c5 VM/native pass; four arm64 maps parsed with no errors; all expected blockers detected. |
@@ -408,7 +409,7 @@ Initial W4 preparation (before T4.1 implementation): 520 live-recorded Horizons 
 
 - Owner O4 already accepts the documented same-author project-wide later-version interpretation. [Memo](../provenance/indi-or-later.md) and exact hash inventory distinguish seven truncated notices from the complete program-wide grant; GPL text alone is not treated as a grant. No upstream confirmation has been received and no legal review is claimed.
 - Source PR #14 corrects pu_indigui.pas metadata to the retained explicit GPL-3.0-or-later notice; its earlier packaging-added GPL-2.0-or-later tag was too broad. A failing regression preceded the correction. A separate exact-path/hash test caught the initial memo's missing pu_config_system.pas; both system units are now recorded. Original notice bodies and executable statements remain unchanged.
-- [Upstream message draft](catoastro-upstream-message.md) is prepared under O6 for owner review only. Nothing has been sent. Static/local source checks pass; fork CI and a later VM candidate remain required before closure.
+- [Upstream message draft](navceleste-upstream-message.md) is prepared under O6 for owner review only. Nothing has been sent. Static/local source checks pass; fork CI and a later VM candidate remain required before closure.
 
 ### W4 / T4.2 accepted fitted ephemeris fallback
 
@@ -450,7 +451,7 @@ Initial W4 preparation (before T4.1 implementation): 520 live-recorded Horizons 
 
 - Owner O4 accepts the documented program-wide later-version interpretation for the five INDI units and both system-configuration units. Source PR #14 and CI42547921689 pass; the original truncated notice bodies remain intact. pu_indigui's earlier inaccurate metadata is corrected to its existing explicit GPL-3.0-or-later grant.
 - c39 source `42b3fe802df55e2e66f4d1221b7591bd410988b9` fetch/build/native automated tests pass. Log `/Users/bino/cartes-work/sign/4.3-5054-c39/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c39/arm64/reports/native-candidate.json`. No compiled application statements changed in this task. Merged main `b0d9b06f36b343dbc0eecd7f5fe5a33381ab6c6a` also includes the separately validated SQLite work; it is not claimed tree-identical to c39. Subsequent combined candidates and main CI remain required.
-- Canonical memo and exact historical inventory are in docs/provenance/indi-or-later.*. The upstream message is drafted in docs/plans/catoastro-upstream-message.md under O6; nothing was sent and no upstream confirmation or legal review is claimed. T8.2 is skipped per O4. Existing raw classifier exceptions are not rehashed or approved by this memo.
+- Canonical memo and exact historical inventory are in docs/provenance/indi-or-later.*. The upstream message is drafted in docs/plans/navceleste-upstream-message.md under O6; nothing was sent and no upstream confirmation or legal review is claimed. T8.2 is skipped per O4. Existing raw classifier exceptions are not rehashed or approved by this memo.
 
 ### T9.2 SynEdit election accepted
 
@@ -1294,7 +1295,7 @@ out. The app/base review item and publish gate remain open; independent build,
 packaging and startup work continues. No third party was contacted.
 
 Owner-review release notes and an **unsent** upstream message are now drafted
-in `docs/plans/catoastro-release-notes.md` and `catoastro-upstream-message.md`.
+in `docs/plans/navceleste-release-notes.md` and `navceleste-upstream-message.md`.
 They identify NavCeleste as the future name and retain current identifiers.
 Icons and About implementation remain in the explicitly deferred W12 work.
 
@@ -1358,7 +1359,7 @@ and base-data review items remain open. #49 stays blocked, #47 stays open for
 owner release attachment, #114 stays open for manual retest. W12 and #117 are
 explicitly deferred; manual/sign/notary/verify/publish remain owner-only.
 
-See `docs/plans/catoastro-handoff.md` for complete evidence, draft links and exact
+See `docs/plans/navceleste-handoff-c74.md` for complete evidence, draft links and exact
 owner commands. No release, third-party contact or forbidden stage occurred.
 
 
@@ -1437,3 +1438,23 @@ Source and packaging CI remain green. The186 pending data-rights findings remain
 explicit. Issue92 is closed; T12.8 may now proceed. W15/#120 stays queued after
 this run. Owner issue122 HTTPS resilience is required before the final handoff;
 its separate test-first branch does not alter this accepted build.
+
+
+### T12.8 in progress: metadata first, frozen evidence retained
+
+The accepted c2 gate permits this work. Test-first repository/CI identity checks
+fail on the old lock and project name. The new branding-footprint gate also has
+recorded first-red and positive/negative tests: unexpected edits/resurrections,
+stale allowlist entries, changed upstream PO files and frozen notices fail.
+The pinned inventory SHA256 is32fa60938987c3c186d904bd0e726e0dc91362d6350ec15e0eed703413a36502
+(including the notice freeze). Only skychart/Makefile.in is currently allowlisted
+for build-environment plumbing. Root448 and source299 local checks pass with no
+skips; all95 dependency records are unchanged except the local project name.
+
+The c74 handoff is preserved byte for byte as navceleste-handoff-c74.md; this
+run's final handoff will be navceleste-handoff.md. Historical contributor/date
+notices, fixed scientific-format IDs, original recorder commands and clean-room
+markers remain under their original spelling. The source mapping note records
+these distinctions; no implementation attestation or exception hash is rewritten.
+Repository rename, deploy-key/secret transition, CI, c3 VM/native, and finally
+branch/milestone/label rename remain required before T12.8 acceptance.

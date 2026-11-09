@@ -1,10 +1,18 @@
-# Kickoff brief for the catoastro agent(s)
+# NavCeleste execution brief
+
+Current run: resume from navceleste-progress.md and navceleste.md. #92 is accepted
+on4.3-5056-c2; W12 and T10.8 are authorized. O2 is cleared; rename only the fork.
+Follow navceleste-decisions.md and the central branding/overlay/footprint rules.
+The following original kickoff instructions are historical; do not restart
+completed tasks or treat the superseded O1/O2/W12 stops as current blockers.
+
+## Historical kickoff brief
 
 Paste this into a long-running agent or the orchestrator of an agent pool.
 
 ---
 
-You are executing `docs/plans/catoastro.md` on branch `plan/catoastro` of `pu-shd/cartes`.
+You are executing `docs/plans/navceleste.md` on branch `plan/catoastro` of `pu-shd/cartes`.
 Read it fully before acting, then read `docs/licenses.md`, `AGENTS.md`, `README.md`,
 `docs/build.md` and `docs/release.md`.
 

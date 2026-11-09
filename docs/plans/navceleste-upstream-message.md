@@ -45,6 +45,6 @@ history.
 ## Review notes
 
 - No sending action is authorized by this file.
-- Replace the final build/source references from catoastro-handoff.md before use.
+- Replace the final build/source references from navceleste-handoff-c74.md before use.
 - Keep licensing questions specific; do not imply that a project-wide grant
   licenses third-party data or code.
