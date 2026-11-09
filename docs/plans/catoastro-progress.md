@@ -7,18 +7,20 @@ publication remain out of scope.
 
 ## Current work
 
-Phase 0 is complete. Phase 1 has completed W1–W5, T7.1 and T8.1.
-Fork main `b0d9b06f36b343dbc0eecd7f5fe5a33381ab6c6a` includes the primary/fitted
+Phase 0 is complete. Phase 1 has completed W1–W5, T7.1, T8.1 and T9.2.
+Fork main `d0ce16c12bb0127ca8e011fcd419e62b2f7802cd` includes the primary/fitted
 DE441 providers, clean-room record sorter, plan404 removal, SQLite-only backend
-and owner-accepted licensing memo. Packaging PRs #78–#81 are merged.
-The latest completed candidate c40 passes VM/build/native automated tests from
-source `542d4914c970a2f07ceed8aa8a02a5667fdfb782` (SynEdit notice branch).
+and owner-accepted licensing memo. Packaging PRs #78–#81 and #83 are merged.
+The latest completed candidate c42 passes VM/build/native automated tests from
+source `8ebf33ff0e735ac545ee62faebc360a3ca255057` (About credit branch).
+c41 independently passes110 vector checks and exports15 maps with only the
+old numeric-edit units remaining; fork CI is pending.
 
 T6.1 has frozen 1695 original macOS runtime cases and a reviewed measured
 addendum. Its two prose review defects are corrected and independently checked;
-Linux recording/CI remain pending. T6.2 has not started. T8.3's independent vector
+Linux recording timed out after all70 resources loaded; the next diagnostic run is pending. T6.2 has not started. T8.3's independent vector
 helpers have first-red regressions for two CI integration failures; corrected
-candidate c41 and CI are running. T9.1's visible About credit and T9.2's SynEdit
+candidate c41 passes110 vector checks and native automation; fork CI remains pending. T9.1's visible About credit and T9.2's SynEdit
 notice are under CI/native validation. T8.4, data and toolchain work remain.
 
 REUSE and ScanCode still report explicit unresolved findings for later tasks;
@@ -48,16 +50,16 @@ stages remain unrun.
 | [#17](https://github.com/pu-shd/cartes/issues/17) | T4.3 | Done | Source PR #16 merged as `9af8401e59fbd2ec89fb2d78849221e23aa1de14`; CI 42546397649 green. c37 VM/build/native pass; no plan404 in app or 13 maps. Packaging PR #79 adds explicit exclusion regressions. |
 | [#18](https://github.com/pu-shd/cartes/issues/18) | T5.1 | Done | Source PR #10; packaging PR #73; c28 VM/native and final full CI pass. Five actual catgen fixtures twice/platform; 2646 checks; full byte/hash manifests match. |
 | [#19](https://github.com/pu-shd/cartes/issues/19) | T5.2 | Done | Source PR #11 merged; combined CI 42540791462 and main CI 42544997315 green. Exact main c34 fetch/build/native pass; frozen 2646 checks and all sort regressions unchanged. Packaging PR #78. |
-| [#20](https://github.com/pu-shd/cartes/issues/20) | T6.1 | In progress | Source PR #15: c36 original1695 cases/36592 checks and fresh comparison38289 checks pass;147 numeric+40 updown controls,70 roots. Runtime review16PASS/2FAIL corrected, fresh correction review2PASS/0FAIL; bounded Linux capture CI42549286032 pending. No replacement yet. |
+| [#20](https://github.com/pu-shd/cartes/issues/20) | T6.1 | In progress | c36 frozen1695 Mac cases,36592 checks/fresh comparison38289 pass; original unchanged. Two prose corrections independently pass. Linux run42549286032 timed out after70 roots; explicit case/async-error diagnostics in next CI. No implementation yet. |
 | [#21](https://github.com/pu-shd/cartes/issues/21) | T6.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#22](https://github.com/pu-shd/cartes/issues/22) | T7.1 | Done | Source PR #13 merged as `ea1ecbe4006a287c515b86e4282753cd1d001913` after CI42547859424 passed; c38 VM/native and32 real SQLite checks pass,14 maps contain no MySQL units. Packaging PR #80. |
 | [#23](https://github.com/pu-shd/cartes/issues/23) | T7.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
 | [#24](https://github.com/pu-shd/cartes/issues/24) | T8.1 | Done | Owner O4 accepts the recorded interpretation; source PR #14 merged after CI42547921689 passed. c39 focused VM/native pass. Memo and unsent upstream draft on catoastro; final main also includes separately validated SQLite changes. |
 | [#25](https://github.com/pu-shd/cartes/issues/25) | T8.2 | Skipped by owner | O4/O5 explicitly exclude this optional task. |
-| [#26](https://github.com/pu-shd/cartes/issues/26) | T8.3 | In progress | Source PR #18: independent vector helpers and known values; CI42548431249 failed on formal parameter names and an ambiguous new license comment. Both have first-red regressions/fixes;168 local checks pass; c41 and replacement CI pending. Policy unchanged. |
-| [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | In progress | Source PR #19 retains Pascal Script under O5, adds visible default-About credit+URL and NOTICES entry. Guarded actual-About visibility/bounds/refresh harness mandatory;164 local checks pass. CI/native validation pending. |
-| [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | In progress | Source PR #17 records the existing GPL alternative from pinned Lazarus. Integrated source542d4914:164 local checks; c40 fetch/build/native automated pass. Latest fork CI42549172471 pending. |
+| [#26](https://github.com/pu-shd/cartes/issues/26) | T8.3 | In progress | Source PR #18: c41 VM/native and110 math checks pass;15 maps show only edit units. Two earlier CI integration failures fixed after regressions.168 local checks; CI42549978714 pending. |
+| [#27](https://github.com/pu-shd/cartes/issues/27) | T8.4 | In progress | Initial compiled-source exception/origin inventory recorded locally; primary grant review pending. No new grant inferred or implementation rewritten. |
+| [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | In progress | Source PR #19 under O5: c42 VM/native and13 actual-About visibility/bounds/refresh checks pass;165 local checks. CI pending; external website link never invoked. |
+| [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
 | [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -435,10 +437,18 @@ Initial W4 preparation (before T4.1 implementation): 520 live-recorded Horizons 
 - c39 source `42b3fe802df55e2e66f4d1221b7591bd410988b9` fetch/build/native automated tests pass. Log `/Users/bino/cartes-work/sign/4.3-5054-c39/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c39/arm64/reports/native-candidate.json`. No compiled application statements changed in this task. Merged main `b0d9b06f36b343dbc0eecd7f5fe5a33381ab6c6a` also includes the separately validated SQLite work; it is not claimed tree-identical to c39. Subsequent combined candidates and main CI remain required.
 - Canonical memo and exact historical inventory are in docs/provenance/indi-or-later.*. The upstream message is drafted in docs/plans/catoastro-upstream-message.md under O6; nothing was sent and no upstream confirmation or legal review is claimed. T8.2 is skipped per O4. Existing raw classifier exceptions are not rehashed or approved by this memo.
 
+### T9.2 SynEdit election accepted
+
+- Source PR #17 merged main `d0ce16c12bb0127ca8e011fcd419e62b2f7802cd`, checked tree-identical to c40 source `542d4914c970a2f07ceed8aa8a02a5667fdfb782`. Full CI42549172471 passes all four jobs. Source164 local checks/zero skips; REUSE2185 existing exceptions. No compiled code changed by this task.
+- NOTICES.txt records the express GPL-2.0-or-later alternative and its GPL3-or-later election for the combined application. Original MPL/GPL choices, copyright and contributor notices remain available; separately licensed units retain their own grants. Provenance hashes the pinned Lazarus SynEdit unit and Contributors.txt.
+- c40 normal fetch/build/native automated tests pass; log `/Users/bino/cartes-work/sign/4.3-5054-c40/arm64/logs/build.log`, report `/Users/bino/cartes-work/sign/4.3-5054-c40/arm64/reports/native-candidate.json`. Packaging354 local checks pass. Binary-distribution notice packaging remains part of the later complete-license task.
+
 ### T6–T9 checkpoint
 
 - T6.1 separate runtime author/reviewer/correction-author/reviewer processes preserve frozen macOS JSON SHA256 `a700d2f785f34b8564a5f12bed725bcb52056029712fa7b20a550971c7697b5c`. Runtime16PASS/2FAIL/4PENDING remains historical; both specific corrections now pass,36 affected fixtures checked. Original sources remain unchanged and available only to spec/review processes. Implementation has not begun. c35/c36 native automated reports pass; c36 exported the original oracle before VM cleanup.
-- Linux run42547080034 was superseded/canceled without a successful recording. New run42549286032 has an explicit180second recording limit and resource progress; no unmeasured Linux result is called a pass. Source spec branch now incorporates accepted main and preserves both SQLite and edit harness hooks.
-- T8.3 CI42548431249 failed visibly; public prototype names and the explanatory bare acronym were corrected in separate focused commits after new regressions. Eight immutable primary Starlink source grants justify explicit GPL-2.0-or-later refraction metadata; no compatible-license policy change or exception rehash. c41 source `df00b546e734ce477250f97bb9e247dc8f134a78` is building.
-- T9.2 c40 source `542d4914c970a2f07ceed8aa8a02a5667fdfb782` includes accepted main plus its notice; VM/build/native pass. Log `/Users/bino/cartes-work/sign/4.3-5054-c40/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c40/arm64/reports/native-candidate.json`. T9.1 source PR #19 adds an actual-About13-check harness without invoking the external link; native execution remains pending.
+- Linux run42547080034 was superseded/canceled without a successful recording. Bounded run42549286032 timed out after all70 resources loaded; it is a failure, not a recording. New case/fixture progress and an asynchronous GUI exception handler provide explicit diagnostics; no oracle expectations change. Source spec branch now incorporates accepted main and preserves both SQLite and edit harness hooks.
+- T8.3 CI42548431249 failed visibly; public prototype names and the explanatory bare acronym were corrected in separate focused commits after new regressions. Eight immutable primary Starlink source grants justify explicit GPL-2.0-or-later refraction metadata; no compatible-license policy change or exception rehash. c41 source `df00b546e734ce477250f97bb9e247dc8f134a78` passes VM/build/native and110 known-value checks;15 maps parse without errors and contain no SOFA helpers or MySQL/plan404 artifacts. Only old edit units remain in the global gate. Fork CI remains pending.
+- T9.2 c40 source `542d4914c970a2f07ceed8aa8a02a5667fdfb782` includes accepted main plus its notice; VM/build/native pass. Log `/Users/bino/cartes-work/sign/4.3-5054-c40/arm64/logs/build.log`; report `/Users/bino/cartes-work/sign/4.3-5054-c40/arm64/reports/native-candidate.json`. T9.1 source PR #19 passes an actual-About13-check harness in c42, including visibility, bounds and language refresh, without invoking the external link. Log/report follow the same c42 paths;165 local checks pass, source CI remains pending.
 - Main CI42547832829 passed for plan404 removal. Main42548931862 was canceled/superseded by accepted licensing merge;42549053700 is monitored. Newer feature runs are monitored through completion, with superseded cancellations retained as such. No manual/sign/notarize/verify/publish stage has run.
+
+Packaging progress CI42550224627 correctly rejected a stale live-main pin after SynEdit merged. This branch inherits the reviewed d0ce16c12 main pin from PR #83; the input gate remains unchanged.
