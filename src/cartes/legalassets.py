@@ -52,7 +52,6 @@ REQUIRED_LICENSES = frozenset(
         "LGPL-3.0-or-later.txt",
         "LGPL-2.1-or-later.txt",
         "CECILL-2.1.txt",
-        "Apache-2.0.txt",
         "BSD-3-Clause.txt",
         "MIT.txt",
         "CC-BY-SA-4.0.txt",

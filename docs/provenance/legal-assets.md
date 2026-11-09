@@ -26,3 +26,8 @@ these outputs do not approve unresolved files or permit public release.
 Tests use inert source fixtures and mocked VM/build commands, including a
 regression that fails before legal files are installed by the normal build path.
 Real VM/native validation and an unsigned local DMG inspection complete acceptance.
+
+Actual c70 prepared-source inspection collects61 exact files (1,448,910 bytes).
+Apache2 full text is the mandatory original openssl/LICENSE.txt; the source
+LICENSES directory has no duplicate Apache-2.0.txt and none is fabricated.
+The full native Apache text remains required and is retained byte for byte.
