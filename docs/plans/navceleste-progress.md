@@ -91,7 +91,7 @@ The sections below retain the first run's historical evidence; its handoff is
 | [#49](https://github.com/pu-shd/cartes/issues/49) | T13.4 | Blocked | Primary ESA catalogue terms and XHIP recipe traced in docs/provenance/catalog-license-review.{md,json}; app/base review stays open. Source grants corrected by Source PR37/38; no gate weakened. |
 | [#50](https://github.com/pu-shd/cartes/issues/50) | T14.1 | Partial execution authorized | Only preparation/build/automated candidate work; all owner release stages excluded. |
 | [#105](https://github.com/pu-shd/cartes/issues/105) | T10.3 follow-up | Done | Source34 verbatim policy/product evidence and Root107 credit regressions; c74 installed/mounted legal gate passes all34 required credits. |
-| [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | Queued after #92 | O9 authorizes fork-only rename; cartes keeps its name. Branch/milestone rename last; preserve historical notices/evidence. |
+| [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | In progress | Fork renamed; Source PR41 merged after four green jobs; Root PR124 updates CI/lock/docs. c3 VM/native and final branch/milestone/label step pending. |
 | [#114](https://github.com/pu-shd/cartes/issues/114) | Existing-profile startup | Instrumented; owner manual retest pending | Source39/Root115/116; c74 required clean-VM upstream-profile and trace-revision probe passes. Original owner exit has not been reproduced or proven fixed. |
 | [#117](https://github.com/pu-shd/cartes/issues/117) | T10.8 | Active research; implementation queued | Owner option1: measure Gaia gaps; fill only missing stars, prefer documented US-government public-domain facts, otherwise attributed BSC5 factual rows. No shipped Hipparcos/Tycho-derived data. |
 
@@ -1458,3 +1458,22 @@ markers remain under their original spelling. The source mapping note records
 these distinctions; no implementation attestation or exception hash is rewritten.
 Repository rename, deploy-key/secret transition, CI, c3 VM/native, and finally
 branch/milestone/label rename remain required before T12.8 acceptance.
+
+
+### T12.8 fork metadata accepted in CI; c3 gate next
+
+The private fork is now pu-shd/navceleste; main/history remain intact. Agent-only
+old/new Git URLs resolve to the same commit with host Keychain access disabled.
+New read-only deploy key and NAVCELESTE_SOURCE_SSH_KEY are installed; Root PR124
+passed both jobs using the new secret. Old credential retirement waits for full
+acceptance. Source PR41 head6ab39c9579e8122545574fe25aadbf3a986d80f1 passes all four
+jobs (42721813542), then merged as7d8a858eec01fabf37d10655c65d5311bbcba705, tree-identical. Root now pins that
+actual main.302 source/448 packaging local checks pass, zero skips. Dependency
+export command headers and a missed sorter test-launcher environment reference
+were corrected after CI failures, with a new positive/negative mocked launcher
+regression; sorter implementation, original vectors and attestation are unchanged.
+
+The normal4.3-5056-c3 VM/native run follows packaging CI/merge. Branch, milestone
+and label rename remain the last metadata step. No product UI/runtime branding
+or excluded owner release stage has been performed. #92 acceptance was merged
+separately in Root PR125 (CI42720813560) so the integration log stays current.
