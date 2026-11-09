@@ -170,11 +170,6 @@
       "reason": "Retained third-party-derived helper: source grant must be documented before approval.",
       "sha256": "8266897b88603e8ec4d4945d0a54a1a8c1dc01fa149d88d9f7b714b464c1556b"
     },
-    "skychart/u_unzip.pas": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Retained third-party-derived helper: source grant must be documented before approval.",
-      "sha256": "46ce45d8997471c67b8e93fabcfcccf45f9ebeb08d39bd140f7f9bbc65fb6fb8"
-    },
     "skychart/units/i386-linux-gtk/readme.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
