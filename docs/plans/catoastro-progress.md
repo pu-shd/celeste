@@ -857,3 +857,14 @@ deferred W12 work automatically when a candidate build passes. Finish the
 remaining authorized data/licensing/release-preparation work, then write the
 handoff under the existing hard limits. Owner manual testing, signing,
 notarization, verification and publishing remain outside this run.
+
+### T10.6 variable-data retirement under VM validation
+
+Source PR29 records 96 original inputs before removing 95 installed VarObs,
+AAVSO/VSX and LCDB sample files lacking redistribution grants. Missing optional
+plans/catalogs fail safely; user-supplied files and explicit imports remain
+supported. The original installation baseline is preserved with only the exact
+100 authorized T10.5/T10.6 retirements and three new ephemeris kernels.
+Candidate 4.3-5054-c64 validates this source after the accepted c63 integration;
+expected installed count is1125. Acceptance still requires VM/native/maps and
+full installed comparison. Owner manual tests remain excluded.
