@@ -34,7 +34,7 @@ def range_loader(url: str, total: int, cache: Path) -> Callable[[dict[str, Any]]
             headers={
                 "Range": f"bytes={first}-{last}",
                 "Accept-Encoding": "identity",
-                "User-Agent": "catoastro-pinned-ephemeris",
+                "User-Agent": "cartes-pinned-ephemeris",
             },
         )
         with urllib.request.urlopen(req, timeout=120) as response:  # noqa: S310
