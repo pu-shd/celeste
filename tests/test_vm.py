@@ -155,6 +155,8 @@ class World:
             return render_output(cmd)
         if cmd[0] == "/bin/cat" and cmd[-1].endswith("/skychart/revision.inc"):
             return 0, "const RevisionStr = '';\n", ""
+        if cmd[0] == "/bin/cat" and cmd[-1].endswith("/cdc_trace.txt"):
+            return 0, "Program version : 4.3-5054-c1 g" + "a" * 12 + "\n", ""
         if cmd == ["/usr/bin/true"]:
             if self.ssh_failures:
                 self.ssh_failures -= 1
@@ -563,6 +565,21 @@ def test_build_in_vm_end_to_end(tmp_path: Path, repo_root: Path) -> None:
     assert world.puts == [
         (str(tmp_path / "build-input.tar"), f"cartes@{IP}:{vm.GUEST_INBOX}/build-input.tar")
     ]
+
+
+def test_vm_revision_stamp_does_not_feed_stdin_to_ssh_without_stdin_support(
+    tmp_path: Path, repo_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    world, _, _ = _build_world(tmp_path)
+    runner = world.runner()
+    monkeypatch.setattr(World, "runner", lambda self: runner)
+    _build(world, tmp_path, repo_root)
+    for command, stdin in zip(runner.calls, runner.stdins, strict=True):
+        if stdin is not None and vm.SSH in command:
+            assert "-n" not in command, "SSH -n discards the stamped revision input"
+    stamps = [command for command in world.remote if "RevisionStr" in " ".join(command)]
+    assert len(stamps) == 1, "the revision must be delivered to the guest explicitly"
+    assert "5054-c1 g" in stamps[0][-1]
 
 
 def test_build_failure_still_deletes_clone(tmp_path: Path, repo_root: Path) -> None:

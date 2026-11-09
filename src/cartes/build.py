@@ -12,7 +12,6 @@ from __future__ import annotations
 import plistlib
 import re
 import shutil
-import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -204,12 +203,16 @@ def build_skychart(
     revision = revision_include(
         original_revision, paths.root.parent.name, lock.source("skychart").commit
     )
-    with tempfile.TemporaryDirectory() as temporary:
-        stamped = Path(temporary) / "revision.inc"
-        stamped.write_text(revision)
-        runner.run(
-            ex.command(["/usr/bin/tee", str(revision_path)]), stdin_path=stamped, stdout_path=log
-        )
+    # Guest.command deliberately gives SSH -n: pass text as an argv value, never stdin.
+    writer = (
+        "from pathlib import Path; import sys; "
+        "path = Path(sys.argv[1]); text = sys.argv[2]; path.write_text(text); "
+        "assert path.read_text() == text; print('PASS: stamped archived-source build revision')"
+    )
+    runner.run(
+        ex.command(["/usr/bin/python3", "-c", writer, str(revision_path), revision]),
+        stdout_path=log,
+    )
     # Bootstrap stdlib metadata tooling before any fetched-source configuration,
     # including native dependencies. Nothing is installed into system Python.
     runner.run(

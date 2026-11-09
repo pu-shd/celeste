@@ -1347,7 +1347,27 @@ def existing_profile_test(
                 runner.run(guest.command(["/bin/rm", "-f", str(profile / "skychart.ini")]))
                 app = GUEST_TEST / "candidate" / DIST_DIR_NAME / "skychart.app"
                 launched, _ = _launch(runner, guest, app, "skychart")
-                return Check(name, launched.result, "upstream database, no INI; " + launched.detail)
+                if launched.result != "pass":
+                    return Check(name, "fail", "upstream database, no INI; " + launched.detail)
+                trace = runner.run(
+                    guest.command(["/bin/cat", str(profile / "cdc_trace.txt")]), check=False
+                )
+                revision = re.search(
+                    r"Program version\s*:\s*" + re.escape(version) + r" g([0-9a-f]{12})(?:\s|$)",
+                    trace.stdout,
+                )
+                if trace.returncode != 0 or revision is None:
+                    return Check(name, "fail", "candidate trace lacks the expected build revision")
+                return Check(
+                    name,
+                    "pass",
+                    "upstream database, no INI; "
+                    + launched.detail
+                    + "; trace revision "
+                    + version
+                    + " g"
+                    + revision.group(1),
+                )
             finally:
                 runner.run(
                     guest.command(["/usr/bin/pkill", "-KILL", "-x", "skychart"]), check=False
