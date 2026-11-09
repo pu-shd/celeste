@@ -14,12 +14,18 @@ T13.4 remains blocked: unrestricted redistribution rights for incorporated
 Hipparcos/Tycho catalogue data have not been established. Source scanner and
 pending-data inventories remain explicit; no release-wide clearance is claimed.
 
-Source `2f412ffb4cf675cf170b5512eaf0229912e30fd1` passed all four PR checks and
-its main workflow. Packaging #115/#116 passed CI and merged. The c73 normal
-fetch/build/automated-native run is in progress. The new native probe uses a
-real c2-created guest database without an INI, requires 20 seconds of survival,
-and checks the candidate revision in its trace. The owner's c71 exit has not
-been reproduced; #114 remains open pending the new candidate and manual retest.
+Candidate **4.3-5054-c74**, built from fork main
+`2f412ffb4cf675cf170b5512eaf0229912e30fd1`, passes normal fetch/build and all three
+automated native checks. It passes31 arm64 link maps,37 renders,1127 exact data
+files, the complete legal/credit inventory, SPDX schema/hash validation and the
+nine-component source archive check. The local unsigned DMG is mounted and checked.
+See [the final handoff](catoastro-handoff.md) for paths, hashes and owner commands.
+
+T13.4 remains blocked; the owner explicitly queued its catalogue remediation
+(#117) after this handoff. #114 has startup diagnostics and passing VM regression
+coverage, but its original owner symptom remains for manual retest. #47 remains
+open solely for the owner-only release attachment. The allowed execution ends
+with the handoff; W12 and T10.8 remain deferred.
 
 No host profile was accessed. Signing, notarization, final verification, manual
 tests, publication and third-party contact remain outside this run.
@@ -72,14 +78,15 @@ tests, publication and third-party contact remain outside this run.
 | [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
 | [#44](https://github.com/pu-shd/cartes/issues/44) | T12.6 | Done | Source PR36 and packaging PR109; c70 VM/native, pinned 3460-file modification inventory, dated notices and CHANGES.md pass. Later startup changes retain dated metadata. |
 | [#45](https://github.com/pu-shd/cartes/issues/45) | T12.7 | Deferred by owner | Owner decision 2026-11-09: after the complete working build and this handoff; keep the current product name/versioning. |
-| [#46](https://github.com/pu-shd/cartes/issues/46) | T13.1 | Implemented; final proof pending | Packaging PR107/113 merged; c71 exact installed legal/credit and unsigned-DMG proof pass. Corrected actual BGRABitmap grant is included in the pending c73 build. |
+| [#46](https://github.com/pu-shd/cartes/issues/46) | T13.1 | Done | Root107/113; c74 exact legal/credit and mounted unsigned-DMG proof:61 license files, full NOTICES/CHANGES and34 exact texture credits. |
 | [#47](https://github.com/pu-shd/cartes/issues/47) | T13.2 | Implementation done; owner publication pending | Packaging PR108 merged; SPDX2.3 official schema/semantic CI validation and c71 full-file hash proof pass. Attaching the SBOM to a release is excluded by the owner, so #47 remains open. |
-| [#48](https://github.com/pu-shd/cartes/issues/48) | T13.3 | Implemented; final proof pending | Packaging PR110 merged; mandatory source-component/pipeline/input coverage passes on c71. c73 adds merged startup diagnostics; final archive proof pending. |
+| [#48](https://github.com/pu-shd/cartes/issues/48) | T13.3 | Done | Root110; c74 actual source archive passes9 full components/8 required groups/54 required files, including the exact startup unit. See handoff for SHA256. |
 | [#49](https://github.com/pu-shd/cartes/issues/49) | T13.4 | Blocked | Primary ESA catalogue terms and XHIP recipe traced in docs/provenance/catalog-license-review.{md,json}; app/base review stays open. Source grants corrected by Source PR37/38; no gate weakened. |
 | [#50](https://github.com/pu-shd/cartes/issues/50) | T14.1 | Partial execution authorized | Only preparation/build/automated candidate work; all owner release stages excluded. |
-| [#105](https://github.com/pu-shd/cartes/issues/105) | T10.3 follow-up | Implemented; final proof pending | Source PR34 full policy/product grants; Root107 exact 34-credit tests. c73 artifact proof pending. |
+| [#105](https://github.com/pu-shd/cartes/issues/105) | T10.3 follow-up | Done | Source34 verbatim policy/product evidence and Root107 credit regressions; c74 installed/mounted legal gate passes all34 required credits. |
 | [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | Deferred by owner | Future NavCeleste repository/identifier rename; W12 remains deferred after this handoff. O9 remains owner-only. |
-| [#114](https://github.com/pu-shd/cartes/issues/114) | Existing-profile startup | Instrumented; manual retest pending | Source39 and Root115/116 merged, 439 local packaging checks. c71 VM-only reproduction survives; c73 required profile/revision check pending. |
+| [#114](https://github.com/pu-shd/cartes/issues/114) | Existing-profile startup | Instrumented; owner manual retest pending | Source39/Root115/116; c74 required clean-VM upstream-profile and trace-revision probe passes. Original owner exit has not been reproduced or proven fixed. |
+| [#117](https://github.com/pu-shd/cartes/issues/117) | T10.8 | Deferred until after handoff by owner | Free Gaia default/compatible bright supplement plus optional user-accepted original-source Hipparcos download. No implementation started. |
 
 ## T0.2 manifest rule
 
@@ -1299,3 +1306,48 @@ as an explicitly quoted guest argv value to a fixed Python writer, which
 reads it back and emits an explicit success message. Guest SSH's default
 stdin restriction remains intact. A fresh correction version will be used
 for the full build. No build/native success is claimed for c72.
+
+
+### Owner catalogue decision queued after handoff (#117)
+
+The owner explicitly queued T10.8 after this run's handoff and prohibited
+starting it beforehand. Its scope is a reproducible free Gaia DR3 default
+catalogue with a compatible bright-star supplement, plus a user-accepted,
+checksum-pinned download/conversion of Hipparcos/XHIP from its original source
+inside the private user directory. The future acceptance excludes NC data from
+all shipped assets and requires recorded vectors and native flows. No T10.8
+implementation has started. Current catalogue rights remain unapproved in #49.
+
+### c73 HTTPS rejection and c74 recovery
+
+c73 failed the unchanged native HTTPS gate after three HTTP500 responses.
+The exact original payload then passed all nine native checks twice in a
+separate build VM; an HTTP/1.0 probe returned200. No source, expected hash or
+retry bound changed. A fresh c74 run followed. Its initial preparation failed
+on an Autoconf TLS handshake timeout; the exact original archive was reused
+from c73's cache only after its locked SHA256 matched. A retry encountered host
+SSH authentication failure; agent-only host SSH confirmed the unchanged fork
+commit and preparation subsequently passed. Guest credentials, environment and
+all checksum gates remain unchanged. c74 VM compilation and all three automated native checks subsequently passed.
+
+
+### Final c74 artifact acceptance and handoff
+
+Normal fetch/build/automated-native all PASS on source main2f412ffb4cf675cf170b5512eaf0229912e30fd1,
+packaging2ae05a13818dbdfe503a3629d1b34a9927482776. The existing-profile check logs
+`4.3-5054-c74 g2f412ffb4cf6`.31 arm64 maps/11 required outputs pass with no
+forbidden findings/errors;37 renders and1127 data identities pass.61 license
+files plus NOTICES/CHANGES and34 exact texture credits pass in the installed tree
+and mounted unsigned DMG. SPDX2.3 covers1216 files/13 packages; source archive
+has9 complete components and the exact new startup unit. Final proof:
+`work/catoastro-execution/4.3-5054-c74-candidate-proof.json`.
+
+Main-source scanner artifacts: REUSE3551files/561exceptions; ScanCode1060files/
+316raw findings/254 documented interpretations/62exceptions; data1127files/
+186pending; all errors empty and release_approved=false. Application/libraries
+and base-data review items remain open. #49 stays blocked, #47 stays open for
+owner release attachment, #114 stays open for manual retest. W12 and #117 are
+explicitly deferred; manual/sign/notary/verify/publish remain owner-only.
+
+See `docs/plans/catoastro-handoff.md` for complete evidence, draft links and exact
+owner commands. No release, third-party contact or forbidden stage occurred.
