@@ -94,7 +94,7 @@ The sections below retain the first run's historical evidence; its handoff is
 | [#114](https://github.com/pu-shd/cartes/issues/114) | Existing-profile startup | Instrumented; owner manual retest pending | Source39/Root115/116; c74 required clean-VM upstream-profile and trace-revision probe passes. Original owner exit has not been reproduced or proven fixed. |
 | [#117](https://github.com/pu-shd/cartes/issues/117) | T10.8 | Active research; implementation queued | Owner option1: measure Gaia gaps; fill only missing stars, prefer documented US-government public-domain facts, otherwise attributed BSC5 factual rows. No shipped Hipparcos/Tycho-derived data. |
 
-| [#92](https://github.com/pu-shd/cartes/issues/92) | Upstream4.3-5056 | VM gate in progress | Fork PR40/packaging PR121 merged; all CI green. c1 rejected by HTTPS500; unchanged native probe passes twice; full c2 retry running. |
+| [#92](https://github.com/pu-shd/cartes/issues/92) | Upstream4.3-5056 | Done | Fork PR40/packaging PR121/123; complete 4.3-5056-c2 VM/native and artifact proof pass before rebrand. 31 arm64 maps/11required outputs,37 renders,1127 data,61 legal files/34 credits. |
 | [#120](https://github.com/pu-shd/cartes/issues/120) | W15 | Queued after this run | Owner explicitly defers ongoing upstream tracking/process work until after the rebrand run. |
 
 ## T0.2 manifest rule
@@ -1416,3 +1416,24 @@ further unrestricted Gaia cone and multiple-star checks, not an approved/shipped
 supplement. Hosting at NASA does not make the Yale BSC5 compilation government
 public-domain work. Only confirmed missing-star factual rows may be selected.
 No catalog implementation or new shipped data has been committed.
+
+
+### #92 accepted before rebranding
+
+4.3-5056-c2 normal fetch, complete VM build and all three automated native checks
+PASS on fork307eb96dd4224264472e0098bdce9d66f0500dfc and packaging
+a8e6dbbd2958be5e89616ba390209d604acc042c. The existing-profile trace is
+`4.3-5056-c2 g307eb96dd422`. All31 arm64 maps/11required outputs pass without
+forbidden findings/errors.25 actual-code URL vectors,4477 OpenSSL tests,37renders,
+1127 exact data identities,61 legal files/34 credits, SPDX2.3 (1216files/13packages)
+and9 complete source components pass. The mounted unsigned local DMG has the
+same exact legal assets; no excluded release stage was run.
+
+Build log: `/Users/bino/cartes-work/sign/4.3-5056-c2/arm64/logs/build.log`.
+Automated report: `/Users/bino/cartes-work/sign/4.3-5056-c2/arm64/reports/native-candidate.json`.
+Proof: `work/catoastro-execution/4.3-5056-c2-candidate-proof.json`.
+Source archive SHA256:7cff6f146e3a966cbe7cb661c9661cc5fc4778bb65f8b1c94306cc0416d97672.
+Source and packaging CI remain green. The186 pending data-rights findings remain
+explicit. Issue92 is closed; T12.8 may now proceed. W15/#120 stays queued after
+this run. Owner issue122 HTTPS resilience is required before the final handoff;
+its separate test-first branch does not alter this accepted build.
