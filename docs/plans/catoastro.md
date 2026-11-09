@@ -18,6 +18,29 @@ the working name `catoastro` stays in existing identifiers: the fork repository
 identifiers. Hashed or signed evidence (provenance attestations, recorded vectors, release
 records) keeps the name it was produced under and is never rewritten.
 
+## Active owner instructions (2026-11-09 follow-up)
+
+The W12 deferral is lifted and NavCeleste name clearance is cleared. Merge
+upstream4.3-5056 and pass a full VM build/native run before rebranding. Rename only
+the fork repository; cartes keeps its name. Branch/milestone renames happen last
+within T12.8. Versions then use4.3-5056-cN provisional until T12.7.
+
+Keep the branding diff small: one branding unit owns product name, bundle IDs,
+URLs, user agent, data-directory identity and About text. Other units reference
+it. Deliver product-name translations as separate overlays or a build-time
+substitution, preserving upstream PO files where possible and all attribution.
+The T12.6 notices and CHANGES.md remain unchanged during rebranding, superseding
+the earlier instruction to rename their contributor wording. Preserve hashed
+historical evidence. A test/report enumerates every upstream file changed by
+branding against upstream/4.3-5056, with an explicit allowlist and a prebrand-fork
+comparison so earlier fork changes do not mask footprint growth.
+
+Icons, release notes and DMG README remain drafts for owner review. T10.8 uses
+measured Gaia bright-star gaps and fills only those, preferring US-government
+public-domain data; otherwise use BSC5 factual rows with recorded attribution.
+Hipparcos/Tycho-derived data never ship by default. The final report for this run
+is docs/plans/navceleste-handoff.md. All prior release-stage hard limits apply.
+
 ## Contents
 
 1. [Goal and definition of done](#goal-and-definition-of-done)

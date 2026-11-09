@@ -15,7 +15,9 @@ def test_real_locks_are_valid(repo_root: Path) -> None:
     up = locks.load_upstream(repo_root)
     tc = locks.load_toolchain(repo_root)
     assert up.source("skychart").url == "ssh://git@github.com/pu-shd/catoastro.git"
-    assert up.raw["based_on"]["commit"] == "b2e4038f70bdff0cf994846aea39dff2c05a03bc"
+    assert up.raw["based_on"]["commit"] == "96b9810c6a5058fa32ee307c64f409e59752800c"
+    assert up.raw["based_on"]["ref"] == "refs/tags/4.3-5056"
+    assert up.upstream_version == "4.3-5056"
     assert up.patches == ()
     assert set(tc.architectures) == {"arm64"}
     assert "install_nonfree" in up.excluded_targets

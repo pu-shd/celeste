@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from cartes import package
+from cartes import locks, package
 from cartes.errors import IntegrityError
 from cartes.locks import GitSource, UpstreamLock
 from cartes.runner import Runner
@@ -117,7 +117,8 @@ def test_prepare_retains_locked_fpc_and_complete_bundle(
     monkeypatch.setattr(package, "license_notices", lambda *args: "Original license fixture\n")
     env = {"CARTES_STATE_ROOT": str(tmp_path / "state"), "CARTES_SIGN_ROOT": str(tmp_path / "sign")}
     runner = FakeRunner().on("git", "rev-parse", "HEAD", out="a" * 40 + "\n")
-    ctx = stages.Context(repo_copy, runner, env, "4.3-5054-c1")
+    version = locks.load_upstream(repo_copy).upstream_version + "-c1"
+    ctx = stages.Context(repo_copy, runner, env, version)
     data = stages.prepare(ctx, provisional=True)
     compiler = next(row for row in data["sources"] if row["name"] == "fpc")
     assert checked[-1] == ("fpc", compiler["commit"], False)

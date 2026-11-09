@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "upstream_version": "4.3-5054",
+  "upstream_version": "4.3-5056",
   "sources": [
     {
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
       "ref": "refs/heads/main",
-      "commit": "2f412ffb4cf675cf170b5512eaf0229912e30fd1",
+      "commit": "307eb96dd4224264472e0098bdce9d66f0500dfc",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -149,7 +149,7 @@
   ],
   "based_on": {
     "url": "https://github.com/pchev/skychart.git",
-    "ref": "refs/tags/4.3-5054",
-    "commit": "b2e4038f70bdff0cf994846aea39dff2c05a03bc"
+    "ref": "refs/tags/4.3-5056",
+    "commit": "96b9810c6a5058fa32ee307c64f409e59752800c"
   }
 }

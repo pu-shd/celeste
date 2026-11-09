@@ -29,3 +29,5 @@ node_modules/
 # Agent configuration is never committed
 CLAUDE.md
 .claude/
+
+/upstream-merge-proposal.json

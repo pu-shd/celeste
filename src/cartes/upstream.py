@@ -7,6 +7,7 @@ before any local release can use them.
 from __future__ import annotations
 
 import copy
+import json
 import re
 import tempfile
 from pathlib import Path
@@ -86,3 +87,104 @@ def propose(runner: Runner, lock: UpstreamLock, name: str = "skychart") -> dict[
         if missing:
             raise CartesError(f"license files disappeared upstream: {missing}")
     return new
+
+
+def fork_proposal(runner: Runner, lock: UpstreamLock) -> dict[str, Any] | None:
+    """Describe an upstream change for human fork review without modifying the lock."""
+    base = lock.raw.get("based_on")
+    if not isinstance(base, dict):
+        raise CartesError("fork update requires a based_on record")
+    ref, commit = latest_tag(runner, base["url"])
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise CartesError("invalid upstream commit in tag response")
+    if ref == base["ref"]:
+        if commit != base["commit"]:
+            raise CartesError(f"upstream tag {ref} was moved; investigate before merging")
+        return None
+    old_tag, new_tag = TAG_RE.fullmatch(base["ref"]), TAG_RE.fullmatch(ref)
+    if old_tag is None or new_tag is None:
+        raise CartesError("invalid release tag in fork update")
+    old_version = tuple(int(old_tag[key]) for key in ("major", "minor", "rev"))
+    new_version = tuple(int(new_tag[key]) for key in ("major", "minor", "rev"))
+    if new_version < old_version:
+        raise CartesError("upstream release tags regressed; investigate before merging")
+    source = lock.source("skychart")
+    return {
+        "schema_version": 1,
+        "kind": "fork-merge",
+        "from": base["ref"].removeprefix("refs/tags/"),
+        "to": ref.removeprefix("refs/tags/"),
+        "upstream": {"url": base["url"], "ref": ref, "commit": commit},
+        "fork": {"url": source.url, "ref": source.ref, "commit": source.commit},
+    }
+
+
+def open_fork_notice(runner: Runner, repo: str, proposal: dict[str, Any]) -> dict[str, Any]:
+    """Create at most one issue for an exact upstream tag/commit; never push a lock."""
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+        raise CartesError("valid CARTES_GITHUB_REPO is required for an upstream issue")
+    version = proposal["to"]
+    commit = proposal["upstream"]["commit"]
+    if (
+        proposal.get("kind") != "fork-merge"
+        or not re.fullmatch(r"[0-9]+\.[0-9]+-[0-9]+", version)
+        or not re.fullmatch(r"[0-9a-f]{40}", commit)
+    ):
+        raise CartesError("invalid fork merge proposal")
+    marker = f"fork-upstream:{version}:{commit}"
+    existing = json.loads(
+        runner.run(
+            [
+                "gh",
+                "issue",
+                "list",
+                "--repo",
+                repo,
+                "--state",
+                "all",
+                "--search",
+                '"' + marker + '" in:body',
+                "--json",
+                "number,url",
+                "--limit",
+                "100",
+            ]
+        ).stdout
+    )
+    url_pattern = r"https://github\.com/" + re.escape(repo) + r"/issues/[0-9]+"
+    if not isinstance(existing, list):
+        raise CartesError("unparsed upstream issue search")
+    if existing:
+        url = existing[0].get("url", "")
+        if not re.fullmatch(url_pattern, url):
+            raise CartesError("invalid existing upstream issue URL")
+        return {"created": False, "url": url}
+    body = (
+        f"<!-- {marker} -->\n"
+        f"Upstream **{version}** is available at `{commit}`.\n\n"
+        f"Original repository: {proposal['upstream']['url']}\n"
+        f"Current fork: {proposal['fork']['url']} at `{proposal['fork']['commit']}`.\n\n"
+        "Review the upstream diff and merge through a fork PR before changing the packaging pin. "
+        "Check removed components, frozen clean-room evidence, license/data inventories, "
+        "link maps, full VM build and automated native tests. Do not replace the fork pin "
+        "with an upstream commit. No release is started by this notice.\n"
+    )
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "notice.md"
+        path.write_text(body)
+        url = runner.run(
+            [
+                "gh",
+                "issue",
+                "create",
+                "--repo",
+                repo,
+                "--title",
+                f"Upstream {version}: reviewed fork merge required",
+                "--body-file",
+                str(path),
+            ]
+        ).stdout.strip()
+    if not re.fullmatch(url_pattern, url):
+        raise CartesError("upstream issue creation did not return a valid issue URL")
+    return {"created": True, "url": url}
