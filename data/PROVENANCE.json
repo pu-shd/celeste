@@ -76,52 +76,62 @@
     {
       "path": "cat/milkyway/Readme.txt",
       "source_path": "tools/cat/milkyway/Readme.txt",
-      "sha256": "d6723aa85973a3db341389b3c14246f4717dc31bba7bf64570ab76583927c331",
-      "size": 1965,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/milkyway/Readme.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "092e498408766a5c21efc1709b94144007644c7c7d8a854b48d9e6fa3ad7d9d2",
+      "size": 1149,
+      "license": "CC-BY-SA-3.0-IGO",
+      "origin": "https://gaia.ari.uni-heidelberg.de/tap",
+      "pipeline": "tools/data_pipeline/gaia_density.py",
+      "review": "approved",
+      "evidence": "docs/provenance/gaia-milkyway.md",
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/milkyway/mwf.dat",
       "source_path": "tools/cat/milkyway/mwf.dat",
-      "sha256": "5348991ee35e8e1385377cf996a23069d2397d9f5039a722c0a7a8f68fdc7263",
-      "size": 84654,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/milkyway/mwf.dat",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "42e58ac570515927ef3619440b24b661d9681a536306a16415a0630b6c47f8dc",
+      "size": 55233,
+      "license": "CC-BY-SA-3.0-IGO",
+      "origin": "https://gaia.ari.uni-heidelberg.de/tap",
+      "pipeline": "tools/data_pipeline/gaia_density.py",
+      "review": "approved",
+      "evidence": "docs/provenance/gaia-milkyway.md",
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/milkyway/mwf.hdr",
       "source_path": "tools/cat/milkyway/mwf.hdr",
-      "sha256": "356bec15f4b42679e6721e61a15f39449836d10cd1fea03101d35d4fd610bf51",
+      "sha256": "5cfc56a9d7d0cc9df9a7249cedd9504e59df03b3a4f6d93f15d6bdc43fc5dea1",
       "size": 1251,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/milkyway/mwf.hdr",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "CC-BY-SA-3.0-IGO",
+      "origin": "https://gaia.ari.uni-heidelberg.de/tap",
+      "pipeline": "tools/data_pipeline/gaia_density.py",
+      "review": "approved",
+      "evidence": "docs/provenance/gaia-milkyway.md",
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/milkyway/mwl.dat",
       "source_path": "tools/cat/milkyway/mwl.dat",
-      "sha256": "b1a7883e19a863974482e8bda3729725178c3476be8ad6401b5a96f203f2de2a",
-      "size": 83898,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/milkyway/mwl.dat",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "42e58ac570515927ef3619440b24b661d9681a536306a16415a0630b6c47f8dc",
+      "size": 55233,
+      "license": "CC-BY-SA-3.0-IGO",
+      "origin": "https://gaia.ari.uni-heidelberg.de/tap",
+      "pipeline": "tools/data_pipeline/gaia_density.py",
+      "review": "approved",
+      "evidence": "docs/provenance/gaia-milkyway.md",
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/milkyway/mwl.hdr",
       "source_path": "tools/cat/milkyway/mwl.hdr",
-      "sha256": "c60a530d79a91e0031f492edc6f56d62f4ea5e8cdd3d6a196b6b13b6ad007403",
+      "sha256": "b8f1b2046f9d701f9f68c7930d4a3e3a24272aeb5120e5208225aef21eb4dfb6",
       "size": 1251,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/cat/milkyway/mwl.hdr",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "CC-BY-SA-3.0-IGO",
+      "origin": "https://gaia.ari.uni-heidelberg.de/tap",
+      "pipeline": "tools/data_pipeline/gaia_density.py",
+      "review": "approved",
+      "evidence": "docs/provenance/gaia-milkyway.md",
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "cat/openngc/NOTICE.txt",
@@ -12320,12 +12330,14 @@
     {
       "path": "data/milkyway/milkyway.dat",
       "source_path": "tools/data/milkyway/milkyway.dat",
-      "sha256": "dec5f5837bd1a38f09f3f15d2e17be9e29ae7b65c06907b9eed74ed65d6c06da",
-      "size": 1487616,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/milkyway/milkyway.dat",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "e2b518348067669ed7d5ee40e2c0c814cd3f82a5ed071b0e3ec56b4e538acafd",
+      "size": 479781,
+      "license": "CC-BY-SA-3.0-IGO",
+      "origin": "https://gaia.ari.uni-heidelberg.de/tap",
+      "pipeline": "tools/data_pipeline/gaia_density.py",
+      "review": "approved",
+      "evidence": "docs/provenance/gaia-milkyway.md",
+      "evidence_sha256": "4b580d9bbe937ba9043d6639348dfbe0a9cf78338d454530fbf8b55a3e953af3"
     },
     {
       "path": "data/planet/COPYING",

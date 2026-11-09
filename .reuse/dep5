@@ -3129,3 +3129,14 @@ Files: tools/data/language/skychart.ar.po
 Copyright: Rosetta Contributors and Canonical Ltd; original dated notices retained per file
 License: GPL-2.0-or-later
 Comment: Explicit same-package grants; see data/language-grants.json.
+
+Files: tools/cat/milkyway/Readme.txt
+ tools/cat/milkyway/mwf.dat
+ tools/cat/milkyway/mwf.hdr
+ tools/cat/milkyway/mwl.dat
+ tools/cat/milkyway/mwl.hdr
+ tools/data/milkyway/milkyway.dat
+ tools/data/milkyway/readme
+Copyright: ESA/Gaia/DPAC; 2026 catoastro contributors
+License: CC-BY-SA-3.0-IGO
+Comment: New Gaia DR3 density adaptation; raw input and generator in corresponding source.

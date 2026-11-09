@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "release": "Gaia DR3",
+  "frame": "ICRS",
+  "ordering": "NESTED",
+  "order": 6,
+  "nside": 64,
+  "cells": 49152,
+  "sources": 1811709771,
+  "source_path": "data/sources/gaia-dr3-density-order6.csv",
+  "source_sha256": "27fb7f146d2be9571ef9090edd8e61cc4a1ab1bdb475a67395bcff39698b05da",
+  "service": "https://gaia.ari.uni-heidelberg.de/tap",
+  "query": "SELECT source_id / 140737488355328 AS healpix6, COUNT(*) AS stars FROM gaiadr3.gaia_source_lite GROUP BY healpix6",
+  "result_url": "https://gaia.ari.uni-heidelberg.de/tap/async/1794216469318/results/result",
+  "job_start": "2026-11-09T09:27:49Z",
+  "job_end": "2026-11-09T09:36:53Z",
+  "credit": "ESA/Gaia/DPAC",
+  "data_terms": "https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/"
+}
