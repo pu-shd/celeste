@@ -191,6 +191,9 @@ def build_skychart(
         env["CATOASTRO_OPENSSL_LIBDIR"] = str(libdir)
     fpcbin = str(Path(tc.fpc_path).parent)
     steps: list[tuple[list[str], dict[str, str]]] = [
+        # Native harness metadata helpers use a project environment too. Only
+        # stdlib is needed; no package is installed into the VM's system Python.
+        (["/usr/bin/python3", "-m", "venv", "--without-pip", ".venv"], env),
         (
             [
                 "/bin/bash",

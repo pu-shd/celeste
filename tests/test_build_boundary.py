@@ -102,6 +102,7 @@ def test_every_build_command_runs_as_build_user(tmp_path: Path, repo_root: Path)
     joined = [" ".join(c) for c in r.calls]
     assert not any("install_nonfree" in j for j in joined)
     assert any("fpcopts=-CX -XX -Xs -Cs8388608 -Xm" in j for j in joined)
+    assert any("/usr/bin/python3 -m venv --without-pip .venv" in j for j in joined)
     for env_line in joined:
         assert "CARTES_SIGN" not in env_line and "GH_TOKEN" not in env_line
 
@@ -431,3 +432,28 @@ def test_map_discovery_fails_closed(rows: str) -> None:
     with pytest.raises(IntegrityError, match="link map"):
         build.collect_link_maps(fake, executor.LocalExecutor(Path("/home")), paths)
     assert len(fake.calls) == 1
+
+
+def test_project_python_bootstrap_failure_stops_before_configuring_fetched_code(
+    tmp_path: Path, repo_root: Path
+) -> None:
+    runner = (
+        FakeRunner()
+        .on("sudo")
+        .on("/usr/bin/python3", "-m", "venv", rc=1, err="project Python environment unavailable")
+    )
+    paths = build.build_paths(tmp_path / "b", "4.3-5054-c1", "arm64")
+    with pytest.raises(CommandError):
+        build.build_skychart(
+            runner,
+            EX,
+            paths,
+            locks.load_upstream(repo_root),
+            _tc_lock(repo_root),
+            tmp_path / "input.tar",
+            tmp_path / "laz",
+            _tc(),
+            tmp_path / "build.log",
+        )
+    assert not runner.called("/bin/bash", "./configure")
+    assert not runner.called("/usr/bin/make")
