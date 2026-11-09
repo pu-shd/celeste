@@ -46,7 +46,7 @@ def test_database_harness_is_mandatory_in_native_and_linux_builds() -> None:
     assert "./scripts/sqlite-vectors.sh" in makefile
     script = (ROOT / "scripts/sqlite-vectors.sh").read_text()
     assert "kern.hv_vmm_present" in script
-    assert "CATOASTRO_COMPILE_CONTAINER" in script
+    assert "NAVCELESTE_COMPILE_CONTAINER" in script
     assert "xvfb-run" in script
 
 

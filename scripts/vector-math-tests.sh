@@ -4,11 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 project_root="$PWD"
-: "${CATOASTRO_LAZARUS:?CATOASTRO_LAZARUS is required}"
-: "${CATOASTRO_FPC:?CATOASTRO_FPC is required}"
+: "${NAVCELESTE_LAZARUS:?NAVCELESTE_LAZARUS is required}"
+: "${NAVCELESTE_FPC:?NAVCELESTE_FPC is required}"
 case "$(uname -s)" in
   Linux)
-    [ -f /.dockerenv ] && [ "${CATOASTRO_COMPILE_CONTAINER:-}" = 1 ] && \
+    [ -f /.dockerenv ] && [ "${NAVCELESTE_COMPILE_CONTAINER:-}" = 1 ] && \
       [ "$(uname -m)" = aarch64 ] || {
         echo "FAILED: isolated Linux AArch64 compile container required" >&2; exit 1;
       }
@@ -21,7 +21,7 @@ case "$(uname -s)" in
     ;;
   *) echo "FAILED: unsupported test platform" >&2; exit 1 ;;
 esac
-compiler="$CATOASTRO_FPC"
+compiler="$NAVCELESTE_FPC"
 [ -x "$compiler" ] && [ "$("$compiler" -iV)" = 3.2.3 ] && \
   [ "$("$compiler" -iTP)" = aarch64 ] || {
     echo "FAILED: pinned native FPC 3.2.3 required" >&2; exit 1;

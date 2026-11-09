@@ -4,11 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 project_root="$PWD"
-: "${CATOASTRO_LAZARUS:?CATOASTRO_LAZARUS is required}"
-: "${CATOASTRO_FPC:?CATOASTRO_FPC is required}"
+: "${NAVCELESTE_LAZARUS:?NAVCELESTE_LAZARUS is required}"
+: "${NAVCELESTE_FPC:?NAVCELESTE_FPC is required}"
 case "$(uname -s)" in
   Linux)
-    [ -f /.dockerenv ] && [ "${CATOASTRO_COMPILE_CONTAINER:-}" = 1 ] && \
+    [ -f /.dockerenv ] && [ "${NAVCELESTE_COMPILE_CONTAINER:-}" = 1 ] && \
       [ "$(uname -m)" = aarch64 ] || {
         echo "FAILED: isolated Linux AArch64 compile container required" >&2; exit 1;
       }
@@ -25,7 +25,7 @@ case "$(uname -s)" in
     ;;
   *) echo "FAILED: unsupported test platform" >&2; exit 1 ;;
 esac
-compiler="$CATOASTRO_FPC"
+compiler="$NAVCELESTE_FPC"
 [ -x "$compiler" ] && [ "$("$compiler" -iV)" = 3.2.3 ] && \
   [ "$("$compiler" -iTP)" = aarch64 ] || {
     echo "FAILED: pinned native FPC 3.2.3 required" >&2; exit 1;
@@ -40,13 +40,13 @@ if [ "$widget" = cocoa ]; then
 fi
 flags=(-MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -dLCL "-dLCL$widget"
   "-Fu$test_root/units" "-Fu$project_root/tests/sqlite"
-  "-Fu$CATOASTRO_LAZARUS/lcl/units/$target/$widget"
-  "-Fu$CATOASTRO_LAZARUS/ideintf/units/$target/$widget"
+  "-Fu$NAVCELESTE_LAZARUS/lcl/units/$target/$widget"
+  "-Fu$NAVCELESTE_LAZARUS/ideintf/units/$target/$widget"
   "-Fu$project_root/skychart/units/$target-$widget" "-Fu$project_root/skychart"
   "-FU$test_root/units" "-FE$binary_root")
 while IFS= read -r -d '' directory; do
   flags+=("-Fu$directory")
-done < <(find "$CATOASTRO_LAZARUS" "$project_root/skychart/component" \
+done < <(find "$NAVCELESTE_LAZARUS" "$project_root/skychart/component" \
   "$project_root/skychart/library/catalog" -type d \
   \( -name "$target" -o -name "$target-$widget" -o -path "*/$target/$widget" \) -print0)
 if [ "$widget" = cocoa ]; then

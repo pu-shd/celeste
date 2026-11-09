@@ -264,7 +264,7 @@ def check(
             and record["expression"] == expression
             and isinstance(record.get("issue"), str)
             and re.fullmatch(
-                r"https://github\.com/pu-shd/(?:cartes|catoastro)/issues/[1-9][0-9]*",
+                r"https://github\.com/pu-shd/(?:cartes|navceleste|catoastro)/issues/[1-9][0-9]*",
                 record["issue"],
             )
         ):
@@ -342,7 +342,7 @@ def load_exceptions(path: Path) -> dict[str, Any]:
             or (record["expression"] is not None and not isinstance(record["expression"], str))
             or not isinstance(record.get("issue"), str)
             or not re.fullmatch(
-                r"https://github\.com/pu-shd/(?:cartes|catoastro)/issues/[1-9][0-9]*",
+                r"https://github\.com/pu-shd/(?:cartes|navceleste|catoastro)/issues/[1-9][0-9]*",
                 record["issue"],
             )
             or not isinstance(record.get("reason"), str)
