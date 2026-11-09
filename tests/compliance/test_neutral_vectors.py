@@ -34,3 +34,20 @@ def test_slalib_short_license_label_is_backed_by_full_primary_grants() -> None:
     assert "// SPDX-License-Identifier: GPL-2.0-or-later" in section
     assert "// P.T.Wallace   Starlink" in section
     assert "// License: GPL\n" not in section
+
+
+def test_pascal_public_declarations_match_shared_implementation_parameters() -> None:
+    shared = (ROOT / "skychart/library/catalog/cdc_vector_math.inc").read_text()
+    pattern = re.compile(r"^(?:procedure|function)\s+(\w+)\([^\n]*;\s*$", re.M | re.I)
+    definitions = {
+        match[1].lower(): "".join(match[0].lower().split()) for match in pattern.finditer(shared)
+    }
+    interface = (
+        (ROOT / "skychart/u_projection.pas")
+        .read_text(encoding="latin1")
+        .split("implementation", 1)[0]
+    )
+    public = [match for match in pattern.finditer(interface) if match[1].lower() in definitions]
+    assert len(public) == 16
+    for declaration in public:
+        assert "".join(declaration[0].lower().split()) == definitions[declaration[1].lower()]
