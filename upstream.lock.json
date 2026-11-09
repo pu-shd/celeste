@@ -5,8 +5,8 @@
     {
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
-      "ref": "refs/heads/ws/T11.1-source-openssl",
-      "commit": "2287b6ec317a8a41f1dbceae7881a5770d13bd26",
+      "ref": "refs/heads/main",
+      "commit": "c8cc0d1e0685883e2fbdbce2bf6e2bfe4feb9d19",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -94,9 +94,9 @@
       "notes": "docs/licenses.md: OpenNGC CC-BY-SA-4.0 attribution missing; textures, Milky Way, Rey/Tirion/Astronomy constellation figures have undocumented rights."
     },
     {
-      "component": "Vendored OpenSSL dylibs",
+      "component": "Source-built OpenSSL3.5 LTS",
       "status": "open",
-      "notes": "OpenSSL 3.4.0 (Apache-2.0, notice required); 3.4 end of support 2026-10-22; rebuild 3.5 LTS from pinned source."
+      "notes": "T11.1 accepted: pinned Apache-2.0 OpenSSL3.5.9 source, built and self-tested in the Apple Silicon VM, macOS11 target, @rpath IDs; original tarball in corresponding source. Installed Apache notices remain T13 work; no release-wide license approval yet."
     },
     {
       "component": "Vendored xplanet and image libraries",
