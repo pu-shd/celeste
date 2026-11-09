@@ -123,6 +123,16 @@ ifeq ($(OS_TARGET),darwin)
 all: edit-check
 edit-check: cdc$(EXEEXT) library_all
 	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/edit-vectors.sh --record-original
+
+.PHONY: about-credit-check
+all: about-credit-check
+about-credit-check: cdc$(EXEEXT)
+	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/about-credit.sh
+
+.PHONY: vector-math-check
+all: vector-math-check
+vector-math-check: cdc$(EXEEXT)
+	CATOASTRO_LAZARUS="$(LAZDIR)" CATOASTRO_FPC="$(FPC)" ../scripts/vector-math-tests.sh
 endif
 .PHONY: sqlite-check
 all: sqlite-check

@@ -3017,11 +3017,11 @@ begin
     sc.cfgsc.FindDec2000 := rec.Dec;
     // precession
     Precession(rec.options.EquinoxJD, jd2000, sc.cfgsc.FindRA2000, sc.cfgsc.FindDec2000);
-    sofa_S2C(rec.ra, rec.Dec, p);
+    SphericalToVector(rec.ra, rec.Dec, p);
     PrecessionV(rec.options.EquinoxJD, sc.cfgsc.JDChart, p);
     if sc.cfgsc.ApparentPos then
       apparent_equatorialV(p, sc.cfgsc, True, True);
-    sofa_c2s(p, rec.ra, rec.Dec);
+    VectorToSpherical(p, rec.ra, rec.Dec);
     rec.ra := rmod(rec.ra + pi2, pi2);
     // set the description
     sc.FormatCatRec(rec, sc.cfgsc.FindDesc);
