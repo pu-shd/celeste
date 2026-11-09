@@ -11,6 +11,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from tools.compliance.interpretations import AUTHORIZED, load_interpretations, notice_digest
+
 APPROVED = frozenset(
     {
         "GPL-2.0-or-later",
@@ -105,10 +107,12 @@ def check(
     expected: set[str],
     approved: frozenset[str] = APPROVED,
     baseline: dict[str, Any] | None = None,
+    interpretations: dict[str, dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     errors: list[str] = []
     exceptions: list[str] = []
     findings: list[dict[str, Any]] = []
+    interpreted: list[dict[str, str]] = []
     headers, rows = report.get("headers"), report.get("files")
     if (
         not isinstance(headers, list)
@@ -196,6 +200,33 @@ def check(
         record = allowed.get(path)
         finding = {"path": path, "sha256": digest, "expression": expression}
         findings.append(finding)
+        resolved = (interpretations or {}).get(path)
+        if (
+            resolved
+            and path in AUTHORIZED
+            and isinstance(expression, str)
+            and expression == resolved.get("scan_expression")
+        ):
+            try:
+                unchanged_notice = notice_digest(content) == resolved.get("notice_sha256")
+            except ValueError:
+                unchanged_notice = False
+            if (
+                unchanged_notice
+                and resolved.get("choice") == "GPL-2.0-or-later"
+                and compatible(resolved.get("effective_expression", ""), approved)
+            ):
+                interpreted.append(
+                    {
+                        "path": path,
+                        "sha256": digest,
+                        "raw_expression": expression,
+                        "effective_expression": resolved["effective_expression"],
+                        "notice_sha256": resolved["notice_sha256"],
+                        "authorization": "O4",
+                    }
+                )
+                continue
         if (
             isinstance(record, dict)
             and record.get("sha256") == digest
@@ -231,6 +262,7 @@ def check(
         "files": len(seen),
         "exceptions": sorted(exceptions),
         "findings": findings,
+        "interpretations": interpreted,
         "errors": errors,
     }
 
@@ -316,6 +348,7 @@ def main() -> int:
         expected=source_files(args.root),
         approved=approved,
         baseline=baseline,
+        interpretations=load_interpretations(args.root),
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
