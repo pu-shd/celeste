@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -495,16 +497,54 @@ def test_stage(
         return data
 
 
+def upstream_profile_baseline(ctx: Context) -> Path:
+    """Require the retained, byte-pinned upstream candidate; never a host user profile."""
+    pin = load_json(ctx.repo_root / "config/upstream-profile-baseline.json")
+    version = str(pin["version"])
+    config.parse_version(version)
+    work = config.sign_root(ctx.env) / version / ctx.arch
+    manifest = work / "candidate-manifest.json"
+    if not manifest.is_file():
+        raise IntegrityError(
+            "missing retained upstream profile baseline manifest: " + str(manifest)
+        )
+    doc = load_json(manifest)
+    digest = hashlib.sha256(
+        json.dumps(doc["entries"], sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    if digest != pin["entries_sha256"]:
+        raise IntegrityError("upstream profile baseline manifest differs from its pinned entries")
+    candidate = work / "candidate" / build.DIST_DIR_NAME
+    _check_tree(manifest, candidate)
+    return candidate
+
+
 def _vm_candidate_report(
     ctx: Context, cand: Path, subject: str, ask: Callable[[str], str] | None
 ) -> Path:
     host, spec, tc_lock = _vm_host(ctx)
+    baseline = upstream_profile_baseline(ctx)
+    clean = vm.find_golden(host, vm.clean_name(spec, ctx.repo_root))
+    if clean is None:
+        raise IntegrityError("existing-profile check requires the provisioned clean test image")
     golden = vm.ensure_golden(host, spec, tc_lock, ctx.repo_root)
     doc = vm.candidate_test(host, golden, ctx.version, cand, subject, ask)
+    profile = vm.existing_profile_test(host, clean, ctx.version, cand, baseline)
+    doc["checks"].append({**profile.as_dict(), "kind": "automated"})
     validate("native-test", doc, ctx.repo_root, label="VM candidate report")
     out = ctx.work() / "reports" / "native-candidate.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_json(out, doc)
+    required = {"launch.skychart", "no_crash_report", "launch.with_existing_upstream_profile"}
+    automated = {c["name"]: c for c in doc["checks"] if c["kind"] == "automated"}
+    missing = required - automated.keys()
+    failed = [c for c in automated.values() if c["result"] != "pass"]
+    if missing or failed:
+        details = ["missing " + name for name in sorted(missing)]
+        details += [c["name"] + ": " + c.get("detail", c["result"]) for c in failed]
+        raise IntegrityError(
+            "native automated checks failed: " + "; ".join(details) + "; report: " + str(out)
+        )
     return out
 
 

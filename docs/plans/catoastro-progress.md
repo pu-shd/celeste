@@ -1237,3 +1237,46 @@ is updated, and FPC/LCL notes no longer claim a blanket lack of source obligatio
 The public-release clearance gate stays closed. Complete the remaining independent
 W13 output/native evidence and drafts, then hand off the tested candidate and
 these blockers. Owner W12 deferral and excluded release stages remain unchanged.
+
+
+### Owner deferral and future name (2026-11-09)
+
+The owner selected **NavCeleste** as the future product name in #112 and PR #111.
+W12 remains deferred until after the current build/handoff: T12.1–T12.5, T12.7
+and T12.8, including icons, About text, versioning, repository/identifier renames
+and reviewed updates to T12.6 contributor notices. Current product names,
+catoastro identifiers and historical hashed provenance remain intact. T12.6
+modification notices were completed within W13. O9 (whether to rename the
+packaging repository) remains owner-only. No rename is performed in this run.
+
+### Existing upstream profile startup (#114, in progress)
+
+A clean-image VM clone ran the retained c2 upstream candidate to create a genuine
+nonempty database, then ran c71 without an INI. Default and verbose launches
+survived 20 seconds; the reported owner exit has not been reproduced. No host
+profile was accessed. Source PR pu-shd/catoastro#39 adds startup-phase/exit
+tracing; native FPC vectors pass for normal completion and early Halt(17).
+Packaging now stamps the provisional revision from the locked source identity
+and requires `launch.with_existing_upstream_profile` using a byte-pinned retained
+baseline in a clean VM. The new probe passes on c71. Local checks: 435 tests,
+no skips. Final merged-source VM build and owner symptom resolution are pending;
+#114 remains open. No speculative cause or successful fix is claimed.
+
+
+### W13 licence review limitation (T13.4)
+
+#49 is explicitly blocked. PR #113 preserves the actual BGRABitmap 11.6.6 grant
+and the independent module exception, plus libavif credit. Source #37/#38 reduce
+ScanCode exceptions from 140 to 62 without adding exceptions or rehashing baseline
+findings. Remaining REUSE/data inventories are 561/186. ESA's primary catalogue
+page states CC BY-NC 3.0 IGO for Hipparcos/Tycho; the XHIP recipe incorporates
+I/239 hip_main. An unrestricted redistribution grant for this input has not
+been established. The retrieval and recipe hashes are preserved in
+`docs/provenance/catalog-license-review.{md,json}`. Further CDS requests timed
+out. The app/base review item and publish gate remain open; independent build,
+packaging and startup work continues. No third party was contacted.
+
+Owner-review release notes and an **unsent** upstream message are now drafted
+in `docs/plans/catoastro-release-notes.md` and `catoastro-upstream-message.md`.
+They identify NavCeleste as the future name and retain current identifiers.
+Icons and About implementation remain in the explicitly deferred W12 work.

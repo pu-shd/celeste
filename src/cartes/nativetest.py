@@ -55,6 +55,7 @@ FORBIDDEN_NAMES = {
 
 REQUIRED_REPORT_CHECKS = {
     "candidate": (
+        "launch.with_existing_upstream_profile",
         "launch.skychart",
         "launch.varobs",
         "no_crash_report",

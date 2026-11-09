@@ -1306,6 +1306,54 @@ def candidate_test(
     return _report("candidate", subject_sha256, macos, hardware, True, checks)
 
 
+def existing_profile_test(
+    host: VMHost, clean: Golden, version: str, candidate: Path, baseline: Path
+) -> Check:
+    """Create an upstream profile in a clean guest, then exercise the candidate on it."""
+    name = "launch.with_existing_upstream_profile"
+    runner = host.runner
+    profile = GUEST_HOME / "Library/Application Support/skychart"
+    with tempfile.TemporaryDirectory() as tmp:
+        archives = {}
+        for label, tree in (("upstream", baseline), ("candidate", candidate)):
+            archive = Path(tmp) / f"{label}.tar"
+            _tar_tree(tree, archive, DIST_DIR_NAME)
+            archives[label] = archive
+        with build_clone(host, clean, version, graphics=True) as (guest, argv):
+            _require_boundary(runner, guest, argv)
+            for label, archive in archives.items():
+                destination = GUEST_TEST / label
+                remote = destination / "candidate.tar"
+                runner.run(guest.command(["/bin/mkdir", "-p", str(destination)]))
+                guest.put(runner, archive, remote)
+                if sha256(runner, guest, remote) != sha256_file(archive):
+                    raise IntegrityError("profile-test input changed in transfer")
+                runner.run(
+                    guest.command(["/usr/bin/tar", "-xf", str(remote), "-C", str(destination)])
+                )
+            try:
+                old_app = GUEST_TEST / "upstream" / DIST_DIR_NAME / "skychart.app"
+                launched, _ = _launch(runner, guest, old_app, "skychart")
+                if launched.result != "pass":
+                    return Check(name, "fail", "upstream baseline: " + launched.detail)
+                runner.run(
+                    guest.command(["/usr/bin/pkill", "-KILL", "-x", "skychart"]), check=False
+                )
+                database = profile / "database/cdc.db"
+                exists = runner.run(guest.command(["/bin/test", "-s", str(database)]), check=False)
+                if exists.returncode != 0:
+                    return Check(name, "fail", "upstream did not create a nonempty database")
+                # Match the reported upgrade case: a real upstream database, without an INI.
+                runner.run(guest.command(["/bin/rm", "-f", str(profile / "skychart.ini")]))
+                app = GUEST_TEST / "candidate" / DIST_DIR_NAME / "skychart.app"
+                launched, _ = _launch(runner, guest, app, "skychart")
+                return Check(name, launched.result, "upstream database, no INI; " + launched.detail)
+            finally:
+                runner.run(
+                    guest.command(["/usr/bin/pkill", "-KILL", "-x", "skychart"]), check=False
+                )
+
+
 QUARANTINE = "com.apple.quarantine"
 GUEST_DOWNLOADS = GUEST_HOME / "Downloads"
 GUEST_MOUNT = GUEST_HOME / "dmg"

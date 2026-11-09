@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "version": "4.3-5054-c2",
+  "entries_sha256": "f8cfa0fc1592c0dc83993f742819f379994f8a39104cd833b34610738ce44f73",
+  "purpose": "Genuine upstream4.3-5054 profile creator for issue114; retained local baseline, never a committed database/profile."
+}

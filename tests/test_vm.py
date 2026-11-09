@@ -153,6 +153,8 @@ class World:
             from tests.native_fixtures import render_output
 
             return render_output(cmd)
+        if cmd[0] == "/bin/cat" and cmd[-1].endswith("/skychart/revision.inc"):
+            return 0, "const RevisionStr = '';\n", ""
         if cmd == ["/usr/bin/true"]:
             if self.ssh_failures:
                 self.ssh_failures -= 1
@@ -1065,7 +1067,8 @@ def test_vm_candidate_test_produces_complete_report(tmp_path: Path, repo_root: P
     assert (report["macos"], report["hardware_arch"]) == ("27.2", "arm64")
     results = {c["name"]: c["result"] for c in report["checks"]}
     for name in nativetest.REQUIRED_REPORT_CHECKS["candidate"]:
-        assert results[name] == "pass", name
+        if name != "launch.with_existing_upstream_profile":
+            assert results[name] == "pass", name
     launch = next(c for c in report["checks"] if c["name"] == "launch.skychart")
     assert "libcalceph.dylib" in launch["detail"] and "libSystem" not in launch["detail"]
     assert len([q for q in asked if "notes" not in q]) == len(nativetest.MANUAL_PROMPTS)
@@ -1116,14 +1119,19 @@ def test_vm_candidate_test_requires_guest_boundary(tmp_path: Path) -> None:
         _vm_candidate_test(tmp_path, overrides={"kern.hv_vmm_present": (0, "0\n", "")})
 
 
+@pytest.mark.parametrize("crash", [False, True])
 def test_test_stage_runs_vm_candidate_test(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, repo_root: Path, crash: bool
 ) -> None:
     from cartes import inventory, nativetest, stages
     from cartes.boundary import Check
     from cartes.state import StateStore
 
-    w = World(tmp_path, vms={"cartes-golden-0123456789abcdef": {}})
+    w = World(
+        tmp_path,
+        vms={"cartes-golden-0123456789abcdef": {}},
+        overrides={"DiagnosticReports": (0, "/x/skychart-2026-11-08.ips\n", "")} if crash else {},
+    )
     host, *_ = _host(w, tmp_path)
     monkeypatch.setattr(vm, "make_host", lambda *a, **k: host)
     monkeypatch.setattr(vm, "ensure_golden", lambda *a, **k: _golden())
@@ -1148,6 +1156,12 @@ def test_test_stage_runs_vm_candidate_test(
     with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
         st.complete("prepared", {"build_input": prepared}, {"provisional": True})
         st.complete("built", {"manifest": manifest}, {"candidate_dir": str(cand)})
+    monkeypatch.setattr(stages, "upstream_profile_baseline", lambda _: cand)
+    monkeypatch.setattr(vm, "find_golden", lambda *a: _golden())
+    if crash:
+        with pytest.raises(IntegrityError, match="no_crash_report"):
+            stages.test_stage(ctx, None, ask=None)
+        return
     partial = stages.test_stage(ctx, None, ask=None)
     assert partial["automated_only"] is True
     with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:

@@ -240,3 +240,19 @@ remediation tasks land. Missing, empty or unparsed maps fail; dynamically loaded
 `libgetdss.dylib` and `libplan404.dylib` are also checked in the app inventory.
 This evidence command does not change any existing release gate. Every forbidden
 finding must be resolved before release approval.
+
+
+### Existing upstream profile regression
+
+The candidate native test also creates a profile with the retained upstream
+`4.3-5054-c2` candidate inside a clone of the clean test image. It requires a nonempty
+`database/cdc.db`, removes the guest's generated INI to match issue #114, and requires
+both baseline and current application launches to survive 20 seconds. No host profile
+is read, and no profile or database fixture is committed.
+
+Keep the c2 candidate and its `candidate-manifest.json` under the configured signing
+workspace. `config/upstream-profile-baseline.json` pins the complete manifest entries;
+the test rechecks every installed baseline byte and mode before transfer. Missing or
+changed baseline inputs fail the test. The clean image must already be provisioned.
+Archived source builds stamp `revision.inc` from the provisional version and locked
+fork commit, preserving its legal notices.

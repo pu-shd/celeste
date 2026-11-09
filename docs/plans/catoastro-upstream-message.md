@@ -1,48 +1,50 @@
 # Draft message to Patrick Chevalley
 
-Owner review draft. Not sent. No external issue, pull request or email has been created.
-Working name clearance remains pending. Edit the greeting/signature before sending.
-
----
+**Owner review draft. Not sent. No third party has been contacted.**
 
 Hello Patrick,
 
-I am preparing a macOS fork of SkyChart under the working name catoastro. I will
-retain your authorship and the applicable contributor credits, provide the
-corresponding source to recipients, and direct support requests to the fork.
-This work is currently private and provisional.
+I am preparing a private Apple Silicon build of a fork of SkyChart / Cartes du
+Ciel. The owner selected NavCeleste as the future name, pending name clearance; the current
+provisional application still uses its existing product names while branding
+is deferred. Your history, authorship and original notices are retained.
 
-Could you confirm whether the program-wide "version 2 or any later version"
-grant in `system_integration/MacOSX/readme.txt` also applies to these notices,
-which stop after "either version 2"?
+The changes include source-built native dependencies in an isolated macOS VM,
+AppKit HTML and FCL XML replacements, replacement sorting and numeric controls,
+a SQLite-only configuration, GPL-compatible WCS polynomial sources, and
+independently generated DE441 and Gaia visualization data. Optional material
+with unestablished redistribution scope has been removed or replaced. Lazarus,
+FPC, Synapse, Pascal Script and other retained components keep their credits
+and applicable license obligations.
 
-- `skychart/component/indiclient/indiapi.pas`
-- `skychart/component/indiclient/indibaseclient.pas`
-- `skychart/component/indiclient/indibasedevice.pas`
-- `skychart/component/indiclient/indiblobclient.pas`
-- `skychart/component/indiclient/indicom.pas`
-- `skychart/fu_config_system.pas`
-- `skychart/pu_config_system.pas`
+We have recorded component origins, original behavioral vectors, replacement
+provenance, license interpretations and corresponding-source inputs. The
+program-wide GPL2-or-later grant on your software-license page is distinguished
+from third-party component and data terms. We are preparing the combined work
+for GPL3-or-later distribution while preserving original per-file grants.
+Remaining rights questions are documented separately; a successful provisional
+build is not being represented as permission to redistribute every input.
 
-I am proceeding provisionally with that interpretation and preserving the original
-notice bodies. The INDI GUI unit separately states GPL version 3 or later, which
-I will preserve. I am not assuming that a project-wide notice changes the terms
-of unrelated third-party material.
+Before any public announcement, I would like you to have a chance to review the
+technical changes and attribution. We would like to offer the original fixes
+for BGRABitmap gradient direction qualification (`4d606118`) and bundled library
+loading from Appdir (`2774e567`), plus other fixes you find useful.
 
-The fork is replacing components whose redistribution grants could not be
-established, retaining online DSS access, and fitting an independent planetary
-fallback from JPL data. It keeps Pascal Script with the required RemObjects
-credit. I would be happy to share a focused account of changes if useful once
-the implementation and testing are complete.
+For historical provenance, can you clarify the original terms for plan404 and
+getdss, the IPro sources, the truncated “or later” notices, and the sources of
+the original Milky Way contours, planetary textures and constellation figures?
+We have replaced or removed affected material where necessary; these questions
+are specific to documenting the original sources and do not presume a grant for
+third-party work. The owner will decide whether to send this revised message.
 
-Thank you for your work on SkyChart.
+Thank you for making SkyChart available and preserving its long development
+history.
 
-pu-shd
+[Owner name / preferred contact, to be completed before sending]
 
----
+## Review notes
 
-Owner context: O4 already accepts the documented interpretation for this work;
-confirmation remains unreceived and is not a new permission blocker. O6 authorizes
-this draft only. Review the current provenance memo and final implementation
-status before sending. Nothing in this draft claims approval by upstream or a
-completed legal review.
+- No sending action is authorized by this file.
+- Replace the final build/source references from catoastro-handoff.md before use.
+- Keep licensing questions specific; do not imply that a project-wide grant
+  licenses third-party data or code.

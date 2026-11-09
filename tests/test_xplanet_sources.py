@@ -173,7 +173,7 @@ def test_application_install_uses_and_rechecks_all_source_built_renderer_bytes(
             (paths.prefix / "skychart.app").mkdir(parents=True, exist_ok=True)
         return 0, "", ""
 
-    runner = FakeRunner().on("sudo", fn=make)
+    runner = FakeRunner().on("sudo", fn=make).on("/bin/cat", out="const RevisionStr = '';\n")
     runner.on(
         "/usr/bin/shasum",
         "-a",
