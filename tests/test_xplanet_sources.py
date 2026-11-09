@@ -94,6 +94,17 @@ def test_planet_sources_build_and_render_only_in_the_isolated_executor(tmp_path:
     assert all("/autoconf-2.72/build-aux/" in a[-2] for a in copies)
     first_configure = next(i for i, a in enumerate(runner.calls) if "--with-x=no" in a)
     assert all(runner.calls.index(a) < first_configure for a in copies)
+    modes = [a for a in runner.calls if "/bin/chmod" in a]
+    assert len(modes) == 1
+    assert modes[0][-6:] == [
+        "0755",
+        "/b/src/native-sources/xplanet/xplanet-r224/install-sh",
+        "/b/src/native-sources/xplanet/xplanet-r224/missing",
+        "/b/src/native-sources/xplanet/xplanet-r224/depcomp",
+        "/b/src/native-sources/xplanet/xplanet-r224/config.guess",
+        "/b/src/native-sources/xplanet/xplanet-r224/config.sub",
+    ]
+    assert runner.calls.index(modes[0]) < first_configure
 
     assert len(runner.called("/usr/bin/lipo", "-archs")) == 3
     assert len(runner.called("/usr/bin/sips", "-s", "format", "bmp")) == 3

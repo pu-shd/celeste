@@ -662,3 +662,16 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
   only the release request's query and bounded network retries change. Local
   Docker230test suite passes. Failed bootstrap-marker/mypy attempts are retained.
   Main/feature integration and full CI acceptance remain pending.
+
+### T11.2 second configure failure and build-helper modes
+
+- c58 passed OpenSSL, JPEG and all36libpng tests, then failed Automake
+  dependency bootstrap. The deterministic SVN export preserves file bytes with
+  normalized0644modes; its MKDIR_P uses install-sh directly. A first-red test
+  requires the five build helpers to receive0755inside the guest before configure.
+  Source archive bytes, dependency tracking and all release gates remain intact.
+  Packaging397local checks pass/zero skips. Candidate c59 validates this change.
+- Fork PR25 and Earth-map PR27 full CI are green. CI-support PR26 merged, and
+  its main workflow42590536139 passed all jobs. Constellation retirement is
+  draft PR28; its remaining CI jobs are monitored. No task acceptance is claimed
+  for the still-failing native renderer build.

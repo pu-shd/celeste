@@ -142,6 +142,20 @@ def build_xplanet(
     auxiliary = tree / "native-sources/autoconf-aux/autoconf-2.72/build-aux"
     for name in ("config.guess", "config.sub"):
         runner.run(ex.command(["/bin/cp", str(auxiliary / name), str(planet / name)]))
+    # The reconstructed SVN export intentionally normalizes modes to 0644.
+    # Automake invokes install-sh directly when bootstrapping dependency files.
+    runner.run(
+        ex.command(
+            [
+                "/bin/chmod",
+                "0755",
+                *(
+                    str(planet / name)
+                    for name in ("install-sh", "missing", "depcomp", "config.guess", "config.sub")
+                ),
+            ]
+        )
+    )
     planet_env = {
         "CPPFLAGS": f"-I{jpeg} -I{png}",
         "LDFLAGS": f"-L{libdir} -Wl,-rpath,@executable_path -Wl,-map,{planet}/src/xplanet.map",
