@@ -1011,3 +1011,20 @@ Callisto scene. A boundary-checked VM reproduced it; all32 spherical textures
 pass the unchanged content gate from a fixed illuminated local-noon view.
 Packaging PR102 preserves the original three scenes and all37 required previews;
 404 local checks and exact-head CI42631957959 pass. Full c67 VM validation runs.
+
+### T10.3 accepted: all bundled planetary textures sourced and rendered
+
+Candidate4.3-5054-c67 PASS: full VM build and automated-native launch; all37
+mandatory previews pass exact hash/decode/dimension/content checks. All28 maps
+and11required outputs PASS, arm64 and zero forbidden hits/errors. Installed
+1125-file comparison exact, no missing/extra/changed files;1080 unrelated rights
+rows remain pending. All34 planetary JPGs have bounded provenance;33 are
+regenerated reproducibly, Jupiter remains byte-identical with its HST credit.
+Fork PR32 merged asfc2ca91cdc770882ef9a93dba3907310d4c94845, tree-identical to tested6068067d.
+Fork CI42614929439 all PASS;252 local checks/zero skips. Packaging404 local
+checks/zero skips and exact-head CI42631957959 PASS before main pin.
+VM log: /Users/bino/cartes-work/sign/4.3-5054-c67/arm64/logs/build.log.
+Native report: /Users/bino/cartes-work/sign/4.3-5054-c67/arm64/reports/native-candidate.json.
+Evidence: work/catoastro-execution/T10.3-c67-{linkmaps,installed-comparison}.json
+and T10.3-main-tree-proof.json. Source-main and final packaging CI are monitored.
+No manual candidate tests, signing, notarization or publication performed.
