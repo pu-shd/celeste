@@ -221,6 +221,17 @@ def test_publish_refuses_while_license_review_is_open(repo_copy: Path, tmp_path:
     for item in doc["license_review"]:
         if item["status"] == "open":
             item["status"] = "approved"
+    doc["vendored_binaries"].append(
+        {
+            "source": "skychart",
+            "path": "test-only.tgz",
+            "sha256": "a" * 64,
+            "arch": "arm64",
+            "contents": "inert test-only fixture",
+            "license": "GPL-2.0-or-later",
+            "corresponding_source": "UNRESOLVED: synthetic test source",
+        }
+    )
     lock.write_text(json.dumps(doc))
     with pytest.raises(StateError, match="UNRESOLVED"):
         stages.publish_stage(ctx, dry_run=True)

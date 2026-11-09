@@ -59,14 +59,14 @@ stages remain unrun.
 | [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | Done | Source PR #19, full CI42551970145 and main CI42555948490 pass; c46 VM/native automation passes 13 real About checks. Required literal credit and official product URL are visible; original Pascal Script license retained. |
 | [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
 | [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Done | Fork PR #24/main10ce03c4, packaging PR #91; c56 VM/native+24maps pass. All1,226 datasets match installed-tree manifest;1,223 rights remain explicitly pending for W10.2–.7. No pending addition/rehash; strict release mode fails. |
-| [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | In progress | Fork draft PR27: NASA BMNG Earth replacement,239local checks and full CI green; combined VM/native acceptance pending. |
+| [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | In progress | Primary USGS/PDS/NASA texture research; no undocumented texture approved. Final replacement and VM evidence pending. |
+| [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | In progress | Fork draft PR31: complete recorded Gaia DR3 density table; new dots/contours,236local checks; full CI/native catalog reader and VM acceptance pending. |
+| [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | In progress | Fork draft PR28: undocumented styles retired, IAU/project hashes retained; full CI green, VM acceptance pending. |
+| [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | In progress | Fork draft PR29:95installed samples and one unused plan retired;233local checks/full CI green, VM acceptance pending. |
+| [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | In progress | Fork draft PR30: Breeze/OpenNGC/MPC/eclipse attribution groups,235local checks/full CI green;347data pending and751REUSE exceptions on branch. Other groups and VM acceptance pending. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
-| [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Inputs recorded | Immutable SVN r224 build inputs recorded; JPEG9f and libpng1.6.59 downloaded and hashed. Implementation and VM rendering remain. |
+| [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
 | [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -604,6 +604,91 @@ Packaging progress CI42550224627 correctly rejected a stale live-main pin after 
   release_approved=false. Packaging371local checks/zero skips. No owner manual
   tests or release stages ran. Remaining W10 tasks are still pending.
 
+### T11.2 implementation under native validation
+
+- Fork draft [PR#25](https://github.com/pu-shd/catoastro/pull/25), source
+  `109a0e2a` on ws/T11.2-source-xplanet. Old arm64 prebuilt bundle is gone;
+  guarded installer requires three source-built native files. Existing dataset
+  COPYING/rgb bytes and pending hashes are preserved; obsolete bundle README and
+  bundled zlib path are removed. Current coverage1225files/1222pending rights.
+- Official immutable SVN-r224 build/auxiliary inputs:233files with individual
+  sizes/hashes. Reconstructed byte-preserving source tar is2242560bytes,
+  SHA25661ed184b9392a56e4c66d8ab7e852d49368d0aab4bf98c815be954ce411f4701.
+  This is explicitly a deterministic export, not a claimed upstream release.
+  JPEG9f and libpng1.6.59 are pinned to original HTTPS release tarballs; PNG's
+  hash was independently checked against its official release page. All three
+  sources are retained for corresponding-source packaging. No fetched code runs
+  in the operator account.
+- Native recipe builds/self-tests image libraries, directly links @rpath dylibs,
+  builds headless xplanet, checks arm64/minos11/dependencies (system zlib only),
+  rechecks installed hashes, and requires separate renderer/JPEG/PNG maps.
+  Complete required map set increases from8to11; strict parser unchanged.
+- Mandatory automated renderer probes produce Earth PNG/JPEG and Moon PNG;
+  each must decode to128x128 and more than16colours. Guest reports and exported
+  previews are independently checked after transfer and retained outside the app.
+  Missing/changed/duplicate evidence fails. These are build tests; owner manual
+  candidate tests remain unrun.
+- Reprovisioned via vm.sh: `cartes-golden-871eb2ec224989d3`; log
+  `/Users/bino/cartes-vm/logs/cartes-provision-871eb2ec224989d3.log`.
+  Old goldens retained. New full native recipe remains provisional until its
+  VM build and render/map/native gates pass.
+- First-red vectors cover snapshot determinism/paths/hashes/empty inventories,
+  metadata, output pixels, source copying, installed-byte mismatch, all required
+  maps and VM evidence export. Packaging397local tests/zero skips; fork225local
+  tests/zero skips and REUSE2174existing exceptions. License notice generation
+  now lists pinned source dependencies as well as any remaining prebuilt inputs;
+  synthetic unknown-source and invalid-architecture blocking vectors remain.
+- First fork CI42579544099 failed all three container jobs during shellcheck-py
+  support-download HTTP504, before code checks. Failed jobs are retrying; no gate
+  skip or dependency pin change. Native VM candidate and final CI acceptance pending.
+
+### T11.2 first native build: configure compatibility failure
+
+- c57 fetched/reconstructed every pinned input and built/self-tested OpenSSL,
+  JPEG9f and libpng1.6.59 in the new golden. It stopped in xplanet configure:
+  r224's config.guess/config.sub date from2003 and failed to identify Apple Silicon,
+  producing `-apple-darwin27.2.0`. No native/render/map acceptance is claimed.
+  Log `/Users/bino/cartes-work/sign/4.3-5054-c57/arm64/logs/build.log` retained.
+- A separate first-red packaging regression requires both modern GNU helpers to
+  be copied before xplanet configure. They come unchanged from official GNU
+  Autoconf2.72 tarball1389680bytes, SHA256
+  ba885c1319578d6c94d46e9b0dceb4014caafe2490e437a0dbca3f270a223f5a.
+  Original r224 export remains unchanged in corresponding source; the GNU input
+  is separately retained, including GPL3-or-later/configure exception notices.
+  No alternate architecture, metadata relaxation or gate reduction is introduced.
+- Fork CI's repeated HTTP504 support-download failures are handled separately in
+  [PR#26](https://github.com/pu-shd/catoastro/pull/26). The same original
+  shellcheck-py requirement/source hashes and native release hash remain mandatory;
+  only the release request's query and bounded network retries change. Local
+  Docker230test suite passes. Failed bootstrap-marker/mypy attempts are retained.
+  Main/feature integration and full CI acceptance remain pending.
+
+### T11.2 second configure failure and build-helper modes
+
+- c58 passed OpenSSL, JPEG and all36libpng tests, then failed Automake
+  dependency bootstrap. The deterministic SVN export preserves file bytes with
+  normalized0644modes; its MKDIR_P uses install-sh directly. A first-red test
+  requires the five build helpers to receive0755inside the guest before configure.
+  Source archive bytes, dependency tracking and all release gates remain intact.
+  Packaging397local checks pass/zero skips. Candidate c59 validates this change.
+- Fork PR25 and Earth-map PR27 full CI are green. CI-support PR26 merged, and
+  its main workflow42590536139 passed all jobs. Constellation retirement is
+  draft PR28; its remaining CI jobs are monitored. No task acceptance is claimed
+  for the still-failing native renderer build.
+
+### T11.2 c59 builds every dependency; render probe correction
+
+- c59 built/self-tested OpenSSL, JPEG, PNG and xplanet. All five native
+  component metadata checks passed: arm64, macOS11minimum, relocatable IDs,
+  approved system/native dependencies; PNG uses system zlib. Its render probe
+  incorrectly supplied unsupported -map. The missing-image gate failed closed.
+- First-red regression now requires per-body configuration files containing
+  map=<explicit texture>, passed through supported -config. No renderer gate
+  is removed or relaxed. Candidate c60 will rerun the complete VM path.
+- Separate source-archive proof for c59 passes all five exact pinned original
+  archives, including233byte-preserving SVN files. Native acceptance remains
+  pending until exported render evidence, global maps and automated tests pass.
+
 ### W10/W11 active work and evidence (2026-11-09)
 
 Latest fully accepted VM candidate remains **4.3-5054-c56**. No manual testing,
@@ -653,3 +738,50 @@ boundary check remains required and allowed; there is no host Keychain blocker.
 
 These are work-in-progress records, not task closures. Native build logs are
 retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/build.log.
+
+### T11.2 c60 native pass; complete-map gate rejects a GNU input
+
+- c60 VM build and automated candidate tests pass. Exported128x128Earth
+  PNG/JPEG have5530/6684colours; Moon PNG has190colours. Earth and Moon
+  previews visually inspected. All five installed native components match
+  their compiled SHA256 values. Manual tests remain unrun.
+- Complete map check correctly failed on JPEG's original32byte libjpeg.map:
+  it is a GNU version-script input, not a linker output. All other27maps passed.
+  A first-red regression now requires preserving its exact pinned bytes under
+  libjpeg.exports and changing both makefile references in the guest. No map
+  filtering, parser relaxation or deletion of evidence is used.
+- Packaging399local tests pass/zero skips. Original dependency tarballs remain
+  intact in source snapshots. Candidate c61 reruns the full build/native/map path.
+- Integration progress PR94 merged after both CI jobs passed. Root PR93 is
+  synchronized with that integration branch; no-conflict merge restores CI on
+  the next push. Fork PR25 recipe documentation is updated before c61 pinning.
+
+### T11.2 accepted: c61 complete native dependency build
+
+- Fork PR25 merged at `76f8d24cdec6d36557f20ca07b415b28a516d087`; complete tree is identical to tested
+  `64b6ab125424ff83118fdf931527063d914e6130` (proof tree `e32aea8ee84a4052f9b532c76c486bcc8bd9aea3`).
+- VM candidate **4.3-5054-c61** builds every shipped native dependency from
+  pinned source. Build log: /Users/bino/cartes-work/sign/4.3-5054-c61/arm64/logs/build.log.
+  Automated native report: /Users/bino/cartes-work/sign/4.3-5054-c61/arm64/reports/native-candidate.json.
+  Launch and crash checks pass; manual tests remain unrun.
+- Complete structural map check: **27 maps PASS**, all **11 required** output
+  maps exactly once, arm64 throughout, no forbidden components/files, no errors.
+  Strict parser and complete collection unchanged. JPEG's original GNU export
+  input is byte-preserved as .exports with checked makefile references in the
+  guest; upstream tarballs are unchanged.
+- Earth PNG/JPEG and Moon PNG renders pass transferred decode/hash checks.
+  Native metadata checks prove arm64/minos11/@rpath IDs/approved dependencies;
+  PNG uses system zlib. Installed native hashes equal their compiled inputs.
+  Earth/Moon exported previews inspected; owner candidate manual tests not run.
+- Corresponding-source evidence archive rechecked exact OpenSSL3.5.9, JPEG9f,
+  libpng1.6.59, GNU auxiliary2.72 tarballs and the233file Xplanet r224 export.
+  No prebuilt native archive or UNRESOLVED lock marker remains.
+- Source CI42596497584 all four jobs pass;235local source checks/zero skips.
+  Packaging399local checks/zero skips. Root CI42596543842 passed after retrying
+  a network-unreachable download failure, with original URLs/hashes unchanged.
+  Golden871eb2ec224989d3/toolchain now verified. Main pin/final CI and packaging
+  PR93 merge complete the task; source-main workflow is monitored separately.
+- W10 data rights and T13 installed full notices remain open. This accepts the
+  source build/render boundary, not a legal-release or manual-testing approval.
+
+- T11.2 downloaded ScanCode evidence:1043files/158findings/6recorded interpretations/152existing exceptions/zero errors; release_approved=false while remaining licensing work is open.

@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
       "ref": "refs/heads/main",
-      "commit": "931f298215e881d672c10421b779219538bfb90f",
+      "commit": "76f8d24cdec6d36557f20ca07b415b28a516d087",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -70,20 +70,45 @@
       "sha256": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
       "license": "NOASSERTION",
       "extract_to": "skychart/BaseData/data-spicesun"
+    },
+    {
+      "name": "xplanet",
+      "url": "https://svn.code.sf.net/p/xplanet/code/!svn/bc/224/trunk/",
+      "version": "svn-r224",
+      "sha256": "61ed184b9392a56e4c66d8ab7e852d49368d0aab4bf98c815be954ce411f4701",
+      "license": "GPL-2.0-or-later",
+      "extract_to": "skychart/native-sources/xplanet",
+      "format": "svn-snapshot",
+      "recipe": "skychart/data/native/xplanet-svn-r224.json",
+      "recipe_sha256": "51c985894839000b348ea8357016762c62805fe82dd06a3e092d7fe2e788399f"
+    },
+    {
+      "name": "jpeg",
+      "url": "https://www.ijg.org/files/jpegsrc.v9f.tar.gz",
+      "version": "9f",
+      "sha256": "04705c110cb2469caa79fb71fba3d7bf834914706e9641a4589485c1f832565b",
+      "license": "IJG",
+      "extract_to": "skychart/native-sources/jpeg"
+    },
+    {
+      "name": "libpng",
+      "url": "https://downloads.sourceforge.net/project/libpng/libpng16/1.6.59/libpng-1.6.59.tar.gz",
+      "version": "1.6.59",
+      "sha256": "86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad",
+      "license": "libpng-2.0",
+      "extract_to": "skychart/native-sources/libpng"
+    },
+    {
+      "name": "autoconf-aux",
+      "url": "https://ftp.gnu.org/gnu/autoconf/autoconf-2.72.tar.xz",
+      "version": "2.72",
+      "sha256": "ba885c1319578d6c94d46e9b0dceb4014caafe2490e437a0dbca3f270a223f5a",
+      "license": "GPL-3.0-or-later WITH Autoconf-exception-3.0",
+      "extract_to": "skychart/native-sources/autoconf-aux"
     }
   ],
   "patches": [],
-  "vendored_binaries": [
-    {
-      "source": "skychart",
-      "path": "system_integration/MacOSX/data/xplanet-mac-arm64.tgz",
-      "sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6",
-      "arch": "arm64",
-      "contents": "xplanet svn-r224, libjpeg 9f, libpng 1.6.45, zlib 1.3.1 (MacPorts), FreeMonoBold.ttf, rgb.txt, COPYING",
-      "license": "xplanet GPL-2.0-or-later; libjpeg IJG; libpng libpng-2.0; zlib Zlib; FreeMono GPL-3.0-with-font-exception",
-      "corresponding_source": "UNRESOLVED: xplanet SVN trunk r224 (https://svn.code.sf.net/p/xplanet/code/trunk) built per library/xplanet/README-xplanet-mac.txt; not yet pinned. Binary requires macOS 15. Plan: build from pinned r224 in the build VM (docs/licenses.md)."
-    }
-  ],
+  "vendored_binaries": [],
   "excluded_install_targets": [
     {
       "target": "install_nonfree",
@@ -107,9 +132,9 @@
       "notes": "T11.1 accepted: pinned Apache-2.0 OpenSSL3.5.9 source, built and self-tested in the Apple Silicon VM, macOS11 target, @rpath IDs; original tarball in corresponding source. Installed Apache notices remain T13 work; no release-wide license approval yet."
     },
     {
-      "component": "Vendored xplanet and image libraries",
+      "component": "Source-built xplanet and image libraries",
       "status": "open",
-      "notes": "xplanet svn-r224 (GPL-2.0-or-later): pin r224 source or rebuild; requires macOS 15 as shipped. libjpeg 9f (IJG credit), libpng 1.6.45, zlib 1.3.1, FreeFont (GPL-3.0+ with font exception)."
+      "notes": "T11.2: immutable SVN-r224 build inputs, JPEG9f and libpng1.6.59 source pins; system macOS zlib. Native VM/minos11/render/map/source-archive acceptance pending. Installed notices and the unchanged application FreeMono font source/license remain T13 work; release-wide rights approval remains open."
     },
     {
       "component": "Free Pascal RTL and Lazarus LCL (statically linked)",

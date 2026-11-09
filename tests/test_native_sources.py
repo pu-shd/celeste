@@ -172,6 +172,9 @@ def test_application_build_receives_the_source_built_library_directory(
         return Path("/source-built/lib")
 
     monkeypatch.setattr(native, "build_openssl", library)
+    from cartes import xplanet
+
+    monkeypatch.setattr(xplanet, "build_xplanet", lambda *args: Path("/source-built/renderer"))
 
     def make(argv: list[str]) -> tuple[int, str, str]:
         if "install" in argv:
@@ -210,6 +213,9 @@ def test_install_cannot_fall_back_to_different_prebuilt_openssl(
 
     paths = build.build_paths(tmp_path / "build", "4.3-5054-c1", "arm64")
     monkeypatch.setattr(native, "build_openssl", lambda *args: Path("/source-built/lib"))
+    from cartes import xplanet
+
+    monkeypatch.setattr(xplanet, "build_xplanet", lambda *args: Path("/source-built/renderer"))
 
     def make(argv: list[str]) -> tuple[int, str, str]:
         if "install" in argv:
@@ -257,6 +263,9 @@ def test_native_library_maps_are_required_not_just_pascal_maps() -> None:
         "libcalceph.dylib.map",
         "libcrypto.3.dylib.map",
         "libssl.3.dylib.map",
+        "libjpeg.9.dylib.map",
+        "libpng16.16.dylib.map",
+        "xplanet.map",
     ],
 )
 def test_any_missing_native_library_map_fails_closed(tmp_path: Path, missing: str) -> None:
