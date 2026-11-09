@@ -226,3 +226,47 @@ def test_importer_preserves_empty_declared_directories(tmp_path: Path) -> None:
     install(tmp_path, target, manifest, sources)
     assert (target / "data/script").is_dir()
     assert (target / "cat").is_dir()
+
+
+def test_prepared_native_data_uses_the_individually_pinned_svn_member(tmp_path: Path) -> None:
+    import json
+
+    from tools.compliance.data_provenance import source_identity
+
+    manifest, _pending, _expected = fixture(tmp_path)
+    row = manifest["files"][0]
+    recipe = tmp_path / "data/native/xplanet.json"
+    recipe.parent.mkdir(parents=True)
+    recipe.write_text(
+        json.dumps(
+            {"files": [{"path": "xplanet/rgb.txt", "sha256": row["sha256"], "size": row["size"]}]}
+        )
+    )
+    row.update(
+        source_path="native-sources/xplanet/xplanet-r224/xplanet/rgb.txt",
+        generation_recipe="data/native/xplanet.json",
+        generation_recipe_sha256=hashlib.sha256(recipe.read_bytes()).hexdigest(),
+        generation_member="xplanet/rgb.txt",
+    )
+    assert source_identity(tmp_path, row) == (row["sha256"], row["size"])
+    row["generation_member"] = "unlisted"
+    with pytest.raises(ValueError):
+        source_identity(tmp_path, row)
+
+
+def test_generation_recipe_is_limited_to_reviewed_data_metadata(tmp_path: Path) -> None:
+    import json
+
+    from tools.compliance.data_provenance import source_identity
+
+    manifest, _pending, _expected = fixture(tmp_path)
+    row = manifest["files"][0]
+    (tmp_path / row["source_path"]).unlink()
+    recipe = tmp_path / "private.json"
+    recipe.write_text(json.dumps({"sha256": row["sha256"]}))
+    row.update(
+        generation_recipe="private.json",
+        generation_recipe_sha256=hashlib.sha256(recipe.read_bytes()).hexdigest(),
+    )
+    with pytest.raises(ValueError, match="recipe path"):
+        source_identity(tmp_path, row)

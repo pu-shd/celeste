@@ -165,11 +165,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "ed46ca9aaf5e06f67de72430a31981a9be8898767ec51de03297d59cc42571d5"
     },
-    "system_integration/MacOSX/data/xplanet-mac-arm64.tgz": {
-      "issue": "https://github.com/pu-shd/cartes/issues/38",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "9005e89fa31bb194727227077fcbeb6cfd524748ea58d8a9669c2a2d6d576ed6"
-    },
     "system_integration/MacOSX/data/xplanet-mac.tgz": {
       "issue": "https://github.com/pu-shd/cartes/issues/38",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
