@@ -22,3 +22,13 @@ this notice asserts no ownership of third-party work.
 Changes: remove MySQL registration/backend references; retain the application's
 SQLite backend. Modified source files carry dated change notices. No original
 author endorsement is implied.
+
+SynEdit license election
+
+catoastro uses the GPL-2.0-or-later alternative for the SynEdit units supplied
+by Lazarus commit 62c14a4d18c81f222127d42ce9b89b922c63fcbf. For this combined
+application, that alternative is exercised under GPL version 3 or any later version.
+The original dual-license notices and all copyright and contributor notices
+remain intact; this election does not remove recipients' original alternatives.
+The election applies where a unit offers the MPL-1.1 / GPL-2.0-or-later choice.
+Separately licensed units keep their own grants. See docs/provenance/synedit.md.
