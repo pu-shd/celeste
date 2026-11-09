@@ -5,8 +5,8 @@
     {
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/catoastro.git",
-      "ref": "refs/heads/main",
-      "commit": "9af8401e59fbd2ec89fb2d78849221e23aa1de14",
+      "ref": "refs/heads/ws/T7.1-sqlite-only",
+      "commit": "863882583023be640ed82762ce5e19d5ec5ee120",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
