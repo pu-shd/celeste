@@ -4,9 +4,9 @@
   "sources": [
     {
       "name": "skychart",
-      "url": "ssh://git@github.com/pu-shd/catoastro.git",
+      "url": "ssh://git@github.com/pu-shd/navceleste.git",
       "ref": "refs/heads/main",
-      "commit": "307eb96dd4224264472e0098bdce9d66f0500dfc",
+      "commit": "7d8a858eec01fabf37d10655c65d5311bbcba705",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -119,7 +119,7 @@
     {
       "component": "SkyChart application and libraries",
       "status": "open",
-      "notes": "Original IPro/XML/getdss/plan404/sort/edit/MySQL/SOFA/GRAPPAVar blockers are removed or replaced with tested gates. O4 remains bounded to its documented scope; Pascal Script credit retained. Source PR37/38 establish explicit library grants and correct BGRABitmap metadata; remaining ScanCode/REUSE findings still require review. No blanket application/source approval. See catoastro progress and source provenance."
+      "notes": "Original IPro/XML/getdss/plan404/sort/edit/MySQL/SOFA/GRAPPAVar blockers are removed or replaced with tested gates. O4 remains bounded to its documented scope; Pascal Script credit retained. Source PR37/38 establish explicit library grants and correct BGRABitmap metadata; remaining ScanCode/REUSE findings still require review. No blanket application/source approval. See NavCeleste progress and source provenance."
     },
     {
       "component": "Base data installed by install_data and install_doc",

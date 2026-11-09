@@ -241,7 +241,7 @@ def build_skychart(
         source_dir = paths.src / "native-sources" / "openssl" / f"openssl-{native_source.version}"
         libdir = build_openssl(runner, ex, source_dir, paths.root / "native" / "openssl", env, log)
         native_libdir = libdir
-        env["CATOASTRO_OPENSSL_LIBDIR"] = str(libdir)
+        env["NAVCELESTE_OPENSSL_LIBDIR"] = str(libdir)
     from cartes.xplanet import build_xplanet, source_inputs
 
     renderer_libdir: Path | None = None
@@ -255,7 +255,7 @@ def build_skychart(
             env,
             log,
         )
-        env["CATOASTRO_XPLANET_LIBDIR"] = str(renderer_libdir)
+        env["NAVCELESTE_XPLANET_LIBDIR"] = str(renderer_libdir)
     fpcbin = str(Path(tc.fpc_path).parent)
     steps: list[tuple[list[str], dict[str, str]]] = [
         (

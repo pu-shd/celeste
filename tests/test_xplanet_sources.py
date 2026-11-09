@@ -206,7 +206,7 @@ def test_application_install_uses_and_rechecks_all_source_built_renderer_bytes(
         assert calls == [paths.src]
         commands = [" ".join(a) for a in runner.calls if "/usr/bin/make" in a]
         assert commands and all(
-            "CATOASTRO_XPLANET_LIBDIR=/source-built/renderer" in a for a in commands
+            "NAVCELESTE_XPLANET_LIBDIR=/source-built/renderer" in a for a in commands
         )
         assert (
             len([a for a in runner.calls if "/usr/bin/shasum" in a and "/data/planet/" in a[-1]])

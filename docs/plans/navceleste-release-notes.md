@@ -1,7 +1,7 @@
 # Provisional build release notes — owner review draft
 
 This is a private working build for manual testing. The exact version, fork
-commit and automated evidence are recorded in catoastro-handoff.md. Signing,
+commit and automated evidence are recorded in navceleste-handoff-c74.md. Signing,
 notarization, final verification and publication have not been performed.
 The future product name is NavCeleste; branding, versioning and repository renames
 remain deferred until after this handoff. Existing catoastro identifiers are retained.

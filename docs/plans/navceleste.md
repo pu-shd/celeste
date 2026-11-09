@@ -201,7 +201,7 @@ acceptance criteria; all tasks also inherit the general PR requirements.
 
 | Task | Description | Accept |
 | --- | --- | --- |
-| T0.1 **OWNER** | Create `pu-shd/catoastro`; decide bundle-ID prefix, website/support URL, contact address for source requests; run a trademark and name search for “catoastro” (a web search on 2026-11-08 found no existing app of that name, which is not a clearance) | Recorded in `docs/plans/catoastro-decisions.md` |
+| T0.1 **OWNER** | Create `pu-shd/catoastro`; decide bundle-ID prefix, website/support URL, contact address for source requests; run a trademark and name search for “catoastro” (a web search on 2026-11-08 found no existing app of that name, which is not a clearance) | Recorded in `docs/plans/navceleste-decisions.md` |
 | T0.2 | Import `pchev/skychart` history into the fork, tag `upstream/4.3-5054`, apply patches 0001–0002 as commits | Fork `main` builds in the VM identically to the packaging repo's last build (same file manifest) |
 | T0.3 | Packaging repo: pin the fork (url, ref, commit) instead of upstream; record `based_on: pchev/skychart@b2e4038f`; empty `patches/`; update tests | `verify-inputs`, CI, and a VM build pass |
 | T0.4 | Link-map gate: build with FPC `-Xm`, collect `.map` files from the VM, and add a structural check that fails on any unit listed in the appendix's forbidden table | Gate fails on the current code (lists IPro, xmlparser, mrecsort, enhedits, getdss, plan404 units) and passes once those tasks land |
@@ -316,20 +316,22 @@ Used by `cu_database.pas`, `cu_planet.pas`, `cu_fits.pas`; SQLite comes from the
 
 ### W12. Rebrand to NavCeleste
 
-Deferred by the owner (2026-11-09) until after a complete, working build and the current
-run's handoff; only T12.6 runs earlier, as part of W13. Do not start T12.1–T12.5, T12.7 or
-T12.8 before the owner lifts the deferral. Name clearance (O2) must be recorded first.
+The owner lifted W12 and cleared O2 on2026-11-09. The complete #92 upstream merge
+and4.3-5056-c2 VM/native gate passed before rebrand edits. Keep product identity
+in one branding unit and use translation overlays, preserving upstream PO bytes.
+T12.6 notices/CHANGES remain unchanged; the upstream-file footprint is allowlisted.
+Icon, release-note and DMG README outputs remain drafts for owner review.
 
 | Task | Description | Accept |
 | --- | --- | --- |
 | T12.1 | Product naming: `NavCeleste.app` (and the varobs companion), bundle IDs under the owner's prefix, executable names, DMG and asset names, Info.plist (`CFBundleName`, copyright “NavCeleste contributors; based on SkyChart © Patrick Chevalley and contributors”) | No product naming of SkyChart/Cartes du Ciel outside attribution |
 | T12.2 | New icons that fill the squircle for macOS 26 (Tahoe) and later; catgen and varobs icons | Icons reviewed by the owner |
-| T12.3 | UI strings and translations (37 Pascal units and the `.po` files mention the old names): change product naming, keep author credits; About box lists upstream authors, NavCeleste contributors, and required credits | Translation files updated; About shows attribution |
+| T12.3 | UI strings and translations: use references to the canonical branding unit and a product-name translation overlay; preserve upstream `.po` bytes and author credits. About lists upstream authors, NavCeleste contributors and required credits | Translation files updated; About shows attribution |
 | T12.4 | Private data directory `~/Library/Application Support/NavCeleste`, with a one-time offer to import settings and user catalogs from `…/skychart` | Import tested on a VM with an existing SkyChart profile |
 | T12.5 | Network identity: user agent, help and update URLs point to NavCeleste; no requests attributed to SkyChart's servers except documented data sources | Grep plus a test of the user-agent string |
-| T12.6 | GPL §5 notices: a `CHANGES.md` and a modification notice in each modified file (“Modified by catoastro contributors, 2026”; landed during the current run under the working name, and changed to “NavCeleste contributors” in T12.8) | REUSE and a script check modified files carry notices |
+| T12.6 | GPL §5 notices: a `CHANGES.md` and a modification notice in each modified file (“Modified by catoastro contributors, 2026”; landed during the current run under the working name, and preserved unchanged during the rebrand by the latest owner instruction) | REUSE and a script check modified files carry notices |
 | T12.7 | Packaging repo: rename artifacts and release notes (“NavCeleste, a modified version of SkyChart; not endorsed by its authors”), DMG README, release record schema fields | Release notes and DMG README reviewed by the owner |
-| T12.8 | Repository and identifier rename: rename `pu-shd/catoastro` to `pu-shd/navceleste` (GitHub keeps a redirect; never reuse the old name); update the fork URL in `upstream.lock.json`, CI workflows and the deploy-key title; rename the secret to `NAVCELESTE_SOURCE_SSH_KEY` together with #56; rename the packaging branch `catoastro` to `navceleste`, the milestone to “NavCeleste 1.0”, the `catoastro` label, `docs/plans/catoastro-*.md` to `docs/plans/navceleste-*.md`, and code identifiers in `src/cartes` and tests; change the T12.6 notices and `CHANGES.md` to “NavCeleste contributors”, updating their pinned hashes in reviewed commits; leave hashed or signed historical evidence unchanged and add a note mapping catoastro to NavCeleste | `git grep -i catoastro` finds only historical evidence and the mapping note; both CIs, `verify-inputs`, a VM build and the native test pass; fetching via the old repo URL still resolves through the redirect |
+| T12.8 | Repository and identifier rename: rename `pu-shd/catoastro` to `pu-shd/navceleste` (GitHub keeps a redirect; never reuse the old name); update the fork URL in `upstream.lock.json`, CI workflows and the deploy-key title; rename the secret to `NAVCELESTE_SOURCE_SSH_KEY` together with #56; rename the packaging branch `catoastro` to `navceleste`, the milestone to “NavCeleste 1.0”, the `catoastro` label, `docs/plans/catoastro-*.md` to `docs/plans/navceleste-*.md`, and code identifiers in `src/cartes` and tests; preserve the T12.6 notices and `CHANGES.md` byte for byte as required by the latest owner instruction; leave hashed or signed historical evidence unchanged and add a note mapping catoastro to NavCeleste | `git grep -i catoastro` finds only historical evidence and the mapping note; both CIs, `verify-inputs`, a VM build and the native test pass; fetching via the old repo URL still resolves through the redirect |
 
 ### W13. Compliance outputs
 

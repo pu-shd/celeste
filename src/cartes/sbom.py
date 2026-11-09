@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import jsonschema
 
@@ -218,12 +219,16 @@ def generate(
             {"packages": packages, "files": files, "created": created}, sort_keys=True
         ).encode()
     ).hexdigest()
+    repository = urlsplit(next(s["url"] for s in lock["sources"] if s["name"] == "skychart"))
+    if not repository.hostname:
+        raise IntegrityError("missing source repository host")
+    namespace = "https://" + repository.hostname + repository.path.removesuffix(".git") + "/sbom/"
     return {
         "spdxVersion": "SPDX-2.3",
         "dataLicense": "CC0-1.0",
         "SPDXID": "SPDXRef-DOCUMENT",
         "name": "SkyChart " + kind + " " + version,
-        "documentNamespace": "https://github.com/pu-shd/catoastro/sbom/" + version + "/" + identity,
+        "documentNamespace": namespace + version + "/" + identity,
         "creationInfo": {"created": created, "creators": ["Tool: cartes-release-tooling"]},
         "packages": packages,
         "files": files,
