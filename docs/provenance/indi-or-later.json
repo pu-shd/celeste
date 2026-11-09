@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "owner_decision": "O4",
+  "upstream_confirmation_received": false,
+  "records": [
+    {
+      "path": "skychart/component/indiclient/indiapi.pas",
+      "sha256": "ce6dc1ccae8720f1b085470c406026a492153b3a24d08523cfe2c128900d5ce0",
+      "choice": "GPL-2.0-or-later",
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+    },
+    {
+      "path": "skychart/component/indiclient/indibaseclient.pas",
+      "sha256": "2ef8345ef31633ded844519b914ef9c2d932fc364ed6036470ea2652c9a1f829",
+      "choice": "GPL-2.0-or-later",
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+    },
+    {
+      "path": "skychart/component/indiclient/indibasedevice.pas",
+      "sha256": "7963e97314b55750df1aee0ed462f3c90735b97489c3aa11f3df23877be132e1",
+      "choice": "GPL-2.0-or-later",
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+    },
+    {
+      "path": "skychart/component/indiclient/indiblobclient.pas",
+      "sha256": "763eeaf7fd87768e9833ca55edde7993c251f80d41e1534cb230596545bdafbf",
+      "choice": "GPL-2.0-or-later",
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+    },
+    {
+      "path": "skychart/component/indiclient/indicom.pas",
+      "sha256": "374f974dcfdfab04d30850f188a5e8ad3abdfa63a6eb1a60c56fbe613b9ec268",
+      "choice": "GPL-2.0-or-later",
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+    },
+    {
+      "path": "skychart/fu_config_system.pas",
+      "sha256": "2ab7c50c431eae4317e67afa6581a1cf462ca22216c1f0396c3926dd3f1107aa",
+      "choice": "GPL-2.0-or-later",
+      "basis": "Owner O4 interpretation of same-author project-wide grant; truncated per-file notice retained"
+    },
+    {
+      "path": "skychart/gpl.txt",
+      "sha256": "c9bf7643726da4f149e9669cf6f00257e4b3a173e4ab307461b8bd42717dd9a4",
+      "role": "retained original evidence / explicit GUI notice"
+    },
+    {
+      "path": "system_integration/MacOSX/readme.txt",
+      "sha256": "f05cf3cf0111d9bb01a26df0da1439fc2ee46e8037e6bec7e63a5221301acb95",
+      "role": "retained original evidence / explicit GUI notice"
+    },
+    {
+      "path": "skychart/component/indiclient/pu_indigui.pas",
+      "sha256": "686a2c25393268275930ae381c68d083d58b0c36e56c568fdc9f532ca2a0f6dd",
+      "role": "retained original evidence / explicit GUI notice"
+    }
+  ]
+}
