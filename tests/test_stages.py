@@ -5,15 +5,16 @@ from pathlib import Path
 
 import pytest
 
-from cartes import stages
+from cartes import locks, stages
 from cartes.errors import ConfigError, IntegrityError, StateError
 from cartes.state import StateStore
 from tests.fakes import FakeRunner
 
 
-def _ctx(repo: Path, tmp: Path, version: str = "4.3-5054-c1") -> stages.Context:
+def _ctx(repo: Path, tmp: Path, version: str | None = None) -> stages.Context:
     env = {"CARTES_STATE_ROOT": str(tmp / "state"), "CARTES_SIGN_ROOT": str(tmp / "sign")}
-    return stages.Context(repo, FakeRunner(), env, version)
+    release = version if version is not None else locks.load_upstream(repo).upstream_version + "-c1"
+    return stages.Context(repo, FakeRunner(), env, release)
 
 
 def _set_toolchain_status(repo: Path, status: str) -> None:
