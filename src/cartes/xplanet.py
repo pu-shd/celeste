@@ -11,7 +11,7 @@ from cartes.errors import IntegrityError
 from cartes.executor import Executor
 from cartes.jpeg_exports import guest_script as jpeg_export_script
 from cartes.locks import UpstreamLock
-from cartes.native_images import guest_script
+from cartes.native_images import PROBES, guest_script
 from cartes.runner import Runner
 
 NAMES = ("libjpeg.9.dylib", "libpng16.16.dylib", "xplanet")
@@ -230,52 +230,68 @@ def build_xplanet(
                 + "\n"
             )
     reports: list[dict[str, Any]] = []
-    for body, extension, texture in [
-        ("earth", "png", "earthmap/earthmap4k.jpg"),
-        ("earth", "jpg", "earthmap/earthmap4k.jpg"),
-        ("moon", "png", "planet/moon.jpg"),
-    ]:
-        image = evidence / (body + "." + extension)
-        bitmap = evidence / (body + "-" + extension + ".bmp")
-        config = evidence / (body + ".cfg")
-        runner.run(
-            ex.command(
-                [
-                    "/usr/bin/python3",
-                    "-c",
-                    "import sys;from pathlib import Path;Path(sys.argv[1]).write_text(sys.argv[2])",
-                    str(config),
-                    f"[{body}]\nmap={tree / 'tools/data' / texture}\n",
-                ]
+    for label, body, extension, texture in PROBES:
+        image = evidence / (label + "." + extension)
+        bitmap = evidence / (label + "-" + extension + ".bmp")
+        config = evidence / (label + ".cfg")
+        if not body:
+            runner.run(
+                ex.command(
+                    [
+                        "/usr/bin/sips",
+                        "--resampleHeightWidth",
+                        "128",
+                        "128",
+                        "--setProperty",
+                        "format",
+                        "png",
+                        str(tree / "tools/data" / texture),
+                        "--out",
+                        str(image),
+                    ]
+                ),
+                stdout_path=log,
             )
-        )
-        runner.run(
-            ex.command(
-                [
-                    str(libdir / "xplanet"),
-                    "-config",
-                    str(config),
-                    "-body",
-                    body,
-                    "-geometry",
-                    "128x128",
-                    "-latitude",
-                    "0",
-                    "-longitude",
-                    "0",
-                    "-radius",
-                    "45",
-                    "-date",
-                    "20260101.120000",
-                    "-num_times",
-                    "1",
-                    "-output",
-                    str(image),
-                ]
-            ),
-            stdout_path=log,
-            timeout=120,
-        )
+        else:
+            runner.run(
+                ex.command(
+                    [
+                        "/usr/bin/python3",
+                        "-c",
+                        "import sys;from pathlib import Path;"
+                        "Path(sys.argv[1]).write_text(sys.argv[2])",
+                        str(config),
+                        f"[{body}]\nmap={tree / 'tools/data' / texture}\n",
+                    ]
+                )
+            )
+            runner.run(
+                ex.command(
+                    [
+                        str(libdir / "xplanet"),
+                        "-config",
+                        str(config),
+                        "-body",
+                        body,
+                        "-geometry",
+                        "128x128",
+                        "-latitude",
+                        "0",
+                        "-longitude",
+                        "0",
+                        "-radius",
+                        "45",
+                        "-date",
+                        "20260101.120000",
+                        "-num_times",
+                        "1",
+                        "-output",
+                        str(image),
+                    ]
+                ),
+                stdout_path=log,
+                timeout=120,
+            )
         runner.run(
             ex.command(["/usr/bin/sips", "-s", "format", "bmp", str(image), "--out", str(bitmap)]),
             stdout_path=log,

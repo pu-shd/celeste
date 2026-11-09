@@ -116,14 +116,24 @@ def test_planet_sources_build_and_render_only_in_the_isolated_executor(tmp_path:
     assert runner.calls.index(modes[0]) < first_configure
 
     assert len(runner.called("/usr/bin/lipo", "-archs")) == 3
-    assert len(runner.called("/usr/bin/sips", "-s", "format", "bmp")) == 3
+    assert len(runner.called("/usr/bin/sips", "-s", "format", "bmp")) == 37
+    assert len(runner.called("/usr/bin/sips", "--resampleHeightWidth")) == 2
     assert not runner.called("/usr/bin/install_name_tool")
     assert not runner.called("-map")
     configs = runner.called("-config")
-    assert len(configs) == 3
-    assert all(a[a.index("-config") + 1].endswith(("earth.cfg", "moon.cfg")) for a in configs)
-    writes = [a for a in runner.calls if a[-1].startswith(("[earth]", "[moon]"))]
-    assert len(writes) == 3
+    assert len(configs) == 35
+    assert {a[a.index("-body") + 1] for a in configs} >= {
+        "earth",
+        "moon",
+        "jupiter",
+        "ariel",
+        "hyperion",
+        "pluto",
+        "charon",
+        "sun",
+    }
+    writes = [a for a in runner.calls if a[-1].startswith("[") and "\nmap=" in a[-1]]
+    assert len(writes) == 35
     assert all("\nmap=/b/src/tools/data/" in a[-1] for a in writes)
     assert any("-lz" in a for a in runner.calls)
     assert any(

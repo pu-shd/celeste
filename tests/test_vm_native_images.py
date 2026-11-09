@@ -10,6 +10,7 @@ import pytest
 
 from cartes import xplanet
 from cartes.errors import IntegrityError
+from cartes.native_images import PREVIEW_NAMES
 from tests.test_native_images import bmp
 from tests.test_vm import _build, _build_world, _candidate_tar
 
@@ -22,7 +23,7 @@ def candidate(*, evidence: bool) -> bytes:
                 target.addfile(member, original.extractfile(member) if member.isfile() else None)
         if evidence:
             rows = []
-            for name in ["earth.png", "earth.jpg", "moon.png"]:
+            for name in sorted(PREVIEW_NAMES):
                 raw = b"\x89PNG\r\n\x1a\nfixture" if name.endswith("png") else b"\xff\xd8fixture"
                 for filename, data in [(name, raw), (name.replace(".", "-") + ".bmp", bmp())]:
                     member = tarfile.TarInfo("native-tests/" + filename)

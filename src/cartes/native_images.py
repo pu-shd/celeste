@@ -8,6 +8,58 @@ import json
 import struct
 from pathlib import Path
 
+TEXTURE_NAMES = [
+    "ariel",
+    "callisto",
+    "charon",
+    "deimos",
+    "dione",
+    "earth",
+    "enceladus",
+    "europa",
+    "ganymede",
+    "hyperion",
+    "iapetus",
+    "io",
+    "jupiter",
+    "mars",
+    "mercury",
+    "mimas",
+    "miranda",
+    "moon",
+    "neptune",
+    "oberon",
+    "phobos",
+    "pluto",
+    "rhea",
+    "saturn",
+    "saturn_ring",
+    "sun-0",
+    "sun",
+    "tethys",
+    "titan",
+    "titania",
+    "triton",
+    "umbriel",
+    "uranus",
+    "venus",
+]
+PROBES = (
+    ("earth", "earth", "png", "earthmap/earthmap4k.jpg"),
+    ("earth", "earth", "jpg", "earthmap/earthmap4k.jpg"),
+    ("moon", "moon", "png", "planet/moon.jpg"),
+    *(
+        (
+            "texture-" + name,
+            "" if name in {"sun-0", "saturn_ring"} else name,
+            "png",
+            "planet/" + name + ".jpg",
+        )
+        for name in TEXTURE_NAMES
+    ),
+)
+PREVIEW_NAMES = frozenset(label + "." + extension for label, _, extension, _ in PROBES)
+
 
 def bmp_summary(data: bytes) -> dict[str, int]:
     if len(data) < 54 or data[:2] != b"BM":
@@ -58,9 +110,13 @@ def validate_evidence(directory: Path) -> Path:
         raise ValueError("render report must be a regular file")
     report = json.loads(report_path.read_text())
     rows = report.get("renders")
-    if report.get("result") != "pass" or not isinstance(rows, list) or len(rows) != 3:
+    if (
+        report.get("result") != "pass"
+        or not isinstance(rows, list)
+        or len(rows) != len(PREVIEW_NAMES)
+    ):
         raise ValueError("missing or incomplete native render report")
-    expected = {"earth.png", "earth.jpg", "moon.png"}
+    expected = PREVIEW_NAMES
     seen = set()
     for row in rows:
         if not isinstance(row, dict) or not isinstance(row.get("image"), str):
