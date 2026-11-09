@@ -65,10 +65,14 @@ type
     procedure FormCreate(Sender: TObject);
     procedure Panell1Click(Sender: TObject);
   private
-    { Private declarations }
+    FScriptCredit, FScriptWebsite: TLabel;
+    procedure CreateScriptCredit;
+    procedure ScriptCreditClick(Sender: TObject);
   public
     { Public declarations }
     procedure SetLang;
+    property ScriptCredit: TLabel read FScriptCredit;
+    property ScriptWebsite: TLabel read FScriptWebsite;
   end;
 
 var
@@ -77,6 +81,37 @@ var
 implementation
 
 {$R *.lfm}
+
+// Modified 2026-11-08: retain the required Pascal Script visible credit.
+const
+  PascalScriptCreditLine = 'made using RemObjects Pascal Script';
+  PascalScriptWebsite = 'https://www.remobjects.com/ps.aspx';
+
+procedure Tf_about.CreateScriptCredit;
+begin
+  if FScriptCredit <> nil then Exit;
+  FScriptCredit := TLabel.Create(Self);
+  FScriptCredit.Name := 'PascalScriptCredit';
+  FScriptCredit.Parent := Page1;
+  FScriptCredit.Left := 20;
+  FScriptCredit.Top := 198;
+  FScriptCredit.Caption := PascalScriptCreditLine;
+  FScriptWebsite := TLabel.Create(Self);
+  FScriptWebsite.Name := 'PascalScriptWebsite';
+  FScriptWebsite.Parent := Page1;
+  FScriptWebsite.Left := 20;
+  FScriptWebsite.Top := 216;
+  FScriptWebsite.Caption := PascalScriptWebsite;
+  FScriptWebsite.Cursor := crHandPoint;
+  FScriptWebsite.Font.Color := clBlue;
+  FScriptWebsite.Font.Style := [fsUnderline];
+  FScriptWebsite.OnClick := ScriptCreditClick;
+end;
+
+procedure Tf_about.ScriptCreditClick(Sender: TObject);
+begin
+  ExecuteFile(PascalScriptWebsite);
+end;
 
 procedure Tf_about.SetLang;
 begin
@@ -99,6 +134,7 @@ end;
 
 procedure Tf_about.FormCreate(Sender: TObject);
 begin
+  CreateScriptCredit;
   ScaleDPI(Self);
   SetLang;
   panel1.Caption := URL_WebHome;
