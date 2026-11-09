@@ -174,12 +174,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "374f974dcfdfab04d30850f188a5e8ad3abdfa63a6eb1a60c56fbe613b9ec268"
     },
-    "skychart/component/libsql/ASyncDB.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "b7e83f23798d24fcb5213e3ff041ae6aef6f374c291c3725ba534e426ef91cf2"
-    },
     "skychart/component/libsql/ModifiedArtisticLicense.txt": {
       "expression": "(Artistic-2.0 AND Artistic-1.0) AND (Artistic-2.0 AND Artistic-1.0-Perl AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference) AND (LicenseRef-scancode-proprietary-license AND GPL-1.0-or-later) AND LicenseRef-scancode-public-domain AND ((MPL-2.0 OR GPL-2.0-only) AND LGPL-2.0-or-later AND Artistic-2.0 AND GPL-1.0-or-later) AND (LicenseRef-scancode-unknown-license-reference AND LicenseRef-scancode-proprietary-license) AND LicenseRef-scancode-warranty-disclaimer",
       "issue": "https://github.com/pu-shd/cartes/issues/22",
@@ -197,12 +191,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/22",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "2a3260fda20e4df90b37bc23a04620db950cf13ba35f6051821dd09cb97ba384"
-    },
-    "skychart/component/libsql/libmysql.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "1bfe7971f946858d2db53bd175e2ff903274b8d62c38261555b2f056c09b2985"
     },
     "skychart/component/libsql/libsql.pas": {
       "expression": null,
@@ -240,23 +228,11 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "c4922d89e20f8496676da8d3601ce110dd0febbf5c58cb895f3b194aa2fd9f28"
     },
-    "skychart/component/libsql/lsdatasettable.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "7baa0ce4068d4a9e7bda394c0d7e3487917caa3cc68984acefceb0b6450885bf"
-    },
     "skychart/component/libsql/pasjansql.pas": {
       "expression": "Artistic-2.0",
       "issue": "https://github.com/pu-shd/cartes/issues/22",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "859f2f91cf7844aa61ed1cc6b6b39bf968e82ace4360cbe9abea046673671f9b"
-    },
-    "skychart/component/libsql/pasmysql.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "7cacb92915f03e3a57044538e885cf1fb37b3db1100ae63ea8c498125bd5d355"
     },
     "skychart/component/libsql/passql.pas": {
       "expression": null,
@@ -287,24 +263,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/22",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "78ade62c473aa72c0bd9fcd3b104a8e7a436ed2648c831054f2a7dec235a8670"
-    },
-    "skychart/component/libsql/sqlcomp_nodataset.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "73801435663f807877ddb1a50977955ad401500f3ed65d5e46dc5e80c374ca73"
-    },
-    "skychart/component/libsql/sqlcomponents.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "182e9fcb7aa137f73ae287716dd508ee51968c5177492cf7ccda76202181d48e"
-    },
-    "skychart/component/libsql/sqlcomponentsK3.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "02f7f41e2c16e719096319c9a63a0315ff5940ae8f5ec625b1a14ee52504f053"
     },
     "skychart/component/libsql/sqlsupport.pas": {
       "expression": null,
@@ -809,126 +767,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "eb7c40019e661cb7d812ba6373f3a21d8a5e8814c9a3eb438de331d76ce98e65"
-    },
-    "skychart/library/plan404/cmoon.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "0eea8c3cb46d656b17173e41eef797d0d90ca27ccd249ad0cc6f2a3d17963287"
-    },
-    "skychart/library/plan404/demo404u.pas": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "0cac34c1d853d415dfcbaada34c22c01576d94ce3bfd9a2577cdcaee73b782f4"
-    },
-    "skychart/library/plan404/ear404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "d0da41003e127655c8e7a103d696921d1e0ef39c4c0b0276d49f12746b98a9bf"
-    },
-    "skychart/library/plan404/epsiln.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "0ef3a556b828f6b46d21cba93e77faed306395f7c55231252f8523db6a2c288e"
-    },
-    "skychart/library/plan404/example.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "a309a1ba107854bdcb88d485d28eb25169be5160f37bfbc9e69bc3074f1c569c"
-    },
-    "skychart/library/plan404/gplan.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "cb6eb19d18278f662513c8829f1c64fe8daafa58af96c034c8b95f0e9ed9f29f"
-    },
-    "skychart/library/plan404/jup404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "a030fa8075844d23e96acbb602e6177a7ce813a169e4a01da62f59314ce3f48f"
-    },
-    "skychart/library/plan404/mar404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "5cea6fe966152ed678e461799d467e4836dd0625232adf4e81c5808f0182d9ff"
-    },
-    "skychart/library/plan404/mer404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "4afbab8a3f6f44190d37721dfe7f7a94effb2cd2ac240c24728a8b64b1d624e3"
-    },
-    "skychart/library/plan404/nep404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "ed8c2a8268ba8f455fc76d5cce108ca52539b1bc618486ae27122dd38294e7ce"
-    },
-    "skychart/library/plan404/nutate.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "d6c0390a425c93ac8571bb45015756c6b4e7dbcdfb898ac5c63bf3ec760a7675"
-    },
-    "skychart/library/plan404/plan404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "f8b27b097e3b3846a0687fdb2b55b3b2c37fc9693e371046138e9150def045ad"
-    },
-    "skychart/library/plan404/plan404.h": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "fe6d79b246aac2ba92c80728f31c17c132ca99057274886e1408a528355e90ec"
-    },
-    "skychart/library/plan404/plantbl.h": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "00d13f4a2801da3f576a95f8b8d43f7a969fa0e4521f1e722ecce46126207e3f"
-    },
-    "skychart/library/plan404/plu404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "7fb99fda650f715d47d050b43fca2f2951e1249e7e55d5cec91aead436ff99a5"
-    },
-    "skychart/library/plan404/precess.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "ed941132efda99b547c25910e232d29889ccdae93dbb25b887d6d5ed06a46a50"
-    },
-    "skychart/library/plan404/sat404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "94c2655b0a1374725ff82c98dd1f53aba7eb35469742e510886bf765f74bcf1d"
-    },
-    "skychart/library/plan404/sidrlt.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "0b589422a26f9d082b70d68cfcfa80129a56d94d23507f9afcf444c40b61c1d8"
-    },
-    "skychart/library/plan404/ura404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "c02201b7ea6608e54456de58f301a1c307307433e815eae42d6ca967c02f7fa0"
-    },
-    "skychart/library/plan404/ven404.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/cartes/issues/17",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "585a224cf44f5c55a7285b7c857e122304e1e30f963b24cb064d3c80d50aecea"
     },
     "skychart/library/spice/passpice.c": {
       "expression": null,
