@@ -199,7 +199,22 @@ def cmd_native_report(args: argparse.Namespace) -> Any:
 
 def cmd_upstream_check(args: argparse.Namespace) -> Any:
     lock = locks.load_upstream(args.repo_root)
-    proposal = upstream.propose(SubprocessRunner(), lock)
+    runner = SubprocessRunner()
+    if "based_on" in lock.raw:
+        notice = upstream.fork_proposal(runner, lock)
+        if notice is None:
+            return {"update": False, "upstream_version": lock.upstream_version}
+        if args.write:
+            atomic_write_json(args.repo_root / "upstream-merge-proposal.json", notice)
+        result: dict[str, Any] = {**notice, "update": True, "written": args.write}
+        if getattr(args, "open_issue", False):
+            result["issue"] = upstream.open_fork_notice(
+                runner, os.environ.get("CARTES_GITHUB_REPO", ""), notice
+            )
+        return result
+    if getattr(args, "open_issue", False):
+        raise CartesError("issue-based updates require a fork based_on record")
+    proposal = upstream.propose(runner, lock)
     if proposal is None:
         return {"update": False, "upstream_version": lock.upstream_version}
     validate("upstream", proposal, args.repo_root, label="proposed lock")
@@ -295,6 +310,9 @@ def parser() -> argparse.ArgumentParser:
 
     uc = sub.add_parser("upstream-check")
     uc.add_argument("--write", action="store_true")
+    uc.add_argument(
+        "--open-issue", action="store_true", help="create an idempotent fork-review issue"
+    )
     uc.set_defaults(func=cmd_upstream_check)
     return p
 
