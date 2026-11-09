@@ -1,3 +1,4 @@
+{ Modified by catoastro contributors, 2026. }
 // SPDX-License-Identifier: LicenseRef-LGPL-2.0-or-later-with-linking-exception
 {
  *****************************************************************************

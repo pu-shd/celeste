@@ -1,3 +1,4 @@
+/* Modified by catoastro contributors, 2026. */
 #ifndef wcslib_h_
 #define wcslib_h_
 

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by catoastro contributors, 2026.
 
 destdir=$1
 

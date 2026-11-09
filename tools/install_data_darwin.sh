@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by catoastro contributors, 2026.
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 catoastro contributors
 set -euo pipefail

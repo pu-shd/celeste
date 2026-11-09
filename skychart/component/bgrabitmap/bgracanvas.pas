@@ -1,3 +1,4 @@
+{ Modified by catoastro contributors, 2026. }
 // SPDX-License-Identifier: LGPL-3.0-linking-exception
 
 { Equivalent of LCL Canvas but with transparency and gamma correction,

@@ -1,3 +1,4 @@
+{ Modified by catoastro contributors, 2026. }
 // SPDX-License-Identifier: GPL-2.0-or-later AND Zlib
 // SPDX-FileCopyrightText: 1998-2000 Jacques Nomssi Nzali
 // SPDX-FileCopyrightText: 2010 Patrick Chevalley

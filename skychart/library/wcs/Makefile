@@ -1,3 +1,4 @@
+# Modified by catoastro contributors, 2026.
 #
 CFLAGS= -w -fPIC $(arch_flags) -std=c99 -D_XOPEN_SOURCE=500
 OSTYPE = $(shell uname)

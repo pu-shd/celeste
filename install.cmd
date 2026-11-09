@@ -1,3 +1,4 @@
+rem Modified by catoastro contributors, 2026.
 @echo off
 rem
 rem create freepascal Makefile to build skychart
