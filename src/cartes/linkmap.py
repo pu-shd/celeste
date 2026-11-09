@@ -28,6 +28,7 @@ UNITS = (
     "enhedit",
     "libmysql",
     "pasmysql",
+    "u_grappavar",
 )
 _FORBIDDEN = re.compile(
     r"(?<![a-z0-9])(?:" + "|".join(UNITS) + r")(?![a-z0-9])|tiphtml[a-z0-9_]*|(?<![a-z0-9])sofa_",

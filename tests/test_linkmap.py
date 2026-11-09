@@ -43,6 +43,7 @@ def test_clean_map_has_structural_evidence(tmp_path: Path) -> None:
         "enhedit",
         "libmysql",
         "pasmysql",
+        "u_grappavar",
     ],
 )
 def test_forbidden_objects_fail_case_insensitively(tmp_path: Path, unit: str) -> None:
@@ -53,7 +54,9 @@ def test_forbidden_objects_fail_case_insensitively(tmp_path: Path, unit: str) ->
     assert result["forbidden"]
 
 
-@pytest.mark.parametrize("symbol", ["_IPHTML_$$_TEST", "_TIPHTMLPANEL", "_SOFA_C2S"])
+@pytest.mark.parametrize(
+    "symbol", ["_IPHTML_$$_TEST", "_TIPHTMLPANEL", "_SOFA_C2S", "_U_GRAPPAVAR_$$_READ"]
+)
 def test_forbidden_symbols_fail(tmp_path: Path, symbol: str) -> None:
     path = tmp_path / "skychart.map"
     path.write_text(map_text(symbol=symbol))
