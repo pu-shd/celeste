@@ -819,3 +819,18 @@ retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/b
 - VM log: /Users/bino/cartes-work/sign/4.3-5054-c62/arm64/logs/build.log.
   Native report: /Users/bino/cartes-work/sign/4.3-5054-c62/arm64/reports/native-candidate.json.
   Local installed comparison and map reports retained in work/catoastro-execution.
+
+### T10.5 constellation retirement under VM validation
+
+- Source draft PR28 includes the accepted native dependency recipe and NASA
+  Earth maps. Sourcef332523d passes241local checks/zero skips and all fork CI
+  jobs in42601601532. Eight recorded original source inputs are removed: five
+  shipped Rey/Tirion/AstronomyMagazine styles and three raw source assets.
+- IAU/project default files remain byte-identical. The generic .cln file picker
+  naturally shows only the three retained bundled choices; explicit user-owned
+  custom files remain supported. The obsolete Tirion filename alias is removed.
+  No LFM/numeric-widget changes. Installer comparison preserves every other
+  original path and ordering, subtracting only the five explicit retirements.
+- Candidate c63 runs the complete VM/native/render/map path. Expected installed
+  data count is1220; complete file absence and retained hashes are checked before
+  acceptance. Owner manual tests remain unrun.
