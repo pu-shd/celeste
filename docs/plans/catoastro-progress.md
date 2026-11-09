@@ -59,14 +59,14 @@ stages remain unrun.
 | [#28](https://github.com/pu-shd/cartes/issues/28) | T9.1 | Done | Source PR #19, full CI42551970145 and main CI42555948490 pass; c46 VM/native automation passes 13 real About checks. Required literal credit and official product URL are visible; original Pascal Script license retained. |
 | [#29](https://github.com/pu-shd/cartes/issues/29) | T9.2 | Done | Source PR #17 merged as d0ce16c12bb0127ca8e011fcd419e62b2f7802cd; CI42549172471 passed; c40 exact checked tree VM/build/native pass; SynEdit GPL alternative notice and pinned-source provenance retained. |
 | [#30](https://github.com/pu-shd/cartes/issues/30) | T10.1 | Done | Fork PR #24/main10ce03c4, packaging PR #91; c56 VM/native+24maps pass. All1,226 datasets match installed-tree manifest;1,223 rights remain explicitly pending for W10.2–.7. No pending addition/rehash; strict release mode fails. |
-| [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
-| [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
+| [#31](https://github.com/pu-shd/cartes/issues/31) | T10.2 | In progress | Fork draft PR27: NASA BMNG Earth replacement,239local checks and full CI green; combined VM/native acceptance pending. |
+| [#32](https://github.com/pu-shd/cartes/issues/32) | T10.3 | In progress | Primary USGS/PDS/NASA texture research; no undocumented texture approved. Final replacement and VM evidence pending. |
+| [#33](https://github.com/pu-shd/cartes/issues/33) | T10.4 | In progress | Fork draft PR31: complete recorded Gaia DR3 density table; new dots/contours,236local checks; full CI/native catalog reader and VM acceptance pending. |
+| [#34](https://github.com/pu-shd/cartes/issues/34) | T10.5 | In progress | Fork draft PR28: undocumented styles retired, IAU/project hashes retained; full CI green, VM acceptance pending. |
+| [#35](https://github.com/pu-shd/cartes/issues/35) | T10.6 | In progress | Fork draft PR29:95installed samples and one unused plan retired;233local checks/full CI green, VM acceptance pending. |
+| [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | In progress | Fork draft PR30: Breeze/OpenNGC/MPC/eclipse attribution groups,235local checks/full CI green;347data pending and751REUSE exceptions on branch. Other groups and VM acceptance pending. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
-| [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | In progress | Fork draft PR #25;233 immutable SVN-r224 inputs/JPEG9f/libpng1.6.59 pinned. New golden871eb2ec reprovisioned.397packaging/225fork local checks pass. Eleven-map and three-render gates implemented; first native candidate pending. |
+| [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
 | [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
 | [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Pending | Follow dependencies and acceptance criteria in the linked issue. |
@@ -783,3 +783,5 @@ retained under /Users/bino/cartes-work/sign/4.3-5054-c{57,58,59,60}/arm64/logs/b
   PR93 merge complete the task; source-main workflow is monitored separately.
 - W10 data rights and T13 installed full notices remain open. This accepts the
   source build/render boundary, not a legal-release or manual-testing approval.
+
+- T11.2 downloaded ScanCode evidence:1043files/158findings/6recorded interpretations/152existing exceptions/zero errors; release_approved=false while remaining licensing work is open.
