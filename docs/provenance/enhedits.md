@@ -68,3 +68,7 @@ identity/completeness and explicit comparison hooks. Recording remains a diagnos
 mode available only for unchanged original sources; it cannot regenerate an oracle
 from a replacement. Independent Linux measured-spec review and final CI/VM frozen
 comparison evidence are recorded separately before T6.1 acceptance.
+
+The fresh Linux runtime reviewer reports16PASS/0FAIL/0PENDING in
+docs/specs/enhedits-linux-runtime-review.md, approving the unified H1 automated
+specification. Historical failed reviews remain retained; no frozen vector changed.
