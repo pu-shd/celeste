@@ -19,8 +19,10 @@ WORKDIR /work
 ENV SCANCODE_CACHE=/home/scanner/.cache/scancode
 COPY --chown=scanner:scanner requirements-scan.lock .
 USER scanner
+ENV CATOASTRO_CONTAINER_BOOTSTRAP=1
+COPY tools/compliance/install_locked.py /tmp/install-locked.py
 RUN python -m venv /work/.venv \
- && /work/.venv/bin/pip install --require-hashes --no-deps -r requirements-scan.lock
+ && python /tmp/install-locked.py --python /work/.venv/bin/python --requirements requirements-scan.lock
 RUN /work/.venv/bin/scancode-reindex-licenses --only-builtin
 COPY --chown=scanner:scanner . .
 RUN git init --quiet

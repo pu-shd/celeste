@@ -30,8 +30,10 @@ RUN ["git", "checkout", "--detach", "62c14a4d18c81f222127d42ce9b89b922c63fcbf"]
 RUN ["make", "lazbuild", "lcl", "basecomponents", "bigidecomponents", "tools", "LCL_PLATFORM=gtk2", "CPU_TARGET=aarch64", "FPC=/opt/fpc/bin/fpc"]
 WORKDIR /work
 COPY --chown=builder:builder requirements-dev.lock .
+ENV CATOASTRO_CONTAINER_BOOTSTRAP=1
+COPY tools/compliance/install_locked.py /tmp/install-locked.py
 RUN python -m venv /work/.venv \
- && /work/.venv/bin/pip install --require-hashes --no-deps -r requirements-dev.lock
+ && python /tmp/install-locked.py --python /work/.venv/bin/python --requirements requirements-dev.lock
 COPY --chown=builder:builder . .
 RUN /work/.venv/bin/python -m tools.data_pipeline.fetch_ephemeris --root /work
 RUN /work/.venv/bin/python tools/data-pipeline/planfit/generate.py --root /work
