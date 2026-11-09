@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "files": {
+    "skychart/Makefile.in": "Rename build environment variables consumed by the packaging tooling."
+  }
+}
