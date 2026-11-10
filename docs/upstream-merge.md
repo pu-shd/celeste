@@ -98,6 +98,24 @@ networking to build guests.
    Ambiguous findings go into `license_review` and the review record. Never
    add them to an allowlist without a specific documented justification.
    Existing unrelated rights blockers remain unapproved.
+
+   Build the existing `tests` and `scanner` images with `docker-compose build`
+   from the trusted fork tooling tree, never from the incoming snapshot. Mount
+   the untouched incoming tree read-only at `/incoming` using `docker-compose
+   run --rm --volume <absolute-incoming-tree>:/incoming:ro`. Override the service
+   command: for `tests`, run `/work/.venv/bin/reuse --root /incoming lint --json`;
+   for `scanner`, run `/work/.venv/bin/scancode --license --copyright --info
+   --strip-root --processes 2 --json-pp /work/build/incoming-scancode.json
+   /incoming`. Prepare writable scanner cache/temp directories under the mounted
+   `build/` as the existing scan script does. Save raw REUSE output and its exit
+   status (1 means findings, other nonzero statuses are tool failures); require
+   ScanCode to exit 0 and parse its complete JSON, including scan errors. Map
+   findings to the retained incoming-delta inventory, review any new data outside
+   compiled directories too, and link the review in the PR. Keep networking off
+   and credentials absent. Then run the normal trusted fork commands
+   `scripts/test.sh --container`, `scripts/scan.sh --container` and
+   `scripts/compile.sh --container` on the proposed merged tree. Raw reports
+   never substitute for these policy-enforced gates.
 5. Open the fork PR into `pu-shd/navceleste:main`. Require all four fork CI jobs:
    `compliance` (REUSE, provenance, footprint, tests), `scancode`,
    `dependency-lock`, and `compile-linux`. Require the forbidden-unit link-map
