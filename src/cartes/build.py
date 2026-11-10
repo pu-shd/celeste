@@ -289,6 +289,11 @@ def build_skychart(
         )
     if not is_dir(runner, ex, paths.prefix / "skychart.app"):
         raise CartesError(f"build finished but {paths.prefix}/skychart.app was not produced")
+    # Catgen is compiled by the source build but not installed by upstream Darwin packaging.
+    runner.run(
+        ex.command(["/bin/cp", str(paths.src / "skychart/catgen"), str(paths.prefix / "catgen")]),
+        stdout_path=log,
+    )
     if native_libdir is not None:
         for name in ("libcrypto.3.dylib", "libssl.3.dylib"):
             expected_hash = sha256(runner, ex, native_libdir / name)

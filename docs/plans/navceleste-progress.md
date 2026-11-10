@@ -1602,3 +1602,38 @@ zero skips. Native Quick Look rendered all three at512px; the rendered drafts
 were visually inspected. These assets are not installed and do not replace
 existing icons. Owner review and final icon export remain excluded from this
 autonomous run; #40 stays open for that review.
+
+
+### T12.3 c5 accepted; T12.1 canonical application packaging
+
+The complete normal 4.3-5056-c5 VM build and all four automated native checks
+passed on fork6b25282d6aa2555e92813fa36698281a44fbe53e. The proof is
+`work/catoastro-execution/4.3-5056-c5-candidate-proof.json`; build log and native
+report are in the normal c5 output workspace. All35 arm64 maps/11 required
+outputs,37 renders,1127 exact data identities,61 legal files/34 credits,
+SPDX1259files/13packages and9 source components pass. All43 installed overlay
+files match preferred source bytes. Actual macOS tests passed13 central identity,
+10 overlay,15 About/splash and the unchanged13 Pascal Script credit vectors.
+The unsigned local DMG SHA256 is
+04d834f95c8851a894217e90f5a28fe3ab81b8d123f0cf9793f7333ce3ac3e75.
+The186 pending data findings remain explicit; release_approved=false.
+
+Source PR45 passed all four checks (42749093446) and merged as
+cfe0d08a747c9d65a058a46bde432d75626d5da5. Product and companion names,
+bundle/executable names, IDs, URLs and About strings remain owned by one
+cu_branding.pas. Packaging reads its restricted literal/alias/concatenation
+constants as data, never executes fetched code in the operator account, and
+exports Catgen from the guest build. All three bundles use those exact names
+and IDs. A generated PRODUCT-IDENTITY.json records the canonical unit hash and
+constants before sealing; candidate tests require agreement with preferred
+source and check every app plist and executable. Native paths and crash names
+follow this identity; stable report check IDs and the frozen upstream baseline
+retain their historical spelling. DMG layout/instructions use the same identity.
+
+The footprint allowlist now explicitly reports11 upstream files; original PO,
+u_translation.pas, T12.6 notices and CHANGES remain unchanged. Subsequent upstream
+merges must preserve this central identity, overlay and checked footprint design.
+Icon drafts merged in packaging PR130 with post-merge CI42750416997 passing;
+assets/icon-drafts contains opaque, fullbleed SVG drafts for all three apps.
+They await owner review and are not installed into the candidate. T12.1's full
+c6 VM/native gate is next; data migration, network/versioning and #117 remain.

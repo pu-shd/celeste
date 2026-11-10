@@ -21,6 +21,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from cartes import branding
 from cartes.boundary import Check
 from cartes.errors import IntegrityError
 from cartes.fsutil import load_json, sha256_file
@@ -109,12 +110,27 @@ MANUAL_PROMPTS = {
 def structural_checks(runner: Runner, root: Path, entries: list[Entry], arch: str) -> list[Check]:
     checks: list[Check] = []
     paths = {e.path for e in entries}
-    missing = [p for p in REQUIRED_PATHS if p not in paths]
+    required: tuple[str, ...] = REQUIRED_PATHS
+    if (root / branding.IDENTITY_FILENAME).exists():
+        identity = branding.validate_distribution(root)
+        main = identity.applications[0]
+        required = (
+            *(p for p in REQUIRED_PATHS if not p.startswith(("skychart.app/", "varobs.app/"))),
+            branding.IDENTITY_FILENAME,
+            *(
+                app.bundle_name + "/Contents/MacOS/" + app.executable
+                for app in identity.applications
+            ),
+            *(app.bundle_name + "/Contents/Info.plist" for app in identity.applications),
+            main.bundle_name + "/Contents/Frameworks/libssl.3.dylib",
+            main.bundle_name + "/Contents/Frameworks/libcrypto.3.dylib",
+        )
+    missing = [p for p in required if p not in paths]
     checks.append(
         Check(
             "required_files",
             "fail" if missing else "pass",
-            f"missing: {', '.join(missing)}" if missing else f"{len(REQUIRED_PATHS)} present",
+            f"missing: {', '.join(missing)}" if missing else f"{len(required)} present",
         )
     )
     forbidden = sorted(

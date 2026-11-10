@@ -37,7 +37,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
-from cartes import archives, fetch, gatekeeper
+from cartes import archives, branding, fetch, gatekeeper
 from cartes.boundary import Check
 from cartes.build import DIST_DIR_NAME, BuildPaths, build_lazarus, build_skychart, collect_link_maps
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
@@ -1218,7 +1218,9 @@ def _bundle_libraries(runner: Runner, guest: Guest, pid: str, dist: Path) -> lis
     )
 
 
-def _crash_check(runner: Runner, guest: Guest, marker: Path) -> Check:
+def _crash_check(
+    runner: Runner, guest: Guest, marker: Path, prefixes: tuple[str, ...] = CRASH_PREFIXES
+) -> Check:
     res = runner.run(
         guest.command(
             ["/usr/bin/find", str(DIAGNOSTIC_REPORTS), "-newer", str(marker), "-type", "f"]
@@ -1228,9 +1230,7 @@ def _crash_check(runner: Runner, guest: Guest, marker: Path) -> Check:
     if res.returncode != 0 and "No such file" not in res.stderr:
         return Check("no_crash_report", "fail", f"cannot list crash reports: {res.stderr[-160:]}")
     crashes = sorted(
-        Path(line).name
-        for line in res.stdout.splitlines()
-        if Path(line).name.startswith(CRASH_PREFIXES)
+        Path(line).name for line in res.stdout.splitlines() if Path(line).name.startswith(prefixes)
     )
     return Check("no_crash_report", "fail" if crashes else "pass", ", ".join(crashes) or "none")
 
@@ -1293,6 +1293,7 @@ def candidate_test(
     ask: Callable[[str], str] | None,
     *,
     notify: Callable[[str], None] = print,
+    identity: branding.Identity | None = None,
 ) -> dict[str, Any]:
     """Native candidate test in a throwaway clone with a visible window.
 
@@ -1301,9 +1302,11 @@ def candidate_test(
     ask=None only the automated checks run, and the report is incomplete by design.
     """
     runner = host.runner
+    main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
+    main_executable = identity.applications[0].executable if identity else "skychart"
     with tempfile.TemporaryDirectory() as tmp:
         tar = Path(tmp) / "candidate.tar"
-        _tar_tree(candidate, tar, DIST_DIR_NAME)
+        _tar_tree(candidate, tar, candidate.name)
         digest = sha256_file(tar)
         with build_clone(host, golden, version, graphics=True) as (guest, argv):
             _require_boundary(runner, guest, argv)
@@ -1317,8 +1320,9 @@ def candidate_test(
             )
             marker = GUEST_TEST / ".started"
             runner.run(guest.command(["/usr/bin/touch", str(marker)]))
-            dist = GUEST_TEST / DIST_DIR_NAME
-            launch, pid = _launch(runner, guest, dist / "skychart.app", "skychart")
+            dist = GUEST_TEST / candidate.name
+            launch, pid = _launch(runner, guest, dist / main_bundle, main_executable)
+            launch = Check("launch.skychart", launch.result, launch.detail)
             if pid is not None:
                 libs = _bundle_libraries(runner, guest, pid, dist)
                 loaded = ", ".join(libs) or "none of its own libraries yet"
@@ -1326,30 +1330,54 @@ def candidate_test(
             checks = [launch]
             if ask is not None:
                 notify(
-                    f"Cartes du Ciel is running in the VM window ({guest.name}). "
+                    f"{candidate.name} is running in the VM window ({guest.name}). "
                     "Use it there to answer each question."
                 )
                 checks += _manual_checks(ask)
-            for process in ("skychart", "varobs", "xplanet"):
+            for process in (
+                *(
+                    (app.executable for app in identity.applications)
+                    if identity
+                    else ("skychart", "varobs")
+                ),
+                "xplanet",
+            ):
                 runner.run(guest.command(["/usr/bin/pkill", "-x", process]), check=False)
-            checks.append(_crash_check(runner, guest, marker))
+            checks.append(
+                _crash_check(
+                    runner,
+                    guest,
+                    marker,
+                    CRASH_PREFIXES + tuple(app.executable for app in identity.applications)
+                    if identity
+                    else CRASH_PREFIXES,
+                )
+            )
             macos, hardware = _environment(runner, guest)
     # The build image has the developer tools; that is allowed for the candidate test.
     return _report("candidate", subject_sha256, macos, hardware, True, checks)
 
 
 def existing_profile_test(
-    host: VMHost, clean: Golden, version: str, candidate: Path, baseline: Path
+    host: VMHost,
+    clean: Golden,
+    version: str,
+    candidate: Path,
+    baseline: Path,
+    *,
+    identity: branding.Identity | None = None,
 ) -> Check:
     """Create an upstream profile in a clean guest, then exercise the candidate on it."""
     name = "launch.with_existing_upstream_profile"
     runner = host.runner
+    main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
+    main_executable = identity.applications[0].executable if identity else "skychart"
     profile = GUEST_HOME / "Library/Application Support/skychart"
     with tempfile.TemporaryDirectory() as tmp:
         archives = {}
         for label, tree in (("upstream", baseline), ("candidate", candidate)):
             archive = Path(tmp) / f"{label}.tar"
-            _tar_tree(tree, archive, DIST_DIR_NAME)
+            _tar_tree(tree, archive, tree.name)
             archives[label] = archive
         with build_clone(host, clean, version, graphics=True) as (guest, argv):
             _require_boundary(runner, guest, argv)
@@ -1364,7 +1392,7 @@ def existing_profile_test(
                     guest.command(["/usr/bin/tar", "-xf", str(remote), "-C", str(destination)])
                 )
             try:
-                old_app = GUEST_TEST / "upstream" / DIST_DIR_NAME / "skychart.app"
+                old_app = GUEST_TEST / "upstream" / baseline.name / "skychart.app"
                 launched, _ = _launch(runner, guest, old_app, "skychart")
                 if launched.result != "pass":
                     return Check(name, "fail", "upstream baseline: " + launched.detail)
@@ -1377,8 +1405,8 @@ def existing_profile_test(
                     return Check(name, "fail", "upstream did not create a nonempty database")
                 # Match the reported upgrade case: a real upstream database, without an INI.
                 runner.run(guest.command(["/bin/rm", "-f", str(profile / "skychart.ini")]))
-                app = GUEST_TEST / "candidate" / DIST_DIR_NAME / "skychart.app"
-                launched, _ = _launch(runner, guest, app, "skychart")
+                app = GUEST_TEST / "candidate" / candidate.name / main_bundle
+                launched, _ = _launch(runner, guest, app, main_executable)
                 if launched.result != "pass":
                     return Check(name, "fail", "upstream database, no INI; " + launched.detail)
                 trace = runner.run(

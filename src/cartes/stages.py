@@ -11,6 +11,7 @@ from typing import Any
 
 from cartes import (
     boundary,
+    branding,
     build,
     config,
     executor,
@@ -342,7 +343,10 @@ def _finish_build(
     extra_outputs: dict[str, Path] | None = None,
 ) -> dict[str, Any]:
     work = ctx.work()
-    cand = build.transfer_candidate(staged, work / "candidate" / build.DIST_DIR_NAME)
+    source = work / "prepared" / "sources" / "skychart"
+    identity = branding.load(source)
+    cand = build.transfer_candidate(staged, work / "candidate" / identity.name)
+    branding.apply_to_distribution(cand, identity)
     legal_summary = legalassets.install(work / "prepared" / "sources", cand)
     legal_report = work / "reports" / "legal-assets.json"
     legal_report.parent.mkdir(parents=True, exist_ok=True)
@@ -470,6 +474,9 @@ def test_stage(
         manifest = st.output("built", "manifest")
         cand = Path(st.data("built")["candidate_dir"])
         entries = _check_tree(manifest, cand)
+        branding.validate_distribution(
+            cand, expected=branding.load(ctx.work() / "prepared/sources/skychart")
+        )
         checks = nativetest.structural_checks(ctx.runner, cand, entries, ctx.arch)
         failed = [c for c in checks if c.result != "pass"]
         if failed:
@@ -566,8 +573,9 @@ def _vm_candidate_report(
     if clean is None:
         raise IntegrityError("existing-profile check requires the provisioned clean test image")
     golden = vm.ensure_golden(host, spec, tc_lock, ctx.repo_root)
-    doc = vm.candidate_test(host, golden, ctx.version, cand, subject, ask)
-    profile = vm.existing_profile_test(host, clean, ctx.version, cand, baseline)
+    identity = branding.read_distribution_identity(cand)
+    doc = vm.candidate_test(host, golden, ctx.version, cand, subject, ask, identity=identity)
+    profile = vm.existing_profile_test(host, clean, ctx.version, cand, baseline, identity=identity)
     doc["checks"].append({**profile.as_dict(), "kind": "automated"})
     validate("native-test", doc, ctx.repo_root, label="VM candidate report")
     out = ctx.work() / "reports" / "native-candidate.json"
@@ -597,7 +605,7 @@ def sign_stage(ctx: Context) -> dict[str, Any]:
         name = sign.validate_identity(ctx.runner, scfg.identity, scfg.team_id)
         cand = Path(st.data("built")["candidate_dir"])
         _check_tree(st.output("built", "manifest"), cand)
-        signed = _fresh_dir(ctx.work() / "signed") / build.DIST_DIR_NAME
+        signed = _fresh_dir(ctx.work() / "signed") / cand.name
         ctx.runner.run(["/usr/bin/ditto", str(cand), str(signed)])
         if signed.exists():
             build.unseal_tree(signed)  # the candidate is sealed; signing writes signatures
@@ -658,7 +666,7 @@ def notarize_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
             st.save()
         work = ctx.work() / "notarized" if _resumable(st) else _fresh_dir(ctx.work() / "notarized")
         work.mkdir(parents=True, exist_ok=True)
-        stapled = work / build.DIST_DIR_NAME
+        stapled = work / signed.name
         if not stapled.exists():
             ctx.runner.run(["/usr/bin/ditto", str(signed), str(stapled)])
         _check_same_code(signed_manifest, stapled)
@@ -737,10 +745,11 @@ def verify_stage(
         checks.append(boundary.Check("stapler:dmg", "pass", "ticket validates"))
         checks.append(gatekeeper.assess(ctx.runner, dmg, kind="open"))
         stapled_manifest = st.output("notarized", "stapled_manifest")
+        folder = Path(st.data("built")["candidate_dir"]).name
         with package.mounted(ctx.runner, dmg) as mnt:
-            _check_tree(stapled_manifest, mnt / build.DIST_DIR_NAME)
+            _check_tree(stapled_manifest, mnt / folder)
             checks.append(boundary.Check("dmg_contents", "pass", "match stapled manifest"))
-            for app in sorted((mnt / build.DIST_DIR_NAME).glob("*.app")):
+            for app in sorted((mnt / folder).glob("*.app")):
                 checks.append(gatekeeper.assess(ctx.runner, app, kind="execute"))
                 checks.append(sign.verify_signature(ctx.runner, app, scfg.team_id, deep=True))
                 notarize.validate_staple(ctx.runner, app)
