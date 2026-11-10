@@ -3,7 +3,7 @@
 program NetworkBranding;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Classes, SysUtils, DownloadDialog, cu_branding,
-  LazHelpHTML_fix, LazHelpIntf, u_help, cu_branding_help;
+  LazHelpHTML_fix, HelpIntfs, LazHelpIntf, u_help, cu_branding_help;
 type
   TCaptureViewer = class(THelpViewer)
     LastURL: String;
@@ -16,6 +16,7 @@ var Checks: Integer = 0;
     Download: TDownloadDialog;
     Database: THTMLHelpDatabase;
     Capture: TCaptureViewer;
+    Owner: TComponent;
     ErrorText, Directory: String;
     Page: TStringList;
 procedure Require(Value: Boolean; const Description: String);
@@ -51,13 +52,17 @@ begin
     Require(Download.UserAgent = 'Fixture/2', 'explicit custom user agent preserved');
     Download.Free;
     Capture := TCaptureViewer.Create(nil);
-    Database := THTMLHelpDatabase.Create(nil);
+    Owner := TComponent.Create(nil);
+    Database := THTMLHelpDatabase.Create(Owner);
     Database.Name := 'TestHelp';
     Database.ID := 'test-help';
+    Database.AutoRegister := True;
     Database.OnFindViewer := @Capture.FindViewer;
     UseProductHelpDatabase(Database);
     Require((Database is TProductHelpDatabase) and (Database.Name = 'TestHelp') and
-      (Database.ID = 'test-help'), 'help adapter preserves component and database identity');
+      (Database.ID = 'test-help') and Database.AutoRegister and (Database.Owner = Owner) and
+      (Owner.FindComponent('TestHelp') = Database),
+      'help adapter preserves owner, component, database and registration identity');
     UseProductHelpDatabase(Database);
     HelpDir := Directory;
     SetHelpDB(Database);
@@ -81,6 +86,7 @@ begin
       (Pos('start.html', Capture.LastURL) > 0), 'offline page does not redirect online');
     Database.Free;
     Capture.Free;
+    Owner.Free;
     WriteLn('PASS: ', Checks, ' actual network identity checks');
   except on E: Exception do begin WriteLn(StdErr, 'FAILED: ', E.Message); Halt(1); end; end;
 end.

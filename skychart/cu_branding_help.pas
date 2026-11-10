@@ -3,7 +3,7 @@
 unit cu_branding_help;
 {$mode objfpc}{$H+}
 interface
-uses Classes, LazHelpIntf, LazHelpHTML_fix;
+uses Classes, HelpIntfs, LazHelpIntf, LazHelpHTML_fix;
 type
   TProductHelpDatabase = class(THTMLHelpDatabase)
     function ShowURL(const URL, Title: String; var ErrMsg: String): TShowHelpResult; override;
