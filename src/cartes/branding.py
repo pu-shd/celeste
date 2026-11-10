@@ -12,6 +12,7 @@ from pathlib import Path
 from types import MappingProxyType
 from urllib.parse import urlsplit
 
+from cartes import config
 from cartes.errors import IntegrityError
 from cartes.fsutil import atomic_write_json
 
@@ -64,6 +65,10 @@ class Identity:
     @property
     def slug(self) -> str:
         return self.constants["ProductSlug"]
+
+    @property
+    def version(self) -> str | None:
+        return self.constants.get("ProductVersion")
 
     @property
     def data_directory(self) -> str:
@@ -189,6 +194,24 @@ def _identity(constants: dict[str, str], source_unit_sha256: str) -> Identity:
             or url.password is not None
         ):
             raise IntegrityError("unsafe product URL")
+    version_keys = {
+        "ProductVersion",
+        "ProductShortVersion",
+        "ProductBundleVersion",
+        "ProductUpstreamVersion",
+    }
+    if version_keys & constants.keys():
+        if not version_keys <= constants.keys():
+            raise IntegrityError("incomplete canonical product version")
+        match = config.PRODUCT_VERSION_RE.fullmatch(constants["ProductVersion"])
+        if (
+            match is None
+            or int(match["n"]) > 255
+            or constants["ProductShortVersion"] != match["base"]
+            or constants["ProductBundleVersion"] != match["base"] + "fc" + match["n"]
+            or config.VERSION_RE.fullmatch(constants["ProductUpstreamVersion"] + "-c1") is None
+        ):
+            raise IntegrityError("inconsistent canonical product version")
     identity = Identity(MappingProxyType(constants), source_unit_sha256)
     for app in identity.applications:
         if (
@@ -267,6 +290,9 @@ def apply_to_distribution(dist: Path, identity: Identity) -> list[Path]:
                 "LSArchitecturePriority": ["arm64"],
             }
         )
+        if identity.version is not None:
+            info["CFBundleShortVersionString"] = identity.constants["ProductShortVersion"]
+            info["CFBundleVersion"] = identity.constants["ProductBundleVersion"]
         info.pop("CFBundleSignature", None)
         documents[original] = info
     outputs = []
@@ -359,4 +385,41 @@ def validate_distribution(dist: Path, *, expected: Identity | None = None) -> Id
             or info.get("CFBundleExecutable") != app.executable
         ):
             raise IntegrityError("application metadata differs from canonical identity")
+        if identity.version is not None and (
+            info.get("CFBundleShortVersionString") != identity.constants["ProductShortVersion"]
+            or info.get("CFBundleVersion") != identity.constants["ProductBundleVersion"]
+        ):
+            raise IntegrityError("application version differs from canonical identity")
     return identity
+
+
+def validate_release_version(identity: Identity, version: str, upstream_version: str) -> None:
+    """Bind the candidate name to both the preferred source and original upstream."""
+    if identity.version is not None:
+        if (
+            identity.version != version
+            or identity.constants["ProductUpstreamVersion"] != upstream_version
+        ):
+            raise IntegrityError(
+                "candidate version differs from canonical product/upstream identity"
+            )
+    elif (
+        config.VERSION_RE.fullmatch(version) is None
+        or config.parse_version(version)[0] != upstream_version
+    ):
+        raise IntegrityError("product versions require the canonical versioned branding unit")
+
+
+def release_record(identity: Identity) -> dict[str, object]:
+    if identity.version is None:
+        raise IntegrityError("product evidence requires canonical version metadata")
+    return {
+        "name": identity.name,
+        "slug": identity.slug,
+        "version": identity.version,
+        "short_version": identity.constants["ProductShortVersion"],
+        "bundle_version": identity.constants["ProductBundleVersion"],
+        "upstream_version": identity.constants["ProductUpstreamVersion"],
+        "bundle_identifiers": list(identity.bundle_ids),
+        "branding_source_sha256": identity.source_unit_sha256,
+    }

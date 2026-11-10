@@ -10,8 +10,9 @@ from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
 
 
+@pytest.mark.parametrize("branded", [False, True])
 def test_spdx_records_lock_data_and_link_evidence_without_approving_unknowns(
-    tmp_path: Path, repo_root: Path
+    tmp_path: Path, repo_root: Path, branded: bool
 ) -> None:
     candidate = tmp_path / "candidate"
     candidate.mkdir()
@@ -66,6 +67,10 @@ def test_spdx_records_lock_data_and_link_evidence_without_approving_unknowns(
     toolchain = json.loads((repo_root / "toolchain.lock.json").read_text())
     source = next(s for s in lock["sources"] if s["name"] == "skychart")
     source["url"] = "https://github.com/pu-shd/namespace-fixture.git"
+    from cartes import branding
+    from tests.branding_fixtures import write_source
+
+    identity = branding.load(write_source(tmp_path / "identity")) if branded else None
     document = sbom.generate(
         candidate,
         lock,
@@ -75,8 +80,15 @@ def test_spdx_records_lock_data_and_link_evidence_without_approving_unknowns(
         licenses,
         version="4.3-5054-c1",
         created="2026-11-09T00:00:00Z",
+        product_identity=identity,
     )
     sbom.validate(document, repo_root)
+    assert document["packages"][0]["name"] == (
+        "Example Observatory" if branded else "SkyChart / Cartes du Ciel"
+    )
+    assert document["name"] == (
+        ("Example Observatory" if branded else "SkyChart") + " candidate 4.3-5054-c1"
+    )
     assert document["documentNamespace"].startswith(
         "https://github.com/pu-shd/namespace-fixture/sbom/4.3-5054-c1/"
     )

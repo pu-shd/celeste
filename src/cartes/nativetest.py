@@ -261,20 +261,35 @@ def make_report(
     ask: Callable[[str], str],
     pre_checks: list[Check] | None = None,
 ) -> dict[str, Any]:
+    identity = (
+        branding.validate_distribution(dist)
+        if (dist / branding.IDENTITY_FILENAME).exists()
+        else None
+    )
+    main = identity.applications[0] if identity else None
+    app = dist / (main.bundle_name if main else "skychart.app")
+    executable = app / "Contents/MacOS" / (main.executable if main else "skychart")
+    product = identity.name if identity else dist.name
+    processes = (
+        (*(item.executable for item in identity.applications), "xplanet")
+        if identity
+        else ("skychart", "varobs", "xplanet")
+    )
     start = time.time()
     checks = list(pre_checks or [])
-    checks.append(launch_check(dist / "skychart.app/Contents/MacOS/skychart"))
-    print("skychart will now be launched for manual checks. Leave it open while answering.")
-    proc = subprocess.Popen(["/usr/bin/open", "-W", "-n", str(dist / "skychart.app")])
+    launch = launch_check(executable)
+    checks.append(Check("launch.skychart", launch.result, launch.detail))
+    print(f"{product} will now be launched for manual checks. Leave it open while answering.")
+    proc = subprocess.Popen(["/usr/bin/open", "-W", "-n", str(app)])
     for check_name, question in MANUAL_PROMPTS.items():
         answer = ""
         while answer not in ("y", "n"):
             answer = ask(f"{question} [y/n] ").strip().lower()
         note = ask("  notes (optional): ").strip()
         checks.append(Check(check_name, "pass" if answer == "y" else "fail", note))
-    print("Quit Cartes du Ciel to finish.")
+    print(f"Quit {product} to finish.")
     proc.wait()
-    crashes = crash_reports_since(start, ("skychart", "varobs", "xplanet"))
+    crashes = crash_reports_since(start, processes)
     checks.append(
         Check("no_crash_report", "fail" if crashes else "pass", ", ".join(crashes) or "none")
     )

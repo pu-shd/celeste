@@ -15,6 +15,9 @@ from pathlib import Path
 from cartes.errors import ConfigError
 
 VERSION_RE = re.compile(r"^(?P<upstream>[0-9]+\.[0-9]+-[0-9]+)-c(?P<n>[0-9]+)$")
+PRODUCT_VERSION_RE = re.compile(
+    r"(?P<base>[1-9][0-9]{0,3}\.(?:0|[1-9][0-9]?)\.(?:0|[1-9][0-9]?))-rc\.(?P<n>[1-9][0-9]{0,2})"
+)
 ARCH = "arm64"  # Apple Silicon only
 
 _PATTERNS: dict[str, tuple[str, str]] = {
@@ -53,10 +56,14 @@ def _path(env: Mapping[str, str], name: str) -> Path:
 
 
 def parse_version(version: str) -> tuple[str, int]:
+    product = PRODUCT_VERSION_RE.fullmatch(version)
+    if product is not None and int(product["n"]) <= 255:
+        return product["base"], int(product["n"])
     match = VERSION_RE.fullmatch(version)
     if not match:
         raise ConfigError(
-            f"release version {version!r} is invalid; expected <upstream>-c<N>, e.g. 4.3-5054-c1"
+            f"release version {version!r} is invalid; expected a product X.Y.Z-rc.N "
+            "(N=1..255) or historical <upstream>-c<N>"
         )
     return match["upstream"], int(match["n"])
 
