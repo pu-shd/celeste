@@ -1,6 +1,6 @@
 # DMG README draft — owner review pending
 
-The text below is rendered by the same function used for the DMG. The product-version candidate has not yet completed its full VM/native acceptance; final evidence will identify the exact source commit.
+The text below is rendered by the same function used for the DMG. The provisional1.0.0-rc.1 candidate passed the full VM/native suite and complete artifact proof from fork97552e9a353b77ea1e8b74d974138aeae55c4722 and packagingbb905056c630076165fc3772fa02cf90178fd8b8. Owner review is pending; #117 remains a release blocker.
 
 ```text
 NavCeleste 1.0.0-rc.1 for macOS (arm64)
