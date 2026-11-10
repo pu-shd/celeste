@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  bscunit, dscat, findunit, gcatunit, gcmunit, gcvunit, gpnunit, gsccompact,
+  cu_freestars, bscunit, dscat, findunit, gcatunit, gcmunit, gcvunit, gpnunit, gsccompact,
   gscfits, gscunit, lbnunit, microcatunit, oclunit, pgcunit, vocat,
   sacunit, skylibcat, skyunit, ticunit, tyc2unit, tycunit, usnoaunit,
   usnobunit, wdsunit, u_290, gaiaunit, cu_healpix,
@@ -1226,7 +1226,7 @@ begin
   if fileexists(slash(cfgcat.starcatpath[DefStar - BaseStar]) + 'star' + '.ixr') then
   begin
     if ok then
-      FindNumGcatRec(cfgcat.starcatpath[DefStar - BaseStar], 'star', iid, H.ixkeylen, rec, ok);
+      FindFreeDefaultStar(cfgcat.starcatpath[DefStar - BaseStar], iid, rec, ok);
     if ok then
     begin
       ar := rec.ra / 15;
@@ -2036,6 +2036,7 @@ var
   bsccat, gaiahip, flam, bayer: boolean;
   cst,fl,ba: string;
 begin
+  NormalizeFreeStarRecord(rec);
   rec.ra := deg2rad * rec.ra;
   rec.Dec := deg2rad * rec.Dec;
   rec.star.pmra := deg2rad * rec.star.pmra / 3600;
@@ -5724,8 +5725,7 @@ begin
           val(buf,j,k);
           if k=0 then h2:='HR'+buf
                  else h2:=buf;
-          FindNumGcatRec(cfgcat.StarCatPath[DefStar - BaseStar],
-            'star', h1, H.ixkeylen, rec, ok);
+          FindFreeDefaultStar(cfgcat.StarCatPath[DefStar - BaseStar], h1, rec, ok);
           if not ok then begin
             if SearchStar(h1,ras,des) then begin
               rec.star.valid[vsEpoch]:=false;
@@ -5750,6 +5750,10 @@ begin
           end;
           cfgshr.ConstL[i].constname := uppercase(copy(trim(row[0]),1,3));
           cfgshr.ConstL[i].pm := True;
+          if rec.star.valid[vsEpoch] then
+            cfgshr.ConstL[i].epoch1 := rec.star.epoch
+          else
+            cfgshr.ConstL[i].epoch1 := rec.options.Epoch;
           cfgshr.ConstL[i].ra1 := deg2rad * rec.ra;
           cfgshr.ConstL[i].de1 := deg2rad * rec.Dec;
           cfgshr.ConstL[i].pmra1 := deg2rad * rec.star.pmra / 3600;
@@ -5758,8 +5762,7 @@ begin
             (rec.star.valid[vsPx] and (rec.star.px>0)and(rec.star.px<0.8) and (uppercase(trim(rec.options.flabel[26])) = 'RV'));
           cfgshr.ConstL[i].px1 := rec.star.px;
           cfgshr.ConstL[i].rv1 := rec.num[1];
-          FindNumGcatRec(cfgcat.StarCatPath[DefStar - BaseStar],
-            'star', h2, H.ixkeylen, rec, ok);
+          FindFreeDefaultStar(cfgcat.StarCatPath[DefStar - BaseStar], h2, rec, ok);
           if not ok then begin
             if SearchStar(h2,ras,des) then begin
               rec.star.valid[vsEpoch]:=false;
@@ -5775,6 +5778,10 @@ begin
             else
               continue;
           end;
+          if rec.star.valid[vsEpoch] then
+            cfgshr.ConstL[i].epoch2 := rec.star.epoch
+          else
+            cfgshr.ConstL[i].epoch2 := rec.options.Epoch;
           cfgshr.ConstL[i].ra2 := deg2rad * rec.ra;
           cfgshr.ConstL[i].de2 := deg2rad * rec.Dec;
           cfgshr.ConstL[i].pmra2 := deg2rad * rec.star.pmra / 3600;

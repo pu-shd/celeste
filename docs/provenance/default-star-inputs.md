@@ -162,3 +162,45 @@ The installer refuses to overwrite altered existing output.
 These input and pipeline checks do not claim installed-default application
 acceptance. Application wiring, data retirement and optional original Hipparcos
 download/consent/conversion/rendering remain required before closing T10.8.
+
+
+## Installed-default wiring and exact retirement (native acceptance pending)
+
+The owned configuration adapter selects the generated Gaia primary and registers
+the70-record supplement once, preserving an existing custom primary and an
+explicit saved supplement disable. Existing catalog and chart units reference
+the owned lookup/flag/epoch adapter; they add no product-name literals. Each
+constellation endpoint stores its own source epoch, and drawing uses the separate
+elapsed-year values. The original proper-motion function and both HR connection
+files are unchanged. The mandatory native application driver checks configuration,
+all segments in both connection files, exact decoded positions/epochs and named
+HR lookup through the actual catalog component.
+
+`data/stars/retired-inputs.json` records exact identities of60 retired files:
+52 bundled XHIP catalog/index files, three observational XHIP merge/adjustment
+inputs, two Tycho table inputs, two full constellation-converter research inputs
+and the Hipparcos-derived coordinate-only default figure file. Converter source,
+format descriptions and upstream credits remain. The original constellation
+retirement oracle is frozen byte-for-byte; a new exact retirement layer requires
+both remaining original HR files and the complete free replacement. Duplicate
+retired payloads and stale installer/provenance entries fail the new check.
+Existing ephemeris and DSS installation vectors remain byte-for-byte, with only
+the explicit star replacement applied to their expected path calculations.
+
+The installation manifest covers1181 exact files. Removing the53 shipped NC
+star/coordinate data findings leaves133 unrelated unresolved findings visible;
+no new pending finding or rehashed exception is allowed. The limited BSC finding
+is restricted to the exact selected-facts hash and52 generated bright catalog
+members; it is not added to either blanket source-code or data license allowlists.
+The build must generate/verify/install107 outputs in the isolated VM/container;
+the installer still requires every actual source file before copying anything.
+
+The additional69 upstream paths have explicit before/after identities, issue117,
+reason and provenance in config/nonbranding-upstream-allowlist.json. They are
+reported separately from the same17 rebrand paths. The immutable upstream and
+prebrand inventories, original PO files, frozenT12.6 notices and CHANGES.md are
+unchanged. All new identity references still go through cu_branding.pas.
+
+The full1.0.0-rc.2 build, rendering and old-catalog comparison are pending.
+The optional consent/download/conversion flow is a following implementation;
+this partial issue milestone does not claim T10.8 completion or release approval.

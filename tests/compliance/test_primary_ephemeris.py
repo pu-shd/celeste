@@ -60,6 +60,13 @@ def test_only_new_ephemeris_install_paths_are_added() -> None:
         "data/constellation/TirionConstLCoord.cln",
     }
     assert len(retired) == 100
+    # Retain the original ephemeris vector while applying the exact NC retirement.
+    from tools.compliance.star_retirement import COORDINATE_PATH, check
+
+    report = check(ROOT)
+    assert report["result"] == "pass", report["errors"]
+    retired.add(COORDINATE_PATH.removeprefix("tools/"))
+    assert len(retired) == 101
     assert after == [path for path in before if path not in retired] + [
         f"data/jpleph/default-de441-{number}.bsp" for number in (1, 2)
     ] + ["data/jpleph/catoastro-planfit.bin"]

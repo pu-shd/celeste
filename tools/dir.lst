@@ -3,7 +3,6 @@ cat
 cat/DSoutlines
 cat/milkyway
 cat/openngc
-cat/xhip
 data
 data/Themes
 data/Themes/default
@@ -32,3 +31,5 @@ data/script
 data/stars
 data/varobs
 doc
+cat/gaia-default
+cat/bright-stars

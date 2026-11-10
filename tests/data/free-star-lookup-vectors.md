@@ -11,3 +11,14 @@ HR99999 must fail. Endpoint elapsed-year vectors at2026 are10 for Gaia2016,
 26 for BSC2000, and34.75 for a legacy endpoint with fallback1991.25.
 The connection files remain byte-for-byte; only lookup and per-endpoint epochs
 are added. No Hipparcos/Tycho observation enters these vectors or catalogs.
+
+Application integration vectors, recorded before wiring: a fresh configuration
+selects the bundled Gaia primary and the70-record bright supplement. A missing
+old bundled xhip path falls back to Gaia; an existing custom primary remains.
+The owned supplement is registered once, and an explicit saved disable remains
+disabled. Both retained HR connection files must load every segment with endpoint
+epoch2016 or2000 matching its resolved catalog record. Named HR lookup uses the
+same complete identifier map. Unknown-motion flags remain unknown on rendering
+records. Two independent copies of each mixed-epoch segment use elapsed years10
+and26 at2026 rather than a shared elapsed time. Legacy coordinate-only segments
+remain outside this proper-motion path. No settings schema/version is changed.

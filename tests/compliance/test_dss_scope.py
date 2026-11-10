@@ -66,5 +66,18 @@ def test_install_paths_remove_only_realsky_entries(filename: str) -> None:
     # T10.7 adds only the two mandatory catalog attribution notices.
     if filename == "tools/cat.lst":
         expected |= {"cat/openngc/NOTICE.txt", "cat/DSoutlines/NOTICE.txt"}
+    # T10.8 replaces exactly the reviewed star payload; the DSS oracle stays intact.
+    from tools.compliance.star_retirement import check
+    from tools.data_pipeline.default_stars import read_recipe
+
+    report = check(ROOT)
+    assert report["result"] == "pass", report["errors"]
+    retired_stars = json.loads((ROOT / "data/stars/retired-inputs.json").read_text())
+    expected -= {row["path"].removeprefix("tools/") for row in retired_stars["files"]}
+    expected.discard("cat/xhip")
+    expected.discard("cat/xhip/src")
+    expected |= {"cat/gaia-default", "cat/bright-stars"}
+    if filename == "tools/cat.lst":
+        expected |= set(read_recipe(ROOT))
     actual = set((ROOT / filename).read_text().splitlines())
     assert actual == expected

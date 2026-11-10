@@ -134,7 +134,7 @@ behavior is provided by Lazarus LCL CheckLst; Pascal Script remains credited
 separately above. Spec, process attestation and exact VM vector comparison:
 docs/specs/checklst.md and docs/provenance/checklst.md.
 
-Gaia DR3 / XHIP star catalog and CDS services
+Gaia DR3 free default star catalog and CDS services
 
 Credit: ESA/Gaia/DPAC. Gaia mission data are processed by the Gaia Data
 Processing and Analysis Consortium. DPAC funding comes from national
@@ -142,15 +142,16 @@ institutions, particularly those participating in the Gaia Multilateral Agreemen
 Gaia DR3 data/release documentation: https://www.cosmos.esa.int/web/gaia/data-release-3
 https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/
 
-The bundled cat/xhip catalog combines Gaia DR3 with V/137 Extended Hipparcos
-Compilation (XHIP, Anderson and Francis2012). Original Hipparcos identifiers:
+The former bundled cat/xhip catalog is retired. Historical upstream conversion
+credits: V/137 Extended Hipparcos Compilation (XHIP, Anderson and Francis2012).
+Original Hipparcos identifiers:
 I/239 (ESA1997); Bright Star Catalogue V/50 (Hoffleit and Warren1991);
 HD-DM-GC-HR-HIP-Bayer-Flamsteed Cross Index IV/27A (Kostjuk2002).
 Catalog access/curation: CDS, Centre de Donnees astronomiques de Strasbourg,
 France, through VizieR. https://vizier.cds.unistra.fr/
 Conversion/selection/merge into CatGen binary records and indexes: Patrick
 Chevalley / SkyChart. Original conversion source and table identifiers remain
-in tools/cat/xhip/src/Readme, makexhip.sh and the Gaia cross-match inputs.
+in tools/cat/xhip/src/Readme and makexhip.sh; observational inputs are removed.
 These credits do not assign one catalog's terms to every merged field.
 
 JPL DE440/DE441 planetary and lunar ephemerides
@@ -230,3 +231,30 @@ and is retired. See docs/provenance/bgrabitmap-grant.md.
 libavif original API portions: Copyright 2019 Joe Drago. All rights reserved.
 BSD-2-Clause terms are retained alongside the BGRABitmap wrapper grant.
 Full terms: LICENSES/BSD-2-Clause.txt; original notices remain in libavif.pas.
+
+
+Free default star catalogs (T10.8)
+
+Credit: ESA/Gaia/DPAC;62723 Gaia DR3 G<=8 observations, epoch2016.
+New compact Catgen adaptation by NavCeleste contributors,2026:
+CC-BY-SA-3.0-IGO, https://creativecommons.org/licenses/by-sa/3.0/igo/.
+Selection, sorting and format quantization are adaptations; source measurements,
+photometric bands and unknown-value status are retained. No ESA endorsement.
+
+Bright Star Catalogue,5th Revised Edition, Hoffleit and Warren(1991),
+Yale University Observatory, via HEASARC BSC5P:
+https://heasarc.gsfc.nasa.gov/W3Browse/all/bsc5p.html
+Exactly70 selected pre-Hipparcos factual observations fill measured bright-star
+gaps, retaining epoch2000 and V. No complete BSC catalog is redistributed.
+Limited scope/attribution: LICENSES/LicenseRef-BSC5-Limited-Facts.txt;
+inputs, transforms and output pins: data/stars/default-inputs.json and catalogs.json
+in corresponding source. Native precision checks preserve unknown observations.
+
+Hipparcos/Tycho data are not shipped in the default or corresponding source.
+Optional original Hipparcos user downloads require explicit prior acceptance:
+Hipparcos/Tycho data copyright ESA, CC BY-NC3.0IGO, non-commercial use only.
+https://creativecommons.org/licenses/by-nc/3.0/igo/
+ESA1997, The Hipparcos and Tycho Catalogues, ESA SP-1200, CDS I/239.
+When installed privately, the local download manifest and NOTICES record source,
+acceptance date, input SHA and converted file hashes. No converted NC catalog is
+rehosted or distributed by this fork.
