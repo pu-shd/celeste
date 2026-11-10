@@ -5,7 +5,7 @@ unit cu_profileimport_ui;
 interface
 procedure OfferPreviousProfileImport(const Previous, Target: String);
 implementation
-uses SysUtils, Dialogs, cu_branding, cu_profileimport;
+uses SysUtils, Controls, Dialogs, cu_branding, cu_profileimport;
 procedure OfferPreviousProfileImport(const Previous, Target: String);
 var Accepted: Boolean;
 begin
