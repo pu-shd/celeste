@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "replaced": [
+      "(^|/)(ipro|iphtml|xmlparser|mrecsort|recordsort|enhedits|catoedits|upsi_checklst|checklst|getdss|plan404|sofa|grappavar|poly\\.c|xhip|hipparcos|tycho)",
+      "(destructor|sofa|hipparcos|tycho|xhip|grappavar)",
+      "(^|/)turbopower_ipro(/|$)",
+      "(^|/)(u_projection|skylibcat)\\.pas$"
+    ],
+    "data": [
+      "(^|/)(data|cat|catalogs?|textures?|milky.?way|constell[^/]*|samples?)(/|\\.)",
+      "\\.(fit|fits|jpg|png|dat|cat|cdc)$"
+    ],
+    "security": [
+      "(network|https?|tls|ssl|openssl|synapse|socket|download|parser|xml|votable|fits|cu_vo|cu_samp|cu_catalog)",
+      "(^|/)(pu_search|pu_getdss|cu_database|cu_fits|cu_catalog|cu_vodata|cu_vocatalog|cu_vodetail)\\.pas$",
+      "(^|/)u_constant\\.pas$"
+    ],
+    "rebrand": [
+      "^(?:install_darwin\\.sh|skychart/Makefile\\.in|skychart/catgen\\.lpr|skychart/cdc\\.lpr|skychart/component/downloaddialog/downloaddialog\\.pas|skychart/cu_httpdownload\\.pas|skychart/fu_config_solsys\\.pas|skychart/pu_about\\.pas|skychart/pu_catgen\\.pas|skychart/pu_main\\.pas|skychart/pu_splash\\.pas|skychart/pu_updcatalog\\.pas|skychart/u_constant\\.pas|skychart/u_help\\.pas|varobs/u_param\\.pas|varobs/variables1\\.pas|varobs/varobs\\.lpr)$"
+    ]
+  }
+}

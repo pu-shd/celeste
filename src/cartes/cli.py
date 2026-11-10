@@ -201,6 +201,18 @@ def cmd_upstream_check(args: argparse.Namespace) -> Any:
     lock = locks.load_upstream(args.repo_root)
     runner = SubprocessRunner()
     if "based_on" in lock.raw:
+        if getattr(args, "open_issue", False):
+            from cartes.tracking import detect
+
+            report = detect(
+                runner,
+                args.repo_root,
+                lock.raw["based_on"],
+                os.environ.get("CARTES_GITHUB_REPO", ""),
+            )
+            if args.write:
+                atomic_write_json(args.repo_root / "upstream-merge-proposal.json", report)
+            return report
         notice = upstream.fork_proposal(runner, lock)
         if notice is None:
             return {"update": False, "upstream_version": lock.upstream_version}

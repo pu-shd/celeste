@@ -30,6 +30,16 @@ jobs:
           docker-compose version
       - name: Container lint, type, and test suite
         run: ./scripts/test.sh --container
+      - name: Retain test results and reviewed upstream fixture
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packaging-tests-and-upstream-fixture
+          if-no-files-found: error
+          path: |
+            build/test-results/junit.xml
+            tests/data/upstream/5054-5056.json
+            tests/data/upstream/5054-5056.md
 
   validate-inputs:
     runs-on: ubuntu-24.04

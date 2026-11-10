@@ -48,6 +48,17 @@ history.
 
 ## Review notes
 
+- W15 upstream tracking is issue-only; see [the merge procedure](../upstream-merge.md).
+  Upstream 4.3-5056 is already incorporated, including its Sesame and Celestrak
+  fixes. Do not offer those upstream-authored changes back as NavCeleste work.
+- Candidates to offer remain the original BGRABitmap qualification fix
+  (`4d606118`) and bundle-relative library loading (`2774e567`). Also assess the
+  original explicit-profile-import early-exit diagnostics and native URL test
+  vectors for general usefulness. Extract a small patch and check provenance
+  before adding any candidate to the owner's outgoing draft.
+- Clean-room replacements must not be described as ports of upstream changes.
+  Keep product-specific identity/catalog policy separate from general bug fixes.
+
 - No sending action is authorized by this file.
 - Use the final build/source references in navceleste-handoff.md before sending.
 - Keep licensing questions specific; do not imply that a project-wide grant
