@@ -1763,3 +1763,42 @@ normal1.0.0-rc.2 VM/native acceptance follows packaging CI and remains pending.
 The optional original Hipparcos flow and fixed old-catalog sample comparison
 remain open in #117. New worktree ws/T10.8-optional-hip begins from the accepted
 Part A source branch; it has no implementation yet. No final handoff is claimed.
+
+
+T10.8 Part A normal acceptance passed:1.0.0-rc.2 full tooling fetch--provisional,
+VM build and automated native suite all PASS. Forkddc3f0bd16f9c16e058645e793417318e342e4bb,
+packagingPR138 actualmainf94843e1abf02bda54f1c25a1a8ea84072891146. Fork review/main
+CI42790631525/42792793869 and packaging review/main42792908542/42793336442 all PASS.
+600 packaging and451 source local checks,0 skips. Build log:
+`/Users/bino/cartes-work/sign/1.0.0-rc.2/arm64/logs/build.log`;
+native report `.../reports/native-candidate.json`. Full artifact proof:
+`work/catoastro-execution/1.0.0-rc.2-candidate-proof.json`.
+
+The new catalog.free_default and render.free_default_stars automated checks pass:
+62793 native records,107 exact outputs,2853 aliases,820 required endpoints,
+1395 segments/2790 endpoints/232 mixed-epoch segments. Actual Gaia-only primary
+plus owned bright supplement render has31797 changed pixels,29212 outside the
+legend; saved chart settings differ only in ShowStars. All unrelated star catalogs
+are off. Identity/About/network/import/version checks,37 native texture renders,
+41 link maps/11 required maps/11 ARM64 Mach-O files and43 overlays also pass.
+1181 installed data files match exactly,133 unrelated pending findings remain.
+No retired NC star payload remains in the candidate or corresponding source;
+the source scan also rejects duplicates by recorded size/hash and any original
+optional53MB input. Source contains pinned free inputs and generation recipe,
+with no committed generated star catalogs. Canonical identity SHA:
+b4cd768642bb8813a4def9f47142e511bcd96b46209280447c82434ac41b1c6e.
+Source archive SHA0eb14f6a21d6468abd01c80b0b1726ceed88b9d4d375540778c4252d7ff9d1ef;
+unsigned LOCAL DMG SHA950f63345c18e8496bd84a6e3f926e0e212a6c5964b59911fce6222a080b6bc0.
+No signing/notarization/verification/publishing or release creation ran.
+
+T10.8 Part B continues in draftSourcePR50, ws/T10.8-optional-hip. The original
+public-format parser passes33 actual macOS vectors; core private installation
+now passes18 actual macOS checks with the bundled converter and owned synthetic
+records, including six-digit HIP IDs, measured-zero/negative values, decline,
+prior terms SHA, exact private manifest and re-use/collision checks. A first
+native install rejected the wrong in-memory header structure; it now reads the
+actual on-disk header and validates staging before atomic installation. Native
+production-original download/consent widgets/conditional credits/rendering and
+fixed old-catalog sample comparison remain open. #117 is not closed; no final
+handoff is claimed. The same17 rebrand paths and frozen legal/scientific evidence
+remain unchanged, with explicit scientific-feature identities tracked separately.
