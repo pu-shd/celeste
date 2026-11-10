@@ -120,3 +120,9 @@ fallback. Per-endpoint epoch fields and application callers still need wiring;
 the data is not yet the installed default. No existing proper-motion model or
 frozen scientific observations are changed. Native logs retain both the first
 lookup failure and successful full820-identifier run.
+
+
+The star-catalog work branch now follows the accepted product-version policy and
+reserves1.0.0-rc.2 in the single canonical branding unit. The accepted main
+version1.0.0-rc.1 and its evidence remain unchanged. The installed-default and
+optional-download tasks remain open; this reservation does not claim acceptance.
