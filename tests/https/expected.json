@@ -1,6 +1,23 @@
 {
   "version": "3.5.9",
-  "url": "https://raw.githubusercontent.com/openssl/openssl/45e844fa2a14ec92d146bd8f5778ac130b6625fb/LICENSE.txt",
-  "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
-  "bytes": 10175
+  "endpoints": [
+    {
+      "url": "https://raw.githubusercontent.com/openssl/openssl/45e844fa2a14ec92d146bd8f5778ac130b6625fb/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "bytes": 10175,
+      "name": "openssl-license"
+    },
+    {
+      "name": "gnu-hello-signature",
+      "url": "https://ftp.gnu.org/gnu/hello/hello-2.12.2.tar.gz.sig",
+      "sha256": "3a574b899490cbf4f3b681935d87a3bb3f2b3328859a54fec0de56c748f87cab",
+      "bytes": 488
+    },
+    {
+      "name": "python-asc",
+      "url": "https://www.python.org/ftp/python/3.13.0/Python-3.13.0.tar.xz.asc",
+      "sha256": "23940696118cb1ca04567200387e7fa6b311a1c9b689a630c30698879a078abc",
+      "bytes": 963
+    }
+  ]
 }

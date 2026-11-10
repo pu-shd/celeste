@@ -40,6 +40,7 @@ case "${1:---container}" in
         --directory build/compile --output build/compile-summary.json
       NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/vector-math-tests.sh
       ./scripts/poly-vectors.sh
+      NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/https-policy-vectors.sh
 
       NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/gaia-density-vectors.sh
       NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/ephemeris-vectors.sh
