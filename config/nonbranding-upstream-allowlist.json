@@ -738,7 +738,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "fa6f03f070febd42a48009ec1911f0a239601c27"
+        "git_blob_sha1": "6b4f66f33509c287983da84ba4551a0e30593927"
       },
       "issue": 117,
       "reason": "Reference the owned optional catalog consent/credit adapter while preserving canonical product identity.",
