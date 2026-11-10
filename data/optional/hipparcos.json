@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "component": "optional-hipparcos",
+  "distributed_data": false,
+  "source_urls": [
+    "https://vizier.cfa.harvard.edu/ftp/cats/I/239/hip_main.dat",
+    "https://cdsarc.cds.unistra.fr/ftp/cats/I/239/hip_main.dat"
+  ],
+  "bytes": 53316318,
+  "sha256": "58ceabb104d647160d9437ce6e513a02a036bb4ad9f8879a5a22fd52943616e0",
+  "source_catalog": "CDS I/239, ESA Hipparcos Main Catalogue (1997)",
+  "reference_epoch": 1991.25,
+  "frame": "ICRS",
+  "band": "V",
+  "records": 118218,
+  "record_bytes_without_newline": 450,
+  "missing_position_rows": 263,
+  "missing_vmag_rows": 1,
+  "format_reference": {
+    "url": "https://vizier.cfa.harvard.edu/ftp/cats/I/239/ReadMe",
+    "bytes": 69036,
+    "sha256": "7a7d54903d16460a76c240f07c41b019d57becfd27b5dfa2908e828f52f90c27"
+  },
+  "terms": {
+    "text": "Hipparcos/Tycho data © ESA, CC BY-NC 3.0 IGO, non-commercial use only. Accept these terms before downloading or converting the optional catalog. Cite: ESA (1997), The Hipparcos and Tycho Catalogues, ESA SP-1200; CDS catalog I/239. License: https://creativecommons.org/licenses/by-nc/3.0/igo/",
+    "sha256": "6eb49ec4055935c7a69867dd9019d0cef11cfc9a9d7a16b5bc599b9d4a299336",
+    "license": "CC-BY-NC-3.0-IGO",
+    "license_url": "https://creativecommons.org/licenses/by-nc/3.0/igo/",
+    "accept_before_download": true
+  },
+  "fields": {
+    "hip": [
+      9,
+      14
+    ],
+    "vmag": [
+      42,
+      46
+    ],
+    "ra_deg": [
+      52,
+      63
+    ],
+    "dec_deg": [
+      65,
+      76
+    ],
+    "parallax_mas": [
+      80,
+      86
+    ],
+    "pmra_cosdec_mas_year": [
+      88,
+      95
+    ],
+    "pmdec_mas_year": [
+      97,
+      104
+    ]
+  },
+  "status": "pinned-input-only; consent, conversion and native application gates pending"
+}
