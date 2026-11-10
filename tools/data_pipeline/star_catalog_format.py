@@ -3,7 +3,8 @@
 """Deterministic fixed-width Catgen inputs; never execute the converter here.
 
 The public project interface is defined by the application's project reader.
-ID format1 is an unsigned64-bit ID; output region index0 selects50 files.
+Gaia IDs use19-character text fields so search keys retain every digit.
+Output region index0 selects50 files; the BSC IDs fit the binary integer format.
 """
 
 from __future__ import annotations
@@ -121,7 +122,7 @@ def encode_catalog(
         "equinox": "2000",
         "epoch": str(epoch),
         "magmax": "8" if source == "gaia-dr3" else "6.5",
-        "identifierformat": "1",
+        "identifierformat": "0" if source == "gaia-dr3" else "1",
         "highprecpm": "1",
     }
     fields = {"numitem": "33", "idprefix": "1"}

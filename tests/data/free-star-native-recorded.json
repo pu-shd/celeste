@@ -105,5 +105,11 @@
       8728,
       8775
     ]
-  }
+  },
+  "identifier_storage": {
+    "gaia": "ASCII19, complete source-ID search keys",
+    "bsc": "QWord, HR identifiers"
+  },
+  "native_required_hr_lookups": 820,
+  "native_endpoint_epoch_vectors": 3
 }

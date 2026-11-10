@@ -59,7 +59,8 @@ Primary references: [ESA Gaia archive](https://gea.esac.esa.int/archive/),
 
 The separate Gaia and bright-star Catgen projects retain source epochs2016
 and2000, and distinguish mG from mV. Catgen short names fit its four-byte
-header; ID format1 preserves64-bit Gaia source IDs and HR numbers. Unknown
+header;19-character ASCII Gaia identifiers and binary BSC identifiers preserve
+all original source-ID digits and HR numbers. Unknown
 motion/parallax/photometry is explicitly flagged; negative measured Gaia
 parallaxes remain measured values. The full BSC input is research-only.
 
@@ -89,3 +90,33 @@ log, followed by the recorded integer-format regression and successful run.
 This proves conversion only. The installed default, original-data retirement,
 constellation references, fixed old-catalog comparison, optional consented
 download/conversion, and complete native application rendering remain open.
+
+
+## Identifier lookup and constellation reference epochs (implementation in progress)
+
+The first full-input conversion proved numerical records, but the new actual
+lookup vectors exposed Catgen's binary-ID index-width behavior: the primary
+search key width follows the stored8-byte QWord field, truncating a19-digit
+Gaia identifier plus prefix. The pipeline now uses the existing text-ID format
+with19 characters for Gaia. This preserves every digit and gives the search
+index its complete width without changing Catgen or any recorded F1–F5 oracle.
+BSC's short HR identifiers retain the binary format. A failing project regression
+records the required format choice, and another full conversion/recomparison
+passes all62793 records with unchanged numerical residuals.
+
+The owned `cu_freestars.pas` adapter resolves the already-used HR keys to Gaia
+source IDs or the selected BSC facts. The matching uses the BSC input privately
+as research; the exported associations contain only existing HR keys and source
+IDs, with no BSC observation outside the70 selected facts. All820 distinct
+endpoints in the two retained connection files resolve through the actual native
+reader and index after the text-ID correction. The connection files themselves
+remain byte-for-byte. Additional named-star aliases are being measured; names
+outside the compact default's selection must be reported as unavailable rather
+than filled with unapproved observations.
+
+Gaia observations retain epoch2016; BSC facts retain epoch2000. The adapter's
+recorded year-offset vectors are10/26 years at2026 and34.75 for a legacy1991.25
+fallback. Per-endpoint epoch fields and application callers still need wiring;
+the data is not yet the installed default. No existing proper-motion model or
+frozen scientific observations are changed. Native logs retain both the first
+lookup failure and successful full820-identifier run.

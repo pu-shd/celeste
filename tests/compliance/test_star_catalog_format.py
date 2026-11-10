@@ -91,3 +91,22 @@ def test_catalog_format_rejects_ambiguous_or_unrepresentable_inputs(mutation: st
         stars = [Star("gaia-dr3", "1", 1, 2, 2016, 1e30, 0, 5, "G")]
     with pytest.raises(ValueError):
         encode_catalog(stars, **options)
+
+
+def test_gaia_identifier_search_keys_fit_all_nineteen_digits() -> None:
+    star = Star("gaia-dr3", "1234567890123456789", 1, 2, 2016, 0, 0, 5, "G")
+    encoded = encode_catalog(
+        [star],
+        name="star",
+        title="Gaia DR3 G to8",
+        input_name="stars.txt",
+        output_name="gaia-default",
+    )
+    project = configparser.ConfigParser()
+    project.read_string(encoded.project)
+    # Catgen derives primary search-key width from the stored ID field width.
+    # Text19 preserves the complete source ID, while QWord8 truncates that key.
+    assert project["Page2"]["identifierformat"] == "0"
+    assert project["Page3"]["fieldlength2"] == "19"
+    assert project["Page3"]["label3"] == "Gaia DR3"
+    assert project["Page4"]["index"] == "1"
