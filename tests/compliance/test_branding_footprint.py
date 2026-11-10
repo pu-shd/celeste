@@ -7,6 +7,31 @@ from typing import Any
 from tools.compliance.branding_footprint import compare
 
 
+def test_readable_report_preserves_reasons_features_and_retired_paths(tmp_path: Path) -> None:
+    from tools.compliance.branding_footprint import readable_report
+
+    tree(tmp_path)
+    (tmp_path / "unit.pas").write_text("feature implementation")
+    result = compare(tmp_path, inventory(), {}, feature_changes=feature())
+    report = readable_report(result)
+    assert "PASS" in report
+    assert "unit.pas" in report and "Resolve retained HR references" in report
+    assert "retired.pas" in report and "retired" in report
+    assert "#117" in report and "default-star-inputs.md" in report
+
+
+def test_readable_report_shows_branding_reasons_and_gate_failures(tmp_path: Path) -> None:
+    from tools.compliance.branding_footprint import readable_report
+
+    tree(tmp_path)
+    (tmp_path / "unit.pas").write_text("branding reference")
+    result = compare(tmp_path, inventory(), {"unit.pas": "Reference the canonical branding unit"})
+    assert "Reference the canonical branding unit" in readable_report(result)
+    failed = compare(tmp_path, inventory(), {})
+    assert "FAIL" in readable_report(failed)
+    assert "unallowlisted upstream branding edit" in readable_report(failed)
+
+
 def blob(text: str) -> dict[str, str]:
     data = text.encode()
     digest = hashlib.sha1(

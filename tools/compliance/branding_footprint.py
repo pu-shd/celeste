@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 from pathlib import Path
 from typing import Any
@@ -133,6 +134,59 @@ def check(root: Path) -> dict[str, Any]:
     return compare(root, json.loads(raw), allowed["files"], feature_changes=features)
 
 
+def readable_report(result: dict[str, Any]) -> str:
+    """Render every changed/retired upstream path without relaxing the JSON gate."""
+    lines = [
+        "# NavCeleste upstream footprint",
+        "",
+        "Gate: " + str(result["result"]).upper(),
+        "",
+        "Upstream: " + str(result.get("upstream_tag")),
+        "Commit: " + str(result.get("upstream_commit")),
+        "",
+        "Rebrand paths require the canonical identity unit and unchanged PO overlays.",
+        "Scientific-feature edits keep their exact before/after identities and evidence.",
+        "Earlier remediation includes SPDX/dates, dependency replacements and build fixes;",
+        "see CHANGES.md and docs/provenance for component-specific history.",
+        "This report grants no license rights and creates no allowlist entries.",
+        "",
+    ]
+
+    def entry(path: str, reason: str) -> None:
+        lines.append("<pre>" + html.escape(path + " — " + reason) + "</pre>")
+
+    sections = (
+        ("Branding", result.get("rebrand_modified", [])),
+        ("Scientific features", result.get("feature_modified", [])),
+        ("All modified upstream files", result.get("upstream_modified", [])),
+        ("Retired upstream files", result.get("retired", [])),
+    )
+    for title, paths in sections:
+        lines.extend(["## " + title + f" ({len(paths)})", ""])
+        for path in paths:
+            reasons = []
+            if path in result.get("allowlist", {}):
+                reasons.append(result["allowlist"][path])
+            if path in result.get("feature_allowlist", {}):
+                feature = result["feature_allowlist"][path]
+                reasons.append(f"#{feature['issue']}: {feature['reason']} ({feature['evidence']})")
+            if not reasons:
+                reasons.append(
+                    "Prebrand retirement/replacement; see CHANGES.md and docs/provenance."
+                    if path in result.get("retired", [])
+                    else "Prebrand licensing metadata/build/replacement remediation; "
+                    "see CHANGES.md and docs/provenance."
+                )
+            entry(path, " ".join(reasons))
+        lines.append("")
+    lines.extend(["## Gate errors", ""])
+    for error in result.get("errors", []):
+        entry("error", error)
+    if not result.get("errors"):
+        lines.append("none")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
@@ -144,6 +198,7 @@ def main() -> int:
     output = args.root / "build/branding-footprint.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n")
+    output.with_suffix(".md").write_text(readable_report(result))
     print(json.dumps(result, indent=2))
     return int(result["result"] != "pass")
 
