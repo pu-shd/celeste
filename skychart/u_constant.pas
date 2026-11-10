@@ -584,9 +584,9 @@ const
   Horizon_Help = 'https://ssd.jpl.nasa.gov/?horizons_doc#intro';
 
   //Default URL
-  URL_WebHome = 'https://www.ap-i.net/skychart';
-  URL_Maillist = 'https://groups.io/g/skychart';
-  URL_BugTracker = 'https://www.ap-i.net/mantis/';
+  URL_WebHome = ProductHomeURL;
+  URL_Maillist = ProductSupportURL;
+  URL_BugTracker = ProductSupportURL;
   URL_DocPDF = 'https://www.ap-i.net/pub/skychart/doc/';
 
   URL_DELTAT     = 'https://www.ap-i.net/pub/skychart/deltat/deltat.txt';
