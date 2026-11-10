@@ -1707,3 +1707,28 @@ T12.7 agent implementation accepted:1.0.0-rc.1 full normal fetch--provisional/bu
 T12.4 acceptance closed in #42 (https://github.com/pu-shd/cartes/issues/42#issuecomment-6761612319) against full c9 and its complete artifact proof. The c8 failure and corrected probe remain preserved.
 
 T10.8 next-candidate work: draft Source46 headf1db27b4c009cc66125ddf7436084b5f713edaae follows accepted main and reserves1.0.0-rc.2 centrally.387 local source checks pass,0 skips. The actual converter/reader validates all62793 records, and the actual index/lookup program passes all820 existing constellation endpoints plus3 separate epoch,5 unknown-observation and6 invalid-metadata vectors. Gaia IDs use the public text-ID format19 to avoid truncated binary-ID search keys; no Catgen code or frozen F1–F5 oracle changed. A second full conversion using the independently compiled acceptedrc1 converter reproduces all104 catalog files byte-for-byte. Only identifier associations are exported from the research matching; no BSC observation beyond the70 approved gap facts. Original optional Hipparcos input is pinned from official CDS VizieR (53316318bytes, SHA58ceabb104d647160d9437ce6e513a02a036bb4ad9f8879a5a22fd52943616e0); metadata only is committed, actual NC data stays outside the repository/artifacts. Default activation/retirement, per-endpoint epochs, old-catalog comparison and full optional UI/consent/download/conversion/rendering remain open. Release approval stays false (current candidate186 pending datasets).
+
+
+T10.8 build-time pipeline milestone: Source46 now pins the62723-row Gaia query,
+exactly70 selected pre-Hipparcos BSC facts,2853 HR associations, and the107-file
+output recipe (104 catalogs plus3 verbatim metadata copies). No generated binary
+catalog output is committed. Fresh macOS VM proof
+`work/catoastro-execution/117-default-pipeline-native-proof.json` passes every
+record, all2853 native lookups,820 required endpoints, separate epochs/unknown
+values/malformed-map vectors, and all107 exact sizes/hashes before installation.
+Two earlier prototype failures are retained: the prototype copied a nonexistent
+companion Frameworks directory, then the new verifier used Python3.10's zip
+keyword on the build VM's Python3.9.6. The deployment regression precedes the
+compatibility fix; the same numeric and hash gates now pass on the actual VM.
+These are intermediate proofs; default activation, data retirement, native app
+rendering and optional Hipparcos consent/download/conversion remain open.
+
+Owner rebrand maintenance rule: canonical identity remains in cu_branding.pas;
+original PO files stay unchanged, with43 product-name overlays. FrozenT12.6
+notices and CHANGES.md stay byte-identical. The rebrand footprint remains17
+reviewed upstream paths, measured against upstream/4.3-5056 and the immutable
+prebrand inventory. Subsequent #117 scientific-data/application edits must be
+reported separately with an explicit per-file issue/reason/evidence and exact
+before/after identities; they do not become blanket rebrand exceptions.
+The footprint tests reject later unreviewed edits, stale entries, changed
+translations, resurrection of retired source and altered frozen notices.
