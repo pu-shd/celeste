@@ -5,3 +5,5 @@ services:
       dockerfile: Dockerfile.tests
     image: cartes-tests:local
     network_mode: none
+    volumes:
+      - ./build/test-results:/work/build/test-results
