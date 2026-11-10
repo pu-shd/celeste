@@ -143,7 +143,7 @@ recorded from the current build where outputs must stay identical).
 1. Read `AGENTS.md` in both repositories. Apple Silicon only. No secrets, certificates,
    `.env*`, build output, `CLAUDE.md` or `.claude/` in commits.
 2. One task per branch: `ws/<task-id>-<slug>` (for example `ws/T2.1-fcl-xml`). Pull requests
-   go to the fork's `main` (code, data) or the packaging repo's `main` (tooling). Small,
+   go to the fork's `main` (code, data) or the packaging repo's `navceleste` (tooling). Small,
    focused commits; refactors and behavior changes in separate commits; no agent
    attribution in commit messages.
 3. Tests first. For a replacement, first add tests (or recorded test vectors) that pass on
@@ -161,6 +161,12 @@ recorded from the current build where outputs must stay identical).
    listed here.
 
 ### Clean-room protocol
+
+For every upstream merge, changes to clean-room-replaced code (`mrecsort` →
+`recordsort`, `enhedits` → `catoedits`, CheckLst / `upsi_checklst`) are never
+ported by reading upstream's code. If the behavior change matters, a new spec,
+review and implementation run in separate processes with no shared source
+context, as in T5/T6/T8.4. See [the upstream merge procedure](../upstream-merge.md).
 
 Applies to tasks marked **clean-room** (T5, T6, T9, optional T3.2 and T8.2).
 
@@ -347,6 +353,31 @@ Icon, release-note and DMG README outputs remain drafts for owner review.
 | Task | Description | Accept |
 | --- | --- | --- |
 | T14.1 | Full release run for NavCeleste 1.0: prepare (non-provisional), build, candidate test, sign, notarize, final clean-VM test, `publish --dry-run` | All stages complete; **OWNER** answers the manual questions and approves publishing |
+
+### W15. Routine upstream tracking (#120)
+
+Follow [docs/upstream-merge.md](../upstream-merge.md) for every incoming tag.
+Weekly and manual detection uses only the default token with `contents: read`
+and `issues: write`; one issue per newer tag, updated on repeat, no PR or merge.
+Versioned relevance rules and the offline 4.3-5054→4.3-5056 golden fixture cover
+replaced code, shipped/retired data, security and the 17 rebrand paths. Bug and
+security fixes receive prompt review; features are assessed for relevance;
+replaced areas or data require owner approval.
+
+Mirror whole tags as `upstream/<tag>` and merge through fork-main PRs, never
+cherry-picks. Revert unwanted changes with a recorded reason. Require incoming-
+delta license scans, SPDX/REUSE metadata for new files, provenance for new data,
+all fork gates, a packaging pin PR into `navceleste`, and a full VM build plus
+automated native tests. Ambiguous rights go into `license_review`, never an
+unjustified allowlist. Use the fork's CI-published Markdown/JSON footprint report
+before resolving conflicts. Preserve the clean-room operating rule above.
+
+The #92 merge of 4.3-5056 is the completed end-to-end exercise; the procedure links
+its fork/packaging PRs, all gates and accepted c2 VM/native evidence. Keep
+[the upstream-message draft](navceleste-upstream-message.md) current with original
+fixes worth offering. Drafts only; the owner sends them. W15 does not authorize
+new upstream merges or any release stage. See [W15 handoff](w15-handoff.md) for
+deployed workflow and fixture CI evidence when accepted.
 
 ## Schedule and dependencies
 
