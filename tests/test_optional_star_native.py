@@ -137,3 +137,28 @@ def test_vm_exports_optional_driver_outside_candidate(tmp_path: Path, repo_root:
         == tmp_path / "out/staged/native-tests/optional-stars/optional-original-driver"
     )
     assert validate_driver(result.optional_star_driver) == result.optional_star_driver
+
+
+@pytest.mark.parametrize(
+    "checks",
+    [
+        [],
+        [{"name": "catalog.optional_original", "kind": "manual", "result": "pass"}],
+        [{"name": "catalog.optional_original", "kind": "automated", "result": "fail"}],
+        [{"name": "catalog.optional_original", "kind": "automated", "result": "not_run"}],
+        [{"name": "catalog.optional_original", "kind": "automated", "result": "pass"}] * 2,
+    ],
+)
+def test_imported_report_cannot_omit_or_skip_optional_gate(checks: list[dict[str, str]]) -> None:
+    from cartes.optional_star_native import require_report_check
+
+    with pytest.raises(IntegrityError):
+        require_report_check({"checks": checks})
+
+
+def test_imported_report_requires_one_automated_optional_success() -> None:
+    from cartes.optional_star_native import require_report_check
+
+    require_report_check(
+        {"checks": [{"name": "catalog.optional_original", "kind": "automated", "result": "pass"}]}
+    )

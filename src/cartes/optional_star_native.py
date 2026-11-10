@@ -348,3 +348,22 @@ def candidate_check(
     }
     atomic_write_json(local / "report.json", proof)
     return Check("catalog.optional_original", "pass", json.dumps(proof, sort_keys=True))
+
+
+def require_report_check(document: dict[str, Any]) -> None:
+    checks = document.get("checks")
+    if not isinstance(checks, list):
+        raise IntegrityError("missing native optional catalog checks")
+    matches = [
+        row
+        for row in checks
+        if isinstance(row, dict) and row.get("name") == "catalog.optional_original"
+    ]
+    if (
+        len(matches) != 1
+        or matches[0].get("kind") != "automated"
+        or matches[0].get("result") != "pass"
+    ):
+        raise IntegrityError(
+            "required native optional catalog check is missing, duplicated or unsuccessful"
+        )

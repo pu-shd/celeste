@@ -526,13 +526,20 @@ def test_stage(
                 "detail": json.dumps(summary, sort_keys=True),
             }
         star_check = None
+        optional_driver = None
         if ctx.env.get("CARTES_BUILD_BACKEND") == "vm":
             from cartes import star_catalog_native
 
             try:
                 star_evidence = st.output("built", "native_star_report")
+                optional_driver = st.output("built", "optional_star_driver")
             except KeyError as error:
-                raise IntegrityError("build lacks required native free-star evidence") from error
+                raise IntegrityError(
+                    "build lacks required native star evidence or optional driver"
+                ) from error
+            from cartes import optional_star_native
+
+            optional_star_native.validate_driver(optional_driver)
             star_summary = star_catalog_native.validate_export(star_evidence.parent)
             star_check = {
                 "name": "catalog.free_default",
@@ -542,16 +549,21 @@ def test_stage(
             }
         generated = report is None
         if report is None:
+            if optional_driver is None:
+                raise IntegrityError("native candidate check requires its optional star driver")
             report = _vm_candidate_report(
                 ctx,
                 cand,
                 sha256_file(manifest),
                 ask,
                 st.output("built", "profile_import_driver"),
-                st.output("built", "optional_star_driver"),
+                optional_driver,
             )
         if star_check is not None:
             document = load_json(report)
+            from cartes import optional_star_native
+
+            optional_star_native.require_report_check(document)
             matches = [c for c in document["checks"] if c["name"] == star_check["name"]]
             if matches and matches != [star_check]:
                 raise IntegrityError("native free-star report differs from the build evidence")
