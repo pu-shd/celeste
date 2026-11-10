@@ -13,11 +13,17 @@ implementation
 uses cu_branding;
 function TProductHelpDatabase.ShowURL(const URL, Title: String;
   var ErrMsg: String): TShowHelpResult;
+var Viewer: THelpViewer;
+    Node: THelpNode;
 begin
-  if GetEffectiveBaseURL = ProductHelpURL then
-    Result := inherited ShowURL(ProductHelpURL, Title, ErrMsg)
-  else
-    Result := inherited ShowURL(URL, Title, ErrMsg);
+  if GetEffectiveBaseURL <> ProductHelpURL then
+    Exit(inherited ShowURL(URL, Title, ErrMsg));
+  Result := FindViewer('text/html', ErrMsg, Viewer);
+  if Result <> shrSuccess then Exit;
+  Node := THelpNode.CreateURL(Self, Title, ProductHelpURL);
+  try
+    Result := Viewer.ShowNode(Node, ErrMsg);
+  finally Node.Free; end;
 end;
 procedure UseProductHelpDatabase(var Database: THTMLHelpDatabase);
 var

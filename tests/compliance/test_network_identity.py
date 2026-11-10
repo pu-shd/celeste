@@ -48,5 +48,5 @@ def test_home_support_release_actions_and_samp_metadata_reference_central_identi
 def test_online_help_uses_one_canonical_destination_without_appending_old_topics() -> None:
     assert "aHelpDB.BaseURL := ProductHelpURL;" in text("skychart/u_help.pas")
     helper = text("skychart/cu_branding_help.pas")
-    assert "inherited ShowURL(ProductHelpURL, Title, ErrMsg)" in helper
+    assert "THelpNode.CreateURL(Self, Title, ProductHelpURL)" in helper
     assert "UseProductHelpDatabase(HTMLHelpDatabase1);" in text("skychart/pu_main.pas")

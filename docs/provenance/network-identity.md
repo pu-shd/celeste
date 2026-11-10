@@ -15,8 +15,8 @@ Home/support actions target the fork. The software-update action opens the
 canonical releases page rather than querying the upstream version text service
 or pretending a new release endpoint already exists. The companion home action
 uses the same identity. Offline documentation is retained; when absent, the
-product help adapter sends the exact central URL without appending obsolete
-upstream topic names. It preserves the component name, database ID, owner,
+product help adapter gives the viewer a node with the exact central URL,
+preserving its fragment as well as avoiding obsolete upstream topic suffixes. It preserves the component name, database ID, owner,
 viewer callback and registration. The pinned upstream HTML helper and frozen UI
 form inventory are unchanged; no grant hash or original modification notice is
 rewritten. No upstream PO or form string is edited.

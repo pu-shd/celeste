@@ -73,7 +73,7 @@ begin
     Require(Database.ShowURL('file://old/topic.html', 'Topic', ErrorText) = shrSuccess,
       'actual HTML helper delivers online help');
     Require((Capture.Calls = 1) and (Capture.LastURL = ProductHelpURL),
-      'online destination has no obsolete topic suffix');
+      'online destination has no obsolete topic suffix: ' + Capture.LastURL);
     ForceDirectories(Directory + 'wiki_doc/en/documentation');
     Page := TStringList.Create;
     Page.Text := '<html><body>Test offline help</body></html>';
