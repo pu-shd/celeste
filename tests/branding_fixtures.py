@@ -27,6 +27,7 @@ const
  ProductHelpURL = 'https://example.invalid/project#readme';
  ProductReleasesURL = 'https://example.invalid/project/releases';
  ProductDataDirectoryName = ProductName;
+ LegacyDataDirectoryName = 'skychart';
  AboutContributors = ProductName + ' contributors';
  AboutAttribution = 'Based on an upstream application.';
  AboutDisclaimer = 'Independent; not endorsed by upstream.';

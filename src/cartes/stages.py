@@ -261,7 +261,12 @@ def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
                 "homebrew": spec.homebrew_version,
             },
         }
-        extra_outputs = {"link_map_archive": result.archive}
+        if result.profile_import_driver is None:
+            raise IntegrityError("VM build lacks the required native profile import driver")
+        extra_outputs = {
+            "link_map_archive": result.archive,
+            "profile_import_driver": result.profile_import_driver,
+        }
         from cartes.xplanet import source_inputs
 
         if source_inputs(upstream):
@@ -504,7 +509,9 @@ def test_stage(
             }
         generated = report is None
         if report is None:
-            report = _vm_candidate_report(ctx, cand, sha256_file(manifest), ask)
+            report = _vm_candidate_report(
+                ctx, cand, sha256_file(manifest), ask, st.output("built", "profile_import_driver")
+            )
         if https_check is not None:
             document = load_json(report)
             matches = [c for c in document["checks"] if c["name"] == https_check["name"]]
@@ -565,7 +572,7 @@ def upstream_profile_baseline(ctx: Context) -> Path:
 
 
 def _vm_candidate_report(
-    ctx: Context, cand: Path, subject: str, ask: Callable[[str], str] | None
+    ctx: Context, cand: Path, subject: str, ask: Callable[[str], str] | None, import_driver: Path
 ) -> Path:
     host, spec, tc_lock = _vm_host(ctx)
     baseline = upstream_profile_baseline(ctx)
@@ -575,7 +582,9 @@ def _vm_candidate_report(
     golden = vm.ensure_golden(host, spec, tc_lock, ctx.repo_root)
     identity = branding.read_distribution_identity(cand)
     doc = vm.candidate_test(host, golden, ctx.version, cand, subject, ask, identity=identity)
-    profile = vm.existing_profile_test(host, clean, ctx.version, cand, baseline, identity=identity)
+    profile = vm.existing_profile_test(
+        host, clean, ctx.version, cand, baseline, identity=identity, import_driver=import_driver
+    )
     doc["checks"].append({**profile.as_dict(), "kind": "automated"})
     validate("native-test", doc, ctx.repo_root, label="VM candidate report")
     out = ctx.work() / "reports" / "native-candidate.json"

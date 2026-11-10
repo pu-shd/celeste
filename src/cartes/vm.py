@@ -983,6 +983,7 @@ class VMBuild:
     archive: Path
     native_render_report: Path | None = None
     native_https_report: Path | None = None
+    profile_import_driver: Path | None = None
 
 
 def clone_name(version: str) -> str:
@@ -1087,6 +1088,9 @@ def build_in_vm(
                 https_pins,
                 log_path,
             )
+        from cartes import profile_native
+
+        profile_native.collect(runner, guest, gpaths)
         maps = collect_link_maps(runner, guest, gpaths)
         guest_tar = GUEST_INBOX / "candidate.tar"
         runner.run(
@@ -1099,7 +1103,7 @@ def build_in_vm(
                     str(prefix.parent),
                     prefix.name,
                     maps.name,
-                    *(["native-tests"] if renderer_built or https_required else []),
+                    "native-tests",
                 ]
             )
         )
@@ -1133,6 +1137,9 @@ def build_in_vm(
                 raise IntegrityError("native HTTPS source fixture is required")
             https_native.validate_export(staged_root / "native-tests" / "https", https_pins)
             https_report = staged_root / "native-tests" / "https" / "cases.json"
+        profile_driver = profile_native.validate_driver(
+            staged_root / profile_native.DRIVER_RELATIVE
+        )
         return VMBuild(
             tc,
             checks,
@@ -1143,6 +1150,7 @@ def build_in_vm(
             host_tar,
             native_report,
             https_report,
+            profile_driver,
         )
 
 
@@ -1366,8 +1374,17 @@ def existing_profile_test(
     baseline: Path,
     *,
     identity: branding.Identity | None = None,
+    import_driver: Path | None = None,
 ) -> Check:
     """Create an upstream profile in a clean guest, then exercise the candidate on it."""
+    if import_driver is not None:
+        from cartes import profile_native
+
+        if identity is None:
+            raise IntegrityError("profile import requires canonical product identity")
+        return profile_native.check(
+            host, clean, version, candidate, baseline, import_driver, identity
+        )
     name = "launch.with_existing_upstream_profile"
     runner = host.runner
     main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
