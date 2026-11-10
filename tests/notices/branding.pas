@@ -32,12 +32,17 @@ begin
     Require(f_about.ScriptCredit.IsVisible, 'required script credit visible');
     f_about.SetLang;
     Require(f_about.Label6.Caption = ProductName, 'branding survives language refresh');
+    // Cocoa queues memo/scroller sizing after SetLang; controls must remain alive.
+    Application.ProcessMessages;
     f_about.Free;
+    Application.ProcessMessages;
     Application.CreateForm(Tf_splash, f_splash);
     f_splash.Timer1.Enabled := False;
     Require(f_splash.Label1.Caption = ProductName, 'canonical splash title');
     Require(Pos(AboutAttribution, f_splash.Label4.Caption) > 0, 'splash upstream attribution');
+    Application.ProcessMessages;
     f_splash.Free;
+    Application.ProcessMessages;
     WriteLn('PASS: ', Checks, ' actual About branding checks');
   except on E: Exception do begin WriteLn(StdErr, 'FAILED: ', E.Message); Halt(1); end; end;
 end.
