@@ -60,7 +60,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "c0ef72a6038831d7f26beb99f1613d4558df802b"
+        "git_blob_sha1": "21da395970b947c6c450224ba5b2cf22d0c71a11"
       },
       "issue": 117,
       "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
@@ -742,6 +742,19 @@
       },
       "issue": 117,
       "reason": "Reference the owned optional catalog consent/credit adapter while preserving canonical product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "install_darwin.sh": {
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "1aa0b500ebb7925ee2641e7b41afb3e9abbb39e5"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "ec528b23b246e1dabafa5d307762c15aee5ab88d"
+      },
+      "issue": 117,
+      "reason": "Install the pinned optional legal declaration separately from executable GPL source, without changing product identity.",
       "evidence": "docs/provenance/default-star-inputs.md"
     }
   }

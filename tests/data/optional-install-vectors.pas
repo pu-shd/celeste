@@ -71,9 +71,26 @@ begin
 end;
 begin
   try
-    Require(ParamCount = 2, 'Expected owned scratch root and actual bundled converter');
+    Require(ParamCount = 3, 'Expected owned scratch root, converter and pinned declaration');
+    LoadOptionalHipMetadata(ParamStr(3));
+    Require(OptionalHipTerms <> '', 'Pinned legal metadata loaded');
     Root := ExcludeTrailingPathDelimiter(ParamStr(1));
     Require(CreateDir(Root), 'Owned installation fixture root created');
+    RaisedError := False;
+    try LoadOptionalHipMetadata(Root + '/missing.json'); except on E: Exception do RaisedError := True; end;
+    Require(RaisedError, 'Missing legal declaration rejected');
+    with TStringList.Create do begin
+      try Text := '{}'; SaveToFile(Root + '/altered.json'); finally Free; end;
+    end;
+    RaisedError := False;
+    try LoadOptionalHipMetadata(Root + '/altered.json'); except on E: Exception do RaisedError := True; end;
+    Require(RaisedError, 'Changed legal metadata hash rejected');
+    Require(fpSymlink(PChar(ParamStr(3)), PChar(Root + '/linked.json')) = 0, 'Owned linked metadata fixture');
+    RaisedError := False;
+    try LoadOptionalHipMetadata(Root + '/linked.json'); except on E: Exception do RaisedError := True; end;
+    Require(RaisedError, 'Linked legal metadata rejected');
+    LoadOptionalHipMetadata(ParamStr(3));
+
     Downloader := TDownloader.Create;
     try
       Spec := ProductionHipparcosSource;

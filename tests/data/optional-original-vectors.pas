@@ -64,6 +64,8 @@ begin
     Require((ParamCount = 2) or (ParamCount = 3), 'Expected private root, converter and optional pinned mirror');
     Application.Initialize; Settings := DefaultFormatSettings; Settings.DecimalSeparator := '.';
     Root := ParamStr(1); Spec := ProductionHipparcosSource;
+    LoadOptionalHipMetadata(ExtractFileDir(ExtractFileDir(ExtractFileDir(
+      ExtractFileDir(ParamStr(2))))) + '/metadata/optional-hipparcos.json');
     Decider := TDecider.Create; Mirror := TMirror.Create; Downloader := TOriginalDownloader.Create;
     try
       Require(not Decision(False), 'Actual decline action');

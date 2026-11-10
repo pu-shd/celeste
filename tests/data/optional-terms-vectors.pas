@@ -49,6 +49,8 @@ begin
 end;
 begin
   try
+    Require(ParamCount = 1, 'Expected pinned legal declaration');
+    LoadOptionalHipMetadata(ParamStr(1));
     WriteLn('TERMS: initialize'); Flush(Output);
     Application.Initialize;
     Decider := TDecider.Create;

@@ -46,3 +46,7 @@ install -d -m 755 $destdir/data/planet
 # Product-only translation overlays; upstream PO files remain unchanged.
 install -d -m 755 "$destdir/branding"
 install -m 644 branding/po/*.po "$destdir/branding/"
+
+# Quoted optional data terms are declarative metadata, separate from GPL code.
+install -d -m 755 "$destdir/metadata"
+install -m 644 data/optional/hipparcos.json "$destdir/metadata/optional-hipparcos.json"

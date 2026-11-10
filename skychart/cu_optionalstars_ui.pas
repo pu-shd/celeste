@@ -32,7 +32,7 @@ type
   end;
 procedure TLicenseAction.OpenLicense(Sender: TObject);
 begin
-  OpenURL('https://creativecommons.org/licenses/by-nc/3.0/igo/');
+  OpenURL(OptionalHipLicenseURL);
 end;
 function CreateHipTermsDialog(AOwner: TComponent): TForm;
 var Memo: TMemo; Panel: TPanel; Yes, No, Link: TButton; Action: TLicenseAction;

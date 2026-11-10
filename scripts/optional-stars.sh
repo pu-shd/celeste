@@ -58,11 +58,11 @@ cat "$test_root/parser-vectors.txt"
 flags+=("-Fu$project_root/skychart/library/catalog")
 "$compiler" "${flags[@]}" tests/data/optional-install-vectors.pas
 if [ "$widget" = gtk2 ]; then
-  xvfb-run -a "$binary_root/optional-install-vectors" "$run_root/private-install" "$project_root/skychart/catgen" > "$test_root/install-vectors.txt"
+  xvfb-run -a "$binary_root/optional-install-vectors" "$run_root/private-install" "$project_root/skychart/catgen" "$project_root/data/optional/hipparcos.json" > "$test_root/install-vectors.txt"
 else
-  "$binary_root/optional-install-vectors" "$run_root/private-install" "$project_root/skychart/catgen" > "$test_root/install-vectors.txt"
+  "$binary_root/optional-install-vectors" "$run_root/private-install" "$project_root/skychart/catgen" "$project_root/data/optional/hipparcos.json" > "$test_root/install-vectors.txt"
 fi
-grep -Fxq 'PASS: optional private installation checks=24' "$test_root/install-vectors.txt"
+grep -Fxq 'PASS: optional private installation checks=29' "$test_root/install-vectors.txt"
 cat "$test_root/install-vectors.txt"
 flags+=(-dLCL "-dLCL$widget"
   "-Fu$NAVCELESTE_LAZARUS/lcl/units/$target/$widget"
@@ -77,12 +77,20 @@ if [ "$widget" = cocoa ]; then
 fi
 "$compiler" "${flags[@]}" tests/data/optional-terms-vectors.pas
 if [ "$widget" = gtk2 ]; then
-  xvfb-run -a "$binary_root/optional-terms-vectors" > "$test_root/terms-vectors.txt"
+  xvfb-run -a "$binary_root/optional-terms-vectors" "$project_root/data/optional/hipparcos.json" > "$test_root/terms-vectors.txt"
 else
-  "$binary_root/optional-terms-vectors" > "$test_root/terms-vectors.txt"
+  "$binary_root/optional-terms-vectors" "$project_root/data/optional/hipparcos.json" > "$test_root/terms-vectors.txt"
 fi
-grep -Fxq 'PASS: optional actual terms widget checks=18' "$test_root/terms-vectors.txt"
+grep -Fxq 'PASS: optional actual terms widget checks=19' "$test_root/terms-vectors.txt"
 cat "$test_root/terms-vectors.txt"
+"$compiler" "${flags[@]}" tests/data/optional-frame-vectors.pas
+if [ "$widget" = gtk2 ]; then
+  xvfb-run -a "$binary_root/optional-frame-vectors" "$project_root/tools" > "$test_root/frame-vectors.txt"
+else
+  "$binary_root/optional-frame-vectors" "$project_root/tools" > "$test_root/frame-vectors.txt"
+fi
+grep -Fxq 'PASS: optional actual catalog settings checks=8' "$test_root/frame-vectors.txt"
+cat "$test_root/frame-vectors.txt"
 # Compile the opt-in VM acceptance driver; it is never executed on NC inputs in CI.
 "$compiler" "${flags[@]}" tests/data/optional-original-vectors.pas
 "$compiler" "${flags[@]}" tests/data/free-star-old-sample.pas

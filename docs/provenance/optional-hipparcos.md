@@ -74,3 +74,35 @@ sample agrees more tightly. Bounds and sample were recorded before reading old
 observations in tests/data/free-star-old-sample.{json,md}. Logs:
 117-old-star-sample-native-1-{compile,vectors}.log. Neither old NC observations
 nor the old catalog are committed or shipped.
+
+The complete b094ae9a Linux compile and original native gates passed, but ScanCode
+correctly rejected two implementation files containing quoted data terms/license
+URLs as combined GPL/NC expressions. No scanner scope, compatibility rule,
+exception or data right was changed. Quoted legal declarations now remain in
+readable data/optional/hipparcos.json, installed as
+metadata/optional-hipparcos.json and checked by a fixed full-file SHA before
+loading. Code remains GPL; those declarations describe the optional source data,
+not a grant on implementation code. Missing/altered/linked declarations fail.
+The exact accepted-terms SHA remains unchanged. Metadata full SHA:
+80989f6692d8e961edc8481163436afaa2dd9a42742acc3a78377ad8e15b3c5a.
+The scientific-feature footprint now explicitly includes72 upstream paths;
+rebrand footprint stays17, with no changes to frozen notices/PO/science oracles.
+
+A separate actual settings-frame regression exposed an installation integration
+bug: ApplyConfigCatalog reconstructs settings from the visible grid and would
+restore the old primary. Refresh the actual grid before invoking Apply, then
+retain the private selection and disabled supplement on later OK/Apply. The
+first native regression compile failed before that hook existed; the corrected
+Delphi callback passed8 actual frame checks (117-optional-frame-native-3).
+
+Integrated fresh-VM probe117-optional-integrated-native-7 passed the original
+117955-observation comparison, visible actual About/consent, metadata-bound
+private installer29 checks, terms widgets19 checks, settings frame8 checks and
+optional-only actual app rendering37375 changed pixels/34889 outside legend.
+The five additional installer checks cover legal declaration load, missing,
+changed and linked inputs; the terms parameter contract adds one widget check.
+The first real-network original probe is retained as independent download proof;
+probe7 used the authorized original-source mirror with production hashes.
+All original inputs/converted catalogs remained private in the VM; no optional
+NC observations or binaries are in source or candidate assets. Final normalrc3
+VM/native and exact-head CI still precede acceptance.

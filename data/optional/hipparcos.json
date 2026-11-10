@@ -58,7 +58,7 @@
       104
     ]
   },
-  "status": "native-parser-vectors-passed; consent, conversion and application gates pending",
+  "status": "Pinned original source and quoted data terms; private conversion requires explicit acceptance",
   "selected_rows": 117955,
   "skipped_rows": 263,
   "missing_vmag_within_missing_position": true,

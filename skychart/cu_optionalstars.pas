@@ -9,8 +9,12 @@ type
   THipInstallResult = (hirDeclined, hirInstalled, hirAlreadyInstalled);
 const
   OptionalHipDirectory = 'optional-hipparcos-v1';
-  OptionalHipTerms = 'Hipparcos/Tycho data © ESA, CC BY-NC 3.0 IGO, non-commercial use only. Accept these terms before downloading or converting the optional catalog. Cite: ESA (1997), The Hipparcos and Tycho Catalogues, ESA SP-1200; CDS catalog I/239. License: https://creativecommons.org/licenses/by-nc/3.0/igo/';
+
   OptionalHipTermsSHA256 = '6eb49ec4055935c7a69867dd9019d0cef11cfc9a9d7a16b5bc599b9d4a299336';
+  OptionalHipMetadataSHA256 = '80989f6692d8e961edc8481163436afaa2dd9a42742acc3a78377ad8e15b3c5a';
+procedure LoadOptionalHipMetadata(const Filename: String);
+function OptionalHipTerms: String;
+function OptionalHipLicenseURL: String;
 function OptionalHipCatalogPath(const PrivateCatalogRoot: String): String;
 function ValidateHipInstallation(const PrivateCatalogRoot: String; const Spec: THipSourceSpec): Boolean;
 function OptionalHipparcosInstalled(const PrivateCatalogRoot: String): Boolean;
@@ -20,6 +24,18 @@ implementation
 uses Classes, SysUtils, BaseUnix, FileUtil, DateUtils, Process, fpjson, jsonparser,
      gcatunit, cu_filehash, cu_branding;
 
+var CachedTerms, CachedLicenseURL: String;
+
+function OptionalHipTerms: String;
+begin
+  if CachedTerms = '' then raise Exception.Create('Optional catalog metadata has not been loaded');
+  Result := CachedTerms;
+end;
+function OptionalHipLicenseURL: String;
+begin
+  if CachedLicenseURL = '' then raise Exception.Create('Optional catalog metadata has not been loaded');
+  Result := CachedLicenseURL;
+end;
 function OptionalHipCatalogPath(const PrivateCatalogRoot: String): String;
 begin
   Result := IncludeTrailingPathDelimiter(PrivateCatalogRoot) + OptionalHipDirectory + '/catalog';
@@ -36,6 +52,29 @@ begin
      ((Info.st_mode and &111) <> 0) or (Info.st_size < 0) or (Info.st_size > Maximum) then
     raise Exception.Create('Missing, linked, executable or oversized optional data file');
 end;
+procedure LoadOptionalHipMetadata(const Filename: String);
+var Lines: TStringList; Document, Terms: TJSONData; Text, URL: String;
+begin
+  RegularData(Filename, 10000);
+  if FileSHA256(Filename) <> OptionalHipMetadataSHA256 then
+    raise Exception.Create('Optional catalog declaration differs from its pinned metadata');
+  Lines := TStringList.Create;
+  try Lines.LoadFromFile(Filename); Document := GetJSON(Lines.Text);
+  finally Lines.Free; end;
+  try
+    if not (Document is TJSONObject) then raise Exception.Create('Unparsed optional declaration');
+    Terms := TJSONObject(Document).Find('terms');
+    if not (Terms is TJSONObject) then raise Exception.Create('Missing optional data terms');
+    if (TJSONObject(Terms).Get('sha256','') <> OptionalHipTermsSHA256) or
+      not TJSONObject(Terms).Get('accept_before_download',False) then
+      raise Exception.Create('Optional prior-consent declaration changed');
+    Text := TJSONObject(Terms).Get('text',''); URL := TJSONObject(Terms).Get('license_url','');
+    if (Text = '') or (Copy(URL,1,8) <> 'https://') or
+      (Pos('License: ' + URL,Text) = 0) then raise Exception.Create('Incomplete optional legal metadata');
+    CachedTerms := Text; CachedLicenseURL := URL;
+  finally Document.Free; end;
+end;
+
 procedure WriteTextFile(const Filename, Text: String);
 var Stream: TFileStream;
 begin
