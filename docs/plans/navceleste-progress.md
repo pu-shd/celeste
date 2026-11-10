@@ -10,6 +10,15 @@ The older sections below preserve the prior run and its c74 handoff.
 
 ## Current work
 
+W15 upstream tracking is implemented in [packaging PR #145](https://github.com/pu-shd/cartes/pull/145)
+and [fork PR #53](https://github.com/pu-shd/navceleste/pull/53). Weekly/manual
+detection uses the default token with read-only contents and issue write;
+new tags produce reviewed, escaped issues and never PRs or merges. The final
+run evidence, footprint report, clean-room maintenance rule and exact next
+release steps are in [the W15 handoff](w15-handoff.md) and
+[the merge procedure](../upstream-merge.md). The base remains 4.3-5056; no newer
+upstream release was merged. Existing release/rights blockers stay unchanged.
+
 A new owner-authorized run follows the c74 handoff. W12 deferral is lifted;
 NavCeleste name clearance is **cleared**. First merge upstream4.3-5056 (#92) and
 pass the full VM build/native suite before any rebrand change. The tagged diff

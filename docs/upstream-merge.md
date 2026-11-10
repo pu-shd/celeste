@@ -21,7 +21,9 @@ another commit fails for investigation, preserving the original notice. A newer
 tag on the unchanged base commit still gets a notice with an empty delta.
 The detector paginates all
 issues rather than depending on the eventually consistent search index. It
-recognizes #121's original markers. Multiple matching issues fail for explicit
+recognizes #121's original markers. The detector owns and refreshes the generated
+issue body; keep the marker intact and record owner triage/approval in comments,
+which it never edits. Multiple matching issues fail for explicit
 reconciliation rather than silently choosing one.
 
 The detector fetches into an empty bare repository with no checkout or template
@@ -129,7 +131,10 @@ networking to build guests.
    version in the T12.7 canonical identity unit; use the current NavCeleste
    product-version scheme rather than replacing the fork with an upstream pin.
    If a product-version change is needed, review it in the fork and pin its
-   actual accepted commit. Run local checks and all packaging CI before merge.
+   actual accepted commit. Update the deliberate pin/base regression in
+   `tests/test_upstream_tracking.py` to those reviewed identities; never generate
+   expected pins automatically from a remote response. Run local checks and all
+   packaging CI before merge.
 7. For that exact pin and candidate version, run the normal `scripts/fetch.sh
    --version <version> --provisional`, `scripts/build.sh --version <version>`
    and `scripts/test.sh --native --version <version> --automated-only` through
