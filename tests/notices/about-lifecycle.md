@@ -16,3 +16,13 @@ before destroying forms, and process after destruction to expose any remaining
 callback. Require all15 unchanged assertions and normal exit; repeat under
 Always and Automatic scrollbar styles. No widgetset, production UI, baseline,
 license exception or gate is changed by the fixture correction.
+
+The required Script-credit fixture has the same SetLang/close/free sequence;
+apply the same event-loop cleanup there while retaining all13 checks and its
+unchanged marker. The original optional About probe already processes native
+messages after showing and switching tabs, with no later text mutation.
+
+Native probe123-about-lifecycle-native-3 passed40 complete processes: both
+unchanged15-branding and13-credit assertions, ten launches each with Always
+and Automatic scrollbar preference arguments, with normal exit every time.
+The mandatory scripts still require the same assertions and zero exit.

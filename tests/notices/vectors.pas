@@ -27,7 +27,9 @@ begin
   f_about.SetLang;
   Require(f_about.ScriptCredit.Caption='made using RemObjects Pascal Script','credit survives language refresh');
   Require(f_about.ScriptCredit.IsVisible and f_about.ScriptWebsite.IsVisible,'credit stays visible');
-  f_about.Close; f_about.Free; f_about:=nil;
+  Application.ProcessMessages;
+  f_about.Close; Application.ProcessMessages;
+  f_about.Free; f_about:=nil; Application.ProcessMessages;
   WriteLn('CATOASTRO_ABOUT_CREDIT result=pass checks=',Checks,' failures=0');
  except on E:Exception do begin WriteLn(StdErr,'FAILED: ',E.Message); Halt(1); end; end;
 end.
