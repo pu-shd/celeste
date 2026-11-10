@@ -175,3 +175,9 @@ all: gaia-density-check
 gaia-density-check: cdc$(EXEEXT) library_all
 	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/gaia-density-vectors.sh
 endif
+
+.PHONY: branding-check
+all: branding-check
+branding-check: cdc$(EXEEXT)
+	cd .. && NAVCELESTE_FPC="$(FPC)" ./scripts/branding-vectors.sh
+	cd .. && NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ./scripts/branding-overlay-vectors.sh

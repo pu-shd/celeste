@@ -42,3 +42,7 @@ install -d -m 755 $destdir/data
 install -d -m 755 $destdir/data/planet
 ./scripts/copy-xplanet.sh "$destdir/data/planet"
 
+
+# Product-only translation overlays; upstream PO files remain unchanged.
+install -d -m 755 "$destdir/branding"
+install -m 644 branding/po/*.po "$destdir/branding/"

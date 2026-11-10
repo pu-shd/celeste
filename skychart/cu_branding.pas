@@ -18,6 +18,7 @@ const
   ProductReleasesURL = 'https://github.com/pu-shd/navceleste/releases';
   ProductDataDirectoryName = ProductName;
   AboutContributors = ProductName + ' contributors';
+  AboutCopyright = 'Copyright (C) 2026 ' + AboutContributors;
   AboutAttribution = 'Based on SkyChart / Cartes du Ciel, copyright Patrick Chevalley and contributors.';
   AboutDisclaimer = 'An independent modified version; not endorsed by the upstream authors.';
 
@@ -36,7 +37,8 @@ end;
 function ProductText(const Value: String): String;
 begin
   // Applied only to product-facing translations, never to authors or notices.
-  Result := StringReplace(Value, 'Cartes du Ciel', ProductName, [rfReplaceAll, rfIgnoreCase]);
+  Result := StringReplace(Value, '@PRODUCT_NAME@', ProductName, [rfReplaceAll]);
+  Result := StringReplace(Result, 'Cartes du Ciel', ProductName, [rfReplaceAll, rfIgnoreCase]);
   Result := StringReplace(Result, 'Sky Charts', ProductName, [rfReplaceAll, rfIgnoreCase]);
   Result := StringReplace(Result, 'SkyChart', ProductName, [rfReplaceAll, rfIgnoreCase]);
 end;

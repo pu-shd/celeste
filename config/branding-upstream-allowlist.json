@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
   "files": {
-    "skychart/Makefile.in": "Rename build environment variables consumed by the packaging tooling."
+    "skychart/Makefile.in": "Build environment plumbing and mandatory isolated branding/translation vectors.",
+    "install_darwin.sh": "Install separate product-only translation overlays without modifying upstream language files.",
+    "skychart/pu_main.pas": "Apply product-only PO overlays at language refresh, preserving original translation-unit bytes and legal classifier pins."
   }
 }

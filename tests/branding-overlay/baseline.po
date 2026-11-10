@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 NavCeleste contributors
+#: brandingoverlayvectors.rsother
+msgid "An unrelated translated message"
+msgstr "Un message traduit"

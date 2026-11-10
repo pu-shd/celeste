@@ -896,7 +896,7 @@ implementation
 
 {$R *.lfm}
 
-uses
+uses cu_branding_translation,
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -9840,6 +9840,7 @@ var
   i: integer;
   accel: string;
 begin
+  ApplyProductTranslations(lang, slash(appdir) + 'branding');
   ldeg := #$C2#$B0;
   lmin := '''';
   lsec := '"';
