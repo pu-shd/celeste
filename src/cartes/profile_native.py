@@ -11,6 +11,7 @@ from cartes.boundary import Check
 from cartes.errors import IntegrityError
 from cartes.executor import sha256
 from cartes.fsutil import sha256_file
+from cartes.profile_commands import DECISION_COMMAND, SNAPSHOT_COMMAND, parse_snapshot_transport
 
 if TYPE_CHECKING:
     from cartes.branding import Identity
@@ -148,14 +149,14 @@ def parse_snapshot(text: str) -> dict[str, Any]:
 
 
 def _snapshot(runner: Runner, guest: Guest, root: Path) -> dict[str, Any]:
-    result = runner.run(guest.command(["/usr/bin/python3", "-c", SNAPSHOT_SCRIPT, str(root)]))
-    return parse_snapshot(result.stdout)
+    result = runner.run(guest.command(["/bin/bash", "-c", SNAPSHOT_COMMAND, "sh", str(root)]))
+    return parse_snapshot_transport(result.stdout)
 
 
 def _decision(runner: Runner, guest: Guest, root: Path, decision: str, database_hash: str) -> None:
     result = runner.run(
         guest.command(
-            ["/usr/bin/python3", "-c", DECISION_SCRIPT, str(root), decision, database_hash]
+            ["/bin/bash", "-c", DECISION_COMMAND, "sh", str(root), decision, database_hash]
         )
     )
     try:
@@ -235,12 +236,19 @@ def check(
                 if exists.returncode:
                     return Check(name, "fail", "baseline did not create a nonempty database")
                 catalog = previous / "catalog/owner-import-fixture.txt"
-                writer = (
-                    "from pathlib import Path;import sys;p=Path(sys.argv[1]);"
-                    "p.parent.mkdir(parents=True,exist_ok=True);p.write_text(sys.argv[2])"
-                )
+                writer = 'set -euo pipefail; /bin/mkdir -p "$1"; printf "%s" "$3" > "$2"'
                 runner.run(
-                    guest.command(["/usr/bin/python3", "-c", writer, str(catalog), CATALOG_FIXTURE])
+                    guest.command(
+                        [
+                            "/bin/bash",
+                            "-c",
+                            writer,
+                            "sh",
+                            str(catalog.parent),
+                            str(catalog),
+                            CATALOG_FIXTURE,
+                        ]
+                    )
                 )
                 before = _snapshot(runner, guest, previous)
                 database_hash = sha256(runner, guest, database)

@@ -161,35 +161,30 @@ class World:
             from tests.native_fixtures import render_output
 
             return render_output(cmd)
-        if cmd[:2] == ["/usr/bin/python3", "-c"] and "profile-snapshot-v1" in cmd[2]:
+        if cmd[:2] == ["/bin/bash", "-c"] and "profile-snapshot-v1" in cmd[2]:
             return (
                 0,
-                json.dumps(
-                    {
-                        "schema_version": 1,
-                        "result": "pass",
-                        "entries": [
-                            {
-                                "path": ".",
-                                "kind": "directory",
-                                "mode": 0o700,
-                                "size": 0,
-                                "sha256": None,
-                            },
-                            {
-                                "path": "database/cdc.db",
-                                "kind": "file",
-                                "mode": 0o600,
-                                "size": 5,
-                                "sha256": "a" * 64,
-                            },
-                        ],
-                    }
+                "\0".join(
+                    [
+                        "PROFILE_SNAPSHOT_V1",
+                        ".",
+                        "directory",
+                        "700",
+                        "0",
+                        "-",
+                        "database/cdc.db",
+                        "file",
+                        "600",
+                        "5",
+                        "a" * 64,
+                        "END",
+                        "",
+                    ]
                 ),
                 "",
             )
-        if cmd[:2] == ["/usr/bin/python3", "-c"] and "profile-decision-v1" in cmd[2]:
-            return 0, json.dumps({"schema_version": 1, "result": "pass", "decision": cmd[4]}), ""
+        if cmd[:2] == ["/bin/bash", "-c"] and "profile-decision-v1" in cmd[2]:
+            return 0, json.dumps({"schema_version": 1, "result": "pass", "decision": cmd[5]}), ""
         if Path(cmd[0]).name == "profile-driver":
             return (
                 0,
