@@ -9,7 +9,7 @@ Support and source requests: https://github.com/pu-shd/navceleste/issues
 Packaging commit: `pending reviewed packaging PR`
 
 Sources:
-- reviewed product-versioning fork head (merge pending): `261732b5e2e2a2c30f236a3d2bbac496532eda6e`
+- product-versioning fork main: `97552e9a353b77ea1e8b74d974138aeae55c4722`
 
 This draft does not assert completion of manual tests or release approval. The icon, About text, release notes and DMG README await owner review.
 
