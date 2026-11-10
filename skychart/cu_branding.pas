@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 NavCeleste contributors
+unit cu_branding;
+
+{$mode objfpc}{$H+}
+
+interface
+
+const
+  ProductName = 'NavCeleste';
+  ProductSlug = 'navceleste';
+  ProductBundleID = 'io.github.pu-shd.navceleste';
+  VarObsBundleID = 'io.github.pu-shd.navceleste.varobs';
+  CatGenBundleID = 'io.github.pu-shd.navceleste.catgen';
+  ProductHomeURL = 'https://github.com/pu-shd/navceleste';
+  ProductSupportURL = 'https://github.com/pu-shd/navceleste/issues';
+  ProductHelpURL = 'https://github.com/pu-shd/navceleste#readme';
+  ProductReleasesURL = 'https://github.com/pu-shd/navceleste/releases';
+  ProductDataDirectoryName = ProductName;
+  AboutContributors = ProductName + ' contributors';
+  AboutAttribution = 'Based on SkyChart / Cartes du Ciel, copyright Patrick Chevalley and contributors.';
+  AboutDisclaimer = 'An independent modified version; not endorsed by the upstream authors.';
+
+function ProductUserAgent(const Version: String): String;
+function ProductText(const Value: String): String;
+
+implementation
+
+uses SysUtils;
+
+function ProductUserAgent(const Version: String): String;
+begin
+  Result := ProductName + '/' + Version;
+end;
+
+function ProductText(const Value: String): String;
+begin
+  // Applied only to product-facing translations, never to authors or notices.
+  Result := StringReplace(Value, 'Cartes du Ciel', ProductName, [rfReplaceAll, rfIgnoreCase]);
+  Result := StringReplace(Result, 'Sky Charts', ProductName, [rfReplaceAll, rfIgnoreCase]);
+  Result := StringReplace(Result, 'SkyChart', ProductName, [rfReplaceAll, rfIgnoreCase]);
+end;
+
+end.
