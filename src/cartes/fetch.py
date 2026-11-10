@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import tarfile
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -39,7 +40,18 @@ GIT_ENV = {
 def _git(runner: Runner, args: list[str], cwd: Path | None = None) -> str:
     # core.hooksPath=/dev/null ensures no hook can run during checkout.
     base = ["git", "-c", "core.hooksPath=/dev/null", "-c", "protocol.file.allow=never"]
-    return runner.run(base + args, cwd=cwd, env=GIT_ENV).stdout
+    environment = dict(GIT_ENV)
+    agent = os.environ.get("SSH_AUTH_SOCK")
+    if agent or sys.platform == "darwin":
+        # Host source access uses only the agent; never SSH config, private files or Keychain.
+        environment["GIT_SSH_COMMAND"] = (
+            "/usr/bin/ssh -F /dev/null -o IgnoreUnknown=UseKeychain -o BatchMode=yes "
+            "-o IdentitiesOnly=no -o IdentityFile=none -o ForwardAgent=no "
+            "-o StrictHostKeyChecking=yes -o UseKeychain=no"
+        )
+        if agent:
+            environment["SSH_AUTH_SOCK"] = agent
+    return runner.run(base + args, cwd=cwd, env=environment).stdout
 
 
 def resolve_remote_ref(runner: Runner, url: str, ref: str) -> str:
