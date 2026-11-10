@@ -6,6 +6,7 @@ uses Interfaces, Forms, Classes, SysUtils, DownloadDialog, cu_branding,
   LazHelpHTML_fix, HelpIntfs, LazHelpIntf, u_help, cu_branding_help;
 type
   TCaptureViewer = class(THelpViewer)
+  public
     LastURL: String;
     Calls: Integer;
     function ShowNode(Node: THelpNode; var ErrMsg: String): TShowHelpResult; override;
