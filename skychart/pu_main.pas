@@ -896,7 +896,7 @@ implementation
 
 {$R *.lfm}
 
-uses cu_branding_translation,
+uses cu_branding, cu_branding_translation,
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -1177,7 +1177,7 @@ begin
     Savedialog.InitialDir := HomeDir;
   if (MultiFrame1.ActiveObject is Tf_chart) then
     savedialog.FileName := trim(Tf_chart(MultiFrame1.ActiveObject).Caption) + '.cdc3';
-  savedialog.Filter := 'Cartes du Ciel 3 File|*.cdc3|All Files|*.*';
+  savedialog.Filter := ProductName + ' chart|*.cdc3|All Files|*.*';
   savedialog.Title := rsSaveTheCurre;
   if SaveDialog.Execute then
     SaveChart(SaveDialog.Filename);
@@ -1302,7 +1302,7 @@ procedure Tf_main.FileOpen1Execute(Sender: TObject);
 begin
   if OpenDialog.InitialDir = '' then
     OpenDialog.InitialDir := HomeDir;
-  OpenDialog.Filter := 'Cartes du Ciel 3 File|*.cdc3|All Files|*.*';
+  OpenDialog.Filter := ProductName + ' chart|*.cdc3|All Files|*.*';
   OpenDialog.Title := rsOpenAChart;
   if OpenDialog.Execute then
   begin
@@ -2413,7 +2413,7 @@ begin
     if not DirectoryExists(slash(appdir) + slash('data') + slash('planet')) then
     begin
        // try default location
-      appdir := '/Applications/Cartes du Ciel';
+      appdir := '/Applications/' + ProductName;
     end;
   end;
 {$else}
@@ -2504,8 +2504,8 @@ begin
     DeleteFile(slash(PrivateDir) + testfn);
   except
     MessageDlg('No write access on directory ' + privatedir + crlf +
-      'This is probably because you previously run Skychart with administrator right.' +
-      crlf + 'You must never run Skychart with administrator right.' +
+      'This is probably because you previously ran ' + ProductName + ' with administrator rights.' +
+      crlf + 'You must never run ' + ProductName + ' with administrator rights.' +
       crlf + 'Please change the access right on this directory, or delete it.',
       mtError, [mbAbort], 0);
     Halt;
@@ -2717,6 +2717,8 @@ var
   Registry: TRegistry;
   {$endif}
 begin
+  Application.Title := ProductName;
+  Caption := ProductName;
   try
 
     // Set by uniqueinstance
@@ -3424,7 +3426,11 @@ end;
 
 procedure Tf_main.MenuVariableStarClick(Sender: TObject);
 begin
+  {$ifdef unix}
+  ExecFork(varobs);
+  {$else}
   ExecNoWait(varobs,'',false);
+  {$endif}
 end;
 
 procedure Tf_main.SubViewClick(Sender: TObject);
@@ -7236,7 +7242,7 @@ begin
   ReadPrivateConfig(configfile);
   ReadChartConfig(configfile, True, True, def_cfgplot, def_cfgsc);
   if config_version > cdcver then begin
-    if MessageDlg('Wrong version','You are trying to run Skychart version '+cdcver+
+    if MessageDlg('Wrong version','You are trying to run ' + ProductName + ' version '+cdcver+
                ' but the configuration file '+Configfile+' is for a more recent version '+Config_Version+crlf+
                'Please use the program options --config= and --userdir= to select another configuration '+
                'if you really want to do that.'+crlf+

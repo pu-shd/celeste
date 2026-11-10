@@ -11,6 +11,13 @@ begin
   WriteLn('PASS: ', MessageText);
 end;
 begin
+  Check(MainBundleName = ProductName + '.app', 'main bundle name');
+  Check(VarObsBundleName = VarObsName + '.app', 'varobs bundle name');
+  Check(CatGenBundleName = CatGenName + '.app', 'catgen bundle name');
+  Check(MainExecutable = ProductSlug, 'main executable');
+  Check(VarObsExecutable <> MainExecutable, 'distinct varobs executable');
+  Check(CatGenExecutable <> MainExecutable, 'distinct catgen executable');
+  Check(CatGenExecutable <> VarObsExecutable, 'distinct companion executables');
   Check(ProductName = 'NavCeleste', 'canonical product name');
   Check(ProductBundleID <> VarObsBundleID, 'distinct main and varobs IDs');
   Check(ProductBundleID <> CatGenBundleID, 'distinct main and catgen IDs');

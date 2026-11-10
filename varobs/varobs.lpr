@@ -28,6 +28,7 @@ uses
   {$IFDEF UNIX}{$IFDEF UseCThreads}
   cthreads,
   {$ENDIF}{$ENDIF}
+  cu_branding in '../skychart/cu_branding.pas',
   Interfaces, // this includes the LCL widgetset
   Forms
   { you can add units after this },
@@ -39,7 +40,10 @@ uses
 
 begin
   Application.Initialize;
+  Application.Title := VarObsName;
   Application.CreateForm(TVarForm, VarForm);
+  VarForm.Caption := VarObsName;
+  pcobscaption := VarObsName;
   Application.CreateForm(Tsplash, splash);
   splash.SplashTimer:=true;
 //  splash.Show;

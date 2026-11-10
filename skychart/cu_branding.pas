@@ -9,6 +9,14 @@ interface
 const
   ProductName = 'NavCeleste';
   ProductSlug = 'navceleste';
+  VarObsName = ProductName + ' VarObs';
+  CatGenName = ProductName + ' CatGen';
+  MainBundleName = ProductName + '.app';
+  VarObsBundleName = VarObsName + '.app';
+  CatGenBundleName = CatGenName + '.app';
+  MainExecutable = ProductSlug;
+  VarObsExecutable = ProductSlug + '-varobs';
+  CatGenExecutable = ProductSlug + '-catgen';
   ProductBundleID = 'io.github.pu-shd.navceleste';
   VarObsBundleID = 'io.github.pu-shd.navceleste.varobs';
   CatGenBundleID = 'io.github.pu-shd.navceleste.catgen';
