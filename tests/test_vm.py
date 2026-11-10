@@ -29,6 +29,12 @@ FPC = "/usr/local/bin/fpc"
 def modeled_native_https_guest(monkeypatch: pytest.MonkeyPatch) -> None:
     # This world models transport; exported HTTPS evidence still uses the real validator.
     monkeypatch.setattr("cartes.https_native.collect", lambda *args, **kwargs: Path("modeled"))
+    from cartes.boundary import Check
+
+    monkeypatch.setattr(
+        "cartes.star_catalog_render.candidate_check",
+        lambda *args, **kwargs: Check("render.free_default_stars", "pass", "modeled guest render"),
+    )
 
 
 # --------------------------------------------------------------------------- fakes
@@ -378,6 +384,9 @@ def _candidate_tar(
             from tests.profile_fixtures import add_driver
 
             add_driver(tf)
+        from tests.star_fixtures import add_stars
+
+        add_stars(tf)
     return buf.getvalue()
 
 
@@ -938,6 +947,9 @@ def test_build_stage_with_vm_backend_records_boundary(
         from tests.profile_fixtures import add_driver
 
         add_driver(tf)
+        from tests.star_fixtures import add_stars
+
+        add_stars(tf)
     world, build_input, _ = _build_world(tmp_path, candidate_tar=buf.getvalue())
     host, *_ = _host(world, tmp_path)
     monkeypatch.setattr(vm, "make_host", lambda *a, **k: host)
@@ -968,6 +980,9 @@ def test_build_stage_with_vm_backend_records_boundary(
         from cartes.profile_native import validate_driver
 
         validate_driver(stored.output("built", "profile_import_driver"))
+        from cartes.star_catalog_native import validate_export
+
+        validate_export(stored.output("built", "native_star_report").parent)
     assert data["sbom"]["result"] == "pass"
     assert data["sbom"]["files"] > 20
     assert data["legal_assets"]["result"] == "pass"
@@ -1285,6 +1300,13 @@ def test_test_stage_runs_vm_candidate_test(
     from tests.profile_fixtures import write_driver
 
     import_driver = write_driver(tmp_path / "profile-driver")
+    from tests.star_fixtures import APPLICATION
+    from tests.star_fixtures import report as star_report
+
+    star_directory = tmp_path / "star-evidence"
+    star_directory.mkdir()
+    (star_directory / "report.json").write_text(json.dumps(star_report()))
+    (star_directory / "application-vectors.txt").write_text(APPLICATION)
     with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
         st.complete("prepared", {"build_input": prepared}, {"provisional": True})
         st.complete(
@@ -1292,6 +1314,7 @@ def test_test_stage_runs_vm_candidate_test(
             {
                 "manifest": manifest,
                 "native_https_report": https_directory / "cases.json",
+                "native_star_report": star_directory / "report.json",
                 "profile_import_driver": import_driver,
             },
             {"candidate_dir": str(cand)},
@@ -1306,6 +1329,10 @@ def test_test_stage_runs_vm_candidate_test(
     assert partial["automated_only"] is True
     https_checks = [c for c in partial["checks"] if c["name"] == "network.https_pins"]
     assert len(https_checks) == 1 and https_checks[0]["result"] == "pass"
+    star_checks = [c for c in partial["checks"] if c["name"] == "catalog.free_default"]
+    assert len(star_checks) == 1 and star_checks[0]["result"] == "pass"
+    renders = [c for c in partial["checks"] if c["name"] == "render.free_default_stars"]
+    assert len(renders) == 1 and renders[0]["result"] == "pass"
     with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:
         assert not st.completed("tested")
     data = stages.test_stage(ctx, None, ask=lambda q: "" if "notes" in q else "y")

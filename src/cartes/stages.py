@@ -270,9 +270,12 @@ def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
         }
         if result.profile_import_driver is None:
             raise IntegrityError("VM build lacks the required native profile import driver")
+        if result.native_star_report is None:
+            raise IntegrityError("VM build lacks the required native free-star report")
         extra_outputs = {
             "link_map_archive": result.archive,
             "profile_import_driver": result.profile_import_driver,
+            "native_star_report": result.native_star_report,
         }
         from cartes.xplanet import source_inputs
 
@@ -519,11 +522,39 @@ def test_stage(
                 "result": "pass",
                 "detail": json.dumps(summary, sort_keys=True),
             }
+        star_check = None
+        if ctx.env.get("CARTES_BUILD_BACKEND") == "vm":
+            from cartes import star_catalog_native
+
+            try:
+                star_evidence = st.output("built", "native_star_report")
+            except KeyError as error:
+                raise IntegrityError("build lacks required native free-star evidence") from error
+            star_summary = star_catalog_native.validate_export(star_evidence.parent)
+            star_check = {
+                "name": "catalog.free_default",
+                "kind": "automated",
+                "result": "pass",
+                "detail": json.dumps(star_summary, sort_keys=True),
+            }
         generated = report is None
         if report is None:
             report = _vm_candidate_report(
                 ctx, cand, sha256_file(manifest), ask, st.output("built", "profile_import_driver")
             )
+        if star_check is not None:
+            document = load_json(report)
+            matches = [c for c in document["checks"] if c["name"] == star_check["name"]]
+            if matches and matches != [star_check]:
+                raise IntegrityError("native free-star report differs from the build evidence")
+            if not matches:
+                document["checks"].append(star_check)
+            validate(
+                "native-test", document, ctx.repo_root, label="catalog-augmented native report"
+            )
+            report = ctx.work() / "reports/native-candidate.json"
+            report.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write_json(report, document)
         if https_check is not None:
             document = load_json(report)
             matches = [c for c in document["checks"] if c["name"] == https_check["name"]]
@@ -598,11 +629,22 @@ def _vm_candidate_report(
         host, clean, ctx.version, cand, baseline, identity=identity, import_driver=import_driver
     )
     doc["checks"].append({**profile.as_dict(), "kind": "automated"})
+    from cartes import star_catalog_render
+
+    render = star_catalog_render.candidate_check(
+        host, golden, ctx.version, cand, identity, ctx.work() / "reports/free-star-render"
+    )
+    doc["checks"].append({**render.as_dict(), "kind": "automated"})
     validate("native-test", doc, ctx.repo_root, label="VM candidate report")
     out = ctx.work() / "reports" / "native-candidate.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_json(out, doc)
-    required = {"launch.skychart", "no_crash_report", "launch.with_existing_upstream_profile"}
+    required = {
+        "launch.skychart",
+        "no_crash_report",
+        "launch.with_existing_upstream_profile",
+        "render.free_default_stars",
+    }
     automated = {c["name"]: c for c in doc["checks"] if c["kind"] == "automated"}
     missing = required - automated.keys()
     failed = [c for c in automated.values() if c["result"] != "pass"]

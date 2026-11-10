@@ -1732,3 +1732,34 @@ reported separately with an explicit per-file issue/reason/evidence and exact
 before/after identities; they do not become blanket rebrand exceptions.
 The footprint tests reject later unreviewed edits, stale entries, changed
 translations, resurrection of retired source and altered frozen notices.
+
+
+T12.1/#39 and T12.3/#41 closed against the accepted full1.0.0-rc.1 build and
+actual identity/About/translation widgets; owner visual review remains pending.
+Evidence comments6763275488 and6763276322 retain the exact source/build/CI links.
+
+T10.8 Part A merged: SourcePR46 review87c1b189477e4fbb68285c12a69d15830c2dff29
+passed all4 fork CI jobs in42790631525 and merged as
+ddc3f0bd16f9c16e058645e793417318e342e4bb.451 local source checks pass,0 skips.
+The actual Linux ARM64 application driver passes4 configuration vectors, both
+complete retained constellation loaders (1395 segments,2790 endpoints,232 with
+mixed source epochs) and named-HR lookup. The build generates107 exact files
+from62723 pinned Gaia rows,70 selected bright-star facts and2853 aliases.
+All60 recorded observational/research payloads are retired from the snapshot.
+The installation manifest now covers1181 files with133 known pending unrelated
+rights findings; no existing gate or pending identity is relaxed.
+
+Packaging pins the actual merged source.600 local checks pass,0 skips; the VM
+build now exports a mandatory SHA-bound catalog proof and validates the complete
+application-vector output. Automated native reports require catalog.free_default
+and a controlled actual-app stars-on/off pixel comparison. Both exported chart
+settings must differ only in ShowStars, use the owned default/supplement, and
+have no unrelated star catalogs active. Blank/identical/legend-only/unparsed
+images fail. The prototype's first opaque-horizon fixture produced identical
+images; the corrected equatorial fixture produced37358 changed pixels,34889
+outside the legend. This prototype used acceptedrc1 to establish the test method;
+normal1.0.0-rc.2 VM/native acceptance follows packaging CI and remains pending.
+
+The optional original Hipparcos flow and fixed old-catalog sample comparison
+remain open in #117. New worktree ws/T10.8-optional-hip begins from the accepted
+Part A source branch; it has no implementation yet. No final handoff is claimed.
