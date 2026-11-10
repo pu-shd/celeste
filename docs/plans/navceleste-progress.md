@@ -1637,3 +1637,47 @@ Icon drafts merged in packaging PR130 with post-merge CI42750416997 passing;
 assets/icon-drafts contains opaque, fullbleed SVG drafts for all three apps.
 They await owner review and are not installed into the candidate. T12.1's full
 c6 VM/native gate is next; data migration, network/versioning and #117 remain.
+
+
+### T12.1 c6 full application bundle acceptance; next workstreams
+
+Normal4.3-5056-c6 fetch/build and all4 automated native checks PASS on fork
+cfe0d08a747c9d65a058a46bde432d75626d5da5 and packaging
+48457c935a33cb76b664f6aabf10acf6d9b0f418. Source45 and packaging131 PR and
+post-merge workflows pass. All three apps use central names, executables and
+owner bundle IDs; the candidate identity matches canonical unit SHA256
+71217d5b329955d802df3e8a66f2cdf053be1091b645688fab20baf6fb3875af. All11
+Mach-O files are arm64 and linked only within the bundle or system. Native
+launch, no-crash, real upstream database/no-INI and HTTPS evidence pass.
+Actual20 identity,10 overlay,15 About/splash,13 unchanged Script-credit and
+companion argv/space tests pass.37 maps/11 required outputs,37 renders,1127
+exact data identities,61 legal files/34credits, SPDX1262files/13packages and
+9 source components pass.43 installed overlays match preferred source bytes.
+
+Build log: `/Users/bino/cartes-work/sign/4.3-5056-c6/arm64/logs/build.log`.
+Native report: `/Users/bino/cartes-work/sign/4.3-5056-c6/arm64/reports/native-candidate.json`.
+Proof: `work/catoastro-execution/4.3-5056-c6-candidate-proof.json`.
+Source archive SHA256:dbbfe1a44d7fb2f574d2a094f140bc68d140e456d4f45cecf39cd681b55dd91c.
+Local unsigned DMG SHA256:e36f0c23881bb261b71ff35d423a91cdccd7f8228be5817d83cb78cdf99c579b.
+The186 pending data findings remain explicit and release_approved=false.
+
+T12.5 draft source47 routes request/home/support/release/SAMP/help identity to
+the branding unit. Four original form resources and the pinned HTML helper
+remain unchanged; a separate adapter handles online help while retaining local
+help. The first compile failure exposed a missing help-result type import; its
+regression is in the required native widget program and the corrected head
+requires all four CI checks before merge. Its allowlist explicitly contains17
+upstream files; original PO, frozen UI vectors and T12.6/CHANGES stay unchanged.
+
+T10.8 input-foundation draft source46 passes344 local checks and all4 CI jobs
+(42754630334). It reproduces73 same-epoch Gaia G<=8 gaps from62723 Gaia/8404
+BSC stars; unrestricted Gaia counterparts identify3 existing faint variables,
+leaving70 candidate factual supplement rows. No new default is installed yet;
+the selected-facts manifest, converter, NC-data retirement and optional
+original-source user-consented download/conversion remain required. T12.4
+profile import has recorded first-red tests and a separate native file-copy
+implementation in progress. T12.7 artifact/version identity and draft review,
+plus final inventory, remain; #39 is not closed early. No final handoff yet.
+
+
+Source47 corrected review ca15d54e5b79060e12d8ba0ebab9f4d97e834644 passed all4 checks and merged as e384a1caf22091911805e8b549e9d3f7e8ea8ab9. The native network widget program passed in the ARM64 Linux container. Packaging now pins the actual merged main; the normal c7 VM/native run must establish macOS acceptance. The existing c6 proof is retained.
