@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/navceleste.git",
       "ref": "refs/heads/main",
-      "commit": "ddc3f0bd16f9c16e058645e793417318e342e4bb",
+      "commit": "e8ccb4d75306a64c1b4d4e0f74cda38395a41b0c",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -124,7 +124,7 @@
     {
       "component": "Base data installed by install_data and install_doc",
       "status": "open",
-      "notes": "OpenNGC credits, documented textures, Gaia Milky Way and retired ungranted figures are resolved. Default star data trace to Hipparcos/XHIP; current ESA page labels Hipparcos/Tycho CC BY-NC3.0 IGO. Unrestricted redistribution approval and other pending data rights remain unestablished. See docs/provenance/catalog-license-review.md; release gate stays closed."
+      "notes": "The shipped default stars are regenerated from Gaia DR3 with exactly70 selected pre-Hipparcos BSC factual observations and recorded attribution; all60 recorded legacy Hipparcos/Tycho/research star payloads are retired. The original ESA catalog is an optional prior-consent download converted privately, never shipped. This closes only the default-star redistribution finding under #117;133 other installed-data rights findings remain pending, with exact identities and fail-closed release policy unchanged. See source free-star provenance and the NavCeleste progress report."
     },
     {
       "component": "Source-built OpenSSL3.5 LTS",

@@ -1842,3 +1842,15 @@ network download, private conversion, all-record comparison, visible credits,
 optional-only pixel rendering). Existing free-default gates remain unchanged.
 621 packaging local checks pass with zero skips. Normalrc3 full build/native and
 artifact/source proof are still required before closing#117 or final handoff.
+
+
+T10.8 final implementation accepted by fork CI: SourcePR50 review7ed372887a06c2f922b9584c5bdc62e27f38ff77
+passed all4 exact-head jobs in42807516829 and merged ase8ccb4d75306a64c1b4d4e0f74cda38395a41b0c.
+The actual merged tree equals the reviewed tree.453 source local checks pass,
+zero skips. Quoted original-source legal terms now load from pinned readable
+metadata; scanner scope/rules/exceptions are unchanged. Installer29, terms19,
+actual settings8 and HR fallback7 native checks pass. Integrated native probe7
+repeats all117955 original observations, visible About credit, and optional-only
+rendering. Scientific-feature footprint72; rebrand17 and43 overlays unchanged.
+Packaging imported reports also require the automated optional check;627 local
+checks pass, zero skips. Normal1.0.0-rc.3 VM/native/artifact acceptance follows.
