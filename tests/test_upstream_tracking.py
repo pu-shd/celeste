@@ -13,6 +13,17 @@ from tests.fakes import FakeRunner
 DATA = Path(__file__).parent / "data/upstream"
 
 
+def test_packaging_pins_the_accepted_footprint_gate_without_advancing_upstream(
+    repo_root: Path,
+) -> None:
+    from cartes import locks
+
+    lock = locks.load_upstream(repo_root)
+    assert lock.source("skychart").commit == "d12ea84855fb50cc1f5f8a1c23c30b0f79a92c75"
+    assert lock.raw["based_on"]["commit"] == "96b9810c6a5058fa32ee307c64f409e59752800c"
+    assert lock.upstream_version == "4.3-5056"
+
+
 def replay() -> tuple[dict[str, object], FakeRunner]:
     delta = json.loads((DATA / "5054-5056.json").read_text())
     runner = FakeRunner().on("git", out="")
