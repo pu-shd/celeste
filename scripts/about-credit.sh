@@ -59,3 +59,11 @@ else
   "$binary_root/vectors"
 fi
 echo "OK: required Pascal Script credit visible in actual About form"
+
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/branding.pas
+if [ "$widget" = gtk2 ]; then
+  timeout --kill-after=10s 60s xvfb-run -a "$binary_root/branding"
+else
+  "$binary_root/branding"
+fi
+echo "OK: canonical product and upstream attribution visible in actual About form"
