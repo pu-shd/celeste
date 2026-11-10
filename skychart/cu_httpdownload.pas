@@ -78,6 +78,8 @@ type   THTTPBigDownload = class(TThread)
 
 implementation
 
+uses cu_branding;
+
 function HTTP_FileSize(AHTTP: THTTPSend; AURL: string): int64;
 {
   //SZ To get size of the file on HTTP request
@@ -149,7 +151,7 @@ try
     FSpeedPos:=0;
     FSpeedNum:=0;
 
-    http.UserAgent:='Skychart/'+cdcversion + '-' + RevisionStr;
+    http.UserAgent:=ProductUserAgent(ProductVersion);
     http.OutputStream := nil;
     FFileSize := HTTP_FileSize(http, Furl);
 

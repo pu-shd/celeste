@@ -896,7 +896,7 @@ implementation
 
 {$R *.lfm}
 
-uses cu_branding, cu_branding_translation,
+uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation,
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -2464,6 +2464,12 @@ begin
   if ConfigAppdir <> '' then
     Appdir := ConfigAppdir;
 
+{$ifdef darwin}
+  if (ForceConfig = '') and (ForceUserDir = '') then
+    OfferPreviousProfileImport(ExpandFileName('~/Library/Application Support/' +
+      LegacyDataDirectoryName), PrivateDir);
+{$endif}
+
   if fileexists(configfile) then
   begin
     inif := TMeminifile.Create(configfile);
@@ -2837,7 +2843,7 @@ begin
        end;
     end;
     basecaption := Caption;
-    basecaption:=basecaption+blank+cdcversion + blank + RevisionStr;
+    basecaption:=basecaption+blank+ProductBuildLabel(RevisionStr);
     step := 'Create config';
     if VerboseMsg then
       debugln(step);
@@ -2860,7 +2866,7 @@ begin
       debugln(step);
     InitTrace;
     if isAdmin then WriteTrace(basecaption);
-    WriteTrace('Program version : ' + cdcversion + '-' + RevisionStr);
+    WriteTrace('Program version : ' + ProductBuildLabel(RevisionStr));
     WriteTrace('Program compiled: ' + compile_time);
     WriteTrace('Compiler version: ' + compile_version);
     if VerboseMsg then
@@ -9828,7 +9834,11 @@ begin
       ConfigCatalog.SetLang;
     if samp <> nil then
     begin
-      samp.hubprofileerror := rsUnsupportedS;
+      samp.appname := ProductName;
+  samp.appdesc := ProductSampDescription;
+  samp.appicon := '';
+  samp.appdoc := ProductHelpURL;
+  samp.hubprofileerror := rsUnsupportedS;
       samp.hubmissingvalue := rsSAMPHubProfi;
       samp.nohuberror := rsNoSAMPHubPro;
     end;
@@ -10409,6 +10419,7 @@ begin
 
   // Help
   u_help.SetLang;
+  UseProductHelpDatabase(HTMLHelpDatabase1);
   SetHelpDB(HTMLHelpDatabase1);
   //SetHelp(self,hlpIndex);
 end;
@@ -12791,7 +12802,7 @@ begin
   Result := False;
   dl := TDownloadDialog.Create(self);
   dl.ScaleDpi:=UScaleDPI.scale;
-  dl.UserAgent:='Skychart/'+cdcversion + '-' + RevisionStr;
+  dl.UserAgent:=ProductUserAgent(ProductVersion);
   try
     if cfgm.HttpProxy then
     begin
@@ -12830,63 +12841,8 @@ begin
 end;
 
 procedure Tf_main.MenuUpdSoftClick(Sender: TObject);
-var
-  ver, newver, newbeta, fn, url: string;
-  f: textfile;
 begin
-  if SSLImplementation=TSSLNone then begin
-    ShowMessage(msgnossl);
-    exit;
-  end;
-  ver := cdcversion + '-' + RevisionStr;
-  if cdcbeta then
-  {%H-}begin
-    url := 'https://www.ap-i.net/pub/skychart/beta.txt';
-    fn := slash(TempDir) + 'beta.txt';
-    if QuickDownload(url, fn) then
-    begin
-      AssignFile(f, fn);
-      reset(f);
-      readln(f, newbeta);
-      Closefile(f);
-      if (CompareVersion(ver, newbeta) > 0) then
-      begin
-        if MessageDlg(rsNewBetaVersi, Format(rsANewVersionO, [newbeta, crlf]),
-          mtInformation, mbYesNo, 0) = mrYes then
-        begin
-          ExecuteFile('https://sourceforge.net/projects/skychart/files/0-beta/');
-        end;
-      end
-      else
-        ShowMessage(rsYouAlreadyHa);
-    end
-    else
-      ShowMessage('Cannot check version now, please check your Internet connection');
-  end
-  else
-  {%H-}begin
-    url := 'https://www.ap-i.net/pub/skychart/version.txt';
-    fn := slash(TempDir) + 'version.txt';
-    if QuickDownload(url, fn) then
-    begin
-      AssignFile(f, fn);
-      reset(f);
-      readln(f, newver);
-      Closefile(f);
-      if CompareVersion(ver, newver) > 0 then
-      begin
-        if MessageDlg(rsNewVersionAv, Format(rsANewVersionO, [newver, crlf]),
-          mtInformation, mbYesNo, 0) = mrYes then
-        begin
-          ExecuteFile('https://www.ap-i.net/skychart/en/download');
-        end;
-      end
-      else
-        ShowMessage(rsYouAlreadyHa);
-    end
-    else
-      ShowMessage('Cannot check version now, please check your Internet connection');
-  end;
+  ExecuteFile(ProductReleasesURL);
 end;
 
 procedure Tf_main.ToolBarFOVResize(Sender: TObject);
@@ -13328,6 +13284,10 @@ begin
   WriteTrace('start SAMP client');
   if samp = nil then
     samp := TSampClient.Create;
+  samp.appname := ProductName;
+  samp.appdesc := ProductSampDescription;
+  samp.appicon := '';
+  samp.appdoc := ProductHelpURL;
   samp.hubprofileerror := rsUnsupportedS;
   samp.hubmissingvalue := rsSAMPHubProfi;
   samp.nohuberror := rsNoSAMPHubPro;

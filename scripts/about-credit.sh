@@ -76,3 +76,25 @@ else
   "$binary_root/launch" "$test_root/companion-routes" "$binary_root/argv-child"
 fi
 echo "OK: companion executable paths and arguments preserve spaces without a shell"
+
+rm -rf -- "$test_root/network-help"
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/network.pas
+if [ "$widget" = gtk2 ]; then
+  timeout --kill-after=10s 60s xvfb-run -a "$binary_root/network" "$test_root/network-help"
+else
+  "$binary_root/network" "$test_root/network-help"
+fi
+echo "OK: canonical native download user agent and online/offline help destinations"
+
+rm -rf -- "$test_root/profile-import"
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/profileimport/profile-vectors.pas
+"$binary_root/profile-vectors" "$test_root/profile-import"
+echo "OK: native profile accept/decline, path migration and original-file preservation"
+
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/profileimport/profile-driver.pas
+echo "OK: profile import driver compiled for isolated native acceptance checks"
+
+
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/versioning.pas
+"$binary_root/versioning"
+echo "OK: product version, bundle version and upstream source identity are distinct"

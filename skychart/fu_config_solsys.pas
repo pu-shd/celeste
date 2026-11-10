@@ -380,7 +380,7 @@ type
 
 implementation
 
-uses cu_primaryeph, cu_filehash;
+uses cu_branding, cu_primaryeph, cu_filehash;
 
 {$R *.lfm}
 
@@ -1801,7 +1801,7 @@ begin
   obj:=StringReplace(obj,'=','%3D',[rfReplaceAll]);
   obj:=StringReplace(obj,';','%3B',[rfReplaceAll]);
   dl := TDownloadDialog.Create(self);
-  dl.UserAgent:='Skychart/'+cdcversion + '-' + RevisionStr;
+  dl.UserAgent:=ProductUserAgent(ProductVersion);
   dl.ScaleDpi:=UScaleDPI.scale;
   try
     if cmain.HttpProxy then

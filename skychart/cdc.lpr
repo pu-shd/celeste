@@ -40,7 +40,7 @@ uses
   pu_config_catalog, pu_config_system, pu_config_solsys, pu_config_pictures,
   pu_config_observatory, pu_config_display, pu_config_chart, pu_config_internet,
   libsql, radec, zoomimage, CDCjdcalendar, cdccatalog,
-  Printer4Lazarus, lazcontrols, pascalscript, downldialog, laz_synapse,
+  Printer4Lazarus, lazcontrols, pascalscript, downldialog, DownloadDialog, laz_synapse,
   pu_catgen, pu_obslist, pu_catgenadv, pu_progressbar, recordsort, pu_addlabel,
   pu_print, u_translation, pu_splash, pu_about, cu_tz, uniqueinstance_package,
   u_help, LCLProc, pu_clock, u_unzip, cu_tcpserver, u_satellite, pu_main,
@@ -100,6 +100,7 @@ begin
   InstallStartupTrace(@StartupTraceLog);
   SetStartupPhase('application initialization');
   Application.Title := ProductName;
+  DefaultDownloadUserAgent := ProductUserAgent(ProductVersion);
   Application.Initialize;
   try
   step:='Create main form';

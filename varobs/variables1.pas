@@ -142,7 +142,7 @@ implementation
 
 {$R *.lfm}
 
-uses detail1, SettingUnit, ObsUnit, splashunit, aavsochart, LazFileUtils;
+uses cu_branding, detail1, SettingUnit, ObsUnit, splashunit, aavsochart, LazFileUtils;
 
 procedure FreeInfo(var gr: TStringgrid);
 var
@@ -872,7 +872,7 @@ begin
   defaavsocharturl :='https://www.aavso.org/apps/vsp/chart/?fov=$fov&star=$star&orientation=visual&maglimit=$mag&resolution=150&north=$north&east=$east&type=chart';
   defwebobsurl := 'http://www.aavso.org/webobs';
   aavsourl := 'http://www.aavso.org';
-  varobsurl := 'http://www.ap-i.net/skychart';
+  varobsurl := ProductHomeURL;
   pcobscaption := 'PCObs Data Entry';
   inifile := Tinifile.Create(configfile);
   section := 'Default';

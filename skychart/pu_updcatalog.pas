@@ -138,6 +138,8 @@ var
 
 implementation
 
+uses cu_branding;
+
 const colaction=0; colinstall=1; colname=2; coldesc=3; colsize=4; colinfo=5;
 
 {$R *.lfm}
@@ -450,7 +452,7 @@ begin
   end;
   if doDownload then begin
     dl := TDownloadDialog.Create(self);
-    dl.UserAgent:='Skychart/'+cdcversion + '-' + RevisionStr;
+    dl.UserAgent:=ProductUserAgent(ProductVersion);
     dl.ScaleDpi:=UScaleDPI.scale;
     try
       if Fcmain.HttpProxy then
@@ -1003,7 +1005,7 @@ begin
   fn := slash(TempDir)+'catalog.list';
   DeleteFile(fn);
   dl := TDownloadDialog.Create(self);
-  dl.UserAgent:='Skychart/'+cdcversion + '-' + RevisionStr;
+  dl.UserAgent:=ProductUserAgent(ProductVersion);
   dl.ScaleDpi:=UScaleDPI.scale;
   try
     if Fcmain.HttpProxy then
