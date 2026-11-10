@@ -9,6 +9,60 @@
     "schema_version": {"const": 1},
     "version": {"$ref": "#/$defs/version"},
     "architecture": {"const": "arm64"},
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "slug",
+        "version",
+        "short_version",
+        "bundle_version",
+        "upstream_version",
+        "bundle_identifiers",
+        "branding_source_sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,3}\\.(?:0|[1-9][0-9]?)\\.(?:0|[1-9][0-9]?)-rc\\.(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$"
+        },
+        "short_version": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,3}\\.(?:0|[1-9][0-9]?)\\.(?:0|[1-9][0-9]?)$"
+        },
+        "bundle_version": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,3}\\.(?:0|[1-9][0-9]?)\\.(?:0|[1-9][0-9]?)fc(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$"
+        },
+        "upstream_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+-[0-9]+$"
+        },
+        "bundle_identifiers": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){2,}$"
+          }
+        },
+        "branding_source_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
     "packaging": {
       "type": "object",
       "additionalProperties": false,
@@ -148,8 +202,24 @@
     },
     "retries": {"type": "array", "items": {"type": "string"}}
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "pattern": "^[1-9][0-9]{0,3}\\.(?:0|[1-9][0-9]?)\\.(?:0|[1-9][0-9]?)-rc\\.(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "product"
+        ]
+      }
+    }
+  ],
   "$defs": {
-    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+-[0-9]+-c[0-9]+$"},
+    "version": {"type": "string", "pattern": "^(?:[0-9]+\\.[0-9]+-[0-9]+-c[0-9]+|[1-9][0-9]{0,3}\\.(?:0|[1-9][0-9]?)\\.(?:0|[1-9][0-9]?)-rc\\.(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))$"},
     "sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "checks": {

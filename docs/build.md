@@ -149,7 +149,7 @@ accepted versions, in a reviewed PR. The next build provisions a new golden imag
 ## Verify the boundary
 
 ```zsh
-./scripts/release.sh boundary-check --version 4.3-5054-c1
+./scripts/release.sh boundary-check --version 1.0.0-rc.1
 ```
 
 Every check must report `pass`. With the VM backend this boots a clone of the golden image
@@ -161,14 +161,14 @@ Proves the toolchain and produces an unsigned candidate. Provisional builds skip
 and verified-toolchain gates and can never be published.
 
 ```zsh
-./scripts/fetch.sh --version 4.3-5054-c1 --provisional
-./scripts/build.sh --version 4.3-5054-c1
+./scripts/fetch.sh --version 1.0.0-rc.1 --provisional
+./scripts/build.sh --version 1.0.0-rc.1
 ```
 
 `fetch.sh` verifies that every pinned ref still resolves to the pinned commit, checks the
 vendored-binary hashes and license files, applies `patches/` in order, and writes
 reproducible snapshots. `build.sh` builds SkyChart in the isolated environment, copies the
-result into `$CARTES_SIGN_ROOT/<version>/arm64/candidate/Cartes du Ciel`, and records a
+result into `$CARTES_SIGN_ROOT/<version>/arm64/candidate/NavCeleste`, and records a
 manifest, the boundary checks, and the actual toolchain versions. The full log is in
 `…/logs/build.log`.
 
@@ -182,7 +182,7 @@ operator's session. With the VM backend it runs in a throwaway clone of the gold
 with a visible window:
 
 ```zsh
-./scripts/test.sh --native --version 4.3-5054-c1
+./scripts/test.sh --native --version 1.0.0-rc.1
 ```
 
 Run this in your own Terminal (it asks questions). It:
@@ -206,7 +206,7 @@ this repository in the build account's GUI session, then pass the report with
 `--report`:
 
 ```zsh
-./scripts/test.sh --native --version 4.3-5054-c1 --report /Users/Shared/candidate-report.json
+./scripts/test.sh --native --version 1.0.0-rc.1 --report /Users/Shared/candidate-report.json
 ```
 
 ## Container tests
@@ -231,7 +231,7 @@ Run the structural gate separately during remediation:
 ```zsh
 .venv/bin/python -m cartes.linkmap \
   --maps "$CARTES_BUILD_ROOT/$V/arm64/staged/linkmaps" \
-  --bundle "$CARTES_SIGN_ROOT/$V/arm64/candidate/Cartes du Ciel" \
+  --bundle "$CARTES_SIGN_ROOT/$V/arm64/candidate/NavCeleste" \
   --output "work/linkmap-$V.json"
 ```
 
@@ -273,3 +273,23 @@ reports are revalidated; missing or skipped results fail. The candidate report
 includes the required automated `network.https_pins` check alongside the existing
 launch, crash and upstream-profile checks. Public fixtures are opaque byte pins,
 not downloaded code or signature verification, and do not ship in the app.
+
+
+### Canonical product identity and candidate versions
+
+The preferred fork source defines all product identity in
+`skychart/cu_branding.pas`; packaging reads its restricted constant expressions as
+data and never executes that source on the operator account. Product candidates
+use `1.0.0-rc.N`, initially `1.0.0-rc.1`. The requested version, upstream lock and
+canonical source must agree before a build proceeds. Bundle names, executables,
+IDs and Apple version metadata are checked for all three applications before
+manifest generation and native testing. Artifact names and the source-tar prefix
+come from the same identity. The upstream compatibility/version include is retained
+for importing existing SkyChart profiles.
+
+The independent product uses `~/Library/Application Support/NavCeleste`. The
+required existing-profile VM gate first declines then explicitly accepts import,
+checks the real database and an owned user catalog, and compares the original
+SkyChart profile's full file-kind/mode/hash snapshot before and after. The pinned
+`4.3-5054-c2` baseline remains unchanged. The guest-built import test driver is
+exported separately from the shipped candidate and is SHA-bound in build state.

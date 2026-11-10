@@ -1,11 +1,13 @@
 # Cartes
 
 Packaging, signing, notarization, and release tooling for independent **Apple Silicon**
-macOS builds of [SkyChart / Cartes du Ciel](https://www.ap-i.net/skychart) by Patrick
+macOS builds of NavCeleste, a modified version of [SkyChart / Cartes du Ciel](https://www.ap-i.net/skychart) by Patrick
 Chevalley. Application sources are pinned to the private `pu-shd/navceleste` fork; the upstream
 base is recorded in the lock. Changes use reviewed fork PRs.
 
-These are not official upstream builds.
+NavCeleste is independent and is not endorsed by the upstream authors. Product
+identity and versions are defined once in the fork’s `skychart/cu_branding.pas`;
+upstream translations are retained with separate product overlays.
 
 ## How it works
 
@@ -14,8 +16,8 @@ These are not official upstream builds.
   (exact commit), Xcode, and the SDK.
 * GitHub Actions validates inputs and runs the containerized test suite. It has no Apple
   or signing credentials.
-* A local Mac builds as a separate non-admin account, then signs, notarizes, verifies and
-  publishes from the operator account, recording nonsecret evidence under `releases/`.
+* A local Apple Silicon Mac builds in a disposable macOS VM. Later owner-run signing,
+  notarization, verification and publication record nonsecret evidence under `releases/`.
 
 ## Quick start
 

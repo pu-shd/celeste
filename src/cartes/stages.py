@@ -90,7 +90,7 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
     toolchain = locks.load_toolchain(ctx.repo_root)
     tc_arch = toolchain.for_arch(ctx.arch)
     upstream_version, _ = config.parse_version(ctx.version)
-    if upstream_version != upstream.upstream_version:
+    if config.VERSION_RE.fullmatch(ctx.version) and upstream_version != upstream.upstream_version:
         raise ConfigError(
             f"version {ctx.version} does not match locked upstream {upstream.upstream_version}"
         )
@@ -142,6 +142,12 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
             outputs[f"snapshot:archive:{name}"] = path
         for name, tree in trees.items():
             fetch.apply_patches(ctx.runner, upstream.patches, ctx.repo_root / "patches", name, tree)
+        identity = None
+        if (trees["skychart"] / "skychart/cu_branding.pas").is_file():
+            identity = branding.load(trees["skychart"])
+            branding.validate_release_version(identity, ctx.version, upstream.upstream_version)
+        elif config.PRODUCT_VERSION_RE.fullmatch(ctx.version):
+            raise IntegrityError("product candidate requires its canonical branding unit")
         build_input = prep / "build-input.tar"
         fetch.tree_tarball(trees["skychart"], build_input, "skychart")
         outputs["build_input"] = build_input
@@ -149,7 +155,7 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
             ctx.runner, ctx.repo_root, commit, snaps / f"cartes-packaging-{commit}.tar.gz"
         )
         outputs["packaging_snapshot"] = pkg
-        names = package.dist_names(ctx.version, ctx.arch)
+        names = package.dist_names(ctx.version, ctx.arch, identity=identity)
         notices = prep / names["notices"]
         legal_payload = legalassets.collect(prep / "sources")
         notices.write_text(
@@ -158,19 +164,20 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
             + legalassets.full_notices(legal_payload)
         )
         outputs["legal_archive"] = legalassets.write_archive(
-            legal_payload, prep / f"cartes-du-ciel-{ctx.version}-legal.tar.gz"
+            legal_payload, prep / names["source"].replace("-source.tar.gz", "-legal.tar.gz")
         )
         source_snapshots = {
             key: path for key, path in outputs.items() if key.startswith("snapshot:")
         }
         outputs["source_archive"] = package.source_archive(
-            prep / names["source"], ctx.version, source_snapshots, pkg, notices
+            prep / names["source"], ctx.version, source_snapshots, pkg, notices, identity=identity
         )
         outputs["source_notices"] = notices
         _readable_by_build_user(snaps)
         build_input.chmod(0o644)
         data = {
             "packaging_commit": commit,
+            **({"product_identity": dict(identity.constants)} if identity is not None else {}),
             "provisional": provisional,
             "toolchain_status": toolchain.status,
             "ci": ci_checks,
@@ -350,13 +357,15 @@ def _finish_build(
     work = ctx.work()
     source = work / "prepared" / "sources" / "skychart"
     identity = branding.load(source)
+    branding.validate_release_version(identity, ctx.version, upstream.upstream_version)
     cand = build.transfer_candidate(staged, work / "candidate" / identity.name)
     branding.apply_to_distribution(cand, identity)
     legal_summary = legalassets.install(work / "prepared" / "sources", cand)
     legal_report = work / "reports" / "legal-assets.json"
     legal_report.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_json(legal_report, legal_summary)
-    plists = build.set_bundle_versions(cand, upstream.upstream_version)
+    plists = build.set_bundle_versions(cand, upstream.upstream_version, identity=identity)
+    branding.validate_distribution(cand, expected=identity)
     build.seal_tree(cand)  # before the manifest, which records permissions
     entries = inventory.scan(cand)
     manifest = work / "candidate-manifest.json"
@@ -375,10 +384,13 @@ def _finish_build(
         map_summary,
         source / "LICENSES",
         version=ctx.version,
+        product_identity=identity,
         created=now(),
     )
     sbom.validate(document, ctx.repo_root)
-    sbom_path = work / "prepared" / f"cartes-du-ciel-{ctx.version}-macos-{ctx.arch}-sbom.spdx.json"
+    sbom_path = (
+        work / "prepared" / package.dist_names(ctx.version, ctx.arch, identity=identity)["sbom"]
+    )
     atomic_write_json(sbom_path, document)
 
     data = {
@@ -648,7 +660,12 @@ def sign_stage(ctx: Context) -> dict[str, Any]:
 def notarize_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
     scfg = config.sign(ctx.env)
     ncfg = config.notary(ctx.env)
-    names = package.dist_names(ctx.version, ctx.arch)
+    identity = (
+        branding.load(ctx.work() / "prepared/sources/skychart")
+        if config.PRODUCT_VERSION_RE.fullmatch(ctx.version)
+        else None
+    )
+    names = package.dist_names(ctx.version, ctx.arch, identity=identity)
     with ctx.store().open() as st:
         if dry_run:
             for earlier in STAGES[: STAGES.index("notarized")]:
@@ -745,7 +762,12 @@ def verify_stage(
         raise ConfigError("verify requires --report unless CARTES_BUILD_BACKEND=vm")
     scfg = config.sign(ctx.env)
     upstream = locks.load_upstream(ctx.repo_root)
-    names = package.dist_names(ctx.version, ctx.arch)
+    identity = (
+        branding.load(ctx.work() / "prepared/sources/skychart")
+        if config.PRODUCT_VERSION_RE.fullmatch(ctx.version)
+        else None
+    )
+    names = package.dist_names(ctx.version, ctx.arch, identity=identity)
     with ctx.store().open() as st:
         st.begin("verified")
         dmg = st.output("notarized", "dmg")
@@ -769,7 +791,7 @@ def verify_stage(
                 "verification failed: " + "; ".join(f"{c.name}: {c.detail}" for c in failed)
             )
         if report is None:
-            report = _vm_final_report(ctx, dmg, ask)
+            report = _vm_final_report(ctx, dmg, ask, identity=identity)
             if ask is None:
                 doc = load_json(report)
                 return {
@@ -808,6 +830,7 @@ def verify_stage(
             version=ctx.version,
             created=now(),
             kind="final",
+            product_identity=identity,
         )
         sbom.validate(final_sbom, ctx.repo_root)
         sbom_file = dist / names["sbom"]
@@ -834,10 +857,16 @@ def verify_stage(
         return data
 
 
-def _vm_final_report(ctx: Context, dmg: Path, ask: Callable[[str], str] | None) -> Path:
+def _vm_final_report(
+    ctx: Context,
+    dmg: Path,
+    ask: Callable[[str], str] | None,
+    *,
+    identity: branding.Identity | None = None,
+) -> Path:
     host, spec, _ = _vm_host(ctx)
     clean = vm.ensure_clean(host, spec, ctx.repo_root)
-    doc = vm.final_test(host, clean, ctx.version, dmg, sha256_file(dmg), ask)
+    doc = vm.final_test(host, clean, ctx.version, dmg, sha256_file(dmg), ask, identity=identity)
     validate("native-test", doc, ctx.repo_root, label="VM final report")
     out = ctx.work() / "reports" / "native-final.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -880,7 +909,15 @@ def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
             for k in ("dmg", "source", "notices", "legal_archive", "sbom", "sums")
         ]
         notes = ctx.work() / "release-notes.md"
-        notes.write_text(release_notes(ctx.version, prepared))
+        notes.write_text(
+            release_notes(
+                ctx.version,
+                prepared,
+                identity=branding.load(ctx.work() / "prepared/sources/skychart")
+                if config.PRODUCT_VERSION_RE.fullmatch(ctx.version)
+                else None,
+            )
+        )
         if not dry_run:
             st.begin("published")
         result = publish.publish(
@@ -895,8 +932,25 @@ def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
         return {**result, "evidence": str(out)}
 
 
-def release_notes(version: str, prepared: dict[str, Any]) -> str:
+def release_notes(
+    version: str, prepared: dict[str, Any], *, identity: branding.Identity | None = None
+) -> str:
     srcs = "\n".join(f"- {s['name']}: `{s['commit']}`" for s in prepared["sources"])
+    if config.PRODUCT_VERSION_RE.fullmatch(version):
+        if identity is None or identity.version != version:
+            raise IntegrityError("release notes require the matching canonical product identity")
+        return (
+            f"{identity.name} {version} — draft for owner review\n\n"
+            f"{identity.name} is a modified version of SkyChart; not endorsed by its authors. "
+            f"{identity.constants['AboutAttribution']}\n\n"
+            f"Upstream source version: {identity.constants['ProductUpstreamVersion']}. "
+            "The combined application is GPL-3.0-or-later. Full source, license texts, "
+            "data provenance and credits accompany the candidate.\n\n"
+            f"Support and source requests: {identity.constants['ProductSupportURL']}\n\n"
+            f"Packaging commit: `{prepared['packaging_commit']}`\n\nSources:\n{srcs}\n\n"
+            "This draft does not assert completion of manual tests or release approval. "
+            "The icon, About text, release notes and DMG README await owner review.\n"
+        )
     return (
         f"Independent macOS build of SkyChart / Cartes du Ciel {version}.\n\n"
         "This package is not an official upstream release and is not endorsed by the "
@@ -964,6 +1018,12 @@ def evidence(
             if h["event"].startswith(("begin", "resume"))
         ],
     }
+    if config.PRODUCT_VERSION_RE.fullmatch(ctx.version):
+        identity = branding.load(ctx.work() / "prepared/sources/skychart")
+        branding.validate_release_version(
+            identity, ctx.version, locks.load_upstream(ctx.repo_root).upstream_version
+        )
+        record["product"] = branding.release_record(identity)
     validate("release", record, ctx.repo_root, label="release evidence")
     return record
 

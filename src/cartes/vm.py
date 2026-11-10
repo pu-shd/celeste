@@ -1477,6 +1477,7 @@ def final_test(
     ask: Callable[[str], str] | None,
     *,
     notify: Callable[[str], None] = print,
+    identity: branding.Identity | None = None,
 ) -> dict[str, Any]:
     """Final test as a customer would meet the release, in a clone of the clean image:
     the notarized DMG is quarantined like a browser download, Gatekeeper must accept it
@@ -1484,6 +1485,14 @@ def final_test(
     and launched (first launch may ask for confirmation in the VM window), then the
     manual questions. The report records whether developer tools are present."""
     runner = host.runner
+    folder = identity.name if identity else DIST_DIR_NAME
+    main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
+    main_executable = identity.applications[0].executable if identity else "skychart"
+    processes = (
+        (*(app.executable for app in identity.applications), "xplanet")
+        if identity
+        else ("skychart", "varobs", "xplanet")
+    )
     with build_clone(host, clean, version, graphics=True) as (guest, argv):
         _require_boundary(runner, guest, argv)
         gdmg = GUEST_DOWNLOADS / dmg.name
@@ -1513,12 +1522,10 @@ def final_test(
                 ]
             )
         )
-        runner.run(
-            guest.command(["/bin/cp", "-R", str(GUEST_MOUNT / DIST_DIR_NAME), str(INSTALL_DIR)])
-        )
+        runner.run(guest.command(["/bin/cp", "-R", str(GUEST_MOUNT / folder), str(INSTALL_DIR)]))
         runner.run(guest.command(["/usr/bin/hdiutil", "detach", str(GUEST_MOUNT)]), check=False)
-        installed = INSTALL_DIR / DIST_DIR_NAME
-        app = installed / "skychart.app"
+        installed = INSTALL_DIR / folder
+        app = installed / main_bundle
         inherited, _ = _quarantine(runner, guest, app)
         if not inherited:
             # Finder propagates quarantine from a quarantined image; cp may not.
@@ -1537,23 +1544,24 @@ def final_test(
         runner.run(guest.command(["/usr/bin/touch", str(marker)]))
         if ask is not None:
             notify(
-                f"Opening Cartes du Ciel in the VM window ({guest.name}). If macOS asks "
+                f"Opening {folder} in the VM window ({guest.name}). If macOS asks "
                 "whether to open an app downloaded from the internet, click Open there."
             )
         launch, pid = _launch(
-            runner, guest, app, "skychart", start_within=180 if ask is not None else 30
+            runner, guest, app, main_executable, start_within=180 if ask is not None else 30
         )
+        launch = Check("launch.skychart", launch.result, launch.detail)
         if pid is not None:
             libs = _bundle_libraries(runner, guest, pid, installed)
             loaded = ", ".join(libs) or "none of its own libraries yet"
             launch = Check(launch.name, launch.result, f"{launch.detail}; loaded: {loaded}")
         checks.append(launch)
         if ask is not None:
-            notify("Use Cartes du Ciel in the VM window to answer each question.")
+            notify(f"Use {folder} in the VM window to answer each question.")
             checks += _manual_checks(ask)
-        for process in ("skychart", "varobs", "xplanet"):
+        for process in processes:
             runner.run(guest.command(["/usr/bin/pkill", "-x", process]), check=False)
-        checks.append(_crash_check(runner, guest, marker))
+        checks.append(_crash_check(runner, guest, marker, processes))
         probe = runner.run(guest.command(["/bin/sh", "-c", TOOLCHAIN_PROBE]), check=False)
         macos, hardware = _environment(runner, guest)
     return _report("final", subject_sha256, macos, hardware, probe.returncode == 0, checks)

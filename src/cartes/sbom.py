@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 import jsonschema
 
+from cartes import branding, config
 from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
 from cartes.linkmap import REQUIRED
@@ -33,9 +34,14 @@ def generate(
     version: str,
     created: str,
     kind: str = "candidate",
+    product_identity: branding.Identity | None = None,
 ) -> dict[str, Any]:
     if kind not in {"candidate", "final"}:
         raise IntegrityError("unsupported SBOM subject kind")
+    if config.PRODUCT_VERSION_RE.fullmatch(version) and (
+        product_identity is None or product_identity.version != version
+    ):
+        raise IntegrityError("product SBOM requires the canonical candidate version")
     maps = map_report.get("maps", [])
     if (
         map_report.get("result") != "pass"
@@ -107,7 +113,7 @@ def generate(
     packages: list[dict[str, Any]] = [
         {
             "SPDXID": root_id,
-            "name": "SkyChart / Cartes du Ciel",
+            "name": product_identity.name if product_identity else "SkyChart / Cartes du Ciel",
             "versionInfo": version,
             "downloadLocation": "NOASSERTION",
             "filesAnalyzed": True,
@@ -227,7 +233,11 @@ def generate(
         "spdxVersion": "SPDX-2.3",
         "dataLicense": "CC0-1.0",
         "SPDXID": "SPDXRef-DOCUMENT",
-        "name": "SkyChart " + kind + " " + version,
+        "name": (product_identity.name if product_identity else "SkyChart")
+        + " "
+        + kind
+        + " "
+        + version,
         "documentNamespace": namespace + version + "/" + identity,
         "creationInfo": {"created": created, "creators": ["Tool: cartes-release-tooling"]},
         "packages": packages,

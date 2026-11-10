@@ -951,7 +951,7 @@ def test_build_stage_with_vm_backend_records_boundary(
         "CARTES_VM_CPUS": "8",
         "CARTES_VM_MEMORY_GB": "16",
     }
-    ctx = stages.Context(repo_root, world.runner(), env, "4.3-5054-c1")
+    ctx = stages.Context(repo_root, world.runner(), env, "4.3-5056-c1")
     with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
         st.complete("prepared", {"build_input": build_input}, {"provisional": True})
     from tests.test_legal_assets import fixture as legal_fixture
@@ -1151,7 +1151,7 @@ def _candidate(tmp: Path) -> Path:
 
 
 def _vm_candidate_test(
-    tmp: Path, answers: str = "y", manual: bool = True, **world: Any
+    tmp: Path, answers: str = "y", manual: bool = True, identity: Any = None, **world: Any
 ) -> tuple[dict[str, Any], World, FakeLauncher, list[str]]:
     w = World(tmp, vms={"cartes-golden-0123456789abcdef": {}}, **world)
     host, _, launcher, _ = _host(w, tmp)
@@ -1336,7 +1336,7 @@ def test_clean_image_has_no_toolchain(
 
 
 def _vm_final_test(
-    tmp: Path, answers: str = "y", manual: bool = True, **world: Any
+    tmp: Path, answers: str = "y", manual: bool = True, identity: Any = None, **world: Any
 ) -> tuple[dict[str, Any], World, FakeLauncher, Path]:
     w = World(tmp, vms={"cartes-clean-0123456789abcdef": {}}, **world)
     host, _, launcher, _ = _host(w, tmp)
@@ -1350,6 +1350,7 @@ def _vm_final_test(
         dmg,
         hashlib.sha256(b"dmg bytes").hexdigest(),
         (lambda q: "" if "notes" in q else answers) if manual else None,
+        identity=identity,
         notify=lambda _m: None,
     )
     return report, w, launcher, dmg
@@ -1498,3 +1499,17 @@ def test_vm_build_rejects_missing_required_profile_driver(tmp_path: Path, repo_r
     world, _, _ = _build_world(tmp_path, candidate_tar=_candidate_tar(profile_driver=False))
     with pytest.raises(IntegrityError, match="profile import driver"):
         _build(world, tmp_path, repo_root)
+
+
+def test_final_vm_uses_canonical_product_bundle_and_processes(tmp_path: Path) -> None:
+    from cartes import branding
+    from tests.branding_fixtures import write_source
+
+    identity = branding.load(write_source(tmp_path / "identity"))
+    report, world, _, _ = _vm_final_test(tmp_path, identity=identity)
+    assert {row["name"]: row["result"] for row in report["checks"]}["launch.skychart"] == "pass"
+    assert any(
+        "/Applications/Example Observatory/Example Observatory.app" in row for row in world.raw
+    )
+    assert any("/usr/bin/pkill -x observatory" in " ".join(row) for row in world.remote)
+    assert not any("/Applications/Cartes du Ciel/" in row for row in world.raw)

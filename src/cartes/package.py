@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from cartes import branding, sourcebundle
+from cartes import branding, config, sourcebundle
 from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
 from cartes.locks import UpstreamLock
@@ -32,8 +32,17 @@ Source code, patches and build scripts accompany the candidate as {source_name}.
 """
 
 
-def dist_names(version: str, arch: str) -> dict[str, str]:
-    base = f"cartes-du-ciel-{version}"
+def dist_names(
+    version: str, arch: str, *, identity: branding.Identity | None = None
+) -> dict[str, str]:
+    config.parse_version(version)
+    if config.PRODUCT_VERSION_RE.fullmatch(version):
+        if identity is None or identity.version != version:
+            raise IntegrityError("product artifact names require the matching canonical identity")
+        prefix = identity.slug
+    else:
+        prefix = "cartes-du-ciel"
+    base = f"{prefix}-{version}"
     return {
         "dmg": f"{base}-macos-{arch}.dmg",
         "source": f"{base}-source.tar.gz",
@@ -41,6 +50,43 @@ def dist_names(version: str, arch: str) -> dict[str, str]:
         "sbom": f"{base}-macos-{arch}-sbom.spdx.json",
         "sums": f"{base}-macos-{arch}-SHA256SUMS.txt",
     }
+
+
+PRODUCT_README = """{product} {version} for macOS ({arch})
+
+{product} is a modified version of SkyChart; not endorsed by its authors.
+{attribution}
+Upstream source version: {upstream}.
+
+Install: drag the "{folder}" folder onto the Applications link, then open
+"{folder}/{main_bundle}". Keep the folder together: the application loads its
+libraries and data from the folder that contains it.
+
+The combined application is distributed under GPL-3.0-or-later. Full component
+license texts and credits are inside "{folder}/LICENSES" and "NOTICES.txt".
+Source code, patches and build scripts accompany the candidate as {source_name}.
+Support and source requests: {support_url}
+"""
+
+
+def dmg_readme(identity: branding.Identity, version: str, arch: str, source_name: str) -> str:
+    config.parse_version(version)
+    if arch != "arm64" or (identity.version is not None and identity.version != version):
+        raise IntegrityError("DMG README differs from the canonical candidate identity")
+    if config.PRODUCT_VERSION_RE.fullmatch(version) and identity.version is None:
+        raise IntegrityError("product DMG README requires canonical version metadata")
+    values = dict(
+        product=identity.name,
+        folder=identity.name,
+        main_bundle=identity.applications[0].bundle_name,
+        version=version,
+        arch=arch,
+        source_name=source_name,
+        attribution=identity.constants["AboutAttribution"],
+        upstream=identity.constants.get("ProductUpstreamVersion", "historical candidate"),
+        support_url=identity.constants["ProductSupportURL"],
+    )
+    return (PRODUCT_README if identity.version else README).format(**values)
 
 
 def notarization_zip(runner: Runner, dist: Path, dest: Path) -> Path:
@@ -67,8 +113,10 @@ def create_dmg(
         runner.run(["/usr/bin/ditto", str(dist), str(staging / folder)])
         (staging / "Applications").symlink_to("/Applications")
         (staging / "README.txt").write_text(
-            README.format(
-                product=identity.name if identity else dist.name,
+            dmg_readme(identity, version, arch, source_name)
+            if identity
+            else README.format(
+                product=dist.name,
                 folder=folder,
                 main_bundle=main_bundle,
                 version=version,
@@ -156,10 +204,16 @@ def _reset(info: tarfile.TarInfo) -> tarfile.TarInfo:
 
 
 def source_archive(
-    dest: Path, version: str, snapshots: dict[str, Path], packaging: Path, notices: Path
+    dest: Path,
+    version: str,
+    snapshots: dict[str, Path],
+    packaging: Path,
+    notices: Path,
+    *,
+    identity: branding.Identity | None = None,
 ) -> Path:
     """Bundle upstream snapshots, the packaging repository snapshot, and notices."""
-    prefix = f"cartes-du-ciel-{version}-source"
+    prefix = dist_names(version, "arm64", identity=identity)["source"].removesuffix(".tar.gz")
     manifest = (
         json.dumps(sourcebundle.inventory(snapshots, prefix), sort_keys=True, indent=2).encode()
         + b"\n"

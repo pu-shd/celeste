@@ -15,7 +15,8 @@ import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
-from cartes.errors import CartesError, IntegrityError
+from cartes import branding, config
+from cartes.errors import CartesError, ConfigError, IntegrityError
 from cartes.executor import Executor, is_dir, read_text, sha256
 from cartes.locks import ToolchainArch, UpstreamLock
 from cartes.runner import Runner
@@ -149,11 +150,15 @@ def build_lazarus(
 
 def revision_include(original: str, version: str, commit: str) -> str:
     """Stamp an archived source tree without relying on a missing .git directory."""
-    if not re.fullmatch(r"[0-9]+\.[0-9]+-([0-9]+-c[0-9]+)", version) or not re.fullmatch(
-        r"[a-f0-9]{40}", commit
-    ):
+    try:
+        config.parse_version(version)
+    except ConfigError as error:
+        raise IntegrityError("invalid build revision identity") from error
+    if not re.fullmatch(r"[a-f0-9]{40}", commit):
         raise IntegrityError("invalid build revision identity")
-    revision = version.split("-", 1)[1] + " g" + commit[:12]
+    revision = (
+        version.split("-", 1)[1] + " g" if config.VERSION_RE.fullmatch(version) else "g"
+    ) + commit[:12]
     result, count = re.subn(
         r"(?m)^const RevisionStr = '[^'\n]*';$", "const RevisionStr = '" + revision + "';", original
     )
@@ -358,15 +363,21 @@ def transfer_candidate(staged: Path, dest: Path) -> Path:
     return dest
 
 
-def set_bundle_versions(dist: Path, upstream_version: str) -> list[str]:
+def set_bundle_versions(
+    dist: Path, upstream_version: str, *, identity: branding.Identity | None = None
+) -> list[str]:
     """Replace the upstream 1.0 placeholder versions, as upstream packaging does."""
     short, _, rev = upstream_version.partition("-")
     changed = []
     for plist_path in sorted(dist.glob("*.app/Contents/Info.plist")):
         with plist_path.open("rb") as fh:
             info = plistlib.load(fh)
-        info["CFBundleShortVersionString"] = short
-        info["CFBundleVersion"] = rev
+        info["CFBundleShortVersionString"] = (
+            identity.constants["ProductShortVersion"] if identity and identity.version else short
+        )
+        info["CFBundleVersion"] = (
+            identity.constants["ProductBundleVersion"] if identity and identity.version else rev
+        )
         with plist_path.open("wb") as fh:
             plistlib.dump(info, fh)
         changed.append(plist_path.relative_to(dist).as_posix())
