@@ -9,6 +9,10 @@ interface
 const
   ProductName = 'NavCeleste';
   ProductSlug = 'navceleste';
+  ProductVersion = '1.0.0-rc.1';
+  ProductShortVersion = '1.0.0';
+  ProductBundleVersion = '1.0.0fc1';
+  ProductUpstreamVersion = '4.3-5056';
   VarObsName = ProductName + ' VarObs';
   CatGenName = ProductName + ' CatGen';
   MainBundleName = ProductName + '.app';
@@ -33,12 +37,18 @@ const
   AboutDisclaimer = 'An independent modified version; not endorsed by the upstream authors.';
   ProductSampDescription = ProductName + ' planetarium; ' + AboutAttribution;
 
+function ProductBuildLabel(const Revision: String): String;
 function ProductUserAgent(const Version: String): String;
 function ProductText(const Value: String): String;
 
 implementation
 
 uses SysUtils;
+
+function ProductBuildLabel(const Revision: String): String;
+begin
+  Result := ProductVersion + ' ' + Revision + ' (SkyChart ' + ProductUpstreamVersion + ')';
+end;
 
 function ProductUserAgent(const Version: String): String;
 begin

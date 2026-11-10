@@ -151,7 +151,7 @@ try
     FSpeedPos:=0;
     FSpeedNum:=0;
 
-    http.UserAgent:=ProductUserAgent(cdcversion + '-' + RevisionStr);
+    http.UserAgent:=ProductUserAgent(ProductVersion);
     http.OutputStream := nil;
     FFileSize := HTTP_FileSize(http, Furl);
 

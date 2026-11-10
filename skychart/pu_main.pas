@@ -2843,7 +2843,7 @@ begin
        end;
     end;
     basecaption := Caption;
-    basecaption:=basecaption+blank+cdcversion + blank + RevisionStr;
+    basecaption:=basecaption+blank+ProductBuildLabel(RevisionStr);
     step := 'Create config';
     if VerboseMsg then
       debugln(step);
@@ -2866,7 +2866,7 @@ begin
       debugln(step);
     InitTrace;
     if isAdmin then WriteTrace(basecaption);
-    WriteTrace('Program version : ' + cdcversion + '-' + RevisionStr);
+    WriteTrace('Program version : ' + ProductBuildLabel(RevisionStr));
     WriteTrace('Program compiled: ' + compile_time);
     WriteTrace('Compiler version: ' + compile_version);
     if VerboseMsg then
@@ -12802,7 +12802,7 @@ begin
   Result := False;
   dl := TDownloadDialog.Create(self);
   dl.ScaleDpi:=UScaleDPI.scale;
-  dl.UserAgent:=ProductUserAgent(cdcversion + '-' + RevisionStr);
+  dl.UserAgent:=ProductUserAgent(ProductVersion);
   try
     if cfgm.HttpProxy then
     begin

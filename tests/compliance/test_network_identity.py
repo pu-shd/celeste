@@ -13,7 +13,7 @@ def test_application_download_user_agents_reference_the_canonical_function() -> 
     for name in ("pu_main", "cu_httpdownload", "fu_config_solsys", "pu_updcatalog"):
         source = text("skychart/" + name + ".pas")
         assert "'Skychart/'" not in source
-        assert "ProductUserAgent(cdcversion + '-' + RevisionStr)" in source
+        assert "ProductUserAgent(ProductVersion)" in source
 
 
 def test_generic_download_component_gets_the_product_default_before_app_initialization() -> None:
