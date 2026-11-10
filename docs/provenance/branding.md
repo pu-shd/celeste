@@ -2,6 +2,13 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Product identity and upstream merge boundary
 
+The same footprint gate now writes `build/branding-footprint.md` alongside its
+JSON result. CI publishes both in `compliance-evidence`. It lists the 17 branding
+paths with their reasons, separately records exact scientific-feature edits and
+their evidence, and inventories all earlier modified and retired upstream files.
+The packaging repository's `docs/upstream-merge.md` describes how to use this
+conflict surface before each whole-tag merge. The existing gate is unchanged.
+
 The owner cleared NavCeleste and requires one identity definition, minimal
 upstream changes and translation overlays. `skychart/cu_branding.pas` owns the
 product name, bundle IDs, URLs, user agent, private directory and About text.
