@@ -1,8 +1,8 @@
 # NavCeleste execution progress
 
-Updated 2026-11-09. Target: ready for manual testing. Packaging integration
-branch transition: `catoastro` → `navceleste` (renamed last in T12.8); source
-transition: `pu-shd/catoastro` → `pu-shd/navceleste`.
+Updated 2026-11-10 UTC. Target: ready for manual testing. Packaging integration
+branch: `navceleste`; source: `pu-shd/navceleste`. Repository, branch, label and
+milestone metadata have been renamed; runtime product work remains in progress.
 The current owner-authorized target product is **NavCeleste**; O2 is cleared.
 W12 and T10.8 are active in this run, after the required #92 full build gate.
 The older sections below preserve the prior run and its c74 handoff.
@@ -78,9 +78,9 @@ The sections below retain the first run's historical evidence; its handoff is
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | Done | Source PR30/packaging PR104; c68 VM/native, 37 renders, 1127 installed datasets and complete preferred font/pipeline sources pass. Credits complete; 186 underlying rights rows remain explicit. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
 | [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
-| [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
-| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Draft only; owner review remains required. |
-| [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
+| [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | In progress | [Source draft43](https://github.com/pu-shd/navceleste/pull/43): one branding unit;306 local checks and13 native vectors pass; all four CI jobs green. Product caller/packaging work remains. |
+| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Drafts ready; owner review pending | [Three editable SVG drafts](../../assets/icon-drafts/README.md);477 local checks/no skips and native512px renders pass. Full-bleed backgrounds; not installed in a candidate. |
+| [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | In progress | [Source draft44](https://github.com/pu-shd/navceleste/pull/44):43 separate PO overlays and About/splash drafts;314 local checks and10 native overlay vectors pass; full CI/widget/VM acceptance pending. |
 | [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
 | [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
 | [#44](https://github.com/pu-shd/cartes/issues/44) | T12.6 | Done | Source PR36 and packaging PR109; c70 VM/native, pinned 3460-file modification inventory, dated notices and CHANGES.md pass. Later startup changes retain dated metadata. |
@@ -91,12 +91,13 @@ The sections below retain the first run's historical evidence; its handoff is
 | [#49](https://github.com/pu-shd/cartes/issues/49) | T13.4 | Blocked | Primary ESA catalogue terms and XHIP recipe traced in docs/provenance/catalog-license-review.{md,json}; app/base review stays open. Source grants corrected by Source PR37/38; no gate weakened. |
 | [#50](https://github.com/pu-shd/cartes/issues/50) | T14.1 | Partial execution authorized | Only preparation/build/automated candidate work; all owner release stages excluded. |
 | [#105](https://github.com/pu-shd/cartes/issues/105) | T10.3 follow-up | Done | Source34 verbatim policy/product evidence and Root107 credit regressions; c74 installed/mounted legal gate passes all34 required credits. |
-| [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | In progress | Fork renamed; Source PR41 merged after four green jobs; Root PR124 updates CI/lock/docs. c3 VM/native and final branch/milestone/label step pending. |
+| [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | Metadata accepted; runtime identifiers pending | Source41/Root124/126; c3 full VM/native pass. Fork/branch/label/milestone/default renamed; old Git redirect proven; old credentials retired. Central runtime mapping remains with W12. |
 | [#114](https://github.com/pu-shd/cartes/issues/114) | Existing-profile startup | Instrumented; owner manual retest pending | Source39/Root115/116; c74 required clean-VM upstream-profile and trace-revision probe passes. Original owner exit has not been reproduced or proven fixed. |
 | [#117](https://github.com/pu-shd/cartes/issues/117) | T10.8 | Active research; implementation queued | Owner option1: measure Gaia gaps; fill only missing stars, prefer documented US-government public-domain facts, otherwise attributed BSC5 factual rows. No shipped Hipparcos/Tycho-derived data. |
 
 | [#92](https://github.com/pu-shd/cartes/issues/92) | Upstream4.3-5056 | Done | Fork PR40/packaging PR121/123; complete 4.3-5056-c2 VM/native and artifact proof pass before rebrand. 31 arm64 maps/11required outputs,37 renders,1127 data,61 legal files/34 credits. |
 | [#120](https://github.com/pu-shd/cartes/issues/120) | W15 | Queued after this run | Owner explicitly defers ongoing upstream tracking/process work until after the rebrand run. |
+| [#122](https://github.com/pu-shd/cartes/issues/122) | HTTPS resilience | Done | Source42/Root127;476 local checks, full c4 VM/native/artifact proof;3 live endpoint reports and5 actual native failure cases; four automated candidate checks pass. |
 
 ## T0.2 manifest rule
 
@@ -117,7 +118,7 @@ differences and the comparison result; do not weaken any existing gate.
 
 ## Owner items still outstanding
 
-Name clearance, review of draft icons/About/release notes, manual tests,
+Review of draft icons/About/release notes, manual tests,
 signing, notarization, verification and publishing. No third-party message
 will be sent.
 
@@ -1536,3 +1537,68 @@ every raw live/case report again after archive extraction and before candidate
 acceptance, and adds required `network.https_pins` evidence to the native report.
 Missing, malformed or incomplete evidence fails closed. Full c4 VM/native
 acceptance and exact-head packaging CI are still required before closing #122.
+
+
+### #122 full VM/native and artifact acceptance
+
+4.3-5056-c4 normal fetch/build and all four automated candidate checks PASS on
+fork55b7dee1fff9879c5f095d660814c77e6fc7ec43 and packaging
+e5ba66a19a41e20750807012a5cfdb57b28f331e. The required network.https_pins check
+contains all three live endpoints and all five real loopback TLS regression
+cases. Both outage cases exercised the complete 5/20/60-second backoff; wrong
+bytes, untrusted certificates and wrong hostnames were rejected. Temporary
+fixture keys/certificates were generated only in the guest and never exported.
+The explicit pause interrupted the first compile; stopped VM/process evidence
+was checked, its abandoned build clone cleaned, and the prepared normal build
+rerun. No failure was converted into a success or test skipped.
+
+Build log: `/Users/bino/cartes-work/sign/4.3-5056-c4/arm64/logs/build.log`.
+Native report: `/Users/bino/cartes-work/sign/4.3-5056-c4/arm64/reports/native-candidate.json`.
+Proof: `work/catoastro-execution/4.3-5056-c4-candidate-proof.json`.
+32 arm64 maps/11 required outputs,37 renders,1127 exact data identities,61 legal
+files/34 credits, SPDX1216files/13packages and9 source components pass. The
+installed tree and mounted local unsigned DMG have identical legal assets;
+DMG SHA256:cd29b23043daa69bf0a9e06b6344ee8fcde35c236c72deadb5ff5508b2b2b872.
+The186 pending data findings remain explicit and release_approved=false.
+Source PR42 and packaging PR127 plus both post-merge workflows passed.
+
+W12 follows the owner's single-identity approach. Source draft43 has one pure
+branding unit and13 native identity vectors; Source draft44 has43 separate
+product-only PO overlays,10 native overlay vectors and About/splash drafts.
+All upstream PO files and u_translation.pas remain byte-identical, preserving
+the exact source-license election without rehashing exceptions. Where existing
+translation grants are pending, only the six product messages use English
+fallbacks; unrelated translations and credits are retained. The actual native
+overlay test caught and fixed an unrelated-translation reset. Widget branding
+tests supplement the unchanged required Pascal Script credit program.
+The explicit upstream allowlist has five files for this draft: Makefile.in,
+install_darwin.sh, pu_main.pas, pu_about.pas and pu_splash.pas. All four frozen
+T12.6 notice/CHANGES files and the upstream baseline are unchanged.
+Full W12 candidate acceptance and #117 still remain; this is not the handoff.
+
+
+### T12.3 merged-source pin; full c5 gate pending
+
+Source PR43 (6f7d5789) and PR44 (96bf7483) passed all four required checks
+(42729959406 and42741089162), then merged as a17990d2 and
+6b25282d6aa2555e92813fa36698281a44fbe53e. The final main tree is identical to
+the reviewed PR44 tree. The actual About/splash widget vectors passed in the
+Linux ARM64 container alongside the unchanged required Pascal Script credit
+program.314 source and476 packaging local checks pass without skips.
+The normal c5 VM/native run must now prove the merged-source macOS widgets and
+43 installed overlays. The accepted c4 snapshot and its reports are retained.
+Product executable/bundle naming, data-directory migration, network identity,
+versioning/icon drafts and #117 remain in progress; no final handoff yet.
+
+
+### T12.2 icon review drafts
+
+Three original GPL-3.0-or-later SVG drafts are in assets/icon-drafts: a blue
+navigation compass, violet variable-star light curve, and teal catalog grid.
+All have opaque1024px backgrounds extending to every edge, allowing the macOS26+
+squircle mask to fill the canvas without transparent padding. There is no
+upstream artwork, font, external image or wordmark.477 local checks pass with
+zero skips. Native Quick Look rendered all three at512px; the rendered drafts
+were visually inspected. These assets are not installed and do not replace
+existing icons. Owner review and final icon export remain excluded from this
+autonomous run; #40 stays open for that review.
