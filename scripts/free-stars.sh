@@ -84,7 +84,7 @@ else
   "$binary_root/free-star-application" "$project_root/tools" "$run_root" > "$test_root/application-vectors.txt"
 fi
 grep -Fxq 'PASS: 4 free-star configuration vectors' "$test_root/application-vectors.txt"
-grep -Eq '^PASS: 2 complete retained constellation loaders; segments=[1-9][0-9]* endpoints=[1-9][0-9]* mixed=[1-9][0-9]*$' "$test_root/application-vectors.txt"
+grep -Fxq 'PASS: 2 complete retained constellation loaders; segments=1395 endpoints=2790 mixed=232' "$test_root/application-vectors.txt"
 grep -Fxq 'PASS: actual named-HR application lookup' "$test_root/application-vectors.txt"
 [ "$(wc -l < "$test_root/application-vectors.txt" | tr -d ' ')" = 3 ] || {
   echo "FAILED: unparsed application vector output" >&2; exit 1;

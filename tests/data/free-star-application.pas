@@ -6,14 +6,14 @@ uses Interfaces, Forms, Classes, SysUtils, Math, FileUtil, u_constant,
      cu_catalog, cu_freestars, cu_starconfig, gcatunit;
 var Catalog: Tcatalog; Lines, Fields: TStringList;
     Root, Primary, Custom, Filename: String;
-    I, Count, Endpoints, Mixed, Total, BrightIndex: Integer;
+    Count, Endpoints, Mixed, Total, BrightIndex: Integer;
     First, Second: GCatRec; OK: Boolean;
 procedure Require(Value: Boolean; const Description: String);
 begin
   if not Value then raise Exception.Create(Description);
 end;
 procedure CheckConnections(const Name: String);
-var Line: String;
+var Line: String; I: Integer;
 begin
   Filename := IncludeTrailingPathDelimiter(Root) + 'data/constellation/' + Name;
   Catalog.LoadConstL(Filename);
@@ -75,7 +75,7 @@ begin
       Total := 0; Endpoints := 0; Mixed := 0;
       CheckConnections('IAU_ConstL.cln');
       CheckConnections('DefaultConstL.cln');
-      Require((Mixed > 0) and (Endpoints = Total * 2), 'Both mixed-epoch complete connection sets checked');
+      Require((Total = 1395) and (Endpoints = 2790) and (Mixed = 232), 'All recorded segments and mixed-epoch connections checked');
       Catalog.FindDefaultStars('HR15', First.ra, First.dec, OK);
       Require(OK and Catalog.FindRecOK, 'Actual named-HR application lookup resolves');
       WriteLn('PASS: 4 free-star configuration vectors');
