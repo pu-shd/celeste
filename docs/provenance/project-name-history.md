@@ -35,3 +35,10 @@ upstream/prebrand boundary; never silently refresh it or any license exception.
 The active sorter test launcher consumes the renamed container/compiler inputs;
 only these environment-variable names change. Original sorter implementation,
 recorded vectors, original recorder scripts and attestation bytes remain intact.
+
+The scientific input downloader's active HTTP user agent also reads ProductName
+and ProductVersion from cu_branding.pas; it has no independent product literal.
+Its original binary producer/algorithm tags and recorded scientific outputs are
+preserved. Tests verify the real outgoing request headers against that canonical
+unit, along with unchanged range/hash/cache checks. This changes no upstream
+file, translation, data bytes, license exception or rebrand allowlist entry.
