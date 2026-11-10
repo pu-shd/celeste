@@ -13,8 +13,13 @@ case "$mode" in
   --container)
     command -v docker-compose >/dev/null 2>&1 || die "docker-compose is required"
     cd "$CARTES_ROOT"
+    mkdir -p build/test-results
+    chmod 0777 build/test-results
+    : > build/test-results/junit.xml
+    chmod 0666 build/test-results/junit.xml
     docker-compose build tests
     docker-compose run --rm tests
+    test -s build/test-results/junit.xml || die "container test report missing"
     ;;
   --local)
     require_venv

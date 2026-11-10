@@ -1,5 +1,8 @@
 # NavCeleste handoff — 2026-11-10
 
+Subsequent maintenance run: [W15 upstream-tracking handoff](w15-handoff.md).
+The candidate evidence below remains the original pre-W15 manual-test handoff.
+
 Provisional **1.0.0-rc.5** is ready for owner manual testing. The repository's
 normal fetch, complete throwaway macOS VM build and automated native test pass.
 The Gaia default and optional original-source catalog are complete. Other
