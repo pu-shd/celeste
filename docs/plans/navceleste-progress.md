@@ -1555,7 +1555,7 @@ rerun. No failure was converted into a success or test skipped.
 Build log: `/Users/bino/cartes-work/sign/4.3-5056-c4/arm64/logs/build.log`.
 Native report: `/Users/bino/cartes-work/sign/4.3-5056-c4/arm64/reports/native-candidate.json`.
 Proof: `work/catoastro-execution/4.3-5056-c4-candidate-proof.json`.
-31 arm64 maps/11 required outputs,37 renders,1127 exact data identities,61 legal
+32 arm64 maps/11 required outputs,37 renders,1127 exact data identities,61 legal
 files/34 credits, SPDX1216files/13packages and9 source components pass. The
 installed tree and mounted local unsigned DMG have identical legal assets;
 DMG SHA256:cd29b23043daa69bf0a9e06b6344ee8fcde35c236c72deadb5ff5508b2b2b872.
