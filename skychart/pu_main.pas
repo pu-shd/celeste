@@ -896,7 +896,7 @@ implementation
 
 {$R *.lfm}
 
-uses cu_branding, cu_branding_help, cu_branding_translation,
+uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation,
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -2463,6 +2463,12 @@ begin
     Configfile := ForceConfig;
   if ConfigAppdir <> '' then
     Appdir := ConfigAppdir;
+
+{$ifdef darwin}
+  if (ForceConfig = '') and (ForceUserDir = '') then
+    OfferPreviousProfileImport(ExpandFileName('~/Library/Application Support/' +
+      LegacyDataDirectoryName), PrivateDir);
+{$endif}
 
   if fileexists(configfile) then
   begin

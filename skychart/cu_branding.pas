@@ -25,6 +25,8 @@ const
   ProductHelpURL = 'https://github.com/pu-shd/navceleste#readme';
   ProductReleasesURL = 'https://github.com/pu-shd/navceleste/releases';
   ProductDataDirectoryName = ProductName;
+  LegacyProductName = 'SkyChart';
+  LegacyDataDirectoryName = 'skychart';
   AboutContributors = ProductName + ' contributors';
   AboutCopyright = 'Copyright (C) 2026 ' + AboutContributors;
   AboutAttribution = 'Based on SkyChart / Cartes du Ciel, copyright Patrick Chevalley and contributors.';

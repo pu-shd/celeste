@@ -3,10 +3,10 @@
   "files": {
     "skychart/Makefile.in": "Build environment plumbing and mandatory isolated branding/translation vectors.",
     "install_darwin.sh": "Install separate product-only translation overlays without modifying upstream language files.",
-    "skychart/pu_main.pas": "Reference central UI, translation overlays, user agent, fork release action and SAMP metadata.",
+    "skychart/pu_main.pas": "Reference central UI/network/help identity and offer a one-time upstream profile import before reading settings.",
     "skychart/pu_about.pas": "Use canonical About identity, retained upstream authors, visible Pascal Script credit and independent-fork support URLs.",
     "skychart/pu_splash.pas": "Show canonical product title and retained upstream attribution before language resources load.",
-    "skychart/u_constant.pas": "Use central companion routes and product home/support URLs; preserve documented scientific data endpoints.",
+    "skychart/u_constant.pas": "Reference central companion routes, product home/support URLs and private data-directory name.",
     "varobs/u_param.pas": "Use central companion identity and main application route.",
     "varobs/varobs.lpr": "Reference the single identity unit and set companion application/window identity.",
     "skychart/catgen.lpr": "Set standalone catalog generator application identity from the branding unit.",

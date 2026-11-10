@@ -826,8 +826,8 @@ const
   DefaultFontSize = 10;
   SysFontSize = 13;
   DefaultHomeDir = '~';
-  DefaultPrivateDir = '~/Library/Application Support/skychart';
-  Defaultconfigfile = '~/Library/Application Support/skychart/skychart.ini';
+  DefaultPrivateDir = '~/Library/Application Support/' + ProductDataDirectoryName;
+  Defaultconfigfile = DefaultPrivateDir + '/skychart.ini';
   SharedDir = '/usr/share/skychart';
   DefaultPrintCmd1 = 'open';
   DefaultPrintCmd2 = 'open';
