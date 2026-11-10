@@ -11,6 +11,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 import pytest
 
@@ -22,6 +23,12 @@ from tests.fakes import FakeRunner
 TART = Path("/vmroot/tools/tart-2.41.1/tart.app/Contents/MacOS/tart")
 IP = "192.168.64.7"
 FPC = "/usr/local/bin/fpc"
+
+
+@pytest.fixture(autouse=True)
+def modeled_native_https_guest(monkeypatch: pytest.MonkeyPatch) -> None:
+    # This world models transport; exported HTTPS evidence still uses the real validator.
+    monkeypatch.setattr("cartes.https_native.collect", lambda *args, **kwargs: Path("modeled"))
 
 
 # --------------------------------------------------------------------------- fakes
@@ -304,7 +311,11 @@ def _add_maps(tf: tarfile.TarFile) -> None:
 
 
 def _candidate_tar(
-    with_app: bool = True, link: bool = False, maps: bool = True, native_evidence: bool = True
+    with_app: bool = True,
+    link: bool = False,
+    maps: bool = True,
+    native_evidence: bool = True,
+    https_evidence: bool = True,
 ) -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tf:
@@ -325,6 +336,10 @@ def _candidate_tar(
             from tests.native_fixtures import add_render_evidence
 
             add_render_evidence(tf)
+        if https_evidence:
+            from tests.https_fixtures import add_to_tar
+
+            add_to_tar(tf)
     return buf.getvalue()
 
 
@@ -345,19 +360,25 @@ def _build(world: World, tmp: Path, repo_root: Path, **kwargs: Any) -> vm.VMBuil
     host, *_ = _host(world, tmp)
     host_out = tmp / "out"
     host_out.mkdir(exist_ok=True)
-    return vm.build_in_vm(
-        host,
-        _golden(),
-        version="4.3-5054-c1",
-        arch="arm64",
-        upstream=locks.load_upstream(repo_root),
-        tc_lock=locks.load_toolchain(repo_root).for_arch("arm64"),
-        build_input=tmp / "build-input.tar",
-        host_out=host_out,
-        log_path=tmp / "build.log",
-        notary_profile="cartes-notary",
-        **kwargs,
-    )
+    from tests.https_fixtures import pins, write
+
+    pin_path = tmp / "https-pins.json"
+    write(pin_path, pins())
+    kwargs.setdefault("https_pins", pin_path)
+    with patch("cartes.https_native.collect", return_value=Path("modeled")):
+        return vm.build_in_vm(
+            host,
+            _golden(),
+            version="4.3-5054-c1",
+            arch="arm64",
+            upstream=locks.load_upstream(repo_root),
+            tc_lock=locks.load_toolchain(repo_root).for_arch("arm64"),
+            build_input=tmp / "build-input.tar",
+            host_out=host_out,
+            log_path=tmp / "build.log",
+            notary_profile="cartes-notary",
+            **kwargs,
+        )
 
 
 # --------------------------------------------------------------------------- tests
@@ -856,6 +877,9 @@ def test_build_stage_with_vm_backend_records_boundary(
         from tests.native_fixtures import add_render_evidence
 
         add_render_evidence(tf)
+        from tests.https_fixtures import add_to_tar
+
+        add_to_tar(tf)
     world, build_input, _ = _build_world(tmp_path, candidate_tar=buf.getvalue())
     host, *_ = _host(world, tmp_path)
     monkeypatch.setattr(vm, "make_host", lambda *a, **k: host)
@@ -875,6 +899,9 @@ def test_build_stage_with_vm_backend_records_boundary(
     from tests.test_legal_assets import fixture as legal_fixture
 
     legal_fixture(ctx.work() / "prepared")
+    from tests.https_fixtures import pins, write
+
+    write(ctx.work() / "prepared/sources/skychart/tests/https/expected.json", pins())
     data = stages.build_stage(ctx)
     assert data["sbom"]["result"] == "pass"
     assert data["sbom"]["files"] > 20
@@ -1170,9 +1197,18 @@ def test_test_stage_runs_vm_candidate_test(
     inventory.write_manifest(cand, inventory.scan(cand), manifest, {"kind": "candidate"})
     prepared = tmp_path / "in.tar"
     prepared.write_bytes(b"x")
+    from tests.https_fixtures import pins, write, write_export
+
+    https_directory = tmp_path / "https-evidence"
+    write_export(https_directory)
+    write(ctx.work() / "prepared/sources/skychart/tests/https/expected.json", pins())
     with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
         st.complete("prepared", {"build_input": prepared}, {"provisional": True})
-        st.complete("built", {"manifest": manifest}, {"candidate_dir": str(cand)})
+        st.complete(
+            "built",
+            {"manifest": manifest, "native_https_report": https_directory / "cases.json"},
+            {"candidate_dir": str(cand)},
+        )
     monkeypatch.setattr(stages, "upstream_profile_baseline", lambda _: cand)
     monkeypatch.setattr(vm, "find_golden", lambda *a: _golden())
     if crash:
@@ -1181,6 +1217,8 @@ def test_test_stage_runs_vm_candidate_test(
         return
     partial = stages.test_stage(ctx, None, ask=None)
     assert partial["automated_only"] is True
+    https_checks = [c for c in partial["checks"] if c["name"] == "network.https_pins"]
+    assert len(https_checks) == 1 and https_checks[0]["result"] == "pass"
     with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:
         assert not st.completed("tested")
     data = stages.test_stage(ctx, None, ask=lambda q: "" if "notes" in q else "y")
@@ -1329,3 +1367,9 @@ def test_build_refuses_missing_map_archive(tmp_path: Path, repo_root: Path) -> N
     with pytest.raises(IntegrityError, match="link maps"):
         _build(world, tmp_path, repo_root)
     assert not any(n.startswith(vm.BUILD_PREFIX) for n in world.vms)
+
+
+def test_build_rejects_missing_native_https_results(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path, candidate_tar=_candidate_tar(https_evidence=False))
+    with pytest.raises(IntegrityError, match="HTTPS"):
+        _build(world, tmp_path, repo_root)

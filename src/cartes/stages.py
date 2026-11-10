@@ -244,6 +244,7 @@ def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
             build_input=st.output("prepared", "build_input"),
             host_out=_fresh_dir(vcfg.build_root / ctx.version / ctx.arch),
             log_path=log,
+            https_pins=work / "prepared/sources/skychart/tests/https/expected.json",
             notary_profile=ctx.env.get("CARTES_NOTARY_PROFILE") or None,
             keep=keep_vm,
         )
@@ -266,6 +267,12 @@ def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
             if result.native_render_report is None:
                 raise IntegrityError("VM build lacks the required native render report")
             extra_outputs["native_render_report"] = result.native_render_report
+        from cartes.native import openssl_source
+
+        if openssl_source(upstream) is not None:
+            if result.native_https_report is None:
+                raise IntegrityError("VM build lacks the required native HTTPS report")
+            extra_outputs["native_https_report"] = result.native_https_report
         return _finish_build(
             ctx,
             st,
@@ -469,19 +476,50 @@ def test_stage(
             raise IntegrityError(
                 "structural checks failed: " + "; ".join(f"{c.name}: {c.detail}" for c in failed)
             )
+        from cartes import https_native
+        from cartes.native import openssl_source
+
+        https_check = None
+        if openssl_source(locks.load_upstream(ctx.repo_root)) is not None:
+            try:
+                evidence = st.output("built", "native_https_report")
+            except KeyError as error:
+                raise IntegrityError("build lacks required native HTTPS evidence") from error
+            summary = https_native.validate_export(
+                evidence.parent,
+                ctx.work() / "prepared/sources/skychart/tests/https/expected.json",
+            )
+            https_check = {
+                "name": "network.https_pins",
+                "kind": "automated",
+                "result": "pass",
+                "detail": json.dumps(summary, sort_keys=True),
+            }
+        generated = report is None
         if report is None:
             report = _vm_candidate_report(ctx, cand, sha256_file(manifest), ask)
-            if ask is None:
-                doc = load_json(report)
-                return {
-                    "automated_only": True,
-                    "report": str(report),
-                    "checks": [
-                        {"name": c["name"], "result": c["result"], "detail": c.get("detail", "")}
-                        for c in doc["checks"]
-                    ],
-                    "note": "manual checks not run; the tested stage is not complete",
-                }
+        if https_check is not None:
+            document = load_json(report)
+            matches = [c for c in document["checks"] if c["name"] == https_check["name"]]
+            if matches and matches != [https_check]:
+                raise IntegrityError("native HTTPS report differs from the build evidence")
+            if not matches:
+                document["checks"].append(https_check)
+            validate("native-test", document, ctx.repo_root, label="HTTPS-augmented native report")
+            report = ctx.work() / "reports/native-candidate.json"
+            report.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write_json(report, document)
+        if generated and ask is None:
+            doc = load_json(report)
+            return {
+                "automated_only": True,
+                "report": str(report),
+                "checks": [
+                    {"name": c["name"], "result": c["result"], "detail": c.get("detail", "")}
+                    for c in doc["checks"]
+                ],
+                "note": "manual checks not run; the tested stage is not complete",
+            }
         summary = nativetest.import_report(
             report,
             ctx.repo_root,
