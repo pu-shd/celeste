@@ -984,6 +984,7 @@ class VMBuild:
     native_render_report: Path | None = None
     native_https_report: Path | None = None
     profile_import_driver: Path | None = None
+    native_star_report: Path | None = None
 
 
 def clone_name(version: str) -> str:
@@ -1091,6 +1092,9 @@ def build_in_vm(
         from cartes import profile_native
 
         profile_native.collect(runner, guest, gpaths)
+        from cartes import star_catalog_native
+
+        star_catalog_native.collect(runner, guest, gpaths)
         maps = collect_link_maps(runner, guest, gpaths)
         guest_tar = GUEST_INBOX / "candidate.tar"
         runner.run(
@@ -1140,6 +1144,8 @@ def build_in_vm(
         profile_driver = profile_native.validate_driver(
             staged_root / profile_native.DRIVER_RELATIVE
         )
+        native_star_report = staged_root / star_catalog_native.RELATIVE
+        star_catalog_native.validate_export(native_star_report.parent)
         return VMBuild(
             tc,
             checks,
@@ -1151,6 +1157,7 @@ def build_in_vm(
             native_report,
             https_report,
             profile_driver,
+            native_star_report,
         )
 
 
