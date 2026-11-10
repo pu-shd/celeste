@@ -1801,7 +1801,7 @@ begin
   obj:=StringReplace(obj,'=','%3D',[rfReplaceAll]);
   obj:=StringReplace(obj,';','%3B',[rfReplaceAll]);
   dl := TDownloadDialog.Create(self);
-  dl.UserAgent:=ProductUserAgent(cdcversion + '-' + RevisionStr);
+  dl.UserAgent:=ProductUserAgent(ProductVersion);
   dl.ScaleDpi:=UScaleDPI.scale;
   try
     if cmain.HttpProxy then

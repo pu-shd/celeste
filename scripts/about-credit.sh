@@ -94,3 +94,7 @@ echo "OK: native profile accept/decline, path migration and original-file preser
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/profileimport/profile-driver.pas
 echo "OK: profile import driver compiled for isolated native acceptance checks"
 
+
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/versioning.pas
+"$binary_root/versioning"
+echo "OK: product version, bundle version and upstream source identity are distinct"

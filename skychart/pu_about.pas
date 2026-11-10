@@ -144,9 +144,7 @@ begin
   SetLang;
   panel1.Caption := ProductHomeURL;
   button2.Caption := ProductSupportURL;
-  label2.Caption := rsVersion + blank + cdcversion + blank;
-  if cdcbeta then label2.Caption :=label2.Caption+'beta-';
-  label2.Caption :=label2.Caption+ RevisionStr + blank + compile_time;
+  label2.Caption := rsVersion + blank + ProductBuildLabel(RevisionStr) + blank + compile_time;
   label4.Caption := rsCompiledWith + blank + compile_version;
 end;
 

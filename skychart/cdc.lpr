@@ -100,7 +100,7 @@ begin
   InstallStartupTrace(@StartupTraceLog);
   SetStartupPhase('application initialization');
   Application.Title := ProductName;
-  DefaultDownloadUserAgent := ProductUserAgent(cdcversion + '-' + RevisionStr);
+  DefaultDownloadUserAgent := ProductUserAgent(ProductVersion);
   Application.Initialize;
   try
   step:='Create main form';

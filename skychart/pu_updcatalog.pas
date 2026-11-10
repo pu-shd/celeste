@@ -452,7 +452,7 @@ begin
   end;
   if doDownload then begin
     dl := TDownloadDialog.Create(self);
-    dl.UserAgent:=ProductUserAgent(cdcversion + '-' + RevisionStr);
+    dl.UserAgent:=ProductUserAgent(ProductVersion);
     dl.ScaleDpi:=UScaleDPI.scale;
     try
       if Fcmain.HttpProxy then
@@ -1005,7 +1005,7 @@ begin
   fn := slash(TempDir)+'catalog.list';
   DeleteFile(fn);
   dl := TDownloadDialog.Create(self);
-  dl.UserAgent:=ProductUserAgent(cdcversion + '-' + RevisionStr);
+  dl.UserAgent:=ProductUserAgent(ProductVersion);
   dl.ScaleDpi:=UScaleDPI.scale;
   try
     if Fcmain.HttpProxy then
