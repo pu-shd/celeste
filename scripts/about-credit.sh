@@ -76,3 +76,11 @@ else
   "$binary_root/launch" "$test_root/companion-routes" "$binary_root/argv-child"
 fi
 echo "OK: companion executable paths and arguments preserve spaces without a shell"
+
+rm -rf -- "$test_root/profile-import"
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/profileimport/profile-vectors.pas
+"$binary_root/profile-vectors" "$test_root/profile-import"
+echo "OK: native profile accept/decline, path migration and original-file preservation"
+
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/profileimport/profile-driver.pas
+echo "OK: profile import driver compiled for isolated native acceptance checks"
