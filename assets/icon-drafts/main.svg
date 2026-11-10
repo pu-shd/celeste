@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+<title id="title">Main app icon, draft A</title>
+<defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16395d"/><stop offset="1" stop-color="#06101e"/></linearGradient></defs>
+<rect data-role="background" x="0" y="0" width="1024" height="1024" fill="url(#background)"/>
+<g fill="none" stroke="#5f9cb7" stroke-width="10" opacity=".42"><circle cx="512" cy="512" r="300"/><ellipse cx="512" cy="512" rx="154" ry="350"/><ellipse cx="512" cy="512" rx="350" ry="154"/></g><path d="M512 80 584 440 944 512 584 584 512 944 440 584 80 512 440 440Z" fill="#d6e9ee"/><path d="M512 80 584 440 512 512 440 440Z" fill="#f3c86c"/><path d="M512 512 584 584 512 944 440 584Z" fill="#6595af"/><circle cx="512" cy="512" r="70" fill="#081b2b" stroke="#f3c86c" stroke-width="16"/><circle cx="512" cy="512" r="22" fill="#fff3ce"/>
+</svg>

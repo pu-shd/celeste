@@ -79,7 +79,7 @@ The sections below retain the first run's historical evidence; its handoff is
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
 | [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
 | [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | In progress | [Source draft43](https://github.com/pu-shd/navceleste/pull/43): one branding unit;306 local checks and13 native vectors pass; all four CI jobs green. Product caller/packaging work remains. |
-| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Draft only; owner review remains required. |
+| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Drafts ready; owner review pending | [Three editable SVG drafts](../../assets/icon-drafts/README.md);477 local checks/no skips and native512px renders pass. Full-bleed backgrounds; not installed in a candidate. |
 | [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | In progress | [Source draft44](https://github.com/pu-shd/navceleste/pull/44):43 separate PO overlays and About/splash drafts;314 local checks and10 native overlay vectors pass; full CI/widget/VM acceptance pending. |
 | [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
 | [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
@@ -1589,3 +1589,16 @@ The normal c5 VM/native run must now prove the merged-source macOS widgets and
 43 installed overlays. The accepted c4 snapshot and its reports are retained.
 Product executable/bundle naming, data-directory migration, network identity,
 versioning/icon drafts and #117 remain in progress; no final handoff yet.
+
+
+### T12.2 icon review drafts
+
+Three original GPL-3.0-or-later SVG drafts are in assets/icon-drafts: a blue
+navigation compass, violet variable-star light curve, and teal catalog grid.
+All have opaque1024px backgrounds extending to every edge, allowing the macOS26+
+squircle mask to fill the canvas without transparent padding. There is no
+upstream artwork, font, external image or wordmark.477 local checks pass with
+zero skips. Native Quick Look rendered all three at512px; the rendered drafts
+were visually inspected. These assets are not installed and do not replace
+existing icons. Owner review and final icon export remain excluded from this
+autonomous run; #40 stays open for that review.
