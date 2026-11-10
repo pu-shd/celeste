@@ -255,10 +255,18 @@ def test_native_decision_parser_rejects_boolean_schema_version() -> None:
     mock_guest = Mock(spec=Guest)
     mock_guest.command.side_effect = lambda args: args
     runner = FakeRunner().on(
-        "/usr/bin/python3",
+        "/bin/bash",
         out=json.dumps({"schema_version": True, "result": "pass", "decision": "imported"}),
     )
     with pytest.raises(IntegrityError, match="native import decision"):
         profile_native._decision(
             runner, cast(Guest, mock_guest), Path("/guest"), "imported", "a" * 64
         )
+
+
+def test_clean_profile_import_gate_requires_no_guest_python_runtime(tmp_path: Path) -> None:
+    result, commands = profile_check(
+        tmp_path, {"/usr/bin/python3": (127, "", "Python is absent on the clean image")}
+    )
+    assert result.result == "pass"
+    assert not any("python" in Path(command[0]).name for command in commands)
