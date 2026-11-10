@@ -95,6 +95,10 @@ def test_every_build_command_runs_as_build_user(tmp_path: Path, repo_root: Path)
     assert not any("install_nonfree" in j for j in joined)
     assert any("fpcopts=-CX -XX -Xs -Cs8388608 -Xm" in j for j in joined)
     assert any("/usr/bin/python3 -m venv --without-pip .venv" in j for j in joined)
+    assert any(
+        c[-3:] == ["/bin/cp", str(paths.src / "skychart/catgen"), str(paths.prefix / "catgen")]
+        for c in r.calls
+    )
     for env_line in joined:
         assert "CARTES_SIGN" not in env_line and "GH_TOKEN" not in env_line
 

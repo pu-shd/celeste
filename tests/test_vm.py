@@ -867,12 +867,29 @@ def test_build_stage_with_vm_backend_records_boundary(
     from cartes import stages
     from cartes.state import StateStore
 
-    plist = plistlib.dumps({"CFBundleShortVersionString": "1.0"})
+    plist = plistlib.dumps({"CFBundleShortVersionString": "1.0", "CFBundleExecutable": "skychart"})
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tf:
         info = tarfile.TarInfo("skychart/skychart.app/Contents/Info.plist")
         info.size = len(plist)
         tf.addfile(info, io.BytesIO(plist))
+        for role in ("skychart", "varobs"):
+            if role == "varobs":
+                info = tarfile.TarInfo(f"skychart/{role}.app/Contents/Info.plist")
+                info.size = len(plist)
+                varobs_plist = plistlib.dumps(
+                    {"CFBundleShortVersionString": "1.0", "CFBundleExecutable": role}
+                )
+                info.size = len(varobs_plist)
+                tf.addfile(info, io.BytesIO(varobs_plist))
+            info = tarfile.TarInfo(f"skychart/{role}.app/Contents/MacOS/{role}")
+            info.size = 6
+            info.mode = 0o755
+            tf.addfile(info, io.BytesIO(b"binary"))
+        info = tarfile.TarInfo("skychart/catgen")
+        info.size = 6
+        info.mode = 0o755
+        tf.addfile(info, io.BytesIO(b"binary"))
         _add_maps(tf)
         from tests.native_fixtures import add_render_evidence
 
@@ -902,6 +919,9 @@ def test_build_stage_with_vm_backend_records_boundary(
     from tests.https_fixtures import pins, write
 
     write(ctx.work() / "prepared/sources/skychart/tests/https/expected.json", pins())
+    from tests.branding_fixtures import write_source
+
+    write_source(ctx.work() / "prepared/sources/skychart")
     data = stages.build_stage(ctx)
     assert data["sbom"]["result"] == "pass"
     assert data["sbom"]["files"] > 20
@@ -911,7 +931,14 @@ def test_build_stage_with_vm_backend_records_boundary(
     assert data["boundary"]["environment"] == "cartes-golden-0123456789abcdef"
     assert {c["result"] for c in data["boundary"]["checks"]} == {"pass"}
     assert data["toolchain"]["developer_tools_kind"] == "command_line_tools"
-    assert data["candidate"]["version_plists"] == ["skychart.app/Contents/Info.plist"]
+    assert Path(data["candidate_dir"]).name == "Example Observatory"
+    from cartes.branding import load, validate_distribution
+
+    identity = load(ctx.work() / "prepared/sources/skychart")
+    validate_distribution(Path(data["candidate_dir"]), expected=identity)
+    assert data["candidate"]["version_plists"] == sorted(
+        app.bundle_name + "/Contents/Info.plist" for app in identity.applications
+    )
     with ctx.store().open() as st:
         assert st.output("built", "link_map_archive").is_file()
     assert Path(data["candidate_dir"]).is_relative_to(tmp_path / "sign")
@@ -1193,6 +1220,14 @@ def test_test_stage_runs_vm_candidate_test(
     }
     ctx = stages.Context(repo_root, w.runner(), env, "4.3-5054-c1")
     cand = _candidate(tmp_path)
+    from cartes import branding
+    from tests.branding_fixtures import upstream_distribution, write_source
+
+    source = write_source(ctx.work() / "prepared/sources/skychart")
+    # Keep the legacy tree as the separately exercised upstream baseline.
+    baseline = cand
+    cand = upstream_distribution(tmp_path / "product")
+    branding.apply_to_distribution(cand, branding.load(source))
     manifest = tmp_path / "candidate-manifest.json"
     inventory.write_manifest(cand, inventory.scan(cand), manifest, {"kind": "candidate"})
     prepared = tmp_path / "in.tar"
@@ -1209,7 +1244,7 @@ def test_test_stage_runs_vm_candidate_test(
             {"manifest": manifest, "native_https_report": https_directory / "cases.json"},
             {"candidate_dir": str(cand)},
         )
-    monkeypatch.setattr(stages, "upstream_profile_baseline", lambda _: cand)
+    monkeypatch.setattr(stages, "upstream_profile_baseline", lambda _: baseline)
     monkeypatch.setattr(vm, "find_golden", lambda *a: _golden())
     if crash:
         with pytest.raises(IntegrityError, match="no_crash_report"):
@@ -1373,3 +1408,35 @@ def test_build_rejects_missing_native_https_results(tmp_path: Path, repo_root: P
     world, _, _ = _build_world(tmp_path, candidate_tar=_candidate_tar(https_evidence=False))
     with pytest.raises(IntegrityError, match="HTTPS"):
         _build(world, tmp_path, repo_root)
+
+
+@pytest.mark.parametrize("crash", [False, True])
+def test_branded_candidate_launch_paths_and_crash_detection(tmp_path: Path, crash: bool) -> None:
+    from cartes import branding
+    from tests.branding_fixtures import upstream_distribution, write_source
+
+    identity = branding.load(write_source(tmp_path / "source"))
+    candidate = upstream_distribution(tmp_path / "product")
+    branding.apply_to_distribution(candidate, identity)
+    world = World(
+        tmp_path,
+        vms={"cartes-golden-0123456789abcdef": {}},
+        overrides={"DiagnosticReports": (0, "/x/observatory-2026-11-10.ips\n", "")}
+        if crash
+        else {},
+    )
+    host, *_ = _host(world, tmp_path)
+    report = vm.candidate_test(
+        host, _golden(), "4.3-5054-c1", candidate, "c" * 64, None, identity=identity
+    )
+    results = {check["name"]: check["result"] for check in report["checks"]}
+    assert results["launch.skychart"] == "pass"
+    assert results["no_crash_report"] == ("fail" if crash else "pass")
+    launch = next(command for command in world.remote if vm.LAUNCH_SCRIPT in command)
+    assert launch[-4:] == [
+        str(vm.GUEST_TEST / candidate.name / identity.applications[0].bundle_name),
+        "observatory",
+        "20",
+        "30",
+    ]
+    assert any(command[-3:] == ["/usr/bin/pkill", "-x", "observatory"] for command in world.remote)

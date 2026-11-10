@@ -11,24 +11,23 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from cartes import sourcebundle
-from cartes.build import DIST_DIR_NAME
+from cartes import branding, sourcebundle
 from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
 from cartes.locks import UpstreamLock
 from cartes.runner import Runner
 
-README = """Cartes du Ciel / SkyChart {version} for macOS ({arch})
+README = """{product} {version} for macOS ({arch})
 
 This is an independent macOS build of SkyChart by Patrick Chevalley
 (https://www.ap-i.net/skychart). It is not an official upstream release.
 
-Install: drag the "Cartes du Ciel" folder onto the Applications link, then open
-"Cartes du Ciel/skychart.app". Keep the folder together: the application loads its
+Install: drag the "{folder}" folder onto the Applications link, then open
+"{folder}/{main_bundle}". Keep the folder together: the application loads its
 libraries and data from the folder that contains it.
 
 The combined application is distributed under GPL-3.0-or-later. Full component
-license texts and credits are inside "Cartes du Ciel/LICENSES" and "NOTICES.txt".
+license texts and credits are inside "{folder}/LICENSES" and "NOTICES.txt".
 Source code, patches and build scripts accompany the candidate as {source_name}.
 """
 
@@ -55,13 +54,27 @@ def notarization_zip(runner: Runner, dist: Path, dest: Path) -> Path:
 def create_dmg(
     runner: Runner, dist: Path, dest: Path, version: str, arch: str, source_name: str
 ) -> Path:
+    identity = (
+        branding.validate_distribution(dist)
+        if (dist / branding.IDENTITY_FILENAME).exists()
+        else None
+    )
+    folder = identity.name if identity else dist.name
+    main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         staging = Path(tmp) / "staging"
         staging.mkdir()
-        runner.run(["/usr/bin/ditto", str(dist), str(staging / DIST_DIR_NAME)])
+        runner.run(["/usr/bin/ditto", str(dist), str(staging / folder)])
         (staging / "Applications").symlink_to("/Applications")
         (staging / "README.txt").write_text(
-            README.format(version=version, arch=arch, source_name=source_name)
+            README.format(
+                product=identity.name if identity else dist.name,
+                folder=folder,
+                main_bundle=main_bundle,
+                version=version,
+                arch=arch,
+                source_name=source_name,
+            )
         )
         dest.unlink(missing_ok=True)
         runner.run(
@@ -69,7 +82,7 @@ def create_dmg(
                 "/usr/bin/hdiutil",
                 "create",
                 "-volname",
-                f"Cartes du Ciel {version}",
+                f"{folder} {version}",
                 "-srcfolder",
                 str(staging),
                 "-fs",
