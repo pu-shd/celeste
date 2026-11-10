@@ -1575,3 +1575,17 @@ The explicit upstream allowlist has five files for this draft: Makefile.in,
 install_darwin.sh, pu_main.pas, pu_about.pas and pu_splash.pas. All four frozen
 T12.6 notice/CHANGES files and the upstream baseline are unchanged.
 Full W12 candidate acceptance and #117 still remain; this is not the handoff.
+
+
+### T12.3 merged-source pin; full c5 gate pending
+
+Source PR43 (6f7d5789) and PR44 (96bf7483) passed all four required checks
+(42729959406 and42741089162), then merged as a17990d2 and
+6b25282d6aa2555e92813fa36698281a44fbe53e. The final main tree is identical to
+the reviewed PR44 tree. The actual About/splash widget vectors passed in the
+Linux ARM64 container alongside the unchanged required Pascal Script credit
+program.314 source and476 packaging local checks pass without skips.
+The normal c5 VM/native run must now prove the merged-source macOS widgets and
+43 installed overlays. The accepted c4 snapshot and its reports are retained.
+Product executable/bundle naming, data-directory migration, network identity,
+versioning/icon drafts and #117 remain in progress; no final handoff yet.
