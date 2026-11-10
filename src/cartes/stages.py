@@ -272,10 +272,13 @@ def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
             raise IntegrityError("VM build lacks the required native profile import driver")
         if result.native_star_report is None:
             raise IntegrityError("VM build lacks the required native free-star report")
+        if result.optional_star_driver is None:
+            raise IntegrityError("VM build lacks the required optional star acceptance driver")
         extra_outputs = {
             "link_map_archive": result.archive,
             "profile_import_driver": result.profile_import_driver,
             "native_star_report": result.native_star_report,
+            "optional_star_driver": result.optional_star_driver,
         }
         from cartes.xplanet import source_inputs
 
@@ -540,7 +543,12 @@ def test_stage(
         generated = report is None
         if report is None:
             report = _vm_candidate_report(
-                ctx, cand, sha256_file(manifest), ask, st.output("built", "profile_import_driver")
+                ctx,
+                cand,
+                sha256_file(manifest),
+                ask,
+                st.output("built", "profile_import_driver"),
+                st.output("built", "optional_star_driver"),
             )
         if star_check is not None:
             document = load_json(report)
@@ -615,7 +623,12 @@ def upstream_profile_baseline(ctx: Context) -> Path:
 
 
 def _vm_candidate_report(
-    ctx: Context, cand: Path, subject: str, ask: Callable[[str], str] | None, import_driver: Path
+    ctx: Context,
+    cand: Path,
+    subject: str,
+    ask: Callable[[str], str] | None,
+    import_driver: Path,
+    optional_driver: Path,
 ) -> Path:
     host, spec, tc_lock = _vm_host(ctx)
     baseline = upstream_profile_baseline(ctx)
@@ -635,6 +648,18 @@ def _vm_candidate_report(
         host, golden, ctx.version, cand, identity, ctx.work() / "reports/free-star-render"
     )
     doc["checks"].append({**render.as_dict(), "kind": "automated"})
+    from cartes import optional_star_native
+
+    optional = optional_star_native.candidate_check(
+        host,
+        golden,
+        ctx.version,
+        cand,
+        identity,
+        optional_driver,
+        ctx.work() / "reports/optional-star-catalog",
+    )
+    doc["checks"].append({**optional.as_dict(), "kind": "automated"})
     validate("native-test", doc, ctx.repo_root, label="VM candidate report")
     out = ctx.work() / "reports" / "native-candidate.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -644,6 +669,7 @@ def _vm_candidate_report(
         "no_crash_report",
         "launch.with_existing_upstream_profile",
         "render.free_default_stars",
+        "catalog.optional_original",
     }
     automated = {c["name"]: c for c in doc["checks"] if c["kind"] == "automated"}
     missing = required - automated.keys()
