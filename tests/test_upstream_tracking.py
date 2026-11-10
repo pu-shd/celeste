@@ -146,7 +146,7 @@ def test_recorded_delta_golden(repo_root: Path) -> None:
     assert tracking.flags(delta["files"], rules) == {
         "replaced": [],
         "data": [],
-        "security": ["skychart/pu_search.pas"],
+        "security": ["skychart/pu_search.pas", "skychart/u_constant.pas"],
         "rebrand": ["skychart/u_constant.pas"],
     }
     assert tracking.issue_body(delta, rules) == (DATA / "5054-5056.md").read_text()
