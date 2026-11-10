@@ -1,3 +1,21 @@
+# Default-star finding resolved; other release rights remain open
+
+The original unrestricted-redistribution finding below is historical. #117
+resolved it with a tested Gaia DR3 default plus exactly 70 selected pre-Hipparcos
+BSC factual observations, and an explicitly consented original-source ESA
+catalog downloaded/converted only in the private user directory. The normal
+1.0.0-rc.3 full VM/native/artifact proof passes: no retired or original optional
+NC observational payload is in the app, local unsigned DMG or source archive.
+The final identity candidate and its evidence are recorded in navceleste-handoff.md.
+
+This does not establish a new grant on ESA observations or approve other rights.
+The ESA restriction remains applicable to the private optional dataset. Other
+133 data-rights records and the application/library review stay open in #49;
+the public-release gate remains closed. Original retrieval hashes and source
+observations in catalog-license-review.json remain unchanged.
+
+## Historical finding before replacement
+
 # Default star catalog: redistribution review remains open
 
 ESA's current primary Hipparcos/Tycho catalog page identifies a non-commercial
