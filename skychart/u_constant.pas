@@ -28,7 +28,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 {$mode objfpc}{$H+}
 interface
 
-uses gcatunit,
+uses cu_branding, gcatunit,
   cu_tz, dynlibs, BGRABitmap, calceph,
   Classes, SysUtils, Controls, FPCanvas, Graphics;
 
@@ -833,8 +833,8 @@ const
   DefaultPrintCmd2 = 'open';
   DefaultTmpDir = 'tmp';
   Default_dssdrive = '/Volumes';
-  DefaultVarObs = 'varobs';
-  DefaultCdC = 'skychart';
+  DefaultVarObs = VarObsBundleName + '/Contents/MacOS/' + VarObsExecutable;
+  DefaultCdC = MainBundleName + '/Contents/MacOS/' + MainExecutable;
   Defaultffmpeg = 'ffmpeg';
   DefaultSerialPort = '/dev/tty.serial1';
   DefaultHnskyPath = '/opt/hnsky';
