@@ -33,5 +33,5 @@ must stay required with an untouched original profile.
 
 No upstream PO, original modification notice, CHANGES, pinned helper source,
 clean-room implementation or frozen vector is changed. The upstream allowlist
-remains11 files for this branch; only the already allowlisted main/defaults
+contains17 files after the network merge; this task adds no upstream paths and only the already allowlisted main/defaults
 callers change, and identity/file-operation units are separate.

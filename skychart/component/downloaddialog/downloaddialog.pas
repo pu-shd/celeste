@@ -154,6 +154,9 @@ type
       write FDownloadFeedback;
   end;
 
+var
+  DefaultDownloadUserAgent: string = 'HTTPDownloader/1';
+
 procedure Register;
 
 implementation
@@ -190,7 +193,7 @@ begin
   inherited Create(AOwner);
 
   http := THTTPSend.Create;
-  http.UserAgent := 'Skychart/4';
+  http.UserAgent := DefaultDownloadUserAgent;
   ftp := TFTPSend.Create;
   Timer1 := TTimer.Create(self);
   Timer1.Enabled := False;
@@ -238,6 +241,8 @@ end;
 
 procedure TDownloadDialog.SetUserAgent(value: string);
 begin
+  // Old form resources contain this upstream placeholder; keep their bytes unchanged.
+  if value = 'Skychart/4' then value := DefaultDownloadUserAgent;
   if http<>nil then http.UserAgent:=value;
 end;
 
