@@ -92,7 +92,7 @@ const
 
 implementation
 
-uses LazUTF8, LazFileUtils;
+uses cu_branding, LazUTF8, LazFileUtils;
 
 procedure SetHelpDB(aHelpDB: THTMLHelpDatabase);
 var
@@ -119,7 +119,7 @@ begin
     end
     else
     begin
-      aHelpDB.BaseURL := 'http://www.ap-i.net/static/skychart/' + buf;
+      aHelpDB.BaseURL := ProductHelpURL;
       UseOnlineHelp := True;
     end;
   end;

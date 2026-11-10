@@ -29,6 +29,7 @@ const
   AboutCopyright = 'Copyright (C) 2026 ' + AboutContributors;
   AboutAttribution = 'Based on SkyChart / Cartes du Ciel, copyright Patrick Chevalley and contributors.';
   AboutDisclaimer = 'An independent modified version; not endorsed by the upstream authors.';
+  ProductSampDescription = ProductName + ' planetarium; ' + AboutAttribution;
 
 function ProductUserAgent(const Version: String): String;
 function ProductText(const Value: String): String;
