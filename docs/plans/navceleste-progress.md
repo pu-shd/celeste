@@ -1868,3 +1868,15 @@ values or arbitrary SSH-command override are forwarded.630 local checks pass,
 zero skips, and a real private-source ref query returns exactly e8ccb4d75306.
 Normalrc3 fetch/build/native will resume after the focused packaging fix passes
 CI; no candidate was produced or overwritten by the failed fetch.
+
+
+T12.8 final identity audit found one active legacy scientific-downloader HTTP
+user agent. SourcePR51 reads ProductName/ProductVersion from cu_branding.pas,
+with strict missing/ambiguous/unsafe identity failures and real Request-header
+regression checks. Original scientific producer/algorithm tags and bytes remain
+unchanged. This adds no upstream path: rebrand17/scientific72/PO43 stay fixed.
+461 source local checks pass, zero skips. SourcePR51 review08d52151a5e29908dd2e03a1564d75dc6d7a6d78 passed
+all4 exact-head CI jobs and merged ase543c7973f5c13b1c505fa0eea3aa19765c05b30.
+Version1.0.0-rc.4 is reserved centrally; normal VM/native/artifact acceptance will
+use that exact final fork main. The separate normalrc3 run continues as evidence
+for the optional catalog integration and is not the final handoff candidate.
