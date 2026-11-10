@@ -1681,3 +1681,8 @@ plus final inventory, remain; #39 is not closed early. No final handoff yet.
 
 
 Source47 corrected review ca15d54e5b79060e12d8ba0ebab9f4d97e834644 passed all4 checks and merged as e384a1caf22091911805e8b549e9d3f7e8ea8ab9. The native network widget program passed in the ARM64 Linux container. Packaging now pins the actual merged main; the normal c7 VM/native run must establish macOS acceptance. The existing c6 proof is retained.
+
+
+T12.5 accepted: normal4.3-5056-c7 build and automated native checks PASS, Source47 e384a1caf22091911805e8b549e9d3f7e8ea8ab9, Root132 a32cb314d95a04f633fb8fb3f090b229d4cffa50. All PR and postmerge CI passed. The build passes13 actual network/help checks,17-file upstream footprint,20 identity checks,10 overlays and15 About checks. Full artifact proof is work/catoastro-execution/4.3-5056-c7-candidate-proof.json; unsigned local DMG only.
+
+T12.4 Source48 reviewed b0ebed49093ddecbf453b7d5e19c1a3004744dbf passed all4 CI jobs and merged as 69e29ebe27a75d51408d3b1ab6627b90ce675128. The packaging native gate now requires the exact guest-built ARM64 profile driver. It exercises explicit decline then accept, verifies imported database and own user catalog byte-for-byte, launches the new app from its new profile, and requires the original SkyChart profile snapshot to remain unchanged throughout.27 native import vectors and532 local packaging checks pass. c8 normal VM/native acceptance follows; task remains open until that passes. Identity stays in cu_branding;17 upstream paths, unchanged original PO files and frozen modification notices.
