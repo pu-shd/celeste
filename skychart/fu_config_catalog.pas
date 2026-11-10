@@ -28,6 +28,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
+  cu_optionalstars_ui,
   u_ccdconfig, u_help, u_translation, u_constant, u_util, cu_catalog,
   pu_progressbar, LazUTF8, LazFileUtils, pu_voconfig, pu_catalog_detail,
   Math, LCLIntf, SysUtils, UScaleDPI,
@@ -275,6 +276,7 @@ type
     ra, Dec, fov: double;
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
+    procedure OptionalCatalogInstalled(Sender: TObject);
     procedure Init; // old FormShow
     procedure Lock; // old FormClose
     procedure SetLang;
@@ -412,6 +414,17 @@ begin
   ShowCDCStar;
   ShowFov;
   LockChange := False;
+  PrepareOptionalCatalogAction(Panel3, ccat, PrivateCatalogDir, Appdir, OptionalCatalogInstalled);
+end;
+
+procedure Tf_config_catalog.OptionalCatalogInstalled(Sender: TObject);
+begin
+  LockChange := True;
+  try
+    ShowGCat;
+    ShowCDCStar;
+  finally LockChange := False; end;
+  if Assigned(FApplyConfig) then FApplyConfig(Self);
 end;
 
 procedure Tf_config_catalog.maxrowsChange(Sender: TObject);

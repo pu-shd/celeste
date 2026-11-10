@@ -21,7 +21,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "3b22403860526f7cd8429258f97f2f613c7e25bf"
+        "git_blob_sha1": "cff831e8badef352ab10a1429da85bfe32652fc1"
       },
       "issue": 117,
       "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
@@ -60,7 +60,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "14649bfa170997f5cb49a375cef0518a7d585895"
+        "git_blob_sha1": "21da395970b947c6c450224ba5b2cf22d0c71a11"
       },
       "issue": 117,
       "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
@@ -716,6 +716,45 @@
       },
       "issue": 117,
       "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "skychart/pu_about.pas": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ee3594d8c61bb274af016ef019baa17350751df3"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "a3ea6ae0eeaadf11dd19a74487bd293eb55fc5be"
+      },
+      "issue": 117,
+      "reason": "Reference the owned optional catalog consent/credit adapter while preserving canonical product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "skychart/fu_config_catalog.pas": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ad090bc1c6b00d2b2606f2ccaaada6b1d0b5e626"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "6b4f66f33509c287983da84ba4551a0e30593927"
+      },
+      "issue": 117,
+      "reason": "Reference the owned optional catalog consent/credit adapter while preserving canonical product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "install_darwin.sh": {
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "1aa0b500ebb7925ee2641e7b41afb3e9abbb39e5"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "ec528b23b246e1dabafa5d307762c15aee5ab88d"
+      },
+      "issue": 117,
+      "reason": "Install the pinned optional legal declaration separately from executable GPL source, without changing product identity.",
       "evidence": "docs/provenance/default-star-inputs.md"
     }
   }

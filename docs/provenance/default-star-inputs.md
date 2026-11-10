@@ -204,3 +204,9 @@ unchanged. All new identity references still go through cu_branding.pas.
 The full1.0.0-rc.2 build, rendering and old-catalog comparison are pending.
 The optional consent/download/conversion flow is a following implementation;
 this partial issue milestone does not claim T10.8 completion or release approval.
+
+Optional original-source terms are now installed separately as pinned declarative
+metadata by install_darwin.sh. This adds no optional observations or catalog to
+the default data. The scientific feature path is explicitly recorded alongside
+the existing17 rebrand paths; see optional-hipparcos.md for the data/code boundary,
+metadata pin, native consent/conversion evidence and unchanged ScanCode policy.

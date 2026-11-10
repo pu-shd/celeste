@@ -11,12 +11,14 @@ const
   FreeBrightStarDirectory = 'bright-stars';
   FreeGaiaTitle = 'Gaia DR3 G to8';
   FreeBrightTitle = 'BSC5 missing naked-eye stars';
+procedure SetFreeStarFallbackPath(const Directory: String);
 procedure FindFreeDefaultStar(const PrimaryPath, Identifier: String; out Row: GCatRec; out Found: Boolean);
 procedure NormalizeFreeStarRecord(var Row: GCatRec);
 function ConstellationYearOffset(CurrentYear, EndpointEpoch, LegacyEpoch: Double): Double;
 implementation
 uses Classes, SysUtils, Math, BaseUnix, findunit;
 var CachedPath: String = '';
+    FallbackPath: String = '';
     Identifiers: TStringList = nil;
 
 function PositiveID(const Text: String; Maximum: QWord): Boolean;
@@ -94,32 +96,42 @@ begin
   if Pos(' NO_RP ', Flags) > 0 then Row.star.valid[vsMagR] := False;
 end;
 
+procedure SetFreeStarFallbackPath(const Directory: String);
+begin
+  FallbackPath := ExcludeTrailingPathDelimiter(Directory);
+end;
+
 procedure FindFreeDefaultStar(const PrimaryPath, Identifier: String; out Row: GCatRec; out Found: Boolean);
-var Key, Value, Directory: String; Split: Integer;
+var Key, Value, Directory, MappingPath: String; Split: Integer;
     Header: TCatHeader; Info: TCatHdrInfo;
     Version: Integer; Filter, Restored: Boolean;
 begin
   Query(PrimaryPath, 'star', Identifier, Row, Found);
   if Found then begin NormalizeFreeStarRecord(Row); Exit; end;
   Key := UpperCase(StringReplace(Trim(Identifier), ' ', '', [rfReplaceAll]));
-  if (Copy(Key, 1, 2) <> 'HR') or not PositiveID(Copy(Key, 3, MaxInt), 9110) or
-    not LoadIdentifiers(PrimaryPath) then Exit;
-  Value := Identifiers.Values[Key];
-  if Value = '' then Exit;
-  Split := Pos(#9, Value);
-  if Copy(Value, 1, Split - 1) = 'gaia-dr3' then
-    Query(PrimaryPath, 'star', 'Gaia DR3 ' + Copy(Value, Split + 1, MaxInt), Row, Found)
-  else begin
-    Directory := IncludeTrailingPathDelimiter(ExtractFileDir(ExcludeTrailingPathDelimiter(PrimaryPath))) + FreeBrightStarDirectory;
-    try
-      Query(Directory, 'brgt', 'HR' + Copy(Value, Split + 1, MaxInt), Row, Found);
-    finally
-      SetGCatPath(PrimaryPath, 'star');
-      GetGCatInfo(Header, Info, Version, Filter, Restored);
-      if not Restored then raise Exception.Create('Cannot restore the primary free-star header');
+  if (Copy(Key, 1, 2) <> 'HR') or not PositiveID(Copy(Key, 3, MaxInt), 9110) then Exit;
+  try
+    MappingPath := PrimaryPath;
+    if not LoadIdentifiers(MappingPath) then begin
+      if (FallbackPath = '') or (ExpandFileName(FallbackPath) = ExpandFileName(PrimaryPath)) then Exit;
+      MappingPath := FallbackPath;
+      if not LoadIdentifiers(MappingPath) then raise Exception.Create('Configured free HR fallback metadata is missing');
     end;
+    Value := Identifiers.Values[Key];
+    if Value = '' then Exit;
+    Split := Pos(#9, Value);
+    if Copy(Value, 1, Split - 1) = 'gaia-dr3' then
+      Query(MappingPath, 'star', 'Gaia DR3 ' + Copy(Value, Split + 1, MaxInt), Row, Found)
+    else begin
+      Directory := IncludeTrailingPathDelimiter(ExtractFileDir(ExcludeTrailingPathDelimiter(MappingPath))) + FreeBrightStarDirectory;
+      Query(Directory, 'brgt', 'HR' + Copy(Value, Split + 1, MaxInt), Row, Found);
+    end;
+    if Found then NormalizeFreeStarRecord(Row);
+  finally
+    SetGCatPath(PrimaryPath, 'star');
+    GetGCatInfo(Header, Info, Version, Filter, Restored);
+    if not Restored then raise Exception.Create('Cannot restore the original primary star header');
   end;
-  if Found then NormalizeFreeStarRecord(Row);
 end;
 
 function ConstellationYearOffset(CurrentYear, EndpointEpoch, LegacyEpoch: Double): Double;

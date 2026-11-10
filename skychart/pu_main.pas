@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  cu_starconfig, cu_freestars,
+  cu_optionalstars, cu_starconfig, cu_freestars,
   u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,
@@ -1461,7 +1461,8 @@ begin
         SysToUTF8(Configfile));
       ReadDefault;
     end;
-    ConfigureFreeStarCatalog(catalog.cfgcat, Appdir);
+    LoadOptionalHipMetadata(slash(Appdir) + 'metadata/optional-hipparcos.json');
+  ConfigureFreeStarCatalog(catalog.cfgcat, Appdir, PrivateCatalogDir);
     if VerboseMsg then
       WriteTrace('Create forms');
     planet := Tplanet.Create(self);

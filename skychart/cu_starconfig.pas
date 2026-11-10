@@ -4,10 +4,12 @@ unit cu_starconfig;
 {$mode objfpc}{$H+}
 interface
 uses SysUtils, u_constant;
-procedure ConfigureFreeStarCatalog(Config: Tconf_catalog; const AppRoot: String);
+procedure ConfigureFreeStarCatalog(Config: Tconf_catalog; const AppRoot: String;
+  const PrivateCatalogRoot: String = '');
 implementation
-uses gcatunit, cu_freestars;
-procedure ConfigureFreeStarCatalog(Config: Tconf_catalog; const AppRoot: String);
+uses gcatunit, cu_freestars, cu_optionalstars;
+procedure ConfigureFreeStarCatalog(Config: Tconf_catalog; const AppRoot: String;
+  const PrivateCatalogRoot: String);
 var Primary, Bright, Current: String;
     I, Found, Version: Integer;
     Header: TCatHeader; Info: TCatHdrInfo; Filter, OK, FreePrimary: Boolean;
@@ -17,6 +19,12 @@ begin
   if not FileExists(IncludeTrailingPathDelimiter(Primary) + 'star.hdr') or
      not FileExists(IncludeTrailingPathDelimiter(Bright) + 'brgt.hdr') then
     raise Exception.Create('Required bundled free star catalogs are missing');
+  SetFreeStarFallbackPath(Primary);
+  if (PrivateCatalogRoot <> '') and
+    (ExpandFileName(Config.StarCatPath[DefStar - BaseStar]) =
+     ExpandFileName(OptionalHipCatalogPath(PrivateCatalogRoot))) and
+    not OptionalHipparcosInstalled(PrivateCatalogRoot) then
+    Config.StarCatPath[DefStar - BaseStar] := '';
   Current := Config.StarCatPath[DefStar - BaseStar];
   if not FileExists(IncludeTrailingPathDelimiter(Current) + 'star.hdr') then
     Config.StarCatPath[DefStar - BaseStar] := Primary;
