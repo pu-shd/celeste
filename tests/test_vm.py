@@ -35,6 +35,10 @@ def modeled_native_https_guest(monkeypatch: pytest.MonkeyPatch) -> None:
         "cartes.star_catalog_render.candidate_check",
         lambda *args, **kwargs: Check("render.free_default_stars", "pass", "modeled guest render"),
     )
+    monkeypatch.setattr(
+        "cartes.optional_star_native.candidate_check",
+        lambda *args, **kwargs: Check("catalog.optional_original", "pass", "modeled private flow"),
+    )
 
 
 # --------------------------------------------------------------------------- fakes
@@ -152,6 +156,7 @@ class World:
             "libpng16.16.dylib",
             "xplanet",
             "profile-driver",
+            "optional-original-vectors",
         }:
             if cmd[:2] == ["/usr/bin/lipo", "-archs"]:
                 return 0, "arm64\n", ""
@@ -356,6 +361,7 @@ def _candidate_tar(
     native_evidence: bool = True,
     https_evidence: bool = True,
     profile_driver: bool = True,
+    optional_driver: bool = True,
 ) -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tf:
@@ -387,6 +393,10 @@ def _candidate_tar(
         from tests.star_fixtures import add_stars
 
         add_stars(tf)
+        if optional_driver:
+            from tests.optional_star_fixtures import add_driver as add_optional_driver
+
+            add_optional_driver(tf)
     return buf.getvalue()
 
 
@@ -950,6 +960,9 @@ def test_build_stage_with_vm_backend_records_boundary(
         from tests.star_fixtures import add_stars
 
         add_stars(tf)
+        from tests.optional_star_fixtures import add_driver as add_optional_driver
+
+        add_optional_driver(tf)
     world, build_input, _ = _build_world(tmp_path, candidate_tar=buf.getvalue())
     host, *_ = _host(world, tmp_path)
     monkeypatch.setattr(vm, "make_host", lambda *a, **k: host)
@@ -1316,6 +1329,7 @@ def test_test_stage_runs_vm_candidate_test(
                 "native_https_report": https_directory / "cases.json",
                 "native_star_report": star_directory / "report.json",
                 "profile_import_driver": import_driver,
+                "optional_star_driver": import_driver,
             },
             {"candidate_dir": str(cand)},
         )

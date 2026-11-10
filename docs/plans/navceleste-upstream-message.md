@@ -5,14 +5,18 @@
 Hello Patrick,
 
 I am preparing a private Apple Silicon build of a fork of SkyChart / Cartes du
-Ciel. The owner selected NavCeleste as the future name, pending name clearance; the current
-provisional application still uses its existing product names while branding
-is deferred. Your history, authorship and original notices are retained.
+Ciel. The owner cleared the product name NavCeleste. Product identity is centralized
+in one branding unit, and product-name translation overlays preserve the
+original translation files. Your history, authorship and original notices are retained.
 
 The changes include source-built native dependencies in an isolated macOS VM,
 AppKit HTML and FCL XML replacements, replacement sorting and numeric controls,
 a SQLite-only configuration, GPL-compatible WCS polynomial sources, and
-independently generated DE441 and Gaia visualization data. Optional material
+independently generated DE441 and Gaia visualization data. The default star
+catalog is regenerated from Gaia DR3 with a small attributed selection of
+pre-Hipparcos bright-star facts. The optional original ESA star catalog requires
+prior acceptance of its terms, then downloads from the original source and
+converts privately; no converted non-commercial catalog is distributed. Optional material
 with unestablished redistribution scope has been removed or replaced. Lazarus,
 FPC, Synapse, Pascal Script and other retained components keep their credits
 and applicable license obligations.
@@ -45,6 +49,6 @@ history.
 ## Review notes
 
 - No sending action is authorized by this file.
-- Replace the final build/source references from navceleste-handoff-c74.md before use.
+- Use the final build/source references in navceleste-handoff.md before sending.
 - Keep licensing questions specific; do not imply that a project-wide grant
   licenses third-party data or code.

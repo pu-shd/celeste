@@ -1802,3 +1802,55 @@ production-original download/consent widgets/conditional credits/rendering and
 fixed old-catalog sample comparison remain open. #117 is not closed; no final
 handoff is claimed. The same17 rebrand paths and frozen legal/scientific evidence
 remain unchanged, with explicit scientific-feature identities tracked separately.
+
+
+T10.8 Part B latest milestone (supersedes the18-check interim paragraph):
+Source draftPR50 now includes33 native parser checks,24 private-install checks,
+18 actual consent widget checks and7 private-primary free-HR fallback checks.
+All452 source local checks pass with zero skips. Native original-source network
+probe117-optional-original-native-2 passed with production download UI and pins:
+117955 converted/native-read observations,4196 negative parallaxes,67 measured
+zero-motion cases; maximum position error0.000000138889 degree, V error0,
+motion error0.000000234070 arcsec/year, parallax error0.000000027542 arcsec.
+Decline left nothing installed; exact terms preceded download and local manifests
+retained source/date/checksums. Native probe4 also passed with the actual visible
+About Authors tab, full installed ESA credit, original authors and Script credit.
+Probe6 rendered the optional primary alone:37375 changed pixels,34889 outside
+the legend, no supplements or unrelated star catalogs active. Retained private
+configuration proves the primary path; chart files omit that global path, so
+both native artifacts are required. Saved chart settings differ only in ShowStars.
+All original NC source and converted rows stayed in throwaway VMs; exported
+proof contains aggregate errors and rendered test images only, never payloads.
+
+The fixed24-star comparison against accepted1.0.0-rc.1 now passes:12 Gaia and
+12 BSC aliases, exact new identifiers, common epoch2000; maximum separation
+0.839106215 arcsec, V/V difference0.05, absolute G/V difference0.599. Fixed sample
+and bounds preceded observation in tests/data/free-star-old-sample.{json,md}.
+BSC rounding/epochs explain positional differences; G/V are different bands,
+with no claim of V photometric equivalence. Log117-old-star-sample-native-1-vectors.log
+contains only identifier pass statuses and aggregate maxima, no old source rows.
+
+The candidate version is reserved centrally as1.0.0-rc.3. Draft SourcePR50 head
+b094ae9a9fb0232093e6d0e3fe46e28379cbd9b6 is undergoing all4 required CI jobs
+(42804266847). Earlier5155e10c compliance/dependency jobs passed; its remaining
+jobs were superseded by the new exact head, not accepted as completed gates.
+Rebrand footprint stays17, original PO overlays43 and frozenT12.6/science files
+unchanged; separate scientific-feature footprint is71 exact upstream paths.
+Packaging now requires a SHA-bound ARM64 optional acceptance driver and a
+mandatory catalog.optional_original native check (actual consent, original
+network download, private conversion, all-record comparison, visible credits,
+optional-only pixel rendering). Existing free-default gates remain unchanged.
+621 packaging local checks pass with zero skips. Normalrc3 full build/native and
+artifact/source proof are still required before closing#117 or final handoff.
+
+
+T10.8 final implementation accepted by fork CI: SourcePR50 review7ed372887a06c2f922b9584c5bdc62e27f38ff77
+passed all4 exact-head jobs in42807516829 and merged ase8ccb4d75306a64c1b4d4e0f74cda38395a41b0c.
+The actual merged tree equals the reviewed tree.453 source local checks pass,
+zero skips. Quoted original-source legal terms now load from pinned readable
+metadata; scanner scope/rules/exceptions are unchanged. Installer29, terms19,
+actual settings8 and HR fallback7 native checks pass. Integrated native probe7
+repeats all117955 original observations, visible About credit, and optional-only
+rendering. Scientific-feature footprint72; rebrand17 and43 overlays unchanged.
+Packaging imported reports also require the automated optional check;627 local
+checks pass, zero skips. Normal1.0.0-rc.3 VM/native/artifact acceptance follows.

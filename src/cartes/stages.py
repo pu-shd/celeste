@@ -272,10 +272,13 @@ def _build_vm(ctx: Context, *, keep_vm: bool) -> dict[str, Any]:
             raise IntegrityError("VM build lacks the required native profile import driver")
         if result.native_star_report is None:
             raise IntegrityError("VM build lacks the required native free-star report")
+        if result.optional_star_driver is None:
+            raise IntegrityError("VM build lacks the required optional star acceptance driver")
         extra_outputs = {
             "link_map_archive": result.archive,
             "profile_import_driver": result.profile_import_driver,
             "native_star_report": result.native_star_report,
+            "optional_star_driver": result.optional_star_driver,
         }
         from cartes.xplanet import source_inputs
 
@@ -523,13 +526,20 @@ def test_stage(
                 "detail": json.dumps(summary, sort_keys=True),
             }
         star_check = None
+        optional_driver = None
         if ctx.env.get("CARTES_BUILD_BACKEND") == "vm":
             from cartes import star_catalog_native
 
             try:
                 star_evidence = st.output("built", "native_star_report")
+                optional_driver = st.output("built", "optional_star_driver")
             except KeyError as error:
-                raise IntegrityError("build lacks required native free-star evidence") from error
+                raise IntegrityError(
+                    "build lacks required native star evidence or optional driver"
+                ) from error
+            from cartes import optional_star_native
+
+            optional_star_native.validate_driver(optional_driver)
             star_summary = star_catalog_native.validate_export(star_evidence.parent)
             star_check = {
                 "name": "catalog.free_default",
@@ -539,11 +549,21 @@ def test_stage(
             }
         generated = report is None
         if report is None:
+            if optional_driver is None:
+                raise IntegrityError("native candidate check requires its optional star driver")
             report = _vm_candidate_report(
-                ctx, cand, sha256_file(manifest), ask, st.output("built", "profile_import_driver")
+                ctx,
+                cand,
+                sha256_file(manifest),
+                ask,
+                st.output("built", "profile_import_driver"),
+                optional_driver,
             )
         if star_check is not None:
             document = load_json(report)
+            from cartes import optional_star_native
+
+            optional_star_native.require_report_check(document)
             matches = [c for c in document["checks"] if c["name"] == star_check["name"]]
             if matches and matches != [star_check]:
                 raise IntegrityError("native free-star report differs from the build evidence")
@@ -615,7 +635,12 @@ def upstream_profile_baseline(ctx: Context) -> Path:
 
 
 def _vm_candidate_report(
-    ctx: Context, cand: Path, subject: str, ask: Callable[[str], str] | None, import_driver: Path
+    ctx: Context,
+    cand: Path,
+    subject: str,
+    ask: Callable[[str], str] | None,
+    import_driver: Path,
+    optional_driver: Path,
 ) -> Path:
     host, spec, tc_lock = _vm_host(ctx)
     baseline = upstream_profile_baseline(ctx)
@@ -635,6 +660,18 @@ def _vm_candidate_report(
         host, golden, ctx.version, cand, identity, ctx.work() / "reports/free-star-render"
     )
     doc["checks"].append({**render.as_dict(), "kind": "automated"})
+    from cartes import optional_star_native
+
+    optional = optional_star_native.candidate_check(
+        host,
+        golden,
+        ctx.version,
+        cand,
+        identity,
+        optional_driver,
+        ctx.work() / "reports/optional-star-catalog",
+    )
+    doc["checks"].append({**optional.as_dict(), "kind": "automated"})
     validate("native-test", doc, ctx.repo_root, label="VM candidate report")
     out = ctx.work() / "reports" / "native-candidate.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -644,6 +681,7 @@ def _vm_candidate_report(
         "no_crash_report",
         "launch.with_existing_upstream_profile",
         "render.free_default_stars",
+        "catalog.optional_original",
     }
     automated = {c["name"]: c for c in doc["checks"] if c["kind"] == "automated"}
     missing = required - automated.keys()
