@@ -58,5 +58,9 @@
       104
     ]
   },
-  "status": "pinned-input-only; consent, conversion and native application gates pending"
+  "status": "native-parser-vectors-passed; consent, conversion and application gates pending",
+  "selected_rows": 117955,
+  "skipped_rows": 263,
+  "missing_vmag_within_missing_position": true,
+  "selected_maximum_vmag": 14.08
 }

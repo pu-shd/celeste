@@ -39,6 +39,7 @@ case "${1:---container}" in
       .venv/bin/python -m tools.compliance.compile_report \
         --directory build/compile --output build/compile-summary.json
       NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/free-stars.sh
+      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/optional-stars.sh
       NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/vector-math-tests.sh
       ./scripts/poly-vectors.sh
       NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/https-policy-vectors.sh

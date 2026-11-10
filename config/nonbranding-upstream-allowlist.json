@@ -21,7 +21,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "3b22403860526f7cd8429258f97f2f613c7e25bf"
+        "git_blob_sha1": "cff831e8badef352ab10a1429da85bfe32652fc1"
       },
       "issue": 117,
       "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",

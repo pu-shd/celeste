@@ -186,3 +186,8 @@ branding-check: cdc$(EXEEXT)
 all: free-star-check
 free-star-check: cdc$(EXEEXT) catgen$(EXEEXT)
 	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/free-stars.sh
+
+.PHONY: optional-star-check
+all: optional-star-check
+optional-star-check: cdc$(EXEEXT) catgen$(EXEEXT)
+	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/optional-stars.sh
