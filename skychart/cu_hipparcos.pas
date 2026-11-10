@@ -15,6 +15,7 @@ type
   end;
 const
   OptionalHipTitle = 'Original Hipparcos I/239 (optional)';
+procedure RequireSafePath(const Filename: String; Directory: Boolean; MustExist: Boolean);
 function ProductionHipparcosSource: THipSourceSpec;
 function PrepareHipparcos(const InputFilename, OutputDirectory: String;
   const Spec: THipSourceSpec): THipConversionSummary;

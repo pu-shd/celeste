@@ -28,6 +28,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
+  cu_optionalstars_ui,
   u_ccdconfig, u_help, u_translation, u_constant, u_util, cu_catalog,
   pu_progressbar, LazUTF8, LazFileUtils, pu_voconfig, pu_catalog_detail,
   Math, LCLIntf, SysUtils, UScaleDPI,
@@ -412,6 +413,7 @@ begin
   ShowCDCStar;
   ShowFov;
   LockChange := False;
+  PrepareOptionalCatalogAction(Panel3, ccat, PrivateCatalogDir, Appdir, FApplyConfig);
 end;
 
 procedure Tf_config_catalog.maxrowsChange(Sender: TObject);

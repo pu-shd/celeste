@@ -60,7 +60,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "14649bfa170997f5cb49a375cef0518a7d585895"
+        "git_blob_sha1": "c0ef72a6038831d7f26beb99f1613d4558df802b"
       },
       "issue": 117,
       "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
@@ -716,6 +716,32 @@
       },
       "issue": 117,
       "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "skychart/pu_about.pas": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ee3594d8c61bb274af016ef019baa17350751df3"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "a3ea6ae0eeaadf11dd19a74487bd293eb55fc5be"
+      },
+      "issue": 117,
+      "reason": "Reference the owned optional catalog consent/credit adapter while preserving canonical product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "skychart/fu_config_catalog.pas": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ad090bc1c6b00d2b2606f2ccaaada6b1d0b5e626"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "fa6f03f070febd42a48009ec1911f0a239601c27"
+      },
+      "issue": 117,
+      "reason": "Reference the owned optional catalog consent/credit adapter while preserving canonical product identity.",
       "evidence": "docs/provenance/default-star-inputs.md"
     }
   }

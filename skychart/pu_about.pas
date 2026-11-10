@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  cu_branding, u_help, u_translation, u_constant, u_util, UScaleDPI,
+  cu_optionalstars_ui, cu_branding, u_help, u_translation, u_constant, u_util, UScaleDPI,
   LCLIntf, Classes, Graphics, Forms, Controls, StdCtrls,
   sysutils, ExtCtrls, LResources, Buttons, LazHelpHTML_fix, ComCtrls;
 
@@ -64,6 +64,7 @@ type
     Panel5: TPanel;
     procedure Button2Click(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+    procedure FormShow(Sender: TObject);
     procedure Panell1Click(Sender: TObject);
   private
     FScriptCredit, FScriptWebsite: TLabel;
@@ -134,11 +135,13 @@ begin
   memo1.Text := AboutContributors + crlf + AboutDisclaimer + crlf + crlf +
     rsProgrammer + crlf + cdcauthors + crlf + crlf + rsTranslator + crlf +
     rsCDCTranslator + crlf + crlf;
+  AppendOptionalHipCredit(Memo1, PrivateCatalogDir);
   SetHelp(self, hlpIndex);
 end;
 
 procedure Tf_about.FormCreate(Sender: TObject);
 begin
+  OnShow := FormShow;
   CreateScriptCredit;
   ScaleDPI(Self);
   SetLang;
@@ -146,6 +149,11 @@ begin
   button2.Caption := ProductSupportURL;
   label2.Caption := rsVersion + blank + ProductBuildLabel(RevisionStr) + blank + compile_time;
   label4.Caption := rsCompiledWith + blank + compile_version;
+end;
+
+procedure Tf_about.FormShow(Sender: TObject);
+begin
+  SetLang;
 end;
 
 procedure Tf_about.Button2Click(Sender: TObject);

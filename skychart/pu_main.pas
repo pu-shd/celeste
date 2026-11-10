@@ -1461,7 +1461,7 @@ begin
         SysToUTF8(Configfile));
       ReadDefault;
     end;
-    ConfigureFreeStarCatalog(catalog.cfgcat, Appdir);
+    ConfigureFreeStarCatalog(catalog.cfgcat, Appdir, PrivateCatalogDir);
     if VerboseMsg then
       WriteTrace('Create forms');
     planet := Tplanet.Create(self);

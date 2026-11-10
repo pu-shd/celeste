@@ -46,6 +46,7 @@ flags=(-MObjFPC -Sh -O- -Cr -Co -Ci -vewni -l
   "-FU$test_root/units" "-FE$binary_root")
 "$compiler" "${flags[@]}" tests/data/free-star-reader.pas
 "$compiler" "${flags[@]}" tests/data/free-star-lookup.pas
+"$compiler" "${flags[@]}" tests/data/free-star-fallback.pas
 run_root=$(mktemp -d "$test_root/run.XXXXXX")
 input_root="$run_root/input"
 python="$project_root/.venv/bin/python"
@@ -62,6 +63,9 @@ done
 "$binary_root/free-star-reader" "$input_root/gaia-default" star 2016 G 62723 > "$input_root/gaia-reader.tsv"
 "$binary_root/free-star-reader" "$input_root/bright-stars" brgt 2000 V 70 > "$input_root/bright-reader.tsv"
 "$binary_root/free-star-lookup" "$input_root/gaia-default" 2853 > "$input_root/lookup.txt"
+"$binary_root/free-star-fallback" "$input_root/gaia-default" "$run_root/private-primary" > "$test_root/fallback-vectors.txt"
+grep -Fxq 'PASS: private-primary free HR fallback checks=7' "$test_root/fallback-vectors.txt"
+cat "$test_root/fallback-vectors.txt"
 "$python" -m tools.data_pipeline.default_stars install --destination "$input_root" \
   --output "$test_root/report.json"
 # Exercise the actual application catalog component after the checksum gate.

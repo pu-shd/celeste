@@ -55,4 +55,32 @@ grep -Fxq 'PASS: optional Hipparcos parser checks=33' "$test_root/parser-vectors
   echo "FAILED: unparsed optional parser output" >&2; exit 1;
 }
 cat "$test_root/parser-vectors.txt"
-echo "OK: original-source parser vectors passed without optional NC input data"
+flags+=("-Fu$project_root/skychart/library/catalog")
+"$compiler" "${flags[@]}" tests/data/optional-install-vectors.pas
+if [ "$widget" = gtk2 ]; then
+  xvfb-run -a "$binary_root/optional-install-vectors" "$run_root/private-install" "$project_root/skychart/catgen" > "$test_root/install-vectors.txt"
+else
+  "$binary_root/optional-install-vectors" "$run_root/private-install" "$project_root/skychart/catgen" > "$test_root/install-vectors.txt"
+fi
+grep -Fxq 'PASS: optional private installation checks=24' "$test_root/install-vectors.txt"
+cat "$test_root/install-vectors.txt"
+flags+=(-dLCL "-dLCL$widget"
+  "-Fu$NAVCELESTE_LAZARUS/lcl/units/$target/$widget"
+  "-Fu$project_root/skychart/units/$target-$widget")
+while IFS= read -r -d '' directory; do
+  flags+=("-Fu$directory")
+done < <(find "$NAVCELESTE_LAZARUS" "$project_root/skychart/component" \
+  "$project_root/skychart/library/catalog" -type d \
+  \( -name "$target" -o -name "$target-$widget" -o -path "*/$target/$widget" \) -print0)
+if [ "$widget" = cocoa ]; then
+  flags+=(-k-macos_version_min -k11.0 -k-framework -kCocoa -k-weak_framework -kUserNotifications -Xm)
+fi
+"$compiler" "${flags[@]}" tests/data/optional-terms-vectors.pas
+if [ "$widget" = gtk2 ]; then
+  xvfb-run -a "$binary_root/optional-terms-vectors" > "$test_root/terms-vectors.txt"
+else
+  "$binary_root/optional-terms-vectors" > "$test_root/terms-vectors.txt"
+fi
+grep -Fxq 'PASS: optional actual terms widget checks=18' "$test_root/terms-vectors.txt"
+cat "$test_root/terms-vectors.txt"
+echo "OK: original-source parser, private converter and actual terms widgets passed using owned data"

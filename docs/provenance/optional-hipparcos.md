@@ -24,9 +24,34 @@ unparsed/count-mismatched data. The263 position-missing rows include the one
 magnitude-missing row, leaving117955 usable records, maximum V14.08. No default
 Gaia validator is broadened to permit Hipparcos; this is a separate optional path.
 Mandatory VM/container parser checks use synthetic fixtures, with no NC payload.
-The same69 scientific-feature paths remain explicit; only the reviewed Makefile
-after-identity changes to add this new mandatory test. Rebrand paths remain17.
+The scientific-feature footprint now contains71 explicitly reviewed upstream
+paths, including the catalog-settings and conditional About hooks. Rebrand paths
+remain17, and original translations, legal notices and scientific oracles remain
+unchanged.
 
-This milestone does not implement or accept the consent/download/conversion/UI
-flow, installed credits, optional rendering or release eligibility. Those gates
-remain open and required. The normal free-default1.0.0-rc.2 build is separate.
+The private installation core passed24 native checks using owned observations
+and the actual bundled ARM64 Catgen, including paths containing spaces. The first
+header check failed against the recorded on-disk format; the corrected reader
+uses TFileHeader rather than its in-memory expansion. New tampering vectors
+failed before strict SHA/date/root-inventory checks were added. Exact terms are
+written before the download callback; decline returns before filesystem or
+network work. Reuse validates the complete installation and never overwrites a
+damaged existing catalog. Logs:117-optional-core-native-6-{compile,vectors}.log.
+
+The real Cocoa terms dialog passed18 native widget checks. Queued button clicks
+exercise both modal decisions; decline is the default and cancel action, the
+full exact terms remain visible and the license link has an action. A failing
+UTF-8 assertion preceded the explicit source-codepage fix. Logs:
+117-optional-terms-native-5-{compile,vectors}.log.
+
+Seven additional native checks verify explicit bundled free-star HR fallback
+when a private primary catalog has no HR mapping, including restoration of the
+original primary header and failure when fallback is disabled. All original
+2853 identifier vectors and epoch checks still pass. Logs:
+117-free-fallback-native-1-{compile,legacy-vectors,own-vectors-1}.log.
+
+Mandatory VM/container checks now run the parser, private conversion, terms
+widgets and HR fallback with owned synthetic fixtures. Original-source download,
+full117955-row conversion, conditional credits and optional chart rendering
+remain open acceptance gates; these synthetic checks do not claim completion.
+The accepted free-default1.0.0-rc.2 build is separate.
