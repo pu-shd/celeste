@@ -42,6 +42,7 @@ case "${1:---container}" in
       ./scripts/poly-vectors.sh
       NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/https-policy-vectors.sh
       NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/branding-vectors.sh
+      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/branding-overlay-vectors.sh
 
       NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/gaia-density-vectors.sh
       NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/ephemeris-vectors.sh

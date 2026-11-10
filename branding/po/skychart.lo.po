@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Patrick Chevalley and contributors
+# SPDX-FileCopyrightText: 2026 NavCeleste contributors
+# Product-name overlay; original PO is unchanged.
+# Translator headers below are retained as attribution.
+# Lao translation for skychart
+# Copyright (c) 2026 Rosetta Contributors and Canonical Ltd 2026
+# This file is distributed under the same license as the skychart package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+msgid ""
+msgstr "Project-Id-Version: skychart\nReport-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\nPOT-Creation-Date: 2026-04-16 11:24+0000\nPO-Revision-Date: 2026-03-30 15:39+0000\nLast-Translator: boneni <Unknown>\nLanguage-Team: Lao <lo@li.org>\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Launchpad-Export-Date: 2026-04-16 11:28+0000\nX-Generator: Launchpad (build 866d07beecca8ac2e3326342adf6c1740cd3e7b3)\n"
+
+#: u_translation.rsanewversiono
+#, object-pascal-format
+msgid "A new version %s of Skychart is available.%sDo you want to download it now?"
+msgstr "@PRODUCT_NAME@ ເວີຊັນໃໝ່ %s ພ້ອມໃຊ້ງານແລ້ວ. %s ທ່ານຕ້ອງການດາວໂຫຼດຕອນນີ້ຫຼືບໍ່?"
+
+#: u_translation.rsdirectorynot2
+msgid "Directory not found! Please install the Skychart Pictures package."
+msgstr "ບໍ່ພົບໂຟນເດີ! ກະລຸນາຕິດຕັ້ງແພັກເກັດຮູບພາບ @PRODUCT_NAME@."
+
+#: u_translation.rssampisamessa
+#, object-pascal-format
+msgid "SAMP is a messaging protocol that enables astronomy software tools to interoperate and communicate.%sSkychart can send and receive coordinates position, FITS images and VO tables."
+msgstr "SAMP ແມ່ນໂປຣໂຕຄໍການສົ່ງຂໍ້ຄວາມທີ່ຊ່ວຍໃຫ້ເຄື່ອງມືຊອບແວດາລາສາດເຮັດວຽກຮ່ວມກັນ ແລະ ສື່ສານກັນໄດ້. %s @PRODUCT_NAME@ ສາມາດສົ່ງ ແລະ ຮັບພິກັດຕຳແໜ່ງ, ຮູບພາບ FITS ແລະ ຕາຕະລາງ VO ໄດ້."
+
+#: u_translation.rsskycharthome
+msgid "Skychart homepage"
+msgstr "ເວັບໄຊຫຼັກ @PRODUCT_NAME@"
+
+#: u_translation.rsskycharticon
+msgid "Skychart icon setup"
+msgstr "ຕັ້ງຄ່າໄອຄອນ @PRODUCT_NAME@"
+
+#: u_translation.rsskycharts
+msgid "Sky Charts"
+msgstr "@PRODUCT_NAME@"

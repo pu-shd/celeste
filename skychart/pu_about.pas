@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  u_help, u_translation, u_constant, u_util, UScaleDPI,
+  cu_branding, u_help, u_translation, u_constant, u_util, UScaleDPI,
   LCLIntf, Classes, Graphics, Forms, Controls, StdCtrls,
   sysutils, ExtCtrls, LResources, Buttons, LazHelpHTML_fix, ComCtrls;
 
@@ -116,19 +116,23 @@ end;
 
 procedure Tf_about.SetLang;
 begin
-  Caption := rsAbout;
-  if rsSkyCharts = 'Cartes du Ciel' then
-    Label5.Caption := ''
-  else
-    Label5.Caption := rsSkyCharts;
+  Caption := rsAbout + ' ' + ProductName;
+  Label6.Caption := ProductName;
+  Label5.AutoSize := False;
+  Label5.WordWrap := True;
+  Label5.Width := Page1.ClientWidth - Label5.Left - 10;
+  Label5.Height := Label2.Top - Label5.Top - 1;
+  Label5.Font.Size := 8;
+  Label5.Caption := AboutAttribution;
   Label7.Caption := rsThisProgramI;
   Button1.Caption := rsClose;
-  Label8.Caption := format(cdccpy,[cpydate]);
+  Label8.Caption := AboutCopyright;
   Label3.Caption := rsPleaseReport;
   page1.Caption := rsAbout;
   page2.Caption := rsAuthors;
   page3.Caption := rsLicenseAgree;
-  memo1.Text := rsProgrammer + crlf + cdcauthors + crlf + crlf + rsTranslator + crlf +
+  memo1.Text := AboutContributors + crlf + AboutDisclaimer + crlf + crlf +
+    rsProgrammer + crlf + cdcauthors + crlf + crlf + rsTranslator + crlf +
     rsCDCTranslator + crlf + crlf;
   SetHelp(self, hlpIndex);
 end;
@@ -138,8 +142,8 @@ begin
   CreateScriptCredit;
   ScaleDPI(Self);
   SetLang;
-  panel1.Caption := URL_WebHome;
-  button2.Caption := URL_BugTracker;
+  panel1.Caption := ProductHomeURL;
+  button2.Caption := ProductSupportURL;
   label2.Caption := rsVersion + blank + cdcversion + blank;
   if cdcbeta then label2.Caption :=label2.Caption+'beta-';
   label2.Caption :=label2.Caption+ RevisionStr + blank + compile_time;
@@ -148,12 +152,12 @@ end;
 
 procedure Tf_about.Button2Click(Sender: TObject);
 begin
-  ExecuteFile(URL_BugTracker);
+  ExecuteFile(ProductSupportURL);
 end;
 
 procedure Tf_about.Panell1Click(Sender: TObject);
 begin
-  ExecuteFile(URL_WebHome);
+  ExecuteFile(ProductHomeURL);
 end;
 
 end.

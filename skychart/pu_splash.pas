@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  u_translation, u_constant, u_util, UScaleDPI,
+  cu_branding, u_translation, u_constant, u_util, UScaleDPI,
   LCLIntf, Classes, Graphics, Forms, Controls, StdCtrls,
   sysutils, ExtCtrls, LResources, Buttons;
 
@@ -70,13 +70,10 @@ implementation
 
 procedure Tf_splash.SetLang;
 begin
-  Caption := rsAbout;
-  if rsSkyCharts = 'Cartes du Ciel' then
-    Label1.Caption := ''
-  else
-    Label1.Caption := rsSkyCharts;
-  Label3.Caption := format(cdccpy,[cpydate]);
-  Label4.Caption := rsThisProgramI;
+  Caption := ProductName;
+  Label1.Caption := ProductName;
+  Label3.Caption := AboutCopyright;
+  Label4.Caption := rsThisProgramI + LineEnding + AboutAttribution;
 end;
 
 procedure Tf_splash.FormCreate(Sender: TObject);
