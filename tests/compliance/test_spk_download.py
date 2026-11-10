@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import re
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -38,6 +39,12 @@ def test_verified_range_and_cache(tmp_path: Path) -> None:
         assert load(part()) == b"abcd"
         assert request.call_count == 1
         assert request.call_args.args[0].get_header("Range") == "bytes=100-103"
+        unit = (Path(__file__).resolve().parents[2] / "skychart/cu_branding.pas").read_text()
+        name = re.search(r"ProductName = '([^']+)';", unit)
+        version = re.search(r"ProductVersion = '([^']+)';", unit)
+        assert name is not None and version is not None
+        assert request.call_args.args[0].get_header("User-agent") == name[1] + "/" + version[1]
+
     cached = next(tmp_path.iterdir())
     cached.write_bytes(b"bad!")
     with patch(

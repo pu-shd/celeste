@@ -10,6 +10,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from .source_identity import product_user_agent
 from .spk_subset import SpkError, _part_spec, _url
 
 
@@ -34,7 +35,7 @@ def range_loader(url: str, total: int, cache: Path) -> Callable[[dict[str, Any]]
             headers={
                 "Range": f"bytes={first}-{last}",
                 "Accept-Encoding": "identity",
-                "User-Agent": "catoastro-pinned-ephemeris",
+                "User-Agent": product_user_agent(),
             },
         )
         with urllib.request.urlopen(req, timeout=120) as response:
