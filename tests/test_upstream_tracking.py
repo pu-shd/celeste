@@ -68,6 +68,34 @@ def test_no_new_tag_calls_no_issue_api(repo_root: Path) -> None:
     assert not runner.called("gh") and not runner.called("fetch")
 
 
+def test_new_tag_on_same_commit_still_gets_a_notice(repo_root: Path) -> None:
+    base, runner = replay()
+    commit = str(base["commit"])
+    runner.on(
+        "ls-remote", out=(commit + "\trefs/tags/4.3-5054\n" + commit + "\trefs/tags/4.3-5056\n")
+    )
+    runner.on("rev-parse", "--verify", "refs/tags/incoming^{commit}", out=commit)
+    runner.on("log", out="")
+    runner.on("diff", out="")
+    report = tracking.detect(runner, repo_root, base, "pu-shd/cartes")
+    assert report["notices"][0]["issue"]["created"]
+    body = tracking.issue_body(report["notices"][0], tracking.load_rules(repo_root))
+    assert "No commits after current base." in body and "No changed files." in body
+
+
+def test_retargeted_reported_tag_fails_instead_of_erasing_evidence(repo_root: Path) -> None:
+    delta = json.loads((DATA / "5054-5056.json").read_text())
+    existing = {
+        "number": 123,
+        "body": "<!-- fork-upstream:4.3-5056:" + "a" * 40 + " -->",
+        "html_url": "https://github.com/pu-shd/cartes/issues/123",
+    }
+    runner = FakeRunner().on("gh", "api", out=json.dumps([[existing]]))
+    with pytest.raises(CartesError, match="moved"):
+        tracking.upsert(runner, "pu-shd/cartes", delta, tracking.load_rules(repo_root))
+    assert not runner.called("issue", "edit") and not runner.called("issue", "create")
+
+
 @pytest.mark.parametrize("failure", ["tag moved", "not ancestor", "invalid log", "invalid stat"])
 def test_delta_failures_never_open_an_issue(repo_root: Path, failure: str) -> None:
     base, runner = replay()

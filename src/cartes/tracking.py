@@ -121,7 +121,7 @@ def read_delta(runner: Runner, base: dict[str, Any], tag: str, commit: str) -> d
         ):
             raise CartesError("invalid upstream diffstat")
         files.append({"path": fields[2], "added": fields[0], "removed": fields[1]})
-    if not commits:
+    if not commits and commit != base["commit"]:
         raise CartesError("new upstream tag has no commits after base")
     return {
         "from": base["ref"].removeprefix("refs/tags/"),
@@ -165,6 +165,8 @@ def block(value: str) -> str:
 
 def issue_body(delta: dict[str, Any], rules: dict[str, Any]) -> str:
     found = flags(delta["files"], rules)
+    changelog = "\n\n".join(c["commit"] + " " + c["message"] for c in delta["commits"])
+    diffstat = "\n".join(f"{f['added']} / {f['removed']} / {f['path']}" for f in delta["files"])
     body: str = (
         f"<!-- fork-upstream:{delta['to']}:{delta['commit']} -->\n"
         "Upstream tag and current-base commit range:\n\n"
@@ -175,9 +177,9 @@ def issue_body(delta: dict[str, Any], rules: dict[str, Any]) -> str:
         + delta["commit"]
         + ")\n\n"
         + "## Changelog\n\n"
-        + block("\n\n".join(c["commit"] + " " + c["message"] for c in delta["commits"]))
+        + block(changelog or "No commits after current base.")
         + "\n## Diffstat (added / removed / path; - means binary)\n\n"
-        + block("\n".join(f"{f['added']} / {f['removed']} / {f['path']}" for f in delta["files"]))
+        + block(diffstat or "No changed files.")
         + "\n## Relevance flags\n\n"
     )
     for category, paths in found.items():
@@ -241,6 +243,13 @@ def upsert(
         raise CartesError("duplicate upstream notices require owner reconciliation")
     url_pattern = r"https://github\.com/pu-shd/cartes/issues/[0-9]+"
     existing = matches[0] if matches else None
+    if existing:
+        reported = re.search(
+            r"<!-- fork-upstream:" + re.escape(delta["to"]) + r":([0-9a-f]{40}) -->",
+            existing.get("body") or "",
+        )
+        if reported and reported[1] != delta["commit"]:
+            raise CartesError("reported upstream tag moved; preserve evidence and investigate")
     if existing and not re.fullmatch(url_pattern, existing.get("html_url", "")):
         raise CartesError("invalid existing upstream issue URL")
     with tempfile.TemporaryDirectory() as directory:

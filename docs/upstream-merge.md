@@ -16,7 +16,10 @@ The workflow serializes runs so concurrent detections cannot create duplicates.
 `major.minor-revision` tag newer than `upstream.lock.json`'s `based_on`. It verifies
 the base tag's peeled commit. Each new tag gets one issue identified by its tag
 marker. A subsequent run updates that issue, including a closed issue; closing
-it records triage and does not authorize a merge. The detector paginates all
+it records triage and does not authorize a merge. A reported tag that moves to
+another commit fails for investigation, preserving the original notice. A newer
+tag on the unchanged base commit still gets a notice with an empty delta.
+The detector paginates all
 issues rather than depending on the eventually consistent search index. It
 recognizes #121's original markers. Multiple matching issues fail for explicit
 reconciliation rather than silently choosing one.
