@@ -66,7 +66,7 @@ def validate_native_records(text: str, stars: Sequence[Star]) -> NativeCatalogEv
             star.bp if star.bp is not None else 99,
             star.rp if star.rp is not None else 99,
         ]
-        errors = [abs(actual - target) for actual, target in zip(values, wanted, strict=True)]
+        errors = [abs(values[index] - target) for index, target in enumerate(wanted)]
         # RA wraps at360. Native positions are degrees, motions/parallax arcseconds.
         errors[0] = min(errors[0], abs(errors[0] - 360))
         limits = [
@@ -79,7 +79,7 @@ def validate_native_records(text: str, stars: Sequence[Star]) -> NativeCatalogEv
             0.00101,
             0.00101,
         ]
-        if any(error > limit for error, limit in zip(errors, limits, strict=True)):
+        if any(error > limits[index] for index, error in enumerate(errors)):
             raise ValueError(
                 "native observation differs from its recorded input: " + star.identifier
             )

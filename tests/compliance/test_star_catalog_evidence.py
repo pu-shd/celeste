@@ -126,3 +126,16 @@ def test_native_integer_milliarcsecond_positions_match_the_exact_format() -> Non
     assert report["max_encoded_position_error_deg"] < 1e-8
     with pytest.raises(ValueError):
         validate_native_records(text.replace("3.308970277778", "3.308970555556"), [star])
+
+
+def test_native_verifier_supports_build_vm_python39_without_zip_keywords() -> None:
+    from collections.abc import Iterable
+    from typing import Any
+    from unittest.mock import patch
+
+    def legacy_zip(*values: Iterable[Any]) -> zip[Any]:
+        return zip(*values, strict=False)
+
+    with patch("tools.data_pipeline.star_catalog_evidence.zip", legacy_zip, create=True):
+        result = validate_native_records(evidence(), [observation()])
+    assert result["result"] == "pass" and result["records"] == 1
