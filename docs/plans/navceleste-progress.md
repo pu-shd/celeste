@@ -1880,3 +1880,18 @@ all4 exact-head CI jobs and merged ase543c7973f5c13b1c505fa0eea3aa19765c05b30.
 Version1.0.0-rc.4 is reserved centrally; normal VM/native/artifact acceptance will
 use that exact final fork main. The separate normalrc3 run continues as evidence
 for the optional catalog integration and is not the final handoff candidate.
+
+
+The complete normalrc3 build/native/artifact proof passes all7 automated checks,
+46ARM64 maps/11required outputs,37textures,1181exact data files,1318SPDX files
+and9source components. #117 is closed on that evidence;133other rights findings
+remain explicit and #49 stays blocked. The finalrc4 build failed closed after
+all15About assertions because Cocoa processed a queued scroller callback after
+the short-lived fixture had freed its controls. SourcePR52 corrects event-loop
+lifecycle in both About fixtures, preserving every15branding/13credit check and
+the zero-exit gate.40actual native processes pass with Always/Automatic
+scrollbar preference arguments. No production/widgetset, license policy, frozen
+notice, oracle or upstream footprint changed. Versionrc5 is reserved centrally.
+SourcePR52 review5b6ad99097e0eccc94613cd18cfd553d12b718fb passed all4exact-head CI jobs and merged as2f7d16f217d653b24bca39c63bf5a2dac0e1a94b.
+461local source checks pass, zero skips; normal1.0.0-rc.5 VM/native/artifact proof
+follows this accepted final pin.
