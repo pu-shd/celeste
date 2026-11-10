@@ -300,6 +300,8 @@ var
 
 implementation
 
+uses cu_branding;
+
 {$R *.lfm}
 
 const
@@ -622,6 +624,7 @@ procedure Tf_catgen.FormCreate(Sender: TObject);
 var
   i: integer;
 begin
+  Caption := CatGenName;
   ScaleDPI(Self);
   Fcatgenadv := Tf_catgenadv.Create(self);
   Fprogress := Tf_progress.Create(self);

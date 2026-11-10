@@ -29,7 +29,7 @@ uses
   {$IFDEF UNIX}{$IFDEF UseCThreads}
   cthreads,
   {$ENDIF}{$ENDIF}
-  Interfaces, // this includes the LCL widgetset
+  cu_branding, Interfaces, // this includes the LCL widgetset
   {$ifdef mswindows}
   Windows,
   {$endif}
@@ -99,7 +99,7 @@ begin
 
   InstallStartupTrace(@StartupTraceLog);
   SetStartupPhase('application initialization');
-  Application.Title:='Skychart';
+  Application.Title := ProductName;
   Application.Initialize;
   try
   step:='Create main form';

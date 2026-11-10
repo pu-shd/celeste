@@ -67,3 +67,12 @@ else
   "$binary_root/branding"
 fi
 echo "OK: canonical product and upstream attribution visible in actual About form"
+
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/argv-child.pas
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/launch.pas
+if [ "$widget" = gtk2 ]; then
+  timeout --kill-after=10s 60s xvfb-run -a "$binary_root/launch" "$test_root/companion-routes" "$binary_root/argv-child"
+else
+  "$binary_root/launch" "$test_root/companion-routes" "$binary_root/argv-child"
+fi
+echo "OK: companion executable paths and arguments preserve spaces without a shell"

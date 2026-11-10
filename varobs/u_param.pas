@@ -28,10 +28,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  Classes, SysUtils;
+  cu_branding, Classes, SysUtils;
 
 const
-  software_version = 'Skychart VarObs module 3.0 beta http://ap-i.net/skychart';
+  software_version = VarObsName + ' module 3.0; ' + ProductHomeURL;
   bl = '                                         ';
   blank = ' ';
   abrcons = ' And Ant Aps Aqr Aql Ara Ari Aur Boo Cae Cam Cnc CVn CMa CMi Cap Car Cas Cen Cep Cet Cha Cir Col Com CrA CrB Crv Crt Cru'
@@ -85,7 +85,7 @@ const
   DefaultPrivateDir = '~/.skychart/varobs';
   Defaultconfigfile = '~/.skychart/varobs.ini';
   SharedDir = '/usr/share/skychart';
-  DefaultSkychart = 'skychart';
+  DefaultSkychart = MainBundleName + '/Contents/MacOS/' + MainExecutable;
   DefaultLpvb = 'varobs_lpv_bulletin';
   DefaultOpenFileCMD = 'open';
 {$endif}

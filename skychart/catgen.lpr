@@ -8,7 +8,7 @@ uses
   {$IFDEF UNIX}
   cthreads,
   {$ENDIF}
-  Interfaces, // this includes the LCL widgetset
+  cu_branding, Interfaces, // this includes the LCL widgetset
   Forms, printer4lazarus, pu_catgen, catoedits, radec, recordsort, cdccatalog
   { you can add units after this };
 
@@ -18,6 +18,7 @@ begin
   RequireDerivedFormResource:=True;
   Application.Scaled:=True;
   Application.Initialize;
+  Application.Title := CatGenName;
   Application.CreateForm(Tf_catgen, f_catgen);
 
   // process parameters here so this is not done when running from CdC
