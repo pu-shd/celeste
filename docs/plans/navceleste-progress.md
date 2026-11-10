@@ -2,9 +2,10 @@
 
 Updated 2026-11-10 UTC. Target: ready for manual testing. Packaging integration
 branch: `navceleste`; source: `pu-shd/navceleste`. Repository, branch, label and
-milestone metadata have been renamed; runtime product work remains in progress.
+milestone metadata have been renamed; runtime product work is complete.
 The current owner-authorized target product is **NavCeleste**; O2 is cleared.
-W12 and T10.8 are active in this run, after the required #92 full build gate.
+W12 and T10.8 are complete after the required #92 full build gate. The accepted
+`1.0.0-rc.5` candidate is ready for manual testing; see [handoff](navceleste-handoff.md).
 The older sections below preserve the prior run and its c74 handoff.
 
 ## Current work
@@ -78,22 +79,22 @@ The sections below retain the first run's historical evidence; its handoff is
 | [#36](https://github.com/pu-shd/cartes/issues/36) | T10.7 | Done | Source PR30/packaging PR104; c68 VM/native, 37 renders, 1127 installed datasets and complete preferred font/pipeline sources pass. Credits complete; 186 underlying rights rows remain explicit. |
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
 | [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
-| [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | In progress | [Source draft43](https://github.com/pu-shd/navceleste/pull/43): one branding unit;306 local checks and13 native vectors pass; all four CI jobs green. Product caller/packaging work remains. |
+| [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Done | Canonical cu_branding.pas and bounded17-file upstream footprint; accepted rc.1 and rc.3 VM/native builds. Final rc.5 evidence below. |
 | [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Drafts ready; owner review pending | [Three editable SVG drafts](../../assets/icon-drafts/README.md);477 local checks/no skips and native512px renders pass. Full-bleed backgrounds; not installed in a candidate. |
-| [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | In progress | [Source draft44](https://github.com/pu-shd/navceleste/pull/44):43 separate PO overlays and About/splash drafts;314 local checks and10 native overlay vectors pass; full CI/widget/VM acceptance pending. |
-| [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
-| [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Full VM/native and CI gates required. |
+| [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Done; owner visual review pending | 43 separate PO overlays; original PO bytes and credits unchanged. About/splash actual-widget tests pass; final fixture lifecycle correction is Source PR52. |
+| [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Done | Explicit profile-import consent and NavCeleste private directory; mandatory clean-VM real upstream database/import check passes in rc.3. |
+| [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Done | All active HTTP identity consumers read the canonical unit, including the scientific downloader corrected by Source PR51; original scientific producer/oracle bytes retained. |
 | [#44](https://github.com/pu-shd/cartes/issues/44) | T12.6 | Done | Source PR36 and packaging PR109; c70 VM/native, pinned 3460-file modification inventory, dated notices and CHANGES.md pass. Later startup changes retain dated metadata. |
-| [#45](https://github.com/pu-shd/cartes/issues/45) | T12.7 | Queued after #92 | W12 deferral lifted; centralized branding/translation overlays. Draft only; owner review remains required. |
+| [#45](https://github.com/pu-shd/cartes/issues/45) | T12.7 | Implementation done; owner draft review pending | Canonical1.0.0-rc.N and Apple versions; NavCeleste app/source/DMG/SPDX names. Refreshed release notes and production-rendered DMG README await owner review. |
 | [#46](https://github.com/pu-shd/cartes/issues/46) | T13.1 | Done | Root107/113; c74 exact legal/credit and mounted unsigned-DMG proof:61 license files, full NOTICES/CHANGES and34 exact texture credits. |
 | [#47](https://github.com/pu-shd/cartes/issues/47) | T13.2 | Implementation done; owner publication pending | Packaging PR108 merged; SPDX2.3 official schema/semantic CI validation and c71 full-file hash proof pass. Attaching the SBOM to a release is excluded by the owner, so #47 remains open. |
 | [#48](https://github.com/pu-shd/cartes/issues/48) | T13.3 | Done | Root110; c74 actual source archive passes9 full components/8 required groups/54 required files, including the exact startup unit. See handoff for SHA256. |
-| [#49](https://github.com/pu-shd/cartes/issues/49) | T13.4 | Blocked | Primary ESA catalogue terms and XHIP recipe traced in docs/provenance/catalog-license-review.{md,json}; app/base review stays open. Source grants corrected by Source PR37/38; no gate weakened. |
+| [#49](https://github.com/pu-shd/cartes/issues/49) | T13.4 | Blocked | Former default-star finding resolved by #117;133 other pending data records and source/library rights reviews remain unapproved.501 REUSE/62 ScanCode bounded exceptions remain explicit. |
 | [#50](https://github.com/pu-shd/cartes/issues/50) | T14.1 | Partial execution authorized | Only preparation/build/automated candidate work; all owner release stages excluded. |
 | [#105](https://github.com/pu-shd/cartes/issues/105) | T10.3 follow-up | Done | Source34 verbatim policy/product evidence and Root107 credit regressions; c74 installed/mounted legal gate passes all34 required credits. |
-| [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | Metadata accepted; runtime identifiers pending | Source41/Root124/126; c3 full VM/native pass. Fork/branch/label/milestone/default renamed; old Git redirect proven; old credentials retired. Central runtime mapping remains with W12. |
+| [#112](https://github.com/pu-shd/cartes/issues/112) | T12.8 | Done | Private fork/branch/milestone/identifiers renamed; redirects and canonical consumers validated. Normal rc.5 VM/native/artifact proof passes; final evidence below. |
 | [#114](https://github.com/pu-shd/cartes/issues/114) | Existing-profile startup | Instrumented; owner manual retest pending | Source39/Root115/116; c74 required clean-VM upstream-profile and trace-revision probe passes. Original owner exit has not been reproduced or proven fixed. |
-| [#117](https://github.com/pu-shd/cartes/issues/117) | T10.8 | Active research; implementation queued | Owner option1: measure Gaia gaps; fill only missing stars, prefer documented US-government public-domain facts, otherwise attributed BSC5 factual rows. No shipped Hipparcos/Tycho-derived data. |
+| [#117](https://github.com/pu-shd/cartes/issues/117) | T10.8 | Done | Closed on normal rc.3 full VM/native/artifact evidence:62793 default stars and actual consented original-source optional flow; no retired/NC observational payload in shipped default/source/DMG. |
 
 | [#92](https://github.com/pu-shd/cartes/issues/92) | Upstream4.3-5056 | Done | Fork PR40/packaging PR121/123; complete 4.3-5056-c2 VM/native and artifact proof pass before rebrand. 31 arm64 maps/11required outputs,37 renders,1127 data,61 legal files/34 credits. |
 | [#120](https://github.com/pu-shd/cartes/issues/120) | W15 | Queued after this run | Owner explicitly defers ongoing upstream tracking/process work until after the rebrand run. |
@@ -1895,3 +1896,57 @@ notice, oracle or upstream footprint changed. Versionrc5 is reserved centrally.
 SourcePR52 review5b6ad99097e0eccc94613cd18cfd553d12b718fb passed all4exact-head CI jobs and merged as2f7d16f217d653b24bca39c63bf5a2dac0e1a94b.
 461local source checks pass, zero skips; normal1.0.0-rc.5 VM/native/artifact proof
 follows this accepted final pin.
+
+
+## Final accepted candidate — ready for manual testing
+
+**NavCeleste 1.0.0-rc.5** passes the normal fetch, complete throwaway ARM64 macOS
+VM build and all seven automated native checks. Source main is
+`2f7d16f217d653b24bca39c63bf5a2dac0e1a94b`; packaging build snapshot is
+`dd1a02d6a816b937a5d075d84d2eeb3408fa3d53`. Source PR52 and packaging PR143
+passed all exact-head jobs before merge. Both actual-main workflows also pass:
+[fork, four jobs](https://github.com/pu-shd/navceleste/actions/runs/42828980941),
+[packaging, two jobs](https://github.com/pu-shd/cartes/actions/runs/42829563185).
+461 source and630 packaging local checks pass, with zero skips.
+
+All seven native checks pass: launch, no crash report, explicit upstream-profile
+import, free-default rendering, optional original-source catalog, free-default
+records/HR references and pinned HTTPS. The optional flow exercises actual
+consent/decline, real network download and private conversion, all117955 usable
+observations and visible About credit; original data stays in the VM. #117 is
+closed on the complete rc.3 proof and the final rc.5 repeats that acceptance.
+
+Independent final artifact proof passes:46 maps/11 required ARM64 outputs, no
+forbidden objects/files,37 renderer probes,1181 exact installed data files,
+107 free-default files/62793 records,43 separate PO overlays,1318 SPDX files/13
+packages and9 complete source components. No60 retired star payloads, duplicate
+hashes or original optional NC observational input appear in candidate, source
+or local unsigned DMG. Canonical branding and the Python HTTP identity consumer
+are included byte-exact in corresponding source. The rebrand footprint remains
+17 upstream files;72 separate scientific-feature identities remain explicit;
+T12.6 notices/CHANGES, upstream PO files and scientific oracles are unchanged.
+
+Actual final-main license scans report3647 REUSE files/501 exceptions and1071
+ScanCode files/62 exceptions (316 raw findings/254 documented interpretations),
+zero errors.1181 installed data files have133 other pending rights records.
+The former default-star finding is resolved; #49 remains blocked for the other
+rights reviews. None of these counts is blanket release approval.
+
+Final evidence paths:
+
+- VM log: `/Users/bino/cartes-work/sign/1.0.0-rc.5/arm64/logs/build.log`.
+- Native report: `/Users/bino/cartes-work/sign/1.0.0-rc.5/arm64/reports/native-candidate.json`.
+- Link-map report: `/Users/bino/cartes-work/sign/1.0.0-rc.5/arm64/reports/linkmaps.json`.
+- Ignored complete proof: `work/catoastro-execution/1.0.0-rc.5-candidate-proof.json`.
+- Ignored actual-main license summary: `work/catoastro-execution/1.0.0-rc.5-source-license-scan-summary.json`.
+
+Source archive SHA256: `b59ead715cd95aae424a5b9505683ff8412fbd1801759c5ff0e10cd466ba3fe6`.
+Local unsigned DMG SHA256: `739bbfe78762da380e0ff160cfd9fac5e902a534b2cbf9a7e1e94357ebe1d16d`.
+
+[The final handoff](navceleste-handoff.md) includes exact owner manual-test and
+subsequent sign/notarize/verify commands, all draft links and remaining blockers.
+#40 icons and#45 release notes/README await owner review; #47 release attachment,
+#56 credential governance, #114 manual symptom retest and#50 owner release stages
+remain explicit. #120/W15 is queued after this handoff and was not started. No
+signing, notarization, verification, publishing, release or third-party contact
+occurred. All authorized work is done or recorded as blocked/owner-only.
