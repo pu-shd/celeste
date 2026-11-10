@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "baseline_version": "1.0.0-rc.1",
+  "comparison_epoch": 2000,
+  "position_tolerance_arcsec": 5,
+  "same_V_band_magnitude_tolerance": 1.5,
+  "G_minus_V_sanity_limit": 3,
+  "samples": [
+    {
+      "hr": "HR3",
+      "source": "gaia-dr3",
+      "identifier": "2444348733779214976"
+    },
+    {
+      "hr": "HR4",
+      "source": "gaia-dr3",
+      "identifier": "2768591448634694912"
+    },
+    {
+      "hr": "HR7",
+      "source": "gaia-dr3",
+      "identifier": "431696822314371456"
+    },
+    {
+      "hr": "HR11",
+      "source": "gaia-dr3",
+      "identifier": "2448436443133372544"
+    },
+    {
+      "hr": "HR2040",
+      "source": "gaia-dr3",
+      "identifier": "2887731882922767744"
+    },
+    {
+      "hr": "HR3034",
+      "source": "gaia-dr3",
+      "identifier": "5602287587814648448"
+    },
+    {
+      "hr": "HR4654",
+      "source": "gaia-dr3",
+      "identifier": "1572176115892598528"
+    },
+    {
+      "hr": "HR6168",
+      "source": "gaia-dr3",
+      "identifier": "1357126587985743104"
+    },
+    {
+      "hr": "HR7131",
+      "source": "gaia-dr3",
+      "identifier": "2093922180304989568"
+    },
+    {
+      "hr": "HR9098",
+      "source": "gaia-dr3",
+      "identifier": "2414783622022208128"
+    },
+    {
+      "hr": "HR9100",
+      "source": "gaia-dr3",
+      "identifier": "429929219935781248"
+    },
+    {
+      "hr": "HR9103",
+      "source": "gaia-dr3",
+      "identifier": "2428589330539122304"
+    },
+    {
+      "hr": "HR15",
+      "source": "bsc5",
+      "identifier": "15"
+    },
+    {
+      "hr": "HR188",
+      "source": "bsc5",
+      "identifier": "188"
+    },
+    {
+      "hr": "HR337",
+      "source": "bsc5",
+      "identifier": "337"
+    },
+    {
+      "hr": "HR424",
+      "source": "bsc5",
+      "identifier": "424"
+    },
+    {
+      "hr": "HR472",
+      "source": "bsc5",
+      "identifier": "472"
+    },
+    {
+      "hr": "HR1457",
+      "source": "bsc5",
+      "identifier": "1457"
+    },
+    {
+      "hr": "HR1708",
+      "source": "bsc5",
+      "identifier": "1708"
+    },
+    {
+      "hr": "HR2491",
+      "source": "bsc5",
+      "identifier": "2491"
+    },
+    {
+      "hr": "HR2943",
+      "source": "bsc5",
+      "identifier": "2943"
+    },
+    {
+      "hr": "HR5340",
+      "source": "bsc5",
+      "identifier": "5340"
+    },
+    {
+      "hr": "HR7001",
+      "source": "bsc5",
+      "identifier": "7001"
+    },
+    {
+      "hr": "HR8728",
+      "source": "bsc5",
+      "identifier": "8728"
+    }
+  ]
+}

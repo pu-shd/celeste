@@ -83,4 +83,11 @@ else
 fi
 grep -Fxq 'PASS: optional actual terms widget checks=18' "$test_root/terms-vectors.txt"
 cat "$test_root/terms-vectors.txt"
+# Compile the opt-in VM acceptance driver; it is never executed on NC inputs in CI.
+"$compiler" "${flags[@]}" tests/data/optional-original-vectors.pas
+"$compiler" "${flags[@]}" tests/data/free-star-old-sample.pas
+[ -x "$binary_root/optional-original-vectors" ] || {
+  echo "FAILED: original-source native acceptance driver missing" >&2; exit 1;
+}
+echo "OK: original-source acceptance driver compiled without downloading optional data"
 echo "OK: original-source parser, private converter and actual terms widgets passed using owned data"

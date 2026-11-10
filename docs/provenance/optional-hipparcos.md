@@ -55,3 +55,22 @@ widgets and HR fallback with owned synthetic fixtures. Original-source download,
 full117955-row conversion, conditional credits and optional chart rendering
 remain open acceptance gates; these synthetic checks do not claim completion.
 The accepted free-default1.0.0-rc.2 build is separate.
+
+The opt-in original-source probe now passed in a fresh VM with real network and
+the production TDownloadDialog. Actual decline and accept actions preceded the
+private conversion. Every117955 native observation matched the original:
+4196 negative parallaxes and67 measured zero-motion cases retained; maximum
+position error0.000000138889 degree, V error0, motion error0.000000234070
+arcsec/year and parallax error0.000000027542 arcsec. Only aggregate text left
+the VM. First probe failure was test-only missing cthreads; no runtime gate
+was relaxed. Logs:117-optional-original-native-2-{compile,vectors}.log.
+
+The frozen24-row old-catalog comparison also passed against1.0.0-rc.1 inside
+an isolated VM. Twelve Gaia and12 BSC identifiers resolved exactly. Maximum
+common-epoch separation0.839106215 arcsec, BSC-V/legacy-V difference0.05 and
+absolute Gaia-G/legacy-V difference0.599. BSC input rounding and source epochs
+explain positional differences; G/V are distinct bands, and the same-band
+sample agrees more tightly. Bounds and sample were recorded before reading old
+observations in tests/data/free-star-old-sample.{json,md}. Logs:
+117-old-star-sample-native-1-{compile,vectors}.log. Neither old NC observations
+nor the old catalog are committed or shipped.
