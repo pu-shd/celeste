@@ -82,7 +82,44 @@ def safe_data_path(name: Any) -> bool:
     )
 
 
-def source_identity(root: Path, row: dict[str, Any]) -> tuple[str, int]:
+def validated_star_recipe(root: Path, rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    if not any(row.get("generation_recipe") == "data/stars/catalogs.json" for row in rows):
+        return {}
+    from tools.data_pipeline.default_stars import read_recipe
+
+    return read_recipe(root)
+
+
+def limited_star_facts(root: Path, row: dict[str, Any], records: dict[str, dict[str, Any]]) -> bool:
+    if row.get("license") != "LicenseRef-BSC5-Limited-Facts":
+        return False
+    name = row.get("path")
+    if not isinstance(name, str) or not name.startswith("cat/bright-stars/brgt"):
+        return False
+    record = records.get(name)
+    if record is None or any(row.get(key) != record[key] for key in ("sha256", "size", "license")):
+        return False
+    manifest = json.loads(safe_file(root, "data/stars/default-inputs.json").read_text())
+    bright = manifest.get("bright", {})
+    return (
+        row.get("generation_recipe") == "data/stars/catalogs.json"
+        and row.get("generation_member") == name
+        and row.get("source_path") == "tools/" + name
+        and row.get("evidence") == "LICENSES/LicenseRef-BSC5-Limited-Facts.txt"
+        and bright.get("rows") == 70
+        and bright.get("sha256")
+        == "f8321a8e955541fec821551334f5c34932c72c0643520a26ca93434deec9f92c"
+        and bright.get("source_input_sha256")
+        == "5b500a6306d1c29b8743d99abb30148debe551931117aa9ca0514a393a9b6032"
+    )
+
+
+def source_identity(
+    root: Path,
+    row: dict[str, Any],
+    *,
+    star_records: dict[str, dict[str, Any]] | None = None,
+) -> tuple[str, int]:
     source = row.get("source_path")
     if (
         not isinstance(source, str)
@@ -102,6 +139,28 @@ def source_identity(root: Path, row: dict[str, Any]) -> tuple[str, int]:
         raise ValueError("unsafe dataset source path")
     path = root / source
     recipe = row.get("generation_recipe")
+    if recipe == "data/stars/catalogs.json":
+        recipe_path = safe_file(root, recipe)
+        if digest(recipe_path) != row.get("generation_recipe_sha256"):
+            raise ValueError("generated star recipe identity changed")
+        star_members = (
+            star_records if star_records is not None else validated_star_recipe(root, [row])
+        )
+        name = row.get("generation_member")
+        record = star_members.get(name) if isinstance(name, str) else None
+        if (
+            record is None
+            or source != "tools/" + str(name)
+            or row.get("path") != name
+            or any(row.get(key) != record[key] for key in ("sha256", "size", "license"))
+        ):
+            raise ValueError("generated star member differs from the reviewed recipe")
+        if path.exists():
+            if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o111:
+                raise ValueError("generated star output is not a regular non-executable file")
+            if (digest(path), path.stat().st_size) != (record["sha256"], record["size"]):
+                raise ValueError("generated star output changed")
+        return record["sha256"], record["size"]
     if recipe is not None and not path.is_file():
         if not isinstance(recipe, str) or not recipe.startswith(
             ("data/ephemerides/", "data/native/")
@@ -166,6 +225,11 @@ def check(
         errors.append("shipped dataset inventory is empty")
     if any(not safe_data_path(name) for name in expected):
         errors.append("unsafe expected dataset path")
+    star_records = {}
+    try:
+        star_records = validated_star_recipe(root, [row for row in rows if isinstance(row, dict)])
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append("invalid generated star recipe: " + str(error))
     for row in rows:
         if not isinstance(row, dict) or not safe_data_path(row.get("path")):
             errors.append("unparsed or unsafe dataset record")
@@ -186,7 +250,7 @@ def check(
             errors.append(f"missing or invalid dataset size/checksum: {name}")
             continue
         try:
-            if source_identity(root, row) != (checksum, size):
+            if source_identity(root, row, star_records=star_records) != (checksum, size):
                 errors.append(f"source dataset size/checksum differs: {name}")
             pipeline = row.get("pipeline")
             safe_file(root, pipeline)
@@ -223,7 +287,9 @@ def check(
         elif (
             row.get("review") == "approved"
             and isinstance(license_id, str)
-            and compatible(license_id, DATA_LICENSES)
+            and (
+                compatible(license_id, DATA_LICENSES) or limited_star_facts(root, row, star_records)
+            )
         ):
             try:
                 proof = safe_file(root, row.get("evidence"))
@@ -290,7 +356,21 @@ def inventory(root: Path, sources: dict[str, Any]) -> set[str]:
     for name in unavailable:
         if (root / "tools" / name).exists():
             raise ValueError("stale unavailable dataset exclusion")
+    generated_directories = sources.get("generated_directories", [])
+    if (
+        not isinstance(generated_directories, list)
+        or len(generated_directories) != len(set(generated_directories))
+        or set(generated_directories) - {"cat/gaia-default", "cat/bright-stars"}
+    ):
+        raise ValueError("unreviewed generated installation directory")
+    if generated_directories:
+        star_members = validated_star_recipe(
+            root, [{"generation_recipe": "data/stars/catalogs.json"}]
+        )
+        if not set(star_members) <= set(generated):
+            raise ValueError("generated star inventory omits recorded members")
     expected: set[str] = set()
+    used_directories = set()
     for filename in ("data.lst", "cat.lst"):
         for name in (root / "tools" / filename).read_text().splitlines():
             if not name or name.startswith("doc/") or name in {"doc", "data", "cat"}:
@@ -298,6 +378,11 @@ def inventory(root: Path, sources: dict[str, Any]) -> set[str]:
             if not safe_data_path(name):
                 raise ValueError("unsafe installer source")
             source = root / "tools" / name
+            if name in generated_directories:
+                if source.is_symlink() or (source.exists() and not source.is_dir()):
+                    raise ValueError("unsafe generated installation directory")
+                used_directories.add(name)
+                continue
             if source.is_dir():
                 continue
             if name in unavailable:
@@ -307,6 +392,8 @@ def inventory(root: Path, sources: dict[str, Any]) -> set[str]:
             if name in expected:
                 raise ValueError(f"duplicate installer source: {name}")
             expected.add(name)
+    if used_directories != set(generated_directories):
+        raise ValueError("stale generated installation directory")
     for entry in sources.get("prepared_files", []):
         name = entry.get("path")
         if not safe_data_path(name) or name in expected:
