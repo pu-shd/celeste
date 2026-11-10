@@ -1477,3 +1477,26 @@ The normal4.3-5056-c3 VM/native run follows packaging CI/merge. Branch, mileston
 and label rename remain the last metadata step. No product UI/runtime branding
 or excluded owner release stage has been performed. #92 acceptance was merged
 separately in Root PR125 (CI42720813560) so the integration log stays current.
+
+
+### T12.8 c3 complete; final naming metadata step
+
+4.3-5056-c3 normal fetch/build/automated-native all PASS on source main
+7d8a858eec01fabf37d10655c65d5311bbcba705 and Rootfd7c9a46bad4053af2e01811dab3cc136c6ebb9c.
+Source post-main CI42723579364 and Root PR124 CI42724098688 pass. All31 arm64
+maps/11required outputs,37 renders,1127 data identities,61 legal files/34credits,
+SPDX1216files/13packages and9 source components pass. Installed/mounted unsigned
+legal assets match; no excluded release stage was run. Native trace:
+`4.3-5056-c3 g7d8a858eec01`. Proof:4.3-5056-c3-candidate-proof.json in the execution
+workspace. Normal build log and native-candidate.json are under the configured
+signing-output workspace for4.3-5056-c3. Historical notice hashes remain unchanged.
+
+The final step retires the superseded read-only credential, renames the label,
+integration branch and milestone, and selects navceleste as packaging default so
+its reviewed scheduled upstream workflow runs. The owner authorized autonomous
+fork/branch naming work; main code/history stays untouched. CI now covers pushes
+to the new integration branch too. Runtime product/UI identity centralization
+continues in T12.1/.3/.4/.5/.7; #112 remains open until its full identifier audit
+is satisfied. #56's eventual public-source/short-lived credential route remains
+open despite this private-build read-only rotation. No actual app rebrand is
+claimed by this metadata build.
