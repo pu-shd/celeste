@@ -982,6 +982,7 @@ class VMBuild:
     link_maps: Path
     archive: Path
     native_render_report: Path | None = None
+    native_https_report: Path | None = None
 
 
 def clone_name(version: str) -> str:
@@ -1033,6 +1034,7 @@ def build_in_vm(
     log_path: Path,
     notary_profile: str | None = None,
     keep: bool = False,
+    https_pins: Path | None = None,
 ) -> VMBuild:
     runner = host.runner
     with build_clone(host, golden, version, keep=keep) as (guest, argv):
@@ -1069,6 +1071,22 @@ def build_in_vm(
         from cartes.xplanet import source_inputs
 
         renderer_built = source_inputs(upstream)
+        from cartes import https_native
+        from cartes.native import openssl_source
+
+        https_required = openssl_source(upstream) is not None
+        if https_required:
+            if https_pins is None:
+                raise IntegrityError("native HTTPS source fixture is required")
+            https_native.collect(
+                runner,
+                guest,
+                gpaths.src,
+                prefix.parent / "native-tests" / "https",
+                host_out / "https-working",
+                https_pins,
+                log_path,
+            )
         maps = collect_link_maps(runner, guest, gpaths)
         guest_tar = GUEST_INBOX / "candidate.tar"
         runner.run(
@@ -1081,7 +1099,7 @@ def build_in_vm(
                     str(prefix.parent),
                     prefix.name,
                     maps.name,
-                    *(["native-tests"] if renderer_built else []),
+                    *(["native-tests"] if renderer_built or https_required else []),
                 ]
             )
         )
@@ -1109,8 +1127,22 @@ def build_in_vm(
                 raise IntegrityError(
                     f"missing or invalid native render evidence: {error}"
                 ) from error
+        https_report = None
+        if https_required:
+            if https_pins is None:
+                raise IntegrityError("native HTTPS source fixture is required")
+            https_native.validate_export(staged_root / "native-tests" / "https", https_pins)
+            https_report = staged_root / "native-tests" / "https" / "cases.json"
         return VMBuild(
-            tc, checks, staged, golden.name, guest.name, link_maps, host_tar, native_report
+            tc,
+            checks,
+            staged,
+            golden.name,
+            guest.name,
+            link_maps,
+            host_tar,
+            native_report,
+            https_report,
         )
 
 

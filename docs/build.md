@@ -256,3 +256,20 @@ the test rechecks every installed baseline byte and mode before transfer. Missin
 changed baseline inputs fail the test. The clean image must already be provisioned.
 Archived source builds stamp `revision.inc` from the provisional version and locked
 fork commit, preserving its legal notices.
+
+
+### HTTPS evidence required by the VM build
+
+The source-built OpenSSL probe checks three immutable byte fixtures on independent
+hosts with peer and hostname verification. At least one must match exactly; wrong
+bytes or a certificate failure on any endpoint rejects the build. HTTP outages
+receive at most four attempts with 5/20/60-second backoff. The log records every
+endpoint, TLS/HTTP status, public diagnostic headers and up to 512 response bytes.
+
+The build also runs five real loopback TLS cases inside its throwaway VM and
+exports their JSON with `native-tests/https/live.json` and `cases.json`. Temporary
+fixture keys and certificates stay in the guest outside the export. All exported
+reports are revalidated; missing or skipped results fail. The candidate report
+includes the required automated `network.https_pins` check alongside the existing
+launch, crash and upstream-profile checks. Public fixtures are opaque byte pins,
+not downloaded code or signature verification, and do not ship in the app.

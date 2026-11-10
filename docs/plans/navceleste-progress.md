@@ -1500,3 +1500,39 @@ continues in T12.1/.3/.4/.5/.7; #112 remains open until its full identifier audi
 is satisfied. #56's eventual public-source/short-lived credential route remains
 open despite this private-build read-only rotation. No actual app rebrand is
 claimed by this metadata build.
+
+
+### T12.8 final metadata and required HTTPS evidence (#122)
+
+The c3 normal VM build and all automated native checks passed on source
+7d8a858eec01fabf37d10655c65d5311bbcba705; the full proof is
+`work/catoastro-execution/4.3-5056-c3-candidate-proof.json`. Root PR126 passed
+both jobs (42728173947) and merged as e1f0b1aff00fcca126d9f17f4d66e05100376835.
+The packaging integration branch, label and milestone are now navceleste,
+navceleste and NavCeleste 1.0. The packaging default branch is navceleste so
+the reviewed scheduled upstream-notice workflow can run; main was not pushed.
+The original repository redirect remains intact. Only the old source deploy key
+and CATOASTRO_SOURCE_SSH_KEY were retired after replacement CI acceptance; the
+new source key remains read-only. #56's long-term credential design stays open.
+T12.8 remains open for runtime identifiers to be centralized with the product
+rebrand; frozen notices, vectors and scientific format producer IDs are preserved.
+
+Source PR42 passed all four jobs (42725155543) and merged as
+55b7dee1fff9879c5f095d660814c77e6fc7ec43. The packaging post-merge input gate
+42728971527 correctly rejected its stale main pin after this source advance;
+this reviewed lock update restores the exact-main requirement. No gate is waived.
+The HTTPS probe retains the original byte pin and adds two independent immutable
+GNU/Python fixture pins. It requires at least one certificate-verified exact
+payload and rejects any wrong bytes or certificate/hostname failure. Four
+attempts use bounded 5/20/60-second backoff. Every endpoint's TLS status, HTTP
+status, diagnostic header whitelist and first 512 body bytes enter the build log
+and exported report. Real native loopback vectors cover all500, good+wrong bytes,
+good+untrusted cert, outage+good, and good+wrong host. Fixture keys/certificates
+remain inside the throwaway VM and outside exported evidence and shipped assets.
+
+The promoted packaging helper passed all five actual native cases in a fresh
+VM (`work/catoastro-execution/122-promoted-helper-evidence`). Packaging validates
+every raw live/case report again after archive extraction and before candidate
+acceptance, and adds required `network.https_pins` evidence to the native report.
+Missing, malformed or incomplete evidence fails closed. Full c4 VM/native
+acceptance and exact-head packaging CI are still required before closing #122.
