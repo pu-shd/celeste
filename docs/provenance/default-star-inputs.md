@@ -126,3 +126,39 @@ The star-catalog work branch now follows the accepted product-version policy and
 reserves1.0.0-rc.2 in the single canonical branding unit. The accepted main
 version1.0.0-rc.1 and its evidence remain unchanged. The installed-default and
 optional-download tasks remain open; this reservation does not claim acceptance.
+
+
+## Pinned inputs and reproducible generation
+
+The default inputs now live in `data/stars/default-inputs.json`. Every input
+has an exact size and SHA-256; the Gaia CSV is the original62723-row query,
+and `bright-facts.json` contains exactly the70 selected pre-Hipparcos BSC
+factual records. The complete BSC research input is not included. The limited
+facts notice describes this selection, attribution and owner-authorized use;
+it does not assert a public-domain grant for the complete catalog or relicense
+its arrangement, prose or other material. The installation provenance gate
+must scope this finding to the selected input and its pinned generated files.
+
+The identifier overlay contains2853 existing HR keys mapped to Gaia source IDs
+or selected BSC HR identifiers. All820 distinct endpoints in the unchanged
+IAU and default connection files resolve. Another31 optional named references
+fall outside the compact input selection and are explicitly listed as
+unavailable; no extra BSC observations are supplied for them. A fresh native
+VM run verifies all2853 associations, three epoch vectors, five unknown-value
+vectors and six malformed metadata rejection vectors.
+
+`tools/data_pipeline/default_stars.py` validates all inputs before preparing
+converter files. Its output recipe `data/stars/catalogs.json` records exactly
+107 installed files:104 native catalog files, two credit/readme copies and
+one identifier map. The104 native files were reproduced byte-for-byte using
+the independently compiled c7 and1.0.0-rc.1 Catgen builds. Generated binary
+catalog outputs are build artifacts and are not committed. The build wrapper
+must generate them inside the isolated VM or ARM64 container before installation.
+The verification step requires exact file sets, sizes, hashes, non-executable
+regular files, every decoded observation, complete lookup checks and explicit
+success summaries. Missing results, additional files or changed inputs fail.
+The installer refuses to overwrite altered existing output.
+
+These input and pipeline checks do not claim installed-default application
+acceptance. Application wiring, data retirement and optional original Hipparcos
+download/consent/conversion/rendering remain required before closing T10.8.

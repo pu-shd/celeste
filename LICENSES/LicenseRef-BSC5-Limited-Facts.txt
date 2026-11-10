@@ -1,0 +1,24 @@
+Limited selected factual observations from the Bright Star Catalogue (BSC5)
+
+Source and attribution: D. Hoffleit and W. H. Warren Jr., The Bright Star
+Catalogue, 5th Revised Edition (1991), Yale University Observatory;
+HEASARC BSC5P: https://heasarc.gsfc.nasa.gov/W3Browse/all/bsc5p.html
+
+This record applies only to the70 independently selected factual observations
+in data/stars/bright-facts.json and their reproducible numeric catalog encoding.
+It does not assert a blanket permission or license for the complete BSC5
+compilation. No original typesetting, explanatory prose or catalog arrangement
+is copied. Selection follows the measured absence of naked-eye stars from Gaia
+DR3; factual observations retain their original source, epoch2000 and V band.
+No Hipparcos/Tycho observation is used. The complete BSC input is not shipped.
+NASA hosting is not treated as a public-domain grant.
+
+The owner expressly authorized this limited factual fallback after the search
+for a complete US-government public-domain source did not establish one.
+The policy is limited to the exact selected identities and input checksum;
+it must not approve additional observations or a complete catalog. Original
+authors and data provenance remain credited in the dataset README and NOTICES.
+The application and pipeline retain their own GPL licenses; this record does
+not relicense the underlying complete BSC compilation.
+
+Selected input SHA-256: f8321a8e955541fec821551334f5c34932c72c0643520a26ca93434deec9f92c
