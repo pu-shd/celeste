@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+<title id="title">Catalog generator companion icon, draft A</title>
+<defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b605e"/><stop offset="1" stop-color="#082b32"/></linearGradient></defs>
+<rect data-role="background" x="0" y="0" width="1024" height="1024" fill="url(#background)"/>
+<rect x="178" y="220" width="668" height="624" rx="80" fill="#123f46" stroke="#a1d6ce" stroke-width="24"/><g stroke="#609f9e" stroke-width="12"><path d="M178 396H846M178 568H846M178 712H846M392 396V844M620 396V844"/></g><g fill="#c8e5de"><circle cx="286" cy="486" r="30"/><circle cx="502" cy="486" r="22"/><circle cx="732" cy="640" r="30"/><circle cx="286" cy="782" r="22"/><circle cx="502" cy="640" r="30"/></g><path d="M686 106 716 220 830 250 716 280 686 394 656 280 542 250 656 220Z" fill="#ffe0a0"/><path d="M260 304H494" stroke="#c8e5de" stroke-width="28" stroke-linecap="round"/>
+</svg>
