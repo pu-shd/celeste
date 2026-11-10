@@ -1854,3 +1854,17 @@ repeats all117955 original observations, visible About credit, and optional-only
 rendering. Scientific-feature footprint72; rebrand17 and43 overlays unchanged.
 Packaging imported reports also require the automated optional check;627 local
 checks pass, zero skips. Normal1.0.0-rc.3 VM/native/artifact acceptance follows.
+
+
+PackagingPR140 passed both exact-head checks and merged as
+27fe159b6fa7b6215de98867a3f614a92ba58fef. Normalrc3 fetch then failed before
+compilation because the sanitized Git environment omitted SSH_AUTH_SOCK and
+could not authenticate to the private fork. A recorded failing regression now
+allows only the source-agent socket, with fixed agent-only SSH on macOS (SSH
+configuration, private identity files, Keychain and forwarding disabled).
+Linux CI without an agent retains its existing configured read-only source key;
+this does not change #56 credential governance. No other operator environment
+values or arbitrary SSH-command override are forwarded.630 local checks pass,
+zero skips, and a real private-source ref query returns exactly e8ccb4d75306.
+Normalrc3 fetch/build/native will resume after the focused packaging fix passes
+CI; no candidate was produced or overwritten by the failed fetch.
