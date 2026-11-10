@@ -121,3 +121,7 @@ config/scancode-base-known-exceptions.json
 /tools/data/jpleph/default-de441-*.bsp
 
 /tools/data/jpleph/catoastro-planfit.bin
+
+# Generated only inside isolated builds from pinned scientific inputs.
+/tools/cat/gaia-default/
+/tools/cat/bright-stars/

@@ -31,6 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
+  cu_starconfig, cu_freestars,
   u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,
@@ -1460,6 +1461,7 @@ begin
         SysToUTF8(Configfile));
       ReadDefault;
     end;
+    ConfigureFreeStarCatalog(catalog.cfgcat, Appdir);
     if VerboseMsg then
       WriteTrace('Create forms');
     planet := Tplanet.Create(self);
@@ -7056,7 +7058,7 @@ begin
     catalog.cfgcat.starcatfield[i, 2] := 0;
   end;
   catalog.cfgcat.starcatpath[DefStar - BaseStar] :=
-    catalog.cfgcat.starcatpath[DefStar - BaseStar] + PathDelim + 'xhip';
+    catalog.cfgcat.starcatpath[DefStar - BaseStar] + PathDelim + FreeDefaultStarDirectory;
   catalog.cfgcat.starcatdef[DefStar - BaseStar] := True;
   catalog.cfgcat.starcatfield[DefStar - BaseStar, 2] := 10;
   catalog.cfgcat.starcatdef[vostar - BaseStar] := False;
@@ -7492,7 +7494,7 @@ begin
           end;
           if pos('bsc5', catalog.cfgcat.starcatpath[DefStar - BaseStar]) > 0 then
           begin    // Upgrade to new default catalog
-            catalog.cfgcat.starcatpath[DefStar - BaseStar] := slash('cat') + 'xhip';
+            catalog.cfgcat.starcatpath[DefStar - BaseStar] := slash('cat') + FreeDefaultStarDirectory;
           end;
 
           for i := 1 to maxnebcatalog do

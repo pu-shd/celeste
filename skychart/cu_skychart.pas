@@ -30,6 +30,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
+  cu_freestars,
   u_translation, gcatunit, UScaleDPI,
   BGRABitmap, BGRABitmapTypes, contnrs, FPCanvas,
   cu_plot, cu_catalog, cu_fits, u_constant, cu_planet, cu_database,
@@ -7083,7 +7084,7 @@ end;
 function Tskychart.DrawConstL: boolean;
 var
   xx1, yy1, xx2, yy2, ra1, de1, ra2, de2: double;
-  cyear, dyear, r1, r2, d: double;
+  cyear, r1, r2, d: double;
   i, color: integer;
   pmok: boolean;
   x1, y1, x2, y2: single;
@@ -7095,11 +7096,10 @@ begin
   if VerboseMsg then
     WriteTrace('SkyChart ' + cfgsc.chartname + ': draw constellation figures');
   color := Fplot.cfgplot.Color[16];
-  dyear := 0;
+  cyear := 0;
   if cfgsc.PMon then
   begin
     cyear := cfgsc.CurYear + DayofYear(cfgsc.CurYear, cfgsc.CurMonth, cfgsc.CurDay) / 365.25;
-    dyear := cyear - Fcatalog.cfgshr.ConstLepoch;
   end;
   for i := 0 to Fcatalog.cfgshr.ConstLnum - 1 do
   begin
@@ -7112,10 +7112,12 @@ begin
       pmok := Fcatalog.cfgshr.ConstL[i].pm;
       if pmok and cfgsc.PMon then
       begin
-        propermotion(ra1, de1, dyear, Fcatalog.cfgshr.ConstL[i].pmra1,
+        propermotion(ra1, de1, ConstellationYearOffset(cyear, Fcatalog.cfgshr.ConstL[i].epoch1,
+          Fcatalog.cfgshr.ConstLepoch), Fcatalog.cfgshr.ConstL[i].pmra1,
           Fcatalog.cfgshr.ConstL[i].pmde1, Fcatalog.cfgshr.ConstL[i].pxrv1,
           Fcatalog.cfgshr.ConstL[i].px1, Fcatalog.cfgshr.ConstL[i].rv1,distfact);
-        propermotion(ra2, de2, dyear, Fcatalog.cfgshr.ConstL[i].pmra2,
+        propermotion(ra2, de2, ConstellationYearOffset(cyear, Fcatalog.cfgshr.ConstL[i].epoch2,
+          Fcatalog.cfgshr.ConstLepoch), Fcatalog.cfgshr.ConstL[i].pmra2,
           Fcatalog.cfgshr.ConstL[i].pmde2, Fcatalog.cfgshr.ConstL[i].pxrv2,
           Fcatalog.cfgshr.ConstL[i].px2, Fcatalog.cfgshr.ConstL[i].rv2,distfact);
       end;

@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "files": {
+    ".gitignore": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0cbc561d53bff8d1f20b7a13129732849fb0a8ca"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "1704c90858d64080d546a12437e2a521abbdd889"
+      },
+      "issue": 117,
+      "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "skychart/Makefile.in": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c6ebe8c9bccbb45b67f2f027aabe1ad622477665"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "3b22403860526f7cd8429258f97f2f613c7e25bf"
+      },
+      "issue": 117,
+      "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "skychart/cu_catalog.pas": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7eaccb9213d8d21a68478e49fdd189f0f6658703"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "3f9d4944039f1a73cf129192c7c00245811aed67"
+      },
+      "issue": 117,
+      "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "skychart/cu_skychart.pas": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d4451dc8a10227e78e0c5cc0f1b39cf7d59e4dba"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "96e9249049747430ff49731f85f09f742c485da7"
+      },
+      "issue": 117,
+      "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "skychart/pu_main.pas": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "a5c8a41f3d9ad0989d7fd3a286c1fed8f8cf651d"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "14649bfa170997f5cb49a375cef0518a7d585895"
+      },
+      "issue": 117,
+      "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "skychart/u_constant.pas": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ec58200daeea77b3713b5fdd41a7bef15366c634"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "058c9e9061e4f6b6d22c40dd17db07403d9feb6d"
+      },
+      "issue": 117,
+      "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat.lst": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "54e1ff6933168ef8f239fb62eacd3a8afd40c3f5"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "e69688446b21e502f122f7349e8cc4ff4a3a43d3"
+      },
+      "issue": 117,
+      "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/tycho2/src/index.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ab3f218ead479de0e949c16c1cf6e4ee3bcb9864"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/tycho2/src/magnitude.txt": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "540c77a612d0acf1b77d37adc097799f9626652f"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/src/catgen_gaiahip.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e931a86dc39d20ef1145da61cd374d65f4bf14c4"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/src/cdc_xhip.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "fd0a2cf090399b3278fe48eb55f29a993fa19357"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/src/manual_adjustment.txt": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "73621a438e675a94025c679ab0b93eb9483d1e34"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star.hdr": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4ded78830391a25509998d300196123db9b286e7"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star.ixr": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "3d7a46d0d5f9dccfd0b6b29197884980364c8bcb"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star01.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "99c793559d8cb623c45a8d81abf1bdf7cddeeeab"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star02.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "64cbc1801f8c67ac4879e8d6569d4565f498d0e1"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star03.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "53b5787d22f390d768fb8d87c211e76397697bc6"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star04.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c615cac2d3e17a8b0bc7c9212c3e20bf1c35de72"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star05.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7864ae234056968c30b1bc57b929efd82d0404e6"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star06.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ef584f53ab3221d8d01673eaf9f09d5e92b5735d"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star07.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "69e654acf7a498a867e1088eb98583a7d45a7694"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star08.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "abd02a5bb628406d214aa6e69aabe0c0856590d7"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star09.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "38aef479e97b04128c6d9074c072b3c8a3aab2f9"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star10.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ba24e61b549d557b5c35e26b1066a0798aa9fee8"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star11.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4b1440d3808200dfbd82c3629e3326d1d43de88b"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star12.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0524fdd2dbe78b25faa794ab5c78ec5af9e826c2"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star13.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "68121f49c9b71dc54a84be72d92619fb4ff58a2b"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star14.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c2829171714f3918971d94c143c0ce90ffaf9061"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star15.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "8ce3a15a22c9fba620d647a956c3844d1665c095"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star16.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "62767aa9837772752d87eb8a3a66ef8e07093d7c"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star17.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6195b481cc1d615bea55140a1557506af92b6488"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star18.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "75f66e87f2c31a597f4f004e8d6656c8b38c44db"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star19.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "48b94079002d93966281071c7b1e2a6346f9e0b7"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star20.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "a7c917f886f733452eca174dc391bd0a83cc71d8"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star21.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "63cba3a9c8c43b5a912122a9e13706fd552cd472"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star22.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c7274b18ce867b88728b3fd802a83cf0bd1d7999"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star23.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "62ddffab6cf4cb07e634f8c48bcdaf61928a06eb"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star24.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f2a95e27f6c26d5dac42a7d7f26a606d00613448"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star25.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "2ae6d66f34a884847e9ffa2daeaa82c76620e993"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star26.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6fa61c58acfa530de3a032a0b562260e439d8a20"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star27.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "13b9261fdcc419412033ccb98fc475ee12d2695b"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star28.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "638ad15007e0f03155e1c84f546de0036dfd26de"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star29.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "a8d8b8da2a2f4d93d9c5f2dffd1b2daf83b329db"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star30.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5c69f2e03cf3c9ae629eeef88a693923ad83b1ed"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star31.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4b73147506e1fa6ee323682edda1f2679ba4362c"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star32.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "8bb535d62b81c9dd89f48a873ab8e0b6d3756cd1"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star33.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f014459764083aad442558c85627c4cd2d5f08c4"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star34.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b5d4d2638fccb0230a03eb6d33d93a33f3d875a1"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star35.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "54cdbf2cbdd8d51d326e269fcbba2ae44910c8a1"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star36.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c42557198f5d1a1e3fb53790ed6efb56ccef290e"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star37.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4b01a353b084c2349e37d1a28888c93622bf5c02"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star38.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "223bad8e11b409a3d31bf41dbd6c5acb86fe64e1"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star39.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "9bc3fcc1938311f3f3356e817b5efcb4311bbe46"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star40.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "1860ce5cc124799b74bc72f90f7440931ecc5fc3"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star41.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "3942d0bb1c46ab9a1d3816de149dfac7b1d7b089"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star42.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "395aa5df02940d9aeb97b365b465c3a286ffecfb"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star43.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "30db6334e32bdd3c78e6aa344ac2539921c2a93e"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star44.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "44cb5d5f1a01ddbd271b15a61c16ab4f9626ab98"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star45.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "9671a441441eeaa8c49720b0d74aa5abe3c3aa2b"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star46.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5f5f1592f9d458ba9289c241bfcbccc39db4981e"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star47.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "20a7fabfbe9f0a0fea9a6e2c242fa70c74ccf2da"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star48.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f1f790587d66085aec84599a534ef6f1581d0b5b"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star49.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "a23e69999f64a001d6eabca9fc856faeb508f6fd"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/cat/xhip/star50.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f62aa356eafdc217b7c060fd3c2227aa92dd09e0"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/data.lst": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7aeb7cfe16d73f6199c0b09e425607f96bda3e43"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "b86dbb4919d1f692e85a30deebf1d776621bf8b0"
+      },
+      "issue": 117,
+      "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/data/constellation/DefaultConstLCoord.cln": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "fa63e94e5aca41f5efb2f7fea5d80d01127e015f"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/data/constellation/src/figures/bsc_catalog.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6a5fe242dd2d7f3014871ec81ba40032d888772a"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/data/constellation/src/figures/cdc_xhip_hr.dat": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4802870c62b973fe60ddc254eaed70310bff59ec"
+      },
+      "after": null,
+      "issue": 117,
+      "reason": "Retire the exact recorded non-default/research star-data payload.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    },
+    "tools/dir.lst": {
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e3bae961ecc6927ab0448e3a3a46d60f7035de1b"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "1480efd48543fc5be7a5692c4e5fcd06734add80"
+      },
+      "issue": 117,
+      "reason": "Wire the pinned free-star generation, lookup, epochs and installation without changing product identity.",
+      "evidence": "docs/provenance/default-star-inputs.md"
+    }
+  }
+}

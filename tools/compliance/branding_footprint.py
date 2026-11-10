@@ -35,9 +35,17 @@ def identity(path: Path) -> dict[str, str] | None:
     return {"mode": "100755" if path.stat().st_mode & 0o100 else "100644", "git_blob_sha1": digest}
 
 
-def compare(root: Path, baseline: dict[str, Any], allowed: dict[str, str]) -> dict[str, Any]:
+def compare(
+    root: Path,
+    baseline: dict[str, Any],
+    allowed: dict[str, str],
+    *,
+    feature_changes: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     errors: list[str] = []
     changed: list[str] = []
+    features: list[str] = []
+    feature_changes = feature_changes or {}
     upstream: list[str] = []
     retired: list[str] = []
     files = baseline.get("files")
@@ -51,8 +59,25 @@ def compare(root: Path, baseline: dict[str, Any], allowed: dict[str, str]) -> di
         elif current != record["upstream"]:
             upstream.append(name)
         if current != record["prebrand"]:
-            changed.append(name)
-            if name not in allowed:
+            feature = feature_changes.get(name)
+            if name in allowed or feature is None:
+                changed.append(name)
+            if feature is not None:
+                features.append(name)
+                if (
+                    not isinstance(feature, dict)
+                    or set(feature) != {"before", "after", "issue", "reason", "evidence"}
+                    or feature.get("before") != record["prebrand"]
+                    or feature.get("after") != current
+                    or record["prebrand"] is None
+                    or type(feature.get("issue")) is not int
+                    or feature.get("issue") != 117
+                    or not isinstance(feature.get("reason"), str)
+                    or len(feature.get("reason", "").strip()) < 10
+                    or feature.get("evidence") != "docs/provenance/default-star-inputs.md"
+                ):
+                    errors.append("invalid or changed upstream feature edit: " + name)
+            if name not in allowed and feature is None:
                 errors.append("unallowlisted upstream branding edit: " + name)
             if name.endswith(".po"):
                 errors.append("upstream translation must use an overlay: " + name)
@@ -62,6 +87,10 @@ def compare(root: Path, baseline: dict[str, Any], allowed: dict[str, str]) -> di
             errors.append("invalid upstream branding allowlist entry: " + name)
         if name not in changed:
             errors.append("stale upstream branding allowlist entry: " + name)
+    for name in sorted(feature_changes):
+        safe_path(root, name)
+        if name not in features:
+            errors.append("stale or unknown upstream feature entry: " + name)
     for name, digest in sorted(frozen.items()):
         path = safe_path(root, name)
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
@@ -72,6 +101,8 @@ def compare(root: Path, baseline: dict[str, Any], allowed: dict[str, str]) -> di
         "upstream_commit": baseline.get("upstream_commit"),
         "prebrand_fork_commit": baseline.get("prebrand_fork_commit"),
         "rebrand_modified": changed,
+        "feature_modified": features,
+        "feature_allowlist": feature_changes,
         "upstream_modified": upstream,
         "retired": retired,
         "allowlist": allowed,
@@ -86,7 +117,20 @@ def check(root: Path) -> dict[str, Any]:
     allowed = json.loads((root / "config/branding-upstream-allowlist.json").read_text())
     if allowed.get("schema_version") != 1 or not isinstance(allowed.get("files"), dict):
         raise ValueError("missing or unparsed branding allowlist")
-    return compare(root, json.loads(raw), allowed["files"])
+    feature_path = root / "config/nonbranding-upstream-allowlist.json"
+    features = {}
+    if feature_path.exists():
+        feature_doc = json.loads(feature_path.read_text())
+        if (
+            set(feature_doc) != {"schema_version", "files"}
+            or type(feature_doc.get("schema_version")) is not int
+            or feature_doc["schema_version"] != 1
+            or not isinstance(feature_doc.get("files"), dict)
+            or not feature_doc["files"]
+        ):
+            raise ValueError("missing or unparsed upstream feature allowlist")
+        features = feature_doc["files"]
+    return compare(root, json.loads(raw), allowed["files"], feature_changes=features)
 
 
 def main() -> int:

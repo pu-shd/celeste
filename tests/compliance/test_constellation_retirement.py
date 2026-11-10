@@ -32,16 +32,24 @@ def test_undocumented_named_figures_and_their_raw_inputs_are_removed() -> None:
         path = row["path"].removeprefix("tools/")
         assert path not in install and path not in pending
         assert path not in {r["path"] for r in manifest["files"]}
+    from tools.compliance.star_retirement import COORDINATE_PATH, check
+
+    retirement = check(ROOT)
+    assert retirement["result"] == "pass", retirement["errors"]
     for row in vector["retained"]:
-        assert hashlib.sha256((ROOT / row["path"]).read_bytes()).hexdigest() == row["sha256"]
-        assert row["path"].removeprefix("tools/") in install
+        if row["path"] == COORDINATE_PATH:
+            assert not (ROOT / row["path"]).exists()
+            assert row["path"].removeprefix("tools/") not in install
+        else:
+            assert hashlib.sha256((ROOT / row["path"]).read_bytes()).hexdigest() == row["sha256"]
+            assert row["path"].removeprefix("tools/") in install
 
 
 def test_ui_file_picker_lists_only_the_kept_bundled_cln_files() -> None:
     form = (ROOT / "skychart/fu_config_display.lfm").read_text()
     assert "ConstlFile: TFileNameEdit" in form and "Constellation Figure|*.cln" in form
     files = {p.name for p in (ROOT / "tools/data/constellation").glob("*.cln")}
-    assert files == {"IAU_ConstL.cln", "DefaultConstL.cln", "DefaultConstLCoord.cln"}
+    assert files == {"IAU_ConstL.cln", "DefaultConstL.cln"}
     source = (ROOT / "skychart/pu_main.pas").read_text()
     assert "StringReplace(buf,'Tirion-Constellations.cln'" not in source
     assert (

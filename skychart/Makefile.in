@@ -181,3 +181,8 @@ all: branding-check
 branding-check: cdc$(EXEEXT)
 	cd .. && NAVCELESTE_FPC="$(FPC)" ./scripts/branding-vectors.sh
 	cd .. && NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ./scripts/branding-overlay-vectors.sh
+
+.PHONY: free-star-check
+all: free-star-check
+free-star-check: cdc$(EXEEXT) catgen$(EXEEXT)
+	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/free-stars.sh

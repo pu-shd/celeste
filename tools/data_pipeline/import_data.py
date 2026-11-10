@@ -11,7 +11,13 @@ import tarfile
 from pathlib import Path
 from typing import Any
 
-from tools.compliance.data_provenance import inventory, safe_data_path, safe_file, source_identity
+from tools.compliance.data_provenance import (
+    inventory,
+    safe_data_path,
+    safe_file,
+    source_identity,
+    validated_star_recipe,
+)
 
 
 def install(
@@ -31,10 +37,11 @@ def install(
         if not target.resolve().is_relative_to(destination.resolve()) or target.is_symlink():
             raise ValueError("escaping installation directory")
         directories.append(target)
+    star_records = validated_star_recipe(root, rows)
     # Validate every input before changing the destination.
     for row in rows:
         source = safe_file(root, row["source_path"])
-        if source_identity(root, row) != (row["sha256"], row["size"]):
+        if source_identity(root, row, star_records=star_records) != (row["sha256"], row["size"]):
             raise ValueError("dataset checksum differs: " + row["path"])
         if not safe_data_path(row["path"]):
             raise ValueError("unsafe installation output")
