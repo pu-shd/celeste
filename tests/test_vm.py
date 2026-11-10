@@ -145,6 +145,7 @@ class World:
             "libjpeg.9.dylib",
             "libpng16.16.dylib",
             "xplanet",
+            "profile-driver",
         }:
             if cmd[:2] == ["/usr/bin/lipo", "-archs"]:
                 return 0, "arm64\n", ""
@@ -160,6 +161,43 @@ class World:
             from tests.native_fixtures import render_output
 
             return render_output(cmd)
+        if cmd[:2] == ["/usr/bin/python3", "-c"] and "profile-snapshot-v1" in cmd[2]:
+            return (
+                0,
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "result": "pass",
+                        "entries": [
+                            {
+                                "path": ".",
+                                "kind": "directory",
+                                "mode": 0o700,
+                                "size": 0,
+                                "sha256": None,
+                            },
+                            {
+                                "path": "database/cdc.db",
+                                "kind": "file",
+                                "mode": 0o600,
+                                "size": 5,
+                                "sha256": "a" * 64,
+                            },
+                        ],
+                    }
+                ),
+                "",
+            )
+        if cmd[:2] == ["/usr/bin/python3", "-c"] and "profile-decision-v1" in cmd[2]:
+            return 0, json.dumps({"schema_version": 1, "result": "pass", "decision": cmd[4]}), ""
+        if Path(cmd[0]).name == "profile-driver":
+            return (
+                0,
+                "PROFILE_IMPORT result="
+                + {"accept": "imported", "decline": "declined"}[cmd[-1]]
+                + "\n",
+                "",
+            )
         if cmd[0] == "/bin/cat" and cmd[-1].endswith("/skychart/revision.inc"):
             return 0, "const RevisionStr = '';\n", ""
         if cmd[0] == "/bin/cat" and cmd[-1].endswith("/cdc_trace.txt"):
@@ -316,6 +354,7 @@ def _candidate_tar(
     maps: bool = True,
     native_evidence: bool = True,
     https_evidence: bool = True,
+    profile_driver: bool = True,
 ) -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tf:
@@ -340,6 +379,10 @@ def _candidate_tar(
             from tests.https_fixtures import add_to_tar
 
             add_to_tar(tf)
+        if profile_driver:
+            from tests.profile_fixtures import add_driver
+
+            add_driver(tf)
     return buf.getvalue()
 
 
@@ -897,6 +940,9 @@ def test_build_stage_with_vm_backend_records_boundary(
         from tests.https_fixtures import add_to_tar
 
         add_to_tar(tf)
+        from tests.profile_fixtures import add_driver
+
+        add_driver(tf)
     world, build_input, _ = _build_world(tmp_path, candidate_tar=buf.getvalue())
     host, *_ = _host(world, tmp_path)
     monkeypatch.setattr(vm, "make_host", lambda *a, **k: host)
@@ -923,6 +969,10 @@ def test_build_stage_with_vm_backend_records_boundary(
 
     write_source(ctx.work() / "prepared/sources/skychart")
     data = stages.build_stage(ctx)
+    with ctx.store().open() as stored:
+        from cartes.profile_native import validate_driver
+
+        validate_driver(stored.output("built", "profile_import_driver"))
     assert data["sbom"]["result"] == "pass"
     assert data["sbom"]["files"] > 20
     assert data["legal_assets"]["result"] == "pass"
@@ -1237,11 +1287,18 @@ def test_test_stage_runs_vm_candidate_test(
     https_directory = tmp_path / "https-evidence"
     write_export(https_directory)
     write(ctx.work() / "prepared/sources/skychart/tests/https/expected.json", pins())
+    from tests.profile_fixtures import write_driver
+
+    import_driver = write_driver(tmp_path / "profile-driver")
     with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
         st.complete("prepared", {"build_input": prepared}, {"provisional": True})
         st.complete(
             "built",
-            {"manifest": manifest, "native_https_report": https_directory / "cases.json"},
+            {
+                "manifest": manifest,
+                "native_https_report": https_directory / "cases.json",
+                "profile_import_driver": import_driver,
+            },
             {"candidate_dir": str(cand)},
         )
     monkeypatch.setattr(stages, "upstream_profile_baseline", lambda _: baseline)
@@ -1440,3 +1497,9 @@ def test_branded_candidate_launch_paths_and_crash_detection(tmp_path: Path, cras
         "30",
     ]
     assert any(command[-3:] == ["/usr/bin/pkill", "-x", "observatory"] for command in world.remote)
+
+
+def test_vm_build_rejects_missing_required_profile_driver(tmp_path: Path, repo_root: Path) -> None:
+    world, _, _ = _build_world(tmp_path, candidate_tar=_candidate_tar(profile_driver=False))
+    with pytest.raises(IntegrityError, match="profile import driver"):
+        _build(world, tmp_path, repo_root)
