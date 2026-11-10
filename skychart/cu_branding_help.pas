@@ -16,7 +16,7 @@ function TProductHelpDatabase.ShowURL(const URL, Title: String;
 var Viewer: THelpViewer;
     Node: THelpNode;
 begin
-  if GetEffectiveBaseURL <> ProductHelpURL then
+  if BaseURL <> ProductHelpURL then
     Exit(inherited ShowURL(URL, Title, ErrMsg));
   Result := FindViewer('text/html', ErrMsg, Viewer);
   if Result <> shrSuccess then Exit;
