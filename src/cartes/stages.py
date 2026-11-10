@@ -629,11 +629,22 @@ def _vm_candidate_report(
         host, clean, ctx.version, cand, baseline, identity=identity, import_driver=import_driver
     )
     doc["checks"].append({**profile.as_dict(), "kind": "automated"})
+    from cartes import star_catalog_render
+
+    render = star_catalog_render.candidate_check(
+        host, golden, ctx.version, cand, identity, ctx.work() / "reports/free-star-render"
+    )
+    doc["checks"].append({**render.as_dict(), "kind": "automated"})
     validate("native-test", doc, ctx.repo_root, label="VM candidate report")
     out = ctx.work() / "reports" / "native-candidate.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_json(out, doc)
-    required = {"launch.skychart", "no_crash_report", "launch.with_existing_upstream_profile"}
+    required = {
+        "launch.skychart",
+        "no_crash_report",
+        "launch.with_existing_upstream_profile",
+        "render.free_default_stars",
+    }
     automated = {c["name"]: c for c in doc["checks"] if c["kind"] == "automated"}
     missing = required - automated.keys()
     failed = [c for c in automated.values() if c["result"] != "pass"]

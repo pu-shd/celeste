@@ -29,6 +29,12 @@ FPC = "/usr/local/bin/fpc"
 def modeled_native_https_guest(monkeypatch: pytest.MonkeyPatch) -> None:
     # This world models transport; exported HTTPS evidence still uses the real validator.
     monkeypatch.setattr("cartes.https_native.collect", lambda *args, **kwargs: Path("modeled"))
+    from cartes.boundary import Check
+
+    monkeypatch.setattr(
+        "cartes.star_catalog_render.candidate_check",
+        lambda *args, **kwargs: Check("render.free_default_stars", "pass", "modeled guest render"),
+    )
 
 
 # --------------------------------------------------------------------------- fakes
@@ -1325,6 +1331,8 @@ def test_test_stage_runs_vm_candidate_test(
     assert len(https_checks) == 1 and https_checks[0]["result"] == "pass"
     star_checks = [c for c in partial["checks"] if c["name"] == "catalog.free_default"]
     assert len(star_checks) == 1 and star_checks[0]["result"] == "pass"
+    renders = [c for c in partial["checks"] if c["name"] == "render.free_default_stars"]
+    assert len(renders) == 1 and renders[0]["result"] == "pass"
     with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:
         assert not st.completed("tested")
     data = stages.test_stage(ctx, None, ask=lambda q: "" if "notes" in q else "y")
