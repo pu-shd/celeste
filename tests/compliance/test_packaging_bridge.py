@@ -15,3 +15,13 @@ def test_default_branch_scheduled_detector_uses_private_packaging_branch() -> No
     assert "CARTES_GITHUB_REPO: ${{ github.repository }}" in workflow
     assert "secrets." not in workflow and "pu-shd/cartes" not in workflow
     assert "python -m cartes upstream-check --write --open-issue" in workflow
+
+
+def test_default_branch_manual_release_validation_uses_reviewed_packaging() -> None:
+    root = Path(__file__).resolve().parents[2]
+    workflow = (root / ".github/workflows/release-validation.yml").read_text()
+    assert "workflow_dispatch:" in workflow and "ref: packaging" in workflow
+    assert "persist-credentials: false" in workflow
+    assert "contents: read" in workflow and "secrets." not in workflow
+    assert "pull_request:" not in workflow and "push:" not in workflow
+    assert "python -m cartes check-published" in workflow
