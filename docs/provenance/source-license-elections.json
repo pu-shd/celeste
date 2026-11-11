@@ -42,12 +42,475 @@
       "scan_expression": "GPL-2.0-or-later AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference",
       "effective_expression": "GPL-2.0-or-later",
       "reason": "Maintainer program grant covers this project-owned English resource unit; embedded license display strings are not additional licensing terms for its implementation."
+    },
+    {
+      "path": "skychart/component/libsql/demo/project1.lpr",
+      "original_sha256": "485fe8b70a1569c867496d0096128da4ca0166fec0e4db739d21c34e27a746d8",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/demo/unit1.pas",
+      "original_sha256": "2a3260fda20e4df90b37bc23a04620db950cf13ba35f6051821dd09cb97ba384",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/libsql.pas",
+      "original_sha256": "dd5d63347a5ffd8c11370ee5d1fef423ed7c4ccb8781445ca722da26b910bce1",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/libsqlite.pas",
+      "original_sha256": "0c1517d53629ddb796030712b2f7d63804058c7ea6ceb68ef14c0ffc26b39245",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/libsqlite3.pas",
+      "original_sha256": "58b7c027e167e5b02c066f5205a4453d5fc52a9cd02a02040473db155b1592cd",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/libsqlversion.inc",
+      "original_sha256": "794a870430741b0605333e37c2bb47a774c59a7b81cc4ebc520d7685053bbc98",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/lsdatasetbase.pas",
+      "original_sha256": "2731cadb3653688e314893000f06737276c7fa3e3856f21d1afe6b713fd7fa00",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/lsdatasetquery.pas",
+      "original_sha256": "c4922d89e20f8496676da8d3601ce110dd0febbf5c58cb895f3b194aa2fd9f28",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/pasjansql.pas",
+      "original_sha256": "859f2f91cf7844aa61ed1cc6b6b39bf968e82ace4360cbe9abea046673671f9b",
+      "scan_expression": "Artistic-2.0",
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/passql.pas",
+      "original_sha256": "9202593ef297fb7bb2374c7ec89d8e3545fa2907c4352b44303178c66056b042",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/passqlite.pas",
+      "original_sha256": "5e271f58bc57bfa6de4c958d5e095de8a53e13dda23fab32c7a758b3aca66ba7",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/pasthreadedsqlite.pas",
+      "original_sha256": "d3cdc873207da6d88439f1a149befa908235db787d02d68ad98876f52a12075c",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/readme.txt",
+      "original_sha256": "78ade62c473aa72c0bd9fcd3b104a8e7a436ed2648c831054f2a7dec235a8670",
+      "scan_expression": "GPL-1.0-or-later",
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/sqlsupport.pas",
+      "original_sha256": "2af1cbf25ba5f05c674eed6821c3868cc124d058312168ec84fb3ac6c2545e00",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/staticsqlite3.pas",
+      "original_sha256": "d4c311cc91ddaa0fd246054e0fc914387fb8de56b6da2c592af194087e757848",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/utf8util.pas",
+      "original_sha256": "415954dacd4b82d5d37d328ed2390a3e466d17b9d4b6223829c23b5effb8f499",
+      "scan_expression": "Artistic-2.0 AND (GPL-1.0-or-later AND (LGPL-2.0-or-later AND BSD-3-Clause)) AND GPL-1.0-or-later",
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/libsql/vclsql.pas",
+      "original_sha256": "d7fc22e6c0f18ef5003529c15821d8a2c9cb9798b818c78c283ab31f90778895",
+      "scan_expression": null,
+      "effective_expression": "GPL-3.0-or-later",
+      "reason": "Existing owner-authorized MAL section 9a GPL fork election; original package README expressly supplies the package grant.",
+      "supporting_evidence": [
+        "skychart/component/libsql/readme.txt",
+        "skychart/component/libsql/ModifiedArtisticLicense.txt",
+        "docs/provenance/libsql.md",
+        "NOTICES.txt"
+      ]
+    },
+    {
+      "path": "skychart/component/multiframe/ChildFrame.pas",
+      "original_sha256": "0e85784d9fa4447652c449d150871de8a7a9296dcb52eb7d03f6368de82b4635",
+      "scan_expression": "LGPL-2.0-or-later AND LicenseRef-scancode-linking-exception-lgpl-2.0plus AND LicenseRef-scancode-other-copyleft",
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original component readme and implementation notices expressly grant LGPL2-or-later and the complete independent-module linking exception.",
+      "supporting_evidence": [
+        "skychart/component/multiframe/readme.txt",
+        "skychart/component/multiframe/ChildFrame.pas",
+        "skychart/component/multiframe/MultiFrame.pas"
+      ]
+    },
+    {
+      "path": "skychart/component/multiframe/MultiFrame.pas",
+      "original_sha256": "c0a140c8ccea71b53e3358a754a5df34e2264571cfcfffb0fbc5ab8e2adca13e",
+      "scan_expression": "LGPL-2.0-or-later AND LicenseRef-scancode-linking-exception-lgpl-2.0plus AND (GPL-2.0-or-later OR MIT) AND LicenseRef-scancode-other-copyleft",
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception AND MIT",
+      "reason": "Original component readme and implementation notices expressly grant LGPL2-or-later and the complete independent-module linking exception.",
+      "supporting_evidence": [
+        "skychart/component/multiframe/readme.txt",
+        "skychart/component/multiframe/ChildFrame.pas",
+        "skychart/component/multiframe/MultiFrame.pas"
+      ]
+    },
+    {
+      "path": "skychart/component/multiframe/childbutton.inc",
+      "original_sha256": "fa3e279c50b9ad40f1ed1fe8a08c038967b8d927a0bf750ee6a8a3de3dd3ac52",
+      "scan_expression": null,
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original component readme and implementation notices expressly grant LGPL2-or-later and the complete independent-module linking exception.",
+      "supporting_evidence": [
+        "skychart/component/multiframe/readme.txt",
+        "skychart/component/multiframe/ChildFrame.pas",
+        "skychart/component/multiframe/MultiFrame.pas"
+      ]
+    },
+    {
+      "path": "skychart/component/multiframe/multiframepackage.pas",
+      "original_sha256": "9bb50849833c5d7f63b0d53b1db435bc016c10d1d7e412b2e0cbc1de08c900e4",
+      "scan_expression": null,
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original component readme and implementation notices expressly grant LGPL2-or-later and the complete independent-module linking exception.",
+      "supporting_evidence": [
+        "skychart/component/multiframe/readme.txt",
+        "skychart/component/multiframe/ChildFrame.pas",
+        "skychart/component/multiframe/MultiFrame.pas"
+      ]
+    },
+    {
+      "path": "skychart/component/multiframe/readme.txt",
+      "original_sha256": "16c7d5e4c1eaa818270077b06bd020da12f7f69cf65e5f3432e76e931ce134e5",
+      "scan_expression": "(LGPL-2.1-only WITH LicenseRef-scancode-linking-exception-lgpl-2.0plus AND LGPL-3.0-or-later WITH LicenseRef-scancode-zeromq-exception-lgpl-3.0 AND LGPL-2.0-or-later) AND LicenseRef-scancode-other-copyleft AND LGPL-2.0-or-later",
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original component readme and implementation notices expressly grant LGPL2-or-later and the complete independent-module linking exception.",
+      "supporting_evidence": [
+        "skychart/component/multiframe/readme.txt",
+        "skychart/component/multiframe/ChildFrame.pas",
+        "skychart/component/multiframe/MultiFrame.pas"
+      ]
+    },
+    {
+      "path": "skychart/component/synapse/jedi.inc",
+      "original_sha256": "118c01548a2e24594ced0475680953254a26c74820596d1cacbe2dbac0fd5a36",
+      "scan_expression": "(MPL-1.1 OR GPL-1.0-or-later) AND LGPL-2.0-or-later AND LGPL-2.1-or-later",
+      "effective_expression": "LGPL-2.1-or-later",
+      "reason": "Original JEDI header expressly offers LGPL as an alternative to MPL, without restricting the LGPL version; choose the LGPL alternative.",
+      "supporting_evidence": [
+        "skychart/component/synapse/jedi.inc"
+      ]
+    },
+    {
+      "path": "skychart/component/synapse/kylix.inc",
+      "original_sha256": "cce4e60b3225124055478ae7b20a981f08253e09ac452de2d7476d34989711e5",
+      "scan_expression": null,
+      "effective_expression": "BSD-3-Clause",
+      "reason": "Original Synapse package README supplies the express BSD3 grant for these package source files.",
+      "supporting_evidence": [
+        "skychart/component/synapse/README.md"
+      ]
+    },
+    {
+      "path": "skychart/component/synapse/laz_synapse.pas",
+      "original_sha256": "0012cd4659bc5e58a3ac401eccbc61d5635f38b71a350a1e0bb3aa67f2d330f8",
+      "scan_expression": null,
+      "effective_expression": "BSD-3-Clause",
+      "reason": "Original Synapse package README supplies the express BSD3 grant for these package source files.",
+      "supporting_evidence": [
+        "skychart/component/synapse/README.md"
+      ]
+    },
+    {
+      "path": "skychart/component/uniqueinstance/registeruniqueinstance.pas",
+      "original_sha256": "5c9eb69598a8d95d863fff1dd71ef9356ca7accc4e8ef219f99df21ed8ac6c53",
+      "scan_expression": null,
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original package declares modified LGPL and both implementation units retain the full version2-or-later grant and linking exception.",
+      "supporting_evidence": [
+        "skychart/component/uniqueinstance/uniqueinstance_package.lpk",
+        "skychart/component/uniqueinstance/uniqueinstance.pas",
+        "skychart/component/uniqueinstance/uniqueinstanceraw.pas"
+      ]
+    },
+    {
+      "path": "skychart/component/uniqueinstance/uniqueinstance.pas",
+      "original_sha256": "8e2cec2a921e6d2b7c55bb1ecd4c99f49fe65cf1bfd519412023a75ba050ad67",
+      "scan_expression": "LGPL-2.0-or-later AND LGPL-2.1-only WITH LicenseRef-scancode-linking-exception-lgpl-2.0plus AND GPL-2.0-or-later",
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original package declares modified LGPL and both implementation units retain the full version2-or-later grant and linking exception.",
+      "supporting_evidence": [
+        "skychart/component/uniqueinstance/uniqueinstance_package.lpk",
+        "skychart/component/uniqueinstance/uniqueinstance.pas",
+        "skychart/component/uniqueinstance/uniqueinstanceraw.pas"
+      ]
+    },
+    {
+      "path": "skychart/component/uniqueinstance/uniqueinstance_package.pas",
+      "original_sha256": "f0573ab8d0ee961e3512e60d583acdd0d5daceba24ce1527ecb6ed285b4a97f3",
+      "scan_expression": null,
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original package declares modified LGPL and both implementation units retain the full version2-or-later grant and linking exception.",
+      "supporting_evidence": [
+        "skychart/component/uniqueinstance/uniqueinstance_package.lpk",
+        "skychart/component/uniqueinstance/uniqueinstance.pas",
+        "skychart/component/uniqueinstance/uniqueinstanceraw.pas"
+      ]
+    },
+    {
+      "path": "skychart/component/uniqueinstance/uniqueinstancebase.pas",
+      "original_sha256": "e6ae646adf2fbc8a1ac8844723c93df5ce71a56805d709a62087e8123a2e5ef2",
+      "scan_expression": null,
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original package declares modified LGPL and both implementation units retain the full version2-or-later grant and linking exception.",
+      "supporting_evidence": [
+        "skychart/component/uniqueinstance/uniqueinstance_package.lpk",
+        "skychart/component/uniqueinstance/uniqueinstance.pas",
+        "skychart/component/uniqueinstance/uniqueinstanceraw.pas"
+      ]
+    },
+    {
+      "path": "skychart/component/uniqueinstance/uniqueinstanceraw.pas",
+      "original_sha256": "828e4b638e189bec24946f6263f6b5d124268e2eda32f71b14ca71856a459309",
+      "scan_expression": "LGPL-2.0-or-later AND LGPL-2.1-only WITH LicenseRef-scancode-linking-exception-lgpl-2.0plus AND GPL-2.0-or-later",
+      "effective_expression": "LicenseRef-LGPL-2.0-or-later-with-linking-exception",
+      "reason": "Original package declares modified LGPL and both implementation units retain the full version2-or-later grant and linking exception.",
+      "supporting_evidence": [
+        "skychart/component/uniqueinstance/uniqueinstance_package.lpk",
+        "skychart/component/uniqueinstance/uniqueinstance.pas",
+        "skychart/component/uniqueinstance/uniqueinstanceraw.pas"
+      ]
+    },
+    {
+      "path": "skychart/library/wcs/fortwcs.c",
+      "original_sha256": "76d82032ba7e685a70061ab95579aee10550f3db06d583c93e774aa2d9935bb5",
+      "scan_expression": "LGPL-2.0-or-later AND LicenseRef-scancode-other-permissive",
+      "effective_expression": "LGPL-2.0-or-later",
+      "reason": "Exact original file has an express LGPL2-or-later grant; retained permissive/helper/history notices do not add an incompatible restriction.",
+      "supporting_evidence": [
+        "skychart/library/wcs/fortwcs.c"
+      ]
+    },
+    {
+      "path": "skychart/library/wcs/imhfile.c",
+      "original_sha256": "2193ddec23832d132d4914476a1989ce207343e22623364ad5e84c2393958c2a",
+      "scan_expression": "LGPL-2.0-or-later AND LicenseRef-scancode-other-permissive",
+      "effective_expression": "LGPL-2.0-or-later",
+      "reason": "Exact original file has an express LGPL2-or-later grant; retained permissive/helper/history notices do not add an incompatible restriction.",
+      "supporting_evidence": [
+        "skychart/library/wcs/imhfile.c"
+      ]
+    },
+    {
+      "path": "skychart/library/wcs/webread.c",
+      "original_sha256": "56cffd969c55b3dbd366e254bbe3c35864dc24cfdccb9d88d04b2e05db391eef",
+      "scan_expression": "LGPL-2.0-or-later AND LicenseRef-scancode-public-domain",
+      "effective_expression": "LGPL-2.0-or-later",
+      "reason": "Exact original file has an express LGPL2-or-later grant; retained permissive/helper/history notices do not add an incompatible restriction.",
+      "supporting_evidence": [
+        "skychart/library/wcs/webread.c"
+      ]
+    },
+    {
+      "path": "skychart/library/wcs/worldpos.c",
+      "original_sha256": "63ba1d6688eaceb1dc667322a143c071e8278ddbf61944caccd0e2eda2dfb367",
+      "scan_expression": "LGPL-2.0-or-later AND GPL-1.0-or-later",
+      "effective_expression": "LGPL-2.0-or-later",
+      "reason": "Exact original file has an express LGPL2-or-later grant; retained permissive/helper/history notices do not add an incompatible restriction.",
+      "supporting_evidence": [
+        "skychart/library/wcs/worldpos.c"
+      ]
+    },
+    {
+      "path": "skychart/pu_about.lfm",
+      "original_sha256": "93c192e7d39132a95dfd80961a2e28ccff7a252e76e8961b93493a34ceabcd2f",
+      "scan_expression": "GPL-2.0-only",
+      "effective_expression": "GPL-2.0-or-later",
+      "reason": "Paired original GPL2-or-later application unit includes this form resource; embedded license-display text is not an additional operative grant.",
+      "supporting_evidence": [
+        "skychart/pu_about.pas"
+      ]
+    },
+    {
+      "path": "skychart/pu_splash.lfm",
+      "original_sha256": "5ce2a16c713756b51ee185f36db893ff6e91f52246670d7d24a37ca4aa5b42d0",
+      "scan_expression": "GPL-1.0-or-later",
+      "effective_expression": "GPL-2.0-or-later",
+      "reason": "Paired original GPL2-or-later application unit includes this form resource; embedded license-display text is not an additional operative grant.",
+      "supporting_evidence": [
+        "skychart/pu_splash.pas"
+      ]
+    },
+    {
+      "path": "varobs/splashunit.lfm",
+      "original_sha256": "f7ca47952f42198d22f0e3dfb75981a89c61bcb2441e675a723ba7234aacced7",
+      "scan_expression": "GPL-1.0-or-later",
+      "effective_expression": "GPL-2.0-or-later",
+      "reason": "Paired original GPL2-or-later application unit includes this form resource; embedded license-display text is not an additional operative grant.",
+      "supporting_evidence": [
+        "varobs/splashunit.pas"
+      ]
     }
   ],
   "evidence": {
     "LICENSES/CECILL-2.1.txt": "4ea234937bc7b0aa5247e436690d1eb9324875bc7590ecde50befd38e35190a5",
     "LICENSES/GPL-2.0-or-later.txt": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
     "LICENSES/LicenseRef-LGPL-2.0-or-later-with-linking-exception.txt": "35dc89e6de6bb6d5840f8b008afa5eebac97ae48b6e0372994b19ec45c80e2f5",
-    "docs/provenance/software-license-page.json": "2e53b42a81a2eff56918ad910baa0333d2d4fc179ffeb00026d5fb9c6a4a79ed"
+    "docs/provenance/software-license-page.json": "2e53b42a81a2eff56918ad910baa0333d2d4fc179ffeb00026d5fb9c6a4a79ed",
+    "skychart/component/libsql/readme.txt": "78ade62c473aa72c0bd9fcd3b104a8e7a436ed2648c831054f2a7dec235a8670",
+    "skychart/component/libsql/ModifiedArtisticLicense.txt": "d9007a720dbf0cebe09586b2828a0891a35c1a18bf7b4b855438db7c6c215720",
+    "docs/provenance/libsql.md": "b2ce41fc2f3ce429cba3e83e1c06a7ecfa72ce9ccdb12a9432133627ab47bc9a",
+    "NOTICES.txt": "ca9369149d18d6beebad267502187475ecd5657a96322edf4f2328867c5cee5d",
+    "skychart/component/multiframe/readme.txt": "16c7d5e4c1eaa818270077b06bd020da12f7f69cf65e5f3432e76e931ce134e5",
+    "skychart/component/multiframe/ChildFrame.pas": "0e85784d9fa4447652c449d150871de8a7a9296dcb52eb7d03f6368de82b4635",
+    "skychart/component/multiframe/MultiFrame.pas": "c0a140c8ccea71b53e3358a754a5df34e2264571cfcfffb0fbc5ab8e2adca13e",
+    "skychart/component/synapse/jedi.inc": "118c01548a2e24594ced0475680953254a26c74820596d1cacbe2dbac0fd5a36",
+    "skychart/component/synapse/README.md": "90a0e257428c1c754b591c71698b5f38d9a042bfb104c4e9d7084df662810aff",
+    "skychart/component/uniqueinstance/uniqueinstance_package.lpk": "aefaad3398cc4de944ed6fc83c40bdccea3415ae1994916dc27330ec97fc53bb",
+    "skychart/component/uniqueinstance/uniqueinstance.pas": "8e2cec2a921e6d2b7c55bb1ecd4c99f49fe65cf1bfd519412023a75ba050ad67",
+    "skychart/component/uniqueinstance/uniqueinstanceraw.pas": "828e4b638e189bec24946f6263f6b5d124268e2eda32f71b14ca71856a459309",
+    "skychart/library/wcs/fortwcs.c": "76d82032ba7e685a70061ab95579aee10550f3db06d583c93e774aa2d9935bb5",
+    "skychart/library/wcs/imhfile.c": "2193ddec23832d132d4914476a1989ce207343e22623364ad5e84c2393958c2a",
+    "skychart/library/wcs/webread.c": "56cffd969c55b3dbd366e254bbe3c35864dc24cfdccb9d88d04b2e05db391eef",
+    "skychart/library/wcs/worldpos.c": "63ba1d6688eaceb1dc667322a143c071e8278ddbf61944caccd0e2eda2dfb367",
+    "skychart/pu_about.pas": "aee00b876eb71f73ac77a76573c81e9fe25a9bb61f268a353e947d37a19e9c08",
+    "skychart/pu_splash.pas": "941509018796468fbd9a6a7291566be6a4ea6ad9df74e70b0a1052caf6369666",
+    "varobs/splashunit.pas": "115aa0df978619ced4dcdd82e425e73a7ccc60d429b67c1f720c06e7461f8ad9",
+    "docs/provenance/component-finding-review.md": "5cb59d2faa77faba359657b6f1e120d3d659b4a239a955ce76f252b6e984971a",
+    "LICENSES/LGPL-2.1-or-later.txt": "5749785c8bdefafcb5d798270ed0a967036fe2ca63dcedade1627565dfef81d2",
+    "LICENSES/BSD-3-Clause.txt": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d"
   }
 }
