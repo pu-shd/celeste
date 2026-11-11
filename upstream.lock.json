@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "ssh://git@github.com/pu-shd/navceleste.git",
       "ref": "refs/heads/main",
-      "commit": "d12ea84855fb50cc1f5f8a1c23c30b0f79a92c75",
+      "commit": "2a1aad90232cd728a302bb41c21e0940abe42eab",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
