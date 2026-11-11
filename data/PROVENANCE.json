@@ -13077,10 +13077,12 @@
       "source_path": "tools/data/language/skychart.en.po",
       "sha256": "6f6a8d512189dedb79197a11d29974c611d8f15ff05ae7e8d39e1a66b48cf779",
       "size": 112675,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.en.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/english-resource-grants.md",
+      "evidence_sha256": "8a03109c2bb4c23442da2a6157402cebf520d57e77ecb6b8c81d48213dd3f2d8"
     },
     {
       "path": "data/language/skychart.es.po",

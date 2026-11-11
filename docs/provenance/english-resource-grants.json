@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "tools/data/language/skychart.en.po",
+      "sha256": "6f6a8d512189dedb79197a11d29974c611d8f15ff05ae7e8d39e1a66b48cf779",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "path": "tools/data/language/skychart.po",
+      "sha256": "689dc87a6c69efeb5644bed3f308b7b8099a6c615aed8da3d2efb9aa6fcd5ea6",
+      "license": "GPL-2.0-or-later"
+    }
+  ],
+  "resource_unit": "skychart/u_translation.pas",
+  "resource_unit_sha256": "14158b79c8cad266be5698158f9e3c220cbdf9a796e119ddcf95f4e533f41fe4",
+  "evidence": "docs/provenance/english-resource-grants.md",
+  "evidence_sha256": "8a03109c2bb4c23442da2a6157402cebf520d57e77ecb6b8c81d48213dd3f2d8"
+}
