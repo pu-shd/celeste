@@ -331,7 +331,7 @@ Icon, release-note and DMG README outputs remain drafts for owner review.
 | Task | Description | Accept |
 | --- | --- | --- |
 | T12.1 | Product naming: `NavCeleste.app` (and the varobs companion), bundle IDs under the owner's prefix, executable names, DMG and asset names, Info.plist (`CFBundleName`, copyright “NavCeleste contributors; based on SkyChart © Patrick Chevalley and contributors”) | No product naming of SkyChart/Cartes du Ciel outside attribution |
-| T12.2 | New icons that fill the squircle for macOS 26 (Tahoe) and later; catgen and varobs icons | Icons reviewed by the owner |
+| T12.2 | New icons that fill the squircle for macOS 26 (Tahoe) and later; catgen and varobs icons | Icons reviewed by the owner; [approved, integration blocked by VM networking](t12.2-icons-handoff.md) |
 | T12.3 | UI strings and translations: use references to the canonical branding unit and a product-name translation overlay; preserve upstream `.po` bytes and author credits. About lists upstream authors, NavCeleste contributors and required credits | Translation files updated; About shows attribution |
 | T12.4 | Private data directory `~/Library/Application Support/NavCeleste`, with a one-time offer to import settings and user catalogs from `…/skychart` | Import tested on a VM with an existing SkyChart profile |
 | T12.5 | Network identity: user agent, help and update URLs point to NavCeleste; no requests attributed to SkyChart's servers except documented data sources | Grep plus a test of the user-agent string |

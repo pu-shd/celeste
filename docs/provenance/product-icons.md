@@ -94,6 +94,9 @@ The isolated Cocoa build also requires four icon-restoration checks with the
 real embedded MAINICON, plus a deliberate missing-restoration run that must
 fail for that exact reason. Restored native TIFF bytes must match the original
 bundle default. The three launchers have mandatory startup-order assertions.
-The rc.6 acceptance record links the actual fork/packaging CI, full VM build,
-all mandatory automated native checks, and final built-icon evidence. Signing,
-notarization, final verification and publication remain separate owner work.
+The [T12.2 handoff](../plans/t12.2-icons-handoff.md) links passing fork/packaging
+CI, native exports, real prior bundle-layout installation and Cocoa runtime
+vectors. Full rc.6 candidate acceptance is blocked: guest outbound HTTPS times
+out even in a fresh VM, and the full build fails closed at its HTTPS gate.
+The complete candidate, SBOM/maps and automated native acceptance remain pending.
+Signing, notarization, final verification and publication remain separate owner work.
