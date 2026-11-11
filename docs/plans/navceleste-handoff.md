@@ -3,9 +3,9 @@
 Subsequent maintenance run: [W15 upstream-tracking handoff](w15-handoff.md).
 The candidate evidence below remains the original pre-W15 manual-test handoff.
 
-Latest icon integration: [T12.2 / #40 handoff](t12.2-icons-handoff.md). The owner
-approved the artwork; rc.6 integration is blocked by VM outbound networking.
-The historical rc.5 candidate below remains preserved.
+Latest accepted candidate: [NavCeleste 1.0.0-rc.6 / #40 handoff](t12.2-icons-handoff.md).
+The approved production icons, normal full VM build, all seven automated native
+checks and final artifact proof pass. The historical rc.5 candidate below remains preserved.
 
 Provisional **1.0.0-rc.5** is ready for owner manual testing. The repository's
 normal fetch, complete throwaway macOS VM build and automated native test pass.

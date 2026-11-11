@@ -89,7 +89,7 @@ The sections below retain the first run's historical evidence; its handoff is
 | [#37](https://github.com/pu-shd/cartes/issues/37) | T11.1 | Done | Fork PR #23/mainc8cc0d1e; packaging PR #89. Reprovisioned golden, c55 VM/native/HTTPS+4477 upstream tests and24-map gate pass. Original tarball proven in source archive. Root370 local tests, fork CI42571465270 green. Notices remain T13. |
 | [#38](https://github.com/pu-shd/cartes/issues/38) | T11.2 | Done | Fork PR25; packaging PR93. c61 VM/native PASS,27maps/11required PASS,3render probes PASS,5original source archives verified.399packaging/235fork checks. Source-main76f8d24c tree-identical to tested64b6ab12. |
 | [#39](https://github.com/pu-shd/cartes/issues/39) | T12.1 | Done | Canonical cu_branding.pas and bounded17-file upstream footprint; accepted rc.1 and rc.3 VM/native builds. Final rc.5 evidence below. |
-| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Owner approved; integration blocked by VM network | Source PR54/55 merged; packaging PR147 has 705 passing tests and green CI. Exact approved native exports, real bundle-layout installation and four Cocoa restoration checks pass. Full rc.6 build fails closed at live HTTPS: guest outbound TCP times out even in a fresh VM. [Resume handoff](t12.2-icons-handoff.md). |
+| [#40](https://github.com/pu-shd/cartes/issues/40) | T12.2 | Done; owner approved | Source PR54/55 and packaging PR147; approved icons installed in accepted rc.6. Full VM build, all seven automated native checks, 47 ARM64 maps, 1325 SPDX files and all icon/source/provenance checks pass. [Accepted handoff](t12.2-icons-handoff.md). |
 | [#41](https://github.com/pu-shd/cartes/issues/41) | T12.3 | Done; owner visual review pending | 43 separate PO overlays; original PO bytes and credits unchanged. About/splash actual-widget tests pass; final fixture lifecycle correction is Source PR52. |
 | [#42](https://github.com/pu-shd/cartes/issues/42) | T12.4 | Done | Explicit profile-import consent and NavCeleste private directory; mandatory clean-VM real upstream database/import check passes in rc.3. |
 | [#43](https://github.com/pu-shd/cartes/issues/43) | T12.5 | Done | All active HTTP identity consumers read the canonical unit, including the scientific downloader corrected by Source PR51; original scientific producer/oracle bytes retained. |
@@ -1961,15 +1961,23 @@ signing, notarization, verification, publishing, release or third-party contact
 occurred. All authorized work is done or recorded as blocked/owner-only.
 
 
-## T12.2 approved icons — integration blocked
+## T12.2 approved production icons — accepted
 
-The owner approved the three exact SVG designs and #45 release-note/README
-drafts. #45 is closed. Source PR54/55 pass all four CI jobs and are merged;
-packaging PR147 has 705 passing local tests and green implementation CI. Native
-exports, real bundle-layout installation and all four Cocoa restoration checks
-pass. The normal rc.6 full VM build fails closed at the live HTTPS gate: guest
-TCP connections time out before certificate validation, including in a fresh
-shared-NAT VM, while the host receives HTTP 200. #40 stays open; PR147 remains
-unmerged. No completed rc.6 candidate/native acceptance is claimed. The exact
-evidence and owner network/resume steps are in the [T12.2 handoff](t12.2-icons-handoff.md).
-The historical accepted rc.5 candidate remains preserved.
+The owner's three exact approved SVGs now ship as the main, VarObs and CatGen
+icons in provisional NavCeleste 1.0.0-rc.6. Source PR54/55 are merged; source
+PR/main CI passes all four jobs. Packaging PR147 includes 705 passing local
+tests, zero skips. The rebrand footprint stays 17; original notices and data
+remain unchanged. #45 is already closed on owner approval.
+
+After a fresh VM confirmed restored outbound HTTPS on 2026-11-11, the normal
+full rc.6 build passed, including 4477 OpenSSL tests, four mandatory Cocoa icon
+restoration checks, all three live verified HTTPS inputs and all five negative
+HTTPS regressions. All seven automated native checks pass. Independent proof
+validates 47 ARM64 maps, 1325 SPDX files, nine owned artwork/provenance files,
+1181 exact data-file hashes, nine upstream source components and the complete
+hash-identical packaging source snapshot. Preferred SVG bytes are unchanged.
+
+The prior network-failure evidence and original rc.5 candidate are preserved.
+The [accepted T12.2 handoff](t12.2-icons-handoff.md) records hashes, CI, current
+candidate paths and owner manual-test steps. Manual testing and the other
+rights/credential/release tasks remain separate; no release stages ran.
