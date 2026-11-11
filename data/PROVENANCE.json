@@ -13754,13 +13754,15 @@
       "source_path": "native-sources/xplanet/xplanet-r224/xplanet/rgb.txt",
       "sha256": "e0c3187642ab6f10b51292dae7a2f90af0b96a64cca36ec86351dcc1f78d982e",
       "size": 18211,
-      "license": "NOASSERTION",
+      "license": "LicenseRef-Xorg-RGB-1.1.0",
       "origin": "https://svn.code.sf.net/p/xplanet/code/!svn/bc/224/trunk/xplanet/rgb.txt",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending",
+      "review": "approved",
       "generation_recipe": "data/native/xplanet-svn-r224.json",
       "generation_recipe_sha256": "51c985894839000b348ea8357016762c62805fe82dd06a3e092d7fe2e788399f",
-      "generation_member": "xplanet/rgb.txt"
+      "generation_member": "xplanet/rgb.txt",
+      "evidence": "docs/provenance/xorg-rgb.md",
+      "evidence_sha256": "5b878350f4e4a670286da9078ebb087abffb06d4a8de761ff1ba58503087bff6"
     },
     {
       "path": "data/planet/rhea.jpg",
