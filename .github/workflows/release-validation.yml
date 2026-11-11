@@ -4,7 +4,7 @@ name: release-validation
 
 on:
   push:
-    branches: [main]
+    branches: [packaging]
     paths: ["releases/**", "config/release.schema.json"]
   pull_request:
     paths: ["releases/**", "config/release.schema.json"]

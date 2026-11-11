@@ -183,7 +183,7 @@ def test_unmerged_commit_rejected(tmp_path: Path) -> None:
         .on("git", "fetch")
         .on("git", "merge-base", rc=1)
     )
-    with pytest.raises(IntegrityError, match="not on origin/main"):
+    with pytest.raises(IntegrityError, match="not on origin/packaging"):
         gitcheck.clean_head(r, tmp_path)
 
 

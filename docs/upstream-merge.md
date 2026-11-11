@@ -1,7 +1,7 @@
 # Following SkyChart upstream
 
 NavCeleste follows whole release tags from `pchev/skychart`. Detection proposes
-human review through issues in `pu-shd/cartes`; it never creates a PR, merges
+human review through issues in `pu-shd/navceleste`; it never creates a PR, merges
 code, changes a lock, or starts a release. The owner sends any upstream messages.
 
 ## Detection and triage
@@ -125,7 +125,7 @@ networking to build guests.
    Run `./scripts/test.sh --local` before pushing and the container suites in
    CI. Missing, skipped, unparsed or failing results fail closed. Monitor every
    initiated workflow and fix failures. Merge only when all fork gates pass.
-6. Open a packaging pin PR into `pu-shd/cartes:navceleste`. Update the source
+6. Open a packaging pin PR into `pu-shd/navceleste:packaging`. Update the source
    commit to the actual fork merge, `upstream_version` and the complete
    `based_on` URL/ref/peeled commit in `upstream.lock.json`. Keep the product
    version in the T12.7 canonical identity unit; use the current NavCeleste

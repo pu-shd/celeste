@@ -293,3 +293,13 @@ checks the real database and an owned user catalog, and compares the original
 SkyChart profile's full file-kind/mode/hash snapshot before and after. The pinned
 `4.3-5054-c2` baseline remains unchanged. The guest-built import test driver is
 exported separately from the shipped candidate and is SHA-bound in build state.
+
+
+## Consolidated private repository
+
+Clone `pu-shd/navceleste` with `--branch packaging` for this tooling. The source
+branch remains `main` in the same private repository. CI input verification uses
+its own read-only, short-lived default workflow token, with an environment-only
+Git header restricted to that repository URL. Operator fetches retain existing
+agent-only SSH access; build VMs receive neither token nor agent.
+See [the migration record](provenance/repository-consolidation.md).
