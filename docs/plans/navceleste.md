@@ -1,5 +1,11 @@
 # Plan: NavCeleste, a license-clean macOS astronomy app derived from SkyChart
 
+Current repository layout (owner decision, 2026-11-11): private
+`pu-shd/navceleste` holds source on `main` and packaging on `packaging`.
+The [consolidation handoff](repository-consolidation-handoff.md) records preserved
+histories, accepted CI/VM/native evidence, credential retirement and remaining
+release blockers. Historical repository names and evidence below are retained.
+
 Status: proposed (2026-11-08). Owner: repository owner. Executors: one long-running agent
 or a pool of agents, coordinated as described in [Operating rules](#operating-rules-for-agents).
 

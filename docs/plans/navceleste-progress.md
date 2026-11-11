@@ -1981,3 +1981,22 @@ The prior network-failure evidence and original rc.5 candidate are preserved.
 The [accepted T12.2 handoff](t12.2-icons-handoff.md) records hashes, CI, current
 candidate paths and owner manual-test steps. Manual testing and the other
 rights/credential/release tasks remain separate; no release stages ran.
+
+
+## Private repository consolidation — 2026-11-11
+
+The owner requested consolidation before retiring the source deploy key. Both
+histories now live in private `pu-shd/navceleste`, source on `main`, packaging
+on `packaging`, with original layouts and commit IDs intact. All 78 recorded
+Cartes branch histories are retained; Cartes stays historical for evidence URLs.
+
+Source PR56 and packaging PR57 passed their exact-head and merged-branch gates.
+The normal isolated rc.6 VM build, all seven automated native checks and full
+artifact/source/SBOM proof pass; the migrated detector passes with no new tag.
+The old source deploy key and Cartes secret were then deleted. The
+[consolidation handoff](repository-consolidation-handoff.md) contains the final
+post-retirement CI and cutover receipts, plus current owner steps.
+
+#114 is closed on the owner accepting the automated equivalent; #40 and #45 are
+closed. #49 rights review, #47 release attachment and #50 owner release stages
+remain open. Earlier progress entries preserve their original state and evidence.
