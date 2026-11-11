@@ -14,6 +14,8 @@ def test_product_versions_have_one_canonical_definition_and_preserve_upstream_sc
         "ProductUpstreamVersion": "4.3-5056",
     }.items():
         assert f"{name} = '{value}';" in identity
+        native = (ROOT / "tests/notices/versioning.pas").read_text()
+        assert f"Require({name} = '{value}'," in native
     assert "cdcver = '4.3t';" in (ROOT / "skychart/cdc_version.inc").read_text()
     assert "{$i cdc_version.inc}" in (ROOT / "skychart/u_constant.pas").read_text()
     for path in (ROOT / "skychart").rglob("*.pas"):
