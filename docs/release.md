@@ -28,7 +28,7 @@ separate owner action.
 ## Steps
 
 Prerequisites: `toolchain.lock.json` is `verified`; the packaging commit is merged to
-`navceleste`, the checkout is clean, and the required checks (`CARTES_REQUIRED_CHECKS`) passed
+`packaging`, the checkout is clean, and the required checks (`CARTES_REQUIRED_CHECKS`) passed
 for that exact commit. `prepare` enforces all of this and records the commit.
 
 ```zsh
@@ -91,7 +91,7 @@ Copy `final.json` back:
 git switch -c release/$V && git add releases/$V && git commit -m "Release evidence $V"
 ```
 
-Publication creates a draft prerelease on `pu-shd/cartes` targeting the packaging commit,
+Publication creates a draft prerelease on `pu-shd/navceleste` targeting the packaging commit,
 uploads the DMG, source archive, license notices and checksums, downloads every asset and
 compares hashes, and only then publishes the release. Existing assets must be
 byte-identical; anything else stops publication. Merge the evidence PR;
@@ -124,3 +124,8 @@ verification, publication or release creation.
 Product release evidence additionally requires the canonical name/slug, product
 and upstream versions, three bundle IDs and the branding-unit SHA-256. All existing
 CI, native, signing, notarization and distribution evidence requirements remain.
+
+The active packaging branch is `pu-shd/navceleste:packaging`. Set
+`CARTES_GITHUB_REPO=pu-shd/navceleste` in the operator environment; the existing
+private `.env` is not modified by migration. Historical Cartes evidence remains
+at its original URLs. No release is authorized by this repository consolidation.

@@ -21,3 +21,9 @@ rename/rotation does not complete #56's eventual short-lived/public-source goal.
 All app product identity belongs in the source branding unit; packaging consumes
 the locked source identity. Translation overlays preserve upstream PO bytes and
 the source footprint gate requires an explicit reason for every upstream edit.
+
+The owner subsequently authorized consolidating both private Git histories in
+pu-shd/navceleste on 2026-11-11. Source remains on main and packaging is on its
+own packaging branch. The historical Cartes repository keeps its name and
+evidence. The long-lived source key is retired after same-repository token CI
+passes; see repository-consolidation.md for the cutover and authentication rules.

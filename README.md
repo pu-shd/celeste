@@ -1,5 +1,9 @@
 # Cartes
 
+
+Active development uses private `pu-shd/navceleste`: application branch `main`,
+packaging branch `packaging`. See [repository consolidation](docs/provenance/repository-consolidation.md).
+
 Packaging, signing, notarization, and release tooling for independent **Apple Silicon**
 macOS builds of NavCeleste, a modified version of [SkyChart / Cartes du Ciel](https://www.ap-i.net/skychart) by Patrick
 Chevalley. Application sources are pinned to the private `pu-shd/navceleste` fork; the upstream
