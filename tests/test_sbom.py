@@ -12,7 +12,7 @@ from cartes.fsutil import sha256_file
 
 @pytest.mark.parametrize("branded", [False, True])
 def test_spdx_records_lock_data_and_link_evidence_without_approving_unknowns(
-    tmp_path: Path, repo_root: Path, branded: bool
+    tmp_path: Path, repo_root: Path, branded: bool, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     candidate = tmp_path / "candidate"
     candidate.mkdir()
@@ -71,6 +71,25 @@ def test_spdx_records_lock_data_and_link_evidence_without_approving_unknowns(
     from tests.branding_fixtures import write_source
 
     identity = branding.load(write_source(tmp_path / "identity")) if branded else None
+    if branded:
+        from cartes import icons
+
+        (candidate / icons.MANIFEST).write_text("synthetic manifest; validator mocked at boundary")
+        art = candidate / "AppIcon.icns"
+        art.write_bytes(b"synthetic validated owned artwork")
+        monkeypatch.setattr(
+            icons,
+            "provenance",
+            lambda _: {
+                "AppIcon.icns": {
+                    "path": "AppIcon.icns",
+                    "sha256": sha256_file(art),
+                    "review": "approved",
+                    "license": "GPL-3.0-or-later",
+                    "copyright": "2026 NavCeleste contributors",
+                }
+            },
+        )
     document = sbom.generate(
         candidate,
         lock,
@@ -94,6 +113,9 @@ def test_spdx_records_lock_data_and_link_evidence_without_approving_unknowns(
     )
     files = {row["fileName"]: row for row in document["files"]}
     assert files["./data/pending.txt"]["licenseConcluded"] == "NOASSERTION"
+    if branded:
+        assert files["./AppIcon.icns"]["licenseConcluded"] == "GPL-3.0-or-later"
+        assert files["./AppIcon.icns"]["copyrightText"] == "2026 NavCeleste contributors"
     assert files["./data/approved.txt"]["licenseConcluded"] == "LicenseRef-Test-Grant"
     assert files["./data/pending.txt"]["checksums"][0]["checksumValue"] == sha256_file(data)
     assert any(row["name"] == "openssl" for row in document["packages"])

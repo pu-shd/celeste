@@ -21,7 +21,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from cartes import branding
+from cartes import branding, icons
 from cartes.boundary import Check
 from cartes.errors import IntegrityError
 from cartes.fsutil import load_json, sha256_file
@@ -113,6 +113,14 @@ def structural_checks(runner: Runner, root: Path, entries: list[Entry], arch: st
     required: tuple[str, ...] = REQUIRED_PATHS
     if (root / branding.IDENTITY_FILENAME).exists():
         identity = branding.validate_distribution(root)
+        if identity.version is not None or (root / icons.MANIFEST).exists():
+            try:
+                result = icons.validate_distribution(root)
+                checks.append(
+                    Check("product.icons", "pass", f"{len(result['icons'])} approved icons")
+                )
+            except IntegrityError as error:
+                checks.append(Check("product.icons", "fail", str(error)))
         main = identity.applications[0]
         required = (
             *(p for p in REQUIRED_PATHS if not p.startswith(("skychart.app/", "varobs.app/"))),

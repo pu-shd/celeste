@@ -366,6 +366,23 @@ def _finish_build(
     branding.validate_release_version(identity, ctx.version, upstream.upstream_version)
     cand = build.transfer_candidate(staged, work / "candidate" / identity.name)
     branding.apply_to_distribution(cand, identity)
+    icon_report = None
+    icon_summary = None
+    icon_environment = None
+    if identity.version is not None:
+        from cartes import icons
+
+        icon_output = _fresh_dir(work / "icon-export") / "approved"
+        icon_summary = icons.install(
+            ctx.runner,
+            st.output("prepared", "packaging_snapshot"),
+            cand,
+            identity,
+            icon_output,
+        )
+        icon_environment = icon_output / "environment.json"
+        icon_report = work / "reports/product-icons.json"
+        atomic_write_json(icon_report, icon_summary)
     legal_summary = legalassets.install(work / "prepared" / "sources", cand)
     legal_report = work / "reports" / "legal-assets.json"
     legal_report.parent.mkdir(parents=True, exist_ok=True)
@@ -415,6 +432,7 @@ def _finish_build(
             "version_plists": plists,
         },
         "candidate_dir": str(cand),
+        **({"product_icons": icon_summary} if icon_summary is not None else {}),
     }
     st.complete(
         "built",
@@ -424,6 +442,12 @@ def _finish_build(
             "legal_assets_report": legal_report,
             "sbom": sbom_path,
             "link_map_report": map_report,
+            **({"product_icons_report": icon_report} if icon_report is not None else {}),
+            **(
+                {"icon_export_environment": icon_environment}
+                if icon_environment is not None
+                else {}
+            ),
             **(extra_outputs or {}),
         },
         data,

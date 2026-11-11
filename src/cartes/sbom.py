@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 import jsonschema
 
-from cartes import branding, config
+from cartes import branding, config, icons
 from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
 from cartes.linkmap import REQUIRED
@@ -70,6 +70,11 @@ def generate(
     data = {row["path"]: row for row in provenance["files"]}
     if len(data) != len(provenance["files"]):
         raise IntegrityError("duplicate data provenance in SBOM")
+    owned = icons.provenance(candidate) if (candidate / icons.MANIFEST).exists() else {}
+    if owned:
+        if data.keys() & owned.keys():
+            raise IntegrityError("product artwork conflicts with upstream data provenance")
+        data.update(owned)
     for name, row in data.items():
         path = candidate / name
         if (
@@ -101,7 +106,7 @@ def generate(
                 ],
                 "licenseConcluded": choice,
                 "licenseInfoInFiles": ["NOASSERTION"],
-                "copyrightText": "NOASSERTION",
+                "copyrightText": owned[name]["copyright"] if name in owned else "NOASSERTION",
                 "comment": "Installed data review: " + record.get("review", "pending")
                 if record
                 else "Candidate file; no per-file licensing conclusion asserted.",
