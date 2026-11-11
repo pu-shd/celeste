@@ -483,6 +483,19 @@
       "supporting_evidence": [
         "varobs/splashunit.pas"
       ]
+    },
+    {
+      "path": "skychart/component/bgrabitmap/libwebp.pas",
+      "original_sha256": "4d687fa66df95b1bab55914fea2e4c2e41776fba403aa600c0ac37a2bdaac012",
+      "scan_expression": "BSD-3-Clause AND LicenseRef-scancode-google-patent-license-webm",
+      "effective_expression": "BSD-3-Clause AND LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0",
+      "reason": "Original header expressly selects the WebM BSD3 terms and Additional IP Rights Grant; retain the complete patent grant and existing BGRABitmap terms. FSF expressly confirms compatibility of that combination with GPL.",
+      "supporting_evidence": [
+        "docs/provenance/webm-grant.md",
+        "docs/provenance/webm-grant-evidence.json",
+        "LICENSES/LicenseRef-WebM-Additional-IP-Grant.txt",
+        "LICENSES/LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0.txt"
+      ]
     }
   ],
   "evidence": {
@@ -511,6 +524,10 @@
     "varobs/splashunit.pas": "115aa0df978619ced4dcdd82e425e73a7ccc60d429b67c1f720c06e7461f8ad9",
     "docs/provenance/component-finding-review.md": "5cb59d2faa77faba359657b6f1e120d3d659b4a239a955ce76f252b6e984971a",
     "LICENSES/LGPL-2.1-or-later.txt": "5749785c8bdefafcb5d798270ed0a967036fe2ca63dcedade1627565dfef81d2",
-    "LICENSES/BSD-3-Clause.txt": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d"
+    "LICENSES/BSD-3-Clause.txt": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d",
+    "docs/provenance/webm-grant.md": "2757c6cb099fc5c09d00f6fa4708667a90c72dde529a9948007df10a4d13fc66",
+    "docs/provenance/webm-grant-evidence.json": "73d4bef7782a121e683d0df27a8db54d1d26730d2d4f54e4537a84d642be4e61",
+    "LICENSES/LicenseRef-WebM-Additional-IP-Grant.txt": "7191bf424be5dafea9f55d439b62ec6ce4707658088ec6b44674549ff18d3ab4",
+    "LICENSES/LicenseRef-BGRABitmap-11.6.6-Modified-LGPL-3.0.txt": "9fde3a7db568fce6d2e33e09c505b25de9fcbbad1d7b355546ad84bba704a8c4"
   }
 }

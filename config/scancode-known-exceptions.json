@@ -6,12 +6,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "5378507471c3ac07482f8c1d6458fc3238df5d87282943c9e0db6f830f2334c3"
     },
-    "skychart/component/bgrabitmap/libwebp.pas": {
-      "expression": "BSD-3-Clause AND LicenseRef-scancode-google-patent-license-webm",
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "4d687fa66df95b1bab55914fea2e4c2e41776fba403aa600c0ac37a2bdaac012"
-    },
     "skychart/component/libsql/ModifiedArtisticLicense.txt": {
       "expression": "(Artistic-2.0 AND Artistic-1.0) AND (Artistic-2.0 AND Artistic-1.0-Perl AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference) AND (LicenseRef-scancode-proprietary-license AND GPL-1.0-or-later) AND LicenseRef-scancode-public-domain AND ((MPL-2.0 OR GPL-2.0-only) AND LGPL-2.0-or-later AND Artistic-2.0 AND GPL-1.0-or-later) AND (LicenseRef-scancode-unknown-license-reference AND LicenseRef-scancode-proprietary-license) AND LicenseRef-scancode-warranty-disclaimer",
       "issue": "https://github.com/pu-shd/cartes/issues/22",

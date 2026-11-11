@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "url": "https://www.webmproject.org/license/software/",
+      "retrieved": "2026-11-11",
+      "raw_sha256": "46784ae9ee30bd8b6e445b430b5f5da268f165a8253a85dc1ddd29d53ca4cdf3",
+      "license_text_sha256": "bba7106ac6c8e02d4155c21e142704ea13d780fc5ded4ee58a812e27ab67df5f"
+    },
+    {
+      "url": "https://www.webmproject.org/license/additional/",
+      "retrieved": "2026-11-11",
+      "raw_sha256": "97a13c114c4715cf7fce2d140a7085e04f58b37a253d4fc77e9b2fcfce899890",
+      "license_text_sha256": "032868b9a546c1230c48a0aea7218b6804aa1f8c7eb3adf83967ef9f4d7eb1fa"
+    },
+    {
+      "url": "https://www.gnu.org/licenses/license-list.html#WebM",
+      "retrieved": "2026-11-11",
+      "raw_sha256": "1dd52c486977d823618f0c05d612285c0cbd9c1d56ecdfd131f1f0ceb21f14b2"
+    }
+  ],
+  "retained_license_sha256": "7191bf424be5dafea9f55d439b62ec6ce4707658088ec6b44674549ff18d3ab4"
+}
