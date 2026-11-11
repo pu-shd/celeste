@@ -1,5 +1,10 @@
 # NavCeleste handoff — 2026-11-10
 
+Current repository and credential status:
+[repository consolidation handoff](repository-consolidation-handoff.md).
+Application source is on private `pu-shd/navceleste` `main`; packaging is on
+its `packaging` branch. The older candidate evidence below stays historical.
+
 Subsequent maintenance run: [W15 upstream-tracking handoff](w15-handoff.md).
 The candidate evidence below remains the original pre-W15 manual-test handoff.
 

@@ -52,3 +52,6 @@ a different branch. No release stages run during consolidation.
 The final acceptance evidence records exact commits, runs and credential
 retirement checks. Signing, notarization, final verification, publication,
 release creation and unresolved licensing decisions remain separate owner work.
+
+See the [completed consolidation handoff](../plans/repository-consolidation-handoff.md)
+for the accepted commits, execution receipts and remaining blockers.
