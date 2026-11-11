@@ -7,6 +7,7 @@ commit.
 
 from __future__ import annotations
 
+import base64
 import gzip
 import io
 import json
@@ -51,6 +52,32 @@ def _git(runner: Runner, args: list[str], cwd: Path | None = None) -> str:
         )
         if agent:
             environment["SSH_AUTH_SOCK"] = agent
+    token = os.environ.get("GITHUB_TOKEN") if os.environ.get("GITHUB_ACTIONS") == "true" else None
+    if token:
+        repository = os.environ.get("GITHUB_REPOSITORY", "")
+        if (
+            os.environ.get("GITHUB_SERVER_URL") != "https://github.com"
+            or not re.fullmatch(
+                r"[A-Za-z0-9_][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*", repository
+            )
+            or len(token) > 4096
+            or not re.fullmatch(r"[A-Za-z0-9_.-]+", token)
+        ):
+            raise IntegrityError("invalid same-repository workflow authentication context")
+        authorization = base64.b64encode(("x-access-token:" + token).encode()).decode()
+        environment.update(
+            GIT_CONFIG_COUNT="1",
+            GIT_CONFIG_KEY_0=f"http.https://github.com/{repository}.git.extraheader",
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic " + authorization,
+        )
+    elif agent:
+        # Canonical HTTPS sources remain accessible to operators through their
+        # existing SSH agent. No private key file or Keychain is consulted.
+        environment.update(
+            GIT_CONFIG_COUNT="1",
+            GIT_CONFIG_KEY_0="url.ssh://git@github.com/.insteadOf",
+            GIT_CONFIG_VALUE_0="https://github.com/",
+        )
     return runner.run(base + args, cwd=cwd, env=environment).stdout
 
 

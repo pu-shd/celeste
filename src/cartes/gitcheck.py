@@ -14,7 +14,7 @@ def _git(runner: Runner, repo_root: Path, *args: str) -> str:
     return runner.run(["git", *args], cwd=repo_root).stdout
 
 
-def clean_head(runner: Runner, repo_root: Path, main_ref: str = "origin/main") -> str:
+def clean_head(runner: Runner, repo_root: Path, main_ref: str = "origin/packaging") -> str:
     status = _git(runner, repo_root, "status", "--porcelain", "--untracked-files=all")
     if status.strip():
         raise IntegrityError(f"packaging checkout is not clean:\n{status}")
