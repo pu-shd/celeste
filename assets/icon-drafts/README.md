@@ -1,10 +1,15 @@
-# Icon drafts for owner review
+# Approved product icon sources
 
-These three original SVG drafts are review assets only. They are not installed
-into a candidate. No upstream artwork, external image, font or fetched asset is
-used. Each uses a full-bleed opaque1024px background with no transparent padding;
-the macOS26+ squircle mask can fill the entire icon canvas. The foreground has
-room for the system mask. A final Icon Composer/icns export follows owner review.
+The owner approved these exact three SVG designs on 2026-11-10; the approval and
+source hashes are recorded in [#40](https://github.com/pu-shd/cartes/issues/40#issuecomment-6783485731)
+and `config/product-icons.json`. The historical directory name and SVG bytes
+are retained so the approved hashes do not change.
+
+Normal product builds export and install one `.icns` into each main, VarObs and
+CatGen bundle. Generated files remain build output; the SVGs are preferred
+source. No upstream artwork, external image, font or fetched asset is used.
+Each fills an opaque 1024px square with no transparent padding or pre-rounded
+corners. See [the export and validation procedure](../../docs/provenance/product-icons.md).
 
 - `main.svg`: blue navigation compass and polar grid.
 - `varobs.svg`: violet variable-star light curve and bright pulse.
