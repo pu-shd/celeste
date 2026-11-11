@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from tools.compliance import bgrabitmap_grant, library_grants, source_grants
+from tools.compliance import bgrabitmap_grant, library_grants, license_documents, source_grants
 from tools.compliance.interpretations import AUTHORIZED, load_interpretations, notice_digest
 from tools.compliance.poly_license import resolve as resolve_poly_license
 
@@ -122,10 +122,12 @@ def check(
         source_records = source_grants.load(root)
         library_records = library_grants.load(root)
         bgra_records = bgrabitmap_grant.load(root)
+        document_records = license_documents.load(root)
     except (OSError, ValueError) as error:
         source_records = {}
         library_records = {}
         bgra_records = {}
+        document_records = {}
         errors.append(str(error))
     headers, rows = report.get("headers"), report.get("files")
     if (
@@ -214,6 +216,12 @@ def check(
         record = allowed.get(path)
         finding = {"path": path, "sha256": digest, "expression": expression}
         findings.append(finding)
+        # A pinned license text's copying permission concerns the document itself.
+        # It never grants permission to compile code under an unapproved license.
+        document_grant = license_documents.resolve(document_records, path, content, expression)
+        if document_grant and source.suffix.lower() not in _SOURCE:
+            interpreted.append(document_grant)
+            continue
         poly_grant = resolve_poly_license(path, content, expression)
         if poly_grant and compatible(poly_grant["effective_expression"], approved):
             interpreted.append(poly_grant)

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "path": "skychart/gpl.txt",
+      "sha256": "c9bf7643726da4f149e9669cf6f00257e4b3a173e4ab307461b8bd42717dd9a4",
+      "scan_expression": "GPL-2.0-only"
+    },
+    {
+      "path": "skychart/library/catalog/gpl.txt",
+      "sha256": "c9bf7643726da4f149e9669cf6f00257e4b3a173e4ab307461b8bd42717dd9a4",
+      "scan_expression": "GPL-2.0-only"
+    },
+    {
+      "path": "skychart/library/wcs/COPYING",
+      "sha256": "790ce17f731c7257ffbfdd6a6b406441d6b87df1d7ce48d72d1547d62b89f5c9",
+      "scan_expression": "LGPL-2.1-only"
+    }
+  ],
+  "evidence": {
+    "docs/provenance/license-documents.md": "6e19ffe805283c812c4572e98506d8b7adde38d4b24ad174ed6472d795494a47"
+  }
+}

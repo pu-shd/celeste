@@ -30,24 +30,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "6cf01e2b4ba51dbdf68ddf2712b39faaf4dd00e0bd88e1da41f313bbee207a40"
     },
-    "skychart/gpl.txt": {
-      "expression": "GPL-2.0-only",
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "c9bf7643726da4f149e9669cf6f00257e4b3a173e4ab307461b8bd42717dd9a4"
-    },
-    "skychart/library/catalog/gpl.txt": {
-      "expression": "GPL-2.0-only",
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "c9bf7643726da4f149e9669cf6f00257e4b3a173e4ab307461b8bd42717dd9a4"
-    },
-    "skychart/library/wcs/COPYING": {
-      "expression": "LGPL-2.1-only",
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "790ce17f731c7257ffbfdd6a6b406441d6b87df1d7ce48d72d1547d62b89f5c9"
-    },
     "skychart/library/wcs/ang2str.c": {
       "expression": null,
       "issue": "https://github.com/pu-shd/cartes/issues/27",
