@@ -40,6 +40,10 @@ uses
 
 begin
   Application.Initialize;
+  {$IFDEF DARWIN}
+  // Restore the approved application bundle icon after Lazarus loads MAINICON.
+  Application.Icon.Clear;
+  {$ENDIF}
   Application.Title := VarObsName;
   Application.CreateForm(TVarForm, VarForm);
   VarForm.Caption := VarObsName;

@@ -98,3 +98,16 @@ echo "OK: profile import driver compiled for isolated native acceptance checks"
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/versioning.pas
 "$binary_root/versioning"
 echo "OK: product version, bundle version and upstream source identity are distinct"
+
+if [ "$widget" = cocoa ]; then
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/bundle-icons.pas
+  if "$binary_root/bundle-icons" --without-restore >"$test_root/icon-without-restore.log" 2>&1; then
+    echo "FAILED: missing bundle icon restoration must fail" >&2
+    exit 1
+  fi
+  grep -Fx "FAILED: embedded icon was cleared" "$test_root/icon-without-restore.log"
+  "$binary_root/bundle-icons" >"$test_root/icon-restored.log" 2>&1
+  cat "$test_root/icon-restored.log"
+  grep -Fx "PASS: 4 Cocoa bundle icon restoration checks" "$test_root/icon-restored.log"
+  echo "OK: Cocoa restores the native bundle icon after the embedded MAINICON override"
+fi
