@@ -102,6 +102,10 @@ begin
   Application.Title := ProductName;
   DefaultDownloadUserAgent := ProductUserAgent(ProductVersion);
   Application.Initialize;
+  {$IFDEF DARWIN}
+  // Restore the approved application bundle icon after Lazarus loads MAINICON.
+  Application.Icon.Clear;
+  {$ENDIF}
   try
   step:='Create main form';
   SetStartupPhase(step);

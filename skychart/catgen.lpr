@@ -18,6 +18,10 @@ begin
   RequireDerivedFormResource:=True;
   Application.Scaled:=True;
   Application.Initialize;
+  {$IFDEF DARWIN}
+  // Restore the approved application bundle icon after Lazarus loads MAINICON.
+  Application.Icon.Clear;
+  {$ENDIF}
   Application.Title := CatGenName;
   Application.CreateForm(Tf_catgen, f_catgen);
 
