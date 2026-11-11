@@ -12693,30 +12693,36 @@
       "source_path": "tools/data/language/lclstrconsts.ca.po",
       "sha256": "e82ab14d6d85eda585565608cdf91004c601fd667adba4bc23ed41b4849d7935",
       "size": 38851,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.ca.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.ca.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.cs.po",
       "source_path": "tools/data/language/lclstrconsts.cs.po",
       "sha256": "82af025a5adb4b5d040141867ba938587e66d9c7ec4b842db0d8340c03132c12",
       "size": 38408,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.cs.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.cs.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.de.po",
       "source_path": "tools/data/language/lclstrconsts.de.po",
       "sha256": "d47982d07147d8a9c974f74c25e365b2ff96aad62aa85b9813e4c526b5fd0e16",
       "size": 40825,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.de.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.de.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.el.po",
@@ -12733,60 +12739,72 @@
       "source_path": "tools/data/language/lclstrconsts.en.po",
       "sha256": "1b3435dbcf0bc07827aa8e14f21e064b7a956489235eef3ac343c3dc9368b6de",
       "size": 31553,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.en.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.es.po",
       "source_path": "tools/data/language/lclstrconsts.es.po",
       "sha256": "b8637a18517af12656cd6bbb9bed954b316212168186ac04d2f98a717dc9c3b3",
       "size": 44963,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.es.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.es.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.fi.po",
       "source_path": "tools/data/language/lclstrconsts.fi.po",
       "sha256": "60aaba6edc27ba6064c9b4496e136a125621eff654655ed4e131c85994eafc47",
       "size": 33575,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.fi.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.fi.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.fr.po",
       "source_path": "tools/data/language/lclstrconsts.fr.po",
       "sha256": "7484dfdfc789f875a38e99be60486b0a5823c8965c24f86696d9daf746bdd320",
       "size": 39503,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.fr.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.fr.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.he.po",
       "source_path": "tools/data/language/lclstrconsts.he.po",
       "sha256": "8616f3d0b1f978f62cfe156c3240b84baf94b1f17f4c3ef2764207a45322cd3a",
       "size": 45784,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.he.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.he.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.id.po",
       "source_path": "tools/data/language/lclstrconsts.id.po",
       "sha256": "d6d4d1b3f834c958bb1ba62ce5c23b03924932b2dcb1f66ffbbcb4a5df21ecf2",
       "size": 38149,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.id.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.id.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.is.po",
@@ -12803,40 +12821,48 @@
       "source_path": "tools/data/language/lclstrconsts.it.po",
       "sha256": "a50651ea43cda99c950a1ec4c7798994aa06849de5d07f4720889aee68fe1a52",
       "size": 43629,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.it.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.it.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.lt.po",
       "source_path": "tools/data/language/lclstrconsts.lt.po",
       "sha256": "f02ad628aac4ce3a0422026686d3a3c6bfa908701de58d9e8d563a559dc9ef71",
       "size": 45040,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.lt.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.lt.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.nl.po",
       "source_path": "tools/data/language/lclstrconsts.nl.po",
       "sha256": "677616e1a101be0ebcd44a499f7ec05d53b8ce2abf71c766af7f64893f512099",
       "size": 43654,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.nl.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.nl.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.no.po",
       "source_path": "tools/data/language/lclstrconsts.no.po",
       "sha256": "475d19427be6b5edb5fb6f09c324884d4da462f27e4b114f77aaf5cc9faadb06",
       "size": 38306,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.no.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.no.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.pb.po",
@@ -12853,10 +12879,12 @@
       "source_path": "tools/data/language/lclstrconsts.pl.po",
       "sha256": "b9a495000a219ee7c1f033bfe6ce401f64089027aad9786f934db94812882326",
       "size": 36305,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.pl.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.pl.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.pliso.po",
@@ -12883,20 +12911,24 @@
       "source_path": "tools/data/language/lclstrconsts.po",
       "sha256": "1b3435dbcf0bc07827aa8e14f21e064b7a956489235eef3ac343c3dc9368b6de",
       "size": 31553,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.pt.po",
       "source_path": "tools/data/language/lclstrconsts.pt.po",
       "sha256": "ba4f479aba8e8ca12198661abb975e50887f78fdb30c2407e6750e28ce03b97f",
       "size": 44641,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.pt.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.pt_BR.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.pt_BR.po",
@@ -12913,50 +12945,60 @@
       "source_path": "tools/data/language/lclstrconsts.ru.po",
       "sha256": "ed8f2b297c37c9b40d7a570dabcb524ce8a5c07009a905b5fa17591e48a0a8ef",
       "size": 53906,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.ru.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.ru.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.sk.po",
       "source_path": "tools/data/language/lclstrconsts.sk.po",
       "sha256": "1aceff739381a9d9cbaa2c5f5b922c8cf4fcfb6c06232b046b837a99d25ed621",
       "size": 37370,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.sk.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.sk.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.tr.po",
       "source_path": "tools/data/language/lclstrconsts.tr.po",
       "sha256": "a1cf123af48a6d386dfa5b2944cd3fa9e7c6604bb874b9d873cbb8b43fcd9e77",
       "size": 38820,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.tr.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.tr.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.uk.po",
       "source_path": "tools/data/language/lclstrconsts.uk.po",
       "sha256": "caae40753213ece9226ace627d88e667dc0b59ace3780fd8e63c0def634e7606",
       "size": 51378,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.uk.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.uk.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.zh-cn.po",
       "source_path": "tools/data/language/lclstrconsts.zh-cn.po",
       "sha256": "605abb9d8c8a987bf4225939a6d71885c14578e00af92c1eccbdb9c285222206",
       "size": 37555,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.zh-cn.po",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.zh_CN.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/lcl-translations.md",
+      "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
       "path": "data/language/lclstrconsts.zh.po",
@@ -13419,13 +13461,15 @@
       "source_path": "native-sources/xplanet/xplanet-r224/COPYING",
       "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
       "size": 17992,
-      "license": "NOASSERTION",
+      "license": "LicenseRef-Verbatim-License-Text",
       "origin": "https://svn.code.sf.net/p/xplanet/code/!svn/bc/224/trunk/COPYING",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending",
+      "review": "approved",
       "generation_recipe": "data/native/xplanet-svn-r224.json",
       "generation_recipe_sha256": "51c985894839000b348ea8357016762c62805fe82dd06a3e092d7fe2e788399f",
-      "generation_member": "COPYING"
+      "generation_member": "COPYING",
+      "evidence": "docs/provenance/evidence/xplanet-COPYING.txt",
+      "evidence_sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670"
     },
     {
       "path": "data/planet/FreeMonoBold.ttf",
