@@ -259,6 +259,18 @@ def collect(runner: Runner, guest: Executor, paths: BuildPaths) -> None:
     runner.run(guest.command(["/bin/chmod", "0555", str(destination)]))
 
 
+def run_original_summary(runner: Runner, argv: list[str], local: Path) -> dict[str, Any]:
+    from uuid import uuid4
+
+    output = local / "original-vectors.txt"
+    if output.exists():
+        output.rename(local / f"original-vectors.{uuid4().hex}.previous.txt")
+    result = runner.run(argv, timeout=900, stdout_path=output)
+    if result.returncode:
+        raise IntegrityError("optional original-source native flow failed")
+    return parse_original_summary(output.read_text())
+
+
 def candidate_check(
     host: VMHost,
     golden: Golden,
@@ -312,7 +324,8 @@ def candidate_check(
                 raise IntegrityError("optional native driver changed during guest transfer")
             runner.run(guest.command(["/bin/chmod", "0555", str(remote_driver)]))
             private = remote_root / "accepted private catalog"
-            result = runner.run(
+            original = run_original_summary(
+                runner,
                 guest.command(
                     [
                         str(remote_driver),
@@ -325,12 +338,8 @@ def candidate_check(
                         ),
                     ]
                 ),
-                timeout=900,
-                stdout_path=local / "original-vectors.txt",
+                local,
             )
-            if result.returncode:
-                raise IntegrityError("optional original-source native flow failed")
-            original = parse_original_summary((local / "original-vectors.txt").read_text())
             render = render_optional_in_guest(
                 runner,
                 guest,

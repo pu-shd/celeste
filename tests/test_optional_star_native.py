@@ -162,3 +162,26 @@ def test_imported_report_requires_one_automated_optional_success() -> None:
     require_report_check(
         {"checks": [{"name": "catalog.optional_original", "kind": "automated", "result": "pass"}]}
     )
+
+
+def test_repeated_original_run_preserves_prior_evidence(tmp_path: Path) -> None:
+    from unittest.mock import Mock
+
+    from cartes.optional_star_native import run_original_summary
+    from cartes.runner import Result, Runner
+
+    def append(argv: list[str], **kwargs: object) -> Result:
+        output = kwargs["stdout_path"]
+        assert isinstance(output, Path)
+        with output.open("a") as stream:
+            stream.write(VALID)
+        return Result(argv, 0, VALID, "")
+
+    runner = Mock(spec=Runner)
+    runner.run.side_effect = append
+    for _ in range(2):
+        assert run_original_summary(runner, ["driver"], tmp_path)["records"] == 117955
+    assert (tmp_path / "original-vectors.txt").read_text() == VALID
+    previous = list(tmp_path.glob("original-vectors.*.previous.txt"))
+    assert len(previous) == 1
+    assert previous[0].read_text() == VALID
