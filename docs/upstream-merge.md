@@ -173,9 +173,9 @@ must not be added to infer total divergence. CI publishes both reports in the
 fork's `compliance-evidence` artifact. Read it before conflict resolution and
 retain the report with the incoming-delta inventory for each merge.
 
-## End-to-end exercise: #92 / upstream 4.3-5056
+## End-to-end exercise: [Cartes #92](https://github.com/pu-shd/navceleste/issues/113) / upstream 4.3-5056
 
-[#92](https://github.com/pu-shd/cartes/issues/92) records the complete exercise
+[#92](https://github.com/pu-shd/navceleste/issues/113) records the complete exercise
 before rebranding. The mirrored
 [upstream/4.3-5056](https://github.com/pu-shd/navceleste/tree/upstream/4.3-5056)
 peels to `96b9810c6a5058fa32ee307c64f409e59752800c`; the full two-commit delta
@@ -188,19 +188,19 @@ review is retained in the fork's
 as `307eb96dd4224264472e0098bdce9d66f0500dfc` after
 [all four fork gates](https://github.com/pu-shd/navceleste/actions/runs/42701056962).
 Native URL vectors recorded 13 baseline failures, then passed all 25 checks.
-[Packaging PR #121](https://github.com/pu-shd/cartes/pull/121) pinned the actual
+[Packaging PR #121](https://github.com/pu-shd/navceleste/issues/183) pinned the actual
 fork merge and updated upstream/based_on after
-[packaging CI](https://github.com/pu-shd/cartes/actions/runs/42704790715).
+[packaging CI](https://github.com/pu-shd/navceleste/blob/packaging/docs/evidence/cartes/runs.md#run-42704790715).
 
 The first normal candidate c1 failed the unchanged HTTPS gate. The accepted
 normal c2 fetch/full VM build/automated-native run used packaging
 `a8e6dbbd2958be5e89616ba390209d604acc042c`. The
-[#92 acceptance comment](https://github.com/pu-shd/cartes/issues/92#issuecomment-6753703072)
+[#92 acceptance comment](https://github.com/pu-shd/navceleste/issues/113#issuecomment-6824178317)
 includes the retained local report paths.
 It records 31 ARM64 maps, all 11 required outputs, no forbidden units/files or
 parse errors, 25 URL checks, 4477 OpenSSL checks, 37 renderer previews and the
 complete data/source/legal inventories. The 186 then-pending data rights were
 not approved. W15 adds the reusable detector, report and procedure around this
 already completed exercise; it does not claim that the later Markdown report
-or weekly deployment existed during #92. No new upstream merge is needed to
+or weekly deployment existed during [Cartes #92](https://github.com/pu-shd/navceleste/issues/113). No new upstream merge is needed to
 replay the exercise.

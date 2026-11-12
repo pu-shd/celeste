@@ -1,7 +1,7 @@
 # Approved NavCeleste application icons
 
 The owner approved all three original designs in
-[#40](https://github.com/pu-shd/cartes/issues/40#issuecomment-6783485731).
+[#40](https://github.com/pu-shd/navceleste/issues/100#issuecomment-6824128191).
 No design change or new artwork is introduced by production export. These
 preferred sources are GPL-3.0-or-later, copyright 2026 NavCeleste contributors:
 

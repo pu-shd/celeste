@@ -35,7 +35,7 @@ direct native binding compatibility checks do not establish successful script
 execution. Cocoa also retains its existing Header/ItemEnabled handle behavior.
 The default XHIP/Hipparcos catalogue still has unapproved redistribution rights.
 The owner queued a free Gaia default and optional in-app Hipparcos download in
-#117 after this handoff. Existing source/data findings leave T13.4 unresolved and the publish
+[Cartes #117](https://github.com/pu-shd/navceleste/issues/117) after this handoff. Existing source/data findings leave T13.4 unresolved and the publish
 gate closed. The handoff identifies the exact candidate and remaining gates;
 this draft is not release approval.
 

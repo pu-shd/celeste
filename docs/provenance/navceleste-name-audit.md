@@ -45,7 +45,7 @@ The check runs in the normal local/container suite and CI; it rejects new or
 stale entries, direct PO edits and altered frozen legal/scientific evidence.
 The current complete upstream report separately lists 472 modified and 299 retired
 paths, including accepted remediation before branding. Seventy-two paths have
-exact reviewed scientific-feature before/after identities under #117; those
+exact reviewed scientific-feature before/after identities under [Cartes #117](https://github.com/pu-shd/navceleste/issues/117); those
 are not blanket rebrand exceptions. Optional declarative legal metadata does
 not add a new product-identity site or relax the scanner.
 
@@ -55,7 +55,7 @@ fixed technical contracts. Examples are catoastro-planfit.bin, its producer and
 algorithm tags, the ephemeris method label, clean-room test markers and the
 internal catoastro-link HTML navigation scheme. They retain original bytes so
 scientific hashes, recorded vectors and clean-room provenance remain valid.
-The latest owner instruction explicitly supersedes the earlier #112 request
+The latest owner instruction explicitly supersedes the earlier [Cartes #112](https://github.com/pu-shd/navceleste/issues/115) request
 to rewrite T12.6 notices and CHANGES. These exceptions are already documented
 in project-name-history.md in both repositories; they are not active app product,
 bundle or support identities. The scientific input downloader also reads its HTTP

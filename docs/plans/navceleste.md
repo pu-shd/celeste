@@ -1,6 +1,6 @@
 # Plan: NavCeleste, a license-clean macOS astronomy app derived from SkyChart
 
-Current #49 evidence pass: [rights-review handoff](rights-review-handoff.md).
+Current [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) evidence pass: [rights-review handoff](rights-review-handoff.md).
 REUSE exceptions: 469; ScanCode exceptions: 20; pending installed-data records:
 109. Both clearance reviews remain open; all 1181 data identities are unchanged.
 
@@ -332,7 +332,7 @@ Used by `cu_database.pas`, `cu_planet.pas`, `cu_fits.pas`; SQLite comes from the
 
 ### W12. Rebrand to NavCeleste
 
-The owner lifted W12 and cleared O2 on2026-11-09. The complete #92 upstream merge
+The owner lifted W12 and cleared O2 on2026-11-09. The complete [Cartes #92](https://github.com/pu-shd/navceleste/issues/113) upstream merge
 and4.3-5056-c2 VM/native gate passed before rebrand edits. Keep product identity
 in one branding unit and use translation overlays, preserving upstream PO bytes.
 T12.6 notices/CHANGES remain unchanged; the upstream-file footprint is allowlisted.
@@ -347,7 +347,7 @@ Icon, release-note and DMG README outputs remain drafts for owner review.
 | T12.5 | Network identity: user agent, help and update URLs point to NavCeleste; no requests attributed to SkyChart's servers except documented data sources | Grep plus a test of the user-agent string |
 | T12.6 | GPL §5 notices: a `CHANGES.md` and a modification notice in each modified file (“Modified by catoastro contributors, 2026”; landed during the current run under the working name, and preserved unchanged during the rebrand by the latest owner instruction) | REUSE and a script check modified files carry notices |
 | T12.7 | Packaging repo: rename artifacts and release notes (“NavCeleste, a modified version of SkyChart; not endorsed by its authors”), DMG README, release record schema fields | Release notes and DMG README reviewed by the owner |
-| T12.8 | Repository and identifier rename: rename `pu-shd/catoastro` to `pu-shd/navceleste` (GitHub keeps a redirect; never reuse the old name); update the fork URL in `upstream.lock.json`, CI workflows and the deploy-key title; rename the secret to `NAVCELESTE_SOURCE_SSH_KEY` together with #56; rename the packaging branch `catoastro` to `navceleste`, the milestone to “NavCeleste 1.0”, the `catoastro` label, `docs/plans/catoastro-*.md` to `docs/plans/navceleste-*.md`, and code identifiers in `src/cartes` and tests; preserve the T12.6 notices and `CHANGES.md` byte for byte as required by the latest owner instruction; leave hashed or signed historical evidence unchanged and add a note mapping catoastro to NavCeleste | `git grep -i catoastro` finds only historical evidence and the mapping note; both CIs, `verify-inputs`, a VM build and the native test pass; fetching via the old repo URL still resolves through the redirect |
+| T12.8 | Repository and identifier rename: rename `pu-shd/catoastro` to `pu-shd/navceleste` (GitHub keeps a redirect; never reuse the old name); update the fork URL in `upstream.lock.json`, CI workflows and the deploy-key title; rename the secret to `NAVCELESTE_SOURCE_SSH_KEY` together with [Cartes #56](https://github.com/pu-shd/navceleste/issues/112); rename the packaging branch `catoastro` to `navceleste`, the milestone to “NavCeleste 1.0”, the `catoastro` label, `docs/plans/catoastro-*.md` to `docs/plans/navceleste-*.md`, and code identifiers in `src/cartes` and tests; preserve the T12.6 notices and `CHANGES.md` byte for byte as required by the latest owner instruction; leave hashed or signed historical evidence unchanged and add a note mapping catoastro to NavCeleste | `git grep -i catoastro` finds only historical evidence and the mapping note; both CIs, `verify-inputs`, a VM build and the native test pass; fetching via the old repo URL still resolves through the redirect |
 
 ### W13. Compliance outputs
 
@@ -364,7 +364,7 @@ Icon, release-note and DMG README outputs remain drafts for owner review.
 | --- | --- | --- |
 | T14.1 | Full release run for NavCeleste 1.0: prepare (non-provisional), build, candidate test, sign, notarize, final clean-VM test, `publish --dry-run` | All stages complete; **OWNER** answers the manual questions and approves publishing |
 
-### W15. Routine upstream tracking (#120)
+### W15. Routine upstream tracking ([Cartes #120](https://github.com/pu-shd/navceleste/issues/118))
 
 Follow [docs/upstream-merge.md](../upstream-merge.md) for every incoming tag.
 Weekly and manual detection uses only the default token with `contents: read`
@@ -382,7 +382,7 @@ automated native tests. Ambiguous rights go into `license_review`, never an
 unjustified allowlist. Use the fork's CI-published Markdown/JSON footprint report
 before resolving conflicts. Preserve the clean-room operating rule above.
 
-The #92 merge of 4.3-5056 is the completed end-to-end exercise; the procedure links
+The [Cartes #92](https://github.com/pu-shd/navceleste/issues/113) merge of 4.3-5056 is the completed end-to-end exercise; the procedure links
 its fork/packaging PRs, all gates and accepted c2 VM/native evidence. Keep
 [the upstream-message draft](navceleste-upstream-message.md) current with original
 fixes worth offering. Drafts only; the owner sends them. W15 does not authorize

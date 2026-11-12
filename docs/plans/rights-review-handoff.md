@@ -1,7 +1,7 @@
-# #49 rights review evidence pass — 2026-11-11
+# [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) rights review evidence pass — 2026-11-11
 
 This pass establishes existing grants and reviews the installed-data inventory.
-It reduces the unresolved findings but does not complete #49. Both application
+It reduces the unresolved findings but does not complete [Cartes #49](https://github.com/pu-shd/navceleste/issues/109). Both application
 and base-data `license_review` entries remain open. Release clearance still
 fails. No signing, notarization, verification, publication or release ran.
 
@@ -48,7 +48,7 @@ Unmatched translations and adjacent unlicensed data receive no inferred grant.
   source while retaining both open reviews. Packaging suite: 718 tests,
   zero skipped; lint, types and schema checks pass. Final review and integration
   receipts are linked in [PR60 checks](https://github.com/pu-shd/navceleste/pull/60/checks)
-  and the [#49 evidence update](https://github.com/pu-shd/cartes/issues/49).
+  and the [#49 evidence update](https://github.com/pu-shd/navceleste/issues/109).
   Earlier reviewed heads passed both jobs in
   [43130795589](https://github.com/pu-shd/navceleste/actions/runs/43130795589) and
   [43131906711](https://github.com/pu-shd/navceleste/actions/runs/43131906711).
@@ -131,9 +131,9 @@ Replacement or removal needs explicit language, visual, functional or
 scientific decisions; none was silently performed. Approve each future record
 only with its original grant or reviewed replacement provenance, then rerun
 source gates, pin the reviewed source and repeat VM/native acceptance. Close
-#49 only when both actual clearance reviews can be approved with evidence.
+[Cartes #49](https://github.com/pu-shd/navceleste/issues/109) only when both actual clearance reviews can be approved with evidence.
 
-#47 still requires attaching the validated SBOM to a release. No release
-exists, and creating one was not authorized. #50 remains the owner's release
+[Cartes #47](https://github.com/pu-shd/navceleste/issues/107) still requires attaching the validated SBOM to a release. No release
+exists, and creating one was not authorized. [Cartes #50](https://github.com/pu-shd/navceleste/issues/110) remains the owner's release
 stages. The earlier deploy-key retirement and private repository consolidation
 remain complete; they do not grant redistribution rights.

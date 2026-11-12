@@ -17,7 +17,7 @@ original clean-room recorder/test markers are historical technical interfaces.
 Active source references use pu-shd/navceleste. Build environment variables use
 NAVCELESTE_; CI uses NAVCELESTE_SOURCE_SSH_KEY while source remains private. The
 old CI credential is retired only after the replacement has passed CI. This
-rename/rotation does not complete #56's eventual short-lived/public-source goal.
+rename/rotation does not complete [Cartes #56](https://github.com/pu-shd/navceleste/issues/112)'s eventual short-lived/public-source goal.
 All app product identity belongs in the source branding unit; packaging consumes
 the locked source identity. Translation overlays preserve upstream PO bytes and
 the source footprint gate requires an explicit reason for every upstream edit.
