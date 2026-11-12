@@ -12,12 +12,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "d9007a720dbf0cebe09586b2828a0891a35c1a18bf7b4b855438db7c6c215720"
     },
-    "skychart/component/libsql/quickstart tutorial.sxw.license": {
-      "expression": "LicenseRef-scancode-unknown-spdx",
-      "issue": "https://github.com/pu-shd/cartes/issues/22",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "a7d9a1000db22b756d91663a9ab47ab3eda5a59c7e41496a9f6ad1b01c71b0d4"
-    },
     "skychart/component/synapse/tzutil.pas": {
       "expression": null,
       "issue": "https://github.com/pu-shd/cartes/issues/27",
