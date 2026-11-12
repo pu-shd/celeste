@@ -206,6 +206,7 @@ def test_optional_render_uses_recognized_profile_version(tmp_path: Path) -> None
             settings = configparser.ConfigParser()
             settings.read_string(local.read_text())
             assert settings["main"].get("version") == "4.3t"
+            assert settings["observatory"].get("obstz") == "Etc/UTC"
 
         def get(self, runner: FakeRunner, remote: Path, local: Path) -> None:
             enabled = "/stars-on/" in str(remote)

@@ -150,6 +150,8 @@ def render_in_guest(
         lines = [
             "[main]",
             "version=4.3t",
+            "[observatory]",
+            "ObsTZ=Etc/UTC",
             "[catalog]",
             "GCatNum=0",
             "starcatpath1=" + str(distribution / "cat/gaia-default"),

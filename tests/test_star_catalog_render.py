@@ -134,6 +134,7 @@ def test_native_render_commands_and_downloaded_outputs_stay_in_the_guest(tmp_pat
             settings = configparser.ConfigParser()
             settings.read_string(local.read_text())
             assert settings["main"].get("version") == "4.3t"
+            assert settings["observatory"].get("obstz") == "Etc/UTC"
             self.configurations.append(local.read_text())
             assert str(remote).startswith("/guest/stellar-render/")
 
