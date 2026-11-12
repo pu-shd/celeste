@@ -7,15 +7,15 @@
   Packaging branch/milestone rename last in T12.8. The old fork name must never be reused.
 - Bundle IDs: io.github.pu-shd.navceleste, .varobs and .catgen. Support/source
   requests: https://github.com/pu-shd/navceleste/issues.
-- #92 fully passed before rebranding as4.3-5056-c2. Use4.3-5056-cN provisional
+- [Cartes #92](https://github.com/pu-shd/navceleste/issues/113) fully passed before rebranding as4.3-5056-c2. Use4.3-5056-cN provisional
   versions until T12.7 establishes product versioning.
 - Central branding unit, translation overlays and a checked upstream-file
   footprint. Preserve T12.6 notices and CHANGES.md unchanged during rebranding.
-- #117 option1: measure Gaia gaps; only missing-star factual supplements, prefer
+- [Cartes #117](https://github.com/pu-shd/navceleste/issues/117) option1: measure Gaia gaps; only missing-star factual supplements, prefer
   documented US-government public domain, otherwise attributed BSC5 rows. No
   Hipparcos/Tycho-derived data in any shipped default or release/source asset.
 - Icon, release-note and DMG README drafts await owner review. Upstream message
-  remains unsent. W15/#120 is queued after this run; #122 is due before handoff.
+  remains unsent. W15/#120 is queued after this run; [Cartes #122](https://github.com/pu-shd/navceleste/issues/119) is due before handoff.
 - Manual tests, signing, notarization, final verification, publishing and releases
   remain excluded. No third-party contact, host Keychain or signing/notary values.
 

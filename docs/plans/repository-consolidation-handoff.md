@@ -1,5 +1,11 @@
 # Repository consolidation acceptance — 2026-11-11
 
+Subsequent owner decision, 2026-11-12: migrate Cartes records and retire that
+repository. [The retirement handoff](cartes-retirement-handoff.md) and
+[complete evidence index](../evidence/cartes/README.md) supersede instructions
+below to retain Cartes for its old URLs. The original cutover evidence remains
+historical; current tracking and evidence copies live in NavCeleste.
+
 The active private repository is `pu-shd/navceleste`. Application source stays
 on `main`; packaging keeps its original layout on `packaging`. Source PRs target
 `main`; packaging PRs target `packaging`. `pu-shd/cartes` remains private and
@@ -60,7 +66,7 @@ downloaded JUnit artifact contains 715 tests, zero failures/errors/skips, and
 the recorded upstream fixture bytes exactly match the reviewed golden files.
 The three superseded Cartes workflows (`checks`, `release-validation`,
 `upstream-check`) are now `disabled_manually`. Their replacements remain active
-in NavCeleste, including the weekly detector. #56 is accepted on this evidence.
+in NavCeleste, including the weekly detector. [Cartes #56](https://github.com/pu-shd/navceleste/issues/112) is accepted on this evidence.
 
 Initial attempts during the GitHub Actions outage are retained as historical
 failures or orphaned queued records with no jobs. GitHub rejects force-cancel
@@ -78,7 +84,7 @@ result was fabricated or gate bypassed.
 3. Require the existing four source and two packaging checks, full isolated VM
    build and automated native test. The automatic token needs no stored secret
    or cross-repository access; do not restore the retired deploy key.
-4. Keep historical Cartes issue/evidence links intact. Complete the remaining
+4. Use the migrated NavCeleste records and central evidence index. Complete the remaining
    owner release steps below before any release work.
 
 ## Full VM and native acceptance
@@ -112,19 +118,19 @@ Machine-readable CI/history/authentication receipts live under
 
 ## Remaining release blockers
 
-- [Cartes #49](https://github.com/pu-shd/cartes/issues/49): remaining rights
+- [Cartes #49](https://github.com/pu-shd/navceleste/issues/109): remaining rights
   decisions. The current scans retain 501 REUSE and 62 ScanCode exceptions;
   installed-data provenance still has 133 pending records. No exception was
   approved or hidden by consolidation. Source scans pass their existing gates;
   this does not grant release approval.
-- [Cartes #47](https://github.com/pu-shd/cartes/issues/47): the validated SBOM is
+- [Cartes #47](https://github.com/pu-shd/navceleste/issues/107): the validated SBOM is
   generated, but acceptance requires attaching it to a release. No release
   currently exists. Creating or publishing a release remains prohibited, so
   the attachment is pending the owner's release step.
-- [Cartes #50](https://github.com/pu-shd/cartes/issues/50): owner manual release
+- [Cartes #50](https://github.com/pu-shd/navceleste/issues/110): owner manual release
   approval and the signing, notarization, final clean-VM verification and
   publication stages remain unrun. These stages were outside this task.
 
-The owner accepted automated evidence for #114; #40 and #45 are also closed.
-#51 remains the umbrella tracker. Optional #14, #23 and #25 are not required
+The owner accepted automated evidence for [Cartes #114](https://github.com/pu-shd/navceleste/issues/116); [Cartes #40](https://github.com/pu-shd/navceleste/issues/100) and [Cartes #45](https://github.com/pu-shd/navceleste/issues/105) are also closed.
+[Cartes #51](https://github.com/pu-shd/navceleste/issues/111) remains the umbrella tracker. Optional [Cartes #14](https://github.com/pu-shd/navceleste/issues/74), [Cartes #23](https://github.com/pu-shd/navceleste/issues/83) and [Cartes #25](https://github.com/pu-shd/navceleste/issues/85) are not required
 consolidation work. No third party was contacted.

@@ -1,6 +1,6 @@
 # NavCeleste execution brief
 
-Current run: resume from navceleste-progress.md and navceleste.md. #92 is accepted
+Current run: resume from navceleste-progress.md and navceleste.md. [Cartes #92](https://github.com/pu-shd/navceleste/issues/113) is accepted
 on4.3-5056-c2; W12 and T10.8 are authorized. O2 is cleared; rename only the fork.
 Follow navceleste-decisions.md and the central branding/overlay/footprint rules.
 The following original kickoff instructions are historical; do not restart
