@@ -35,6 +35,7 @@ brew install uv fpc
 
 | Document | Contents |
 | --- | --- |
+| [docs/development-recovery.md](docs/development-recovery.md) | New-machine setup, candidate/input records, rebuild steps and the profile-baseline prerequisite |
 | [docs/licenses.md](docs/licenses.md) | License review: findings, obligations, open questions for upstream |
 | [docs/build.md](docs/build.md) | Build VM (or build account), boundary checks, provisional builds, candidate tests |
 | [docs/signing.md](docs/signing.md) | Identity selection, notarization sequence, entitlements |
