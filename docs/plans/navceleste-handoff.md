@@ -1,5 +1,11 @@
 # NavCeleste handoff — 2026-11-10
 
+Latest rights evidence and provisional rc.6 candidate:
+[rights-review handoff](rights-review-handoff.md). Source PR59 resolves 24
+installed-data records and 42 ScanCode findings; 109 data records remain pending.
+The full VM build, seven automated native checks and artifact proof pass. #49
+and both clearance reviews remain open. Earlier candidate evidence stays historical.
+
 Current repository and credential status:
 [repository consolidation handoff](repository-consolidation-handoff.md).
 Application source is on private `pu-shd/navceleste` `main`; packaging is on
