@@ -112,6 +112,39 @@ def test_unknown_evidence_link_fails_instead_of_guessing() -> None:
         rewrite_links("https://github.com/pu-shd/cartes/actions/runs/999", {})
 
 
+def test_transfer_generated_navceleste_link_repairs_the_old_comment_id() -> None:
+    mapping = {
+        "comments": {"111": "https://github.com/pu-shd/navceleste/issues/100#issuecomment-222"}
+    }
+    assert (
+        rewrite_links("https://github.com/pu-shd/navceleste/issues/100#issuecomment-111", mapping)
+        == mapping["comments"]["111"]
+    )
+    assert rewrite_links(
+        "https://github.com/pu-shd/navceleste/issues/40#issuecomment-999", mapping
+    ).endswith("issuecomment-999")
+
+
+def test_old_pr_reference_rewrites_match_only_verified_transfer_identities() -> None:
+    from cartes.retirement import normalize_tracking_text
+
+    original = (
+        "Owner approval: https://github.com/pu-shd/cartes/issues/40#issuecomment-111. "
+        "Completes #40."
+    )
+    current = (
+        "Owner approval: https://github.com/pu-shd/navceleste/issues/100#issuecomment-111. "
+        "Completes pu-shd/navceleste#100."
+    )
+    moved = {"40": "https://github.com/pu-shd/navceleste/issues/100"}
+    assert normalize_tracking_text(original, moved_issues=moved) == normalize_tracking_text(
+        current, moved_issues=moved
+    )
+    assert normalize_tracking_text(
+        "Changed requirement", moved_issues=moved
+    ) != normalize_tracking_text(original, moved_issues=moved)
+
+
 def test_link_rewrite_preserves_sentence_punctuation() -> None:
     mapping = {"issues": {"49": "https://github.com/pu-shd/navceleste/issues/109"}}
     assert rewrite_links("See https://github.com/pu-shd/cartes/issues/49.", mapping).endswith(

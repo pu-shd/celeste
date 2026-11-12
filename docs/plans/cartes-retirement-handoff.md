@@ -65,10 +65,14 @@ Final accepted source and packaging outcomes are recorded on archive issue #61.
 
 Packaging adds the tested mapping, binary evidence restoration helper,
 native-transfer normalization and fail-closed retirement gate. Local packaging
-suite: 733 tests, zero skipped, with lint/types/schema checks passing. Regressions
+suite: 735 tests, zero skipped, with lint/types/schema checks passing. Regressions
 cover chunk completeness/corruption, correct old branch and issue namespaces,
 frozen-path overrides, preservation of original code/reference context,
-historical closing directives and exact inventory/CI prerequisites. Current
+historical closing directives and exact inventory/CI prerequisites. GitHub can
+rewrite a transferred issue number while retaining an old comment ID; the
+resolver canonicalizes both old-repository and already-NavCeleste comment
+links through the verified map. Original PR descriptions are compared using
+only captured reference substitutions; other text changes fail the audit. Current
 editable documentation and issue/PR references use the migrated destinations.
 Signed or frozen historical text keeps its original bytes and resolves through
 the mapping rather than being rehashed or falsely relabeled.

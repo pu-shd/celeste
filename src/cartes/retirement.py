@@ -19,6 +19,26 @@ OLD = "https://github.com/pu-shd/cartes"
 NEW = "https://github.com/pu-shd/navceleste"
 
 
+def normalize_tracking_text(
+    value: str | None,
+    *,
+    moved_issues: dict[str, str] | None = None,
+    comment_ids: dict[str, str] | None = None,
+) -> str:
+    """Compare original text while allowing only captured GitHub ID rewrites."""
+    result = value or ""
+    for old, url in (moved_issues or {}).items():
+        number = url.rsplit("/", 1)[-1]
+        result = re.sub(r"pu-shd/navceleste#" + re.escape(number) + r"\b", "#" + old, result)
+        result = re.sub(re.escape(url) + r"(?!\d)", OLD + "/issues/" + old, result)
+    result = re.sub(
+        r"issuecomment-(\d+)",
+        lambda m: "issuecomment-" + (comment_ids or {}).get(m[1], m[1]),
+        result,
+    )
+    return re.sub(r"pu-shd/cartes#(\d+)", r"#\1", result)
+
+
 def verify_transfer(
     original: dict[str, Any],
     current: dict[str, Any],
@@ -39,17 +59,7 @@ def verify_transfer(
     )
 
     def content(value: str | None) -> str:
-        result = value or ""
-        for old, url in (moved_issues or {}).items():
-            number = url.rsplit("/", 1)[-1]
-            result = re.sub(r"pu-shd/navceleste#" + re.escape(number) + r"\b", "#" + old, result)
-            result = re.sub(re.escape(url) + r"(?!\d)", OLD + "/issues/" + old, result)
-        result = re.sub(
-            r"issuecomment-(\d+)",
-            lambda m: "issuecomment-" + comment_ids.get(m[1], m[1]),
-            result,
-        )
-        return re.sub(r"pu-shd/cartes#(\d+)", r"#\1", result)
+        return normalize_tracking_text(value, moved_issues=moved_issues, comment_ids=comment_ids)
 
     for key in ("title", "state", "created_at"):
         if original[key] != current[key]:
@@ -128,7 +138,8 @@ def rewrite_links(text: str, mapping: dict[str, Any]) -> str:
         exact = mapping.get("urls", {}).get(original)
         if exact:
             return str(exact)
-        suffix = original[len(OLD) :]
+        current_namespace = original.startswith(NEW)
+        suffix = original[len(NEW if current_namespace else OLD) :]
         parts = urlsplit("https://placeholder" + suffix)
         path = parts.path.strip("/")
         if not path:
@@ -136,6 +147,8 @@ def rewrite_links(text: str, mapping: dict[str, Any]) -> str:
         comment = re.fullmatch(r"issuecomment-(\d+)", parts.fragment)
         if comment and comment[1] in mapping.get("comments", {}):
             return str(mapping["comments"][comment[1]])
+        if current_namespace:
+            return original
         for prefix, kind in (("issues/", "issues"), ("pull/", "pulls"), ("actions/runs/", "runs")):
             if path.startswith(prefix):
                 number = path[len(prefix) :].split("/")[0]
@@ -163,7 +176,7 @@ def rewrite_links(text: str, mapping: dict[str, Any]) -> str:
         raise IntegrityError("unmapped retired URL: " + original)
 
     return re.sub(
-        re.escape(OLD) + r"[^\s<>\)\]\"\x27`]*",
+        "(?:" + re.escape(OLD) + "|" + re.escape(NEW) + r")[^\s<>\)\]\"\x27`]*",
         lambda m: replace(m[0].rstrip(".,;!")) + m[0][len(m[0].rstrip(".,;!")) :],
         text,
     )
