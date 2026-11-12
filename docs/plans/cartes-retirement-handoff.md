@@ -74,8 +74,11 @@ Signed or frozen historical text keeps its original bytes and resolves through
 the mapping rather than being rehashed or falsely relabeled.
 
 No application implementation, installed data, build recipe, approval state or
-license allowlist changes. The tested source pin remains
-`f7f41543fa96ce95d0ac373141f5afc4d804072a`. Existing VM/native candidate evidence
+license allowlist changes. The live lock advances to reviewed source
+`686b1048d231023293411150e765253ef7219dcc`, because the input gate correctly
+rejects a stale pin after `main` advances. The gate was not bypassed. The
+previously tested candidate retains source
+`f7f41543fa96ce95d0ac373141f5afc4d804072a` in its recorded snapshot. Existing VM/native candidate evidence
 remains associated with its original snapshots; this metadata maintenance does
 not relabel an old candidate as a new build. No signing, notarization,
 verification, publication or release creation ran.

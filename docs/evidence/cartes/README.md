@@ -37,8 +37,9 @@ state and labels were checked, and milestone associations are retained.
 | 51 | [#111](https://github.com/pu-shd/navceleste/issues/111) | NavCeleste 1.0 (working name catoastro): tracking |
 
 Rights review remains open: 469 REUSE exceptions, 20 ScanCode findings and
-109 installed-data records. Counts overlap. The tested application pin and
-existing candidate artifacts remain unchanged. No license approval, signing,
+109 installed-data records. Counts overlap. The live source pin advances to the reviewed tracking-only merge
+`686b1048d231023293411150e765253ef7219dcc`; the existing candidate artifacts
+and their recorded source pin remain unchanged. No license approval, signing,
 notarization, verification, publication or release creation is part of retirement.
 
 ## Restore the evidence
