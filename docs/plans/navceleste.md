@@ -1,5 +1,9 @@
 # Plan: NavCeleste, a license-clean macOS astronomy app derived from SkyChart
 
+Current #49 evidence pass: [rights-review handoff](rights-review-handoff.md).
+REUSE exceptions: 469; ScanCode exceptions: 20; pending installed-data records:
+109. Both clearance reviews remain open; all 1181 data identities are unchanged.
+
 Current repository layout (owner decision, 2026-11-11): private
 `pu-shd/navceleste` holds source on `main` and packaging on `packaging`.
 The [consolidation handoff](repository-consolidation-handoff.md) records preserved

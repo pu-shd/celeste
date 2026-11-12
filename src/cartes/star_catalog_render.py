@@ -149,7 +149,9 @@ def render_in_guest(
         runner.run(guest.command(["/bin/mkdir", "-p", str(folder)]))
         lines = [
             "[main]",
-            "ConfigVersion=4.3t",
+            "version=4.3t",
+            "[observatory]",
+            "ObsTZ=Etc/UTC",
             "[catalog]",
             "GCatNum=0",
             "starcatpath1=" + str(distribution / "cat/gaia-default"),

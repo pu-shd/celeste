@@ -162,3 +162,68 @@ def test_imported_report_requires_one_automated_optional_success() -> None:
     require_report_check(
         {"checks": [{"name": "catalog.optional_original", "kind": "automated", "result": "pass"}]}
     )
+
+
+def test_repeated_original_run_preserves_prior_evidence(tmp_path: Path) -> None:
+    from unittest.mock import Mock
+
+    from cartes.optional_star_native import run_original_summary
+    from cartes.runner import Result, Runner
+
+    def append(argv: list[str], **kwargs: object) -> Result:
+        output = kwargs["stdout_path"]
+        assert isinstance(output, Path)
+        with output.open("a") as stream:
+            stream.write(VALID)
+        return Result(argv, 0, VALID, "")
+
+    runner = Mock(spec=Runner)
+    runner.run.side_effect = append
+    for _ in range(2):
+        assert run_original_summary(runner, ["driver"], tmp_path)["records"] == 117955
+    assert (tmp_path / "original-vectors.txt").read_text() == VALID
+    previous = list(tmp_path.glob("original-vectors.*.previous.txt"))
+    assert len(previous) == 1
+    assert previous[0].read_text() == VALID
+
+
+def test_optional_render_uses_recognized_profile_version(tmp_path: Path) -> None:
+    import configparser
+    from typing import cast
+
+    from cartes import branding
+    from cartes.optional_star_native import render_optional_in_guest
+    from cartes.vm import Guest
+    from tests.branding_fixtures import write_source
+    from tests.fakes import FakeRunner
+    from tests.test_star_catalog_render import bitmap
+
+    class FixtureGuest:
+        def command(self, args: list[str]) -> list[str]:
+            return ["GUEST", *args]
+
+        def put(self, runner: FakeRunner, local: Path, remote: Path) -> None:
+            settings = configparser.ConfigParser()
+            settings.read_string(local.read_text())
+            assert settings["main"].get("version") == "4.3t"
+            assert settings["observatory"].get("obstz") == "Etc/UTC"
+
+        def get(self, runner: FakeRunner, remote: Path, local: Path) -> None:
+            enabled = "/stars-on/" in str(remote)
+            if remote.suffix == ".bmp":
+                local.write_bytes(bitmap(enabled))
+            else:
+                local.write_text(config(enabled, str(remote.parent)))
+
+    identity = branding.load(write_source(tmp_path / "source"))
+    runner = FakeRunner().on("GUEST", fn=lambda args: (0, "", ""))
+    result = render_optional_in_guest(
+        runner,
+        cast(Guest, FixtureGuest()),
+        Path("/guest/candidate"),
+        identity,
+        Path("/private/optional/catalog"),
+        tmp_path / "output",
+    )
+    assert result["changed_pixels"] == 10000
+    assert len([args for args in runner.calls if "--daemon" in args]) == 2

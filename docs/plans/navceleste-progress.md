@@ -2000,3 +2000,23 @@ post-retirement CI and cutover receipts, plus current owner steps.
 #114 is closed on the owner accepting the automated equivalent; #40 and #45 are
 closed. #49 rights review, #47 release attachment and #50 owner release stages
 remain open. Earlier progress entries preserve their original state and evidence.
+
+## #49 existing evidence and installed-data review — 2026-11-11
+
+Source PR59 establishes original grants through exact source identities and
+complete retained terms. REUSE exceptions fall from 501 to 469, ScanCode
+exceptions from 62 to 20, and pending installed-data records from 133 to 109.
+Counts overlap. The per-path ledger covers every resolved and remaining entry;
+all 1181 installed-data identities remain unchanged. Source suite: 495 tests.
+
+Packaging PR60 pins source f7f41543fa96ce95d0ac373141f5afc4d804072a. Its 718-test
+suite checks that actual release clearance still rejects the two open reviews.
+The normal full ARM64 VM build, all seven automated native checks and full
+source/SBOM/icon/data proof pass. Native retries exposed and fixed evidence-log
+reuse and incomplete profile settings; parsers, comparisons and timeouts remain
+strict. The build snapshot and later test-harness revision are recorded separately.
+
+The [rights-review handoff](rights-review-handoff.md) records evidence hashes,
+CI links, unresolved groups and owner steps. #49 remains open. No release
+stage, replacement/removal decision or third-party contact occurred. #47 still
+needs a release attachment; #50 remains owner release work.

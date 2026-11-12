@@ -63,3 +63,13 @@ history.
 - Use the final build/source references in navceleste-handoff.md before sending.
 - Keep licensing questions specific; do not imply that a project-wide grant
   licenses third-party data or code.
+
+## #49 evidence pass: additional draft candidates
+
+Source [PR59](https://github.com/pu-shd/navceleste/pull/59) records verified
+SPDX sidecars for existing explicit tool grants and component metadata fixes.
+Assess small metadata-only patches against the original grants before offering
+them. The scoped LCL, X.org and WebM evidence is available for provenance
+questions; it does not grant adjacent third-party assets. The libsql GPL election
+is a recorded downstream choice under existing terms, not a new upstream grant.
+No request or patch has been sent. The owner chooses and sends any proposal.
