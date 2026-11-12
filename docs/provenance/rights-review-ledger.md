@@ -1,0 +1,86 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
+# #49 evidence review: resolved and remaining findings
+
+This pass covers existing positive evidence and the installed-data inventory.
+It establishes rights where the actual original grant or exact licensed source
+can be demonstrated. It does not approve all application/data rights, replace
+scientific inputs, remove languages/features, alter approved imagery or perform
+any release stage. #49 and both corresponding packaging review entries remain
+open. Counts overlap and are not independent legal problems.
+
+| Inventory | Before | Remaining | Resolved in this pass |
+| --- | ---: | ---: | ---: |
+| REUSE metadata exceptions | 501 | 469 | 32 |
+| ScanCode review exceptions | 62 | 20 | 42 |
+| Installed-data rights records | 133 | 109 | 24 |
+
+The [machine-readable ledger](rights-review-ledger.json) lists every remaining
+path, original hash, group and next action, plus every resolved path. CI tests
+require exact agreement with all three live inventories. All 1181 installed
+data identities (path, SHA256 and size) remain identical to the starting
+`cb1bc9f` inventory; that equality is independently recorded and tested.
+
+## Established evidence
+
+- [Historical LCL translations](lcl-translations.md): 21 exact matches to
+  official Lazarus 1.0.14, including three renamed copies. Full original
+  directory grant, LGPL version 2 and linking exception are retained. The
+  data gate accepts only those exact records, without a general allowlist
+  expansion. Eight other LCL files did not match the ten checked releases,
+  including after line-ending/encoding comparisons; they remain pending.
+- [English resources](english-resource-grants.md): the program's 1576 English
+  resource strings establish the base template and English locale's provenance.
+  Other translators are not approved by association. No overlay output changes.
+- [X.org color table](xorg-rgb.md): all 752 existing RGB/name records occur in
+  the original publisher's licensed table. Its complete grant and both exact
+  source tables are retained. Installed colors and names do not change.
+- [xplanet license document](xplanet-license-document.md): its own express
+  verbatim-copy permission resolves this dataset record.
+- [Component findings](component-finding-review.md): 37 exact findings resolve
+  against the existing libsql election, component package declarations and
+  original operative notices. Raw scanner output remains available.
+- [Three license texts](license-documents.md): their document-copying permission
+  is kept distinct from program-license compatibility. The compiled-code
+  allowlist is unchanged.
+- [WebM terms](webm-grant.md): Google's original copyright and additional patent
+  grant, with the FSF's explicit compatibility assessment, resolve the exact
+  WebP loader finding. Full terms are retained, including patent termination.
+- [Tooling metadata](inline-tool-grants.md): nine original explicit MIT/GPL
+  grants receive SPDX sidecars without changing source or licensing outputs.
+- The libsql quickstart document's stale MAL metadata now reflects the existing
+  owner-authorized section 9a GPL package election. MAL expressly covers package
+  documentation. The original document hash, author credit, original MAL text
+  and election evidence remain recorded in `libsql-documentation-election.json`.
+
+## Installed data still needing a decision or established grant
+
+| Group | Pending files | What is missing |
+| --- | ---: | --- |
+| Languages | 29 | 21 SkyChart translations and eight unmatched LCL files need their own grant or a proven licensed source identity. Removing languages or replacing translations changes supported coverage. |
+| Constellations | 24 | Original grants and conversion provenance for line/boundary/label tables and translations; citations and official names alone do not settle the full files. |
+| Planet symbols/configuration | 13 | Ten symbol images and three configuration files need original grants or reviewed replacements. Already approved planet textures are not reopened. |
+| Samples | 9 | Establish every contributing input, or replace the sample deliberately. Current USGS lookup confirms 50 of 156 location identifiers, insufficient to approve the entire historical U.S. sample. |
+| Star sprites | 8 | Original bitmap grants or independently authored, visually reviewed replacements. These are not the already resolved Gaia/default-star observations. |
+| Common names and aliases | 8 | Original language/compilation grants and conversion provenance, or replacements. |
+| Scripts | 6 | Original author/package grants or functionally equivalent replacements. |
+| Theme assets | 4 | Original bitmap/cursor grants or independently authored replacements. Approved NavCeleste app icons remain unchanged. |
+| Time/ephemeris data | 5 | Dataset-specific numerical-data terms and modified-kernel attribution, covering three time files, one legacy DE440 file and the Sun SPK. Hosting, credits or an image-use policy are insufficient. |
+| INDI/horizon configuration | 3 | Original asset grants or independently authored equivalents. |
+
+The exact paths and identities are in the ledger. Source-only inventories also
+contain catalog tools/inputs, examples, documentation and original assets not
+installed in the app. They still need review before distributing the full
+source archive; this pass does not silently exclude them. The 20 ScanCode
+records identify original source artwork, the retained MAL document, a
+separately credited timezone unit, WCSTools files with unresolved original or
+derived-code terms (including a binary editor-recovery artifact), and Qt
+example-client files. Their issue labels are historical tracking links, not
+proof that the remaining rights are approved.
+
+No third party was contacted. Cases requiring permission need an owner-sent
+request. Replacement/removal choices should identify the intended language,
+visual or scientific behavior before implementation and retain the existing
+native/scientific tests. Clean-room replacements must follow the established
+separate specification and review process. No broad license exception, guessed
+grant, original copyright removal or release approval is part of this pass.

@@ -1,0 +1,9 @@
+Verbatim GPL license-document copying permission
+
+Source: the original xplanet r224 COPYING document, already pinned in
+data/native/xplanet-svn-r224.json. Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+Scope: the unchanged license text itself, not the software or adjacent data.

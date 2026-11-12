@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from tools.compliance import lcl_grants, xorg_rgb_grant
 from tools.compliance.scan_policy import APPROVED, compatible
 
 DATA_LICENSES = APPROVED | frozenset(
@@ -226,6 +227,16 @@ def check(
     if any(not safe_data_path(name) for name in expected):
         errors.append("unsafe expected dataset path")
     star_records = {}
+    lcl_records = {}
+    xorg_records = {}
+    try:
+        lcl_records = lcl_grants.load(root)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append("invalid LCL translation evidence: " + str(error))
+    try:
+        xorg_records = xorg_rgb_grant.load(root)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append("invalid X.org RGB evidence: " + str(error))
     try:
         star_records = validated_star_recipe(root, [row for row in rows if isinstance(row, dict)])
     except (OSError, ValueError, KeyError, TypeError) as error:
@@ -288,7 +299,10 @@ def check(
             row.get("review") == "approved"
             and isinstance(license_id, str)
             and (
-                compatible(license_id, DATA_LICENSES) or limited_star_facts(root, row, star_records)
+                compatible(license_id, DATA_LICENSES)
+                or limited_star_facts(root, row, star_records)
+                or lcl_grants.matches(lcl_records, row)
+                or xorg_rgb_grant.matches(xorg_records, row)
             )
         ):
             try:

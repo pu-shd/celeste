@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "tools/data/Themes/src/generateIcons.py",
+      "sha256": "da2a116ce8392d30622f79c59bae7bd765639a4e4073efc15ab0c6904d879f28",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2019 Mattia Verga"
+    },
+    {
+      "path": "tools/data/constellation/src/figures/convconstlunit1.pas",
+      "sha256": "48805b81d12409ccfcdfff0bb1affd1d6b855d296ffa4701c4748070740e8aeb",
+      "license": "GPL-2.0-or-later",
+      "copyright_notice": "Copyright (C) 2002 Patrick Chevalley"
+    },
+    {
+      "path": "tools/data/constellation/src/figures/xhipconstl1.pas",
+      "sha256": "3f9f0a12a7e2f1b3f29e918c395dea4dffc0fa41e51c931871afdb884b3b4e38",
+      "license": "GPL-2.0-or-later",
+      "copyright_notice": "Copyright (C) 2002 Patrick Chevalley"
+    },
+    {
+      "path": "tools/sac_images/ongc_dss.pas",
+      "sha256": "635ae0f50bed1dcf02d05f25ae61f0ea157da964ecb1170a84b8600b6f3de618",
+      "license": "GPL-2.0-or-later",
+      "copyright_notice": "Copyright (C) 2005 Patrick Chevalley"
+    },
+    {
+      "path": "tools/sac_images/ongc_img.lpr",
+      "sha256": "e46f39eaaf699296ca1d14910018d1524f70fe7afbb31a9ab98f908b9cb4e015",
+      "license": "GPL-2.0-or-later",
+      "copyright_notice": "Copyright (C) 2005 Patrick Chevalley"
+    },
+    {
+      "path": "tools/sac_images/sac_dss.pas",
+      "sha256": "be88c4c17996ccb2b1b19dbe0ba6bca7f35655dd4ecdb28dfc4b6cf035043219",
+      "license": "GPL-2.0-or-later",
+      "copyright_notice": "Copyright (C) 2005 Patrick Chevalley"
+    },
+    {
+      "path": "tools/sac_images/sac_img.lpr",
+      "sha256": "3ab481ca57756df030a08702594821ae0ec31f737c1e576600727c1d67012831",
+      "license": "GPL-2.0-or-later",
+      "copyright_notice": "Copyright (C) 2005 Patrick Chevalley"
+    },
+    {
+      "path": "tools/sac_images/sh2_dss.pas",
+      "sha256": "27f93a3385982ef01059e87de3b362e81bc6949e9347be6cd44589044aaa52c0",
+      "license": "GPL-2.0-or-later",
+      "copyright_notice": "Copyright (C) 2005 Patrick Chevalley"
+    },
+    {
+      "path": "tools/sac_images/sh2_img.lpr",
+      "sha256": "6c282b63457f35bf555fb22c65985e2ca649c326c5353fcbe12c1ca36c99210e",
+      "license": "GPL-2.0-or-later",
+      "copyright_notice": "Copyright (C) 2005 Patrick Chevalley"
+    }
+  ],
+  "evidence": "docs/provenance/inline-tool-grants.md",
+  "evidence_sha256": "5c684c213e6f56bcf7ea8e3ed06817a3a71d2c621703df1a060d2dffbd2965bd"
+}
