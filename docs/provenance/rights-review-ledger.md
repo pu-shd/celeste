@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
-# #49 evidence review: resolved and remaining findings
+# [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) evidence review: resolved and remaining findings
 
 This pass covers existing positive evidence and the installed-data inventory.
 It establishes rights where the actual original grant or exact licensed source
 can be demonstrated. It does not approve all application/data rights, replace
 scientific inputs, remove languages/features, alter approved imagery or perform
-any release stage. #49 and both corresponding packaging review entries remain
+any release stage. [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) and both corresponding packaging review entries remain
 open. Counts overlap and are not independent legal problems.
 
 | Inventory | Before | Remaining | Resolved in this pass |

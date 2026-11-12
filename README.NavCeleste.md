@@ -4,7 +4,7 @@
 
 Source: https://github.com/pu-shd/navceleste
 Support and source requests: https://github.com/pu-shd/navceleste/issues
-Packaging tooling: https://github.com/pu-shd/cartes
+Packaging tooling: https://github.com/pu-shd/navceleste
 
 NavCeleste is a modified version of SkyChart / Cartes du Ciel by Patrick Chevalley
 and contributors. It is independent and is not endorsed by the upstream authors.
