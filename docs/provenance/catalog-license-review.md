@@ -10,9 +10,14 @@ The final identity candidate and its evidence are recorded in navceleste-handoff
 
 This does not establish a new grant on ESA observations or approve other rights.
 The ESA restriction remains applicable to the private optional dataset. Other
-133 data-rights records and the application/library review stay open in #49;
+109 data-rights records and the application/library review stay open in #49;
 the public-release gate remains closed. Original retrieval hashes and source
 observations in catalog-license-review.json remain unchanged.
+
+The subsequent [source evidence review](https://github.com/pu-shd/navceleste/blob/main/docs/provenance/rights-review-ledger.md)
+resolves 24 of the earlier 133 other data records using established grants,
+without changing installed dataset bytes. It does not reopen the resolved
+default-star finding or confer rights on the remaining files.
 
 ## Historical finding before replacement
 

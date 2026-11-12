@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "https://github.com/pu-shd/navceleste.git",
       "ref": "refs/heads/main",
-      "commit": "cb1bc9f4717a4d07cd05e4cbae99229dc67a85bf",
+      "commit": "f7f41543fa96ce95d0ac373141f5afc4d804072a",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -119,12 +119,12 @@
     {
       "component": "SkyChart application and libraries",
       "status": "open",
-      "notes": "Original IPro/XML/getdss/plan404/sort/edit/MySQL/SOFA/GRAPPAVar blockers are removed or replaced with tested gates. O4 remains bounded to its documented scope; Pascal Script credit retained. Source PR37/38 establish explicit library grants and correct BGRABitmap metadata; remaining ScanCode/REUSE findings still require review. No blanket application/source approval. See NavCeleste progress and source provenance."
+      "notes": "Evidence-backed #49 review resolves 42 prior ScanCode findings and 32 REUSE metadata records using original grants and the existing package elections. Remaining source inventories are 20 ScanCode and 469 REUSE exceptions, with no broad compiled-license allowlist expansion. The original clean-room replacements and forbidden-unit gates remain unchanged. See source docs/provenance/rights-review-ledger.md and its per-path JSON. Application/source release clearance remains open; this is not blanket approval."
     },
     {
       "component": "Base data installed by install_data and install_doc",
       "status": "open",
-      "notes": "The shipped default stars are regenerated from Gaia DR3 with exactly70 selected pre-Hipparcos BSC factual observations and recorded attribution; all60 recorded legacy Hipparcos/Tycho/research star payloads are retired. The original ESA catalog is an optional prior-consent download converted privately, never shipped. This closes only the default-star redistribution finding under #117;133 other installed-data rights findings remain pending, with exact identities and fail-closed release policy unchanged. See source free-star provenance and the NavCeleste progress report."
+      "notes": "The default-star finding remains resolved by #117: Gaia DR3 plus exactly70 selected pre-Hipparcos BSC facts ship by default; the original ESA catalog is only an explicitly consented private download/conversion. Subsequent original-grant review resolves24 of the prior133 other data records, leaving109 pending. All1181 installed data hashes/sizes remain unchanged. Exact historical LCL, original English-resource, X.org color-table and license-document evidence is recorded in source docs/provenance/rights-review-ledger.md. Remaining data rights and release clearance stay open."
     },
     {
       "component": "Source-built OpenSSL3.5 LTS",

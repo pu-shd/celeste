@@ -1,5 +1,13 @@
 # License review: SkyChart / Cartes du Ciel 4.3-5054 for macOS (arm64)
 
+Current NavCeleste status, 2026-11-11: the default-star finding is resolved by
+#117. The subsequent evidence review reduces remaining inventories to 469 REUSE
+exceptions, 20 ScanCode exceptions and 109 installed-data rights records, with
+all 1181 installed data hashes unchanged. The [current source ledger](https://github.com/pu-shd/navceleste/blob/main/docs/provenance/rights-review-ledger.md)
+links every established grant and every unresolved path. Application and base
+data reviews remain open; release clearance remains closed. The original audit
+below is historical and must not be read as the current list of components.
+
 Review of everything in the distributed “Cartes du Ciel” folder and DMG, built from upstream
 commit `b2e4038f` with `patches/0001-…` and `patches/0002-…`. Started 2026-11-08. This is an
 engineering review, not legal advice; the items marked **needs rights holder** need answers

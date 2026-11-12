@@ -19,7 +19,7 @@ def test_packaging_pins_the_accepted_footprint_gate_without_advancing_upstream(
     from cartes import locks
 
     lock = locks.load_upstream(repo_root)
-    assert lock.source("skychart").commit == "cb1bc9f4717a4d07cd05e4cbae99229dc67a85bf"
+    assert lock.source("skychart").commit == "f7f41543fa96ce95d0ac373141f5afc4d804072a"
     assert lock.raw["based_on"]["commit"] == "96b9810c6a5058fa32ee307c64f409e59752800c"
     assert lock.upstream_version == "4.3-5056"
 
