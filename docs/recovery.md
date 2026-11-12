@@ -1,5 +1,9 @@
 # Recovery
 
+For a machine wipe without retaining local workspaces or VMs, start with
+[development recovery](development-recovery.md). It includes the candidate
+catalog and the byte-pinned upstream-profile baseline prerequisite.
+
 Every stage can be re-run after an interruption. Re-running discards later stages only;
 earlier verified artifacts are reused if their hashes still match.
 
