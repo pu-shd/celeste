@@ -158,7 +158,7 @@ def render_optional_in_guest(
         runner.run(guest.command(["/bin/mkdir", "-p", str(folder)]))
         lines = [
             "[main]",
-            "ConfigVersion=4.3t",
+            "version=4.3t",
             "[catalog]",
             "GCatNum=0",
             "starcatpath1=" + str(private_catalog),
