@@ -48,7 +48,7 @@ def replay() -> tuple[dict[str, object], FakeRunner]:
         ),
     )
     runner.on("gh", "api", out="[[]]")
-    runner.on("gh", "issue", "create", out="https://github.com/pu-shd/cartes/issues/124")
+    runner.on("gh", "issue", "create", out="https://github.com/pu-shd/navceleste/issues/124")
     return {
         "url": tracking.UPSTREAM,
         "ref": "refs/tags/4.3-5054",
@@ -62,10 +62,10 @@ def test_detector_offline_fixture_through_issue_boundary(repo_root: Path) -> Non
     def create(args: list[str]) -> tuple[int, str, str]:
         body = Path(args[args.index("--body-file") + 1]).read_text()
         assert body == (DATA / "5054-5056.md").read_text()
-        return 0, "https://github.com/pu-shd/cartes/issues/124", ""
+        return 0, "https://github.com/pu-shd/navceleste/issues/124", ""
 
     runner.on("gh", "issue", "create", fn=create)
-    report = tracking.detect(runner, repo_root, base, "pu-shd/cartes")
+    report = tracking.detect(runner, repo_root, base, "pu-shd/navceleste")
     assert report["update"] is True and len(report["notices"]) == 1
     assert report["notices"][0]["issue"]["created"] is True
     assert not runner.called("checkout") and not runner.called("merge")
@@ -75,7 +75,7 @@ def test_detector_offline_fixture_through_issue_boundary(repo_root: Path) -> Non
 def test_no_new_tag_calls_no_issue_api(repo_root: Path) -> None:
     base, runner = replay()
     runner.on("ls-remote", out=str(base["commit"]) + "\t" + str(base["ref"]) + "\n")
-    assert tracking.detect(runner, repo_root, base, "pu-shd/cartes")["update"] is False
+    assert tracking.detect(runner, repo_root, base, "pu-shd/navceleste")["update"] is False
     assert not runner.called("gh") and not runner.called("fetch")
 
 
@@ -88,7 +88,7 @@ def test_new_tag_on_same_commit_still_gets_a_notice(repo_root: Path) -> None:
     runner.on("rev-parse", "--verify", "refs/tags/incoming^{commit}", out=commit)
     runner.on("log", out="")
     runner.on("diff", out="")
-    report = tracking.detect(runner, repo_root, base, "pu-shd/cartes")
+    report = tracking.detect(runner, repo_root, base, "pu-shd/navceleste")
     assert report["notices"][0]["issue"]["created"]
     body = tracking.issue_body(report["notices"][0], tracking.load_rules(repo_root))
     assert "No commits after current base." in body and "No changed files." in body
@@ -99,11 +99,11 @@ def test_retargeted_reported_tag_fails_instead_of_erasing_evidence(repo_root: Pa
     existing = {
         "number": 123,
         "body": "<!-- fork-upstream:4.3-5056:" + "a" * 40 + " -->",
-        "html_url": "https://github.com/pu-shd/cartes/issues/123",
+        "html_url": "https://github.com/pu-shd/navceleste/issues/123",
     }
     runner = FakeRunner().on("gh", "api", out=json.dumps([[existing]]))
     with pytest.raises(CartesError, match="moved"):
-        tracking.upsert(runner, "pu-shd/cartes", delta, tracking.load_rules(repo_root))
+        tracking.upsert(runner, "pu-shd/navceleste", delta, tracking.load_rules(repo_root))
     assert not runner.called("issue", "edit") and not runner.called("issue", "create")
 
 
@@ -119,7 +119,7 @@ def test_delta_failures_never_open_an_issue(repo_root: Path, failure: str) -> No
     else:
         runner.on("diff", out="not a numstat\0")
     with pytest.raises(CartesError):
-        tracking.detect(runner, repo_root, base, "pu-shd/cartes")
+        tracking.detect(runner, repo_root, base, "pu-shd/navceleste")
     assert not runner.called("gh")
 
 
@@ -136,7 +136,7 @@ def test_cli_api_failure_is_a_visible_nonzero_exit(
     raw["based_on"] = base
     monkeypatch.setattr(locks, "load_upstream", lambda _: replace(lock, raw=raw))
     monkeypatch.setattr(cli, "SubprocessRunner", lambda: runner)
-    monkeypatch.setenv("CARTES_GITHUB_REPO", "pu-shd/cartes")
+    monkeypatch.setenv("CARTES_GITHUB_REPO", "pu-shd/navceleste")
     runner.on("gh", "api", rc=1, err="API unavailable")
     assert cli.main(["upstream-check", "--open-issue"]) == 1
     output = capsys.readouterr()
@@ -230,7 +230,7 @@ def test_upsert_updates_including_closed_issues(repo_root: Path, existing: bool)
                 {
                     "number": 123,
                     "body": "<!-- fork-upstream:4.3-5056:old -->",
-                    "html_url": "https://github.com/pu-shd/cartes/issues/123",
+                    "html_url": "https://github.com/pu-shd/navceleste/issues/123",
                 }
             ]
         ]
@@ -238,9 +238,9 @@ def test_upsert_updates_including_closed_issues(repo_root: Path, existing: bool)
         else [[]]
     )
     runner = FakeRunner().on("gh", "api", out=json.dumps(pages))
-    runner.on("gh", "issue", "create", out="https://github.com/pu-shd/cartes/issues/124\n")
+    runner.on("gh", "issue", "create", out="https://github.com/pu-shd/navceleste/issues/124\n")
     runner.on("gh", "issue", "edit", out="updated")
-    result = tracking.upsert(runner, "pu-shd/cartes", delta, tracking.load_rules(repo_root))
+    result = tracking.upsert(runner, "pu-shd/navceleste", delta, tracking.load_rules(repo_root))
     assert result["created"] is not existing
     assert bool(runner.called("issue", "edit")) is existing
     assert bool(runner.called("issue", "create")) is not existing
@@ -252,11 +252,11 @@ def test_api_failure_and_unparsed_responses_are_errors(repo_root: Path) -> None:
     rules = tracking.load_rules(repo_root)
     runner = FakeRunner().on("gh", "api", rc=1, err="API unavailable")
     with pytest.raises(CommandError):
-        tracking.upsert(runner, "pu-shd/cartes", delta, rules)
+        tracking.upsert(runner, "pu-shd/navceleste", delta, rules)
     for output in ["null", "{}", "[]", "[{}]", "[[{}]]", "not JSON"]:
         runner = FakeRunner().on("gh", "api", out=output)
         with pytest.raises((CartesError, ValueError)):
-            tracking.upsert(runner, "pu-shd/cartes", delta, rules)
+            tracking.upsert(runner, "pu-shd/navceleste", delta, rules)
 
 
 @pytest.mark.parametrize("operation", ["create", "edit"])
@@ -266,13 +266,13 @@ def test_issue_write_failure_propagates(repo_root: Path, operation: str) -> None
         {
             "number": 123,
             "body": "<!-- fork-upstream:4.3-5056:old -->",
-            "html_url": "https://github.com/pu-shd/cartes/issues/123",
+            "html_url": "https://github.com/pu-shd/navceleste/issues/123",
         }
     ]
     runner = FakeRunner().on("gh", "api", out=json.dumps([existing if operation == "edit" else []]))
     runner.on("gh", "issue", operation, rc=1, err="GitHub write failed")
     with pytest.raises(CommandError):
-        tracking.upsert(runner, "pu-shd/cartes", delta, tracking.load_rules(repo_root))
+        tracking.upsert(runner, "pu-shd/navceleste", delta, tracking.load_rules(repo_root))
 
 
 def test_issue_deduplication_reads_every_page(repo_root: Path) -> None:
@@ -280,17 +280,17 @@ def test_issue_deduplication_reads_every_page(repo_root: Path) -> None:
     existing = {
         "number": 123,
         "body": "<!-- fork-upstream:4.3-5056:old -->",
-        "html_url": "https://github.com/pu-shd/cartes/issues/123",
+        "html_url": "https://github.com/pu-shd/navceleste/issues/123",
     }
     runner = FakeRunner().on("gh", "api", out=json.dumps([[], [existing]]))
     runner.on("gh", "issue", "edit", out="updated")
-    assert tracking.upsert(runner, "pu-shd/cartes", delta, tracking.load_rules(repo_root))[
+    assert tracking.upsert(runner, "pu-shd/navceleste", delta, tracking.load_rules(repo_root))[
         "updated"
     ]
     assert not runner.called("issue", "create")
     runner.on("gh", "api", out=json.dumps([[existing], [existing]]))
     with pytest.raises(CartesError, match="duplicate"):
-        tracking.upsert(runner, "pu-shd/cartes", delta, tracking.load_rules(repo_root))
+        tracking.upsert(runner, "pu-shd/navceleste", delta, tracking.load_rules(repo_root))
 
 
 def test_unknown_rules_and_large_body_fail_closed(repo_root: Path, tmp_path: Path) -> None:
@@ -311,3 +311,25 @@ def test_weekly_minimal_permissions_and_visible_failures(repo_root: Path) -> Non
     assert "issues: write" in text and "contents: read" in text
     assert "pull-requests:" not in text and "secrets." not in text
     assert "set -euo pipefail" in text and "if: always()" in text
+
+
+def test_notices_target_the_consolidated_repository_only(repo_root: Path) -> None:
+    """Regression: the weekly detector runs in pu-shd/navceleste after Cartes retired."""
+    base, runner = replay()
+    runner.on("gh", "issue", "create", out="https://github.com/pu-shd/navceleste/issues/124\n")
+    report = tracking.detect(runner, repo_root, base, "pu-shd/navceleste")
+    assert report["notices"][0]["issue"]["url"] == "https://github.com/pu-shd/navceleste/issues/124"
+    create = runner.called("issue", "create")
+    assert create and "pu-shd/navceleste" in create[0]
+    for retired in ["pu-shd/cartes", "other/navceleste", ""]:
+        base, runner = replay()
+        with pytest.raises(CartesError, match="restricted to pu-shd/navceleste"):
+            tracking.detect(runner, repo_root, base, retired)
+        assert not runner.called("issue", "create")
+
+
+def test_issue_body_links_the_merge_procedure_on_main(repo_root: Path) -> None:
+    delta = json.loads((DATA / "5054-5056.json").read_text())
+    body = tracking.issue_body(delta, tracking.load_rules(repo_root))
+    assert "(../blob/main/docs/upstream-merge.md)" in body
+    assert "blob/navceleste/" not in body
