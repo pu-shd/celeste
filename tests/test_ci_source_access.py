@@ -21,5 +21,5 @@ def test_source_transport_supports_https_access_without_the_retired_ssh_key(
     source = upstream.source("skychart")
     assert source.url == "https://github.com/pu-shd/navceleste.git"
     assert source.ref == "refs/heads/main"
-    assert source.commit == "686b1048d231023293411150e765253ef7219dcc"
-    assert upstream.upstream_version == "4.3-5056"
+    assert source.commit == "22c3ea65006108d40dca365964f527316a5230c2"
+    assert upstream.upstream_version == "4.3-5065"

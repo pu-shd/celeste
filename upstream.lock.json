@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "upstream_version": "4.3-5056",
+  "upstream_version": "4.3-5065",
   "sources": [
     {
       "name": "skychart",
       "url": "https://github.com/pu-shd/navceleste.git",
       "ref": "refs/heads/main",
-      "commit": "686b1048d231023293411150e765253ef7219dcc",
+      "commit": "22c3ea65006108d40dca365964f527316a5230c2",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -149,7 +149,7 @@
   ],
   "based_on": {
     "url": "https://github.com/pchev/skychart.git",
-    "ref": "refs/tags/4.3-5056",
-    "commit": "96b9810c6a5058fa32ee307c64f409e59752800c"
+    "ref": "refs/tags/4.3-5065",
+    "commit": "9679815d1063e55902353d682d431e5cdd36376c"
   }
 }

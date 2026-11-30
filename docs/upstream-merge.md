@@ -173,6 +173,25 @@ must not be added to infer total divergence. CI publishes both reports in the
 fork's `compliance-evidence` artifact. Read it before conflict resolution and
 retain the report with the incoming-delta inventory for each merge.
 
+The frozen prebrand baseline is from the 4.3-5056 merge. Each later whole-tag
+merge adds one record to the fork's `config/upstream-merges.json`, in
+increasing tag order. A record names the mirrored tag, peeled commit, tracking
+issues and provenance document. For each changed path it lists the fork blob
+before the merge (merge parent 1) and after it, and the upstream blobs at the
+previous and new tags. Read these identities from local Git objects, never from
+a remote response. The gate requires the current file to equal the latest
+`after` and runs every existing branding, feature and translation check on the
+pre-merge identity. So a record can't cover a fork edit that wasn't reviewed,
+and upstream's own blob must have changed. The first record is
+[4.3-5065](https://github.com/pu-shd/navceleste/pull/218).
+
+Some edits outside the delta paths also change for a merge: `.license`
+companions for changed serialized files, the edits-probe UI registry for
+changed forms, and an owner-approved notice-byte pin when frozen license
+evidence gets ordinary code changes ([PR #215](https://github.com/pu-shd/navceleste/pull/215)).
+Review each one in a reviewed PR. Never rebaseline a frozen baseline or notice
+file instead.
+
 ## End-to-end exercise: [Cartes #92](https://github.com/pu-shd/navceleste/issues/113) / upstream 4.3-5056
 
 [#92](https://github.com/pu-shd/navceleste/issues/113) records the complete exercise
