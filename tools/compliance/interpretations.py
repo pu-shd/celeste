@@ -23,6 +23,11 @@ EVIDENCE = frozenset(
         "skychart/component/indiclient/pu_indigui.pas",
     }
 )
+# Supporting evidence whose grant is its notice, not its whole file. Upstream may change
+# the code around it; the exact original notice bytes stay pinned.
+NOTICE_EVIDENCE = frozenset({"skychart/component/indiclient/pu_indigui.pas"})
+GPL2_MARKER = b"This program is free software;"
+GPL3_MARKER = b"This program is free software:"
 
 RAW_ELECTIONS = {
     "GPL-2.0-or-later AND GPL-1.0-or-later": "GPL-2.0-or-later",
@@ -31,12 +36,10 @@ RAW_ELECTIONS = {
 }
 
 
-def notice_digest(content: bytes) -> str:
+def notice_digest(content: bytes, marker: bytes = GPL2_MARKER) -> str:
     comments = re.findall(rb"\{(?!\$).*?\}", content, flags=re.S)
     notices = [
-        item
-        for item in comments
-        if b"This program is free software;" in item and b"GNU General Public License" in item
+        item for item in comments if marker in item and b"GNU General Public License" in item
     ]
     if len(notices) != 1:
         raise ValueError("exactly one original GPL notice is required")
@@ -65,7 +68,12 @@ def load_interpretations(root: Path) -> dict[str, dict[str, str]]:
             raise ValueError("missing historical O4 file identity")
         content = source.read_bytes()
         if path in EVIDENCE:
-            if hashlib.sha256(content).hexdigest() != row["sha256"] or "choice" in row:
+            if "choice" in row:
+                raise ValueError("original program-wide O4 evidence changed")
+            if path in NOTICE_EVIDENCE:
+                if row.get("notice_sha256") != notice_digest(content, GPL3_MARKER):
+                    raise ValueError("original O4 GUI notice changed")
+            elif hashlib.sha256(content).hexdigest() != row["sha256"]:
                 raise ValueError("original program-wide O4 evidence changed")
             continue
         if row.get("choice") != "GPL-2.0-or-later" or row.get("notice_sha256") != notice_digest(

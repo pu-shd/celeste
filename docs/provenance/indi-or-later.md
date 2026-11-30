@@ -46,7 +46,8 @@ The original full-file SHA256 inventory remains historical and unchanged. It
 must not prevent ordinary caller edits that preserve the license notice, such
 as replacing a component import. Each authorized unit now also pins the exact
 original brace-comment notice bytes. All three original program-wide/GUI
-supporting evidence files retain full-file hash checks. Missing, altered or
+supporting evidence files retained full-file hash checks until the GUI notice
+pin below. Missing, altered or
 duplicate notices, changed supporting evidence, changed authorization and any
 newly added path fail closed. This is enforcement of the existing owner O4
 interpretation, not a new interpretation or upstream confirmation.
@@ -65,3 +66,19 @@ existing exception is retained unchanged. Six GPL-only classifier findings are
 resolved and removed from the exception inventory; no exception is added or
 rehashed. The previous whole-file test failed on T6.2's two import edits despite
 unchanged notices; this correction has its own focused PR and negative tests.
+
+## GUI evidence notice pin (2026-11-30)
+
+Upstream 4.3-5059 changes code in `pu_indigui.pas`: the INDI panel caption and
+a renamed destroy event. Its GPL-3.0-or-later notice is byte-identical. The owner
+chose on 2026-11-30 to treat this file like the seven authorized units. Its
+evidence is its notice, so the gate now pins the exact original notice bytes.
+The digest was computed from the original file, whose recorded full-file
+SHA256 still matched. That full-file SHA256 stays in the inventory as the
+historical identity. It is not rebaselined.
+
+The other two supporting evidence files, `skychart/gpl.txt` and
+`system_integration/MacOSX/readme.txt`, keep their full-file hash checks. A
+changed version, later-version option or author line, a duplicate notice, or a
+missing notice pin fails closed. This changes how the existing O4 evidence is
+enforced. It is not a new interpretation, grant or upstream confirmation.

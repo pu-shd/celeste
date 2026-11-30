@@ -79,7 +79,8 @@
     {
       "path": "skychart/component/indiclient/pu_indigui.pas",
       "sha256": "686a2c25393268275930ae381c68d083d58b0c36e56c568fdc9f532ca2a0f6dd",
-      "role": "retained original evidence / explicit GUI notice"
+      "role": "retained original evidence / explicit GUI notice",
+      "notice_sha256": "f80b13e19fc1f572e50cc0691b3c15e67d3ad3ff4ebccac1626e768069584769"
     }
   ]
 }
