@@ -4,7 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 
-from tools.compliance.interpretations import load_interpretations, notice_digest
+from tools.compliance.interpretations import (
+    GPL3_MARKER,
+    NOTICE_EVIDENCE,
+    load_interpretations,
+    notice_digest,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -38,6 +43,10 @@ def test_interpretation_inventory_preserves_notices_and_historical_source_hashes
     for name, row in rows.items():
         if "choice" in row:
             assert notice_digest((ROOT / name).read_bytes()) == row["notice_sha256"]
+            assert len(row["sha256"]) == 64  # Original full-file identity remains historical.
+        elif name in NOTICE_EVIDENCE:
+            content = (ROOT / name).read_bytes()
+            assert notice_digest(content, GPL3_MARKER) == row["notice_sha256"]
             assert len(row["sha256"]) == 64  # Original full-file identity remains historical.
         else:
             assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == row["sha256"]

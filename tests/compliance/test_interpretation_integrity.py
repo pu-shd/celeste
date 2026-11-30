@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from tools.compliance.interpretations import load_interpretations, notice_digest
+from tools.compliance.interpretations import AUTHORIZED, load_interpretations, notice_digest
 from tools.compliance.scan_policy import check, compatible
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -127,3 +127,63 @@ def test_identical_notice_in_unrelated_file_is_not_owner_authorized(tmp_path: Pa
     )
     assert any(path in error for error in result["errors"])
     assert all(item["path"] != path for item in result["interpretations"])
+
+
+GUI = "skychart/component/indiclient/pu_indigui.pas"
+
+
+def test_gui_evidence_pins_its_notice_not_ordinary_upstream_code(tmp_path: Path) -> None:
+    """Upstream 4.3-5059 edits pu_indigui.pas code while keeping its GPL-3 notice."""
+    fixture(tmp_path)
+    path = tmp_path / GUI
+    content = path.read_bytes()
+    path.write_bytes(content.replace(b"FonDestroy", b"FonGuiDestroy") + b"\n// caller change\n")
+    assert path.read_bytes() != content
+    assert set(load_interpretations(tmp_path)) == AUTHORIZED
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        (b"either version 3 of the License, or", b"version 3 of the License only, or"),
+        (b"(at your option) any later version.", b"."),
+        (b"Copyright (C) 2015 Patrick Chevalley", b"Copyright (C) 2015 Someone Else"),
+        (
+            b"{\nCopyright (C) 2015",
+            b"{\nCopyright (C) 2015}\n{\nThis program is free software:"
+            b" GNU General Public License}\n{\nCopyright (C) 2015",
+        ),
+    ],
+    ids=["version", "later_option", "author", "duplicate_notice"],
+)
+def test_changed_gui_notice_fails_closed(tmp_path: Path, change: tuple[bytes, bytes]) -> None:
+    fixture(tmp_path)
+    path = tmp_path / GUI
+    content = path.read_bytes()
+    assert change[0] in content
+    path.write_bytes(content.replace(change[0], change[1], 1))
+    with pytest.raises(ValueError):
+        load_interpretations(tmp_path)
+
+
+def test_gui_notice_pin_is_required(tmp_path: Path) -> None:
+    fixture(tmp_path)
+    path = tmp_path / "docs/provenance/indi-or-later.json"
+    document = json.loads(path.read_text())
+    for row in document["records"]:
+        if row["path"] == GUI:
+            row.pop("notice_sha256", None)
+    path.write_text(json.dumps(document))
+    with pytest.raises(ValueError):
+        load_interpretations(tmp_path)
+
+
+def test_other_supporting_evidence_keeps_full_file_identity(tmp_path: Path) -> None:
+    fixture(tmp_path)
+    for name in ("skychart/gpl.txt", "system_integration/MacOSX/readme.txt"):
+        path = tmp_path / name
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with pytest.raises(ValueError, match="program-wide O4 evidence changed"):
+            load_interpretations(tmp_path)
+        path.write_bytes(original)
