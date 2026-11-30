@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
   "version": "4.3-5054-c2",
-  "entries_sha256": "f8cfa0fc1592c0dc83993f742819f379994f8a39104cd833b34610738ce44f73",
-  "purpose": "Genuine upstream4.3-5054 profile creator for issue114; retained local baseline, never a committed database/profile."
+  "entries_sha256": "c546ef1ecf50c1c3ec4ee676b40fd60d57091493ad06f20a3ad0bb79d05e2528",
+  "purpose": "Upstream 4.3-5054 profile creator for issue114, rebuilt 2026-11-30 from the recorded c2 inputs (original pin f8cfa0fc... in the evidence catalog); retained local baseline, never a committed database/profile."
 }

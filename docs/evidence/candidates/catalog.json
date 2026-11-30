@@ -14903,6 +14903,31 @@
     "candidate_id": "legacy/4.3-5054-c2",
     "entries_sha256": "f8cfa0fc1592c0dc83993f742819f379994f8a39104cd833b34610738ce44f73",
     "exact_rebuild_verified": false,
+    "replacement": {
+      "candidate": {
+        "file_count": 1258,
+        "macho_count": 13,
+        "version_plists": [
+          "skychart.app/Contents/Info.plist",
+          "varobs.app/Contents/Info.plist"
+        ]
+      },
+      "entries_sha256": "c546ef1ecf50c1c3ec4ee676b40fd60d57091493ad06f20a3ad0bb79d05e2528",
+      "exact_rebuild_verified": false,
+      "fpc_sha256": "32537e1f78cbf254d64eb0914707af01ccb75cb8aa98abec8a81d3eee4774b29",
+      "golden": "cartes-golden-5977306eb2fd733b",
+      "input_hashes": {
+        "build_input": "545acd49782e6c8deb67750b6aa15c5937d1db89950cae407e32b6bb48eaf2ee",
+        "packaging_snapshot": "0108ec3185b1093febd781019e3e8e141aea05bccb51f006391a8b9451b3a005",
+        "snapshot:lazarus": "f13cfe50aee01e5adf5d9b46d7cbaf385dfb62b572bc874e62521f00587b2cac",
+        "snapshot:skychart": "525927aadf95019adc08d2fb1d7b66226a94ff60ad4010777c4f3ae4e1c6aa60"
+      },
+      "manifest_sha256": "963a1eb4f90298b1d74624fcc333991af6a8199ba9018875152768de09b9dcdf",
+      "packaging_commit": "4a1946c8a103719c3ffe839d985b59e891b15fb9",
+      "reason": "Original local c2 binary was not archived. Rebuilt unsigned in a disposable VM from byte-identical recorded inputs; only the golden image's freshly bootstrapped FPC compiler bytes differ, so compiled Mach-O entries differ.",
+      "rebuilt_on": "2026-11-30",
+      "reviewed_in": "https://github.com/pu-shd/navceleste/pull/221"
+    },
     "replacement_requires_review": true
   },
   "purpose": "Curated preparation and candidate evidence summaries before operator machine reset; no artifact payloads or credentials.",

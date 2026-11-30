@@ -46,13 +46,38 @@ def test_latest_candidate_retains_build_and_harness_identities(repo_root: Path) 
     )
 
 
+ORIGINAL_C2_ENTRIES = "f8cfa0fc1592c0dc83993f742819f379994f8a39104cd833b34610738ce44f73"
+
+
+def test_reconstructed_baseline_replaces_the_pin_only_from_identical_inputs(
+    repo_root: Path,
+) -> None:
+    catalog = _catalog(repo_root)
+    replacement = catalog["profile_baseline"]["replacement"]
+    live_pin = json.loads((repo_root / "config/upstream-profile-baseline.json").read_text())
+    assert live_pin["version"] == "4.3-5054-c2"
+    assert replacement["entries_sha256"] == live_pin["entries_sha256"]
+    assert replacement["exact_rebuild_verified"] is False
+    assert replacement["reviewed_in"].startswith("https://github.com/pu-shd/navceleste/pull/")
+    original = next(r for r in catalog["candidates"] if r["id"] == "legacy/4.3-5054-c2")
+    assert replacement["packaging_commit"] == original["packaging_commit"]
+    for key in ("build_input", "packaging_snapshot", "snapshot:lazarus", "snapshot:skychart"):
+        assert replacement["input_hashes"][key] == original["artifact_hashes"][key]
+    env = original["build_environment"]
+    assert replacement["golden"] == env["boundary"]["vm"]["golden"]
+    assert replacement["candidate"] == env["candidate"]
+    assert replacement["fpc_sha256"] != env["toolchain"]["fpc_sha256"]
+
+
 def test_recovery_keeps_missing_baseline_visible_instead_of_approving_new_bytes(
     repo_root: Path,
 ) -> None:
     catalog = _catalog(repo_root)
     baseline = catalog["profile_baseline"]
     live_pin = json.loads((repo_root / "config/upstream-profile-baseline.json").read_text())
-    assert baseline["entries_sha256"] == live_pin["entries_sha256"]
+    # The original local binary is gone; its pin stays recorded as history.
+    assert baseline["entries_sha256"] == ORIGINAL_C2_ENTRIES
+    assert live_pin["entries_sha256"] != ORIGINAL_C2_ENTRIES
     assert baseline["candidate_id"] == "legacy/4.3-5054-c2"
     assert baseline["exact_rebuild_verified"] is False
     assert baseline["replacement_requires_review"] is True
