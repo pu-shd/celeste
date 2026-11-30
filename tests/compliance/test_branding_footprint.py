@@ -4,6 +4,8 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from tools.compliance.branding_footprint import compare
 
 
@@ -169,3 +171,126 @@ def test_feature_retirement_is_exact_and_frozen_notices_stay_frozen(tmp_path: Pa
     assert result["result"] == "pass" and result["feature_modified"] == ["unit.pas"]
     (tmp_path / "CHANGES.md").write_text("altered")
     assert compare(tmp_path, inventory(), {}, feature_changes=changes)["result"] == "fail"
+
+
+def merge(**changes: Any) -> list[dict[str, Any]]:
+    entry = {
+        "before": blob("fork"),
+        "after": blob("fork with upstream fix"),
+        "upstream_before": blob("upstream"),
+        "upstream_after": blob("upstream fix"),
+    }
+    entry.update(changes)
+    return [
+        {
+            "tag": "upstream/4.3-5065",
+            "commit": "9679815d1063e55902353d682d431e5cdd36376c",
+            "issues": [213, 214],
+            "evidence": "merge.md",
+            "files": {"unit.pas": entry},
+        }
+    ]
+
+
+def merged_tree(root: Path) -> None:
+    tree(root)
+    (root / "merge.md").write_text("reviewed merge evidence")
+    (root / "unit.pas").write_text("fork with upstream fix")
+
+
+def test_unrecorded_upstream_merge_edit_fails(tmp_path: Path) -> None:
+    merged_tree(tmp_path)
+    result = compare(tmp_path, inventory(), {})
+    assert result["result"] == "fail"
+    assert "unallowlisted upstream branding edit: unit.pas" in result["errors"]
+
+
+def test_recorded_upstream_merge_is_exact_and_reported(tmp_path: Path) -> None:
+    from tools.compliance.branding_footprint import readable_report
+
+    merged_tree(tmp_path)
+    result = compare(tmp_path, inventory(), {}, upstream_merges=merge())
+    assert result["result"] == "pass", result["errors"]
+    assert result["rebrand_modified"] == []
+    assert result["merge_modified"] == ["unit.pas"]
+    assert result["upstream_tag"] == "upstream/4.3-5065"
+    report = readable_report(result)
+    assert "upstream/4.3-5065" in report and "#213" in report and "merge.md" in report
+
+
+def test_upstream_merge_cannot_hide_a_later_fork_edit(tmp_path: Path) -> None:
+    merged_tree(tmp_path)
+    (tmp_path / "unit.pas").write_text("unreviewed later edit")
+    result = compare(tmp_path, inventory(), {}, upstream_merges=merge())
+    assert result["result"] == "fail"
+
+
+def test_upstream_merge_keeps_existing_checks_on_the_premerge_identity(tmp_path: Path) -> None:
+    merged_tree(tmp_path)
+    # A merge record that starts from an unreviewed fork edit is still unallowlisted.
+    records = merge(before=blob("unreviewed fork edit"))
+    assert compare(tmp_path, inventory(), {}, upstream_merges=records)["result"] == "fail"
+    # A feature edit followed by an upstream merge chains through both exact records.
+    (tmp_path / "unit.pas").write_text("feature with upstream fix")
+    records = merge(before=blob("feature implementation"), after=blob("feature with upstream fix"))
+    result = compare(tmp_path, inventory(), {}, feature_changes=feature(), upstream_merges=records)
+    assert result["result"] == "pass", result["errors"]
+    assert result["feature_modified"] == ["unit.pas"]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"upstream_before": blob("not the recorded upstream")},
+        {"upstream_after": blob("upstream")},
+        {"before": blob("fork with upstream fix")},
+        {"after": None},
+        {"extra": "field"},
+    ],
+    ids=["upstream-chain", "no-upstream-change", "no-fork-change", "retirement", "extra-key"],
+)
+def test_invalid_upstream_merge_entries_fail_closed(tmp_path: Path, bad: dict[str, Any]) -> None:
+    merged_tree(tmp_path)
+    assert compare(tmp_path, inventory(), {}, upstream_merges=merge(**bad))["result"] == "fail"
+
+
+@pytest.mark.parametrize("field", ["tag", "commit", "issues", "evidence", "files", "path"])
+def test_invalid_upstream_merge_records_fail_closed(tmp_path: Path, field: str) -> None:
+    merged_tree(tmp_path)
+    records = merge()
+    record = records[0]
+    if field == "tag":
+        record["tag"] = "4.3-5065"
+    elif field == "commit":
+        record["commit"] = "abc"
+    elif field == "issues":
+        record["issues"] = []
+    elif field == "evidence":
+        record["evidence"] = "missing.md"
+    elif field == "files":
+        record["files"] = {}
+    else:
+        record["files"]["untracked.pas"] = record["files"]["unit.pas"]
+    assert compare(tmp_path, inventory(), {}, upstream_merges=records)["result"] == "fail"
+
+
+def test_upstream_merges_chain_in_tag_order(tmp_path: Path) -> None:
+    merged_tree(tmp_path)
+    (tmp_path / "unit.pas").write_text("fork with second fix")
+    second = merge(
+        before=blob("fork with upstream fix"),
+        after=blob("fork with second fix"),
+        upstream_before=blob("upstream fix"),
+        upstream_after=blob("second upstream fix"),
+    )[0]
+    second["tag"] = "upstream/4.3-5070"
+    records = [*merge(), second]
+    assert compare(tmp_path, inventory(), {}, upstream_merges=records)["result"] == "pass"
+    assert compare(tmp_path, inventory(), {}, upstream_merges=records[::-1])["result"] == "fail"
+    assert compare(tmp_path, inventory(), {}, upstream_merges=[second])["result"] == "fail"
+
+
+def test_upstream_merges_cannot_alter_frozen_notices(tmp_path: Path) -> None:
+    merged_tree(tmp_path)
+    (tmp_path / "CHANGES.md").write_text("new merge entry")
+    assert compare(tmp_path, inventory(), {}, upstream_merges=merge())["result"] == "fail"
