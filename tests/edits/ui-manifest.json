@@ -88,8 +88,8 @@
       "class": "Tf_config_system",
       "unit": "fu_config_system",
       "ancestor": "TFrame",
-      "minimum_components": 89,
-      "sha256": "63cb3be2e13413f4e9e58c6524541e583c87c9abe605cac8af1904ccc977974f"
+      "minimum_components": 91,
+      "sha256": "45ebe8cad74cfa4bcd6c4f53246f4c7d815d9fbe0a90503c0bef30cb2e33389c"
     },
     {
       "path": "skychart/fu_config_time.lfm",
@@ -385,8 +385,8 @@
       "class": "Tpop_scope",
       "unit": "pu_mount",
       "ancestor": "TForm",
-      "minimum_components": 92,
-      "sha256": "84a9b3fb852afda94ed0b1c1f10c1e5a251d1e4d99e74bddc48ffef3b8a9b131"
+      "minimum_components": 94,
+      "sha256": "4c07dd8f4a0bfe687c70802d8f08386e2af796b239dde33ffafe2c8e29222a24"
     },
     {
       "path": "skychart/pu_observatory_db.lfm",
