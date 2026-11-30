@@ -9,10 +9,10 @@ interface
 const
   ProductName = 'NavCeleste';
   ProductSlug = 'navceleste';
-  ProductVersion = '1.0.0-rc.6';
+  ProductVersion = '1.0.0-rc.7';
   ProductShortVersion = '1.0.0';
-  ProductBundleVersion = '1.0.0fc6';
-  ProductUpstreamVersion = '4.3-5056';
+  ProductBundleVersion = '1.0.0fc7';
+  ProductUpstreamVersion = '4.3-5065';
   VarObsName = ProductName + ' VarObs';
   CatGenName = ProductName + ' CatGen';
   MainBundleName = ProductName + '.app';
