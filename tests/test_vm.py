@@ -976,7 +976,8 @@ def test_build_stage_with_vm_backend_records_boundary(
         "CARTES_VM_CPUS": "8",
         "CARTES_VM_MEMORY_GB": "16",
     }
-    ctx = stages.Context(repo_root, world.runner(), env, "4.3-5056-c1")
+    candidate = locks.load_upstream(repo_root).upstream_version + "-c1"
+    ctx = stages.Context(repo_root, world.runner(), env, candidate)
     with StateStore(ctx.state_root, ctx.version, "arm64").open(create=True) as st:
         st.complete("prepared", {"build_input": build_input}, {"provisional": True})
     from tests.test_legal_assets import fixture as legal_fixture
