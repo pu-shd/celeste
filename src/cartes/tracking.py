@@ -197,7 +197,7 @@ def issue_body(delta: dict[str, Any], rules: dict[str, Any]) -> str:
             if found["replaced"] or found["data"]
             else ""
         )
-        + "Follow [the merge procedure](../blob/main/docs/upstream-merge.md): "
+        + "Follow [the merge procedure](../blob/packaging/docs/upstream-merge.md): "
         "whole tags through a fork PR, delta licensing/provenance review, all fork gates, "
         "then a packaging pin PR and full VM build plus automated native test. "
         "Clean-room replacements must use a new spec and separate review/implementation "

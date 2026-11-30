@@ -328,8 +328,9 @@ def test_notices_target_the_consolidated_repository_only(repo_root: Path) -> Non
         assert not runner.called("issue", "create")
 
 
-def test_issue_body_links_the_merge_procedure_on_main(repo_root: Path) -> None:
+def test_issue_body_links_the_merge_procedure_on_packaging(repo_root: Path) -> None:
     delta = json.loads((DATA / "5054-5056.json").read_text())
     body = tracking.issue_body(delta, tracking.load_rules(repo_root))
-    assert "(../blob/main/docs/upstream-merge.md)" in body
+    assert "(../blob/packaging/docs/upstream-merge.md)" in body
+    assert (Path(__file__).parents[1] / "docs/upstream-merge.md").is_file()
     assert "blob/navceleste/" not in body
