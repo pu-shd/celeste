@@ -1672,7 +1672,15 @@ begin
   p := stringgrid4.selection.top;
   tname := stringgrid4.cells[1, p];
   tid := 'skychart_' + ExtractFileNameOnly(stringgrid4.cells[2, p]);
+  {$ifdef mswindows}
+  if VODir[1]<>'\' then
+     url := 'file:///' + StringReplace(VODir,'\','/',[rfReplaceAll]) + '/' + stringgrid4.cells[2, p]
+  else
+     url := 'file://' + StringReplace(VODir,'\','/',[rfReplaceAll]) + '/' + stringgrid4.cells[2, p];
+  {$else}
   url := 'file://' + slash(VODir) + stringgrid4.cells[2, p];
+  {$endif}
+  url:=StringReplace(url,' ','%20',[rfReplaceAll]);
   if assigned(FSendVoTable) then
     FSendVoTable(client, tname, tid, url);
 end;
@@ -2076,6 +2084,7 @@ begin
     CloseFile(f);
     str.Free;
     ShowUserObjects;
+    cmain.UOforceactive := True;
   end;
 end;
 
