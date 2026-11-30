@@ -8,10 +8,13 @@ import argparse
 import hashlib
 import html
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 BASELINE_SHA256 = "32fa60938987c3c186d904bd0e726e0dc91362d6350ec15e0eed703413a36502"
+MERGE_TAG = re.compile(r"upstream/(\d+)\.(\d+)-(\d+)")
+MERGE_ENTRY = {"before", "after", "upstream_before", "upstream_after"}
 
 
 def safe_path(root: Path, name: str) -> Path:
@@ -36,12 +39,68 @@ def identity(path: Path) -> dict[str, str] | None:
     return {"mode": "100755" if path.stat().st_mode & 0o100 else "100644", "git_blob_sha1": digest}
 
 
+def is_identity(value: Any) -> bool:
+    return (
+        isinstance(value, dict)
+        and set(value) == {"mode", "git_blob_sha1"}
+        and value["mode"] in {"100644", "100755"}
+        and isinstance(value["git_blob_sha1"], str)
+        and re.fullmatch(r"[0-9a-f]{40}", value["git_blob_sha1"]) is not None
+    )
+
+
+def validate_merges(
+    root: Path, files: dict[str, Any], merges: list[dict[str, Any]], errors: list[str]
+) -> None:
+    """Reject malformed, unordered or unevidenced upstream merge records."""
+    previous: tuple[int, ...] = ()
+    for record in merges:
+        tag = record.get("tag") if isinstance(record, dict) else None
+        match = MERGE_TAG.fullmatch(tag) if isinstance(tag, str) else None
+        if (
+            match is None
+            or set(record) != {"tag", "commit", "issues", "evidence", "files"}
+            or not isinstance(record["commit"], str)
+            or re.fullmatch(r"[0-9a-f]{40}", record["commit"]) is None
+            or not isinstance(record["issues"], list)
+            or not record["issues"]
+            or any(type(issue) is not int or issue <= 0 for issue in record["issues"])
+            or not isinstance(record["evidence"], str)
+            or not isinstance(record["files"], dict)
+            or not record["files"]
+        ):
+            errors.append("invalid upstream merge record: " + str(tag))
+            continue
+        tag = str(record["tag"])
+        version = tuple(int(part) for part in match.groups())
+        if version <= previous:
+            errors.append("upstream merge records are not in increasing tag order: " + tag)
+        previous = version
+        try:
+            evidence = safe_path(root, record["evidence"]).is_file()
+        except ValueError:
+            evidence = False
+        if not evidence:
+            errors.append("missing upstream merge evidence: " + tag)
+        for name, entry in sorted(record["files"].items()):
+            if (
+                name not in files
+                or not isinstance(entry, dict)
+                or set(entry) != MERGE_ENTRY
+                or not all(is_identity(entry[key]) for key in MERGE_ENTRY)
+                or entry["before"] == entry["after"]
+                or entry["upstream_before"] == entry["upstream_after"]
+            ):
+                errors.append(f"invalid upstream merge entry: {tag} {name}")
+
+
 def compare(
     root: Path,
     baseline: dict[str, Any],
     allowed: dict[str, str],
     *,
     feature_changes: dict[str, Any] | None = None,
+    upstream_merges: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     errors: list[str] = []
     changed: list[str] = []
@@ -53,12 +112,33 @@ def compare(
     frozen = baseline.get("frozen")
     if not isinstance(files, dict) or not files or not isinstance(frozen, dict) or not frozen:
         raise ValueError("missing or empty branding inventory")
+    merges = upstream_merges or []
+    merge_errors: list[str] = []
+    validate_merges(root, files, merges, merge_errors)
+    errors.extend(merge_errors)
+    merged: list[str] = []
     for name, record in sorted(files.items()):
         current = identity(safe_path(root, name))
+        latest_upstream = record["upstream"]
+        chain = [] if merge_errors else [m for m in merges if name in m["files"]]
+        for merge in chain:
+            entry = merge["files"][name]
+            if entry["upstream_before"] != latest_upstream:
+                errors.append(f"upstream merge does not continue upstream history: {name}")
+            latest_upstream = entry["upstream_after"]
         if current is None:
             retired.append(name)
-        elif current != record["upstream"]:
+        elif current != latest_upstream:
             upstream.append(name)
+        if chain:
+            merged.append(name)
+        # Each exact merge record reverses one reviewed upstream change; every existing
+        # branding, feature and translation check then applies to the pre-merge identity.
+        for merge in reversed(chain):
+            entry = merge["files"][name]
+            if current != entry["after"]:
+                errors.append(f"unreviewed edit after upstream merge {merge['tag']}: {name}")
+            current = entry["before"]
         if current != record["prebrand"]:
             feature = feature_changes.get(name)
             if name in allowed or feature is None:
@@ -98,13 +178,29 @@ def compare(
             errors.append("frozen modification notice evidence changed: " + name)
     return {
         "result": "fail" if errors else "pass",
-        "upstream_tag": baseline.get("upstream_tag"),
-        "upstream_commit": baseline.get("upstream_commit"),
+        "upstream_tag": merges[-1].get("tag")
+        if merges and isinstance(merges[-1], dict)
+        else baseline.get("upstream_tag"),
+        "upstream_commit": merges[-1].get("commit")
+        if merges and isinstance(merges[-1], dict)
+        else baseline.get("upstream_commit"),
+        "baseline_upstream_tag": baseline.get("upstream_tag"),
         "prebrand_fork_commit": baseline.get("prebrand_fork_commit"),
         "rebrand_modified": changed,
         "feature_modified": features,
         "feature_allowlist": feature_changes,
         "upstream_modified": upstream,
+        "merge_modified": merged,
+        "merge_paths": {
+            str(merge.get("tag")): sorted(merge["files"])
+            for merge in merges
+            if isinstance(merge, dict) and isinstance(merge.get("files"), dict)
+        },
+        "upstream_merges": [
+            {key: merge.get(key) for key in ("tag", "commit", "issues", "evidence")}
+            for merge in merges
+            if isinstance(merge, dict)
+        ],
         "retired": retired,
         "allowlist": allowed,
         "errors": errors,
@@ -131,7 +227,27 @@ def check(root: Path) -> dict[str, Any]:
         ):
             raise ValueError("missing or unparsed upstream feature allowlist")
         features = feature_doc["files"]
-    return compare(root, json.loads(raw), allowed["files"], feature_changes=features)
+    merge_path = root / "config/upstream-merges.json"
+    merges: list[dict[str, Any]] = []
+    if merge_path.exists():
+        merge_doc = json.loads(merge_path.read_text())
+        if (
+            not isinstance(merge_doc, dict)
+            or set(merge_doc) != {"schema_version", "merges"}
+            or type(merge_doc.get("schema_version")) is not int
+            or merge_doc["schema_version"] != 1
+            or not isinstance(merge_doc.get("merges"), list)
+            or not merge_doc["merges"]
+        ):
+            raise ValueError("missing or unparsed upstream merge records")
+        merges = merge_doc["merges"]
+    return compare(
+        root,
+        json.loads(raw),
+        allowed["files"],
+        feature_changes=features,
+        upstream_merges=merges,
+    )
 
 
 def readable_report(result: dict[str, Any]) -> str:
@@ -143,9 +259,11 @@ def readable_report(result: dict[str, Any]) -> str:
         "",
         "Upstream: " + str(result.get("upstream_tag")),
         "Commit: " + str(result.get("upstream_commit")),
+        "Frozen prebrand baseline: " + str(result.get("baseline_upstream_tag")),
         "",
         "Rebrand paths require the canonical identity unit and unchanged PO overlays.",
         "Scientific-feature edits keep their exact before/after identities and evidence.",
+        "Upstream merges keep exact fork and upstream before/after identities and evidence.",
         "Earlier remediation includes SPDX/dates, dependency replacements and build fixes;",
         "see CHANGES.md and docs/provenance for component-specific history.",
         "This report grants no license rights and creates no allowlist entries.",
@@ -155,9 +273,11 @@ def readable_report(result: dict[str, Any]) -> str:
     def entry(path: str, reason: str) -> None:
         lines.append("<pre>" + html.escape(path + " — " + reason) + "</pre>")
 
+    merge_paths = result.get("merge_paths", {})
     sections = (
         ("Branding", result.get("rebrand_modified", [])),
         ("Scientific features", result.get("feature_modified", [])),
+        ("Upstream merges", result.get("merge_modified", [])),
         ("All modified upstream files", result.get("upstream_modified", [])),
         ("Retired upstream files", result.get("retired", [])),
     )
@@ -170,6 +290,12 @@ def readable_report(result: dict[str, Any]) -> str:
             if path in result.get("feature_allowlist", {}):
                 feature = result["feature_allowlist"][path]
                 reasons.append(f"#{feature['issue']}: {feature['reason']} ({feature['evidence']})")
+            for merge in result.get("upstream_merges", []):
+                if path in result.get("merge_modified", []) and path in merge_paths.get(
+                    str(merge.get("tag")), set()
+                ):
+                    issues = ", ".join("#" + str(issue) for issue in merge.get("issues") or [])
+                    reasons.append(f"Merged {merge['tag']} ({issues}; {merge['evidence']})")
             if not reasons:
                 reasons.append(
                     "Prebrand retirement/replacement; see CHANGES.md and docs/provenance."
