@@ -14926,7 +14926,7 @@
       "packaging_commit": "4a1946c8a103719c3ffe839d985b59e891b15fb9",
       "reason": "Original local c2 binary was not archived. Rebuilt unsigned in a disposable VM from byte-identical recorded inputs; only the golden image's freshly bootstrapped FPC compiler bytes differ, so compiled Mach-O entries differ.",
       "rebuilt_on": "2026-11-30",
-      "reviewed_in": "PENDING"
+      "reviewed_in": "https://github.com/pu-shd/navceleste/pull/221"
     },
     "replacement_requires_review": true
   },
