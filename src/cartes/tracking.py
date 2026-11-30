@@ -17,6 +17,8 @@ from cartes.upstream import TAG_RE
 UPSTREAM = "https://github.com/pchev/skychart.git"
 SHA = re.compile(r"[0-9a-f]{40}")
 CATEGORIES = {"replaced", "data", "security", "rebrand"}
+# Cartes was retired into this repository; notices may only be filed here.
+NOTICE_REPO = "pu-shd/navceleste"
 
 
 def load_rules(root: Path) -> dict[str, Any]:
@@ -195,7 +197,7 @@ def issue_body(delta: dict[str, Any], rules: dict[str, Any]) -> str:
             if found["replaced"] or found["data"]
             else ""
         )
-        + "Follow [the merge procedure](../blob/navceleste/docs/upstream-merge.md): "
+        + "Follow [the merge procedure](../blob/main/docs/upstream-merge.md): "
         "whole tags through a fork PR, delta licensing/provenance review, all fork gates, "
         "then a packaging pin PR and full VM build plus automated native test. "
         "Clean-room replacements must use a new spec and separate review/implementation "
@@ -211,8 +213,8 @@ def issue_body(delta: dict[str, Any], rules: dict[str, Any]) -> str:
 def upsert(
     runner: Runner, repo: str, delta: dict[str, Any], rules: dict[str, Any]
 ) -> dict[str, Any]:
-    if repo != "pu-shd/cartes":
-        raise CartesError("upstream notices are restricted to pu-shd/cartes")
+    if repo != NOTICE_REPO:
+        raise CartesError(f"upstream notices are restricted to {NOTICE_REPO}")
     version("refs/tags/" + delta["to"])
     if not SHA.fullmatch(delta["commit"]) or not SHA.fullmatch(delta["base_commit"]):
         raise CartesError("invalid upstream issue commit")
@@ -241,7 +243,7 @@ def upsert(
                 matches.append(item)
     if len(matches) > 1:
         raise CartesError("duplicate upstream notices require owner reconciliation")
-    url_pattern = r"https://github\.com/pu-shd/cartes/issues/[0-9]+"
+    url_pattern = r"https://github\.com/" + re.escape(NOTICE_REPO) + r"/issues/[0-9]+"
     existing = matches[0] if matches else None
     if existing:
         reported = re.search(
