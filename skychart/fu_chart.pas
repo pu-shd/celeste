@@ -33,7 +33,7 @@ interface
 
 uses
   BGRABitmap, BGRABitmapTypes, u_orbits,
-  pu_mount, pu_getdss, pu_imglist, pu_prepoint,
+  pu_mount, pu_getdss, pu_imglist, pu_prepoint, pu_indigui,
   u_translation, pu_detail, cu_skychart, u_constant, u_util, pu_image,
   gcatunit, pu_obslist, pu_mosaic, synacode,
   u_projection, Printers, Math, downloaddialog, IntfGraphics,
@@ -282,6 +282,8 @@ type
     SaveLabelColor: array[1..numlabtype] of Tcolor;
     PrintPreview: Tf_image;
     Fpop_scope: Tpop_scope;
+    Findigui: Tf_indigui;
+    FIndiGUIready: boolean;
     ScopeSlewing: boolean;
     FSendImageFits: TSendImageFits;
     FSendSelectRow: TSendSelectRow;
@@ -364,6 +366,8 @@ type
     procedure NewMosaic(ra,de: double; resizechart: boolean);
     procedure EndMosaic(Sender: TObject);
     procedure SendMosaic(Sender: TObject);
+    procedure ShowIndiGui(Sender: TObject);
+    procedure IndiGUIdestroy(Sender: TObject);
     function cmd_SetCursorPosition(x, y: integer): string;
     function cmd_SetGridEQ(onoff: string): string;
     function cmd_SetGrid(onoff: string): string;
@@ -553,14 +557,14 @@ begin
   MenuTelescopeToObsList.Caption := rsAddTelescope;
   MenuCursorToObsList.Caption := rsAddCursorPos;
   SearchName1.Caption := rsSearchByName;
-  nsearch1.Caption := infoname_url[1, 2];
-  nsearch2.Caption := infoname_url[2, 2];
-  nsearch3.Caption := infoname_url[3, 2];
-  nsearch4.Caption := infoname_url[4, 2];
+  nsearch1.Caption := infoname_url[1, 1];
+  nsearch2.Caption := infoname_url[2, 1];
+  nsearch3.Caption := infoname_url[3, 1];
+  nsearch4.Caption := infoname_url[4, 1];
   SearchMenu1.Caption := rsSearchByPosi;
-  search1.Caption := infocoord_url[1, 2];
-  search2.Caption := infocoord_url[2, 2];
-  search3.Caption := infocoord_url[3, 2];
+  search1.Caption := infocoord_url[1, 1];
+  search2.Caption := infocoord_url[2, 1];
+  search3.Caption := infocoord_url[3, 1];
   Telescope1.Caption := rsTelescope;
   TrackTelescope1.Caption := rsTrackTelesco;
   SlewCursor.Caption := rsSlewToCursor;
@@ -1399,7 +1403,7 @@ end;
 procedure Tf_chart.search1Click(Sender: TObject);
 var
   ra, de, a, h, l, b, le, be: double;
-  i: integer;
+  i,j: integer;
   sra, sde, dra,dde, url: string;
 begin
   i := TMenuItem(Sender).tag;
@@ -1415,7 +1419,11 @@ begin
     dde := trim(FormatFloat(f6,rad2deg * de));
     if (Copy(sde, 1, 1) <> '-') then
       sde := '%2b' + sde;
-    url := infocoord_url[i, 1];
+    if i<=infocoord_usemirror then
+      j:=SesameUrlNum+2
+    else
+      j:=2;
+    url := infocoord_url[i, j];
     url := StringReplace(url, '$RA', sra, []);
     url := StringReplace(url, '$DE', sde, []);
     url := StringReplace(url, '$DRA', dra, []);
@@ -1426,7 +1434,7 @@ end;
 
 procedure Tf_chart.nsearch1Click(Sender: TObject);
 var
-  i: integer;
+  i,j: integer;
   url, n: string;
 begin
   i := TMenuItem(Sender).tag;
@@ -1440,7 +1448,11 @@ begin
     if copy(n,1,6)='UCAC4-' then
       n[6]:=' ';
     n := EncodeURLElement(n);
-    url := infoname_url[i, 1];
+    if i<=infoname_usemirror then
+      j:=SesameUrlNum+2
+    else
+      j:=2;
+    url := infoname_url[i, j];
     url := StringReplace(url, '$ID', n, []);
     ExecuteFile(url);
   end;
@@ -4690,13 +4702,13 @@ begin
       txt := txt + rsSearchByName + ':' + blank;
       for i := 1 to infoname_maxurl do
       begin
-        txt := txt + '<a href="' + IntToStr(i) + '">' + infoname_url[i, 2] + '</a>,' + blank;
+        txt := txt + '<a href="' + IntToStr(i) + '">' + infoname_url[i, 1] + '</a>,' + blank;
       end;
       txt := txt + html_br;
       txt := txt + rsSearchByPosi + ':' + blank;
       for i := 1 to infocoord_maxurl do
       begin
-        txt := txt + '<a href="' + IntToStr(i + infoname_maxurl) + '">' + infocoord_url[i, 2] +
+        txt := txt + '<a href="' + IntToStr(i + infoname_maxurl) + '">' + infocoord_url[i, 1] +
           '</a>,' + blank;
       end;
       txt := txt + html_br;
@@ -7105,6 +7117,40 @@ begin
   Refresh(true,true);
 end;
 
+procedure Tf_chart.ShowIndiGui(Sender: TObject);
+begin
+  if FIndiGUIready and (
+    (Findigui.IndiServer<>sc.cfgsc.IndiServerHost) or
+    (Findigui.IndiPort<>sc.cfgsc.IndiServerPort))
+  then
+  begin
+    Findigui.Close;
+    while FIndiGUIready do begin
+      sleep(100);
+      Application.ProcessMessages;
+    end;
+    Wait(2);
+  end;
+
+  if not FIndiGUIready then begin
+    Findigui := Tf_indigui.Create(self);
+    ScaleDPI(Findigui);
+    Findigui.onGuiDestroy := IndiGUIdestroy;
+    Findigui.IndiServer := sc.cfgsc.IndiServerHost;
+    Findigui.IndiPort := sc.cfgsc.IndiServerPort;
+    Findigui.IndiDevice := '';
+    Findigui.ReadTimeout := sc.cfgsc.IndiReadTimeout;
+    FIndiGUIready := True;
+  end;
+
+  Findigui.Show;
+end;
+
+procedure Tf_chart.IndiGUIdestroy(Sender: TObject);
+begin
+  FIndiGUIready := False;
+end;
+
 procedure Tf_chart.NewMosaic(ra,de: double; resizechart: boolean);
 var i:integer;
     w: double;
@@ -7869,6 +7915,7 @@ begin
     Fpop_scope.SetLang;
     Fpop_scope.csc:=sc.cfgsc;
     Fpop_scope.onObservatoryCoord:=ObservatoryFromTelescope;
+    Fpop_scope.onIndiPanel:=ShowIndiGui;
   end;
   sc.cfgsc.autorefresh:=true;
   sc.cfgsc.UseSystemTime:=true;

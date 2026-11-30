@@ -45,7 +45,7 @@ uses
   pu_config_solsys, pu_config_chart, pu_config_system, pu_config_internet, pu_updcatalog,
   cu_radec, pu_config_calendar, pu_planetinfo, cu_sampclient, cu_vodata, pu_catgen,
   pu_obslist, fu_script, pu_scriptengine, u_constant, u_util, UScaleDPI, pu_configdirect,
-  u_ccdconfig, blcksock, synsock, dynlibs, FileUtil, ExtendedNotebook, LCLVersion, LCLType,
+  u_ccdconfig, blcksock, synsock, dynlibs, FileUtil, ExtendedNotebook, LCLVersion, LCLType, LazVersion,
   InterfaceBase, LCLIntf, SysUtils, Classes, Graphics, Forms, Controls, Menus,
   Math, StdCtrls, Dialogs, Buttons, ExtCtrls, ComCtrls, StdActns, types, cu_httpdownload,
   Printers, ActnList, IniFiles, Spin, Clipbrd, MultiFrame, ChildFrame, pu_selectlayout,
@@ -760,7 +760,6 @@ type
     procedure TelescopeMove(origin: string; ra, de: double);
     procedure TelescopeChange(origin: string; tc: boolean);
     procedure ApplyScript(Sender: TObject);
-    procedure IndiGUIdestroy(Sender: TObject);
     procedure PositionApply(Sender: TObject);
     procedure ZoomBarApply(Sender: TObject);
     function QuickDownload(url, fn: string): boolean;
@@ -1524,8 +1523,6 @@ begin
     catalog.GetGaiaVersion;
     f_search.cfgshr := catalog.cfgshr;
     f_search.showpluto := def_cfgsc.ShowPluto;
-    f_search.SesameUrlNum := cfgm.SesameUrlNum;
-    f_search.SesameCatNum := cfgm.SesameCatNum;
     f_search.onFindInfo := FindInfo;
     f_search.Init;
     if VerboseMsg then
@@ -3020,6 +3017,8 @@ begin
     SampClientCoordpointAtsky := TStringList.Create;
     SampClientImageLoadFits := TStringList.Create;
     SampClientTableLoadVotable := TStringList.Create;
+    SesameUrlNum := 0;
+    SesameCatNum := 3;
     step := 'Toolbar';
     if VerboseMsg then
       WriteTrace(step);
@@ -3545,23 +3544,9 @@ end;
 
 procedure Tf_main.TelescopePanelExecute(Sender: TObject);
 begin
-  if not IndiGUIready then
-  begin
-    f_indigui := Tf_indigui.Create(self);
-    ScaleDPI(f_indigui);
-    f_indigui.onDestroy := IndiGUIdestroy;
-    f_indigui.IndiServer := def_cfgsc.IndiServerHost;
-    f_indigui.IndiPort := def_cfgsc.IndiServerPort;
-    f_indigui.IndiDevice := '';
-    f_indigui.ReadTimeout := def_cfgsc.IndiReadTimeout;
-    IndiGUIready := True;
-  end;
-  f_indigui.Show;
-end;
-
-procedure Tf_main.IndiGUIdestroy(Sender: TObject);
-begin
-  IndiGUIready := False;
+  if MultiFrame1.ActiveObject is Tf_chart then
+    with MultiFrame1.ActiveObject as Tf_chart do
+      ShowIndiGui(Sender);
 end;
 
 procedure Tf_main.ListObjExecute(Sender: TObject);
@@ -6525,8 +6510,6 @@ begin
   NightVision := False;
   cfgm.MaxChildID := 0;
   cfgm.prtname := '';
-  cfgm.SesameUrlNum := 0;
-  cfgm.SesameCatNum := 3;
   cfgm.btnsize := 28;
   cfgm.btncaption := False;
   cfgm.configpage := 0;
@@ -8074,8 +8057,8 @@ begin
         cfgm.btncaption := ReadBool(section, 'BtnCaption', cfgm.btncaption);
         NightVision := ReadBool(section, 'NightVision', NightVision);
         cfgm.ClockColor := ReadInteger(section, 'ClockColor', cfgm.ClockColor);
-        cfgm.SesameUrlNum := ReadInteger(section, 'SesameUrlNum', cfgm.SesameUrlNum);
-        cfgm.SesameCatNum := ReadInteger(section, 'SesameCatNum', cfgm.SesameCatNum);
+        SesameUrlNum := ReadInteger(section, 'SesameUrlNum', SesameUrlNum);
+        SesameCatNum := ReadInteger(section, 'SesameCatNum', SesameCatNum);
         cfgm.prtname := ReadString(section, 'prtname', cfgm.prtname);
         cfgm.Paper := ReadInteger(section, 'Paper', cfgm.Paper);
         cfgm.PrinterResolution :=
@@ -9439,8 +9422,8 @@ begin
           WriteInteger(section, 'ClockColor', f_clock.Font.Color);
         if f_planetinfo <> nil then
           WriteBool(section, 'CenterAtNoon', f_planetinfo.CenterAtNoon);
-        WriteInteger(section, 'SesameUrlNum', f_search.SesameUrlNum);
-        WriteInteger(section, 'SesameCatNum', f_search.SesameCatNum);
+        WriteInteger(section, 'SesameUrlNum', SesameUrlNum);
+        WriteInteger(section, 'SesameCatNum', SesameCatNum);
         WriteString(section, 'prtname', cfgm.prtname);
         WriteInteger(section, 'Paper', cfgm.Paper);
         WriteInteger(section, 'PrinterResolution', cfgm.PrinterResolution);
@@ -10657,7 +10640,7 @@ begin
       if (not ok) then begin
         // online search
         f_search.Num:=Num;
-        f_search.SesameCatNum:=3;
+        SesameCatNum:=3;
         ok:=f_search.SearchOnline;
         if ok then begin
           num:=f_search.sesame_name;
