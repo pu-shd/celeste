@@ -220,6 +220,25 @@ To restore this prerequisite without keeping the old binary:
 No profile fixture, database, missing-test skip or relaxed fingerprint is added
 by this recovery documentation. This remains the known prerequisite after a wipe.
 
+### Reconstruction of 2026-11-30
+
+The original c2 binary was not available on the replacement operator Mac. It
+was rebuilt unsigned in a disposable VM, using steps 1 and 2 above, from
+packaging `4a1946c8` in its own worktree and output roots. The build input,
+packaging snapshot, Lazarus snapshot and SkyChart snapshot hashes are
+byte-identical to the original c2 record. The golden-image key
+(`cartes-golden-5977306eb2fd733b`), file count (1258) and Mach-O count (13)
+also match. The FPC compiler that the fresh golden image bootstraps from the
+same pinned commit hashes differently (`32537e1f…` instead of `35cd94bd…`).
+So the compiled Mach-O entries differ, and the installed-entry fingerprint is
+`c546ef1e…` instead of `f8cfa0fc…`.
+
+Following step 3, this reviewed replacement changes
+`config/upstream-profile-baseline.json`. The catalog keeps the original pin
+and records the replacement's inputs, reason and review link. The exact rebuild
+is still unverified. The reconstructed tree lives only under the operator's
+sign root. A later wipe needs the same reconstruction and review again.
+
 ## Remaining project decisions
 
 [#109](https://github.com/pu-shd/navceleste/issues/109) retains 469 REUSE
