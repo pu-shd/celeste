@@ -9663,6 +9663,183 @@
       "prepared_at": "2026-11-10T16:43:05Z",
       "provisional": true,
       "version": "1.0.0-rc.5"
+    },
+    {
+      "artifact_hashes": {
+        "build_input": "0d096d754ed14f38394e06ad1839bbc87346977919a1fa61f5b5c3c2a9a882ec",
+        "build_log": "30f8793a97807e3fbd15c126718b692249d4ac76855794f8c8e90bb874b22804",
+        "icon_export_environment": "5cb5be7540c24f4f0e1590d4ecd00d3185df1c35a5fdd7ea9919c7e44d59984e",
+        "legal_archive": "8798de69042ecb70deacebcd4071649caacc5de456efda83555a5bbef2c981f4",
+        "legal_assets_report": "cb7ec973cde353c60da35f830b2c9e323afe9571d8a49c8e295490610d067546",
+        "link_map_archive": "524c7599f3f01480f88fbb7fadb266489ab58eb490e7cf72c929645db2c7eaf1",
+        "link_map_report": "8d8fa496c087f28e543c16ead1570ad251497c9c4982872f4b996e965cc2b1e8",
+        "manifest": "156fa5d9edb21b485454db5be96d001968acdfa0d0ea5bf5712c8b8424785def",
+        "native_https_report": "3a16c29aa42f4d2c619490006dea0464be5745b4198211b9cab802ddb478db40",
+        "native_render_report": "d966ce4351769f351985dcd693d8e3c53dcc1d50eed3016a7fe25645ec793395",
+        "native_report": "4d9463828354f28f768918763f72c943b3268add5c0e43832e0c125bdf121059",
+        "native_star_report": "e37420d81907babda8e583bde07c010038080269adf11bc1225b19a84cafab32",
+        "optional_star_driver": "f1abc65dd560e8ef00647f36ac9875c6a84e5da0d8a0fc444d6fff906bdb4b18",
+        "packaging_snapshot": "7efc202e17b5aefbad6c93aaeb2dd1296489251f1b5b44b3d30e46c70ecaa0fa",
+        "product_icons_report": "23a4b756bb3bc30344bcd72aa50bf9b5f609e166cf4323f18e7dc04adf6be43f",
+        "profile_import_driver": "97a4fb6c732174ddbddb30138549bf189670f1158b0a69876abb4485098f423e",
+        "sbom": "61e1111b3c40b4ac50cfff01ee0f8b4cf7cf8520549108ab5284a3377c42349e",
+        "snapshot:archive:autoconf-aux": "ba885c1319578d6c94d46e9b0dceb4014caafe2490e437a0dbca3f270a223f5a",
+        "snapshot:archive:jpeg": "04705c110cb2469caa79fb71fba3d7bf834914706e9641a4589485c1f832565b",
+        "snapshot:archive:libpng": "86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad",
+        "snapshot:archive:openssl": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+        "snapshot:archive:spicesun": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
+        "snapshot:archive:xplanet": "61ed184b9392a56e4c66d8ab7e852d49368d0aab4bf98c815be954ce411f4701",
+        "snapshot:fpc": "89901bd50bfe13711996808da47e8fefb2bd0178146a57f8eff72aee277a81d4",
+        "snapshot:lazarus": "f13cfe50aee01e5adf5d9b46d7cbaf385dfb62b572bc874e62521f00587b2cac",
+        "snapshot:skychart": "f5d17b1ebed0089fd2d22378f71667eb258d3fc63607c4d472e19b5de5b2a3a3",
+        "source_archive": "c17580142aa5388f7faa121a031e283fa6b58d2681519405e31fc641de5f5c7e",
+        "source_notices": "195c94779cef4d3fe8c88a5dbb6f0ba3b6a6e25c53ed0fca55d5959bdfaff4a4"
+      },
+      "build_environment": {
+        "boundary": {
+          "backend": "vm",
+          "checks": [
+            {
+              "detail": "tart run without --dir or bridged networking",
+              "name": "no_host_shares",
+              "result": "pass"
+            },
+            {
+              "detail": "kern.hv_vmm_present=1",
+              "name": "virtual_machine",
+              "result": "pass"
+            },
+            {
+              "detail": "cartes",
+              "name": "guest_account",
+              "result": "pass"
+            },
+            {
+              "detail": "no shared folder mount",
+              "name": "no_shared_folders",
+              "result": "pass"
+            },
+            {
+              "detail": "sudo -n denied",
+              "name": "no_passwordless_sudo",
+              "result": "pass"
+            },
+            {
+              "detail": "0 valid identities",
+              "name": "no_signing_identities",
+              "result": "pass"
+            },
+            {
+              "detail": "no credential files",
+              "name": "no_credentials",
+              "result": "pass"
+            },
+            {
+              "detail": "profile unavailable",
+              "name": "no_notary_profile",
+              "result": "pass"
+            }
+          ],
+          "environment": "cartes-golden-871eb2ec224989d3",
+          "vm": {
+            "clone": "cartes-build-1.0.0-rc.7-4c740173",
+            "golden": "cartes-golden-871eb2ec224989d3",
+            "homebrew": "7.0.12",
+            "ipsw_build": "26B123",
+            "tart": "2.41.1"
+          }
+        },
+        "candidate": {
+          "file_count": 1329,
+          "macho_count": 11,
+          "version_plists": [
+            "NavCeleste CatGen.app/Contents/Info.plist",
+            "NavCeleste VarObs.app/Contents/Info.plist",
+            "NavCeleste.app/Contents/Info.plist"
+          ]
+        },
+        "lazarus_commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf",
+        "toolchain": {
+          "arch": "arm64",
+          "developer_tools": "27.2.0.0.1792721180",
+          "developer_tools_kind": "command_line_tools",
+          "fpc": "3.2.3",
+          "fpc_path": "/Users/cartes/toolchain/fpc/bin/fpc",
+          "fpc_sha256": "32537e1f78cbf254d64eb0914707af01ccb75cb8aa98abec8a81d3eee4774b29",
+          "fpcdir": "/Users/cartes/toolchain/fpc/lib/fpc/3.2.3",
+          "macos": "27.2",
+          "macos_sdk": "27.2",
+          "sdk_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+        }
+      },
+      "built_at": "2026-11-30T15:26:23Z",
+      "completed_build_stages": [
+        "prepared",
+        "built"
+      ],
+      "evidence_archive": {
+        "bytes": 857988,
+        "path": "candidate-evidence-1.0.0-rc.7.tar.xz",
+        "repository": "https://github.com/pu-shd/navceleste-archive",
+        "sha256": "728ab7b0dae44947f17da192831a8cf9b5ed948725d2fc455c92b03e0bacc046"
+      },
+      "history_is_release_approval": false,
+      "id": "upstream-4.3-5065/1.0.0-rc.7",
+      "inputs": "b10dacb1a52cd245",
+      "lock_hashes": {
+        "toolchain.lock.json": "a9c0d589c22a9f5c711c689cb658113c9cc2fa6396a79ed9096c33d561eea580",
+        "upstream.lock.json": "5193cbadd645d8388cb5db54a7276696ad3441e4bced1c31b02ea15317b34c32"
+      },
+      "native_checks": [
+        {
+          "kind": "automated",
+          "name": "launch.skychart",
+          "result": "pass"
+        },
+        {
+          "kind": "automated",
+          "name": "no_crash_report",
+          "result": "pass"
+        },
+        {
+          "kind": "automated",
+          "name": "launch.with_existing_upstream_profile",
+          "result": "pass"
+        },
+        {
+          "kind": "automated",
+          "name": "render.free_default_stars",
+          "result": "pass"
+        },
+        {
+          "kind": "automated",
+          "name": "catalog.optional_original",
+          "result": "pass"
+        },
+        {
+          "kind": "automated",
+          "name": "catalog.free_default",
+          "result": "pass"
+        },
+        {
+          "kind": "automated",
+          "name": "network.https_pins",
+          "result": "pass"
+        }
+      ],
+      "native_environment": {
+        "architecture": "arm64",
+        "hardware_arch": "arm64",
+        "macos": "27.2",
+        "operator_toolchain_present": true,
+        "subject_sha256": "156fa5d9edb21b485454db5be96d001968acdfa0d0ea5bf5712c8b8424785def"
+      },
+      "native_manual_tests_run": false,
+      "packaging_commit": "2a02170b43ead921b9d65549a62fa61d33ab00b0",
+      "prepared_at": "2026-11-30T15:05:55Z",
+      "profile_baseline_entries_sha256": "c546ef1ecf50c1c3ec4ee676b40fd60d57091493ad06f20a3ad0bb79d05e2528",
+      "provisional": true,
+      "version": "1.0.0-rc.7"
     }
   ],
   "git_audit": {
@@ -13340,6 +13517,118 @@
         }
       ]
     },
+    "b10dacb1a52cd245": {
+      "archives": [
+        {
+          "extract_to": "skychart/tools/data/jpleph/default-de441-1.bsp",
+          "format": "spk-subset",
+          "license": "LicenseRef-NAIF-Kernels",
+          "name": "jpl-de441-1",
+          "recipe": "skychart/data/ephemerides/default-de441-1.json",
+          "recipe_sha256": "e64af8f6074e418ed004bee1709de2014fa6aa26e22350f86385cae1d6e30ac9",
+          "sha256": "2266d055b5fdc423619e21e366d813e4c5516dcebf3c96d60b47e7bfd19cf14b",
+          "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de441_part-1.bsp",
+          "version": "441"
+        },
+        {
+          "extract_to": "skychart/tools/data/jpleph/default-de441-2.bsp",
+          "format": "spk-subset",
+          "license": "LicenseRef-NAIF-Kernels",
+          "name": "jpl-de441-2",
+          "recipe": "skychart/data/ephemerides/default-de441-2.json",
+          "recipe_sha256": "702219f9984ce3d713a1e9f6aaf72c8feb3122e10189e7c698f0894b8945f0bc",
+          "sha256": "f74ec00cbd80f877be13342762c3ec0d0321bc677baebac52e3a9186e262f584",
+          "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de441_part-2.bsp",
+          "version": "441"
+        },
+        {
+          "extract_to": "skychart/tools/data/jpleph/catoastro-planfit.bin",
+          "format": "planfit",
+          "license": "LicenseRef-NAIF-Kernels",
+          "name": "catoastro-planfit",
+          "recipe": "skychart/data/ephemerides/planfit.json",
+          "recipe_sha256": "f705063dffa0c1acf056e603f8ea95bac8fd14099ef7bd5d876f13c7ab51a0c6",
+          "sha256": "b661ff5cedd47e2a3b88d5efcc355f58226d9b6eaa24da2bc8a02f5a64fcb042",
+          "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/",
+          "version": "de441-fit-v1"
+        },
+        {
+          "extract_to": "skychart/native-sources/openssl",
+          "license": "Apache-2.0",
+          "name": "openssl",
+          "sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+          "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz",
+          "version": "3.5.9"
+        },
+        {
+          "extract_to": "skychart/BaseData/data-spicesun",
+          "license": "NOASSERTION",
+          "name": "spicesun",
+          "sha256": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
+          "url": "https://downloads.sourceforge.net/project/skychart/4-source_data/data_spicesun.tgz",
+          "version": "legacy-archive-sha6af3e926"
+        },
+        {
+          "extract_to": "skychart/native-sources/xplanet",
+          "format": "svn-snapshot",
+          "license": "GPL-2.0-or-later",
+          "name": "xplanet",
+          "recipe": "skychart/data/native/xplanet-svn-r224.json",
+          "recipe_sha256": "51c985894839000b348ea8357016762c62805fe82dd06a3e092d7fe2e788399f",
+          "sha256": "61ed184b9392a56e4c66d8ab7e852d49368d0aab4bf98c815be954ce411f4701",
+          "url": "https://svn.code.sf.net/p/xplanet/code/!svn/bc/224/trunk/",
+          "version": "svn-r224"
+        },
+        {
+          "extract_to": "skychart/native-sources/jpeg",
+          "license": "IJG",
+          "name": "jpeg",
+          "sha256": "04705c110cb2469caa79fb71fba3d7bf834914706e9641a4589485c1f832565b",
+          "url": "https://www.ijg.org/files/jpegsrc.v9f.tar.gz",
+          "version": "9f"
+        },
+        {
+          "extract_to": "skychart/native-sources/libpng",
+          "license": "libpng-2.0",
+          "name": "libpng",
+          "sha256": "86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad",
+          "url": "https://downloads.sourceforge.net/project/libpng/libpng16/1.6.59/libpng-1.6.59.tar.gz",
+          "version": "1.6.59"
+        },
+        {
+          "extract_to": "skychart/native-sources/autoconf-aux",
+          "license": "GPL-3.0-or-later WITH Autoconf-exception-3.0",
+          "name": "autoconf-aux",
+          "sha256": "ba885c1319578d6c94d46e9b0dceb4014caafe2490e437a0dbca3f270a223f5a",
+          "url": "https://ftp.gnu.org/gnu/autoconf/autoconf-2.72.tar.xz",
+          "version": "2.72"
+        }
+      ],
+      "patches": [],
+      "sources": [
+        {
+          "commit": "22c3ea65006108d40dca365964f527316a5230c2",
+          "name": "skychart",
+          "recovery_url": "https://github.com/pu-shd/navceleste.git",
+          "snapshot_sha256": "f5d17b1ebed0089fd2d22378f71667eb258d3fc63607c4d472e19b5de5b2a3a3",
+          "url": "https://github.com/pu-shd/navceleste.git"
+        },
+        {
+          "commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf",
+          "name": "lazarus",
+          "recovery_url": "https://gitlab.com/freepascal.org/lazarus/lazarus.git",
+          "snapshot_sha256": "f13cfe50aee01e5adf5d9b46d7cbaf385dfb62b572bc874e62521f00587b2cac",
+          "url": "https://gitlab.com/freepascal.org/lazarus/lazarus.git"
+        },
+        {
+          "commit": "12e49a77d1c5b801fe8e4a2f77df27aa3dce848b",
+          "name": "fpc",
+          "recovery_url": "https://gitlab.com/freepascal.org/fpc/source.git",
+          "snapshot_sha256": "89901bd50bfe13711996808da47e8fefb2bd0178146a57f8eff72aee277a81d4",
+          "url": "https://gitlab.com/freepascal.org/fpc/source.git"
+        }
+      ]
+    },
     "b84e7e89a6ce9cc1": {
       "archives": [
         {
@@ -14904,6 +15193,12 @@
     "entries_sha256": "f8cfa0fc1592c0dc83993f742819f379994f8a39104cd833b34610738ce44f73",
     "exact_rebuild_verified": false,
     "replacement": {
+      "archive": {
+        "bytes": 33920132,
+        "path": "profile-baseline-4.3-5054-c2.tar.xz",
+        "repository": "https://github.com/pu-shd/navceleste-archive",
+        "sha256": "76ef4a8ee61211fa2c1f362cc7a0950f2734ac1a91d13c460e593dabd2314edb"
+      },
       "candidate": {
         "file_count": 1258,
         "macho_count": 13,

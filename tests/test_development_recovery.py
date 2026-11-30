@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -16,7 +17,7 @@ def _catalog(root: Path) -> dict[str, Any]:
 def test_recovery_catalog_preserves_every_recorded_preparation(repo_root: Path) -> None:
     catalog = _catalog(repo_root)
     records = catalog["candidates"]
-    assert len(records) == 92
+    assert len(records) == 93
     assert len({row["id"] for row in records}) == len(records)
     assert len([row for row in records if row["id"].startswith("legacy/")]) == 88
     for row in records:
@@ -110,3 +111,37 @@ def test_recovery_inputs_use_remote_or_tracked_sources(repo_root: Path) -> None:
     assert audit["fresh_remote_clone"]["commit_ancestry_checks"] == (
         audit["unique_packaging_commits"] + audit["unique_source_commits"]
     )
+
+
+ARCHIVE_REPO = "https://github.com/pu-shd/navceleste-archive"
+
+
+def test_upstream_4_3_5065_candidate_and_retained_archives_are_recorded(repo_root: Path) -> None:
+    catalog = _catalog(repo_root)
+    row = next(r for r in catalog["candidates"] if r["id"] == "upstream-4.3-5065/1.0.0-rc.7")
+    assert row["version"] == "1.0.0-rc.7"
+    assert row["packaging_commit"] == "2a02170b43ead921b9d65549a62fa61d33ab00b0"
+    assert row["completed_build_stages"] == ["prepared", "built"]
+    assert row["history_is_release_approval"] is False and row["provisional"] is True
+    assert [c["result"] for c in row["native_checks"]] == ["pass"] * 7
+    assert row["native_manual_tests_run"] is False
+    inputs = catalog["input_sets"][row["inputs"]]
+    assert (
+        hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()[:16]
+        == (row["inputs"])
+    )
+    source = next(s for s in inputs["sources"] if s["name"] == "skychart")
+    assert source["commit"] == "22c3ea65006108d40dca365964f527316a5230c2"
+    assert source["snapshot_sha256"] == row["artifact_hashes"]["snapshot:skychart"]
+    for archive in (
+        row["evidence_archive"],
+        catalog["profile_baseline"]["replacement"]["archive"],
+    ):
+        assert archive["repository"] == ARCHIVE_REPO
+        assert re.fullmatch(r"[0-9a-f]{64}", archive["sha256"])
+        assert archive["path"].endswith(".tar.xz")
+    assert catalog["profile_baseline"]["replacement"]["archive"]["path"] == (
+        "profile-baseline-4.3-5054-c2.tar.xz"
+    )
+    guide = (repo_root / "docs/development-recovery.md").read_text()
+    assert "pu-shd/navceleste-archive" in guide

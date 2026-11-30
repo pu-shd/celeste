@@ -14,11 +14,15 @@ rebuild of the historical candidates have not been demonstrated.
 
 - Both Git histories, upstream tags, lockfiles, patches, approved artwork inputs,
   scientific input recipes, tests, build scripts and clean-room specifications.
-- [All 92 recorded preparations](evidence/candidates/README.md), including incomplete
-  attempts. The adjacent catalog records 92 packaging/harness commits and 81
-  application commits, all verified reachable from the published branch histories
-  before the reset. A fresh bare clone from GitHub independently passed all 173
-  commit-ancestry checks without using this checkout's objects. It includes input URLs/commits, archive and recipe hashes,
+- [All 93 recorded preparations](evidence/candidates/README.md), including incomplete
+  attempts. The catalog's dated 2026-11-12 Git audit covers the first 92
+  preparations: 92 packaging/harness commits and 81 application commits, all
+  verified reachable from the published branch histories before the reset. A
+  fresh bare clone from GitHub independently passed all 173 commit-ancestry
+  checks without using this checkout's objects. The 93rd record,
+  `upstream-4.3-5065/1.0.0-rc.7`, uses packaging `2a02170b` and source
+  `22c3ea65`. Both commits were checked as reachable from a fresh clone when the
+  record was added. The catalog includes input URLs/commits, archive and recipe hashes,
   lockfile hashes, generated-artifact identities, platform details and available
   native outcomes. It contains curated metadata, not raw state dumps or binaries.
 - [Rights-review decisions and remaining work](plans/rights-review-handoff.md),
@@ -236,8 +240,27 @@ So the compiled Mach-O entries differ, and the installed-entry fingerprint is
 Following step 3, this reviewed replacement changes
 `config/upstream-profile-baseline.json`. The catalog keeps the original pin
 and records the replacement's inputs, reason and review link. The exact rebuild
-is still unverified. The reconstructed tree lives only under the operator's
-sign root. A later wipe needs the same reconstruction and review again.
+is still unverified.
+
+The reconstructed `candidate`, `candidate-manifest.json` and `logs` are kept
+in the private repository `pu-shd/navceleste-archive` as
+`profile-baseline-4.3-5054-c2.tar.xz` (SHA-256 `76ef4a8e…`; the full value
+is in the catalog). The regenerable `prepared` inputs are omitted. Before
+upload, a fresh clone of that repository was restored into an empty sign root
+and passed the unchanged pin and tree check. On a new machine:
+
+```zsh
+gh repo clone pu-shd/navceleste-archive ../navceleste-archive
+cd ../navceleste-archive
+shasum -a 256 -c <<< "76ef4a8ee61211fa2c1f362cc7a0950f2734ac1a91d13c460e593dabd2314edb  profile-baseline-4.3-5054-c2.tar.xz"
+mkdir -p "$CARTES_SIGN_ROOT"
+tar -xJf profile-baseline-4.3-5054-c2.tar.xz -C "$CARTES_SIGN_ROOT"
+```
+
+With the baseline restored, the native test needs no new reconstruction or
+review. That repository also holds the rc.7 reports, logs and incoming-tag scan
+evidence (`candidate-evidence-1.0.0-rc.7.tar.xz`), which the catalog record
+references.
 
 ## Remaining project decisions
 
