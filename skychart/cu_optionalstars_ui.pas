@@ -77,13 +77,21 @@ end;
 procedure TOptionalCatalogAction.Click(Sender: TObject);
 var Dialog: TForm; Downloader: TOriginalDownloader; Converter, Bright: String;
     I: Integer; Status: THipInstallResult;
+{$ifdef darwin}
+    BundleContents: String;
+{$endif}
 begin
   Dialog := CreateHipTermsDialog(Owner);
   try
     if Dialog.ShowModal <> mrYes then Exit;
   finally Dialog.Free; end;
   {$ifdef darwin}
-  Converter := IncludeTrailingPathDelimiter(AppRoot) + CatGenBundleName + '/Contents/MacOS/' + CatGenExecutable;
+  BundleContents := FindCelesteBundleContents(ParamStr(0));
+  if BundleContents <> '' then
+    Converter := IncludeTrailingPathDelimiter(BundleContents) + 'Helpers/'
+  else
+    Converter := IncludeTrailingPathDelimiter(AppRoot);
+  Converter := Converter + CatGenBundleName + '/Contents/MacOS/' + CatGenExecutable;
   {$else}
   Converter := IncludeTrailingPathDelimiter(ExtractFileDir(ParamStr(0))) + 'catgen';
   {$endif}
