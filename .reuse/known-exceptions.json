@@ -35,41 +35,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "50d24253593bba09472a8dd2539b65002a73cc7ff98a4b3d37ccab7bebe0dc9c"
     },
-    "system_integration/MacOSX/data/openssl-mac.tgz": {
-      "issue": "https://github.com/pu-shd/cartes/issues/38",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "ed46ca9aaf5e06f67de72430a31981a9be8898767ec51de03297d59cc42571d5"
-    },
-    "system_integration/MacOSX/data/xplanet-mac.tgz": {
-      "issue": "https://github.com/pu-shd/cartes/issues/38",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "876fa1a6f156505c9813d1d4bcfe5f39ca8e0316ec1e43b1bba1aa4e4f6bf025"
-    },
-    "system_integration/Windows/data/openssl-win32.zip": {
-      "issue": "https://github.com/pu-shd/cartes/issues/38",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "b792e3c1c75011d3bafa58b3dcc483071a6dce30bd8d696e6b3999abd14c0571"
-    },
-    "system_integration/Windows/data/openssl-win64.zip": {
-      "issue": "https://github.com/pu-shd/cartes/issues/38",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "cfc793bd812ab2c577eebf12bcda438b07e69dbf6239776f929c28eed1d800b9"
-    },
-    "system_integration/Windows/data/sqlite3.zip": {
-      "issue": "https://github.com/pu-shd/cartes/issues/38",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "d234763f0856a88abcdf89d69106ad58c83ce1d6f2913726c6ebb51fe1eadfb4"
-    },
-    "system_integration/Windows/data/sqlite3_x64.zip": {
-      "issue": "https://github.com/pu-shd/cartes/issues/38",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "ba2f971c1bb80de9b6605b4d90c8fdf2b52e93d41fcb05999cd30283724fe9c6"
-    },
-    "system_integration/Windows/data/xplanet-windows.zip": {
-      "issue": "https://github.com/pu-shd/cartes/issues/38",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "0c30a4f74f3eadb83dc0b5364ec63bec92f51913c1e24a4650420b4a87212725"
-    },
     "tools/Lazarus_Patch/PascalScriptCOM.patch": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

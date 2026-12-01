@@ -6,3 +6,7 @@ data/sources/geonames/*.txt binary
 
 # Preserve the vendored Synapse source's CRLF format during local edits.
 skychart/component/synapse/synautil.pas -text whitespace=cr-at-eol
+
+# Preserve the native Windows command wrappers' line endings.
+install.cmd -text whitespace=cr-at-eol
+uninstall.cmd -text whitespace=cr-at-eol

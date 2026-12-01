@@ -240,6 +240,45 @@
       },
       "after": null
     },
+    "Makefile.in": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "1675db927a93c18c05d9a80af1e938aa9603433d"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "4a36239a747c4f87e6574825acc7c16ce01ab812"
+      }
+    },
+    "install.cmd": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e102641a8ff23486c8e3f7b0947c88c4bb531289"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "5bffd81e89ec5689c920526c0cd062b2acaa9f92"
+      }
+    },
+    "install_win.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "0b1dc41f001d3a18e057f89f500ceef378ce8ff5"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "b2a60be8f35f4587eb286b97336487d8e02d581e"
+      }
+    },
     "skychart/component/synapse/synautil.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -567,6 +606,76 @@
       "before": {
         "mode": "100644",
         "git_blob_sha1": "ac18cb485c11acec576fea214a699eb30af7024c"
+      },
+      "after": null
+    },
+    "system_integration/MacOSX/data/openssl-mac.tgz": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4e3f931ce461aecb52c1c371aabfb66a69118f00"
+      },
+      "after": null
+    },
+    "system_integration/MacOSX/data/xplanet-mac.tgz": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b48b2a0715e9e9330ee85a39b8f22957322c4ad5"
+      },
+      "after": null
+    },
+    "system_integration/Windows/data/openssl-win32.zip": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d6b2412ef182c953c686b1f7990742375e52be1e"
+      },
+      "after": null
+    },
+    "system_integration/Windows/data/openssl-win64.zip": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "675f73561216c8716685d58bfb2720fc6568bbde"
+      },
+      "after": null
+    },
+    "system_integration/Windows/data/sqlite3.zip": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "05a09c775aa182af50cd281db4c59551f50fa717"
+      },
+      "after": null
+    },
+    "system_integration/Windows/data/sqlite3_x64.zip": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ebb1f15bf5305dde4893fb5a571db84c604f8c7d"
+      },
+      "after": null
+    },
+    "system_integration/Windows/data/xplanet-windows.zip": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "4235c0650da634d9d39be26070d956c67f9b1009"
       },
       "after": null
     },
@@ -4297,6 +4406,32 @@
       "after": {
         "mode": "100755",
         "git_blob_sha1": "2c5ddcb38e17918bd6f737bd06a2f671dfe3bdda"
+      }
+    },
+    "uninstall.cmd": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "20be933c35a05ee40a6d40af62fe317e5d7c531f"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "db64c16c09138b493340bbc0daf602f89bdb8610"
+      }
+    },
+    "uninstall_win.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "c72689be7cb9ab780ed107704945d88cea209f9a"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "270e93ab9dbe90d9445a51f8ddb28814e5927e8a"
       }
     }
   }

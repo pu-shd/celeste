@@ -9,7 +9,7 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 68 | 433 |
+| REUSE metadata exceptions | 501 | 61 | 440 |
 | ScanCode review exceptions | 62 | 0 | 62 |
 | Installed-data rights records | 133 | 0 | 133 |
 
@@ -21,6 +21,9 @@ files and 59 retired files. The ledger retains previous identities for the
 twelve replacements. CI reconstructs and checks the starting fingerprint.
 
 ## Established evidence
+
+- [Legacy runtime archives](legacy-runtime-archives.md) give way to pinned
+  source builds and explicit Windows runtime inputs.
 
 - [Original build files](original-build-file-grants.md) retain the original
   author’s GPL grant for 32 source-only build, install and reference files.
