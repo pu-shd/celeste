@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "https://github.com/pu-shd/navceleste.git",
       "ref": "refs/heads/main",
-      "commit": "22c3ea65006108d40dca365964f527316a5230c2",
+      "commit": "52b2b295386410a447c0d4f11a85eb8a42d55d04",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -101,42 +101,43 @@
   ],
   "patches": [],
   "vendored_binaries": [],
-  "excluded_install_targets": [
-    {
-      "target": "install_nonfree",
-      "reason": "Installs data/quicksat including a Windows quicksat.exe and nonfree data; not redistributable without separate review"
-    }
-  ],
+  "excluded_install_targets": [],
   "license_review": [
     {
       "component": "SkyChart application and libraries",
-      "status": "open",
-      "notes": "Evidence-backed #49 review resolves 42 prior ScanCode findings and 32 REUSE metadata records using original grants and the existing package elections. Remaining source inventories are 20 ScanCode and 469 REUSE exceptions, with no broad compiled-license allowlist expansion. The original clean-room replacements and forbidden-unit gates remain unchanged. See source docs/provenance/rights-review-ledger.md and its per-path JSON. Application/source release clearance remains open; this is not blanket approval."
+      "status": "approved",
+      "notes": "All 501 REUSE findings and 62 ScanCode findings are resolved through original grants, reviewed substitutions or retirement. The combined application uses GPL-3.0-or-later with the original component notices. The candidate passes the complete source and link-map checks.",
+      "evidence": "https://github.com/pu-shd/navceleste/blob/52b2b295386410a447c0d4f11a85eb8a42d55d04/docs/provenance/rights-review-ledger.md"
     },
     {
       "component": "Base data installed by install_data and install_doc",
-      "status": "open",
-      "notes": "The default-star finding remains resolved by #117: Gaia DR3 plus exactly70 selected pre-Hipparcos BSC facts ship by default; the original ESA catalog is only an explicitly consented private download/conversion. Subsequent original-grant review resolves24 of the prior133 other data records, leaving109 pending. All1181 installed data hashes/sizes remain unchanged. Exact historical LCL, original English-resource, X.org color-table and license-document evidence is recorded in source docs/provenance/rights-review-ledger.md. Remaining data rights and release clearance stay open."
+      "status": "approved",
+      "notes": "All 133 pending installed-data records are resolved. The strict macOS installer verifies 1,122 reviewed data files. install_doc stages only the original NavCeleste release notes and VarObs guide.",
+      "evidence": "https://github.com/pu-shd/navceleste/blob/52b2b295386410a447c0d4f11a85eb8a42d55d04/docs/provenance/rights-review-ledger.md"
     },
     {
       "component": "Source-built OpenSSL3.5 LTS",
       "status": "approved",
-      "notes": "Pinned Apache-2.0 OpenSSL3.5.9 source built/self-tested in Apple Silicon VM, macOS11 target and @rpath IDs. Complete original LICENSE.txt/AUTHORS.md installed and retained in legal/source archives; c71 VM/native/legal/SBOM gates pass. This component approval does not clear application/data review."
+      "notes": "The pinned Apache-2.0 OpenSSL 3.5.9 source is built and self-tested on Apple Silicon. The full original license and author notices accompany the application and corresponding source.",
+      "evidence": "https://github.com/pu-shd/navceleste/blob/52b2b295386410a447c0d4f11a85eb8a42d55d04/docs/provenance/openssl.md"
     },
     {
       "component": "Source-built xplanet and image libraries",
       "status": "approved",
-      "notes": "Pinned SVN-r224 xplanet, JPEG9f and libpng1.6.59 built/self-tested in VM with macOS11 target, strict maps and37 render probes. Full original xplanet/libsgp4sdp4/IJG/libpng/Autoconf notices, source archives and unchanged FreeMono preferred sources/font exception are retained. c71 normal VM/native/legal/source gates pass; other application/data rights stay open."
+      "notes": "The pinned GPL-2.0-or-later Xplanet SVN r224, IJG JPEG 9f and libpng 1.6.59 are built from source. Original licenses, credit lines, FreeMono preferred sources and font exception accompany the distribution.",
+      "evidence": "https://github.com/pu-shd/navceleste/blob/52b2b295386410a447c0d4f11a85eb8a42d55d04/docs/provenance/xplanet.md"
     },
     {
       "component": "Free Pascal RTL and Lazarus LCL (statically linked)",
       "status": "approved",
-      "notes": "Original FPC RTL/LCL static-linking exceptions retained verbatim with complete notices. Full pinned FPC compiler/RTL and Lazarus sources are in corresponding source, including compiler GPL and runtime/LCL license/exception texts. This does not claim a blanket absence of source obligations; separately licensed Lazarus components retain their own grants and credits."
+      "notes": "Pinned complete Free Pascal and Lazarus source accompanies the release. The original static-linking exceptions, compiler GPL terms, Lazarus component notices and Pascal Script credit are retained.",
+      "evidence": "https://github.com/pu-shd/navceleste/blob/750d20393d05c950ace6f8d304b99bed400b5520/docs/provenance/complete-source.md"
     },
     {
-      "component": "quicksat nonfree data",
-      "status": "excluded",
-      "notes": "install_nonfree is not run"
+      "component": "Optional external satellite runtime interface",
+      "status": "approved",
+      "notes": "The reviewed application retains its optional private satellite runtime interface. QuickSat, its magnitude file and documentation, and the nonfree install target were removed from release and corresponding source.",
+      "evidence": "https://github.com/pu-shd/navceleste/blob/52b2b295386410a447c0d4f11a85eb8a42d55d04/docs/provenance/private-satellite-runtime.md"
     }
   ],
   "based_on": {

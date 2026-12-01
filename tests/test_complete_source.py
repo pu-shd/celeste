@@ -64,7 +64,7 @@ def test_complete_source_rejects_missing_pipeline(tmp_path: Path) -> None:
 def test_prepare_retains_locked_fpc_and_complete_bundle(
     repo_copy: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from cartes import fetch, gitcheck, sourcebundle, stages
+    from cartes import fetch, gitcheck, rights_review, sourcebundle, stages
     from tests.fakes import FakeRunner
 
     checked: list[tuple[str, str, bool]] = []
@@ -101,6 +101,7 @@ def test_prepare_retains_locked_fpc_and_complete_bundle(
         }
 
     monkeypatch.setattr(fetch, "fetch_all", fetch_all)
+    monkeypatch.setattr(rights_review, "check", lambda root: {"installed_data_files": 1})
     monkeypatch.setattr(fetch, "fetch_git", fetch_git)
     monkeypatch.setattr(fetch, "git_snapshot", snapshot)
     monkeypatch.setattr(fetch, "fetch_archives", lambda *args: {})

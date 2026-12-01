@@ -7,16 +7,12 @@ from cartes.errors import StateError
 from cartes.stages import _require_license_clearance
 
 
-def test_partial_rights_progress_keeps_application_and_data_release_reviews_open(
-    repo_root: Path,
-) -> None:
-    review = locks.load_upstream(repo_root).raw["license_review"]
-    assert {row["component"] for row in review if row["status"] == "open"} == {
-        "SkyChart application and libraries",
-        "Base data installed by install_data and install_doc",
-    }
-    with pytest.raises(StateError, match="license review has open items"):
-        _require_license_clearance(repo_root)
+def test_current_packaging_license_review_is_complete(repo_root: Path) -> None:
+    lock = locks.load_upstream(repo_root)
+    assert lock.licenses_approved
+    assert len(lock.raw["license_review"]) == 6
+    assert all(item["evidence"].startswith("https://") for item in lock.raw["license_review"])
+    _require_license_clearance(repo_root)
 
 
 def test_publish_clearance_checks_the_prepared_source_commit_and_inventories(
@@ -46,6 +42,16 @@ def test_publish_clearance_checks_the_prepared_source_commit_and_inventories(
 @pytest.mark.parametrize(
     ("inventory", "mutation"),
     [
+        (
+            "ledger",
+            {
+                "schema_version": 1,
+                "release_approved": False,
+                "counts": {"reuse": 0, "scancode": 0, "installed_data": 0},
+                "pending": {"reuse": [], "scancode": [], "installed_data": []},
+                "installed_data_count": 1,
+            },
+        ),
         ("reuse", {"files": {"x": {}}}),
         ("pending", {"x": "a"}),
         ("data", {"files": [{"path": "x", "review": "pending", "license": "NOASSERTION"}]}),
@@ -65,6 +71,7 @@ def test_pinning_source_approval_rejects_open_inventory_items(
             rights.LEDGER,
             {
                 "schema_version": 1,
+                "release_approved": True,
                 "counts": dict.fromkeys(categories, 0),
                 "pending": {key: [] for key in categories},
                 "installed_data_count": 1,

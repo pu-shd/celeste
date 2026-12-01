@@ -32,6 +32,7 @@ def check(root: Path) -> dict[str, Any]:
         categories = ("reuse", "scancode", "installed_data")
         if (
             ledger["schema_version"] != 1
+            or ledger["release_approved"] is not True
             or ledger["counts"] != dict.fromkeys(categories, 0)
             or ledger["pending"] != {key: [] for key in categories}
             or documents[REUSE]["files"] != {}
