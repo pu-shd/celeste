@@ -310,6 +310,19 @@
       },
       "after": null
     },
+    "skychart/pu_main.lfm": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "fca3dfdd72a4b12737485f2b5b3540c3f1f0f1aa"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "77aadf13bc050b2f01be1e85926c67e1f39e948c"
+      }
+    },
     "skychart/pu_main.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -2376,6 +2389,19 @@
       },
       "after": null
     },
+    "tools/data/Themes/default/starshape.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e997174ebde6f6701071c17c51a08a4cbd578a64"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "404c8f11928f6f7ba8149d8bd29f247ca569ef90"
+      }
+    },
     "tools/data/deltat/leap-seconds.list": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -2387,6 +2413,110 @@
       "after": {
         "mode": "100644",
         "git_blob_sha1": "0b5b000f8eddb78d779471f38a46b3f1260281c6"
+      }
+    },
+    "tools/data/stars/PhotoBW.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "4219e58c735e2e7eba65c02a92e7e971dbdb3b8e"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "e03af5f08c6dda09729a861eeca6bde426a4a95e"
+      }
+    },
+    "tools/data/stars/PhotoColor.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "acbf8e9af9975ce5d5eb5cad705481efcd75b8c8"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "b17644984df8f5d3eb81187cc3a0ebe0a09ad8af"
+      }
+    },
+    "tools/data/stars/PhotoHighColor.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "93ac3f54e7c26d031713144dfbb1b4c6e1d7a194"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "c66e9a322c7895b928b8c25438a814aaab72cf8c"
+      }
+    },
+    "tools/data/stars/PhotoPastel.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "f84199e72f84b2bc6addcae7f1554da4a0eed2da"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "6a6d9dfe3a41bc487eb8bb43fbbc701a05633301"
+      }
+    },
+    "tools/data/stars/StarsBW.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "76dbab607363f7eb259f1a4bf3aa56ead15686d2"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "d0c6a39686d91b2234172f883ddc1de24e9aa679"
+      }
+    },
+    "tools/data/stars/StarsColor.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "9b37e51b6058c825c69ff1c1de80186dccabf9c4"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "404c8f11928f6f7ba8149d8bd29f247ca569ef90"
+      }
+    },
+    "tools/data/stars/StarsHighColor.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "826b33bed6462de12a22b3396bf5807c58d8936e"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "261d54c72a1da741b601f51fc07d7db5df6c8855"
+      }
+    },
+    "tools/data/stars/StarsPastel.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/star-atlases.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "e3bbc71e1951a78bffb17d3ea5240da7cb80a62d"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "3d98ceec4dfd892c8fbed0a1633b5313867e4428"
       }
     }
   }

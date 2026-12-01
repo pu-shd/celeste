@@ -42,5 +42,6 @@ def test_all_breeze_outputs_and_svg_sources_have_original_grants() -> None:
     for path, expected in proof["inputs"].items():
         assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == expected
     assert "816" in (ROOT / "NOTICES.txt").read_text()
-    for name in ["arrow.bmp", "compass.bmp", "retic.cur", "starshape.bmp"]:
+    for name in ["arrow.bmp", "compass.bmp", "retic.cur"]:
         assert "data/Themes/default/" + name in pending
+    assert manifest["tools/data/Themes/default/starshape.bmp"]["review"] == "approved"

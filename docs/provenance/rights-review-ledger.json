@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Existing positive evidence and installed-data rights; no blanket approval, removal or implementation rewrite.",
   "counts": {
-    "reuse": 271,
+    "reuse": 262,
     "scancode": 5,
-    "installed_data": 108
+    "installed_data": 99
   },
   "original_counts": {
     "reuse": 501,
@@ -212,6 +212,7 @@
       "tools/cat/vsx/vsxv.prj",
       "tools/cat/wds/ReadMe",
       "tools/cat/wds/wds.prj",
+      "tools/data/Themes/default/starshape.bmp",
       "tools/data/Themes/src/generateIcons.py",
       "tools/data/constellation/src/figures/convconstlunit1.pas",
       "tools/data/constellation/src/figures/xhipconstl1.pas",
@@ -239,6 +240,14 @@
       "tools/data/language/lclstrconsts.zh-cn.po",
       "tools/data/language/skychart.en.po",
       "tools/data/language/skychart.po",
+      "tools/data/stars/PhotoBW.bmp",
+      "tools/data/stars/PhotoColor.bmp",
+      "tools/data/stars/PhotoHighColor.bmp",
+      "tools/data/stars/PhotoPastel.bmp",
+      "tools/data/stars/StarsBW.bmp",
+      "tools/data/stars/StarsColor.bmp",
+      "tools/data/stars/StarsHighColor.bmp",
+      "tools/data/stars/StarsPastel.bmp",
       "tools/sac_images/ongc_dss.pas",
       "tools/sac_images/ongc_img.lpr",
       "tools/sac_images/sac_dss.pas",
@@ -306,6 +315,7 @@
       "varobs/splashunit.lfm"
     ],
     "installed_data": [
+      "data/Themes/default/starshape.bmp",
       "data/deltat/leap-seconds.list",
       "data/language/lclstrconsts.ca.po",
       "data/language/lclstrconsts.cs.po",
@@ -330,13 +340,21 @@
       "data/language/lclstrconsts.zh-cn.po",
       "data/language/skychart.en.po",
       "data/planet/COPYING",
-      "data/planet/rgb.txt"
+      "data/planet/rgb.txt",
+      "data/stars/PhotoBW.bmp",
+      "data/stars/PhotoColor.bmp",
+      "data/stars/PhotoHighColor.bmp",
+      "data/stars/PhotoPastel.bmp",
+      "data/stars/StarsBW.bmp",
+      "data/stars/StarsColor.bmp",
+      "data/stars/StarsHighColor.bmp",
+      "data/stars/StarsPastel.bmp"
     ]
   },
   "installed_data_count": 1181,
   "unchanged_installed_data_sha256": "f4541698a46ac6e0adce3522cb17c12fca5eba4ba78e5cb3ae12ea4aeba1c49d",
   "installed_data_groups": {
-    "data/Themes": 4,
+    "data/Themes": 3,
     "data/alias": 1,
     "data/common_names": 7,
     "data/constellation": 24,
@@ -348,8 +366,7 @@
     "data/planet": 13,
     "data/sample": 9,
     "data/script": 6,
-    "data/spice_eph": 1,
-    "data/stars": 8
+    "data/spice_eph": 1
   },
   "pending": {
     "reuse": [
@@ -780,14 +797,6 @@
       {
         "path": "tools/data/Themes/default/retic.cur",
         "sha256": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/default/starshape.bmp",
-        "sha256": "4901f92bf01ef5add77136dadf4ce74a31a1d81ed65c0cdc137eb48c8941392a",
         "status": "pending",
         "group": "legacy graphics",
         "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
@@ -2090,70 +2099,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/stars/PhotoBW.bmp",
-        "sha256": "7b1b9568c211afe1967fab0072c277866edc2122782a113b79bdc327b804c095",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/stars/PhotoColor.bmp",
-        "sha256": "f66095a60eb93f01915d689437e624795816f136acd35e3c1467b5959ee9f534",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/stars/PhotoHighColor.bmp",
-        "sha256": "f673e22bef79766bb5c6419d3f6b13eeac2353ce977ebc5e5e788defd2876d5b",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/stars/PhotoPastel.bmp",
-        "sha256": "de5601f35aa4bfcd7a3e7769cd9bc460f33de83d007e17c0c12f88186f879f7c",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/stars/StarsBW.bmp",
-        "sha256": "85af2e8b776d37dd06e5656c0e793ea591af7c9aa40c227c08fe2fafd1e2b10d",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/stars/StarsColor.bmp",
-        "sha256": "55c4abd536c2261137ec0945412b2b0c9be49ae0d4885b590239b1f3644eacdb",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/stars/StarsHighColor.bmp",
-        "sha256": "3a763ecec4a61eca673ad6823f25b1b43c2bcd6d14022188b22ce128e72f6556",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/stars/StarsPastel.bmp",
-        "sha256": "744dd5fce713ae8c6e48359ba727e814b018f627af6fb4cb026c1c7de7bef127",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/zoneinfo/maketz.sh",
         "sha256": "00aec506571c9f84c9480a478b08adbf87f2b9a2f99c025d2c0fb574a5253e88",
         "status": "pending",
@@ -2582,13 +2527,6 @@
       {
         "path": "data/Themes/default/retic.cur",
         "sha256": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/Themes/default/starshape.bmp",
-        "sha256": "4901f92bf01ef5add77136dadf4ce74a31a1d81ed65c0cdc137eb48c8941392a",
         "status": "pending",
         "group": "legacy graphics",
         "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
@@ -3264,62 +3202,6 @@
         "status": "pending",
         "group": "scientific time and ephemeris data",
         "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights."
-      },
-      {
-        "path": "data/stars/PhotoBW.bmp",
-        "sha256": "7b1b9568c211afe1967fab0072c277866edc2122782a113b79bdc327b804c095",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/stars/PhotoColor.bmp",
-        "sha256": "f66095a60eb93f01915d689437e624795816f136acd35e3c1467b5959ee9f534",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/stars/PhotoHighColor.bmp",
-        "sha256": "f673e22bef79766bb5c6419d3f6b13eeac2353ce977ebc5e5e788defd2876d5b",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/stars/PhotoPastel.bmp",
-        "sha256": "de5601f35aa4bfcd7a3e7769cd9bc460f33de83d007e17c0c12f88186f879f7c",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/stars/StarsBW.bmp",
-        "sha256": "85af2e8b776d37dd06e5656c0e793ea591af7c9aa40c227c08fe2fafd1e2b10d",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/stars/StarsColor.bmp",
-        "sha256": "55c4abd536c2261137ec0945412b2b0c9be49ae0d4885b590239b1f3644eacdb",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/stars/StarsHighColor.bmp",
-        "sha256": "3a763ecec4a61eca673ad6823f25b1b43c2bcd6d14022188b22ce128e72f6556",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/stars/StarsPastel.bmp",
-        "sha256": "744dd5fce713ae8c6e48359ba727e814b018f627af6fb4cb026c1c7de7bef127",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
       }
     ]
   },
@@ -3386,6 +3268,16 @@
   },
   "tracking_note": "original_tracking_issue retains its original Cartes identity; use tracking_issue_migrations for live NavCeleste records. The issue migration preserved rights status and file identities.",
   "installed_data_replacements": {
+    "data/Themes/default/starshape.bmp": {
+      "before": {
+        "sha256": "4901f92bf01ef5add77136dadf4ce74a31a1d81ed65c0cdc137eb48c8941392a",
+        "size": 83578
+      },
+      "after": {
+        "sha256": "15de824a6e2235762901d5b9f89f3c392eacbe4f79c7143dc5b771a82b476418",
+        "size": 83578
+      }
+    },
     "data/deltat/leap-seconds.list": {
       "before": {
         "sha256": "67ddcb6d5cbb5e63c1eeba3916c60016289c14f3ad4a0d7313fab1964bfcd2cf",
@@ -3394,6 +3286,86 @@
       "after": {
         "sha256": "db5a895f16853b03bfc865e8d68f9fc8710ef1740e3400c701cd46a5bbbc3433",
         "size": 5065
+      }
+    },
+    "data/stars/PhotoBW.bmp": {
+      "before": {
+        "sha256": "7b1b9568c211afe1967fab0072c277866edc2122782a113b79bdc327b804c095",
+        "size": 83578
+      },
+      "after": {
+        "sha256": "22c3f35ce7479a0e43a77b3915f83eb268c1442aa7cc323a0940aadee274e42d",
+        "size": 83578
+      }
+    },
+    "data/stars/PhotoColor.bmp": {
+      "before": {
+        "sha256": "f66095a60eb93f01915d689437e624795816f136acd35e3c1467b5959ee9f534",
+        "size": 83578
+      },
+      "after": {
+        "sha256": "28fa220f2597c741cca41eebd49d5012c0a3b721b1a7a1acea3c71def52222d7",
+        "size": 83578
+      }
+    },
+    "data/stars/PhotoHighColor.bmp": {
+      "before": {
+        "sha256": "f673e22bef79766bb5c6419d3f6b13eeac2353ce977ebc5e5e788defd2876d5b",
+        "size": 83578
+      },
+      "after": {
+        "sha256": "6d5db5de02ce30204c1680358cc7258d6bf5d0aee1f1cfc51701b72a1f242d56",
+        "size": 83578
+      }
+    },
+    "data/stars/PhotoPastel.bmp": {
+      "before": {
+        "sha256": "de5601f35aa4bfcd7a3e7769cd9bc460f33de83d007e17c0c12f88186f879f7c",
+        "size": 83578
+      },
+      "after": {
+        "sha256": "80599743f8f7b61d4c0e652ae4f4d3a14f63a5d3efd3aa59ea7b0447457db844",
+        "size": 83578
+      }
+    },
+    "data/stars/StarsBW.bmp": {
+      "before": {
+        "sha256": "85af2e8b776d37dd06e5656c0e793ea591af7c9aa40c227c08fe2fafd1e2b10d",
+        "size": 83578
+      },
+      "after": {
+        "sha256": "60c6e80a9bd1e043bad0c20e2d5fbae7013e96809df69916dc60d6e926fdf264",
+        "size": 83578
+      }
+    },
+    "data/stars/StarsColor.bmp": {
+      "before": {
+        "sha256": "55c4abd536c2261137ec0945412b2b0c9be49ae0d4885b590239b1f3644eacdb",
+        "size": 83578
+      },
+      "after": {
+        "sha256": "15de824a6e2235762901d5b9f89f3c392eacbe4f79c7143dc5b771a82b476418",
+        "size": 83578
+      }
+    },
+    "data/stars/StarsHighColor.bmp": {
+      "before": {
+        "sha256": "3a763ecec4a61eca673ad6823f25b1b43c2bcd6d14022188b22ce128e72f6556",
+        "size": 83578
+      },
+      "after": {
+        "sha256": "b84828acd58339762b362331d392ecea0afeb15878b6db6e276989d79589476e",
+        "size": 83578
+      }
+    },
+    "data/stars/StarsPastel.bmp": {
+      "before": {
+        "sha256": "744dd5fce713ae8c6e48359ba727e814b018f627af6fb4cb026c1c7de7bef127",
+        "size": 83578
+      },
+      "after": {
+        "sha256": "4118f3a5886b9dfa48777511c38d5c3e5fcb1157d296b1114a13da54fc675d40",
+        "size": 83578
       }
     }
   },

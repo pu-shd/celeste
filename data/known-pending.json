@@ -2,7 +2,6 @@
   "data/Themes/default/arrow.bmp": "b57a7912cf08aad7c1de2cf3db5b46afde0a5a77c136481a5d89857b92f7a2b7",
   "data/Themes/default/compass.bmp": "2a2326be94654d1f2e32de90be52b3fb5957a8dd50ea43c230cdac873e65434d",
   "data/Themes/default/retic.cur": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
-  "data/Themes/default/starshape.bmp": "4901f92bf01ef5add77136dadf4ce74a31a1d81ed65c0cdc137eb48c8941392a",
   "data/alias/varcross.txt": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce",
   "data/common_names/NebulaNames.txt": "ca0b1dc20d94ab6fb959277f8e41114703c2580b7f52192ee85e2f7765a369b2",
   "data/common_names/NebulaNames_is.txt": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b",
@@ -98,13 +97,5 @@
   "data/script/PHDguiding.cdcps": "3ab0ca53975bb9a4484a20d25eeb03074c41e4a83b05dad7f6c98992ad36dd62",
   "data/script/Planisphere.cdcps": "d42aadeafd1eb80b1feafba058a5addd532ca09e17273ec30b3e6107ca795c43",
   "data/script/SolarSystem.cdcps": "bbb737fb5dc450031c98155f153c4473807ac82fe5c7b88c8c2c0889dc8b9752",
-  "data/spice_eph/cdcsun.bsp": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199",
-  "data/stars/PhotoBW.bmp": "7b1b9568c211afe1967fab0072c277866edc2122782a113b79bdc327b804c095",
-  "data/stars/PhotoColor.bmp": "f66095a60eb93f01915d689437e624795816f136acd35e3c1467b5959ee9f534",
-  "data/stars/PhotoHighColor.bmp": "f673e22bef79766bb5c6419d3f6b13eeac2353ce977ebc5e5e788defd2876d5b",
-  "data/stars/PhotoPastel.bmp": "de5601f35aa4bfcd7a3e7769cd9bc460f33de83d007e17c0c12f88186f879f7c",
-  "data/stars/StarsBW.bmp": "85af2e8b776d37dd06e5656c0e793ea591af7c9aa40c227c08fe2fafd1e2b10d",
-  "data/stars/StarsColor.bmp": "55c4abd536c2261137ec0945412b2b0c9be49ae0d4885b590239b1f3644eacdb",
-  "data/stars/StarsHighColor.bmp": "3a763ecec4a61eca673ad6823f25b1b43c2bcd6d14022188b22ce128e72f6556",
-  "data/stars/StarsPastel.bmp": "744dd5fce713ae8c6e48359ba727e814b018f627af6fb4cb026c1c7de7bef127"
+  "data/spice_eph/cdcsun.bsp": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199"
 }

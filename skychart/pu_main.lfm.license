@@ -1,0 +1,6 @@
+SPDX-FileCopyrightText: SkyChart contributors
+SPDX-FileCopyrightText: 2026 NavCeleste contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Modified by catoastro contributors, 2026.
+Replace the embedded star bitmap with the generated NavCeleste atlas.
