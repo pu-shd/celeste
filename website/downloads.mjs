@@ -11,7 +11,7 @@ function newer(version, previous) {
   return false;
 }
 
-export function selectDownloads(releases) {
+export function selectDownloads(releases, { requireDiskImage = false } = {}) {
   const channels = { stable: null, candidate: null };
   for (const release of releases) {
     if (release.draft || !release.published_at) continue;
@@ -28,9 +28,11 @@ export function selectDownloads(releases) {
     const hasDiskImage = release.assets?.some(
       (asset) => asset.name === assetName && asset.state === "uploaded",
     );
+    if (requireDiskImage && !hasDiskImage) continue;
     channels[channel] = {
       tag,
       version,
+      publishedAt: release.published_at,
       notes: `${releasesPage}/tag/${encodeURIComponent(tag)}`,
       download: hasDiskImage
         ? `${releasesPage}/download/${encodeURIComponent(tag)}/${assetName}`
@@ -40,7 +42,7 @@ export function selectDownloads(releases) {
   return channels;
 }
 
-export async function loadDownloads(fetchPage = fetch) {
+export async function loadDownloads(fetchPage = fetch, options) {
   const releases = [];
   for (let page = 1; ; page += 1) {
     const response = await fetchPage(`${api}?per_page=100&page=${page}`, {
@@ -52,7 +54,7 @@ export async function loadDownloads(fetchPage = fetch) {
     if (!Array.isArray(entries)) throw new Error("Invalid GitHub Releases response");
     releases.push(...entries);
     if (!response.headers.get("link")?.includes('rel="next"')) {
-      return selectDownloads(releases);
+      return selectDownloads(releases, options);
     }
   }
 }
