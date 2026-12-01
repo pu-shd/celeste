@@ -14,4 +14,5 @@ def test_live_discovery_and_user_horizons_replace_retired_samples() -> None:
     assert b"Send('<getProperties version=" in client
     assert b"MountIndiDevice.Items.Add(BaseDevice(indiclient.devices[i]).getDeviceName)" in mount
     guide = (ROOT / "docs/provenance/observatory-defaults.md").read_text()
-    assert "0 0\n90 5\n180 0\n270 5" in guide
+    profile = (ROOT / "tools/data/horizon/example.txt").read_text()
+    assert "0 0\n90 5\n180 0\n270 5" in guide and "0 0\n90 5\n180 0\n270 5" in profile

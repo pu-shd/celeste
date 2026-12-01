@@ -12,7 +12,8 @@ In the observatory settings, select a local text file to plot an obstruction
 profile. Each row has an azimuth in degrees followed by the altitude in
 degrees. Start at north, azimuth zero. The chart interpolates between rows.
 This example describes a synthetic profile with small obstructions east and
-west.
+west. The example file is available in the source checkout at
+`tools/data/horizon/example.txt`.
 
 ```text
 0 0
