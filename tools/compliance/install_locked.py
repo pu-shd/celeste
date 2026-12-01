@@ -138,13 +138,14 @@ def main(argv: list[str] | None = None) -> int:
     ):
         print("FAILED: project virtual environment and frozen requirements are required")
         return 2
-    try:
-        status = prepare_shellcheck(args.python, args.requirements, _run, time.sleep)
-    except ValueError as error:
-        print(f"FAILED: dependency bootstrap: {error}")
-        return 2
-    if status:
-        return status
+    if args.requirements.name == "requirements-dev.lock":
+        try:
+            status = prepare_shellcheck(args.python, args.requirements, _run, time.sleep)
+        except ValueError as error:
+            print(f"FAILED: dependency bootstrap: {error}")
+            return 2
+        if status:
+            return status
     return install(args.python, args.requirements, _run, time.sleep)
 
 

@@ -134,3 +134,41 @@ def test_generated_data_baseline_is_kept_in_the_mounted_build_output() -> None:
     assert "CELESTE_DATA_BASELINE=build/data-base-known-pending.json" in workflow
     assert "data/base-known-pending.json" not in workflow
     assert "./build:/work/build" in (root / "docker-compose.yml").read_text()
+
+
+def test_scan_lock_does_not_include_development_tools() -> None:
+    root = Path(__file__).resolve().parents[2]
+    scan = (root / "requirements-scan.lock").read_text()
+    dev = (root / "requirements-dev.lock").read_text()
+    assert "scancode-toolkit==" in scan
+    assert "shellcheck-py==" not in scan
+    assert "shellcheck-py==" in dev
+
+
+def test_scanner_installs_its_lock_without_bootstrapping_shellcheck(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tools.compliance import install_locked
+
+    interpreter = tmp_path / ".venv/bin/python"
+    interpreter.parent.mkdir(parents=True)
+    interpreter.touch()
+    requirements = tmp_path / "requirements-scan.lock"
+    requirements.touch()
+    observed: list[tuple[Path, Path]] = []
+
+    def install(python: Path, lock: Path, *_: object) -> int:
+        observed.append((python, lock))
+        return 0
+
+    def shellcheck(*_: object) -> int:
+        raise AssertionError("scanner tried to install ShellCheck")
+
+    monkeypatch.setattr(install_locked, "container_allowed", lambda: True)
+    monkeypatch.setattr(install_locked, "install", install)
+    monkeypatch.setattr(install_locked, "prepare_shellcheck", shellcheck)
+    assert (
+        install_locked.main(["--python", str(interpreter), "--requirements", str(requirements)])
+        == 0
+    )
+    assert observed == [(interpreter, requirements)]
