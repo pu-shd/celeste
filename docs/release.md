@@ -1,35 +1,34 @@
-# Releasing
+# Release Celeste
 
 ```text
 prepared -> built -> tested -> signed -> notarized -> verified -> published
 ```
 
-State lives in `$CARTES_STATE_ROOT/<version>/arm64/state.json` (atomic writes, exclusive
-lock). Each stage checks that earlier stages completed and that their recorded files still
-have the recorded hashes; re-running a stage discards every later stage.
-`./scripts/release.sh status --version <v>` shows progress.
+Each stage checks the earlier stages and their artifact hashes. Rerunning a
+stage clears all later stages. The state file uses an exclusive lock and
+atomic writes. Run `./scripts/release.sh status --version <v>` to see progress.
+State lives at `$CARTES_STATE_ROOT/<version>/arm64/state.json`.
 
 ## Versions
 
-Product candidates use `1.0.0-rc.N`, with counters1..255. The canonical fork
-`skychart/cu_branding.pas` defines the product version, numeric Apple short version
-(`1.0.0`), final-candidate build version (`1.0.0fcN`) and separate upstream
-source version (`4.3-5056`). Preparation fails unless the requested version and
-locked upstream both match that unit. The product version is used in filenames,
-About, startup evidence and network identity; upstream settings-schema versions
-stay unchanged. Corrections get a new counter and reviewed fork commit.
+Use `1.0.0-rc.N` with a counter from 1 to 255. Set the product version,
+Apple short version (`1.0.0`), and build version (`1.0.0fcN`) in
+`skychart/cu_branding.pas`. The requested version and upstream lock must
+match that unit. The product version appears in filenames, About, startup
+logs, and the network identity. Profile compatibility follows the upstream
+settings schema. Give each build correction a new counter and reviewed commit.
 
-Historical `<upstream>-c<N>` builds remain readable for retained evidence and
-baseline tests. They cannot substitute for a versioned product candidate. Artifact
-prefixes come from ProductSlug in the canonical unit. Published bytes are never
-replaced. The GitHub release tag is `v<version>`; creating a release remains a
-separate owner action.
+Use `<upstream>-c<N>` identifiers for historical evidence and baseline tests.
+New artifacts use the product slug. Publish each release under `v<version>`
+and keep published artifacts under their original tag.
+Use the recorded source and packaging commits when rebuilding a past candidate.
 
 ## Steps
 
-Prerequisites: `toolchain.lock.json` is `verified`; the packaging commit is merged to
-`packaging`, the checkout is clean, and the required checks (`CARTES_REQUIRED_CHECKS`) passed
-for that exact commit. `prepare` enforces all of this and records the commit.
+Use a clean checkout of a commit that merged into `packaging`. The commit must
+pass `CARTES_REQUIRED_CHECKS` and use a verified toolchain. Prepare records the
+exact packaging commit. See the [build guide](build.md) and
+[Keychain setup](signing.md) before preparing a release.
 
 ```zsh
 V=1.0.0-rc.9
@@ -41,37 +40,32 @@ V=1.0.0-rc.9
 ./scripts/release.sh notarize --version $V
 ```
 
-### Final native test (clean Mac, quarantine intact)
+### Verify the notarized DMG
 
-With the VM backend this is automatic. Run in your own Terminal (it asks questions):
+Run the final test in Terminal with the VM backend.
 
 ```zsh
 ./scripts/verify.sh --version $V
 ```
 
-It first checks the stapled tickets, Gatekeeper, and the DMG contents on this Mac (reading
-only), then boots a clone of the **clean test image** (`cartes-clean-<key>`: the same macOS
-IPSW with only the test account and SSH; no Command Line Tools, Homebrew, FPC or Lazarus;
-created automatically the first time, or with `./scripts/vm.sh provision --clean`) with a
-window, and:
+The tooling checks the tickets, Gatekeeper, and DMG contents on the host. It
+then creates a `cartes-clean-<key>` VM from the pinned macOS image. You can
+provision it first with `./scripts/vm.sh provision --clean`. The VM has a test
+account and SSH. Keep Xcode, Command Line Tools, Homebrew, FPC and Lazarus out
+of the test system.
 
-1. copies the DMG to `~/Downloads` in the guest (hash-checked) and gives it the quarantine
-   attribute a browser download gets; `quarantine.present` must pass;
-2. requires Gatekeeper to accept the DMG (`gatekeeper.assess_dmg`), mounts it read-only,
-   copies “Celeste” to `/Applications` (quarantine kept, as Finder would), and
-   requires Gatekeeper to accept the installed app (`gatekeeper.assess_app`);
-3. opens `skychart.app`. On first launch macOS may ask whether to open an app downloaded
-   from the internet: click **Open** in the VM window (the launch waits up to 3 minutes);
-4. records which bundle libraries the hardened, notarized app loaded, asks the manual
-   questions, collects crash reports, records whether any developer tools are present
-   (the import refuses a final report from a machine with them), and assembles the
-   release assets.
+1. The tooling transfers the DMG, checks its hash, and applies quarantine.
+2. Gatekeeper assesses the DMG and the app copied into `/Applications`.
+3. The tooling opens `Celeste.app`. If macOS shows a prompt, click **Open**
+   in the VM window within three minutes.
+4. Answer the prompts in Terminal. The tooling records loaded libraries and
+   crash reports, checks for developer tools, and assembles the release files.
 
-`--automated-only` runs everything except the questions; the stage then does not complete.
+Use `--automated-only` for Gatekeeper and launch checks on a tester build.
+The `verified` stage requires the interactive checks too.
 
-Without the VM backend, use a Mac without Xcode, Command Line Tools, FPC or Lazarus (a
-clean macOS VM is fine). Transfer the DMG so it receives a quarantine attribute (download it via
-a browser, or AirDrop), then:
+If you test without the VM backend, use a clean Mac or VM. Download the DMG in
+a browser or use AirDrop to apply quarantine. Run the following commands there.
 
 ```zsh
 spctl --assess --type open --context context:primary-signature -vv celeste-$V-macos-arm64.dmg
@@ -79,10 +73,9 @@ open celeste-$V-macos-arm64.dmg      # drag “Celeste” to Applications
 ./scripts/run.sh report final "/Applications/Celeste" celeste-$V-macos-arm64.dmg final.json
 ```
 
-`run.sh` refuses a DMG without quarantine, then records `quarantine.present` and the
-Gatekeeper assessments of the DMG and the installed app automatically, followed by the
-launch check and the manual rendering, catalog, network and telescope confirmations.
-Copy `final.json` back:
+`run.sh` requires quarantine. It records Gatekeeper and launch checks and asks
+about rendering, catalogs, HTTPS, and telescope setup. Copy `final.json` back
+to the Mac that prepared the release.
 
 ```zsh
 ./scripts/release.sh verify   --version $V --report final.json
@@ -91,41 +84,28 @@ Copy `final.json` back:
 git switch -c release/$V && git add releases/$V && git commit -m "Release evidence $V"
 ```
 
-Publication creates a draft prerelease on `pu-shd/celeste` targeting the packaging commit,
-uploads the DMG, source archive, license notices and checksums, downloads every asset and
-compares hashes, and only then publishes the release. Existing assets must be
-byte-identical; anything else stops publication. Merge the evidence PR;
-`release-validation` re-downloads the assets and compares them with the record.
+Run publication when the repository owner approves it. The tool creates a
+draft prerelease for the packaging commit in `pu-shd/celeste`. It uploads
+the release files and checks their hashes after downloading them. Any
+conflicting existing file stops publication. Merge the evidence PR so
+`release-validation` can check the published files against the record.
 
 ## What a release contains
 
-* `celeste-<v>-macos-arm64.dmg` — signed, notarized, stapled.
-* `celeste-<v>-source.tar.gz` — upstream snapshots at the pinned commits
-  (SkyChart and Lazarus), the packaging repository at the release commit (scripts,
-  patches, locks), and license notices.
-* `celeste-<v>-LICENSE-NOTICES.txt` and `…-SHA256SUMS.txt`.
-* Release notes stating this is an independent macOS build, not endorsed upstream.
+- The signed, notarized, and stapled `celeste-<v>-macos-arm64.dmg`
+- `celeste-<v>-source.tar.gz` with pinned source snapshots, packaging scripts,
+  patches, lockfiles, and notices
+- The license archive, license notices, SPDX inventory, and SHA-256 checksum list
+- Release notes that identify Celeste as an independent fork and credit SkyChart
 
-Anyone who receives a binary must also receive the corresponding source and license
-rights; a private repository does not change that
-(<https://www.gnu.org/licenses/gpl-faq.html.en#GPLRequireSourcePostedPublic>). Resolve
-the open `license_review` items in `upstream.lock.json` (notably xplanet's source) before
-distributing beyond the team.
+Provide the corresponding source and license notices alongside the DMG,
+including when you send a candidate to testers. Check `license_review` in
+`upstream.lock.json` for approvals and their evidence.
+[GNU GPL distribution FAQ](https://www.gnu.org/licenses/gpl-faq.html.en#GPLRequireSourcePostedPublic)
 
-
-## Owner review drafts
-
-The [release notes](plans/celeste-release-notes-draft.md) and
-[DMG README](plans/celeste-dmg-readme-draft.md) are drafts, rendered from the
-same canonical identity as the candidate. Icon and About review remain separate
-owner items. This run stops before manual acceptance, signing, notarization,
-verification, publication or release creation.
-
-Product release evidence additionally requires the canonical name/slug, product
-and upstream versions, three bundle IDs and the branding-unit SHA-256. All existing
-CI, native, signing, notarization and distribution evidence requirements remain.
-
-The active packaging branch is `pu-shd/celeste:packaging`. Set
-`CARTES_GITHUB_REPO=pu-shd/celeste` in the operator environment; the existing
-private `.env` is not modified by migration. Historical Cartes evidence remains
-at its original URLs. No release is authorized by this repository consolidation.
+Release evidence records the app name, slug, versions, three bundle IDs, and
+branding unit SHA-256. Set `CARTES_GITHUB_REPO=pu-shd/celeste` when operating
+from the `packaging` branch.
+[Repository history](provenance/repository-consolidation.md) ·
+[Release notes template](plans/celeste-release-notes-draft.md) ·
+[DMG README template](plans/celeste-dmg-readme-draft.md)

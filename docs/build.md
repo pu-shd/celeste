@@ -1,16 +1,15 @@
 # Building
 
-Apple Silicon (arm64) only. Upstream build scripts run arbitrary code, so compilation must
-never run with access to signing keys, notarization credentials, or GitHub tokens. Two
-build backends provide that boundary; choose one with `CARTES_BUILD_BACKEND`:
+Build Celeste on an Apple Silicon Mac. Choose a backend with
+`CARTES_BUILD_BACKEND`. Both keep signing keys, notarization credentials, and
+GitHub tokens outside the build environment.
 
 | Backend | Isolation | Setup |
 | --- | --- | --- |
-| `vm` (recommended) | A throwaway macOS VM per build: separate disk, Keychain, and accounts; no shared folders; nothing from the Mac is visible inside it | Automatic (needs about 130 GB of disk the first time) |
+| `vm` (recommended) | Disposable macOS VM with its own disk, Keychain, and account | Automatic. Allow about 130 GB for first setup. |
 | `user` | A separate non-administrator macOS account on the same Mac | Manual one-time account setup |
 
-Both record the boundary checks in the release record and refuse to build if any check
-fails.
+The tooling records the isolation checks and stops the build if a check fails.
 
 ## One-time setup (both backends)
 
@@ -36,7 +35,7 @@ CARTES_VM_CPUS=8
 CARTES_VM_MEMORY_GB=16
 ```
 
-That is all. The first `build.sh` (or `./scripts/vm.sh provision`) does everything else:
+The first build or `./scripts/vm.sh provision` creates the build image.
 
 1. **Tart.** Downloads the pinned Tart release (`toolchain.lock.json` → `vm.tart`), checks
    its SHA-256, Developer ID Team ID (`9M2P8L4D89`), and Gatekeeper/notarization status,
@@ -177,29 +176,23 @@ in `toolchain.lock.json` in a reviewed PR.
 
 ## Native candidate test
 
-The candidate test launches the unsigned build in a GUI session, so it must not run in the
-operator's session. With the VM backend it runs in a throwaway clone of the golden image
-with a visible window:
+Run the unsigned candidate in a disposable VM or the separate build account's
+GUI session. The VM backend opens a window for the interactive checks.
 
 ```zsh
 ./scripts/test.sh --native --version 1.0.0-rc.9
 ```
 
-Run this in your own Terminal (it asks questions). It:
+Run the command in Terminal and use the VM window to answer its prompts.
 
-1. archives the candidate, copies it into a fresh clone (hash-checked), and boots the
-   clone with a window; the guest logs in automatically;
-2. checks the guest boundary, launches `skychart.app` in the guest's desktop session,
-   requires it to stay alive for 20 seconds, and records which of its own libraries it
-   loaded;
-3. asks the manual questions (chart rendering, planets, catalog stars, xplanet image,
-   HTTPS download, telescope dialog, varobs) while you use the app in the VM window;
-4. collects crash reports from the guest, writes the report to
-   `$CARTES_SIGN_ROOT/<version>/arm64/reports/native-candidate.json`, imports it, and
-   deletes the clone.
+The tooling checks isolation and the transferred candidate's hash. It opens
+`Celeste.app` and checks that it runs for 20 seconds. It records loaded bundle
+libraries, crash reports, and your answers on rendering, catalogs, HTTPS, INDI,
+and VarObs. It imports `$CARTES_SIGN_ROOT/<version>/arm64/reports/native-candidate.json`
+and deletes the VM clone.
 
-`--automated-only` runs steps 1, 2 and 4 without questions; the report is then incomplete
-and the stage does not complete.
+`--automated-only` produces a report for the automated checks. The
+`tested` stage requires the interactive checks too.
 
 With the user backend, run `scripts/run.sh report candidate …` from a separate clone of
 this repository in the build account's GUI session, then pass the report with
