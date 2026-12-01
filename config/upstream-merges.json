@@ -3110,6 +3110,175 @@
       },
       "after": null
     },
+    "tools/data/planet/symbol1.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "9e93f021dfe25dd3593de1c12e0e1027b40f530d"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "9c497009404aed81be113c3d0e7aa49f85f2422b"
+      }
+    },
+    "tools/data/planet/symbol10.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6fb72303b9519989512aa1d946d92c63d3a3a1bb"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "2a4149a7763a2ba59f0804fa46a4c0003ae6238a"
+      }
+    },
+    "tools/data/planet/symbol11.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "340c5be251a76e278fe8dbd0aa16551809820c20"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "05e5814fde28d67eaca210ad5be21eacee832c32"
+      }
+    },
+    "tools/data/planet/symbol2.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "fe618608b1333870eda8c167037828f05dff3371"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "586f9954c96c23e33d44b60eb2efbef467147ffc"
+      }
+    },
+    "tools/data/planet/symbol4.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d8f3b99aecb0b1b7c5e3717e9f1b92ccc110bb80"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "99e71cf4fe9573ee747b9e2cf72197c6333c99fb"
+      }
+    },
+    "tools/data/planet/symbol5.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "cca7df8a2ea608dc6dd00daeb724c98e2e1c5797"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "187bcdaff50374adcd7767399a22d5b09562ec2e"
+      }
+    },
+    "tools/data/planet/symbol6.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "09197a28ff368059585d2b6a4a8f5d6d21156696"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "6e23394c2db6ddb491363732b05274dddd89fa0d"
+      }
+    },
+    "tools/data/planet/symbol7.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d7e6b454e5535612bee5359221458da4b2f0d891"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "480b58810f54e76e2c33a954bdbcc3a89e3b5513"
+      }
+    },
+    "tools/data/planet/symbol8.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "070532b117bc997527d952d556bff59d9c63fe7c"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "e782af34175ab2d39f88a5ad154c0002ba3fd8d8"
+      }
+    },
+    "tools/data/planet/symbol9.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5518fcc759ca6851f6e7adbea57f6ccecc5783c7"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "dccd9870b59ea16f9da9b46edd5134b79715e6d7"
+      }
+    },
+    "tools/data/planet/xplanet.config": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "67b6e510a86e9156b0df8c3404e3384d02efa29a"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "d8ff8c545cb1bf5bb93f4bf7d22d6b76ed4e8780"
+      }
+    },
+    "tools/data/planet/xplanet2.config": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4a84acaa7174a2b7bd9d50122a54be0b75b45aa2"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "8e90bd4ad4bb571c8cd4d33abfe765795c758718"
+      }
+    },
+    "tools/data/planet/xplanet3.config": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/planet-display.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "64539b054a71ea9a6986c464ab08ac3fd94ab15c"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "041ed98c2084c3e9cfae70ccd250d00fdb3cece9"
+      }
+    },
     "tools/data/sample/country.dat": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
