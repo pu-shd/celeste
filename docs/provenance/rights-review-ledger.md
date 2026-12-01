@@ -11,7 +11,7 @@ open. Counts overlap and are not independent legal problems.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 445 | 56 |
+| REUSE metadata exceptions | 501 | 271 | 230 |
 | ScanCode review exceptions | 62 | 5 | 57 |
 | Installed-data rights records | 133 | 108 | 25 |
 
@@ -24,6 +24,9 @@ CI verifies the full inventory against the starting fingerprint.
 
 ## Established evidence
 
+- [Legacy catalog sources](legacy-catalog-source-retirement.md): removed 174
+  superseded inputs and tools outside the corresponding source for the
+  installed catalogs. CatGen still builds user-provided catalogs.
 - [Original companion artwork](original-companion-artwork.md): the CatGen
   and VarObs SVGs name Mattia Verga and carry the explicit CC BY 4.0 grant.
 - [Superseded source](retired-unlicensed-sources.md): retired the old Gaia
