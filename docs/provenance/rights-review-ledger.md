@@ -10,7 +10,7 @@ more than one inventory.
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
 | REUSE metadata exceptions | 501 | 176 | 325 |
-| ScanCode review exceptions | 62 | 2 | 60 |
+| ScanCode review exceptions | 62 | 0 | 62 |
 | Installed-data rights records | 133 | 49 | 84 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
@@ -72,28 +72,19 @@ twelve replacements. CI reconstructs and checks the starting fingerprint.
   documentation. The original document hash, author credit, original MAL text
   and election evidence remain recorded in `libsql-documentation-election.json`.
 
-## Installed data still needing a decision or established grant
+## Installed data still under review
 
 | Group | Pending files | What is missing |
 | --- | ---: | --- |
-| Constellations | 24 | Original grants and conversion provenance for line/boundary/label tables and translations; citations and official names alone do not settle the full files. |
-| Planet symbols/configuration | 13 | Ten symbol images and three configuration files need original grants or reviewed replacements. Already approved planet textures are not reopened. |
-| Samples | 9 | Establish every contributing input, or replace the sample deliberately. Current USGS lookup confirms 50 of 156 location identifiers, insufficient to approve the entire historical U.S. sample. |
-| Common names and aliases | 8 | Original language/compilation grants and conversion provenance, or replacements. |
+| Constellations | 24 | Line, boundary, and label inputs and their conversions. |
+| Samples | 4 | The legacy DS2000 user-catalog example and its project metadata. |
+| Common names and aliases | 8 | Source grants for the names and cross-identifications or reviewed replacements. |
 | Scripts | 6 | Original author/package grants or functionally equivalent replacements. |
 | Time/ephemeris data | 4 | Dataset-specific numerical-data terms and modified-kernel attribution, covering two time files, one legacy DE440 file and the Sun SPK. |
-| INDI/horizon configuration | 3 | Original asset grants or independently authored equivalents. |
+| INDI and horizon configuration | 3 | Original asset grants or independently authored equivalents. |
 
-The exact paths and identities are in the ledger. Source-only inventories also
-contain catalog tools/inputs, examples, documentation and original assets not
-installed in the app. They still need review before distributing the full
-source archive. Five ScanCode records remain across the retained MAL document,
-a separately credited timezone unit, and WCSTools files with unresolved
-original or derived-code terms.
-
-No third party was contacted. Cases requiring permission need an owner-sent
-request. Replacement/removal choices should identify the intended language,
-visual or scientific behavior before implementation and retain the existing
-native/scientific tests. Clean-room replacements must follow the established
-separate specification and review process. No broad license exception, guessed
-grant, original copyright removal or release approval is part of this pass.
+The ledger lists exact paths and identities. The source inventory still has
+findings for catalog tools and inputs, examples, documentation and other assets
+that belong to the corresponding-source review. The ScanCode inventory is
+empty after the libsql document grant and the Synapse and WCS changes. The
+source and installed-data counts in the table above still gate release.

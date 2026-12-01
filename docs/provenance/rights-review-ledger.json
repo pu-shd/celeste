@@ -5,7 +5,7 @@
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
     "reuse": 176,
-    "scancode": 2,
+    "scancode": 0,
     "installed_data": 49
   },
   "original_counts": {
@@ -380,6 +380,7 @@
       "skychart/library/catalog/gpl.txt",
       "skychart/library/wcs/COPYING",
       "skychart/library/wcs/ang2str.c",
+      "skychart/library/wcs/cdcwcs.c",
       "skychart/library/wcs/fortwcs.c",
       "skychart/library/wcs/imhfile.c",
       "skychart/library/wcs/nut1981.c",
@@ -1913,24 +1914,7 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
       }
     ],
-    "scancode": [
-      {
-        "path": "skychart/library/wcs/cdcwcs.c",
-        "sha256": "2af4d0c04fc15b1b3640b3b5bf08936a803b1b381db879a6d297791a188d2e77",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/wcs/imutil.c",
-        "sha256": "762ef52cd8e3aa8138848c293e4abfee2488d45a8e828cccc7f1270ea3603f58",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      }
-    ],
+    "scancode": [],
     "installed_data": [
       {
         "path": "data/alias/varcross.txt",
@@ -2646,6 +2630,7 @@
     "skychart/library/wcs/ang2str.c": "3943c7c2c46aae93249120fc94d65bc2768b69abb8532418213b6ea7264a998a",
     "skychart/library/wcs/catutil.c": "dcdc0f33b92c1072e75541e1484a2eef16046bb18d644d9693115f12e8ddf0b0",
     "skychart/library/wcs/imsetwcs.c": "3e41e6499f71d021e3baba60f9824a794915bad4557d6c8b152dd5dcfa26389b",
+    "skychart/library/wcs/imutil.c": "762ef52cd8e3aa8138848c293e4abfee2488d45a8e828cccc7f1270ea3603f58",
     "skychart/library/wcs/nut1981.c": "098dbf72e937bafdfecf8a3f83e850e0147c6e42591ba281c5469954eff24378",
     "skychart/library/wcs/nut2006.c": "08f8353202ae14268f940328cc119241f8ba4c8787c30c27a9ac6fc3efe41ed7",
     "skychart/library/wcs/polfit.c": "a875ddef6ee14cfc0091ef105fa2e155134c892b4c15993f4b3233356f550460",
