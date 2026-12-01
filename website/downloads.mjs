@@ -1,0 +1,87 @@
+const repository = "pu-shd/celeste";
+const api = `https://api.github.com/repos/${repository}/releases`;
+const releasesPage = `https://github.com/${repository}/releases`;
+const tagPattern = /^v?(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$/;
+
+function newer(version, previous) {
+  if (!previous) return true;
+  for (const [index, part] of version.entries()) {
+    if (part !== previous[index]) return part > previous[index];
+  }
+  return false;
+}
+
+export function selectDownloads(releases) {
+  const channels = { stable: null, candidate: null };
+  for (const release of releases) {
+    if (release.draft || !release.published_at) continue;
+    const match = tagPattern.exec(release.tag_name);
+    if (!match || (release.prerelease && !match[4])) continue;
+    const channel = match[4] ? "candidate" : "stable";
+    const version = [match[1], match[2], match[3], match[4] ?? 0].map(Number);
+    if (!version.every(Number.isSafeInteger) || !newer(version, channels[channel]?.version)) {
+      continue;
+    }
+
+    const tag = release.tag_name;
+    const assetName = `celeste-${tag.replace(/^v/, "")}-macos-arm64.dmg`;
+    const hasDiskImage = release.assets?.some(
+      (asset) => asset.name === assetName && asset.state === "uploaded",
+    );
+    channels[channel] = {
+      tag,
+      version,
+      notes: `${releasesPage}/tag/${encodeURIComponent(tag)}`,
+      download: hasDiskImage
+        ? `${releasesPage}/download/${encodeURIComponent(tag)}/${assetName}`
+        : null,
+    };
+  }
+  return channels;
+}
+
+export async function loadDownloads(fetchPage = fetch) {
+  const releases = [];
+  for (let page = 1; ; page += 1) {
+    const response = await fetchPage(`${api}?per_page=100&page=${page}`, {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) throw new Error(`GitHub Releases returned ${response.status}`);
+    const entries = await response.json();
+    if (!Array.isArray(entries)) throw new Error("Invalid GitHub Releases response");
+    releases.push(...entries);
+    if (!response.headers.get("link")?.includes('rel="next"')) {
+      return selectDownloads(releases);
+    }
+  }
+}
+
+function showChannel(name, release) {
+  const channel = document.querySelector(`[data-channel="${name}"]`);
+  const status = channel.querySelector(".status");
+  if (!release) {
+    status.textContent = name === "stable" ? "No stable release yet." : "No release candidate yet.";
+    return;
+  }
+
+  status.textContent = release.download ? release.tag : `${release.tag} · DMG unavailable`;
+  const download = channel.querySelector("[data-download]");
+  download.hidden = !release.download;
+  if (release.download) download.href = release.download;
+  channel.querySelector("[data-notes]").href = release.notes;
+  channel.querySelector(".links").hidden = false;
+}
+
+if (typeof document !== "undefined") {
+  loadDownloads()
+    .then(({stable, candidate}) => {
+      showChannel("stable", stable);
+      showChannel("candidate", candidate);
+    })
+    .catch(() => {
+      for (const status of document.querySelectorAll(".status")) {
+        status.textContent = "Check All releases for downloads.";
+      }
+    });
+}
