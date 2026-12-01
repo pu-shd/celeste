@@ -46,6 +46,8 @@ begin
       Check(App.LoadCountryList('tools/data/sample/country.dat',Memo),'import reviewed country sample');
       Check(App.LoadWorldLocation('tools/data/sample/world.dat','',true,Memo),'import reviewed world sample');
       Check(App.LoadUSLocation('tools/data/sample/us.dat',true,Memo),'import reviewed US sample');
+      Check(App.LoadCometFile('tools/data/sample/Cometsample.dat',Memo),'import reviewed comet sample');
+      Check(App.LoadCometFile('tools/data/sample/historical_comet.txt',Memo),'import reviewed historical comet sample');
     finally
       Memo.Free;
     end;
@@ -58,6 +60,10 @@ begin
     Check((Kind='Populated Place') and SameValue(StrToFloat(Lat),37.77493) and
       SameValue(StrToFloat(Lon),-122.41942) and (StrToFloat(Elev)=16),
       'San Francisco coordinates and elevation survive SQLite import');
+    Check(App.GetComElem('0001P',2439875.5,TP,Q,EC,AP,AN,IC,H,G,EQ,Name,Element),'read Halley from the historical sample');
+    Check((Name='1P/Halley') and SameValue(Q,0.574864) and SameValue(EC,0.967936) and
+      SameValue(H,5.5) and SameValue(G,3.2) and (EQ=2000),
+      'Halley orbit and photometry survive SQLite import');
     Check(App.UpdateCity(0,'ZZ','Synthetic Observatory','P','12.5','-45.25','100','0')='','application adds observatory');
     Check(App.GetCityLoc(CdcMinLocid,Kind,Lat,Lon,Elev,TZ),'application reads observatory');
     Check((Kind='P') and (StrToFloat(Lat)=12.5) and (StrToFloat(Lon)=-45.25) and
@@ -71,13 +77,13 @@ begin
     Check(App.GetComElem('W7TEST',2461042.5,TP,Q,EC,AP,AN,IC,H,G,EQ,Name,Element),'application reads comet elements');
     Check((Q=1.25) and (EC=0.5) and (AP=20) and (AN=30) and (IC=40) and
       (H=8) and (G=4) and (EQ=2000),'comet numeric values round trip');
-    Check((Name='Synthetic Comet') and (Element='1'),'comet name and element identity');
+    Check((Name='Synthetic Comet') and (Element='3'),'comet name and element identity');
     App.Free; App:=TCDCdb.Create(nil);
     Check(App.ConnectDB(AppPath),'application reopens database');
     Check(App.CheckDB,'unchanged schema remains valid');
     Check(App.GetComElem('W7TEST',2461042.5,TP,Q,EC,AP,AN,IC,H,G,EQ,Name,Element),'comet persists across reopen');
     App.Free; App:=nil;
-    Check(Count=39,'exact nonempty check count');
+    Check(Count=43,'exact nonempty check count');
     Writeln('PASS: SQLite application suite checks=',Count);
   except on E: Exception do begin Writeln(StdErr,E.ClassName,': ',E.Message); Halt(1); end; end;
   Raw.Free; App.Free;
@@ -86,4 +92,5 @@ begin
   DeleteFile(Root+'LoadCountryList.log');
   DeleteFile(Root+'LoadWorldLocation.log');
   DeleteFile(Root+'LoadUSLocation.log');
+  DeleteFile(Root+'LoadCometFile.log');
 end.
