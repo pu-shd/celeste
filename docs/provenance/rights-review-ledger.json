@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 134,
+    "reuse": 132,
     "scancode": 0,
-    "installed_data": 12
+    "installed_data": 11
   },
   "original_counts": {
     "reuse": 501,
@@ -531,6 +531,7 @@
       "data/script/PHDguiding.cdcps",
       "data/script/Planisphere.cdcps",
       "data/script/SolarSystem.cdcps",
+      "data/spice_eph/cdcsun.bsp",
       "data/stars/PhotoBW.bmp",
       "data/stars/PhotoColor.bmp",
       "data/stars/PhotoHighColor.bmp",
@@ -546,8 +547,7 @@
   "installed_data_groups": {
     "data/alias": 1,
     "data/common_names": 7,
-    "data/constellation": 3,
-    "data/spice_eph": 1
+    "data/constellation": 3
   },
   "pending": {
     "reuse": [
@@ -1256,22 +1256,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/spice_eph/cdc_merge.txt",
-        "sha256": "b9912e6d85be61f85e18a193e10fb648e743d2695d4b54df03be3c2e4c57aad1",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/spice_eph/make_cdc_spice.sh",
-        "sha256": "d1e12d7296ffee11b7ea0bd32afa55b274067fbd31405ea8e20697787f495222",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/zoneinfo/maketz.sh",
         "sha256": "00aec506571c9f84c9480a478b08adbf87f2b9a2f99c025d2c0fb574a5253e88",
         "status": "pending",
@@ -1702,13 +1686,6 @@
         "status": "pending",
         "group": "constellation data and tooling",
         "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/spice_eph/cdcsun.bsp",
-        "sha256": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights."
       }
     ]
   },
@@ -2023,6 +2000,17 @@
       "after": {
         "sha256": "d53e27fd4ec8a733f8d4daf3061c7539110269051c10abb66dcf5476f42df98d",
         "size": 1940500
+      }
+    },
+    "data/spice_eph/cdcsun.bsp": {
+      "before": {
+        "sha256": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199",
+        "size": 1276928
+      },
+      "after": {
+        "path": "data/spice_eph/navceleste-sun-de440s.bsp",
+        "sha256": "9be3854b3bdbd1de6c96e8ea36a080111d22798b98c7c4cee701c137881df509",
+        "size": 1923072
       }
     },
     "data/stars/PhotoBW.bmp": {
@@ -2413,7 +2401,9 @@
     "tools/data/language/skychart.uk.po": "76ffd13f192c8656b42e40185683df49e3222b24ef472421b503b09b96b27b3f",
     "tools/data/language/skychart.zh.po": "da5850458be8c5dad191325841e4e780f46016855829c57cc67b471e66ec8a23",
     "tools/data/language/skychart.zh_HK.po": "82fbb7363cf0a4efc506d178fcafdc3628a4c739667ed18a6fd1d7a54cf04702",
-    "tools/data/language/skychart.zh_TW.po": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846"
+    "tools/data/language/skychart.zh_TW.po": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846",
+    "tools/data/spice_eph/cdc_merge.txt": "b9912e6d85be61f85e18a193e10fb648e743d2695d4b54df03be3c2e4c57aad1",
+    "tools/data/spice_eph/make_cdc_spice.sh": "d1e12d7296ffee11b7ea0bd32afa55b274067fbd31405ea8e20697787f495222"
   },
   "installed_data_retirements": {
     "data/Themes/default/arrow.bmp": {

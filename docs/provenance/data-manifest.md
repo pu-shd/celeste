@@ -43,8 +43,8 @@ The published Sun archive was independently fetched over HTTPS:
 Its `data/spice_eph/cdcsun.bsp` is 1,276,928 bytes, SHA-256
 `b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199`,
 identical to candidate c52. This identifies bytes and origin, not a grant.
-The packaging lock must prepare it before installation. The original archive
-belongs in corresponding source material. A missing prepared input fails closed.
+The first coverage pass required that historical archive during preparation.
+The current installer instead uses the [reviewed DE440s Sun extract](sun-kernel.md).
 
 Commands (in the project environment):
 

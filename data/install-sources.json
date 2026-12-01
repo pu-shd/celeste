@@ -112,19 +112,7 @@
     "cat/gaia-default/star49.dat",
     "cat/gaia-default/star50.dat"
   ],
-  "archives": [
-    {
-      "source_path": "BaseData/data_spicesun.tgz",
-      "sha256": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
-      "files": [
-        {
-          "member": "data/spice_eph/cdcsun.bsp",
-          "path": "data/spice_eph/cdcsun.bsp"
-        }
-      ],
-      "fetched_archive": true
-    }
-  ],
+  "archives": [],
   "native_paths": [
     "data/planet/xplanet",
     "data/planet/libjpeg.9.dylib",

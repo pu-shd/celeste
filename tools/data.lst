@@ -145,6 +145,7 @@ data/script/PHDguiding.cdcps
 data/script/SolarSystem.cdcps
 data/script/Planisphere.cdcps
 data/script/Make_Horizon_Profile.cdcps
+data/spice_eph/navceleste-sun-de440s.bsp
 data/stars
 data/stars/PhotoBW.bmp
 data/stars/PhotoColor.bmp

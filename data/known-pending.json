@@ -9,6 +9,5 @@
   "data/common_names/StarsNames_zh_CN.txt": "72e2416937e0bb859acf7b390796c3f0eaacb8837c13fffbee9d0e907d887e3d",
   "data/constellation/DefaultConstL.cln": "f803eb853d54700b9648c1fc34163d50dcb355450a168ba211016d9c87ff07aa",
   "data/constellation/IAU_ConstL.cln": "528c2c6f59fdd683457f7b88e08da985d7289b8c6977a7c1358a4baae58ef421",
-  "data/constellation/constb.cby": "c87d1e39484874796c11095c20d0a57a7a1f99d4054fafd1ab1ba7f2a5499868",
-  "data/spice_eph/cdcsun.bsp": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199"
+  "data/constellation/constb.cby": "c87d1e39484874796c11095c20d0a57a7a1f99d4054fafd1ab1ba7f2a5499868"
 }

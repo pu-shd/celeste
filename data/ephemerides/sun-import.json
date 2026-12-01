@@ -1,8 +1,0 @@
-{
-  "schema_version": 1,
-  "source_url": "https://downloads.sourceforge.net/project/skychart/4-source_data/data_spicesun.tgz",
-  "source_sha256": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
-  "member": "data/spice_eph/cdcsun.bsp",
-  "sha256": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199",
-  "size": 1276928
-}

@@ -13741,16 +13741,18 @@
       "evidence_sha256": "6493c8e6bed6feffb28c26f1161a79ca84fbd13dfe4a249e6f7fe6f1b4a66a8c"
     },
     {
-      "path": "data/spice_eph/cdcsun.bsp",
-      "source_path": "BaseData/data-spicesun/data/spice_eph/cdcsun.bsp",
-      "sha256": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199",
-      "size": 1276928,
-      "license": "NOASSERTION",
-      "origin": "https://downloads.sourceforge.net/project/skychart/4-source_data/data_spicesun.tgz",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending",
-      "generation_recipe": "data/ephemerides/sun-import.json",
-      "generation_recipe_sha256": "4a34a8579391aedfa96ad12361293c04b3b95808034752b76abff32dfcbd9c47"
+      "path": "data/spice_eph/navceleste-sun-de440s.bsp",
+      "source_path": "tools/data/spice_eph/navceleste-sun-de440s.bsp",
+      "sha256": "9be3854b3bdbd1de6c96e8ea36a080111d22798b98c7c4cee701c137881df509",
+      "size": 1923072,
+      "license": "LicenseRef-NAIF-Kernels",
+      "origin": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+      "pipeline": "tools/data_pipeline/sun_kernel.py",
+      "review": "approved",
+      "generation_recipe": "data/ephemerides/sun-de440s.json",
+      "generation_recipe_sha256": "fd756968a3b35e736bdffb3eaaf387f39cea5a439b2f8c8984b512e01229255b",
+      "evidence": "docs/provenance/sun-kernel.md",
+      "evidence_sha256": "21beb60cffa40f907a11c1b585e99016279de8e06f63e8302e1b8bb1eba0e7d9"
     },
     {
       "path": "data/stars/PhotoBW.bmp",

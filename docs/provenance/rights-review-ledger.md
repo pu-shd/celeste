@@ -9,9 +9,9 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 134 | 367 |
+| REUSE metadata exceptions | 501 | 132 | 369 |
 | ScanCode review exceptions | 62 | 0 | 62 |
-| Installed-data rights records | 133 | 12 | 121 |
+| Installed-data rights records | 133 | 11 | 122 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
@@ -78,7 +78,6 @@ twelve replacements. CI reconstructs and checks the starting fingerprint.
 | --- | ---: | --- |
 | Constellations | 3 | Line and boundary inputs and their conversions. |
 | Common names and aliases | 8 | Source grants for the names and cross-identifications or reviewed replacements. |
-| Ephemeris data | 1 | The Sun SPK. |
 
 The ledger lists exact paths and identities. The source inventory still has
 findings for catalog tools and inputs, examples, documentation and other assets
