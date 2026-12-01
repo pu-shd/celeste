@@ -19,7 +19,7 @@ import tarfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from cartes.archives import download, safe_extract
+from cartes.archives import download, extract_sparkle, safe_extract
 from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
 from cartes.locks import Archive, GitSource, Patch, UpstreamLock, VendoredBinary
@@ -270,10 +270,16 @@ def fetch_archives(archives: tuple[Archive, ...], cache: Path, tree_root: Path) 
                 raise IntegrityError(f"{a.name}: invalid {a.format} input: {exc}") from exc
             hashes[a.name] = a.sha256
             continue
-        if a.format != "archive":
+        if a.format not in ("archive", "sparkle-framework"):
             raise IntegrityError(f"unsupported input format: {a.format}")
         file = download(a.url, cache / f"{a.name}-{a.version}-{a.sha256[:12]}", a.sha256)
-        safe_extract(file, tree_root / a.extract_to, a.sha256)
+        destination = tree_root / a.extract_to
+        if a.format == "sparkle-framework":
+            if tree_root.resolve() not in destination.resolve().parents:
+                raise IntegrityError("Sparkle runtime must stay within the source inputs")
+            extract_sparkle(file, destination, a.sha256)
+        else:
+            safe_extract(file, destination, a.sha256)
         hashes[a.name] = a.sha256
     return hashes
 

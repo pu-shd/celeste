@@ -47,7 +47,7 @@
           "else": {"not": {"anyOf": [{"required": ["recipe"]}, {"required": ["recipe_sha256"]}]}}
         }],
         "properties": {
-          "format": {"enum": ["archive", "spk-subset", "planfit", "svn-snapshot"]},
+          "format": {"enum": ["archive", "spk-subset", "planfit", "svn-snapshot", "sparkle-framework"]},
           "recipe": {"type": "string", "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._/-]*$"},
           "recipe_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
           "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},

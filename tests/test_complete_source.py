@@ -88,7 +88,8 @@ def test_prepare_retains_locked_fpc_and_complete_bundle(
     def snapshot(runner: Runner, tree: Path, commit: str, prefix: str, destination: Path) -> str:
         from cartes.fsutil import sha256_file
 
-        _snapshot(destination, sourcebundle.REQUIRED[tree.name])
+        paths = ("LICENSE", "Sparkle/SPUStandardUpdaterController.h")
+        _snapshot(destination, sourcebundle.REQUIRED.get(tree.name, paths))
         return sha256_file(destination)
 
     def archives(locked: Any, cache: Path, snapshots: Path) -> dict[str, Path]:
@@ -125,6 +126,7 @@ def test_prepare_retains_locked_fpc_and_complete_bundle(
     assert checked[-1] == ("fpc", compiler["commit"], False)
     with ctx.store().open() as state:
         assert state.output("prepared", "snapshot:fpc").is_file()
+        assert state.output("prepared", "snapshot:sparkle").is_file()
         assert state.output("prepared", "source_archive").is_file()
 
 

@@ -10,7 +10,7 @@ from cartes.stages import _require_license_clearance
 def test_current_packaging_license_review_is_complete(repo_root: Path) -> None:
     lock = locks.load_upstream(repo_root)
     assert lock.licenses_approved
-    assert len(lock.raw["license_review"]) == 6
+    assert len(lock.raw["license_review"]) == 7
     assert all(item["evidence"].startswith("https://") for item in lock.raw["license_review"])
     _require_license_clearance(repo_root)
 
