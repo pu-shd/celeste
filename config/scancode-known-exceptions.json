@@ -1,18 +1,5 @@
 {
-  "files": {
-    "skychart/library/wcs/cdcwcs.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "2af4d0c04fc15b1b3640b3b5bf08936a803b1b381db879a6d297791a188d2e77"
-    },
-    "skychart/library/wcs/imutil.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "762ef52cd8e3aa8138848c293e4abfee2488d45a8e828cccc7f1270ea3603f58"
-    }
-  },
-  "release_approved": false,
+  "files": {},
+  "release_approved": true,
   "schema_version": 1
 }

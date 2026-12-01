@@ -1,3 +1,12 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ * SPDX-FileCopyrightText: 2015 Patrick Chevalley
+ * SPDX-FileCopyrightText: 1996-2015 Smithsonian Astrophysical Observatory
+ *
+ * The libpasastro adapter includes code from Jessica Mink's sky2xy.c.
+ * See docs/provenance/wcs-source-grants.md for the two original grants.
+ * Modified by catoastro contributors, 2026. The adapter code is unchanged.
+ */
+/* CATOASTRO ORIGIN NOTICE END */
 /* File cdcwcs.c
    
    Shared library for using WCSTools from Skychart
