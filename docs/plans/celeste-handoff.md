@@ -190,7 +190,7 @@ help remain installed. No host/owner profile was accessed.
 - [Editable icon drafts](../../assets/icon-drafts/README.md): main/VarObs/CatGen,
   opaque full-bleed 1024px backgrounds for macOS 26+ squircle masking, no transparent
   padding; review assets, not installed production icons.
-- [Canonical About strings](https://github.com/pu-shd/celeste/blob/2f7d16f217d653b24bca39c63bf5a2dac0e1a94b/skychart/cu_branding.pas),
+- [Canonical About strings](https://github.com/pu-shd/celeste-archive/blob/2f7d16f217d653b24bca39c63bf5a2dac0e1a94b/skychart/cu_branding.pas),
   with retained original authors and required Pascal Script credit; actual widgets pass.
 - [Release notes](celeste-release-notes-draft.md) and
   [production-rendered DMG README](celeste-dmg-readme-draft.md).

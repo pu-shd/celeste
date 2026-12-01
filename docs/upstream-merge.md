@@ -224,7 +224,7 @@ peels to `96b9810c6a5058fa32ee307c64f409e59752800c`; the full two-commit delta
 changes only Sesame mirror requests and the Celestrak URL. No new files/data,
 removed-component or clean-room changes needed an exception. Incoming-delta
 review is retained in the fork's
-[merge provenance](https://github.com/pu-shd/celeste/blob/307eb96dd4224264472e0098bdce9d66f0500dfc/docs/provenance/upstream-4.3-5056.md).
+[merge provenance](https://github.com/pu-shd/celeste-archive/blob/307eb96dd4224264472e0098bdce9d66f0500dfc/docs/provenance/upstream-4.3-5056.md).
 
 [Fork PR #40](https://github.com/pu-shd/celeste-archive/pull/40) merged the whole tag
 as `307eb96dd4224264472e0098bdce9d66f0500dfc` after
