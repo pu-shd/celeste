@@ -2760,11 +2760,11 @@ begin
     MacMenu := TMenuItem.Create(Self);
     MacItem := TMenuItem.Create(MacMenu);
     MacItem.Caption := 'About ' + ProductName;
-    MacItem.OnClick := @HelpAbout1Execute;
+    MacItem.OnClick := HelpAbout1Execute;
     MacMenu.Add(MacItem);
     MacItem := TMenuItem.Create(MacMenu);
     MacItem.Caption := rsCheckForUpdates + Ellipsis;
-    MacItem.OnClick := @MenuUpdSoftClick;
+    MacItem.OnClick := MenuUpdSoftClick;
     MacMenu.Add(MacItem);
     MacItem := TMenuItem.Create(MacMenu);
     MacItem.Caption := '-';
@@ -2772,7 +2772,7 @@ begin
     MacItem := TMenuItem.Create(MacMenu);
     MacItem.Caption := 'Settings' + Ellipsis;
     MacItem.ShortCut := Menus.ShortCut(VK_OEM_COMMA, [ssMeta]);
-    MacItem.OnClick := @ShowMacSettings;
+    MacItem.OnClick := ShowMacSettings;
     MacMenu.Add(MacItem);
     CocoaConfigMenu.appMenu.customMenus := MacMenu;
     MenuHelpAbout.Visible := False;

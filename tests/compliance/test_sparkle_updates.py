@@ -20,9 +20,9 @@ def test_cocoa_application_menu_has_about_updates_and_settings() -> None:
     main = (ROOT / "skychart/pu_main.pas").read_text(encoding="latin1")
     menu = main.split("MacMenu := TMenuItem.Create(Self);", 1)[1].split("{$endif}", 1)[0]
     assert "MacItem.Caption := 'About ' + ProductName;" in menu
-    assert "MacItem.OnClick := @HelpAbout1Execute;" in menu
+    assert "MacItem.OnClick := HelpAbout1Execute;" in menu
     assert "MacItem.Caption := rsCheckForUpdates + Ellipsis;" in menu
-    assert "MacItem.OnClick := @MenuUpdSoftClick;" in menu
+    assert "MacItem.OnClick := MenuUpdSoftClick;" in menu
     assert "MacItem.Caption := 'Settings' + Ellipsis;" in menu
     assert "Menus.ShortCut(VK_OEM_COMMA, [ssMeta])" in menu
     assert "CocoaConfigMenu.appMenu.customMenus := MacMenu;" in menu
