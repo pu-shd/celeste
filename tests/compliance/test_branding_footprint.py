@@ -294,3 +294,42 @@ def test_upstream_merges_cannot_alter_frozen_notices(tmp_path: Path) -> None:
     merged_tree(tmp_path)
     (tmp_path / "CHANGES.md").write_text("new merge entry")
     assert compare(tmp_path, inventory(), {}, upstream_merges=merge())["result"] == "fail"
+
+
+def test_fork_edit_is_pinned_after_its_reviewed_upstream_base(tmp_path: Path) -> None:
+    merged_tree(tmp_path)
+    (tmp_path / "rights.md").write_text("review evidence")
+    (tmp_path / "unit.pas").write_text("reviewed fork fix")
+    edits = {
+        "unit.pas": {
+            "after_tag": "upstream/4.3-5065",
+            "before": blob("fork with upstream fix"),
+            "after": blob("reviewed fork fix"),
+            "issue": 109,
+            "evidence": "rights.md",
+        }
+    }
+    records = merge()
+    assert (
+        compare(tmp_path, inventory(), {}, upstream_merges=records, fork_edits=edits)["result"]
+        == "pass"
+    )
+    (tmp_path / "unit.pas").write_text("unreviewed fork fix")
+    assert (
+        compare(tmp_path, inventory(), {}, upstream_merges=records, fork_edits=edits)["result"]
+        == "fail"
+    )
+    second = merge(
+        before=blob("reviewed fork fix"),
+        after=blob("fork with second fix"),
+        upstream_before=blob("upstream fix"),
+        upstream_after=blob("second upstream fix"),
+    )[0]
+    second["tag"] = "upstream/4.3-5070"
+    (tmp_path / "unit.pas").write_text("fork with second fix")
+    assert (
+        compare(tmp_path, inventory(), {}, upstream_merges=[*records, second], fork_edits=edits)[
+            "result"
+        ]
+        == "pass"
+    )

@@ -11,18 +11,22 @@ open. Counts overlap and are not independent legal problems.
 
 | Inventory | Before | Remaining | Resolved in this pass |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 469 | 32 |
+| REUSE metadata exceptions | 501 | 468 | 33 |
 | ScanCode review exceptions | 62 | 20 | 42 |
-| Installed-data rights records | 133 | 109 | 24 |
+| Installed-data rights records | 133 | 108 | 25 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
-require exact agreement with all three live inventories. All 1181 installed
-data identities (path, SHA256 and size) remain identical to the starting
-`cb1bc9f` inventory; that equality is independently recorded and tested.
+require exact agreement with all three live inventories. Of the 1181 installed
+data identities in the starting `cb1bc9f` inventory, only the leap-second table
+has changed. The ledger retains its previous and replacement identities, and
+CI verifies the full inventory against the starting fingerprint.
 
 ## Established evidence
 
+- [IERS leap-second table](leap-seconds.md): the publisher's public-domain
+  snapshot replaces the expired bundled file. The 28 numerical records match.
+  Both application readers now handle the publisher's space-separated rows.
 - [Historical LCL translations](lcl-translations.md): 21 exact matches to
   official Lazarus 1.0.14, including three renamed copies. Full original
   directory grant, LGPL version 2 and linking exception are retained. The
@@ -65,7 +69,7 @@ data identities (path, SHA256 and size) remain identical to the starting
 | Common names and aliases | 8 | Original language/compilation grants and conversion provenance, or replacements. |
 | Scripts | 6 | Original author/package grants or functionally equivalent replacements. |
 | Theme assets | 4 | Original bitmap/cursor grants or independently authored replacements. Approved NavCeleste app icons remain unchanged. |
-| Time/ephemeris data | 5 | Dataset-specific numerical-data terms and modified-kernel attribution, covering three time files, one legacy DE440 file and the Sun SPK. Hosting, credits or an image-use policy are insufficient. |
+| Time/ephemeris data | 4 | Dataset-specific numerical-data terms and modified-kernel attribution, covering two time files, one legacy DE440 file and the Sun SPK. |
 | INDI/horizon configuration | 3 | Original asset grants or independently authored equivalents. |
 
 The exact paths and identities are in the ledger. Source-only inventories also

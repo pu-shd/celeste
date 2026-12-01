@@ -1660,11 +1660,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "6e44a4956adc45dd1827be99cfd8ae436667f8a2f396a9add4f6e09df2d3841f"
     },
-    "tools/data/deltat/leap-seconds.list": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "67ddcb6d5cbb5e63c1eeba3916c60016289c14f3ad4a0d7313fab1964bfcd2cf"
-    },
     "tools/data/deltat/make_deltat.sh": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

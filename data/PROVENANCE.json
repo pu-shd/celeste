@@ -12549,12 +12549,14 @@
     {
       "path": "data/deltat/leap-seconds.list",
       "source_path": "tools/data/deltat/leap-seconds.list",
-      "sha256": "67ddcb6d5cbb5e63c1eeba3916c60016289c14f3ad4a0d7313fab1964bfcd2cf",
-      "size": 4949,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/deltat/leap-seconds.list",
+      "sha256": "db5a895f16853b03bfc865e8d68f9fc8710ef1740e3400c701cd46a5bbbc3433",
+      "size": 5065,
+      "license": "LicenseRef-IERS-Leap-Seconds-Public-Domain",
+      "origin": "https://hpiers.obspm.fr/iers/bul/bulc/ntp/leap-seconds.list",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "LICENSES/LicenseRef-IERS-Leap-Seconds-Public-Domain.txt",
+      "evidence_sha256": "f1f4c5b5804c3bf7fb50407ad0879e192ece2ec7fad455eee87a75e63fd64cec"
     },
     {
       "path": "data/earthmap/earthmap1k.jpg",

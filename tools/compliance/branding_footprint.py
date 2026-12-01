@@ -94,6 +94,37 @@ def validate_merges(
                 errors.append(f"invalid upstream merge entry: {tag} {name}")
 
 
+def validate_fork_edits(
+    root: Path,
+    files: dict[str, Any],
+    tags: set[str],
+    edits: dict[str, Any],
+    errors: list[str],
+) -> None:
+    for name, entry in sorted(edits.items()):
+        if (
+            name not in files
+            or name.endswith(".po")
+            or not isinstance(entry, dict)
+            or set(entry) != {"after_tag", "issue", "evidence", "before", "after"}
+            or not isinstance(entry["after_tag"], str)
+            or entry["after_tag"] not in tags
+            or type(entry["issue"]) is not int
+            or entry["issue"] <= 0
+            or not isinstance(entry["evidence"], str)
+            or not all(is_identity(entry[key]) for key in ("before", "after"))
+            or entry["before"] == entry["after"]
+        ):
+            errors.append("invalid reviewed fork edit: " + name)
+            continue
+        try:
+            evidence = safe_path(root, entry["evidence"]).is_file()
+        except ValueError:
+            evidence = False
+        if not evidence:
+            errors.append("missing reviewed fork edit evidence: " + name)
+
+
 def compare(
     root: Path,
     baseline: dict[str, Any],
@@ -101,6 +132,7 @@ def compare(
     *,
     feature_changes: dict[str, Any] | None = None,
     upstream_merges: list[dict[str, Any]] | None = None,
+    fork_edits: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     errors: list[str] = []
     changed: list[str] = []
@@ -113,31 +145,39 @@ def compare(
     if not isinstance(files, dict) or not files or not isinstance(frozen, dict) or not frozen:
         raise ValueError("missing or empty branding inventory")
     merges = upstream_merges or []
+    edits = fork_edits or {}
     merge_errors: list[str] = []
     validate_merges(root, files, merges, merge_errors)
+    if not merge_errors:
+        validate_fork_edits(root, files, {merge["tag"] for merge in merges}, edits, merge_errors)
     errors.extend(merge_errors)
     merged: list[str] = []
     for name, record in sorted(files.items()):
         current = identity(safe_path(root, name))
         latest_upstream = record["upstream"]
-        chain = [] if merge_errors else [m for m in merges if name in m["files"]]
-        for merge in chain:
-            entry = merge["files"][name]
-            if entry["upstream_before"] != latest_upstream:
-                errors.append(f"upstream merge does not continue upstream history: {name}")
-            latest_upstream = entry["upstream_after"]
+        chain: list[tuple[str, dict[str, Any]]] = []
+        fork_edit = edits.get(name)
+        merged_path = False
+        for merge in [] if merge_errors else merges:
+            if name in merge["files"]:
+                entry = merge["files"][name]
+                if entry["upstream_before"] != latest_upstream:
+                    errors.append(f"upstream merge does not continue upstream history: {name}")
+                latest_upstream = entry["upstream_after"]
+                chain.append((f"upstream merge {merge['tag']}", entry))
+                merged_path = True
+            if fork_edit is not None and fork_edit["after_tag"] == merge["tag"]:
+                chain.append((f"reviewed fork edit #{fork_edit['issue']}", fork_edit))
         if current is None:
             retired.append(name)
         elif current != latest_upstream:
             upstream.append(name)
-        if chain:
+        if merged_path:
             merged.append(name)
-        # Each exact merge record reverses one reviewed upstream change; every existing
-        # branding, feature and translation check then applies to the pre-merge identity.
-        for merge in reversed(chain):
-            entry = merge["files"][name]
+        # Rewind exact reviewed edits before applying the original branding checks.
+        for description, entry in reversed(chain):
             if current != entry["after"]:
-                errors.append(f"unreviewed edit after upstream merge {merge['tag']}: {name}")
+                errors.append(f"unreviewed edit after {description}: {name}")
             current = entry["before"]
         if current != record["prebrand"]:
             feature = feature_changes.get(name)
@@ -189,6 +229,7 @@ def compare(
         "rebrand_modified": changed,
         "feature_modified": features,
         "feature_allowlist": feature_changes,
+        "fork_edits": edits if not merge_errors else {},
         "upstream_modified": upstream,
         "merge_modified": merged,
         "merge_paths": {
@@ -229,24 +270,28 @@ def check(root: Path) -> dict[str, Any]:
         features = feature_doc["files"]
     merge_path = root / "config/upstream-merges.json"
     merges: list[dict[str, Any]] = []
+    edits: dict[str, Any] = {}
     if merge_path.exists():
         merge_doc = json.loads(merge_path.read_text())
         if (
             not isinstance(merge_doc, dict)
-            or set(merge_doc) != {"schema_version", "merges"}
+            or set(merge_doc) - {"schema_version", "merges", "fork_edits"}
             or type(merge_doc.get("schema_version")) is not int
             or merge_doc["schema_version"] != 1
             or not isinstance(merge_doc.get("merges"), list)
             or not merge_doc["merges"]
+            or not isinstance(merge_doc.get("fork_edits", {}), dict)
         ):
             raise ValueError("missing or unparsed upstream merge records")
         merges = merge_doc["merges"]
+        edits = merge_doc.get("fork_edits", {})
     return compare(
         root,
         json.loads(raw),
         allowed["files"],
         feature_changes=features,
         upstream_merges=merges,
+        fork_edits=edits,
     )
 
 
@@ -274,10 +319,12 @@ def readable_report(result: dict[str, Any]) -> str:
         lines.append("<pre>" + html.escape(path + " — " + reason) + "</pre>")
 
     merge_paths = result.get("merge_paths", {})
+    fork_edits = result.get("fork_edits", {})
     sections = (
         ("Branding", result.get("rebrand_modified", [])),
         ("Scientific features", result.get("feature_modified", [])),
         ("Upstream merges", result.get("merge_modified", [])),
+        ("Reviewed fork edits", sorted(fork_edits)),
         ("All modified upstream files", result.get("upstream_modified", [])),
         ("Retired upstream files", result.get("retired", [])),
     )
@@ -290,6 +337,9 @@ def readable_report(result: dict[str, Any]) -> str:
             if path in result.get("feature_allowlist", {}):
                 feature = result["feature_allowlist"][path]
                 reasons.append(f"#{feature['issue']}: {feature['reason']} ({feature['evidence']})")
+            if path in fork_edits:
+                edit = fork_edits[path]
+                reasons.append(f"#{edit['issue']} after {edit['after_tag']} ({edit['evidence']})")
             for merge in result.get("upstream_merges", []):
                 if path in result.get("merge_modified", []) and path in merge_paths.get(
                     str(merge.get("tag")), set()
