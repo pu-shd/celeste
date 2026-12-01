@@ -1,4 +1,5 @@
 #!/bin/bash 
+# Modified by catoastro contributors, 2026.
 
 version=4.3
 
@@ -63,8 +64,6 @@ if [[ $make_linux32 ]]; then
   make install_data
   if [[ $? -ne 0 ]]; then exit 1;fi
   make install_doc
-  if [[ $? -ne 0 ]]; then exit 1;fi
-  make install_nonfree
   if [[ $? -ne 0 ]]; then exit 1;fi
   # tar
   cd $builddir
@@ -140,8 +139,6 @@ if [[ $make_linux64 ]]; then
   make install_data
   if [[ $? -ne 0 ]]; then exit 1;fi
   make install_doc
-  if [[ $? -ne 0 ]]; then exit 1;fi
-  make install_nonfree
   if [[ $? -ne 0 ]]; then exit 1;fi
   # tar
   cd $builddir

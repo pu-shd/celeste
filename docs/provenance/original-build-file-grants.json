@@ -101,7 +101,9 @@
     {
       "path": "tools/Makefile.in",
       "sha256": "8ddd3633e0328d04b70f099b2c0c7ba41b72f3d8606cb75b96309d621296e26e",
-      "copyright": "2008-2012 Patrick Chevalley"
+      "copyright": "2008-2012 Patrick Chevalley",
+      "current_sha256": "0935c75731caf7e551d42e0fb7e5718f0b403a6a6f61c49aadb2eab7d737ae6b",
+      "amendment": "docs/provenance/reviewed-offline-docs.md"
     },
     {
       "path": "tools/data/eclipses/readme",
@@ -146,22 +148,30 @@
     {
       "path": "tools/uninstall_data.cmd",
       "sha256": "9bf2764da6e13f6daa25d1d3d6bc99902fad41b6aad881a0fd2e9840e0b6f1db",
-      "copyright": "2008 Patrick Chevalley"
+      "copyright": "2008 Patrick Chevalley",
+      "current_sha256": "8acaf0c4487e30e788c199f714444187579c2770bd076b52b02c7db6047d176f",
+      "amendment": "docs/provenance/reviewed-offline-docs.md"
     },
     {
       "path": "tools/uninstall_data.sh",
       "sha256": "fabcd462bc816852cb18477f9e6a7ce0bd4d4231fbbe825156dbd3236060aa37",
-      "copyright": "2008-2012 Patrick Chevalley"
+      "copyright": "2008-2012 Patrick Chevalley",
+      "current_sha256": "d52225f903acc1e57553e22736ffc8e27e0ccce0969c9a7106d4e34385280223",
+      "amendment": "docs/provenance/reviewed-offline-docs.md"
     },
     {
       "path": "tools/uninstall_data_darwin.sh",
       "sha256": "2cba44e93abb2153e503a927071cce5ef78d7bb7a2ab75b77d384dd337a16bf9",
-      "copyright": "2008-2012 Patrick Chevalley"
+      "copyright": "2008-2012 Patrick Chevalley",
+      "current_sha256": "cc089abd7bbd8ca6c56aa1f414597cb15e03dd4274e1a58c83c759a575a58f51",
+      "amendment": "docs/provenance/reviewed-offline-docs.md"
     },
     {
       "path": "tools/uninstall_win_data.sh",
       "sha256": "23c812e8eeac8710a0a6d740937530b35a7697dac16a7e811b6a02dc6e0dd165",
-      "copyright": "2008-2012 Patrick Chevalley"
+      "copyright": "2008-2012 Patrick Chevalley",
+      "current_sha256": "4cfbf5fb3913ff04620554338b05439e85539cd914926a648cbaec721d66f1c2",
+      "amendment": "docs/provenance/reviewed-offline-docs.md"
     }
   ]
 }

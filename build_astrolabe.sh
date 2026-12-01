@@ -1,4 +1,5 @@
 #!/bin/bash 
+# Modified by catoastro contributors, 2026.
 
 version=3.9
 
@@ -48,8 +49,6 @@ currentrev=$(LANG=C svn info . | grep Revision: | sed 's/Revision: //')
   make install_win_data
   if [[ $? -ne 0 ]]; then exit 1;fi
   make install_win_doc
-  if [[ $? -ne 0 ]]; then exit 1;fi
-  make install_win_nonfree
   if [[ $? -ne 0 ]]; then exit 1;fi
   # install astrolabe
   destdir=$builddir/Data

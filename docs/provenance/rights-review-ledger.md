@@ -9,7 +9,7 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 48 | 453 |
+| REUSE metadata exceptions | 501 | 0 | 501 |
 | ScanCode review exceptions | 62 | 0 | 62 |
 | Installed-data rights records | 133 | 0 | 133 |
 
@@ -18,9 +18,18 @@ path, original hash, group and next action, plus every resolved path. CI tests
 require exact agreement with all three live inventories. The 1181 installed
 data identities in the starting `cb1bc9f` inventory account for 1122 current
 files and 59 retired files. The ledger retains previous identities for the
-twelve replacements. CI reconstructs and checks the starting fingerprint.
+39 replacements. CI reconstructs and checks the starting fingerprint.
 
 ## Established evidence
+
+- [Reviewed offline docs](reviewed-offline-docs.md) replace the old wiki export
+  with original release notes and a VarObs guide.
+
+- [Optional satellite predictions](private-satellite-runtime.md) use private
+  tools and TLE inputs. The QuickSat files and nonfree installer are retired.
+
+- [Superseded tools](legacy-tool-retirement.md) leave the source tree with
+  current alternatives for catalog imports, DSS images and observatory setup.
 
 - [Catalog and SPICE build inputs](catalog-and-spice-build-grants.md) retain
   13 exact source files under their individual grants.
@@ -87,8 +96,6 @@ The strict installed-data inventory has zero unresolved records. The private
 variable-alias loader replaces the last bundled table that lacked a grant.
 [Observer-supplied aliases](private-variable-aliases.md)
 
-The ledger lists exact paths and identities. The source inventory still has
-findings for catalog tools and inputs, examples, documentation and other assets
-that belong to the corresponding-source review. The ScanCode inventory is
-empty after the libsql document grant and the Synapse and WCS changes. The
-source and installed-data counts in the table above still gate release.
+The corresponding-source and installed-data inventories have zero unresolved
+findings. The packaging lock and native release candidate have their own
+verification before release clearance.

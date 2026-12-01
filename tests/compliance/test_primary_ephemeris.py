@@ -69,6 +69,15 @@ def test_only_new_ephemeris_install_paths_are_added() -> None:
     assert len(retired) == 101
     ledger = json.loads((ROOT / "docs/provenance/rights-review-ledger.json").read_text())
     retired.update(ledger["installed_data_retirements"])
+    retired.update(
+        {
+            "doc",
+            "doc/releasenotes.txt",
+            "doc/releasenotes_fr.txt",
+            "doc/releasenotes_ru.txt",
+            "doc/releasenotes_ua.txt",
+        }
+    )
     expected = [path for path in before if path not in retired]
     expected.insert(expected.index("data/stars"), "data/spice_eph/navceleste-sun-de440s.bsp")
     assert after == expected + [f"data/jpleph/default-de441-{number}.bsp" for number in (1, 2)] + [

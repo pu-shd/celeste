@@ -40,9 +40,7 @@ uses
   StdCtrls, ExtCtrls, Menus, Classes, SysUtils, Forms, Controls, Graphics, Dialogs,
   ComCtrls, Buttons, FileUtil, IniFiles, CheckLst, ExtDlgs
   {$ifdef mswindows}
-  , uPSComponent_COM    // in case of error here please apply the Lazarus patch
-  // available in (Skychart_source)/tools/Lazarus_Patch/
-  // or install PascalScript from git master
+  , uPSComponent_COM    // provided by the pinned Lazarus Pascal Script package
   {$endif}  ;
 
 type

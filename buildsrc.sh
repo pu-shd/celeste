@@ -1,4 +1,5 @@
 #!/bin/bash 
+# Modified by catoastro contributors, 2026.
 
 # Script to make the full source tar for release
 
@@ -32,15 +33,7 @@ cat <<EOF > $verdir/skychart/revision.inc
 const RevisionStr = '$rev';
 EOF
 
-# download doc
-cd $verdir/tools
-if [ -f /data/transfert/daily_build/doc_skychart.tgz ]; then
-  cd doc
-  tar xzf /data/transfert/daily_build/doc_skychart.tgz
-else
-  ./refresh_wiki_doc.sh 
-fi
-cd $builddir
+cd "$builddir"
 
 # tar files
 tar cvJf $verdir.tar.xz $verdir

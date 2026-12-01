@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by catoastro contributors, 2026.
 
 destdir=$1
 
@@ -13,30 +14,18 @@ do
   rm -fv $destdir/$f
 done
 
-for f in $(cat data-nonfree.lst)
-do
-  rm -fv $destdir/$f
-done
 
-for f in $(cat doc.lst)
+for f in $(cat docs.lst)
 do
   rm -fv $destdir/$f
 done
-rm -rf $destdir/doc/wiki_doc
 
 for f in $(cat cat.lst)
 do
   rm -fv $destdir/$f
 done
 
-for f in $(sort -r dir-nonfree.lst)
-do
-  rmdir $destdir/$f
-done
-for f in $(sort -r dir-doc.lst)
-do
-  rmdir $destdir/$f
-done
+rmdir "$destdir/doc" 2>/dev/null || true
 for f in $(sort -r dir.lst)
 do
   rmdir $destdir/$f

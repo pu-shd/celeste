@@ -1,0 +1,10 @@
+NavCeleste release notes
+
+The default catalogs contain Gaia and bright-star records, OpenNGC objects,
+and reviewed constellation figures and boundaries. The Observatory editor
+includes a GeoNames city sample. If your site is absent, enter its coordinates
+and save it in your private observatory list.
+
+The application ships with a current leap-second table, Earth-orientation data
+and sample comet orbits. Use the application's data update tools for current
+observations. See Help for online documentation and support.

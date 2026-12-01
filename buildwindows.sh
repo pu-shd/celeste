@@ -1,4 +1,5 @@
 #!/bin/bash 
+# Modified by catoastro contributors, 2026.
 
 version=4.3
 
@@ -64,8 +65,6 @@ echo $version-$currentrev > beta.txt
   if [[ $? -ne 0 ]]; then exit 1;fi
   make install_win_doc
   if [[ $? -ne 0 ]]; then exit 1;fi
-  make install_win_nonfree
-  if [[ $? -ne 0 ]]; then exit 1;fi
   # zip
   cd $builddir/Data
   zip -r  skychart-$version-$currentrev-windows-x32.zip *
@@ -95,8 +94,6 @@ echo $version-$currentrev > beta.txt
   make install_win_data
   if [[ $? -ne 0 ]]; then exit 1;fi
   make install_win_doc
-  if [[ $? -ne 0 ]]; then exit 1;fi
-  make install_win_nonfree
   if [[ $? -ne 0 ]]; then exit 1;fi
   # zip
   cd $builddir/Data

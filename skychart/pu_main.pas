@@ -1774,9 +1774,7 @@ begin
   if f_splash <> nil then
     f_splash.Close;
   application.ProcessMessages;
-  buf := slash(HelpDir) + 'releasenotes_' + lang + '.txt';
-  if not fileexists(buf) then
-    buf := slash(HelpDir) + 'releasenotes.txt';
+  buf := slash(HelpDir) + 'navceleste-release-notes.txt';
   if fileexists(buf) then
   begin
     f_info.setpage(3);

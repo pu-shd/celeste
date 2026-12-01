@@ -150,8 +150,7 @@ HD-DM-GC-HR-HIP-Bayer-Flamsteed Cross Index IV/27A (Kostjuk2002).
 Catalog access/curation: CDS, Centre de Donnees astronomiques de Strasbourg,
 France, through VizieR. https://vizier.cds.unistra.fr/
 Conversion/selection/merge into CatGen binary records and indexes: Patrick
-Chevalley / SkyChart. Original conversion source and table identifiers remain
-in tools/cat/xhip/src/Readme and makexhip.sh; observational inputs are removed.
+Chevalley / SkyChart. The original converter is preserved in project history.
 These credits do not assign one catalog's terms to every merged field.
 
 JPL DE440/DE441 planetary and lunar ephemerides
