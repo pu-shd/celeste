@@ -4,7 +4,7 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 61,
+    "reuse": 48,
     "scancode": 0,
     "installed_data": 0
   },
@@ -22,6 +22,13 @@
       "skychart/library/openssl/make_openssl_mac.txt",
       "skychart/library/openssl/make_openssl_windows.txt",
       "skychart/library/readme.txt",
+      "skychart/library/spice/Makefile",
+      "skychart/library/spice/Makefile.win32",
+      "skychart/library/spice/Makefile.win64",
+      "skychart/library/spice/Readme",
+      "skychart/library/spice/cspice/Makefile",
+      "skychart/library/spice/cspice/Makefile.win32",
+      "skychart/library/spice/cspice/Makefile.win64",
       "skychart/library/sqlite/Makefile.win",
       "skychart/library/sqlite/Readme.txt",
       "skychart/library/sqlite/make_win32.cmd",
@@ -35,6 +42,8 @@
       "skychart/units/i386-win32-win32/readme",
       "skychart/units/readme",
       "tools/Makefile.in",
+      "tools/cat/DSoutlines/ono-bin.prj",
+      "tools/cat/DSoutlines/ons-bin.prj",
       "tools/cat/abell/ReadMe",
       "tools/cat/abell/abell.prj",
       "tools/cat/abell/zwicky.prj",
@@ -161,6 +170,10 @@
       "tools/cat/ocl/src/ReadMe",
       "tools/cat/ocl/src/clusters.dat",
       "tools/cat/ocl/src/ocl.prj",
+      "tools/cat/openngc/src/addendum.csv",
+      "tools/cat/openngc/src/addendum.prj",
+      "tools/cat/openngc/src/cdc_change.txt",
+      "tools/cat/openngc/src/openNGC.prj",
       "tools/cat/pgc/src/leda.prj",
       "tools/cat/pgc/src/readme_cdc.txt",
       "tools/cat/ppmxl/ppmxl.prj",
@@ -596,62 +609,6 @@
   "pending": {
     "reuse": [
       {
-        "path": "skychart/library/spice/Makefile",
-        "sha256": "5c3916007591cadbc043729562bcfe9bac785b291cb0ba124a78487482de9f40",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/spice/Makefile.win32",
-        "sha256": "6b5a29ce3284d0f9aa708574a4d4cc5be42192d9602c5fb0995c3a979a169e58",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/spice/Makefile.win64",
-        "sha256": "16cbd3e12c72ef692a3f7ded099b9bed8bdb4b82780d305805c58c9376c58646",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/spice/Readme",
-        "sha256": "85acfc6a8f41873ef902cf99448b8688f1d2002df857c85f593f816fbdf72082",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/spice/cspice/Makefile",
-        "sha256": "cdbd7df80b28c2d30706ae828be168a9b3c56adb00729a22cca096f65277d6db",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/spice/cspice/Makefile.win32",
-        "sha256": "beedcf609c544f17f27f58956654dec8efa7701d1f664882073b3464c25edd8c",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/spice/cspice/Makefile.win64",
-        "sha256": "50d24253593bba09472a8dd2539b65002a73cc7ff98a4b3d37ccab7bebe0dc9c",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
         "path": "tools/Lazarus_Patch/PascalScriptCOM.patch",
         "sha256": "5629eb2a6a99599e8827ea0cdd8e8179eedac6d4d05a943ae0d3b2a04bb23f1f",
         "status": "pending",
@@ -674,54 +631,6 @@
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/cat/DSoutlines/ono-bin.prj",
-        "sha256": "481e22434fc447d73719bec5a76284941913592e1c8f4a6b1811e66fa20bcc2e",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/DSoutlines/ons-bin.prj",
-        "sha256": "17b85cd4d17bc24ca9f8a5b1c5f125ca159446bbfb6be530b724740f00773f32",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/openngc/src/addendum.csv",
-        "sha256": "fcee5777642e70e60353c49d170951788092b737596c0f8f77dca0035cfb10ca",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/openngc/src/addendum.prj",
-        "sha256": "9ad5a66f476f0d8080c4ed77a8cdaa224a1e2fa663a4d80b9d3e24f729b65785",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/openngc/src/cdc_change.txt",
-        "sha256": "efea7a389c1b05e752b5824270a614b7458cafbee49e0d2d786a9041b3d03aee",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/openngc/src/openNGC.prj",
-        "sha256": "2bdd4f9abf2b2ad6013f63a08dea5dfbf2f6e3240d45f3183acffa9113802e1a",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
         "path": "tools/cat/xhip/src/Readme",
