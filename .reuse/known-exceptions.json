@@ -490,36 +490,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "29e22843c512557c85252b3f83d064b5beb65111b749b87813d5e8c8df907c1a"
     },
-    "tools/data/script/LocationTime.cdcps": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "04841879b78ba15a3420d04093108934ff7785481b9a2bf796cc5c6c6a1dcb93"
-    },
-    "tools/data/script/Make_Horizon_Profile.cdcps": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "276fd8c8452cbf2f9841956a00c29199912e38e599c601d42e627153739345ea"
-    },
-    "tools/data/script/ObserverTool.cdcps": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "58a7a8bd993e27c4ba66f8013198d6b3b4331eeb610137842fba6408352f752a"
-    },
-    "tools/data/script/PHDguiding.cdcps": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "3ab0ca53975bb9a4484a20d25eeb03074c41e4a83b05dad7f6c98992ad36dd62"
-    },
-    "tools/data/script/Planisphere.cdcps": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "d42aadeafd1eb80b1feafba058a5addd532ca09e17273ec30b3e6107ca795c43"
-    },
-    "tools/data/script/SolarSystem.cdcps": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "bbb737fb5dc450031c98155f153c4473807ac82fe5c7b88c8c2c0889dc8b9752"
-    },
     "tools/data/spice_eph/cdc_merge.txt": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

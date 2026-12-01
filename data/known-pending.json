@@ -17,11 +17,5 @@
   "data/sample/d2k.info2": "19092a97108cdcc8710773ba678ffefed31a0fe7ae7fa3d5edfda32e1c24eea4",
   "data/sample/d2k.prj": "e8704be8de2c4eeb3fc1cc6185c7ff12de67c23c1ded2c539c0ce8a52bdbedda",
   "data/sample/ds2000.cdc3": "29e22843c512557c85252b3f83d064b5beb65111b749b87813d5e8c8df907c1a",
-  "data/script/LocationTime.cdcps": "04841879b78ba15a3420d04093108934ff7785481b9a2bf796cc5c6c6a1dcb93",
-  "data/script/Make_Horizon_Profile.cdcps": "276fd8c8452cbf2f9841956a00c29199912e38e599c601d42e627153739345ea",
-  "data/script/ObserverTool.cdcps": "58a7a8bd993e27c4ba66f8013198d6b3b4331eeb610137842fba6408352f752a",
-  "data/script/PHDguiding.cdcps": "3ab0ca53975bb9a4484a20d25eeb03074c41e4a83b05dad7f6c98992ad36dd62",
-  "data/script/Planisphere.cdcps": "d42aadeafd1eb80b1feafba058a5addd532ca09e17273ec30b3e6107ca795c43",
-  "data/script/SolarSystem.cdcps": "bbb737fb5dc450031c98155f153c4473807ac82fe5c7b88c8c2c0889dc8b9752",
   "data/spice_eph/cdcsun.bsp": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199"
 }

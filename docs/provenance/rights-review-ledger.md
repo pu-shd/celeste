@@ -9,9 +9,9 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 152 | 349 |
+| REUSE metadata exceptions | 501 | 146 | 355 |
 | ScanCode review exceptions | 62 | 0 | 62 |
-| Installed-data rights records | 133 | 25 | 108 |
+| Installed-data rights records | 133 | 19 | 114 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
@@ -79,7 +79,6 @@ twelve replacements. CI reconstructs and checks the starting fingerprint.
 | Constellations | 3 | Line and boundary inputs and their conversions. |
 | Samples | 4 | The legacy DS2000 user-catalog example and its project metadata. |
 | Common names and aliases | 8 | Source grants for the names and cross-identifications or reviewed replacements. |
-| Scripts | 6 | Original author/package grants or functionally equivalent replacements. |
 | Time/ephemeris data | 4 | Dataset-specific numerical-data terms and modified-kernel attribution, covering two time files, one legacy DE440 file and the Sun SPK. |
 
 The ledger lists exact paths and identities. The source inventory still has
