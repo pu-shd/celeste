@@ -2,11 +2,11 @@
   "schema_version": 1,
   "review_base": "cb1bc9f4717a4d07cd05e4cbae99229dc67a85bf",
   "release_approved": false,
-  "scope": "Existing positive evidence and installed-data rights; no blanket approval, removal or implementation rewrite.",
+  "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 194,
+    "reuse": 191,
     "scancode": 5,
-    "installed_data": 67
+    "installed_data": 64
   },
   "original_counts": {
     "reuse": 501,
@@ -308,6 +308,9 @@
       "tools/data/language/skychart.zh.po",
       "tools/data/language/skychart.zh_HK.po",
       "tools/data/language/skychart.zh_TW.po",
+      "tools/data/sample/country.dat",
+      "tools/data/sample/us.dat",
+      "tools/data/sample/world.dat",
       "tools/data/stars/PhotoBW.bmp",
       "tools/data/stars/PhotoColor.bmp",
       "tools/data/stars/PhotoHighColor.bmp",
@@ -441,6 +444,9 @@
       "data/language/skychart.zh_TW.po",
       "data/planet/COPYING",
       "data/planet/rgb.txt",
+      "data/sample/country.dat",
+      "data/sample/us.dat",
+      "data/sample/world.dat",
       "data/stars/PhotoBW.bmp",
       "data/stars/PhotoColor.bmp",
       "data/stars/PhotoHighColor.bmp",
@@ -462,7 +468,7 @@
     "data/indi": 2,
     "data/jpleph": 1,
     "data/planet": 13,
-    "data/sample": 9,
+    "data/sample": 6,
     "data/script": 6,
     "data/spice_eph": 1
   },
@@ -1525,14 +1531,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/sample/country.dat",
-        "sha256": "08747abd74b77517c1443b71df2b78f4f39109deb2b5ab83286c3397d8f4ab81",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/sample/d2k.hdr",
         "sha256": "be3101843a82863518a68d01009965560d8c94a7579a4059f698983128bbd12e",
         "status": "pending",
@@ -1567,22 +1565,6 @@
       {
         "path": "tools/data/sample/historical_comet.txt",
         "sha256": "2bc5ca7994deb99271c9dc329ac3db4bfb388362fe93df94e4c7a6030c63c6d3",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/sample/us.dat",
-        "sha256": "d73cd29a272b549c23036ff2b46a15b526e3d29c37c5e0ce153b3def6619d059",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/sample/world.dat",
-        "sha256": "1afb6108b2432a175928aa2a1691b8953180793f11df2a669b7d7abaad46f46b",
         "status": "pending",
         "group": "samples and name tables",
         "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
@@ -2429,13 +2411,6 @@
         "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
       },
       {
-        "path": "data/sample/country.dat",
-        "sha256": "08747abd74b77517c1443b71df2b78f4f39109deb2b5ab83286c3397d8f4ab81",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
         "path": "data/sample/d2k.hdr",
         "sha256": "be3101843a82863518a68d01009965560d8c94a7579a4059f698983128bbd12e",
         "status": "pending",
@@ -2466,20 +2441,6 @@
       {
         "path": "data/sample/historical_comet.txt",
         "sha256": "2bc5ca7994deb99271c9dc329ac3db4bfb388362fe93df94e4c7a6030c63c6d3",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/sample/us.dat",
-        "sha256": "d73cd29a272b549c23036ff2b46a15b526e3d29c37c5e0ce153b3def6619d059",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/sample/world.dat",
-        "sha256": "1afb6108b2432a175928aa2a1691b8953180793f11df2a669b7d7abaad46f46b",
         "status": "pending",
         "group": "samples and name tables",
         "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
@@ -2636,6 +2597,36 @@
       "after": {
         "sha256": "9832731d1b44f3ded3f44435881d15f416ba35307689cc7ec9d2193157970b15",
         "size": 283
+      }
+    },
+    "data/sample/country.dat": {
+      "before": {
+        "sha256": "08747abd74b77517c1443b71df2b78f4f39109deb2b5ab83286c3397d8f4ab81",
+        "size": 6349
+      },
+      "after": {
+        "sha256": "be499802c71cacf69534f047984fbb26fcac85cf105cdcdcf3424dd5a7ea2154",
+        "size": 6040
+      }
+    },
+    "data/sample/us.dat": {
+      "before": {
+        "sha256": "d73cd29a272b549c23036ff2b46a15b526e3d29c37c5e0ce153b3def6619d059",
+        "size": 14356
+      },
+      "after": {
+        "sha256": "15482b8efda66f24931662b1dfbc512d0aa8c0f6e61bf95f1711356f9019a73a",
+        "size": 269550
+      }
+    },
+    "data/sample/world.dat": {
+      "before": {
+        "sha256": "1afb6108b2432a175928aa2a1691b8953180793f11df2a669b7d7abaad46f46b",
+        "size": 307570
+      },
+      "after": {
+        "sha256": "d53e27fd4ec8a733f8d4daf3061c7539110269051c10abb66dcf5476f42df98d",
+        "size": 1940500
       }
     },
     "data/stars/PhotoBW.bmp": {

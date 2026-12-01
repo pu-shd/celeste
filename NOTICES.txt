@@ -258,3 +258,10 @@ ESA1997, The Hipparcos and Tycho Catalogues, ESA SP-1200, CDS I/239.
 When installed privately, the local download manifest and NOTICES record source,
 acceptance date, input SHA and converted file hashes. No converted NC catalog is
 rehosted or distributed by this fork.
+
+The startup observer location samples use GeoNames data under CC BY 4.0.
+Credit: GeoNames contributors, https://www.geonames.org/.
+https://creativecommons.org/licenses/by/4.0/
+NavCeleste selected populated places and converted country, state and city
+records into its sample database import formats. The source snapshot and
+conversion details are in docs/provenance/location-samples.md.

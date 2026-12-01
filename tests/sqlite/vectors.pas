@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: 2026 catoastro contributors
 program sqlite_vectors;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Classes, SysUtils, Math, passqlite, cu_database, u_constant;
-var Raw: TLiteDB; App: TCDCdb; Root, RawPath, AppPath: string;
+uses Interfaces, Forms, StdCtrls, Classes, SysUtils, Math, passqlite, cu_database, u_constant;
+var Raw: TLiteDB; App: TCDCdb; Memo: TMemo; Root, RawPath, AppPath: string;
     Kind, Lat, Lon, Elev, TZ, Name, Element: string;
     TP,Q,EC,AP,AN,IC,H,G,EQ: double; Count: integer=0;
 procedure Check(OK: boolean; const Message: string);
@@ -40,6 +40,24 @@ begin
     App:=TCDCdb.Create(nil);
     Check(App.ConnectDB(AppPath),'actual application connects SQLite');
     Check(App.CheckDB,'application creates its unchanged schema');
+    DBDir:=Root;
+    Memo:=TMemo.Create(nil);
+    try
+      Check(App.LoadCountryList('tools/data/sample/country.dat',Memo),'import reviewed country sample');
+      Check(App.LoadWorldLocation('tools/data/sample/world.dat','',true,Memo),'import reviewed world sample');
+      Check(App.LoadUSLocation('tools/data/sample/us.dat',true,Memo),'import reviewed US sample');
+    finally
+      Memo.Free;
+    end;
+    App.GetCountryISOCode('US-CA',Name);
+    Check(Name='US','US state key matches the country import');
+    Check(App.GetCityLoc('2988507',Kind,Lat,Lon,Elev,TZ),'read Paris from the world sample');
+    Check((Kind='PPLC') and SameValue(StrToFloat(Lat),48.85341) and
+      SameValue(StrToFloat(Lon),2.3488),'Paris coordinates and type survive SQLite import');
+    Check(App.GetCityLoc('5391959',Kind,Lat,Lon,Elev,TZ),'read San Francisco from the US sample');
+    Check((Kind='Populated Place') and SameValue(StrToFloat(Lat),37.77493) and
+      SameValue(StrToFloat(Lon),-122.41942) and (StrToFloat(Elev)=16),
+      'San Francisco coordinates and elevation survive SQLite import');
     Check(App.UpdateCity(0,'ZZ','Synthetic Observatory','P','12.5','-45.25','100','0')='','application adds observatory');
     Check(App.GetCityLoc(CdcMinLocid,Kind,Lat,Lon,Elev,TZ),'application reads observatory');
     Check((Kind='P') and (StrToFloat(Lat)=12.5) and (StrToFloat(Lon)=-45.25) and
@@ -59,10 +77,13 @@ begin
     Check(App.CheckDB,'unchanged schema remains valid');
     Check(App.GetComElem('W7TEST',2461042.5,TP,Q,EC,AP,AN,IC,H,G,EQ,Name,Element),'comet persists across reopen');
     App.Free; App:=nil;
-    Check(Count=31,'exact nonempty check count');
+    Check(Count=39,'exact nonempty check count');
     Writeln('PASS: SQLite application suite checks=',Count);
   except on E: Exception do begin Writeln(StdErr,E.ClassName,': ',E.Message); Halt(1); end; end;
   Raw.Free; App.Free;
   if FileExists(RawPath) then if not DeleteFile(RawPath) then Halt(1);
   if FileExists(AppPath) then if not DeleteFile(AppPath) then Halt(1);
+  DeleteFile(Root+'LoadCountryList.log');
+  DeleteFile(Root+'LoadWorldLocation.log');
+  DeleteFile(Root+'LoadUSLocation.log');
 end.
