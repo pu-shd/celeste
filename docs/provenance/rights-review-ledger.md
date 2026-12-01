@@ -5,7 +5,8 @@
 This ledger records documented grants, substitutions and retirements in the
 source and installed-data inventories for [issue #109](https://github.com/pu-shd/celeste/issues/109).
 All three inventories are clear. A single file can appear in more than one
-inventory.
+inventory. See the [Git history review](public-history-review.md) for
+files that remain reachable from historical commits on GitHub.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
