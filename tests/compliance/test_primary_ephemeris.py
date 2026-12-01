@@ -79,7 +79,7 @@ def test_only_new_ephemeris_install_paths_are_added() -> None:
         }
     )
     expected = [path for path in before if path not in retired]
-    expected.insert(expected.index("data/stars"), "data/spice_eph/navceleste-sun-de440s.bsp")
+    expected.insert(expected.index("data/stars"), "data/spice_eph/celeste-sun-de440s.bsp")
     assert after == expected + [f"data/jpleph/default-de441-{number}.bsp" for number in (1, 2)] + [
         "data/jpleph/catoastro-planfit.bin"
     ]

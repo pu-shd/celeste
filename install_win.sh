@@ -10,7 +10,7 @@ case "$os_target" in
   *) echo "Unsupported Windows target: $os_target" >&2; exit 2 ;;
 esac
 
-runtime_dir=${NAVCELESTE_WINDOWS_RUNTIME_DIR:?Set NAVCELESTE_WINDOWS_RUNTIME_DIR to your source-built Windows runtime directory}
+runtime_dir=${CELESTE_WINDOWS_RUNTIME_DIR:?Set CELESTE_WINDOWS_RUNTIME_DIR to your source-built Windows runtime directory}
 runtime_files=(sqlite3.dll "libssl-3$openssl_suffix.dll" "libcrypto-3$openssl_suffix.dll")
 for name in "${runtime_files[@]}"; do
   if [[ ! -f "$runtime_dir/$name" ]]; then

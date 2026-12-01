@@ -106,51 +106,51 @@ ifeq ($(OS_TARGET),darwin)
 .PHONY: vo-samp-check
 all: vo-samp-check
 vo-samp-check: cdc$(EXEEXT)
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/vo-samp-vectors.sh
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/vo-samp-vectors.sh
 endif
 
 ifeq ($(OS_TARGET),darwin)
 .PHONY: dss-check
 all: dss-check
 dss-check: cdc$(EXEEXT)
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/dss-vectors.sh
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/dss-vectors.sh
 endif
 
 ifeq ($(OS_TARGET),darwin)
 .PHONY: ephemeris-check
 all: ephemeris-check
 ephemeris-check: cdc$(EXEEXT) library_all
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/ephemeris-vectors.sh
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/ephemeris-vectors.sh
 endif
 
 ifeq ($(OS_TARGET),darwin)
 .PHONY: sort-check
 all: sort-check
 sort-check: catgen$(EXEEXT)
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/sort-vectors.sh
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/sort-vectors.sh
 endif
 
 ifeq ($(OS_TARGET),darwin)
 .PHONY: edit-check
 all: edit-check
 edit-check: cdc$(EXEEXT) library_all
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/edit-vectors.sh --compare
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/edit-vectors.sh --compare
 
 .PHONY: about-credit-check
 all: about-credit-check
 about-credit-check: cdc$(EXEEXT)
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/about-credit.sh
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/about-credit.sh
 
 .PHONY: vector-math-check
 all: vector-math-check
 vector-math-check: cdc$(EXEEXT)
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/vector-math-tests.sh
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/vector-math-tests.sh
 	../scripts/poly-vectors.sh
 endif
 .PHONY: sqlite-check
 all: sqlite-check
 sqlite-check: cdc$(EXEEXT)
-	cd .. && NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ./scripts/sqlite-vectors.sh
+	cd .. && CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ./scripts/sqlite-vectors.sh
 
 .PHONY: edit-link-check
 all: edit-link-check
@@ -161,33 +161,33 @@ ifeq ($(OS_TARGET),darwin)
 .PHONY: https-check
 all: https-check
 https-check: cdc$(EXEEXT)
-	NAVCELESTE_FPC="$(FPC)" ../scripts/https-vectors.sh
+	CELESTE_FPC="$(FPC)" ../scripts/https-vectors.sh
 endif
 
 ifeq ($(OS_TARGET),darwin)
 .PHONY: checklst-check
 all: checklst-check
 checklst-check: cdc$(EXEEXT)
-	NAVCELESTE_LAZARUS="$(LAZDIR)" ../tests/checklst/run-macos.sh
+	CELESTE_LAZARUS="$(LAZDIR)" ../tests/checklst/run-macos.sh
 
 .PHONY: gaia-density-check
 all: gaia-density-check
 gaia-density-check: cdc$(EXEEXT) library_all
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/gaia-density-vectors.sh
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/gaia-density-vectors.sh
 endif
 
 .PHONY: branding-check
 all: branding-check
 branding-check: cdc$(EXEEXT)
-	cd .. && NAVCELESTE_FPC="$(FPC)" ./scripts/branding-vectors.sh
-	cd .. && NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ./scripts/branding-overlay-vectors.sh
+	cd .. && CELESTE_FPC="$(FPC)" ./scripts/branding-vectors.sh
+	cd .. && CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ./scripts/branding-overlay-vectors.sh
 
 .PHONY: free-star-check
 all: free-star-check
 free-star-check: cdc$(EXEEXT) catgen$(EXEEXT)
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/free-stars.sh
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/free-stars.sh
 
 .PHONY: optional-star-check
 all: optional-star-check
 optional-star-check: cdc$(EXEEXT) catgen$(EXEEXT)
-	NAVCELESTE_LAZARUS="$(LAZDIR)" NAVCELESTE_FPC="$(FPC)" ../scripts/optional-stars.sh
+	CELESTE_LAZARUS="$(LAZDIR)" CELESTE_FPC="$(FPC)" ../scripts/optional-stars.sh

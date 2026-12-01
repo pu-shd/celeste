@@ -1,3 +1,19 @@
+# Celeste
+
+<!-- Modified by catoastro contributors, 2026. -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- SPDX-FileCopyrightText: Patrick Chevalley and contributors -->
+<!-- SPDX-FileCopyrightText: 2026 Celeste contributors -->
+
+Celeste is a macOS planetarium and observing tool based on SkyChart / Cartes du Ciel.
+The app includes sky charts, object catalogs, and support for INDI mounts.
+
+- [Project and source information](README.Celeste.md)
+- [Build and packaging documentation](https://github.com/pu-shd/celeste/blob/packaging/docs/build.md)
+- [Help and issue reports](https://github.com/pu-shd/celeste/issues)
+
+## Original SkyChart project information
+
 # skychart
 SkyChart / Cartes du Ciel Free software to draw sky charts
 

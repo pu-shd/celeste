@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Original DeepSky 2000 bridge templates
 
-NavCeleste keeps the four templates for the original Cartes du Ciel DeepSky
+Celeste keeps the four templates for the original Cartes du Ciel DeepSky
 2000 bridge. Patrick Chevalley's commits introduce and maintain the bridge
 and the templates. His published program grant applies to these original
 application files. Each template matches the public program revision

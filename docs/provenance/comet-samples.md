@@ -10,7 +10,7 @@ records the November 30, 2026 query, original response hash, selected subset
 hash and counts. [JPL data reuse terms](https://ssd.jpl.nasa.gov/faq.html)
 [JPL source markers and query fields](https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html)
 
-NavCeleste selects the 2,252 `ORB` records and formats them into the existing
+Celeste selects the 2,252 `ORB` records and formats them into the existing
 comet import columns. The converter assigns 433 records dated before 2000
 to the historical data file and 1,819 to the startup sample. It uses the last
 observation date for this split, with the orbit epoch as the fallback when the

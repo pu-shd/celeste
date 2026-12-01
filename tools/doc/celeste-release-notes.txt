@@ -1,4 +1,4 @@
-NavCeleste release notes
+Celeste release notes
 
 The default catalogs contain Gaia and bright-star records, OpenNGC objects,
 and reviewed constellation figures and boundaries. The Observatory editor

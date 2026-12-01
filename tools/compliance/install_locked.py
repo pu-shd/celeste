@@ -102,7 +102,7 @@ def prepare_shellcheck(
         hashes += 1
     if not hashes:
         raise ValueError("pinned shellcheck requirement lacks source hashes")
-    with tempfile.TemporaryDirectory(prefix="navceleste-shellcheck-") as directory:
+    with tempfile.TemporaryDirectory(prefix="celeste-shellcheck-") as directory:
         child = Path(directory) / "shellcheck.lock"
         child.write_text("".join(lines[start:stop]))
         return install(python, child, run, pause, build_options=True)
@@ -111,7 +111,7 @@ def prepare_shellcheck(
 def container_allowed() -> bool:
     # BuildKit build steps do not expose the runtime /.dockerenv marker.
     return (
-        os.environ.get("NAVCELESTE_CONTAINER_BOOTSTRAP") == "1"
+        os.environ.get("CELESTE_CONTAINER_BOOTSTRAP") == "1"
         and platform.system() == "Linux"
         and platform.machine() == "aarch64"
     )

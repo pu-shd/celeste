@@ -30,7 +30,7 @@ for name in ("SCANCODE_CACHE", "SCANCODE_TEMP"):
         raise SystemExit(f"FAILED: {name} must be inside the project build directory")
 print("OK: scanner cache and temporary directories validated")
 PYEOF
-    processes="${NAVCELESTE_SCAN_PROCESSES:-2}"
+    processes="${CELESTE_SCAN_PROCESSES:-2}"
     case "$processes" in ''|*[!0-9]*) echo "FAILED: invalid process count" >&2; exit 1 ;; esac
     [ "$processes" -ge 1 ] && [ "$processes" -le 8 ] || { echo "FAILED: processes must be 1..8" >&2; exit 1; }
     mkdir -p "$SCANCODE_CACHE" "$SCANCODE_TEMP"
@@ -43,8 +43,8 @@ PYEOF
     .venv/bin/scancode --license --copyright --info --strip-root --processes "$processes" \
       --json-pp build/scancode.json build/scancode-input
     set --
-    if [ -n "${NAVCELESTE_SCANCODE_BASELINE:-}" ]; then
-      set -- --baseline "$NAVCELESTE_SCANCODE_BASELINE"
+    if [ -n "${CELESTE_SCANCODE_BASELINE:-}" ]; then
+      set -- --baseline "$CELESTE_SCANCODE_BASELINE"
     fi
     "$py" -m tools.compliance.scan_policy --root "$PWD" --report build/scancode.json \
       --exceptions config/scancode-known-exceptions.json --allowlist config/compatible-licenses.json \

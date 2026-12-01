@@ -164,7 +164,7 @@ https://naif.jpl.nasa.gov/naif/rules.html
 The current default extracted kernels and long-span fitted output derive from
 DE441. This replaces the former DE406 defaults and the legacy short-span
 DE440 file data/jpleph/lnxp2000p2050.440.
-The Sun interoperability kernel navceleste-sun-de440s.bsp is a NavCeleste
+The Sun interoperability kernel celeste-sun-de440s.bsp is a Celeste
 extraction from the pinned, NAIF-distributed DE440s source.
 Source URLs, intervals, hashes and fitting/extraction methods are retained in
 the ephemeris provenance. NAIF license/disclaimer terms remain applicable;
@@ -180,7 +180,7 @@ the IERS leap-second decisions.
 https://www.iers.org/IERS/EN/DataProducts/EarthOrientationData/eop.html
 https://maia.usno.navy.mil/ser7/
 
-NavCeleste selected the rapid polar-motion and UT1 fields and combined them
+Celeste selected the rapid polar-motion and UT1 fields and combined them
 with the IERS table to derive Delta T. NASA's CDDIS collection
 C1708906874-CDDIS records the US government-works terms. The source identity
 and transformations are in docs/provenance/earth-orientation.md.
@@ -234,7 +234,7 @@ Full terms: LICENSES/BSD-2-Clause.txt; original notices remain in libavif.pas.
 Free default star catalogs (T10.8)
 
 Credit: ESA/Gaia/DPAC;62723 Gaia DR3 G<=8 observations, epoch2016.
-New compact Catgen adaptation by NavCeleste contributors,2026:
+New compact Catgen adaptation by Celeste contributors,2026:
 CC-BY-SA-3.0-IGO, https://creativecommons.org/licenses/by-sa/3.0/igo/.
 Selection, sorting and format quantization are adaptations; source measurements,
 photometric bands and unknown-value status are retained. No ESA endorsement.
@@ -260,18 +260,18 @@ rehosted or distributed by this fork.
 The startup observer location samples use GeoNames data under CC BY 4.0.
 Credit: GeoNames contributors, https://www.geonames.org/.
 https://creativecommons.org/licenses/by/4.0/
-NavCeleste selected populated places and converted country, state and city
+Celeste selected populated places and converted country, state and city
 records into its sample database import formats. The source snapshot and
 conversion details are in docs/provenance/location-samples.md.
 
 Comet samples use NASA/JPL Solar System Dynamics, JPL Small-Body Database
 orbit solutions, retrieved November 30, 2026. https://ssd.jpl.nasa.gov/
-NavCeleste selected and reformatted the JPL orbit file records. The source
+Celeste selected and reformatted the JPL orbit file records. The source
 and changes are in docs/provenance/comet-samples.md. NASA, Caltech and JPL
 do not endorse this project.
 
 The default constellation label positions are derived from Olaf Frohn's
-d3-celestial under the BSD 3-Clause terms below. NavCeleste selected and
+d3-celestial under the BSD 3-Clause terms below. Celeste selected and
 reformatted its Latin labels and positions. https://github.com/ofrohn/d3-celestial
 
 
@@ -294,9 +294,9 @@ The deep-sky name lookup also uses the reviewed OpenNGC data credited above.
 
 Constellation figures by Marc van der Sluys, 2005-2026, CC BY 4.0.
 https://github.com/MarcvdSluys/ConstellationLines
-NavCeleste selected and reformatted segments with known star identifiers.
+Celeste selected and reformatted segments with known star identifiers.
 
-The chart borders derive from J2000 Celestial Data. NavCeleste reformatted
+The chart borders derive from J2000 Celestial Data. Celeste reformatted
 the border geometry. Credit: Olaf Frohn, Diego Hernangómez, Eugène Delporte,
 A. C. Davenhall, S. K. Leggett, and CDS/VizieR VI/49.
 https://dieghernan.github.io/celestial_data/datasets/constellations.borders/

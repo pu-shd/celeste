@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Constellation label positions
 
-NavCeleste uses Olaf Frohn's original d3-celestial label positions with IAU
+Celeste uses Olaf Frohn's original d3-celestial label positions with IAU
 Latin names and designations. The author identifies the label positions as
 his work and publishes the project under BSD 3-Clause. The corresponding
 source contains the selected positions, the [snapshot manifest](../../data/sources/constellations/labels-snapshot.json),

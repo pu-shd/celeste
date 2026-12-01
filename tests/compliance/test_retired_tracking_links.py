@@ -27,9 +27,9 @@ FROZEN_SPECIFICATIONS = {
 }
 
 
-def test_current_tracking_links_use_navceleste() -> None:
+def test_current_tracking_links_use_celeste() -> None:
     root = Path(__file__).resolve().parents[2]
-    documents = [root / "README.NavCeleste.md", *sorted((root / "docs").rglob("*.md"))]
+    documents = [root / "README.Celeste.md", *sorted((root / "docs").rglob("*.md"))]
     remaining = [
         str(path.relative_to(root))
         for path in documents
@@ -43,11 +43,11 @@ def test_current_scan_reviews_and_ledger_link_to_migrated_tracking() -> None:
     root = Path(__file__).resolve().parents[2]
     findings = json.loads((root / "config/scancode-known-exceptions.json").read_text())["files"]
     assert all(
-        row["issue"].startswith("https://github.com/pu-shd/navceleste/issues/")
+        row["issue"].startswith("https://github.com/pu-shd/celeste/issues/")
         for row in findings.values()
     )
     ledger = json.loads((root / "docs/provenance/rights-review-ledger.json").read_text())
-    assert ledger["tracking_issue"] == "https://github.com/pu-shd/navceleste/issues/109"
+    assert ledger["tracking_issue"] == "https://github.com/pu-shd/celeste/issues/109"
     assert ledger["release_approved"] is True
     assert ledger["counts"]["scancode"] == len(findings)
 

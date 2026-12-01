@@ -109,7 +109,7 @@ wheels = [
 ]
 
 [[package]]
-name = "navceleste-compliance"
+name = "celeste-compliance"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [

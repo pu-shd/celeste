@@ -12,7 +12,7 @@ case "${1:---container}" in
     ;;
   --local)
     [ "$(uname -s)" = Linux ] && [ -f /.dockerenv ] && \
-      [ "${NAVCELESTE_COMPILE_CONTAINER:-}" = 1 ] || {
+      [ "${CELESTE_COMPILE_CONTAINER:-}" = 1 ] || {
         echo "FAILED: compilation requires the isolated Linux container" >&2; exit 1;
       }
     [ "$(uname -m)" = aarch64 ] || { echo "FAILED: AArch64 container required" >&2; exit 1; }
@@ -39,24 +39,24 @@ case "${1:---container}" in
       .venv/bin/python -m tools.compliance.compile_report \
         --directory build/compile --output build/compile-summary.json
       .venv/bin/python -m tools.testing.leap_seconds
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/free-stars.sh
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/optional-stars.sh
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/vector-math-tests.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/free-stars.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/optional-stars.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/vector-math-tests.sh
       ./scripts/poly-vectors.sh
-      NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/https-policy-vectors.sh
-      NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/branding-vectors.sh
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/branding-overlay-vectors.sh
+      CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/https-policy-vectors.sh
+      CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/branding-vectors.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/branding-overlay-vectors.sh
 
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/gaia-density-vectors.sh
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/ephemeris-vectors.sh
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/sort-vectors.sh
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/edit-vectors.sh --compare
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/gaia-density-vectors.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/ephemeris-vectors.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/sort-vectors.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/edit-vectors.sh --compare
 
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/about-credit.sh
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/sqlite-vectors.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/about-credit.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/sqlite-vectors.sh
       ./scripts/html-vectors.sh
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/vo-samp-vectors.sh
-      NAVCELESTE_LAZARUS=/opt/lazarus NAVCELESTE_FPC=/opt/fpc/bin/fpc ./scripts/dss-vectors.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/vo-samp-vectors.sh
+      CELESTE_LAZARUS=/opt/lazarus CELESTE_FPC=/opt/fpc/bin/fpc ./scripts/dss-vectors.sh
     } 2>&1 | tee build/compile.log
     ;;
   *) echo "FAILED: usage: $0 [--container|--local]" >&2; exit 2 ;;

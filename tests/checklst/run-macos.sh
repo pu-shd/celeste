@@ -4,17 +4,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 [[ $(uname -s) == Darwin && $(uname -m) == arm64 && $(/usr/sbin/sysctl -n kern.hv_vmm_present) == 1 ]]
-: "${NAVCELESTE_LAZARUS:?}"
+: "${CELESTE_LAZARUS:?}"
 compiler=/Users/cartes/toolchain/fpc/bin/fpc
 [[ $("$compiler" -iV) == 3.2.3 ]]
 mkdir -p build/checklst/units
 flags=(-MObjFPC -Sh -O- -dLCL -dLCLcocoa -Cr -Co -Ci -Sa -gl -Cs8388608
-  "-Fu${CATOASTRO_CHECKLST_UNIT_DIR:-skychart}" "-Fu$NAVCELESTE_LAZARUS/components/PascalScript/Source"
+  "-Fu${CATOASTRO_CHECKLST_UNIT_DIR:-skychart}" "-Fu$CELESTE_LAZARUS/components/PascalScript/Source"
   "-FUbuild/checklst/units" "-FEbuild/checklst"
   -k-macos_version_min -k11.0 -k-framework -kCocoa
   -k-weak_framework -kUserNotifications -Xm)
 while IFS= read -r -d '' directory; do flags+=("-Fu$directory"); done < <(
-  find "$NAVCELESTE_LAZARUS" -type d     \( -name aarch64-darwin -o -name aarch64-darwin-cocoa -o -path '*/aarch64-darwin/cocoa' \) -print0
+  find "$CELESTE_LAZARUS" -type d     \( -name aarch64-darwin -o -name aarch64-darwin-cocoa -o -path '*/aarch64-darwin/cocoa' \) -print0
 )
 "$compiler" "${flags[@]}" tests/checklst/vectors.pas
 build/checklst/vectors > build/checklst/original-1.txt 2> build/checklst/diagnostics-1.txt

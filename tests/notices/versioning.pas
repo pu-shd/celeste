@@ -11,9 +11,9 @@ begin
 end;
 begin
   try
-    Require(ProductVersion = '1.0.0-rc.7', 'Product prerelease version');
+    Require(ProductVersion = '1.0.0-rc.8', 'Product prerelease version');
     Require(ProductShortVersion = '1.0.0', 'Three-component display version');
-    Require(ProductBundleVersion = '1.0.0fc7', 'Apple final-candidate build version');
+    Require(ProductBundleVersion = '1.0.0fc8', 'Apple final-candidate build version');
     Require(ProductUpstreamVersion = '4.3-5065', 'Separate upstream source version');
     Require(ProductBuildLabel('g0123456789ab') = ProductVersion +
       ' g0123456789ab (SkyChart ' + ProductUpstreamVersion + ')', 'Build label preserves provenance');

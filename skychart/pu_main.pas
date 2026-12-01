@@ -1774,7 +1774,7 @@ begin
   if f_splash <> nil then
     f_splash.Close;
   application.ProcessMessages;
-  buf := slash(HelpDir) + 'navceleste-release-notes.txt';
+  buf := slash(HelpDir) + 'celeste-release-notes.txt';
   if fileexists(buf) then
   begin
     f_info.setpage(3);
@@ -2465,8 +2465,8 @@ begin
 
 {$ifdef darwin}
   if (ForceConfig = '') and (ForceUserDir = '') then
-    OfferPreviousProfileImport(ExpandFileName('~/Library/Application Support/' +
-      LegacyDataDirectoryName), PrivateDir);
+    OfferPreviousProfileImport(ExpandFileName('~/Library/Application Support'), PrivateDir,
+      [PreviousProductName, LegacyDataDirectoryName]);
 {$endif}
 
   if fileexists(configfile) then

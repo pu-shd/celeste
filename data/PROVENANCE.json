@@ -12172,11 +12172,11 @@
       "sha256": "15de824a6e2235762901d5b9f89f3c392eacbe4f79c7143dc5b771a82b476418",
       "size": 83578,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/star_atlases.py",
       "pipeline": "tools/data_pipeline/star_atlases.py",
       "review": "approved",
       "evidence": "docs/provenance/star-atlases.md",
-      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
+      "evidence_sha256": "cbfee96eef86a0b47d03074e2e7753b8808d3dd82dee061d244b0e50cbe22595"
     },
     {
       "path": "data/common_names/NebulaNames.txt",
@@ -12188,7 +12188,7 @@
       "pipeline": "tools/data_pipeline/common_names.py",
       "review": "approved",
       "evidence": "docs/provenance/reviewed-object-names.md",
-      "evidence_sha256": "dadc34f5b9c716b4b7a885d599ef76b83fb92fd71ca378a2930337e29430eec0"
+      "evidence_sha256": "f73cc8c0ef959f4d839aa672591fdac97ed4909ff7791593b5fd8c88bd9f6cd9"
     },
     {
       "path": "data/common_names/StarsNames.txt",
@@ -12200,7 +12200,7 @@
       "pipeline": "tools/data_pipeline/common_names.py",
       "review": "approved",
       "evidence": "docs/provenance/reviewed-object-names.md",
-      "evidence_sha256": "dadc34f5b9c716b4b7a885d599ef76b83fb92fd71ca378a2930337e29430eec0"
+      "evidence_sha256": "f73cc8c0ef959f4d839aa672591fdac97ed4909ff7791593b5fd8c88bd9f6cd9"
     },
     {
       "path": "data/constellation/DefaultConstL.cln",
@@ -12248,7 +12248,7 @@
       "pipeline": "tools/data_pipeline/constellation_labels.py",
       "review": "approved",
       "evidence": "docs/provenance/constellation-labels.md",
-      "evidence_sha256": "1e4eeafff8a029288cf3903bf7ef63fa6e959882ec4636422211c6c8c075ded7"
+      "evidence_sha256": "e6a2a38b926191576bd6bc50265f6cccc632b683937f4a9fd0f5af6943873597"
     },
     {
       "path": "data/deltat/deltat.txt",
@@ -12260,7 +12260,7 @@
       "pipeline": "tools/data_pipeline/earth_orientation.py",
       "review": "approved",
       "evidence": "docs/provenance/earth-orientation.md",
-      "evidence_sha256": "4a776dc9e887cdfb5c715aea59927e0948fed0823cf639f6720f5eafce9b4fcb"
+      "evidence_sha256": "a1bf13eeed068ef4982beed33645e03773ba5b98683511337280d2bf9276c43b"
     },
     {
       "path": "data/deltat/finals.data",
@@ -12272,7 +12272,7 @@
       "pipeline": "tools/data_pipeline/earth_orientation.py",
       "review": "approved",
       "evidence": "docs/provenance/earth-orientation.md",
-      "evidence_sha256": "4a776dc9e887cdfb5c715aea59927e0948fed0823cf639f6720f5eafce9b4fcb"
+      "evidence_sha256": "a1bf13eeed068ef4982beed33645e03773ba5b98683511337280d2bf9276c43b"
     },
     {
       "path": "data/deltat/leap-seconds.list",
@@ -12730,7 +12730,7 @@
       "sha256": "9832731d1b44f3ded3f44435881d15f416ba35307689cc7ec9d2193157970b15",
       "size": 283,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/docs/provenance/reviewed-locales.md",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/docs/provenance/reviewed-locales.md",
       "pipeline": "tools/data_pipeline/import_data.py",
       "review": "approved",
       "evidence": "docs/provenance/reviewed-locales.md",
@@ -13264,11 +13264,11 @@
       "sha256": "bad13970929108b1cc875c5e4bcf6c597114e0195f78df4a10e2695d8a589191",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/symbol10.png",
@@ -13276,11 +13276,11 @@
       "sha256": "ff81c5dd2df4acb732f4f89638f156f75d03415ddc76248b8484d41627d4e854",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/symbol11.png",
@@ -13288,11 +13288,11 @@
       "sha256": "2e420430b5ae6db47e6e4c55886039938ed8b3efe81a009e50a0fb33f65af203",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/symbol2.png",
@@ -13300,11 +13300,11 @@
       "sha256": "7c32cca3c9a99d9f97c6d9ef74b8ef475f1a59f66cf54f4c8c9324d72995d510",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/symbol4.png",
@@ -13312,11 +13312,11 @@
       "sha256": "0b939358a563550d21517cca73da4a194a05c007d62f0f5d6bffb88703be86d3",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/symbol5.png",
@@ -13324,11 +13324,11 @@
       "sha256": "0d808f1f2c8458f27f2562319d777ca0d0c403de69430c0884ce581f1842428d",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/symbol6.png",
@@ -13336,11 +13336,11 @@
       "sha256": "60245e58103e5c9a1225b3b1ae5d5a04a162324c41a9fc4b7c6dc4233290df76",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/symbol7.png",
@@ -13348,11 +13348,11 @@
       "sha256": "d60f58e77f5707e5978c13b5c1ee1793dddc024f2646e2d9ea58e149594be3ba",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/symbol8.png",
@@ -13360,11 +13360,11 @@
       "sha256": "ddb6c1c660b949e878b613a8c6f7959a95bc1262a7e06c21b2c3bdaee3f24993",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/symbol9.png",
@@ -13372,11 +13372,11 @@
       "sha256": "a2dc9b5a6ffe321d6e0bea987e6d5f66e8713533f9318db3d883f0f1ba3e056d",
       "size": 1288,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/tethys.jpg",
@@ -13468,11 +13468,11 @@
       "sha256": "60eaf16b2a58a0b6f44de19400a2ed64d7d90e6368a09ea3ef9b2a6e0cce60ac",
       "size": 302,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/xplanet2.config",
@@ -13480,11 +13480,11 @@
       "sha256": "eb16ca0326b8a92c8bfedc544520286b83071e5893895cee43fe09027fda7e3d",
       "size": 283,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/planet/xplanet3.config",
@@ -13492,11 +13492,11 @@
       "sha256": "bcb6cac75ee4cb3ba176d62c02f64afa263ba35334e97ddd7b48f765fb532838",
       "size": 326,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/planet_display.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/planet_display.py",
       "pipeline": "tools/data_pipeline/planet_display.py",
       "review": "approved",
       "evidence": "docs/provenance/planet-display.md",
-      "evidence_sha256": "a110fc34258fe08697561c26b2898951854c6933d9ca7ff6e6cb76249aed01bc"
+      "evidence_sha256": "420c517fb9ffef70dfbbb92ec61e3c097ecc8f536565fba797f592bf0f2032ab"
     },
     {
       "path": "data/sample/Cometsample.dat",
@@ -13508,7 +13508,7 @@
       "pipeline": "tools/data_pipeline/comet_samples.py",
       "review": "approved",
       "evidence": "docs/provenance/comet-samples.md",
-      "evidence_sha256": "ec5a347802b58bc820d938a1b13ca59d15a38749e7e451f0ea77247fdb129901"
+      "evidence_sha256": "562d7eb98d29bcf4bc80588daf39fad693dba28472ba17027aa19ffba7fac8ed"
     },
     {
       "path": "data/sample/MPCsample.dat",
@@ -13544,7 +13544,7 @@
       "pipeline": "tools/data_pipeline/import_data.py",
       "review": "approved",
       "evidence": "docs/provenance/original-deepsky-bridge.md",
-      "evidence_sha256": "2e944ae898669723231390e2d0ce4df4665bea47743cb7cb22b41d65ca8fdbf4"
+      "evidence_sha256": "533fea844a349858ba25967fb66266c84bec51e14853ef4a2d786ec8c03d38a3"
     },
     {
       "path": "data/sample/d2k.info2",
@@ -13556,7 +13556,7 @@
       "pipeline": "tools/data_pipeline/import_data.py",
       "review": "approved",
       "evidence": "docs/provenance/original-deepsky-bridge.md",
-      "evidence_sha256": "2e944ae898669723231390e2d0ce4df4665bea47743cb7cb22b41d65ca8fdbf4"
+      "evidence_sha256": "533fea844a349858ba25967fb66266c84bec51e14853ef4a2d786ec8c03d38a3"
     },
     {
       "path": "data/sample/d2k.prj",
@@ -13568,7 +13568,7 @@
       "pipeline": "tools/data_pipeline/import_data.py",
       "review": "approved",
       "evidence": "docs/provenance/original-deepsky-bridge.md",
-      "evidence_sha256": "2e944ae898669723231390e2d0ce4df4665bea47743cb7cb22b41d65ca8fdbf4"
+      "evidence_sha256": "533fea844a349858ba25967fb66266c84bec51e14853ef4a2d786ec8c03d38a3"
     },
     {
       "path": "data/sample/ds2000.cdc3",
@@ -13580,7 +13580,7 @@
       "pipeline": "tools/data_pipeline/import_data.py",
       "review": "approved",
       "evidence": "docs/provenance/original-deepsky-bridge.md",
-      "evidence_sha256": "2e944ae898669723231390e2d0ce4df4665bea47743cb7cb22b41d65ca8fdbf4"
+      "evidence_sha256": "533fea844a349858ba25967fb66266c84bec51e14853ef4a2d786ec8c03d38a3"
     },
     {
       "path": "data/sample/historical_comet.txt",
@@ -13592,7 +13592,7 @@
       "pipeline": "tools/data_pipeline/comet_samples.py",
       "review": "approved",
       "evidence": "docs/provenance/comet-samples.md",
-      "evidence_sha256": "ec5a347802b58bc820d938a1b13ca59d15a38749e7e451f0ea77247fdb129901"
+      "evidence_sha256": "562d7eb98d29bcf4bc80588daf39fad693dba28472ba17027aa19ffba7fac8ed"
     },
     {
       "path": "data/sample/us.dat",
@@ -13691,9 +13691,9 @@
       "evidence_sha256": "6493c8e6bed6feffb28c26f1161a79ca84fbd13dfe4a249e6f7fe6f1b4a66a8c"
     },
     {
-      "path": "data/spice_eph/navceleste-sun-de440s.bsp",
-      "source_path": "tools/data/spice_eph/navceleste-sun-de440s.bsp",
-      "sha256": "9be3854b3bdbd1de6c96e8ea36a080111d22798b98c7c4cee701c137881df509",
+      "path": "data/spice_eph/celeste-sun-de440s.bsp",
+      "source_path": "tools/data/spice_eph/celeste-sun-de440s.bsp",
+      "sha256": "5da14ff37011fb48ce10e4c19f9fde1f9242fcd18fdd5506c5c32037f255c152",
       "size": 1923072,
       "license": "LicenseRef-NAIF-Kernels",
       "origin": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
@@ -13702,7 +13702,7 @@
       "generation_recipe": "data/ephemerides/sun-de440s.json",
       "generation_recipe_sha256": "fd756968a3b35e736bdffb3eaaf387f39cea5a439b2f8c8984b512e01229255b",
       "evidence": "docs/provenance/sun-kernel.md",
-      "evidence_sha256": "21beb60cffa40f907a11c1b585e99016279de8e06f63e8302e1b8bb1eba0e7d9"
+      "evidence_sha256": "695f048328f161956d5b31e3db53ad51a859426f374a0ddb378cbee1a222b6e7"
     },
     {
       "path": "data/stars/PhotoBW.bmp",
@@ -13710,11 +13710,11 @@
       "sha256": "22c3f35ce7479a0e43a77b3915f83eb268c1442aa7cc323a0940aadee274e42d",
       "size": 83578,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/star_atlases.py",
       "pipeline": "tools/data_pipeline/star_atlases.py",
       "review": "approved",
       "evidence": "docs/provenance/star-atlases.md",
-      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
+      "evidence_sha256": "cbfee96eef86a0b47d03074e2e7753b8808d3dd82dee061d244b0e50cbe22595"
     },
     {
       "path": "data/stars/PhotoColor.bmp",
@@ -13722,11 +13722,11 @@
       "sha256": "28fa220f2597c741cca41eebd49d5012c0a3b721b1a7a1acea3c71def52222d7",
       "size": 83578,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/star_atlases.py",
       "pipeline": "tools/data_pipeline/star_atlases.py",
       "review": "approved",
       "evidence": "docs/provenance/star-atlases.md",
-      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
+      "evidence_sha256": "cbfee96eef86a0b47d03074e2e7753b8808d3dd82dee061d244b0e50cbe22595"
     },
     {
       "path": "data/stars/PhotoHighColor.bmp",
@@ -13734,11 +13734,11 @@
       "sha256": "6d5db5de02ce30204c1680358cc7258d6bf5d0aee1f1cfc51701b72a1f242d56",
       "size": 83578,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/star_atlases.py",
       "pipeline": "tools/data_pipeline/star_atlases.py",
       "review": "approved",
       "evidence": "docs/provenance/star-atlases.md",
-      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
+      "evidence_sha256": "cbfee96eef86a0b47d03074e2e7753b8808d3dd82dee061d244b0e50cbe22595"
     },
     {
       "path": "data/stars/PhotoPastel.bmp",
@@ -13746,11 +13746,11 @@
       "sha256": "80599743f8f7b61d4c0e652ae4f4d3a14f63a5d3efd3aa59ea7b0447457db844",
       "size": 83578,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/star_atlases.py",
       "pipeline": "tools/data_pipeline/star_atlases.py",
       "review": "approved",
       "evidence": "docs/provenance/star-atlases.md",
-      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
+      "evidence_sha256": "cbfee96eef86a0b47d03074e2e7753b8808d3dd82dee061d244b0e50cbe22595"
     },
     {
       "path": "data/stars/StarsBW.bmp",
@@ -13758,11 +13758,11 @@
       "sha256": "60c6e80a9bd1e043bad0c20e2d5fbae7013e96809df69916dc60d6e926fdf264",
       "size": 83578,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/star_atlases.py",
       "pipeline": "tools/data_pipeline/star_atlases.py",
       "review": "approved",
       "evidence": "docs/provenance/star-atlases.md",
-      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
+      "evidence_sha256": "cbfee96eef86a0b47d03074e2e7753b8808d3dd82dee061d244b0e50cbe22595"
     },
     {
       "path": "data/stars/StarsColor.bmp",
@@ -13770,11 +13770,11 @@
       "sha256": "15de824a6e2235762901d5b9f89f3c392eacbe4f79c7143dc5b771a82b476418",
       "size": 83578,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/star_atlases.py",
       "pipeline": "tools/data_pipeline/star_atlases.py",
       "review": "approved",
       "evidence": "docs/provenance/star-atlases.md",
-      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
+      "evidence_sha256": "cbfee96eef86a0b47d03074e2e7753b8808d3dd82dee061d244b0e50cbe22595"
     },
     {
       "path": "data/stars/StarsHighColor.bmp",
@@ -13782,11 +13782,11 @@
       "sha256": "b84828acd58339762b362331d392ecea0afeb15878b6db6e276989d79589476e",
       "size": 83578,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/star_atlases.py",
       "pipeline": "tools/data_pipeline/star_atlases.py",
       "review": "approved",
       "evidence": "docs/provenance/star-atlases.md",
-      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
+      "evidence_sha256": "cbfee96eef86a0b47d03074e2e7753b8808d3dd82dee061d244b0e50cbe22595"
     },
     {
       "path": "data/stars/StarsPastel.bmp",
@@ -13794,11 +13794,11 @@
       "sha256": "4118f3a5886b9dfa48777511c38d5c3e5fcb1157d296b1114a13da54fc675d40",
       "size": 83578,
       "license": "GPL-3.0-or-later",
-      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "origin": "https://github.com/pu-shd/celeste/blob/main/tools/data_pipeline/star_atlases.py",
       "pipeline": "tools/data_pipeline/star_atlases.py",
       "review": "approved",
       "evidence": "docs/provenance/star-atlases.md",
-      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
+      "evidence_sha256": "cbfee96eef86a0b47d03074e2e7753b8808d3dd82dee061d244b0e50cbe22595"
     }
   ]
 }

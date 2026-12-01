@@ -2,12 +2,12 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Sun-to-barycenter kernel for user SPKs
 
-The application uses `navceleste-sun-de440s.bsp` when opening user-supplied
+The application uses `celeste-sun-de440s.bsp` when opening user-supplied
 SPKs that may use the Sun or solar-system barycenter as their origin. The
 de440s source provided by NAIF has a single type 2 segment for the Sun
 relative to the barycenter, in ICRF. The generator copies that segment's
 Chebyshev coefficients and time bounds verbatim into a new SPK file. It names
-NavCeleste as the modifier in the kernel and uses a new filename.
+Celeste as the modifier in the kernel and uses a new filename.
 [NAIF kernel distribution and modification terms](https://naif.jpl.nasa.gov/naif/rules.html)
 [NAIF DAF format](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/daf.html)
 

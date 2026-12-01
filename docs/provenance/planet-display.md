@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Planet symbols and Xplanet profiles
 
-NavCeleste draws ten traditional astronomical symbols from original geometric
+Celeste draws ten traditional astronomical symbols from original geometric
 paths. The corresponding source includes the paths and a standard-library
 rasterizer. It makes 20 by 20 grayscale artwork in RGB PNGs so the existing
 chart compositor can still invert or blend the glyphs against the selected
