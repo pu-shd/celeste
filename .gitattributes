@@ -3,3 +3,6 @@
 
 # Keep publisher whitespace and line endings in the pinned input snapshot.
 data/sources/geonames/*.txt binary
+
+# Preserve the vendored Synapse source's CRLF format during local edits.
+skychart/component/synapse/synautil.pas -text whitespace=cr-at-eol

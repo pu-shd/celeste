@@ -76,7 +76,7 @@ uses
 {$ELSE MSWINDOWS}
   {$IFDEF FPC}
     {$IFDEF OS2}
-    Dos, TZUtil,
+    Dos,
     {$ELSE OS2}
     UnixUtil, Unix, BaseUnix,
     {$ENDIF OS2}
@@ -446,7 +446,11 @@ begin
   {$ENDIF}
 {$ELSE}
 begin
+  {$IFDEF OS2}
+  Result := -SysUtils.GetLocalTimeOffset;
+  {$ELSE}
   Result := TZSeconds div 60;
+  {$ENDIF}
 {$ENDIF}
 {$ELSE}
 var

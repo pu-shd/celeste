@@ -230,6 +230,68 @@
     }
   ],
   "fork_edits": {
+    "skychart/component/synapse/synautil.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/timezone-polynomial-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "8c17494ee83223f0a97e26cdba7a60a6149677a9"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "ea6eb04cd752636cca1c06811ae392a014b2559b"
+      }
+    },
+    "skychart/component/synapse/tzutil.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/timezone-polynomial-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7657f1645046236d70ccc794a4edeeea78098c2c"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/Makefile": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/timezone-polynomial-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5fdd02339563b19dfde45cc3e778d4c9d8a6d6c2"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "130f74e5bf703736f7569db7cf3520b618bce010"
+      }
+    },
+    "skychart/library/wcs/Makefile.win32": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/timezone-polynomial-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e26f91558d42e681855238fd916548a1336cc1c2"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "2b44907f8e6ba05552f5c163287d413f27a3620a"
+      }
+    },
+    "skychart/library/wcs/Makefile.win64": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/timezone-polynomial-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e9e3b10e52356a022b4593bcfa38d1d06bd26c8b"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "e1403b8172ea7c0d0cbd1981bc26fd72a609b7ab"
+      }
+    },
     "skychart/library/wcs/ang2str.c": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -237,6 +299,26 @@
       "before": {
         "mode": "100644",
         "git_blob_sha1": "68c860f92c5cf001a7b078ae37979095839f72b9"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/catutil.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/timezone-polynomial-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "bf4baedc19fc42b116a5156bd6ed0673ecc8495a"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/imsetwcs.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/timezone-polynomial-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ee23e90b2980a84e0b1081519c014ea9ebfcb0f2"
       },
       "after": null
     },
@@ -257,6 +339,16 @@
       "before": {
         "mode": "100644",
         "git_blob_sha1": "3f69d31a5afbc0fe98c2f3fd15b1acfb6ff984d3"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/polfit.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/timezone-polynomial-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f02c9ec9e4f69a62c1722b4031b2218bf533115b"
       },
       "after": null
     },

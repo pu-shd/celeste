@@ -55,7 +55,6 @@ cdcwcs.o:	fitsfile.h wcs.h
 actread.o:	fitsfile.h wcscat.h wcs.h fitshead.h wcslib.h
 binread.o:	wcscat.h wcs.h fitshead.h wcslib.h
 ctgread.o:	wcscat.h wcs.h fitshead.h wcslib.h
-catutil.o:	wcscat.h wcs.h fitshead.h wcslib.h
 cel.o:		wcslib.h
 daoread.o:	wcscat.h
 dateutil.o:	fitsfile.h fitshead.h
@@ -74,7 +73,6 @@ iget.o:		fitshead.h
 imgetwcs.o:	fitshead.h wcs.h lwcs.h wcslib.h
 imhfile.o:	fitsfile.h fitshead.h
 imio.o:		fitsfile.h
-imsetwcs.o:	fitshead.h wcs.h lwcs.h wcscat.h wcslib.h
 imrotate.o:	fitsfile.h
 lin.o:		wcslib.h
 matchstar.o:	fitshead.h wcs.h lwcs.h wcslib.h wcscat.h
