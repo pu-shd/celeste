@@ -78,6 +78,8 @@ const
 
 implementation
 
+uses cu_branding;
+
 {$R *.lfm}
 
 procedure TForm1.GetAppDir;
@@ -85,6 +87,7 @@ var
   buf: string;
 {$ifdef darwin}
   i: integer;
+  bundleContents: string;
 {$endif}
 {$ifdef mswindows}
   PIDL: PItemIDList;
@@ -97,6 +100,11 @@ const
 {$endif}
 begin
 {$ifdef darwin}
+  bundleContents := FindCelesteBundleContents(ParamStr(0));
+  if bundleContents <> '' then
+    appdir := slash(bundleContents) + 'Resources'
+  else
+  begin
   appdir := getcurrentdir;
   if not DirectoryExists(slash(appdir) + slash('data') + slash('varobs')) then
   begin
@@ -106,6 +114,7 @@ begin
     begin
       appdir := ExtractFilePath(copy(appdir, 1, i));
     end;
+  end;
   end;
 {$else}
   appdir := getcurrentdir;
@@ -132,6 +141,10 @@ begin
   configfile := slash(privatedir) + configfile;
 {$endif}
   skychart := slash(appdir) + DefaultSkychart;
+{$ifdef darwin}
+  if bundleContents <> '' then
+    skychart := slash(bundleContents) + 'MacOS/' + MainExecutable;
+{$endif}
   if not FileExists(skychart) then
     skychart := DefaultSkychart;
   if not directoryexists(privatedir) then

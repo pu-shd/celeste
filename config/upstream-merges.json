@@ -762,15 +762,15 @@
     },
     "skychart/pu_main.pas": {
       "after_tag": "upstream/4.3-5065",
-      "issue": 110,
-      "evidence": "docs/provenance/startup-behavior.md",
+      "issue": 3,
+      "evidence": "docs/provenance/standalone-bundle.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "c84965c72f6e8c2d4a5e76918ba7db03a99a2286"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "27f89ca0155d8f0ca22ea0bb82cb5edb61d7ff2b"
+        "git_blob_sha1": "cbea47f946e8823dba5a55a45fb32f66dfcead0e"
       }
     },
     "skychart/pu_observatory_db.pas": {
@@ -949,15 +949,15 @@
     },
     "skychart/u_util.pas": {
       "after_tag": "upstream/4.3-5065",
-      "issue": 110,
-      "evidence": "docs/provenance/startup-behavior.md",
+      "issue": 3,
+      "evidence": "docs/provenance/standalone-bundle.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "899d6cf045e2f0303db6baf42357b7c5d5a4e01e"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "aa9a146f71330e13a7bad29f71b0a250e59a2b30"
+        "git_blob_sha1": "92bb610ad7ec8380555d8683bda94decfb5fa81c"
       }
     },
     "system_integration/MacOSX/data/openssl-mac.tgz": {
@@ -5392,15 +5392,28 @@
     },
     "varobs/variables1.pas": {
       "after_tag": "upstream/4.3-5065",
-      "issue": 109,
-      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "issue": 3,
+      "evidence": "docs/provenance/standalone-bundle.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "dc4faa500f6bd6e8e66579fe8809bfd1e2579bae"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "80e87de4ef1d600e2cfc017f6bb1eba5b4fa8e95"
+        "git_blob_sha1": "c76a84a121394022e1ada1edb91612d00e92fe52"
+      }
+    },
+    "varobs/aavsob1.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 3,
+      "evidence": "docs/provenance/standalone-bundle.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "aea9cec5f1b1e047088181d73c60e4f579c608f5"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "9a094ff901134ed486f39f979aeede0a381d8f68"
       }
     }
   }

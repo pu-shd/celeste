@@ -9,9 +9,9 @@ interface
 const
   ProductName = 'Celeste';
   ProductSlug = 'celeste';
-  ProductVersion = '1.0.0-rc.9';
+  ProductVersion = '1.0.0-rc.10';
   ProductShortVersion = '1.0.0';
-  ProductBundleVersion = '1.0.0fc9';
+  ProductBundleVersion = '1.0.0fc10';
   ProductUpstreamVersion = '4.3-5065';
   VarObsName = ProductName + ' VarObs';
   CatGenName = ProductName + ' CatGen';
@@ -38,6 +38,7 @@ const
   AboutDisclaimer = 'An independent modified version; not endorsed by the upstream authors.';
   ProductSampDescription = ProductName + ' planetarium; ' + AboutAttribution;
 
+function FindCelesteBundleContents(const ExecutablePath: String): String;
 function ProductBuildLabel(const Revision: String): String;
 function ProductUserAgent(const Version: String): String;
 function ProductText(const Value: String): String;
@@ -45,6 +46,27 @@ function ProductText(const Value: String): String;
 implementation
 
 uses SysUtils;
+
+function FindCelesteBundleContents(const ExecutablePath: String): String;
+var
+  Directory, Parent, Resources: String;
+begin
+  Result := '';
+  Directory := ExtractFileDir(ExpandFileName(ExecutablePath));
+  Parent := ExtractFileDir(Directory);
+  while Parent <> Directory do
+  begin
+    if (ExtractFileName(Directory) = 'Contents') and
+       (CompareText(ExtractFileExt(Parent), '.app') = 0) then
+    begin
+      Resources := IncludeTrailingPathDelimiter(Directory) + 'Resources/data/constellation';
+      if DirectoryExists(Resources) then
+        Exit(Directory);
+    end;
+    Directory := Parent;
+    Parent := ExtractFileDir(Directory);
+  end;
+end;
 
 function ProductBuildLabel(const Revision: String): String;
 begin

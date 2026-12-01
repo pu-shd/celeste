@@ -94,6 +94,10 @@ echo "OK: native profile accept/decline, path migration and original-file preser
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/profileimport/profile-driver.pas
 echo "OK: profile import driver compiled for isolated native acceptance checks"
 
+rm -rf -- "$test_root/bundle-layout-fixture"
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/bundle/bundle-layout.pas
+"$binary_root/bundle-layout" "$test_root/bundle-layout-fixture"
+
 
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/versioning.pas
 "$binary_root/versioning"

@@ -2391,6 +2391,7 @@ var
   testfile: TextFile;
 {$ifdef darwin}
   i: integer;
+  bundleContents: string;
 {$endif}
 {$ifdef mswindows}
   PIDL: LPITEMIDLIST;
@@ -2398,6 +2399,11 @@ var
 {$endif}
 begin
 {$ifdef darwin}
+  bundleContents := FindCelesteBundleContents(ParamStr(0));
+  if bundleContents <> '' then
+    appdir := slash(bundleContents) + 'Resources'
+  else
+  begin
   //  try current path
   appdir := getcurrentdir;
   if not DirectoryExists(slash(appdir) + slash('data') + slash('planet')) then
@@ -2414,6 +2420,7 @@ begin
        // try default location
       appdir := '/Applications/' + ProductName;
     end;
+  end;
   end;
 {$else}
   appdir := getcurrentdir;
@@ -2652,7 +2659,10 @@ begin
   tracefile := slash(privatedir) + tracefile;
 {$endif}
   VarObs := slash(appdir) + DefaultVarObs;
-  // varobs normally at same location as skychart
+{$ifdef darwin}
+  if bundleContents <> '' then
+    VarObs := slash(bundleContents) + 'Helpers/' + DefaultVarObs;
+{$endif}
   if not FileExists(VarObs) then
     VarObs := DefaultVarObs; // if not try in $PATH
   helpdir := slash(appdir) + slash('doc');
