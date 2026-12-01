@@ -33,11 +33,16 @@ depends on a specific older or add-on catalog.
 2. Drag the whole **Celeste** folder to **Applications**. The app uses the
    libraries and data in that folder.
 3. Open **Applications → Celeste → Celeste.app**.
-4. If Celeste offers to import a SkyChart profile, accept to copy it into
-   Celeste's own folder. You can then try both apps side by side.
+4. If Celeste offers to import a SkyChart profile, close SkyChart before
+   accepting the copy. Decline to start with a fresh profile.
 
-The chart automation listener starts only after you enable it. Restart Celeste
-after you turn it on in system settings.
+On macOS, Celeste uses `~/Library/Application Support/Celeste` for its profile.
+SkyChart uses `~/Library/Application Support/skychart`. Each app saves changes
+to its own profile. Imported paths to external catalogs still point to the
+same files.
+
+Enable chart automation in system settings and restart Celeste. If you run the
+TCP server in both apps, give each server a different port.
 [Chart automation settings](docs/provenance/startup-behavior.md) ·
 [Project naming and profile history](docs/provenance/project-name-history.md)
 

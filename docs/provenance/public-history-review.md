@@ -25,7 +25,7 @@ sources and reasons are in the records for [DSS CD-ROM extraction](online-dss.md
 replacements that reuse an existing path.
 
 The local rewrite removed the historical copies at 647 retired paths and
-6,483 identified Git objects. The object check covers copies at other paths
+6,774 identified Git objects. The object check covers copies at other paths
 and reviewed replacements whose current files use the same name. The
 current source and packaging trees and both original `rc.9` trees had the
 same tree IDs before and after filtering. The corresponding-source archive
