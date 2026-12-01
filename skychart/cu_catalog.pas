@@ -5544,42 +5544,42 @@ end;
 
 procedure Tcatalog.LoadVariableAlias(fpath: string);
 var
-  f: textfile;
-  i, n, p: integer;
-  fname, txt: string;
+  rows: TStringList;
+  i, count, separator: integer;
+  filename, row, designation, aliasName: string;
 begin
-  fname := slash(fpath) + 'varcross.txt';
-  if not FileExists(fname) then
-  begin
-    cfgshr.VariableAliasNum := 0;
-    setlength(cfgshr.VariableAlias, 0);
+  cfgshr.VariableAliasNum := 0;
+  SetLength(cfgshr.VariableAlias, 0);
+  filename := slash(fpath) + 'varcross.txt';
+  if not FileExists(filename) then
     exit;
-  end;
-  Filemode := 0;
-  assignfile(f, fname);
+  rows := TStringList.Create;
   try
-    reset(f);
-    n := 0;
-    // first loop to get the size
-    repeat
-      readln(f, txt);
-      Inc(n);
-    until EOF(f);
-    setlength(cfgshr.VariableAlias, n);
-    cfgshr.VariableAliasNum := n;
-    // read the file now
-    reset(f);
-    i:=0;
-    repeat
-      readln(f, txt);
-      p:=pos('=',txt);
-      if p=0 then continue;
-      cfgshr.VariableAlias[i,1]:=UpperCase(trim(copy(txt,6,p-6)));
-      cfgshr.VariableAlias[i,2]:=UpperCase(trim(copy(txt,p+1,99)));
-      inc(i);
-    until EOF(f);
+    try
+      rows.LoadFromFile(filename);
+    except
+      on E: EStreamError do exit;
+    end;
+    SetLength(cfgshr.VariableAlias, rows.Count);
+    count := 0;
+    for i := 0 to rows.Count - 1 do
+    begin
+      row := Trim(rows[i]);
+      separator := Pos('=', row);
+      if (separator <= 6) or (Copy(row, 1, 5) <> 'GCVS ') then
+        continue;
+      designation := UpperCase(Trim(Copy(row, 6, separator - 6)));
+      aliasName := UpperCase(Trim(Copy(row, separator + 1, 99)));
+      if (designation = '') or (aliasName = '') then
+        continue;
+      cfgshr.VariableAlias[count, 1] := designation;
+      cfgshr.VariableAlias[count, 2] := aliasName;
+      Inc(count);
+    end;
+    SetLength(cfgshr.VariableAlias, count);
+    cfgshr.VariableAliasNum := count;
   finally
-    closefile(f);
+    rows.Free;
   end;
 end;
 

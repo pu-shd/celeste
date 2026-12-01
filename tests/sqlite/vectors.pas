@@ -2,9 +2,10 @@
 // SPDX-FileCopyrightText: 2026 catoastro contributors
 program sqlite_vectors;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, StdCtrls, Classes, SysUtils, Math, passqlite, cu_database, u_constant;
+uses Interfaces, Forms, StdCtrls, Classes, SysUtils, Math, passqlite, cu_database, cu_catalog, u_constant;
 var Raw: TLiteDB; App: TCDCdb; Memo: TMemo; Root, RawPath, AppPath: string;
     Kind, Lat, Lon, Elev, TZ, Name, Element: string;
+    Catalog: Tcatalog; AliasRows: TStringList; AliasPath: string;
     TP,Q,EC,AP,AN,IC,H,G,EQ: double; Count: integer=0;
 procedure Check(OK: boolean; const Message: string);
 begin
@@ -83,7 +84,27 @@ begin
     Check(App.CheckDB,'unchanged schema remains valid');
     Check(App.GetComElem('W7TEST',2461042.5,TP,Q,EC,AP,AN,IC,H,G,EQ,Name,Element),'comet persists across reopen');
     App.Free; App:=nil;
-    Check(Count=43,'exact nonempty check count');
+    AliasPath:=Root+'varcross.txt';
+    Catalog:=TCatalog.Create(nil);
+    AliasRows:=TStringList.Create;
+    try
+      AliasRows.Add('# observer fixture');
+      AliasRows.Add('GCVS RT Sgr = My_RT_Sgr');
+      AliasRows.Add('invalid designation=should_not_match');
+      AliasRows.Add('GCVS =empty_designation');
+      AliasRows.SaveToFile(AliasPath);
+      Catalog.LoadVariableAlias(Root);
+      Check(Catalog.SearchVarAlias('my_rt_sgr',Name) and (Name='RT SGR'),'read private variable alias');
+      Check(not Catalog.SearchVarAlias('should_not_match',Name),'skip a malformed variable alias');
+      Check(not Catalog.SearchVarAlias('empty_designation',Name),'skip an empty variable designation');
+      DeleteFile(AliasPath);
+      Catalog.LoadVariableAlias(Root);
+      Check(not Catalog.SearchVarAlias('my_rt_sgr',Name),'clear aliases when the file is absent');
+    finally
+      AliasRows.Free;
+      Catalog.Free;
+    end;
+    Check(Count=47,'exact nonempty check count');
     Writeln('PASS: SQLite application suite checks=',Count);
   except on E: Exception do begin Writeln(StdErr,E.ClassName,': ',E.Message); Halt(1); end; end;
   Raw.Free; App.Free;

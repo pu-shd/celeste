@@ -1507,9 +1507,10 @@ begin
       if not DirectoryExists(def_cfgsc.BackgroundImage) then
         forcedirectories(def_cfgsc.BackgroundImage);
     end;
-    if VerboseMsg then
-      WriteTrace('Constellation');
-    catalog.LoadVariableAlias(slash(Appdir) + slash('data') + 'alias');
+    if FileExists(slash(PrivateDir) + 'varcross.txt') then
+      catalog.LoadVariableAlias(PrivateDir)
+    else
+      catalog.LoadVariableAlias(slash(Appdir) + slash('data') + 'alias');
     if VerboseMsg then
       WriteTrace('Constellation');
     if def_cfgsc.ConstLatinLabel then
