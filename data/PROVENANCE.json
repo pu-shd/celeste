@@ -2375,26 +2375,6 @@
       "evidence_sha256": "17a1594bf6644eb5e24d2db179935c8f40880c841ffe159f30766222aebec143"
     },
     {
-      "path": "data/Themes/default/arrow.bmp",
-      "source_path": "tools/data/Themes/default/arrow.bmp",
-      "sha256": "b57a7912cf08aad7c1de2cf3db5b46afde0a5a77c136481a5d89857b92f7a2b7",
-      "size": 7478,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/Themes/default/arrow.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/Themes/default/compass.bmp",
-      "source_path": "tools/data/Themes/default/compass.bmp",
-      "sha256": "2a2326be94654d1f2e32de90be52b3fb5957a8dd50ea43c230cdac873e65434d",
-      "size": 19254,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/Themes/default/compass.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/Themes/default/daylight/16x16/i0.png",
       "source_path": "tools/data/Themes/default/daylight/16x16/i0.png",
       "sha256": "61df60c56075b5f7be4c04f27ad9e0fbfead8894929662fb6200131e5c702d33",
@@ -12185,16 +12165,6 @@
       "review": "approved",
       "evidence": "docs/provenance/themes.md",
       "evidence_sha256": "3d29e397083e366fcbc3f97f39744294da1c27c2c74d628dba47473a51b4822f"
-    },
-    {
-      "path": "data/Themes/default/retic.cur",
-      "source_path": "tools/data/Themes/default/retic.cur",
-      "sha256": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
-      "size": 326,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/Themes/default/retic.cur",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
     },
     {
       "path": "data/Themes/default/starshape.bmp",

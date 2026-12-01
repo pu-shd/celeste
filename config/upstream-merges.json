@@ -2392,15 +2392,45 @@
     "tools/data.lst": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/reviewed-locales.md",
+      "evidence": "docs/provenance/theme-fallbacks.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "b86dbb4919d1f692e85a30deebf1d776621bf8b0"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "7ba7748a81455ccc802ec74b7c9a952886f7115b"
+        "git_blob_sha1": "48a9984f9135106a3a6737b78f559aac92269cfd"
       }
+    },
+    "tools/data/Themes/default/arrow.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "9aba23b7969cc99313b232ab1c7475a2a663a184"
+      },
+      "after": null
+    },
+    "tools/data/Themes/default/compass.bmp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "cc9379885d023b00d44b06574f0a4806be6776f3"
+      },
+      "after": null
+    },
+    "tools/data/Themes/default/retic.cur": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "191916986b4cf1b50caa9610b397d92afec778c9"
+      },
+      "after": null
     },
     "tools/data/Themes/default/starshape.bmp": {
       "after_tag": "upstream/4.3-5065",
@@ -2414,6 +2444,262 @@
         "mode": "100644",
         "git_blob_sha1": "404c8f11928f6f7ba8149d8bd29f247ca569ef90"
       }
+    },
+    "tools/data/Themes/src/README.md": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "3aaa38389b9e049ef15734b719d7c0baa9d63936"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "2bdb36a65cebddfea4477381f641c2be9b81cd8c"
+      }
+    },
+    "tools/data/Themes/src/corrispondenze.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "fd48e9204ca7f8f6fe0074784e51a2d1ccb1e768"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "d5bb34c5ea5138252c8c0e2a900a6fcccd7c0411"
+      }
+    },
+    "tools/data/Themes/src/svg/daylight/16x16/.directory": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "2493212d44fd21ac9cfee3392f541c05a8ef72de"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/16x16/blank.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "71662b459bf89476071129e66e444addc4bc3ce9"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/16x16/map-flat.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e6b2902e21e87c34141f50e17261203b0377fe13"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/16x16/view-chart-info.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c04c554727855ff86148719db137a7f19c2ba4d8"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/16x16/view-split-left-right.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "260565de009125cd02f0c6745e1c401cf9590f2d"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/16x16/view-split-top-bottom.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d0827cbc521bf9de3469f0ddb362d70eccfed832"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/22x22/animation-step-backward.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "1a2744201a93379a817c662775b2e7bf9df120cf"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/22x22/blank.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d5e44bb0bc26d025036f809eb4bd6693d4251002"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/22x22/map-flat.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e6b2902e21e87c34141f50e17261203b0377fe13"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/22x22/view-chart-info.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "a93b5ad041704917f4ce2a21d26424e518abdb1e"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/22x22/view-split-left-right.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4896bae92c4de2f3f5944f75a8788170f052bb5d"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/daylight/22x22/view-split-top-bottom.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "642d4b39c3ca86c4f12320f6790d2d5be4db4b75"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/16x16/.directory": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "88e56725956ea82c098651f42ff7862cc9979eab"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/16x16/blank.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "71662b459bf89476071129e66e444addc4bc3ce9"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/16x16/map-flat.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "243a48cec4db22f72e0ee6ae9713a4adb237e2a7"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/16x16/view-split-left-right.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "246b31d5833f1dedb6e0b9d1faba84e5ce842dd1"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/16x16/view-split-top-bottom.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ad1718434d5da49d4b1d8a168c6a8dcd7fb9a210"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/22x22/animation-step-backward.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ed02ec771b6dd8b12fe8304bc4b1fa5b4e03ec10"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/22x22/blank.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d5e44bb0bc26d025036f809eb4bd6693d4251002"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/22x22/map-flat.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "243a48cec4db22f72e0ee6ae9713a4adb237e2a7"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/22x22/view-chart-info.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "337de6273d7ece78223c250ca5b22ccd8a2914d4"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/22x22/view-split-left-right.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c60c601c8629b08bb74a48643909ad4fa0bfba2e"
+      },
+      "after": null
+    },
+    "tools/data/Themes/src/svg/night-vision/22x22/view-split-top-bottom.svg": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/theme-fallbacks.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "295e14c2fb686bb232fa4c278908cec6a53c839a"
+      },
+      "after": null
     },
     "tools/data/deltat/leap-seconds.list": {
       "after_tag": "upstream/4.3-5065",

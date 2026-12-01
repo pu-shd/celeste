@@ -179,10 +179,7 @@ data/stars/StarsHighColor.bmp
 data/stars/StarsPastel.bmp
 data/Themes
 data/Themes/default
-data/Themes/default/arrow.bmp
-data/Themes/default/compass.bmp
 data/Themes/default/starshape.bmp
-data/Themes/default/retic.cur
 data/Themes/default/daylight
 data/Themes/default/daylight/16x16
 data/Themes/default/daylight/16x16/i0.png
