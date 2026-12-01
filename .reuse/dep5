@@ -198,7 +198,6 @@ Files: skychart/component/synapse/Mac.patch
  skychart/component/synapse/kylix.inc
  skychart/component/synapse/laz_synapse.lpk
  skychart/component/synapse/laz_synapse.pas
- skychart/component/synapse/tzutil.pas
 Copyright: Lukas Gebauer, Pepak and Synapse contributors; see retained notices
 License: BSD-3-Clause
 

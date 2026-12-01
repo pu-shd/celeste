@@ -23,12 +23,13 @@ an AND expression. A regression verifies the entire preexisting adapter byte
 sequence remains unchanged following the new notice. Only this resolved file's
 REUSE and ScanCode exceptions were removed; no exception was rehashed or added.
 
-The bundled tzutil.pas exactly matches SHA256
+The former bundled tzutil.pas matched SHA256
 6cf01e2b4ba51dbdf68ddf2712b39faaf4dd00e0bd88e1da41f313bbee207a40
 at Synapse maintainer commit725b0573baed401bc7405556de0cde34b5b6baaa.
 Its package README explicitly contains BSD-3-Clause terms, consistent with the
 existing DEP5 entry. The source credits Tomas Hajny; its original expression
-and attribution remain unchanged. New provenance corroborates this metadata.
+and attribution were retained in that baseline. The current fork uses the
+[Free Pascal RTL replacement](timezone-polynomial-retirement.md).
 
 ## Retained existing evidence and open scope
 

@@ -5,7 +5,7 @@
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
     "reuse": 176,
-    "scancode": 5,
+    "scancode": 3,
     "installed_data": 49
   },
   "original_counts": {
@@ -1922,14 +1922,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/22"
       },
       {
-        "path": "skychart/component/synapse/tzutil.pas",
-        "sha256": "6cf01e2b4ba51dbdf68ddf2712b39faaf4dd00e0bd88e1da41f313bbee207a40",
-        "status": "pending",
-        "group": "separately credited Synapse source",
-        "next_action": "Establish the original grant for the separately credited timezone unit rather than borrowing another author's file notice.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
         "path": "skychart/library/wcs/cdcwcs.c",
         "sha256": "2af4d0c04fc15b1b3640b3b5bf08936a803b1b381db879a6d297791a188d2e77",
         "status": "pending",
@@ -1940,14 +1932,6 @@
       {
         "path": "skychart/library/wcs/imutil.c",
         "sha256": "762ef52cd8e3aa8138848c293e4abfee2488d45a8e828cccc7f1270ea3603f58",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/wcs/polfit.c",
-        "sha256": "a875ddef6ee14cfc0091ef105fa2e155134c892b4c15993f4b3233356f550460",
         "status": "pending",
         "group": "WCSTools source",
         "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
@@ -2665,9 +2649,13 @@
     }
   },
   "retired_source": {
+    "skychart/component/synapse/tzutil.pas": "6cf01e2b4ba51dbdf68ddf2712b39faaf4dd00e0bd88e1da41f313bbee207a40",
     "skychart/library/wcs/ang2str.c": "3943c7c2c46aae93249120fc94d65bc2768b69abb8532418213b6ea7264a998a",
+    "skychart/library/wcs/catutil.c": "dcdc0f33b92c1072e75541e1484a2eef16046bb18d644d9693115f12e8ddf0b0",
+    "skychart/library/wcs/imsetwcs.c": "3e41e6499f71d021e3baba60f9824a794915bad4557d6c8b152dd5dcfa26389b",
     "skychart/library/wcs/nut1981.c": "098dbf72e937bafdfecf8a3f83e850e0147c6e42591ba281c5469954eff24378",
     "skychart/library/wcs/nut2006.c": "08f8353202ae14268f940328cc119241f8ba4c8787c30c27a9ac6fc3efe41ed7",
+    "skychart/library/wcs/polfit.c": "a875ddef6ee14cfc0091ef105fa2e155134c892b4c15993f4b3233356f550460",
     "skychart/library/wcs/shrink.c": "0f96d68af6b7667066f03d59114dcd4ba26ec5f6974124c7e35478716755861a",
     "skychart/library/wcs/str2ang.c": "4d2176fc1ca91cc889671c6b20820158860b43319993585c7bd304c8e905d9c6",
     "skychart/library/wcs/str2dsun.c": "4befde886e6d58f55d78cf7ed94576b3d9f1b03b73c5251a1cc3574c36fd9ccb",
