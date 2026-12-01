@@ -20,12 +20,13 @@ begin
   Check(rsOther = 'Un message traduit', 'baseline localized message loaded');
   ApplyProductTranslations('fr', ParamStr(1), 'brandingoverlayvectors');
   Check(rsSkyCharts = ProductName, 'localized product overlay');
-  Check(rsSkychartHome = ProductName + ' homepage', 'pending-grant English fallback');
+  Check(rsSkychartHome = 'Page web de ' + ProductName, 'reviewed French homepage translation');
   Check(rsOther = 'Un message traduit', 'unrelated translation retained');
   Check(rsAuthor = 'Patrick Chevalley and contributors', 'author attribution retained');
   ApplyProductTranslations('ja', ParamStr(1), 'brandingoverlayvectors');
   Check(rsSkyCharts = ProductName, 'second language can be selected');
   Check(Pos('@PRODUCT_NAME@', rsSkychartHome) = 0, 'placeholder resolved');
+  ApplyProductTranslations('fr', ParamStr(1), 'brandingoverlayvectors');
   ApplyProductTranslations('unknown', ParamStr(1), 'brandingoverlayvectors');
   Check(rsSkychartHome = ProductName + ' homepage', 'unknown language English fallback');
   Rejected := False;

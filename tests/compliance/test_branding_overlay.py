@@ -46,7 +46,10 @@ def test_committed_overlays_match_original_po_sources_without_modifying_them() -
         if row["review"] == "approved" and row["license"] == "GPL-2.0-or-later"
     }
     originals = sorted((root / "tools/data/language").glob("skychart.*.po"))
-    assert len(originals) > 30
+    assert len(originals) == 19
+    assert {file.name for file in (root / "branding/po").glob("skychart.*.po")} == {
+        file.name for file in originals
+    }
     for original in originals:
         overlay = root / "branding/po" / original.name
         assert (

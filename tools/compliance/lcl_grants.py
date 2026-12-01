@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 MANIFEST = "data/lcl-translation-grants.json"
-MANIFEST_SHA256 = "bc916367e1d79518b22e94a39c04e552c4117208c96a770086b310f2c86e26e0"
+MANIFEST_SHA256 = "7bc8b1fe50abc3183d0dcee91544425ed46be12bec872e64e41ac0d24310e574"
 LICENSE = "LicenseRef-Lazarus-LCL-1.0.14"
 
 

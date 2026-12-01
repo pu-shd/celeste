@@ -19,7 +19,7 @@ def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> 
         ],
         "installed_data": json.loads((ROOT / "data/known-pending.json").read_text()),
     }
-    assert ledger["counts"] == {"reuse": 262, "scancode": 5, "installed_data": 99}
+    assert ledger["counts"] == {"reuse": 222, "scancode": 5, "installed_data": 70}
     for category, actual in sources.items():
         rows = ledger["pending"][category]
         assert len(rows) == len(actual)
@@ -28,7 +28,7 @@ def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> 
             expected = actual[row["path"]]
             assert row["sha256"] == (expected if isinstance(expected, str) else expected["sha256"])
             assert row["status"] == "pending" and row["next_action"] and row["group"]
-    assert sum(ledger["installed_data_groups"].values()) == 99
+    assert sum(ledger["installed_data_groups"].values()) == 70
     assert not (
         set(ledger["retired_source"]) & (sources["reuse"].keys() | sources["scancode"].keys())
     )
@@ -37,13 +37,18 @@ def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> 
         assert not (ROOT / path).exists()
     data = json.loads((ROOT / "data/PROVENANCE.json").read_text())["files"]
     identity = {row["path"]: [row["sha256"], row["size"]] for row in data}
-    assert len(identity) == ledger["installed_data_count"] == 1181
+    assert len(identity) == ledger["installed_data_count"] == 1155
     replacements = ledger["installed_data_replacements"]
-    assert len(replacements) == 10
+    assert len(replacements) == 12
     for path, replacement in replacements.items():
         assert path in ledger["resolved"]["installed_data"]
         assert identity[path] == [replacement["after"]["sha256"], replacement["after"]["size"]]
         identity[path] = [replacement["before"]["sha256"], replacement["before"]["size"]]
+    for path, retirement in ledger["installed_data_retirements"].items():
+        assert path not in identity
+        assert path in ledger["resolved"]["installed_data"]
+        identity[path] = [retirement["sha256"], retirement["size"]]
+    assert len(identity) == 1181
     assert (
         hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         == (ledger["unchanged_installed_data_sha256"])
