@@ -271,11 +271,11 @@ references.
 
 ## Remaining project decisions
 
-The [license review](https://github.com/pu-shd/celeste/issues/109) records
+The [license review](https://github.com/pu-shd/celeste-archive/issues/109) records
 source and data clearance and the candidate evidence for the packaging lock.
-[#107](https://github.com/pu-shd/celeste/issues/107) requires the SBOM
-on an authorized release; [#110](https://github.com/pu-shd/celeste/issues/110)
-and [#111](https://github.com/pu-shd/celeste/issues/111) track owner release
+[#107](https://github.com/pu-shd/celeste-archive/issues/107) requires the SBOM
+on an authorized release; [#110](https://github.com/pu-shd/celeste-archive/issues/110)
+and [#111](https://github.com/pu-shd/celeste-archive/issues/111) track owner release
 steps and acceptance. These decisions survive the reset in GitHub and are not
 changed by passing a technical build. Follow the versioned clean-room operating
 rules for any replaced code; local research downloads do not authorize a port.

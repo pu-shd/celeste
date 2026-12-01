@@ -28,13 +28,13 @@ state and labels were checked, and milestone associations are retained.
 
 | Original Cartes issue | Current Celeste issue | Scope |
 | --- | --- | --- |
-| 14 | [#74](https://github.com/pu-shd/celeste/issues/74) | T3.2: Optional clean-room H-transform decompressor |
-| 23 | [#83](https://github.com/pu-shd/celeste/issues/83) | T7.2: Optional migration from libsql to FPC sqldb |
-| 25 | [#85](https://github.com/pu-shd/celeste/issues/85) | T8.2: Fallback: clean-room INDI client from the protocol specification |
-| 47 | [#107](https://github.com/pu-shd/celeste/issues/107) | T13.2: SBOM per release |
-| 49 | [#109](https://github.com/pu-shd/celeste/issues/109) | T13.4: Close every license review item |
-| 50 | [#110](https://github.com/pu-shd/celeste/issues/110) | T14.1: Celeste 1.0 release run |
-| 51 | [#111](https://github.com/pu-shd/celeste/issues/111) | Celeste 1.0 (working name catoastro): tracking |
+| 14 | [#74](https://github.com/pu-shd/celeste-archive/issues/74) | T3.2: Optional clean-room H-transform decompressor |
+| 23 | [#83](https://github.com/pu-shd/celeste-archive/issues/83) | T7.2: Optional migration from libsql to FPC sqldb |
+| 25 | [#85](https://github.com/pu-shd/celeste-archive/issues/85) | T8.2: Fallback: clean-room INDI client from the protocol specification |
+| 47 | [#107](https://github.com/pu-shd/celeste-archive/issues/107) | T13.2: SBOM per release |
+| 49 | [#109](https://github.com/pu-shd/celeste-archive/issues/109) | T13.4: Close every license review item |
+| 50 | [#110](https://github.com/pu-shd/celeste-archive/issues/110) | T14.1: Celeste 1.0 release run |
+| 51 | [#111](https://github.com/pu-shd/celeste-archive/issues/111) | Celeste 1.0 (working name catoastro): tracking |
 
 Rights review remains open: 469 REUSE exceptions, 20 ScanCode findings and
 109 installed-data records. Counts overlap. The live source pin advances to the reviewed tracking-only merge
@@ -44,7 +44,7 @@ notarization, verification, publication or release creation is part of retiremen
 
 ## Restore the evidence
 
-The permanent private archive is [Celeste #61](https://github.com/pu-shd/celeste/issues/61).
+The permanent private archive is [Celeste #61](https://github.com/pu-shd/celeste-archive/issues/61).
 Its comments store numbered Base64 data chunks. The tested restoration helper
 rejects missing, duplicate or corrupt chunks and verifies the complete SHA256
 before writing a new output file. Nothing restored is executed.

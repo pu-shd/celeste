@@ -1,5 +1,9 @@
 # Repository consolidation and private CI access
 
+This is the record of the original private repository, now at
+[pu-shd/celeste-archive](https://github.com/pu-shd/celeste-archive). The public
+repository uses [scrubbed Git history](https://github.com/pu-shd/celeste/blob/main/docs/provenance/public-history-review.md).
+
 On 2026-11-11 the owner authorized consolidating the source and packaging
 histories into private `pu-shd/celeste`, preserving their separate layouts.
 Application source stays on `main`; packaging lives on `packaging`. Neither

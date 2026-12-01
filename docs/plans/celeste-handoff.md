@@ -7,7 +7,7 @@ numbers, preserved PR/run evidence and the final deletion receipt.
 Latest rights evidence and provisional rc.6 candidate:
 [rights-review handoff](rights-review-handoff.md). Source PR59 resolves 24
 installed-data records and 42 ScanCode findings; 109 data records remain pending.
-The full VM build, seven automated native checks and artifact proof pass. [Cartes #49](https://github.com/pu-shd/celeste/issues/109)
+The full VM build, seven automated native checks and artifact proof pass. [Cartes #49](https://github.com/pu-shd/celeste-archive/issues/109)
 and both clearance reviews remain open. Earlier candidate evidence stays historical.
 
 Current repository and credential status:
@@ -25,7 +25,7 @@ checks and final artifact proof pass. The historical rc.5 candidate below remain
 Provisional **1.0.0-rc.5** is ready for owner manual testing. The repository's
 normal fetch, complete throwaway macOS VM build and automated native test pass.
 The Gaia default and optional original-source catalog are complete. Other
-source/data rights findings remain blocked in [Cartes #49](https://github.com/pu-shd/celeste/issues/109); this is not release approval.
+source/data rights findings remain blocked in [Cartes #49](https://github.com/pu-shd/celeste-archive/issues/109); this is not release approval.
 All authorized work is complete or recorded below, and this run stops here.
 
 ## Exact candidate and evidence
@@ -130,7 +130,7 @@ golden/clean images remain.
 
 ## License scan summary and blockers
 
-Actual [fork-main CI](https://github.com/pu-shd/celeste/actions/runs/42828980941)
+Actual [fork-main CI](https://github.com/pu-shd/celeste-archive/actions/runs/42828980941)
 passes with the following explicit inventories:
 
 | Scan | Files | Remaining findings | Errors | Release approved |
@@ -139,7 +139,7 @@ passes with the following explicit inventories:
 | ScanCode | 1071 | 62 exceptions; 316 raw / 254 documented interpretations | 0 | false |
 | Installed data | 1181 | 133 other pending rights records | 0 | false |
 
-[Cartes #117](https://github.com/pu-shd/celeste/issues/117) closes the former default-star finding. [Cartes #49](https://github.com/pu-shd/celeste/issues/109)/T13.4 remains blocked on the
+[Cartes #117](https://github.com/pu-shd/celeste-archive/issues/117) closes the former default-star finding. [Cartes #49](https://github.com/pu-shd/celeste-archive/issues/109)/T13.4 remains blocked on the
 other source/data rights reviews: application/libraries and base data are still
 open, not blanket-approved. Existing bounded grant interpretations and remaining
 exceptions are not new permissions. The release gate stays closed. See
@@ -151,32 +151,32 @@ exceptions are not new permissions. The release gate stays closed. See
 
 Required Phases 0–1 work, separate clean-room specifications/reviews/implementations,
 T8.4 replacements, native/data/toolchain work and permitted W13 compliance outputs
-are complete. [Cartes #92](https://github.com/pu-shd/celeste/issues/113) merged upstream 4.3-5056 and passed its full VM/native gate before
+are complete. [Cartes #92](https://github.com/pu-shd/celeste-archive/issues/113) merged upstream 4.3-5056 and passed its full VM/native gate before
 rebranding. W12 deferral is lifted: naming/URLs/bundle IDs, UI/About, private data
 import, network identity, versioning, packaging and repository/integration-branch/
 milestone rename are complete. Product identity stays in one unit; the upstream
 rebrand footprint is explicitly bounded. T12.6 notices/CHANGES and original
 scientific provenance/oracles remain unchanged. T3.2/T7.2/T8.2 were skipped by
-owner decision. [Cartes #117](https://github.com/pu-shd/celeste/issues/117) Gaia/optional original-source flow is complete.
+owner decision. [Cartes #117](https://github.com/pu-shd/celeste-archive/issues/117) Gaia/optional original-source flow is complete.
 
 Remaining items:
 
-- **Blocked:** [Cartes #49](https://github.com/pu-shd/celeste/issues/109)/T13.4, the explicit source/data rights reviews above. Positive
+- **Blocked:** [Cartes #49](https://github.com/pu-shd/celeste-archive/issues/109)/T13.4, the explicit source/data rights reviews above. Positive
   grants/review or separately validated replacements are still required; none
   are inferred from a successful provisional build. No legal review was requested.
-- **Owner review:** [Cartes #40](https://github.com/pu-shd/celeste/issues/100) icon drafts and [Cartes #45](https://github.com/pu-shd/celeste/issues/105) release notes/DMG README; About text
+- **Owner review:** [Cartes #40](https://github.com/pu-shd/celeste-archive/issues/100) icon drafts and [Cartes #45](https://github.com/pu-shd/celeste-archive/issues/105) release notes/DMG README; About text
   also awaits visual review. Draft approval/final icon export are not claimed.
-- **Owner publication:** [Cartes #47](https://github.com/pu-shd/celeste/issues/107) stays open solely for release attachment; SPDX
+- **Owner publication:** [Cartes #47](https://github.com/pu-shd/celeste-archive/issues/107) stays open solely for release attachment; SPDX
   generation/schema/semantic/file validation and final inventory regeneration
   are implemented. No release/upload was created.
-- **Manual retest:** [Cartes #114](https://github.com/pu-shd/celeste/issues/116) original c71 exit was not reproduced or proven fixed.
+- **Manual retest:** [Cartes #114](https://github.com/pu-shd/celeste-archive/issues/116) original c71 exit was not reproduced or proven fixed.
   Mandatory clean-VM imported-profile checks and revision/early-exit diagnostics
   pass, but the owner must retest the reported symptom.
-- **Before public release:** [Cartes #56](https://github.com/pu-shd/celeste/issues/112) private-source credential governance; current
+- **Before public release:** [Cartes #56](https://github.com/pu-shd/celeste-archive/issues/112) private-source credential governance; current
   read-only CI source access remains private-build infrastructure. No signing
   credentials enter build VMs or CI.
 - **Owner stages:** candidate manual tests, signing, notarization, final verification
-  and publication ([Cartes #50](https://github.com/pu-shd/celeste/issues/110)). [Cartes #120](https://github.com/pu-shd/celeste/issues/118)/W15 is explicitly queued after this handoff and
+  and publication ([Cartes #50](https://github.com/pu-shd/celeste-archive/issues/110)). [Cartes #120](https://github.com/pu-shd/celeste-archive/issues/118)/W15 is explicitly queued after this handoff and
   was not started.
 
 The retained Pascal Script runtime's unsupported arm64 native-call bridge and

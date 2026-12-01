@@ -7,7 +7,7 @@ remains pu-shd/cartes, with default integration branch celeste and milestone
 Celeste 1.0. Existing historical URLs retain the redirect and are not rewritten.
 
 This audit uses fork main 2f7d16f217d653b24bca39c63bf5a2dac0e1a94b and
-[its successful CI](https://github.com/pu-shd/celeste/actions/runs/42828980941).
+[its successful CI](https://github.com/pu-shd/celeste-archive/actions/runs/42828980941).
 The immutable comparison boundaries are upstream/4.3-5056
 (96b9810c6a5058fa32ee307c64f409e59752800c) and accepted prebrand fork
 307eb96dd4224264472e0098bdce9d66f0500dfc. The upstream merge passed the complete
@@ -45,7 +45,7 @@ The check runs in the normal local/container suite and CI; it rejects new or
 stale entries, direct PO edits and altered frozen legal/scientific evidence.
 The current complete upstream report separately lists 472 modified and 299 retired
 paths, including accepted remediation before branding. Seventy-two paths have
-exact reviewed scientific-feature before/after identities under [Cartes #117](https://github.com/pu-shd/celeste/issues/117); those
+exact reviewed scientific-feature before/after identities under [Cartes #117](https://github.com/pu-shd/celeste-archive/issues/117); those
 are not blanket rebrand exceptions. Optional declarative legal metadata does
 not add a new product-identity site or relax the scanner.
 
@@ -55,7 +55,7 @@ fixed technical contracts. Examples are catoastro-planfit.bin, its producer and
 algorithm tags, the ephemeris method label, clean-room test markers and the
 internal catoastro-link HTML navigation scheme. They retain original bytes so
 scientific hashes, recorded vectors and clean-room provenance remain valid.
-The latest owner instruction explicitly supersedes the earlier [Cartes #112](https://github.com/pu-shd/celeste/issues/115) request
+The latest owner instruction explicitly supersedes the earlier [Cartes #112](https://github.com/pu-shd/celeste-archive/issues/115) request
 to rewrite T12.6 notices and CHANGES. These exceptions are already documented
 in project-name-history.md in both repositories; they are not active app product,
 bundle or support identities. The scientific input downloader also reads its HTTP

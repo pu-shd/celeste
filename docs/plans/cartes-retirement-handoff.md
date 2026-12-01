@@ -6,7 +6,7 @@ repository: application source on `main`, packaging on `packaging`.
 
 The [complete migration index](../evidence/cartes/README.md) resolves every
 original issue, PR, comment, workflow run, artifact and branch reference.
-[Archive issue #61](https://github.com/pu-shd/celeste/issues/61) contains the durable private
+[Archive issue #61](https://github.com/pu-shd/celeste-archive/issues/61) contains the durable private
 snapshot and the actual final deletion/API and CI receipts. Deletion is gated
 on verified preservation and successful source and packaging CI.
 
@@ -39,28 +39,28 @@ verified byte for byte. Nothing fetched or restored is executed.
 
 | Previous Cartes issue | Celeste issue | Remaining work |
 | --- | --- | --- |
-| 49 | [#109](https://github.com/pu-shd/celeste/issues/109) | Rights review: 469 REUSE exceptions, 20 ScanCode findings, 109 data records; counts overlap. |
-| 47 | [#107](https://github.com/pu-shd/celeste/issues/107) | Attach the validated SBOM to an authorized release; no release exists. |
-| 50 | [#110](https://github.com/pu-shd/celeste/issues/110) | Owner release stages. |
-| 51 | [#111](https://github.com/pu-shd/celeste/issues/111) | Release acceptance umbrella. |
-| 14 | [#74](https://github.com/pu-shd/celeste/issues/74) | Optional clean-room H-transform decompressor. |
-| 23 | [#83](https://github.com/pu-shd/celeste/issues/83) | Optional migration from libsql to FPC sqldb. |
-| 25 | [#85](https://github.com/pu-shd/celeste/issues/85) | Fallback clean-room INDI client from its protocol specification. |
+| 49 | [#109](https://github.com/pu-shd/celeste-archive/issues/109) | Rights review: 469 REUSE exceptions, 20 ScanCode findings, 109 data records; counts overlap. |
+| 47 | [#107](https://github.com/pu-shd/celeste-archive/issues/107) | Attach the validated SBOM to an authorized release; no release exists. |
+| 50 | [#110](https://github.com/pu-shd/celeste-archive/issues/110) | Owner release stages. |
+| 51 | [#111](https://github.com/pu-shd/celeste-archive/issues/111) | Release acceptance umbrella. |
+| 14 | [#74](https://github.com/pu-shd/celeste-archive/issues/74) | Optional clean-room H-transform decompressor. |
+| 23 | [#83](https://github.com/pu-shd/celeste-archive/issues/83) | Optional migration from libsql to FPC sqldb. |
+| 25 | [#85](https://github.com/pu-shd/celeste-archive/issues/85) | Fallback clean-room INDI client from its protocol specification. |
 
 Original task descriptions and scope remain authoritative; the migration
 does not complete optional work or approve any additional redistribution rights.
 
 ## Source and packaging validation
 
-Source [PR209](https://github.com/pu-shd/celeste/pull/209) moves live ScanCode
+Source [PR209](https://github.com/pu-shd/celeste-archive/pull/209) moves live ScanCode
 and documentation tracking links. New tests preserve approved clean-room and
 hash-pinned supporting evidence byte for byte, require live tracking fields to
 use Celeste, and retain all unresolved rights counts. Local source suite:
 498 tests, zero skipped. Its four gates include ARM64 Linux compilation,
 REUSE/data/footprint checks, ScanCode and dependency validation. Exact review CI:
-[43224644353](https://github.com/pu-shd/celeste/actions/runs/43224644353).
+[43224644353](https://github.com/pu-shd/celeste-archive/actions/runs/43224644353).
 Source merge: `686b1048d231023293411150e765253ef7219dcc`; integration CI
-[43228794370](https://github.com/pu-shd/celeste/actions/runs/43228794370).
+[43228794370](https://github.com/pu-shd/celeste-archive/actions/runs/43228794370).
 Final accepted source and packaging outcomes are recorded on archive issue #61.
 
 Packaging adds the tested mapping, binary evidence restoration helper,

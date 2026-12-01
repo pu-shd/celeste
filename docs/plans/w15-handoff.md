@@ -26,15 +26,15 @@ notice. Runs are serialized and issue listing is paginated.
 
 | Evidence | Link / result |
 | --- | --- |
-| Detector, rules and merge docs | [Packaging PR #145](https://github.com/pu-shd/celeste/issues/206), merged as `c9d3307052845a643c6c07d97635d1aaf642435e` |
+| Detector, rules and merge docs | [Packaging PR #145](https://github.com/pu-shd/celeste-archive/issues/206), merged as `c9d3307052845a643c6c07d97635d1aaf642435e` |
 | Successful deployed manual dispatch | [Run 42857174769](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42857174769): base 4.3-5056, `update: false`, `notices: []` |
 | Fixture-test CI and verified pin | [Run 42856453605](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42856453605): both jobs pass, including all 43 detector vectors |
 | Persisted container evidence | [Run 42872464465](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42872464465): downloaded JUnit proves 675 tests, zero failures/errors/skips; both golden files match the reviewed fixture |
-| Evidence export and handoff | [Packaging PR #146](https://github.com/pu-shd/celeste/issues/207); requires green CI before merge |
+| Evidence export and handoff | [Packaging PR #146](https://github.com/pu-shd/celeste-archive/issues/207); requires green CI before merge |
 | Packaging post-merge CI | [Run 42857172964](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42857172964): both jobs pass on rerun |
-| Footprint report implementation | [Fork PR #53](https://github.com/pu-shd/celeste/pull/53), merged as `d12ea84855fb50cc1f5f8a1c23c30b0f79a92c75` |
-| Fork PR CI | [Run 42848492760](https://github.com/pu-shd/celeste/actions/runs/42848492760): all four gates pass |
-| Fork post-merge CI | [Run 42854651720](https://github.com/pu-shd/celeste/actions/runs/42854651720): all four gates pass |
+| Footprint report implementation | [Fork PR #53](https://github.com/pu-shd/celeste-archive/pull/53), merged as `d12ea84855fb50cc1f5f8a1c23c30b0f79a92c75` |
+| Fork PR CI | [Run 42848492760](https://github.com/pu-shd/celeste-archive/actions/runs/42848492760): all four gates pass |
+| Fork post-merge CI | [Run 42854651720](https://github.com/pu-shd/celeste-archive/actions/runs/42854651720): all four gates pass |
 
 The recorded 4.3-5054→4.3-5056 fixture contains exactly two commit messages and
 two changed files: `pu_search.pas` (30 additions/14 removals) and `u_constant.pas`
@@ -120,7 +120,7 @@ reading upstream's code. A relevant behavior change requires a new spec and
 separate review/implementation processes, as in T5/T6/T8.4. Incoming-delta
 REUSE/ScanCode scans, SPDX metadata and new-data provenance are required on
 every merge; ambiguous rights go into `license_review`, never an unjustified
-allowlist. The procedure links the accepted [Cartes #92](https://github.com/pu-shd/celeste/issues/113)/4.3-5056 whole-tag merge, fork
+allowlist. The procedure links the accepted [Cartes #92](https://github.com/pu-shd/celeste-archive/issues/113)/4.3-5056 whole-tag merge, fork
 and packaging gates, failed c1 and successful full c2 VM/native exercise.
 
 [The upstream message](celeste-upstream-message.md) stays an unsent owner

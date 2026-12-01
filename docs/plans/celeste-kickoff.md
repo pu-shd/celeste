@@ -1,6 +1,6 @@
 # Celeste execution brief
 
-Current run: resume from celeste-progress.md and celeste.md. [Cartes #92](https://github.com/pu-shd/celeste/issues/113) is accepted
+Current run: resume from celeste-progress.md and celeste.md. [Cartes #92](https://github.com/pu-shd/celeste-archive/issues/113) is accepted
 on4.3-5056-c2; W12 and T10.8 are authorized. O2 is cleared; rename only the fork.
 Follow celeste-decisions.md and the central branding/overlay/footprint rules.
 The following original kickoff instructions are historical; do not restart

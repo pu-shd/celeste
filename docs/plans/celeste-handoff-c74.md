@@ -3,7 +3,7 @@
 Provisional **4.3-5054-c74** passes the repository's full VM build and automated
 native test. It is available for owner manual testing. The complete plan is
 **not release-cleared**: T13.4 remains blocked, and the owner explicitly queued
-catalogue remediation ([Cartes #117](https://github.com/pu-shd/celeste/issues/117)) and W12 after this handoff. This run stops here
+catalogue remediation ([Cartes #117](https://github.com/pu-shd/celeste-archive/issues/117)) and W12 after this handoff. This run stops here
 with those limits recorded.
 
 ## Exact candidate and evidence
@@ -99,7 +99,7 @@ and [license review](../licenses.md).
 ESA's primary catalogue terms and the XHIP recipe leave unrestricted
 redistribution of the incorporated Hipparcos/Tycho material unestablished.
 Current candidate/source assets retain that unapproved catalogue. The owner's
-[Cartes #117](https://github.com/pu-shd/celeste/issues/117) decision queues a free Gaia default plus an optional, user-accepted
+[Cartes #117](https://github.com/pu-shd/celeste-archive/issues/117) decision queues a free Gaia default plus an optional, user-accepted
 original-source Hipparcos download **after this handoff**. No T10.8 work started.
 The publish gate stays closed.
 
@@ -110,15 +110,15 @@ clean-room specification/review/implementation work, native/data replacements,
 source-built toolchain/dependencies, and T8.4's authorized replacements.
 T3.2/T7.2/T8.2 were skipped by owner decision. T12.6 modification notices and
 CHANGES.md are complete within W13. T13.1 and T13.3, the T10.3 policy follow-up
-[Cartes #105](https://github.com/pu-shd/celeste/issues/114), and the T13.2 implementation have final c74 artifact evidence.
+[Cartes #105](https://github.com/pu-shd/celeste-archive/issues/114), and the T13.2 implementation have final c74 artifact evidence.
 
 Remaining items:
 
 - **Blocked:** T13.4/#49, for the open source/data rights findings above. Catalogue
-  remediation is explicitly assigned to post-handoff [Cartes #117](https://github.com/pu-shd/celeste/issues/117).
-- **Owner publication:** [Cartes #47](https://github.com/pu-shd/celeste/issues/107) stays open because its acceptance includes a release
+  remediation is explicitly assigned to post-handoff [Cartes #117](https://github.com/pu-shd/celeste-archive/issues/117).
+- **Owner publication:** [Cartes #47](https://github.com/pu-shd/celeste-archive/issues/107) stays open because its acceptance includes a release
   attachment. SBOM generation/validation and future attachment code are complete.
-- **Manual retest:** [Cartes #114](https://github.com/pu-shd/celeste/issues/116) stays open. Both c71 reproductions and c74's required
+- **Manual retest:** [Cartes #114](https://github.com/pu-shd/celeste-archive/issues/116) stays open. Both c71 reproductions and c74's required
   existing-profile probe survive20s. Startup-phase/exit diagnostics and the
   formerly blank revision are addressed; the original owner exit has not been
   reproduced or proven fixed.
@@ -126,9 +126,9 @@ Remaining items:
   current SkyChart/Cartes du Ciel product names and catoastro identifiers remain.
   O2 name clearance and O9 packaging-repository naming remain owner decisions.
 - **Owner stages:** candidate manual questions, signing, notarization, final
-  verification and publishing. [Cartes #50](https://github.com/pu-shd/celeste/issues/110) remains open for that full release run.
-- **Before public release:** replace the private-source CI deploy key ([Cartes #56](https://github.com/pu-shd/celeste/issues/112)) and
-  address the upstream4.3-5056/fork-merge workflow ([Cartes #92](https://github.com/pu-shd/celeste/issues/113)).
+  verification and publishing. [Cartes #50](https://github.com/pu-shd/celeste-archive/issues/110) remains open for that full release run.
+- **Before public release:** replace the private-source CI deploy key ([Cartes #56](https://github.com/pu-shd/celeste-archive/issues/112)) and
+  address the upstream4.3-5056/fork-merge workflow ([Cartes #92](https://github.com/pu-shd/celeste-archive/issues/113)).
 
 The retained arm64 Pascal Script runtime cannot call native functions; passing
 CheckLst compiler/direct-binding fixtures does not establish script execution.

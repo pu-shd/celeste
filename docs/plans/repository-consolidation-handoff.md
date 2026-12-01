@@ -20,9 +20,9 @@ accepted Cartes tree `02690c62c574a2b499b383be0400b9ba53455235`. Original Git
 commit IDs and source/upstream tags are preserved. The layouts are separate
 branches rather than moved directories or a rewritten common history.
 
-- [Source bridge PR56](https://github.com/pu-shd/celeste/pull/56) merged as
+- [Source bridge PR56](https://github.com/pu-shd/celeste-archive/pull/56) merged as
   `cb1bc9f4717a4d07cd05e4cbae99229dc67a85bf`.
-- [Packaging PR57](https://github.com/pu-shd/celeste/pull/57) merged as
+- [Packaging PR57](https://github.com/pu-shd/celeste-archive/pull/57) merged as
   `32184222983e10eaac791356756e9b73ae1a73b4`. Its tree exactly matches reviewed
   build snapshot `5143adb789e57db247c0bbe7df61098b4ec4f3d7`.
 - The packaging lock pins that exact source-main merge, using the same private
@@ -38,14 +38,14 @@ Nothing fetched executes on the host; no credentials enter guests, archives,
 argv or persistent Git configuration. Operators use their existing SSH agent.
 No repository was made public; no new secret, key, PAT or permission was added.
 
-All four source gates passed on [merged main](https://github.com/pu-shd/celeste/actions/runs/43104646425):
+All four source gates passed on [merged main](https://github.com/pu-shd/celeste-archive/actions/runs/43104646425):
 compliance, dependency locks, ScanCode and Linux ARM64 compile. All two packaging
-gates passed on the [reviewed pin](https://github.com/pu-shd/celeste/actions/runs/43104915250)
-and [merged packaging](https://github.com/pu-shd/celeste/actions/runs/43113415212).
+gates passed on the [reviewed pin](https://github.com/pu-shd/celeste-archive/actions/runs/43104915250)
+and [merged packaging](https://github.com/pu-shd/celeste-archive/actions/runs/43113415212).
 Local source and packaging suites pass 469 and 715 tests respectively, with zero
 skips, plus lint, types and schemas. Container test runners remain in CI.
 
-The [manual detector run](https://github.com/pu-shd/celeste/actions/runs/43113432789)
+The [manual detector run](https://github.com/pu-shd/celeste-archive/actions/runs/43113432789)
 passed through the default-main bridge, checking out `packaging`. Its retained
 artifact reports `update: false`, `notices: []` from base tag `4.3-5056`; no
 upstream issue or merge was needed. The weekly Monday 06:17 UTC schedule and
@@ -60,13 +60,13 @@ Celeste and no custom Actions secrets in either repository. Both repositories
 remain private. The stale local `catoastro-ci-readonly` key pair was already
 removed and remains absent.
 
-The [post-retirement manual CI](https://github.com/pu-shd/celeste/actions/runs/43113902682)
+The [post-retirement manual CI](https://github.com/pu-shd/celeste-archive/actions/runs/43113902682)
 passed both jobs, including real pinned-input fetch with no deploy key. Its
 downloaded JUnit artifact contains 715 tests, zero failures/errors/skips, and
 the recorded upstream fixture bytes exactly match the reviewed golden files.
 The three superseded Cartes workflows (`checks`, `release-validation`,
 `upstream-check`) are now `disabled_manually`. Their replacements remain active
-in Celeste, including the weekly detector. [Cartes #56](https://github.com/pu-shd/celeste/issues/112) is accepted on this evidence.
+in Celeste, including the weekly detector. [Cartes #56](https://github.com/pu-shd/celeste-archive/issues/112) is accepted on this evidence.
 
 Initial attempts during the GitHub Actions outage are retained as historical
 failures or orphaned queued records with no jobs. GitHub rejects force-cancel
@@ -118,19 +118,19 @@ Machine-readable CI/history/authentication receipts live under
 
 ## Remaining release blockers
 
-- [Cartes #49](https://github.com/pu-shd/celeste/issues/109): remaining rights
+- [Cartes #49](https://github.com/pu-shd/celeste-archive/issues/109): remaining rights
   decisions. The current scans retain 501 REUSE and 62 ScanCode exceptions;
   installed-data provenance still has 133 pending records. No exception was
   approved or hidden by consolidation. Source scans pass their existing gates;
   this does not grant release approval.
-- [Cartes #47](https://github.com/pu-shd/celeste/issues/107): the validated SBOM is
+- [Cartes #47](https://github.com/pu-shd/celeste-archive/issues/107): the validated SBOM is
   generated, but acceptance requires attaching it to a release. No release
   currently exists. Creating or publishing a release remains prohibited, so
   the attachment is pending the owner's release step.
-- [Cartes #50](https://github.com/pu-shd/celeste/issues/110): owner manual release
+- [Cartes #50](https://github.com/pu-shd/celeste-archive/issues/110): owner manual release
   approval and the signing, notarization, final clean-VM verification and
   publication stages remain unrun. These stages were outside this task.
 
-The owner accepted automated evidence for [Cartes #114](https://github.com/pu-shd/celeste/issues/116); [Cartes #40](https://github.com/pu-shd/celeste/issues/100) and [Cartes #45](https://github.com/pu-shd/celeste/issues/105) are also closed.
-[Cartes #51](https://github.com/pu-shd/celeste/issues/111) remains the umbrella tracker. Optional [Cartes #14](https://github.com/pu-shd/celeste/issues/74), [Cartes #23](https://github.com/pu-shd/celeste/issues/83) and [Cartes #25](https://github.com/pu-shd/celeste/issues/85) are not required
+The owner accepted automated evidence for [Cartes #114](https://github.com/pu-shd/celeste-archive/issues/116); [Cartes #40](https://github.com/pu-shd/celeste-archive/issues/100) and [Cartes #45](https://github.com/pu-shd/celeste-archive/issues/105) are also closed.
+[Cartes #51](https://github.com/pu-shd/celeste-archive/issues/111) remains the umbrella tracker. Optional [Cartes #14](https://github.com/pu-shd/celeste-archive/issues/74), [Cartes #23](https://github.com/pu-shd/celeste-archive/issues/83) and [Cartes #25](https://github.com/pu-shd/celeste-archive/issues/85) are not required
 consolidation work. No third party was contacted.

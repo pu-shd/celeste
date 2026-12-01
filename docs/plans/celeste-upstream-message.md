@@ -64,9 +64,9 @@ history.
 - Keep licensing questions specific; do not imply that a project-wide grant
   licenses third-party data or code.
 
-## [Cartes #49](https://github.com/pu-shd/celeste/issues/109) evidence pass: additional draft candidates
+## [Cartes #49](https://github.com/pu-shd/celeste-archive/issues/109) evidence pass: additional draft candidates
 
-Source [PR59](https://github.com/pu-shd/celeste/pull/59) records verified
+Source [PR59](https://github.com/pu-shd/celeste-archive/pull/59) records verified
 SPDX sidecars for existing explicit tool grants and component metadata fixes.
 Assess small metadata-only patches against the original grants before offering
 them. The scoped LCL, X.org and WebM evidence is available for provenance

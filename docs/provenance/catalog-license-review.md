@@ -1,6 +1,6 @@
 # Default-star finding resolved; other release rights remain open
 
-The original unrestricted-redistribution finding below is historical. [Cartes #117](https://github.com/pu-shd/celeste/issues/117)
+The original unrestricted-redistribution finding below is historical. [Cartes #117](https://github.com/pu-shd/celeste-archive/issues/117)
 resolved it with a tested Gaia DR3 default plus exactly 70 selected pre-Hipparcos
 BSC factual observations, and an explicitly consented original-source ESA
 catalog downloaded/converted only in the private user directory. The normal
@@ -10,7 +10,7 @@ The final identity candidate and its evidence are recorded in celeste-handoff.md
 
 This does not establish a new grant on ESA observations or approve other rights.
 The ESA restriction remains applicable to the private optional dataset. Other
-109 data-rights records and the application/library review stay open in [Cartes #49](https://github.com/pu-shd/celeste/issues/109);
+109 data-rights records and the application/library review stay open in [Cartes #49](https://github.com/pu-shd/celeste-archive/issues/109);
 the public-release gate remains closed. Original retrieval hashes and source
 observations in catalog-license-review.json remain unchanged.
 

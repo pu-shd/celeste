@@ -1,13 +1,13 @@
 # Following SkyChart upstream
 
-Celeste follows whole release tags from `pchev/skychart`. Detection proposes
-human review through issues in `pu-shd/celeste`; it never creates a PR, merges
-code, changes a lock, or starts a release. The owner sends any upstream messages.
+Celeste tracks release tags from [SkyChart](https://github.com/pchev/skychart).
+Detection opens review issues in Celeste. Maintainers review and adapt approved
+changes on Celeste branches. The owner sends any upstream messages.
 
 ## Detection and triage
 
 `.github/workflows/upstream-check.yml` runs Mondays at 06:17 UTC and supports
-manual dispatch on the packaging default branch, `celeste`. It uses only the
+manual dispatch on the default branch, `main`. Both check out `packaging`. It uses only the
 default `GITHUB_TOKEN`: `contents: read` for checkout and `issues: write` for
 notices. It has no PAT, additional secret, contents write or PR write permission.
 The workflow serializes runs so concurrent detections cannot create duplicates.
@@ -73,13 +73,16 @@ networking to build guests.
    incoming commit identities and any required owner approval. Confirm the tag
    has not moved and that the base still matches the packaging lock. Do not
    merge a new release as part of a detection-only run.
-2. In a clean fork worktree, fetch the exact upstream release tag and mirror it
-   as `upstream/<tag>` in `pu-shd/celeste`. Verify both peeled commit IDs
-   match the notice before pushing that tag. Never retarget an existing mirror.
-   Create a topic branch from fork `main`, then merge the complete mirrored
-   tag. No cherry-picks. If an upstream change is unwanted, revert it in a
-   separate, reviewable fork commit and record its reason in the issue and
-   provenance. Preserve the complete tag ancestry.
+2. Fetch the pinned base and incoming tags into a separate review clone of
+   SkyChart. Verify the peeled commits and check that the base is an ancestor of
+   the incoming tag. Review the full tagged delta in that clone.
+   Create a topic branch from Celeste's `main`. Apply or adapt only the reviewed
+   changes as new commits on that branch. For a selected patch, export the
+   reviewed paths with `git diff --binary <base> <incoming> -- <paths>`. In
+   Celeste, run `git apply --check --index <patch>` before applying it. Resolve
+   conflicts by adapting the reviewed change and recording the differences.
+   Keep the original SkyChart refs and objects in the review clone.
+   Before pushing, run `python3 -m tools.compliance.public_history` in Celeste.
 3. Before resolving implementation conflicts, inspect the footprint report
    described below and apply the clean-room boundary. Record every conflict
    resolution and rejected change. Preserve `cu_branding.pas`, original PO bytes
@@ -158,7 +161,7 @@ only the reviewed specification, public references and a worktree without the
 encumbered paths. Never paste source patches or source-derived pseudocode into
 the detector issue, implementation prompt or spec. Metadata flags are enough
 to route this work; pause that component's implementation until separation is
-established. A whole-tag merge does not authorize restoring an encumbered unit.
+established. Keep the original implementations in the upstream review clone.
 
 ## Footprint evidence
 
@@ -173,53 +176,73 @@ must not be added to infer total divergence. CI publishes both reports in the
 fork's `compliance-evidence` artifact. Read it before conflict resolution and
 retain the report with the incoming-delta inventory for each merge.
 
-The frozen prebrand baseline is from the 4.3-5056 merge. Each later whole-tag
-merge adds one record to the fork's `config/upstream-merges.json`, in
-increasing tag order. A record names the mirrored tag, peeled commit, tracking
+The frozen prebrand baseline is from the 4.3-5056 merge. Each later reviewed
+integration adds one record to the fork's `config/upstream-merges.json`, in
+increasing tag order. A record names the original upstream tag, peeled commit, tracking
 issues and provenance document. For each changed path it lists the fork blob
-before the merge (merge parent 1) and after it, and the upstream blobs at the
-previous and new tags. Read these identities from local Git objects, never from
-a remote response. The gate requires the current file to equal the latest
+before and after the integration, and the upstream blobs at the
+previous and new tags. Read upstream identities from the isolated review clone and Celeste identities
+from the topic branch and its base. The gate requires the current file to equal the latest
 `after` and runs every existing branding, feature and translation check on the
 pre-merge identity. So a record can't cover a fork edit that wasn't reviewed,
 and upstream's own blob must have changed. The first record is
-[4.3-5065](https://github.com/pu-shd/celeste/pull/218).
+[4.3-5065](https://github.com/pu-shd/celeste-archive/pull/218).
 
 Some edits outside the delta paths also change for a merge: `.license`
 companions for changed serialized files, the edits-probe UI registry for
 changed forms, and an owner-approved notice-byte pin when frozen license
-evidence gets ordinary code changes ([PR #215](https://github.com/pu-shd/celeste/pull/215)).
+evidence gets ordinary code changes ([PR #215](https://github.com/pu-shd/celeste-archive/pull/215)).
 Review each one in a reviewed PR. Never rebaseline a frozen baseline or notice
 file instead.
 
-## End-to-end exercise: [Cartes #92](https://github.com/pu-shd/celeste/issues/113) / upstream 4.3-5056
+## Contributing fixes back to SkyChart
 
-[#92](https://github.com/pu-shd/celeste/issues/113) records the complete exercise
+Use a separate clone of a GitHub fork of `pchev/skychart` for upstream PRs.
+Add `https://github.com/pchev/skychart.git` as its `upstream` remote and
+base the contribution branch on current `upstream/master`. In Celeste,
+select the original fix and export only the relevant paths with
+`git format-patch -1 --stdout <fix-commit> -- <paths>`. Apply the selected
+patch in the contribution clone with `git am <patch>`, or implement the
+equivalent fix there if the patch depends on Celeste changes. Preserve
+authorship and applicable notices, run SkyChart's relevant tests, and review
+the resulting diff against `upstream/master`. Push the contribution branch to
+the SkyChart fork when the owner approves the submission. Use that branch as
+the head of a PR to `pchev/skychart:master`.
+
+Keep the contribution clone separate from the public Celeste checkout. Celeste
+records the SkyChart base in `upstream.lock.json`. The public repository
+[history record](https://github.com/pu-shd/celeste/blob/main/docs/provenance/public-history-review.md)
+identifies retired paths and object IDs to exclude from future imports.
+[GitHub fork-based pull requests](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)
+
+## End-to-end exercise: [Cartes #92](https://github.com/pu-shd/celeste-archive/issues/113) / upstream 4.3-5056
+
+[#92](https://github.com/pu-shd/celeste-archive/issues/113) records the complete exercise
 before rebranding. The mirrored
-[upstream/4.3-5056](https://github.com/pu-shd/celeste/tree/upstream/4.3-5056)
+[upstream/4.3-5056](https://github.com/pu-shd/celeste-archive/tree/upstream/4.3-5056)
 peels to `96b9810c6a5058fa32ee307c64f409e59752800c`; the full two-commit delta
 changes only Sesame mirror requests and the Celestrak URL. No new files/data,
 removed-component or clean-room changes needed an exception. Incoming-delta
 review is retained in the fork's
 [merge provenance](https://github.com/pu-shd/celeste/blob/307eb96dd4224264472e0098bdce9d66f0500dfc/docs/provenance/upstream-4.3-5056.md).
 
-[Fork PR #40](https://github.com/pu-shd/celeste/pull/40) merged the whole tag
+[Fork PR #40](https://github.com/pu-shd/celeste-archive/pull/40) merged the whole tag
 as `307eb96dd4224264472e0098bdce9d66f0500dfc` after
-[all four fork gates](https://github.com/pu-shd/celeste/actions/runs/42701056962).
+[all four fork gates](https://github.com/pu-shd/celeste-archive/actions/runs/42701056962).
 Native URL vectors recorded 13 baseline failures, then passed all 25 checks.
-[Packaging PR #121](https://github.com/pu-shd/celeste/issues/183) pinned the actual
+[Packaging PR #121](https://github.com/pu-shd/celeste-archive/issues/183) pinned the actual
 fork merge and updated upstream/based_on after
 [packaging CI](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42704790715).
 
 The first normal candidate c1 failed the unchanged HTTPS gate. The accepted
 normal c2 fetch/full VM build/automated-native run used packaging
 `a8e6dbbd2958be5e89616ba390209d604acc042c`. The
-[#92 acceptance comment](https://github.com/pu-shd/celeste/issues/113#issuecomment-6824178317)
+[#92 acceptance comment](https://github.com/pu-shd/celeste-archive/issues/113#issuecomment-6824178317)
 includes the retained local report paths.
 It records 31 ARM64 maps, all 11 required outputs, no forbidden units/files or
 parse errors, 25 URL checks, 4477 OpenSSL checks, 37 renderer previews and the
 complete data/source/legal inventories. The 186 then-pending data rights were
 not approved. W15 adds the reusable detector, report and procedure around this
 already completed exercise; it does not claim that the later Markdown report
-or weekly deployment existed during [Cartes #92](https://github.com/pu-shd/celeste/issues/113). No new upstream merge is needed to
+or weekly deployment existed during [Cartes #92](https://github.com/pu-shd/celeste-archive/issues/113). No new upstream merge is needed to
 replay the exercise.

@@ -4,7 +4,7 @@ Each PR is a closed archival issue with its original description and complete di
 
 ## Pull 1
 
-[Mark the toolchain verified](https://github.com/pu-shd/celeste/issues/120)
+[Mark the toolchain verified](https://github.com/pu-shd/celeste-archive/issues/120)
 
 Archive: Celeste #120. Original outcome: **merged**.
 
@@ -14,7 +14,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 52
 
-[Record catoastro owner decisions and execution status](https://github.com/pu-shd/celeste/issues/121)
+[Record catoastro owner decisions and execution status](https://github.com/pu-shd/celeste-archive/issues/121)
 
 Archive: Celeste #121. Original outcome: **merged**.
 
@@ -24,7 +24,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 53
 
-[Add explicit build parity comparison for the source import](https://github.com/pu-shd/celeste/issues/122)
+[Add explicit build parity comparison for the source import](https://github.com/pu-shd/celeste-archive/issues/122)
 
 Archive: Celeste #122. Original outcome: **merged**.
 
@@ -34,7 +34,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 54
 
-[Pin validated catoastro main and private source verification](https://github.com/pu-shd/celeste/issues/123)
+[Pin validated catoastro main and private source verification](https://github.com/pu-shd/celeste-archive/issues/123)
 
 Archive: Celeste #123. Original outcome: **merged**.
 
@@ -44,7 +44,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 55
 
-[Collect VM link maps and check forbidden linked units](https://github.com/pu-shd/celeste/issues/124)
+[Collect VM link maps and check forbidden linked units](https://github.com/pu-shd/celeste-archive/issues/124)
 
 Archive: Celeste #124. Original outcome: **merged**.
 
@@ -54,7 +54,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 57
 
-[Validate REUSE source foundation and record explicit exceptions](https://github.com/pu-shd/celeste/issues/125)
+[Validate REUSE source foundation and record explicit exceptions](https://github.com/pu-shd/celeste-archive/issues/125)
 
 Archive: Celeste #125. Original outcome: **merged**.
 
@@ -64,7 +64,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 58
 
-[Record Phase 0 foundation evidence and current CI work](https://github.com/pu-shd/celeste/issues/126)
+[Record Phase 0 foundation evidence and current CI work](https://github.com/pu-shd/celeste-archive/issues/126)
 
 Archive: Celeste #126. Original outcome: **merged**.
 
@@ -74,7 +74,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 59
 
-[Pin the ScanCode foundation after native validation](https://github.com/pu-shd/celeste/issues/127)
+[Pin the ScanCode foundation after native validation](https://github.com/pu-shd/celeste-archive/issues/127)
 
 Archive: Celeste #127. Original outcome: **merged**.
 
@@ -84,7 +84,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 60
 
-[Pin the Linux compile foundation after native validation](https://github.com/pu-shd/celeste/issues/128)
+[Pin the Linux compile foundation after native validation](https://github.com/pu-shd/celeste-archive/issues/128)
 
 Archive: Celeste #128. Original outcome: **merged**.
 
@@ -94,7 +94,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 61
 
-[Document IPro license-upgrade limits and the replacement decision](https://github.com/pu-shd/celeste/issues/129)
+[Document IPro license-upgrade limits and the replacement decision](https://github.com/pu-shd/celeste-archive/issues/129)
 
 Archive: Celeste #129. Original outcome: **merged**.
 
@@ -104,7 +104,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 62
 
-[Require native HTML review and pin the validated replacement](https://github.com/pu-shd/celeste/issues/130)
+[Require native HTML review and pin the validated replacement](https://github.com/pu-shd/celeste-archive/issues/130)
 
 Archive: Celeste #130. Original outcome: **merged**.
 
@@ -114,7 +114,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 63
 
-[Record native HTML baseline and current validation work](https://github.com/pu-shd/celeste/issues/131)
+[Record native HTML baseline and current validation work](https://github.com/pu-shd/celeste-archive/issues/131)
 
 Archive: Celeste #131. Original outcome: **merged**.
 
@@ -124,7 +124,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 64
 
-[Record VO and SAMP baseline fixture work](https://github.com/pu-shd/celeste/issues/132)
+[Record VO and SAMP baseline fixture work](https://github.com/pu-shd/celeste-archive/issues/132)
 
 Archive: Celeste #132. Original outcome: **merged**.
 
@@ -134,7 +134,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 65
 
-[Pin the validated VO and SAMP baseline](https://github.com/pu-shd/celeste/issues/133)
+[Pin the validated VO and SAMP baseline](https://github.com/pu-shd/celeste-archive/issues/133)
 
 Archive: Celeste #133. Original outcome: **merged**.
 
@@ -144,7 +144,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 66
 
-[Pin the validated FPC XML port](https://github.com/pu-shd/celeste/issues/134)
+[Pin the validated FPC XML port](https://github.com/pu-shd/celeste-archive/issues/134)
 
 Archive: Celeste #134. Original outcome: **merged**.
 
@@ -154,7 +154,7 @@ Preserved 1 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 67
 
-[Record XML port validation in progress](https://github.com/pu-shd/celeste/issues/135)
+[Record XML port validation in progress](https://github.com/pu-shd/celeste-archive/issues/135)
 
 Archive: Celeste #135. Original outcome: **merged**.
 
@@ -164,7 +164,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 68
 
-[Require DSS CD-ROM content to be absent from the bundle](https://github.com/pu-shd/celeste/issues/136)
+[Require DSS CD-ROM content to be absent from the bundle](https://github.com/pu-shd/celeste-archive/issues/136)
 
 Archive: Celeste #136. Original outcome: **merged**.
 
@@ -174,7 +174,7 @@ Preserved 1 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 69
 
-[Record DSS removal validation in progress](https://github.com/pu-shd/celeste/issues/137)
+[Record DSS removal validation in progress](https://github.com/pu-shd/celeste-archive/issues/137)
 
 Archive: Celeste #137. Original outcome: **merged**.
 
@@ -184,7 +184,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 70
 
-[Record RealSky source-data removal and c24 validation](https://github.com/pu-shd/celeste/issues/138)
+[Record RealSky source-data removal and c24 validation](https://github.com/pu-shd/celeste-archive/issues/138)
 
 Archive: Celeste #138. Original outcome: **merged**.
 
@@ -194,7 +194,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 71
 
-[T4.1: add pinned SPK subset input tooling](https://github.com/pu-shd/celeste/issues/139)
+[T4.1: add pinned SPK subset input tooling](https://github.com/pu-shd/celeste-archive/issues/139)
 
 Archive: Celeste #139. Original outcome: **merged**.
 
@@ -204,7 +204,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 72
 
-[T4.1: pin primary CALCEPH ephemeris inputs](https://github.com/pu-shd/celeste/issues/140)
+[T4.1: pin primary CALCEPH ephemeris inputs](https://github.com/pu-shd/celeste-archive/issues/140)
 
 Archive: Celeste #140. Original outcome: **merged**.
 
@@ -214,7 +214,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 73
 
-[T5.1: pin original catgen recording candidate](https://github.com/pu-shd/celeste/issues/141)
+[T5.1: pin original catgen recording candidate](https://github.com/pu-shd/celeste-archive/issues/141)
 
 Archive: Celeste #141. Original outcome: **merged**.
 
@@ -224,7 +224,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 74
 
-[Add deterministic fitted ephemeris input primitives](https://github.com/pu-shd/celeste/issues/142)
+[Add deterministic fitted ephemeris input primitives](https://github.com/pu-shd/celeste-archive/issues/142)
 
 Archive: Celeste #142. Original outcome: **merged**.
 
@@ -234,7 +234,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 75
 
-[Record ongoing fitted-data and clean-room validation evidence](https://github.com/pu-shd/celeste/issues/143)
+[Record ongoing fitted-data and clean-room validation evidence](https://github.com/pu-shd/celeste-archive/issues/143)
 
 Archive: Celeste #143. Original outcome: **merged**.
 
@@ -244,7 +244,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 76
 
-[Pin and require the independently fitted ephemeris candidate](https://github.com/pu-shd/celeste/issues/144)
+[Pin and require the independently fitted ephemeris candidate](https://github.com/pu-shd/celeste-archive/issues/144)
 
 Archive: Celeste #144. Original outcome: **merged**.
 
@@ -254,7 +254,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 77
 
-[Record owner-approved license interpretation and unsent upstream draft](https://github.com/pu-shd/celeste/issues/145)
+[Record owner-approved license interpretation and unsent upstream draft](https://github.com/pu-shd/celeste-archive/issues/145)
 
 Archive: Celeste #145. Original outcome: **merged**.
 
@@ -264,7 +264,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 78
 
-[Pin merged clean-room sorter and fitted-model source](https://github.com/pu-shd/celeste/issues/146)
+[Pin merged clean-room sorter and fitted-model source](https://github.com/pu-shd/celeste-archive/issues/146)
 
 Archive: Celeste #146. Original outcome: **merged**.
 
@@ -274,7 +274,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 79
 
-[Exclude plan404 from native candidates](https://github.com/pu-shd/celeste/issues/147)
+[Exclude plan404 from native candidates](https://github.com/pu-shd/celeste-archive/issues/147)
 
 Archive: Celeste #147. Original outcome: **merged**.
 
@@ -284,7 +284,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 80
 
-[Pin SQLite-only candidate and native database evidence](https://github.com/pu-shd/celeste/issues/148)
+[Pin SQLite-only candidate and native database evidence](https://github.com/pu-shd/celeste-archive/issues/148)
 
 Archive: Celeste #148. Original outcome: **merged**.
 
@@ -294,7 +294,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 81
 
-[Pin accepted grant interpretation and native evidence](https://github.com/pu-shd/celeste/issues/149)
+[Pin accepted grant interpretation and native evidence](https://github.com/pu-shd/celeste-archive/issues/149)
 
 Archive: Celeste #149. Original outcome: **merged**.
 
@@ -304,7 +304,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 82
 
-[Update clean-room runtime and licensing progress](https://github.com/pu-shd/celeste/issues/150)
+[Update clean-room runtime and licensing progress](https://github.com/pu-shd/celeste-archive/issues/150)
 
 Archive: Celeste #150. Original outcome: **merged**.
 
@@ -314,7 +314,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 83
 
-[Pin SynEdit GPL election notice](https://github.com/pu-shd/celeste/issues/151)
+[Pin SynEdit GPL election notice](https://github.com/pu-shd/celeste-archive/issues/151)
 
 Archive: Celeste #151. Original outcome: **merged**.
 
@@ -324,7 +324,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 84
 
-[Pin independent vector helpers and clean map evidence](https://github.com/pu-shd/celeste/issues/152)
+[Pin independent vector helpers and clean map evidence](https://github.com/pu-shd/celeste-archive/issues/152)
 
 Archive: Celeste #152. Original outcome: **merged**.
 
@@ -334,7 +334,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 85
 
-[Record Pascal Script credit and validated source pin](https://github.com/pu-shd/celeste/issues/153)
+[Record Pascal Script credit and validated source pin](https://github.com/pu-shd/celeste-archive/issues/153)
 
 Archive: Celeste #153. Original outcome: **merged**.
 
@@ -344,7 +344,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 86
 
-[Record accepted frozen numeric-control specification](https://github.com/pu-shd/celeste/issues/154)
+[Record accepted frozen numeric-control specification](https://github.com/pu-shd/celeste-archive/issues/154)
 
 Archive: Celeste #154. Original outcome: **merged**.
 
@@ -354,7 +354,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 87
 
-[Record small-component origin correction and validated pin](https://github.com/pu-shd/celeste/issues/155)
+[Record small-component origin correction and validated pin](https://github.com/pu-shd/celeste-archive/issues/155)
 
 Archive: Celeste #155. Original outcome: **merged**.
 
@@ -364,7 +364,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 88
 
-[Accept clean-room numeric controls and passing map gate](https://github.com/pu-shd/celeste/issues/156)
+[Accept clean-room numeric controls and passing map gate](https://github.com/pu-shd/celeste-archive/issues/156)
 
 Archive: Celeste #156. Original outcome: **merged**.
 
@@ -374,7 +374,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 89
 
-[Build pinned OpenSSL LTS in the isolated VM](https://github.com/pu-shd/celeste/issues/157)
+[Build pinned OpenSSL LTS in the isolated VM](https://github.com/pu-shd/celeste-archive/issues/157)
 
 Archive: Celeste #157. Original outcome: **merged**.
 
@@ -384,7 +384,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 90
 
-[Record catoastro data and native dependency progress](https://github.com/pu-shd/celeste/issues/158)
+[Record catoastro data and native dependency progress](https://github.com/pu-shd/celeste-archive/issues/158)
 
 Archive: Celeste #158. Original outcome: **merged**.
 
@@ -394,7 +394,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 91
 
-[Pin Sun kernel input for checksum-verified dataset installation](https://github.com/pu-shd/celeste/issues/159)
+[Pin Sun kernel input for checksum-verified dataset installation](https://github.com/pu-shd/celeste-archive/issues/159)
 
 Archive: Celeste #159. Original outcome: **merged**.
 
@@ -404,7 +404,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 93
 
-[Build Xplanet and image libraries from pinned source in the VM](https://github.com/pu-shd/celeste/issues/160)
+[Build Xplanet and image libraries from pinned source in the VM](https://github.com/pu-shd/celeste-archive/issues/160)
 
 Archive: Celeste #160. Original outcome: **merged**.
 
@@ -414,7 +414,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 94
 
-[Record active W10 data and W11 native build progress](https://github.com/pu-shd/celeste/issues/161)
+[Record active W10 data and W11 native build progress](https://github.com/pu-shd/celeste-archive/issues/161)
 
 Archive: Celeste #161. Original outcome: **merged**.
 
@@ -424,7 +424,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 95
 
-[Pin reproducible NASA Earth maps for the candidate build](https://github.com/pu-shd/celeste/issues/162)
+[Pin reproducible NASA Earth maps for the candidate build](https://github.com/pu-shd/celeste-archive/issues/162)
 
 Archive: Celeste #162. Original outcome: **merged**.
 
@@ -434,7 +434,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 96
 
-[Retire undocumented bundled constellation figures](https://github.com/pu-shd/celeste/issues/163)
+[Retire undocumented bundled constellation figures](https://github.com/pu-shd/celeste-archive/issues/163)
 
 Archive: Celeste #163. Original outcome: **merged**.
 
@@ -444,7 +444,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 97
 
-[Record owner deferral of W12 branding and versioning](https://github.com/pu-shd/celeste/issues/164)
+[Record owner deferral of W12 branding and versioning](https://github.com/pu-shd/celeste-archive/issues/164)
 
 Archive: Celeste #164. Original outcome: **merged**.
 
@@ -454,7 +454,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 98
 
-[Retire optional variable-star sample data](https://github.com/pu-shd/celeste/issues/165)
+[Retire optional variable-star sample data](https://github.com/pu-shd/celeste-archive/issues/165)
 
 Archive: Celeste #165. Original outcome: **merged**.
 
@@ -464,7 +464,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 99
 
-[Prepare complete corresponding source before signing](https://github.com/pu-shd/celeste/issues/166)
+[Prepare complete corresponding source before signing](https://github.com/pu-shd/celeste-archive/issues/166)
 
 Archive: Celeste #166. Original outcome: **merged**.
 
@@ -474,7 +474,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 100
 
-[Record unresolved small-component grants](https://github.com/pu-shd/celeste/issues/167)
+[Record unresolved small-component grants](https://github.com/pu-shd/celeste-archive/issues/167)
 
 Archive: Celeste #167. Original outcome: **merged**.
 
@@ -484,7 +484,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 101
 
-[Regenerate the Milky Way from Gaia DR3](https://github.com/pu-shd/celeste/issues/168)
+[Regenerate the Milky Way from Gaia DR3](https://github.com/pu-shd/celeste-archive/issues/168)
 
 Archive: Celeste #168. Original outcome: **merged**.
 
@@ -494,7 +494,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 102
 
-[Validate every planetary texture in the build VM](https://github.com/pu-shd/celeste/issues/169)
+[Validate every planetary texture in the build VM](https://github.com/pu-shd/celeste-archive/issues/169)
 
 Archive: Celeste #169. Original outcome: **merged**.
 
@@ -504,7 +504,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 103
 
-[Record active T8.4 replacement evidence](https://github.com/pu-shd/celeste/issues/170)
+[Record active T8.4 replacement evidence](https://github.com/pu-shd/celeste-archive/issues/170)
 
 Archive: Celeste #170. Original outcome: **merged**.
 
@@ -514,7 +514,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 104
 
-[Validate complete data credits and preferred font source](https://github.com/pu-shd/celeste/issues/171)
+[Validate complete data credits and preferred font source](https://github.com/pu-shd/celeste-archive/issues/171)
 
 Archive: Celeste #171. Original outcome: **merged**.
 
@@ -524,7 +524,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 106
 
-[Validate replaced source grants and reject retired GRAPPAVar code](https://github.com/pu-shd/celeste/issues/172)
+[Validate replaced source grants and reject retired GRAPPAVar code](https://github.com/pu-shd/celeste-archive/issues/172)
 
 Archive: Celeste #172. Original outcome: **merged**.
 
@@ -534,7 +534,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 107
 
-[Install complete license texts and generated notices in candidates](https://github.com/pu-shd/celeste/issues/173)
+[Install complete license texts and generated notices in candidates](https://github.com/pu-shd/celeste-archive/issues/173)
 
 Archive: Celeste #173. Original outcome: **merged**.
 
@@ -544,7 +544,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 108
 
-[Generate validated SPDX inventories from candidate evidence](https://github.com/pu-shd/celeste/issues/174)
+[Generate validated SPDX inventories from candidate evidence](https://github.com/pu-shd/celeste-archive/issues/174)
 
 Archive: Celeste #174. Original outcome: **merged**.
 
@@ -554,7 +554,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 109
 
-[Record accepted modification notices and pin fork main](https://github.com/pu-shd/celeste/issues/175)
+[Record accepted modification notices and pin fork main](https://github.com/pu-shd/celeste-archive/issues/175)
 
 Archive: Celeste #175. Original outcome: **merged**.
 
@@ -564,7 +564,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 110
 
-[Require preferred regeneration inputs in complete source bundles](https://github.com/pu-shd/celeste/issues/176)
+[Require preferred regeneration inputs in complete source bundles](https://github.com/pu-shd/celeste-archive/issues/176)
 
 Archive: Celeste #176. Original outcome: **merged**.
 
@@ -574,7 +574,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 111
 
-[Plan: rename the product to Celeste, including the repository (T12.8)](https://github.com/pu-shd/celeste/issues/177)
+[Plan: rename the product to Celeste, including the repository (T12.8)](https://github.com/pu-shd/celeste-archive/issues/177)
 
 Archive: Celeste #177. Original outcome: **merged**.
 
@@ -584,7 +584,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 113
 
-[Require exact library grants and retain unresolved catalog review](https://github.com/pu-shd/celeste/issues/178)
+[Require exact library grants and retain unresolved catalog review](https://github.com/pu-shd/celeste-archive/issues/178)
 
 Archive: Celeste #178. Original outcome: **merged**.
 
@@ -594,7 +594,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 115
 
-[Require upstream-profile startup regression and visible build revision](https://github.com/pu-shd/celeste/issues/179)
+[Require upstream-profile startup regression and visible build revision](https://github.com/pu-shd/celeste-archive/issues/179)
 
 Archive: Celeste #179. Original outcome: **merged**.
 
@@ -604,7 +604,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 116
 
-[Deliver revision text without SSH stdin](https://github.com/pu-shd/celeste/issues/180)
+[Deliver revision text without SSH stdin](https://github.com/pu-shd/celeste-archive/issues/180)
 
 Archive: Celeste #180. Original outcome: **merged**.
 
@@ -614,7 +614,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 118
 
-[Refresh execution status for the manual-testing handoff](https://github.com/pu-shd/celeste/issues/181)
+[Refresh execution status for the manual-testing handoff](https://github.com/pu-shd/celeste-archive/issues/181)
 
 Archive: Celeste #181. Original outcome: **merged**.
 
@@ -624,7 +624,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 119
 
-[Hand off c74 with native evidence and deferred owner work](https://github.com/pu-shd/celeste/issues/182)
+[Hand off c74 with native evidence and deferred owner work](https://github.com/pu-shd/celeste-archive/issues/182)
 
 Archive: Celeste #182. Original outcome: **merged**.
 
@@ -634,7 +634,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 121
 
-[Pin upstream 4.3-5056 fork merge and propose future updates through issues](https://github.com/pu-shd/celeste/issues/183)
+[Pin upstream 4.3-5056 fork merge and propose future updates through issues](https://github.com/pu-shd/celeste-archive/issues/183)
 
 Archive: Celeste #183. Original outcome: **merged**.
 
@@ -644,7 +644,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 123
 
-[Record upstream build retry and active Celeste scope](https://github.com/pu-shd/celeste/issues/184)
+[Record upstream build retry and active Celeste scope](https://github.com/pu-shd/celeste-archive/issues/184)
 
 Archive: Celeste #184. Original outcome: **merged**.
 
@@ -654,7 +654,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 124
 
-[Follow the renamed Celeste source repository](https://github.com/pu-shd/celeste/issues/185)
+[Follow the renamed Celeste source repository](https://github.com/pu-shd/celeste-archive/issues/185)
 
 Archive: Celeste #185. Original outcome: **merged**.
 
@@ -664,7 +664,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 125
 
-[Record the accepted upstream 4.3-5056 VM build](https://github.com/pu-shd/celeste/issues/186)
+[Record the accepted upstream 4.3-5056 VM build](https://github.com/pu-shd/celeste-archive/issues/186)
 
 Archive: Celeste #186. Original outcome: **merged**.
 
@@ -674,7 +674,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 126
 
-[Record c3 acceptance and prepare the integration branch rename](https://github.com/pu-shd/celeste/issues/187)
+[Record c3 acceptance and prepare the integration branch rename](https://github.com/pu-shd/celeste-archive/issues/187)
 
 Archive: Celeste #187. Original outcome: **merged**.
 
@@ -684,7 +684,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 127
 
-[Require native HTTPS pin and TLS regression evidence](https://github.com/pu-shd/celeste/issues/188)
+[Require native HTTPS pin and TLS regression evidence](https://github.com/pu-shd/celeste-archive/issues/188)
 
 Archive: Celeste #188. Original outcome: **merged**.
 
@@ -694,7 +694,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 128
 
-[Record c4 HTTPS acceptance and branding progress](https://github.com/pu-shd/celeste/issues/189)
+[Record c4 HTTPS acceptance and branding progress](https://github.com/pu-shd/celeste-archive/issues/189)
 
 Archive: Celeste #189. Original outcome: **merged**.
 
@@ -704,7 +704,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 129
 
-[Pin product translation overlays and branded About drafts](https://github.com/pu-shd/celeste/issues/190)
+[Pin product translation overlays and branded About drafts](https://github.com/pu-shd/celeste-archive/issues/190)
 
 Archive: Celeste #190. Original outcome: **merged**.
 
@@ -714,7 +714,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 130
 
-[Draft full-bleed application icons for owner review](https://github.com/pu-shd/celeste/issues/191)
+[Draft full-bleed application icons for owner review](https://github.com/pu-shd/celeste-archive/issues/191)
 
 Archive: Celeste #191. Original outcome: **merged**.
 
@@ -724,7 +724,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 131
 
-[Package all apps from the canonical product identity](https://github.com/pu-shd/celeste/issues/192)
+[Package all apps from the canonical product identity](https://github.com/pu-shd/celeste-archive/issues/192)
 
 Archive: Celeste #192. Original outcome: **merged**.
 
@@ -734,7 +734,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 132
 
-[Pin central network identity and c6 acceptance evidence](https://github.com/pu-shd/celeste/issues/193)
+[Pin central network identity and c6 acceptance evidence](https://github.com/pu-shd/celeste-archive/issues/193)
 
 Archive: Celeste #193. Original outcome: **merged**.
 
@@ -744,7 +744,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 133
 
-[Require real native profile import and preserve the upstream profile](https://github.com/pu-shd/celeste/issues/194)
+[Require real native profile import and preserve the upstream profile](https://github.com/pu-shd/celeste-archive/issues/194)
 
 Archive: Celeste #194. Original outcome: **merged**.
 
@@ -754,7 +754,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 134
 
-[Check imported profiles without Python in the clean VM](https://github.com/pu-shd/celeste/issues/195)
+[Check imported profiles without Python in the clean VM](https://github.com/pu-shd/celeste-archive/issues/195)
 
 Archive: Celeste #195. Original outcome: **merged**.
 
@@ -764,7 +764,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 135
 
-[Package canonical product versions and prepare owner review drafts](https://github.com/pu-shd/celeste/issues/196)
+[Package canonical product versions and prepare owner review drafts](https://github.com/pu-shd/celeste-archive/issues/196)
 
 Archive: Celeste #196. Original outcome: **merged**.
 
@@ -774,7 +774,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 136
 
-[Record accepted product candidate and owner review drafts](https://github.com/pu-shd/celeste/issues/197)
+[Record accepted product candidate and owner review drafts](https://github.com/pu-shd/celeste-archive/issues/197)
 
 Archive: Celeste #197. Original outcome: **merged**.
 
@@ -784,7 +784,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 137
 
-[Record Gaia pipeline evidence and constrained upstream footprint](https://github.com/pu-shd/celeste/issues/198)
+[Record Gaia pipeline evidence and constrained upstream footprint](https://github.com/pu-shd/celeste-archive/issues/198)
 
 Archive: Celeste #198. Original outcome: **merged**.
 
@@ -794,7 +794,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 138
 
-[Require Gaia catalog generation and actual stellar rendering for VM candidates](https://github.com/pu-shd/celeste/issues/199)
+[Require Gaia catalog generation and actual stellar rendering for VM candidates](https://github.com/pu-shd/celeste-archive/issues/199)
 
 Archive: Celeste #199. Original outcome: **merged**.
 
@@ -804,7 +804,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 139
 
-[Record accepted Gaia default build and source archive proof](https://github.com/pu-shd/celeste/issues/200)
+[Record accepted Gaia default build and source archive proof](https://github.com/pu-shd/celeste-archive/issues/200)
 
 Archive: Celeste #200. Original outcome: **merged**.
 
@@ -814,7 +814,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 140
 
-[Require complete optional star catalog native acceptance](https://github.com/pu-shd/celeste/issues/201)
+[Require complete optional star catalog native acceptance](https://github.com/pu-shd/celeste-archive/issues/201)
 
 Archive: Celeste #201. Original outcome: **merged**.
 
@@ -824,7 +824,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 141
 
-[Preserve scoped SSH agent access during private source fetch](https://github.com/pu-shd/celeste/issues/202)
+[Preserve scoped SSH agent access during private source fetch](https://github.com/pu-shd/celeste-archive/issues/202)
 
 Archive: Celeste #202. Original outcome: **merged**.
 
@@ -834,7 +834,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 142
 
-[Pin final canonical HTTP identity for rc4](https://github.com/pu-shd/celeste/issues/203)
+[Pin final canonical HTTP identity for rc4](https://github.com/pu-shd/celeste-archive/issues/203)
 
 Archive: Celeste #203. Original outcome: **merged**.
 
@@ -844,7 +844,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 143
 
-[Pin native About lifecycle correction for rc5](https://github.com/pu-shd/celeste/issues/204)
+[Pin native About lifecycle correction for rc5](https://github.com/pu-shd/celeste-archive/issues/204)
 
 Archive: Celeste #204. Original outcome: **merged**.
 
@@ -854,7 +854,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 144
 
-[Record accepted Celeste rc5 manual-testing handoff](https://github.com/pu-shd/celeste/issues/205)
+[Record accepted Celeste rc5 manual-testing handoff](https://github.com/pu-shd/celeste-archive/issues/205)
 
 Archive: Celeste #205. Original outcome: **merged**.
 
@@ -864,7 +864,7 @@ Preserved 1 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 145
 
-[Make upstream tracking issue-only with tested triage and merge procedure](https://github.com/pu-shd/celeste/issues/206)
+[Make upstream tracking issue-only with tested triage and merge procedure](https://github.com/pu-shd/celeste-archive/issues/206)
 
 Archive: Celeste #206. Original outcome: **merged**.
 
@@ -874,7 +874,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 146
 
-[Retain fresh CI evidence and record the W15 handoff](https://github.com/pu-shd/celeste/issues/207)
+[Retain fresh CI evidence and record the W15 handoff](https://github.com/pu-shd/celeste-archive/issues/207)
 
 Archive: Celeste #207. Original outcome: **merged**.
 
@@ -884,7 +884,7 @@ Preserved 0 issue comments, 0 reviews and 0 inline comments.
 
 ## Pull 147
 
-[Install approved Celeste application icons](https://github.com/pu-shd/celeste/issues/208)
+[Install approved Celeste application icons](https://github.com/pu-shd/celeste-archive/issues/208)
 
 Archive: Celeste #208. Original outcome: **merged**.
 

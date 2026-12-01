@@ -239,7 +239,7 @@ finding must be resolved before release approval.
 
 The candidate native test also creates a profile with the retained upstream
 `4.3-5054-c2` candidate inside a clone of the clean test image. It requires a nonempty
-`database/cdc.db`, removes the guest's generated INI to match issue [Cartes #114](https://github.com/pu-shd/celeste/issues/116), and requires
+`database/cdc.db`, removes the guest's generated INI to match issue [Cartes #114](https://github.com/pu-shd/celeste-archive/issues/116), and requires
 both baseline and current application launches to survive 20 seconds. No host profile
 is read, and no profile or database fixture is committed.
 

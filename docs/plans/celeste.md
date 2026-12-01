@@ -1,9 +1,9 @@
 # Plan: Celeste, a license-clean macOS astronomy app derived from SkyChart
 
-The [licensing review](https://github.com/pu-shd/celeste/issues/109) is complete.
-The [INDI license decision](https://github.com/pu-shd/celeste/issues/84) retains
-the current client. The [optional rewrite](https://github.com/pu-shd/celeste/issues/85)
-is closed as not planned. Follow the [Celeste 1.0 release tracker](https://github.com/pu-shd/celeste/issues/111)
+The [licensing review](https://github.com/pu-shd/celeste-archive/issues/109) is complete.
+The [INDI license decision](https://github.com/pu-shd/celeste-archive/issues/84) retains
+the current client. The [optional rewrite](https://github.com/pu-shd/celeste-archive/issues/85)
+is closed as not planned. Follow the [Celeste 1.0 release tracker](https://github.com/pu-shd/celeste-archive/issues/111)
 for the current release status.
 
 The private `pu-shd/celeste` repository holds source on `main` and packaging on
@@ -335,7 +335,7 @@ Used by `cu_database.pas`, `cu_planet.pas`, `cu_fits.pas`; SQLite comes from the
 
 ### W12. Rebrand to Celeste
 
-The owner lifted W12 and cleared O2 on2026-11-09. The complete [Cartes #92](https://github.com/pu-shd/celeste/issues/113) upstream merge
+The owner lifted W12 and cleared O2 on2026-11-09. The complete [Cartes #92](https://github.com/pu-shd/celeste-archive/issues/113) upstream merge
 and4.3-5056-c2 VM/native gate passed before rebrand edits. Keep product identity
 in one branding unit and use translation overlays, preserving upstream PO bytes.
 T12.6 notices/CHANGES remain unchanged; the upstream-file footprint is allowlisted.
@@ -367,7 +367,7 @@ Icon, release-note and DMG README outputs remain drafts for owner review.
 | --- | --- | --- |
 | T14.1 | Full release run for Celeste 1.0: prepare (non-provisional), build, candidate test, sign, notarize, final clean-VM test, `publish --dry-run` | All stages complete; **OWNER** answers the manual questions and approves publishing |
 
-### W15. Routine upstream tracking ([Cartes #120](https://github.com/pu-shd/celeste/issues/118))
+### W15. Routine upstream tracking ([Cartes #120](https://github.com/pu-shd/celeste-archive/issues/118))
 
 Follow [docs/upstream-merge.md](../upstream-merge.md) for every incoming tag.
 Weekly and manual detection uses only the default token with `contents: read`
@@ -385,7 +385,7 @@ automated native tests. Ambiguous rights go into `license_review`, never an
 unjustified allowlist. Use the fork's CI-published Markdown/JSON footprint report
 before resolving conflicts. Preserve the clean-room operating rule above.
 
-The [Cartes #92](https://github.com/pu-shd/celeste/issues/113) merge of 4.3-5056 is the completed end-to-end exercise; the procedure links
+The [Cartes #92](https://github.com/pu-shd/celeste-archive/issues/113) merge of 4.3-5056 is the completed end-to-end exercise; the procedure links
 its fork/packaging PRs, all gates and accepted c2 VM/native evidence. Keep
 [the upstream-message draft](celeste-upstream-message.md) current with original
 fixes worth offering. Drafts only; the owner sends them. W15 does not authorize
