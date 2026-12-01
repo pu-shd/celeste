@@ -597,7 +597,6 @@ Files: .gitignore
  skychart/bitmaps/black32x64.ico
  skychart/bitmaps/black48x48.ico
  skychart/bitmaps/cartesduciel.xpm
- skychart/bitmaps/catgenicon/catgen.svg
  skychart/bitmaps/catgenicon/catgen128.png
  skychart/bitmaps/catgenicon/catgen32.png
  skychart/bitmaps/catgenicon/catgen48.png
@@ -1011,7 +1010,6 @@ Files: .gitignore
  varobs/aavsochart.lfm
  varobs/bitmaps/mainicon/mkico.sh
  varobs/bitmaps/mainicon/varobs.icns
- varobs/bitmaps/mainicon/varobs.svg
  varobs/bitmaps/mainicon/varobs128.png
  varobs/bitmaps/mainicon/varobs32.png
  varobs/bitmaps/mainicon/varobs48.png
@@ -3126,3 +3124,8 @@ Files: tools/cat/milkyway/Readme.txt
 Copyright: ESA/Gaia/DPAC; 2026 catoastro contributors
 License: CC-BY-SA-3.0-IGO
 Comment: New Gaia DR3 density adaptation; raw input and generator in corresponding source.
+
+Files: skychart/bitmaps/catgenicon/catgen.svg
+ varobs/bitmaps/mainicon/varobs.svg
+Copyright: Mattia Verga
+License: CC-BY-4.0

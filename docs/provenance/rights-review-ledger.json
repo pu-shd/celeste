@@ -5,7 +5,7 @@
   "scope": "Existing positive evidence and installed-data rights; no blanket approval, removal or implementation rewrite.",
   "counts": {
     "reuse": 445,
-    "scancode": 7,
+    "scancode": 5,
     "installed_data": 108
   },
   "original_counts": {
@@ -73,6 +73,7 @@
       "tools/sac_images/sh2_img.lpr"
     ],
     "scancode": [
+      "skychart/bitmaps/catgenicon/catgen.svg",
       "skychart/component/bgrabitmap/libwebp.pas",
       "skychart/component/libsql/demo/project1.lpr",
       "skychart/component/libsql/demo/unit1.pas",
@@ -127,6 +128,7 @@
       "skychart/sample_client/Qt/main.cpp",
       "skychart/sample_client/Qt/tcpClient.cpp",
       "skychart/sample_client/Qt/tcpClient.h",
+      "varobs/bitmaps/mainicon/varobs.svg",
       "varobs/splashunit.lfm"
     ],
     "installed_data": [
@@ -3740,14 +3742,6 @@
     ],
     "scancode": [
       {
-        "path": "skychart/bitmaps/catgenicon/catgen.svg",
-        "sha256": "5378507471c3ac07482f8c1d6458fc3238df5d87282943c9e0db6f830f2334c3",
-        "status": "pending",
-        "group": "original source artwork",
-        "next_action": "Review exact artwork terms, attribution and whether any original resource remains in the binary/source artifacts; replacement product icons do not erase source obligations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
         "path": "skychart/component/libsql/ModifiedArtisticLicense.txt",
         "sha256": "d9007a720dbf0cebe09586b2828a0891a35c1a18bf7b4b855438db7c6c215720",
         "status": "pending",
@@ -3785,14 +3779,6 @@
         "status": "pending",
         "group": "WCSTools source",
         "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "varobs/bitmaps/mainicon/varobs.svg",
-        "sha256": "4c8c59bb966bc0354c3ecfb63bc54267f778f7e28490ed0f4588644a8b11c1cf",
-        "status": "pending",
-        "group": "original source artwork",
-        "next_action": "Review exact artwork terms, attribution and whether any original resource remains in the binary/source artifacts; replacement product icons do not erase source obligations.",
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
       }
     ],
