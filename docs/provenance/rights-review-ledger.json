@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 137,
+    "reuse": 134,
     "scancode": 0,
-    "installed_data": 14
+    "installed_data": 12
   },
   "original_counts": {
     "reuse": 501,
@@ -245,6 +245,8 @@
       "tools/data/constellation/constlabel.cla",
       "tools/data/constellation/src/figures/convconstlunit1.pas",
       "tools/data/constellation/src/figures/xhipconstl1.pas",
+      "tools/data/deltat/deltat.txt",
+      "tools/data/deltat/finals.data",
       "tools/data/deltat/leap-seconds.list",
       "tools/data/language/launchpad/copytr.sh",
       "tools/data/language/launchpad/diffpot.sh",
@@ -441,6 +443,8 @@
       "data/constellation/constlabel_zh.cla",
       "data/constellation/constlabel_zh_CN.cla",
       "data/constellation/constlabel_zh_TW.cla",
+      "data/deltat/deltat.txt",
+      "data/deltat/finals.data",
       "data/deltat/leap-seconds.list",
       "data/horizon/horizon_Geneve.txt",
       "data/indi/drivers.xml",
@@ -543,7 +547,6 @@
     "data/alias": 1,
     "data/common_names": 7,
     "data/constellation": 3,
-    "data/deltat": 2,
     "data/spice_eph": 1
   },
   "pending": {
@@ -1205,30 +1208,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/deltat/deltat.txt",
-        "sha256": "cee15b9d23ef01c2d0874cce2f7c762de991864dfb80c778fa5570119798456b",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/deltat/finals.data",
-        "sha256": "6e44a4956adc45dd1827be99cfd8ae436667f8a2f396a9add4f6e09df2d3841f",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/deltat/make_deltat.sh",
-        "sha256": "e6d24f3afcca0bc6699c81c18e16a3014cee78d5f8ce98686bc5cbac35eec133",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/eclipses/readme",
         "sha256": "c91fd9551bd436193e1a2122b41cd8e702cea9fb3ad643d49f4f028d6ba3af7e",
         "status": "pending",
@@ -1725,20 +1704,6 @@
         "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
       },
       {
-        "path": "data/deltat/deltat.txt",
-        "sha256": "cee15b9d23ef01c2d0874cce2f7c762de991864dfb80c778fa5570119798456b",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights."
-      },
-      {
-        "path": "data/deltat/finals.data",
-        "sha256": "6e44a4956adc45dd1827be99cfd8ae436667f8a2f396a9add4f6e09df2d3841f",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights."
-      },
-      {
         "path": "data/spice_eph/cdcsun.bsp",
         "sha256": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199",
         "status": "pending",
@@ -1828,6 +1793,26 @@
       "after": {
         "sha256": "f91f7ddc01707e0e015f9ea8fcb77d27ba1b2ceda919a58c74718360bb92991a",
         "size": 3619
+      }
+    },
+    "data/deltat/deltat.txt": {
+      "before": {
+        "sha256": "cee15b9d23ef01c2d0874cce2f7c762de991864dfb80c778fa5570119798456b",
+        "size": 35728
+      },
+      "after": {
+        "sha256": "c01179d7ff6aa4f87c9e4c929b6bd5ca7bbcda3b4d6b3496478cab2204293bb8",
+        "size": 16375
+      }
+    },
+    "data/deltat/finals.data": {
+      "before": {
+        "sha256": "6e44a4956adc45dd1827be99cfd8ae436667f8a2f396a9add4f6e09df2d3841f",
+        "size": 2259196
+      },
+      "after": {
+        "sha256": "2cb2d54d4616b12a6ba04008bfdd9be1ce4a3579de7dde802ebf03e0682b7199",
+        "size": 1584977
       }
     },
     "data/deltat/leap-seconds.list": {
@@ -2386,6 +2371,7 @@
     "tools/data/constellation/constlabel_zh.cla": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
     "tools/data/constellation/constlabel_zh_CN.cla": "d5c7200a9bb780b27e591faaac2cf75caac0400b30fbb1d76e6fc2f98b3ded95",
     "tools/data/constellation/constlabel_zh_TW.cla": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
+    "tools/data/deltat/make_deltat.sh": "e6d24f3afcca0bc6699c81c18e16a3014cee78d5f8ce98686bc5cbac35eec133",
     "tools/data/horizon/horizon_Geneve.txt": "b088b71b893b4c620115d6869c64d2560de51e25894619306ffacaa3e001fd10",
     "tools/data/indi/drivers.xml": "be91e982646956bd6c4e00b6a63bc2bd0ba4d4f52e22da465a8f735a1ec11559",
     "tools/data/indi/readme.txt": "0b6943dcdf7f3b513ce833e16f22eb00271cd810eba37c23d2a49d0d99099e83",

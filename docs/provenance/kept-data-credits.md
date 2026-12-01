@@ -12,9 +12,9 @@ missing ESA/Gaia/DPAC and now checks all groups plus both installed OpenNGC
 notices. Conversion acknowledgements remain explicit.
 
 The XHIP source README identifies V/137, I/239, V/50 and IV/27A and the original
-merge/CatGen pipeline. Delta T make_deltat.sh identifies IERS/USNO series and
-NASA CDDIS mirror; the leap-second file names IERS/BIPM responsibility. Those
-files and the scientific data bytes are unchanged by this notice correction.
+merge/CatGen pipeline. The leap-second file names IERS/BIPM responsibility.
+The current installer derives Delta T from the reviewed
+[USNO Earth-orientation and IERS inputs](earth-orientation.md).
 Primary credits/reference links are retained in NOTICES.txt. Current default/fitted data derive from DE441 and old DE406 defaults were
 retired. The short-span legacy DE440 file lnxp2000p2050.440 was later retired
 and is explicitly credited; the separate Sun SPICE kernel is identified too.

@@ -1,0 +1,11 @@
+US Naval Observatory Earth Orientation Department
+IERS Rapid Service/Prediction Center, USNO daily Earth orientation solution
+
+NASA's CDDIS collection C1708906874-CDDIS specifies the U.S. government-works
+terms at https://www.usa.gov/government-works for the USNO Rapid Service data.
+The selected USNO polar motion and UT1 values and the corresponding derived
+Delta T values are distributed with that attribution.
+
+This identifier applies only to the exact files reviewed in
+docs/provenance/earth-orientation.md. It does not apply to the separately
+compiled IERS Earth Orientation Centre Bulletin B solution.

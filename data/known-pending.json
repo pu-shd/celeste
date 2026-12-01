@@ -10,7 +10,5 @@
   "data/constellation/DefaultConstL.cln": "f803eb853d54700b9648c1fc34163d50dcb355450a168ba211016d9c87ff07aa",
   "data/constellation/IAU_ConstL.cln": "528c2c6f59fdd683457f7b88e08da985d7289b8c6977a7c1358a4baae58ef421",
   "data/constellation/constb.cby": "c87d1e39484874796c11095c20d0a57a7a1f99d4054fafd1ab1ba7f2a5499868",
-  "data/deltat/deltat.txt": "cee15b9d23ef01c2d0874cce2f7c762de991864dfb80c778fa5570119798456b",
-  "data/deltat/finals.data": "6e44a4956adc45dd1827be99cfd8ae436667f8a2f396a9add4f6e09df2d3841f",
   "data/spice_eph/cdcsun.bsp": "b85c3de8c48d7bb9309014ba8150fe928f3650b2e6c53bc0b41c0d5790b36199"
 }

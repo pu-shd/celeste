@@ -12303,22 +12303,26 @@
     {
       "path": "data/deltat/deltat.txt",
       "source_path": "tools/data/deltat/deltat.txt",
-      "sha256": "cee15b9d23ef01c2d0874cce2f7c762de991864dfb80c778fa5570119798456b",
-      "size": 35728,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/deltat/deltat.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "c01179d7ff6aa4f87c9e4c929b6bd5ca7bbcda3b4d6b3496478cab2204293bb8",
+      "size": 16375,
+      "license": "LicenseRef-USNO-RSPC-Earth-Orientation",
+      "origin": "https://maia.usno.navy.mil/ser7/finals.daily.extended",
+      "pipeline": "tools/data_pipeline/earth_orientation.py",
+      "review": "approved",
+      "evidence": "docs/provenance/earth-orientation.md",
+      "evidence_sha256": "4a776dc9e887cdfb5c715aea59927e0948fed0823cf639f6720f5eafce9b4fcb"
     },
     {
       "path": "data/deltat/finals.data",
       "source_path": "tools/data/deltat/finals.data",
-      "sha256": "6e44a4956adc45dd1827be99cfd8ae436667f8a2f396a9add4f6e09df2d3841f",
-      "size": 2259196,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/deltat/finals.data",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "2cb2d54d4616b12a6ba04008bfdd9be1ce4a3579de7dde802ebf03e0682b7199",
+      "size": 1584977,
+      "license": "LicenseRef-USNO-RSPC-Earth-Orientation",
+      "origin": "https://maia.usno.navy.mil/ser7/finals.daily.extended",
+      "pipeline": "tools/data_pipeline/earth_orientation.py",
+      "review": "approved",
+      "evidence": "docs/provenance/earth-orientation.md",
+      "evidence_sha256": "4a776dc9e887cdfb5c715aea59927e0948fed0823cf639f6720f5eafce9b4fcb"
     },
     {
       "path": "data/deltat/leap-seconds.list",
