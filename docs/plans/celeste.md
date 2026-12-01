@@ -1,11 +1,14 @@
 # Plan: Celeste, a license-clean macOS astronomy app derived from SkyChart
 
-Current [Cartes #49](https://github.com/pu-shd/celeste/issues/109) evidence pass: [rights-review handoff](rights-review-handoff.md).
-REUSE exceptions: 469; ScanCode exceptions: 20; pending installed-data records:
-109. Both clearance reviews remain open; all 1181 data identities are unchanged.
+The [licensing review](https://github.com/pu-shd/celeste/issues/109) is complete.
+The [INDI license decision](https://github.com/pu-shd/celeste/issues/84) retains
+the current client. The [optional rewrite](https://github.com/pu-shd/celeste/issues/85)
+is closed as not planned. Follow the [Celeste 1.0 release tracker](https://github.com/pu-shd/celeste/issues/111)
+for the current release status.
 
-Current repository layout (owner decision, 2026-11-11): private
-`pu-shd/celeste` holds source on `main` and packaging on `packaging`.
+The private `pu-shd/celeste` repository holds source on `main` and packaging on
+`packaging`. The owner consolidated the repositories on 2026-11-11 and renamed
+the result on 2026-12-01.
 The [consolidation handoff](repository-consolidation-handoff.md) records preserved
 histories, accepted CI/VM/native evidence, credential retirement and remaining
 release blockers. Historical repository names and evidence below are retained.
@@ -28,7 +31,7 @@ the working name `catoastro` stays in existing identifiers: the fork repository
 identifiers. Hashed or signed evidence (provenance attestations, recorded vectors, release
 records) keeps the name it was produced under and is never rewritten.
 
-## Active owner instructions (2026-11-09 follow-up)
+## Historical owner instructions (2026-11-09 follow-up)
 
 The W12 deferral is lifted and Celeste name clearance is cleared. Merge
 upstream4.3-5056 and pass a full VM build/native run before rebranding. Rename only
@@ -340,14 +343,14 @@ Icon, release-note and DMG README outputs remain drafts for owner review.
 
 | Task | Description | Accept |
 | --- | --- | --- |
-| T12.1 | Product naming: `NavCeleste.app` (and the varobs companion), bundle IDs under the owner's prefix, executable names, DMG and asset names, Info.plist (`CFBundleName`, copyright “NavCeleste contributors; based on SkyChart © Patrick Chevalley and contributors”) | No product naming of SkyChart/Cartes du Ciel outside attribution |
+| T12.1 | Use the Celeste name for `Celeste.app`, companion apps, executables, bundle metadata, DMG and assets. Use bundle IDs under `io.github.pu-shd.celeste`. Preserve contributor and SkyChart attribution. | App and package identity come from the source branding unit |
 | T12.2 | New icons that fill the squircle for macOS 26 (Tahoe) and later; catgen and varobs icons | Icons reviewed by the owner; [approved; production integration accepted](t12.2-icons-handoff.md) |
 | T12.3 | UI strings and translations: use references to the canonical branding unit and a product-name translation overlay; preserve upstream `.po` bytes and author credits. About lists upstream authors, Celeste contributors and required credits | Translation files updated; About shows attribution |
-| T12.4 | Private data directory `~/Library/Application Support/Celeste`, with a one-time offer to import settings and user catalogs from `…/skychart` | Import tested on a VM with an existing SkyChart profile |
+| T12.4 | Private data directory `~/Library/Application Support/Celeste`, with a one-time offer to import a previous profile. Prefer the previous product's profile when available, then offer the SkyChart profile. | Profile import tested on macOS |
 | T12.5 | Network identity: user agent, help and update URLs point to Celeste; no requests attributed to SkyChart's servers except documented data sources | Grep plus a test of the user-agent string |
 | T12.6 | GPL §5 notices: a `CHANGES.md` and a modification notice in each modified file (“Modified by catoastro contributors, 2026”; landed during the current run under the working name, and preserved unchanged during the rebrand by the latest owner instruction) | REUSE and a script check modified files carry notices |
 | T12.7 | Packaging repo: rename artifacts and release notes (“Celeste, a modified version of SkyChart; not endorsed by its authors”), DMG README, release record schema fields | Release notes and DMG README reviewed by the owner |
-| T12.8 | Repository and identifier rename: rename `pu-shd/catoastro` to `pu-shd/celeste` (GitHub keeps a redirect; never reuse the old name); update the fork URL in `upstream.lock.json`, CI workflows and the deploy-key title; rename the secret to `CELESTE_SOURCE_SSH_KEY` together with [Cartes #56](https://github.com/pu-shd/celeste/issues/112); rename the packaging branch `catoastro` to `celeste`, the milestone to “Celeste 1.0”, the `catoastro` label, `docs/plans/catoastro-*.md` to `docs/plans/celeste-*.md`, and code identifiers in `src/cartes` and tests; preserve the T12.6 notices and `CHANGES.md` byte for byte as required by the latest owner instruction; leave hashed or signed historical evidence unchanged and add a note mapping catoastro to Celeste | `git grep -i catoastro` finds only historical evidence and the mapping note; both CIs, `verify-inputs`, a VM build and the native test pass; fetching via the old repo URL still resolves through the redirect |
+| T12.8 | Use `pu-shd/celeste` in current code and documentation, including the pinned source URL in `upstream.lock.json`. Rename the project label and “Celeste 1.0” milestone. Preserve original names in attribution and archived evidence. See the [naming record](../provenance/project-name-history.md) for historical identifiers. | Source and packaging CI, `verify-inputs`, a VM build and the macOS candidate tests pass |
 
 ### W13. Compliance outputs
 
