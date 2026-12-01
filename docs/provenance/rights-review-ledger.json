@@ -5,7 +5,7 @@
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
     "reuse": 176,
-    "scancode": 3,
+    "scancode": 2,
     "installed_data": 49
   },
   "original_counts": {
@@ -344,6 +344,7 @@
     "scancode": [
       "skychart/bitmaps/catgenicon/catgen.svg",
       "skychart/component/bgrabitmap/libwebp.pas",
+      "skychart/component/libsql/ModifiedArtisticLicense.txt",
       "skychart/component/libsql/demo/project1.lpr",
       "skychart/component/libsql/demo/unit1.pas",
       "skychart/component/libsql/libsql.pas",
@@ -1913,14 +1914,6 @@
       }
     ],
     "scancode": [
-      {
-        "path": "skychart/component/libsql/ModifiedArtisticLicense.txt",
-        "sha256": "d9007a720dbf0cebe09586b2828a0891a35c1a18bf7b4b855438db7c6c215720",
-        "status": "pending",
-        "group": "original MAL document",
-        "next_action": "Review copying of the original license document as provenance; do not treat its example/restriction text as a compiled-code license or silently relicense the document.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/22"
-      },
       {
         "path": "skychart/library/wcs/cdcwcs.c",
         "sha256": "2af4d0c04fc15b1b3640b3b5bf08936a803b1b381db879a6d297791a188d2e77",

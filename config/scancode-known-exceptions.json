@@ -1,11 +1,5 @@
 {
   "files": {
-    "skychart/component/libsql/ModifiedArtisticLicense.txt": {
-      "expression": "(Artistic-2.0 AND Artistic-1.0) AND (Artistic-2.0 AND Artistic-1.0-Perl AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference) AND (LicenseRef-scancode-proprietary-license AND GPL-1.0-or-later) AND LicenseRef-scancode-public-domain AND ((MPL-2.0 OR GPL-2.0-only) AND LGPL-2.0-or-later AND Artistic-2.0 AND GPL-1.0-or-later) AND (LicenseRef-scancode-unknown-license-reference AND LicenseRef-scancode-proprietary-license) AND LicenseRef-scancode-warranty-disclaimer",
-      "issue": "https://github.com/pu-shd/navceleste/issues/82",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "d9007a720dbf0cebe09586b2828a0891a35c1a18bf7b4b855438db7c6c215720"
-    },
     "skychart/library/wcs/cdcwcs.c": {
       "expression": null,
       "issue": "https://github.com/pu-shd/navceleste/issues/87",

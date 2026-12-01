@@ -10,7 +10,7 @@ more than one inventory.
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
 | REUSE metadata exceptions | 501 | 176 | 325 |
-| ScanCode review exceptions | 62 | 3 | 59 |
+| ScanCode review exceptions | 62 | 2 | 60 |
 | Installed-data rights records | 133 | 49 | 84 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining

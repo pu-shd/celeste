@@ -2,6 +2,13 @@
   "schema_version": 1,
   "records": [
     {
+      "path": "skychart/component/libsql/ModifiedArtisticLicense.txt",
+      "sha256": "d9007a720dbf0cebe09586b2828a0891a35c1a18bf7b4b855438db7c6c215720",
+      "scan_expression": "(Artistic-2.0 AND Artistic-1.0) AND (Artistic-2.0 AND Artistic-1.0-Perl AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference) AND (LicenseRef-scancode-proprietary-license AND GPL-1.0-or-later) AND LicenseRef-scancode-public-domain AND ((MPL-2.0 OR GPL-2.0-only) AND LGPL-2.0-or-later AND Artistic-2.0 AND GPL-1.0-or-later) AND (LicenseRef-scancode-unknown-license-reference AND LicenseRef-scancode-proprietary-license) AND LicenseRef-scancode-warranty-disclaimer",
+      "copy_notice": "1. You may make and give away copies",
+      "authorization": "Libsql section 1 covers this original document retained with its package source and notices"
+    },
+    {
       "path": "skychart/gpl.txt",
       "sha256": "c9bf7643726da4f149e9669cf6f00257e4b3a173e4ab307461b8bd42717dd9a4",
       "scan_expression": "GPL-2.0-only"
@@ -18,6 +25,8 @@
     }
   ],
   "evidence": {
-    "docs/provenance/license-documents.md": "6e19ffe805283c812c4572e98506d8b7adde38d4b24ad174ed6472d795494a47"
+    "docs/provenance/license-documents.md": "4e3fdcbc8419665dfcd010421046efb0cd9489118faf4c6812de0fab7473a696",
+    "skychart/component/libsql/readme.txt": "78ade62c473aa72c0bd9fcd3b104a8e7a436ed2648c831054f2a7dec235a8670",
+    "docs/provenance/libsql.md": "b2ce41fc2f3ce429cba3e83e1c06a7ecfa72ce9ccdb12a9432133627ab47bc9a"
   }
 }

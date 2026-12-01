@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 MANIFEST = "config/license-document-grants.json"
-MANIFEST_SHA256 = "cb66584ada988f6130f0d584ddfec81098f00e0ca738bd82b0200100940bf9af"
+MANIFEST_SHA256 = "dfbba07c139c3fa2fa4133a0a38d973861d61c73e60ba235d135b8e997b1b3b6"
 
 
 def load(root: Path, *, required: bool = False) -> dict[str, dict[str, str]]:
@@ -41,7 +41,10 @@ def resolve(
         record is None
         or record["scan_expression"] != expression
         or hashlib.sha256(content).hexdigest() != record["sha256"]
-        or b"Everyone is permitted to copy and distribute verbatim copies" not in content
+        or record.get(
+            "copy_notice", "Everyone is permitted to copy and distribute verbatim copies"
+        ).encode()
+        not in content
     ):
         return None
     return {
@@ -50,5 +53,9 @@ def resolve(
         "raw_expression": record["scan_expression"],
         "effective_expression": "LicenseRef-Verbatim-License-Text",
         "kind": "license-document",
-        "authorization": "Exact original document's express copying permission; see " + MANIFEST,
+        "authorization": record.get(
+            "authorization", "Exact original document's express copying permission"
+        )
+        + "; see "
+        + MANIFEST,
     }
