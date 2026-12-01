@@ -5,30 +5,17 @@
 <!-- SPDX-FileCopyrightText: Patrick Chevalley and contributors -->
 <!-- SPDX-FileCopyrightText: 2026 Celeste contributors -->
 
-Celeste is a macOS planetarium and observing tool based on SkyChart / Cartes du Ciel.
-The app includes sky charts, object catalogs, and support for INDI mounts.
+Celeste is a planetarium and observing tool for Apple Silicon Macs. It is an
+independent fork of SkyChart / Cartes du Ciel by Patrick Chevalley and contributors.
 
-- [Project and source information](README.Celeste.md)
-- [Build and packaging documentation](https://github.com/pu-shd/celeste/blob/packaging/docs/build.md)
-- [Chart automation and planet rendering settings](docs/provenance/startup-behavior.md)
-- [Help and issue reports](https://github.com/pu-shd/celeste/issues)
+- [Install Celeste and compare it with SkyChart](README.Celeste.md)
+- [Build and test Celeste](https://github.com/pu-shd/celeste/blob/packaging/docs/build.md)
+- [Report an issue or request source](https://github.com/pu-shd/celeste/issues)
 
 ## Original SkyChart project information
 
-# skychart
-SkyChart / Cartes du Ciel Free software to draw sky charts
-
-SkyChart is a software to draw chart of the night sky for the amateur astronomer from a bunch of stars and nebulae catalogs. 
-
-See main web page for more information and full download.
-https://www.ap-i.net/skychart
-
-Please report any issue at https://www.ap-i.net/mantis/set_project.php?project_id=1
-
-This software is part of a full suite for astronomical observation:
-- https://github.com/pchev/ccdciel
-- https://github.com/pchev/indistarter
-- https://github.com/pchev/eqmodgui
-
-Requirement:
-- https://github.com/pchev/libpasastro
+SkyChart provides sky charts, star and nebula catalogs, and tools for observing.
+Its project page has the original downloads and support. Its source README
+lists the companion tools and required libraries.
+[SkyChart project](https://www.ap-i.net/skychart) ·
+[Upstream README](https://github.com/pchev/skychart#readme)
