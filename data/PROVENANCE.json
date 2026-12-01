@@ -13585,40 +13585,48 @@
       "source_path": "tools/data/sample/d2k.hdr",
       "sha256": "be3101843a82863518a68d01009965560d8c94a7579a4059f698983128bbd12e",
       "size": 1251,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/d2k.hdr",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-deepsky-bridge.md",
+      "evidence_sha256": "2e944ae898669723231390e2d0ce4df4665bea47743cb7cb22b41d65ca8fdbf4"
     },
     {
       "path": "data/sample/d2k.info2",
       "source_path": "tools/data/sample/d2k.info2",
       "sha256": "19092a97108cdcc8710773ba678ffefed31a0fe7ae7fa3d5edfda32e1c24eea4",
       "size": 9232,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/d2k.info2",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-deepsky-bridge.md",
+      "evidence_sha256": "2e944ae898669723231390e2d0ce4df4665bea47743cb7cb22b41d65ca8fdbf4"
     },
     {
       "path": "data/sample/d2k.prj",
       "source_path": "tools/data/sample/d2k.prj",
       "sha256": "e8704be8de2c4eeb3fc1cc6185c7ff12de67c23c1ded2c539c0ce8a52bdbedda",
       "size": 4247,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/d2k.prj",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-deepsky-bridge.md",
+      "evidence_sha256": "2e944ae898669723231390e2d0ce4df4665bea47743cb7cb22b41d65ca8fdbf4"
     },
     {
       "path": "data/sample/ds2000.cdc3",
       "source_path": "tools/data/sample/ds2000.cdc3",
       "sha256": "29e22843c512557c85252b3f83d064b5beb65111b749b87813d5e8c8df907c1a",
       "size": 7702,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/ds2000.cdc3",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-deepsky-bridge.md",
+      "evidence_sha256": "2e944ae898669723231390e2d0ce4df4665bea47743cb7cb22b41d65ca8fdbf4"
     },
     {
       "path": "data/sample/historical_comet.txt",
