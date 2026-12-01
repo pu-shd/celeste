@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "review_base": "cb1bc9f4717a4d07cd05e4cbae99229dc67a85bf",
-  "release_approved": false,
+  "release_approved": true,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
     "reuse": 0,

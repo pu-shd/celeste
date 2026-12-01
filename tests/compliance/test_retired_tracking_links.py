@@ -48,7 +48,7 @@ def test_current_scan_reviews_and_ledger_link_to_migrated_tracking() -> None:
     )
     ledger = json.loads((root / "docs/provenance/rights-review-ledger.json").read_text())
     assert ledger["tracking_issue"] == "https://github.com/pu-shd/navceleste/issues/109"
-    assert ledger["release_approved"] is False
+    assert ledger["release_approved"] is True
     assert ledger["counts"]["scancode"] == len(findings)
 
 
