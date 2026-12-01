@@ -3,9 +3,9 @@
 # [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) evidence review: resolved and remaining findings
 
 This ledger records documented grants, substitutions and retirements in the
-source and installed-data inventories. [Issue #109](https://github.com/pu-shd/navceleste/issues/109)
-and both packaging review entries remain open. A single file can appear in
-more than one inventory.
+source and installed-data inventories for [issue #109](https://github.com/pu-shd/navceleste/issues/109).
+All three inventories are clear. A single file can appear in more than one
+inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
@@ -64,8 +64,8 @@ files and 59 retired files. The ledger retains previous identities for the
   official Lazarus 1.0.14, including three renamed copies. Full original
   directory grant, LGPL version 2 and linking exception are retained. The
   data gate accepts only those exact records, without a general allowlist
-  expansion. Eight other LCL files did not match the ten checked releases,
-  including after line-ending/encoding comparisons; they remain pending.
+  expansion. The subsequent [locale review](reviewed-locales.md) retires the
+  eight unmatched LCL files and retains the verified Chinese widget resources.
 - [English resources](english-resource-grants.md): the program's 1576 English
   resource strings establish the base template and English locale's provenance.
   Other translators are not approved by association. No overlay output changes.
@@ -96,6 +96,13 @@ The strict installed-data inventory has zero unresolved records. The private
 variable-alias loader replaces the last bundled table that lacked a grant.
 [Observer-supplied aliases](private-variable-aliases.md)
 
-The corresponding-source and installed-data inventories have zero unresolved
-findings. The packaging lock and native release candidate have their own
-verification before release clearance.
+## Candidate verification
+
+The source review is complete. The [post-merge source checks](https://github.com/pu-shd/navceleste/actions/runs/46578436823)
+passed on `cd4e813fe290`. The Apple Silicon `1.0.0-rc.7` provisional candidate
+used the identical source tree at `dc7894d5a630`. Its eight corresponding-source
+components, 70 installed legal files, 47 link maps and SPDX SBOM passed validation.
+The strict macOS installation check verified 1,122 data files. All seven
+native automated checks passed, including launch, launch with an existing
+profile, and catalog rendering. The independent packaging lock records the
+release component approvals.

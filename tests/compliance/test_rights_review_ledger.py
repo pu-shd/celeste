@@ -9,9 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> None:
+def test_rights_ledger_verifies_completed_source_and_data_review() -> None:
     ledger = json.loads((ROOT / "docs/provenance/rights-review-ledger.json").read_text())
-    assert ledger["release_approved"] is False
+    assert ledger["release_approved"] is True
     sources = {
         "reuse": json.loads((ROOT / ".reuse/known-exceptions.json").read_text())["files"],
         "scancode": json.loads((ROOT / "config/scancode-known-exceptions.json").read_text())[
