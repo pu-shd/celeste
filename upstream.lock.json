@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "https://github.com/pu-shd/celeste.git",
       "ref": "refs/heads/main",
-      "commit": "27b268c002f1b9f5cc09151bbbe1cf92a45bba24",
+      "commit": "8e4181432b3fcfab36e4e27a0849389df685d2ac",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -107,37 +107,37 @@
       "component": "SkyChart application and libraries",
       "status": "approved",
       "notes": "All 501 REUSE findings and 62 ScanCode findings are resolved through original grants, reviewed substitutions or retirement. The combined application uses GPL-3.0-or-later with the original component notices. The candidate passes the complete source and link-map checks.",
-      "evidence": "https://github.com/pu-shd/celeste/blob/27b268c002f1b9f5cc09151bbbe1cf92a45bba24/docs/provenance/rights-review-ledger.md"
+      "evidence": "https://github.com/pu-shd/celeste/blob/8e4181432b3fcfab36e4e27a0849389df685d2ac/docs/provenance/rights-review-ledger.md"
     },
     {
       "component": "Base data installed by install_data and install_doc",
       "status": "approved",
       "notes": "All 133 pending installed-data records are resolved. The strict macOS installer verifies 1,122 reviewed data files. install_doc stages only the original Celeste release notes and VarObs guide.",
-      "evidence": "https://github.com/pu-shd/celeste/blob/27b268c002f1b9f5cc09151bbbe1cf92a45bba24/docs/provenance/rights-review-ledger.md"
+      "evidence": "https://github.com/pu-shd/celeste/blob/8e4181432b3fcfab36e4e27a0849389df685d2ac/docs/provenance/rights-review-ledger.md"
     },
     {
       "component": "Source-built OpenSSL3.5 LTS",
       "status": "approved",
       "notes": "The pinned Apache-2.0 OpenSSL 3.5.9 source is built and self-tested on Apple Silicon. The full original license and author notices accompany the application and corresponding source.",
-      "evidence": "https://github.com/pu-shd/celeste/blob/27b268c002f1b9f5cc09151bbbe1cf92a45bba24/docs/provenance/openssl.md"
+      "evidence": "https://github.com/pu-shd/celeste/blob/8e4181432b3fcfab36e4e27a0849389df685d2ac/docs/provenance/openssl.md"
     },
     {
       "component": "Source-built xplanet and image libraries",
       "status": "approved",
       "notes": "The pinned GPL-2.0-or-later Xplanet SVN r224, IJG JPEG 9f and libpng 1.6.59 are built from source. Original licenses, credit lines, FreeMono preferred sources and font exception accompany the distribution.",
-      "evidence": "https://github.com/pu-shd/celeste/blob/27b268c002f1b9f5cc09151bbbe1cf92a45bba24/docs/provenance/xplanet.md"
+      "evidence": "https://github.com/pu-shd/celeste/blob/8e4181432b3fcfab36e4e27a0849389df685d2ac/docs/provenance/xplanet.md"
     },
     {
       "component": "Free Pascal RTL and Lazarus LCL (statically linked)",
       "status": "approved",
       "notes": "Pinned complete Free Pascal and Lazarus source accompanies the release. The original static-linking exceptions, compiler GPL terms, Lazarus component notices and Pascal Script credit are retained.",
-      "evidence": "https://github.com/pu-shd/celeste/blob/750d20393d05c950ace6f8d304b99bed400b5520/docs/provenance/complete-source.md"
+      "evidence": "https://github.com/pu-shd/celeste/blob/packaging/docs/provenance/complete-source.md"
     },
     {
       "component": "Optional external satellite runtime interface",
       "status": "approved",
       "notes": "The reviewed application retains its optional private satellite runtime interface. QuickSat, its magnitude file and documentation, and the nonfree install target were removed from release and corresponding source.",
-      "evidence": "https://github.com/pu-shd/celeste/blob/27b268c002f1b9f5cc09151bbbe1cf92a45bba24/docs/provenance/private-satellite-runtime.md"
+      "evidence": "https://github.com/pu-shd/celeste/blob/8e4181432b3fcfab36e4e27a0849389df685d2ac/docs/provenance/private-satellite-runtime.md"
     }
   ],
   "based_on": {
