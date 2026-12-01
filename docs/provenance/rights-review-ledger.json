@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Existing positive evidence and installed-data rights; no blanket approval, removal or implementation rewrite.",
   "counts": {
-    "reuse": 222,
+    "reuse": 194,
     "scancode": 5,
-    "installed_data": 70
+    "installed_data": 67
   },
   "original_counts": {
     "reuse": 501,
@@ -212,8 +212,36 @@
       "tools/cat/vsx/vsxv.prj",
       "tools/cat/wds/ReadMe",
       "tools/cat/wds/wds.prj",
+      "tools/data/Themes/default/arrow.bmp",
+      "tools/data/Themes/default/compass.bmp",
+      "tools/data/Themes/default/retic.cur",
       "tools/data/Themes/default/starshape.bmp",
+      "tools/data/Themes/src/README.md",
+      "tools/data/Themes/src/corrispondenze.txt",
       "tools/data/Themes/src/generateIcons.py",
+      "tools/data/Themes/src/svg/daylight/16x16/.directory",
+      "tools/data/Themes/src/svg/daylight/16x16/blank.svg",
+      "tools/data/Themes/src/svg/daylight/16x16/map-flat.svg",
+      "tools/data/Themes/src/svg/daylight/16x16/view-chart-info.svg",
+      "tools/data/Themes/src/svg/daylight/16x16/view-split-left-right.svg",
+      "tools/data/Themes/src/svg/daylight/16x16/view-split-top-bottom.svg",
+      "tools/data/Themes/src/svg/daylight/22x22/animation-step-backward.svg",
+      "tools/data/Themes/src/svg/daylight/22x22/blank.svg",
+      "tools/data/Themes/src/svg/daylight/22x22/map-flat.svg",
+      "tools/data/Themes/src/svg/daylight/22x22/view-chart-info.svg",
+      "tools/data/Themes/src/svg/daylight/22x22/view-split-left-right.svg",
+      "tools/data/Themes/src/svg/daylight/22x22/view-split-top-bottom.svg",
+      "tools/data/Themes/src/svg/night-vision/16x16/.directory",
+      "tools/data/Themes/src/svg/night-vision/16x16/blank.svg",
+      "tools/data/Themes/src/svg/night-vision/16x16/map-flat.svg",
+      "tools/data/Themes/src/svg/night-vision/16x16/view-split-left-right.svg",
+      "tools/data/Themes/src/svg/night-vision/16x16/view-split-top-bottom.svg",
+      "tools/data/Themes/src/svg/night-vision/22x22/animation-step-backward.svg",
+      "tools/data/Themes/src/svg/night-vision/22x22/blank.svg",
+      "tools/data/Themes/src/svg/night-vision/22x22/map-flat.svg",
+      "tools/data/Themes/src/svg/night-vision/22x22/view-chart-info.svg",
+      "tools/data/Themes/src/svg/night-vision/22x22/view-split-left-right.svg",
+      "tools/data/Themes/src/svg/night-vision/22x22/view-split-top-bottom.svg",
       "tools/data/constellation/src/figures/convconstlunit1.pas",
       "tools/data/constellation/src/figures/xhipconstl1.pas",
       "tools/data/deltat/leap-seconds.list",
@@ -355,6 +383,9 @@
       "varobs/splashunit.lfm"
     ],
     "installed_data": [
+      "data/Themes/default/arrow.bmp",
+      "data/Themes/default/compass.bmp",
+      "data/Themes/default/retic.cur",
       "data/Themes/default/starshape.bmp",
       "data/deltat/leap-seconds.list",
       "data/language/lclstrconsts.ca.po",
@@ -420,10 +451,9 @@
       "data/stars/StarsPastel.bmp"
     ]
   },
-  "installed_data_count": 1155,
+  "installed_data_count": 1152,
   "unchanged_installed_data_sha256": "f4541698a46ac6e0adce3522cb17c12fca5eba4ba78e5cb3ae12ea4aeba1c49d",
   "installed_data_groups": {
-    "data/Themes": 3,
     "data/alias": 1,
     "data/common_names": 7,
     "data/constellation": 24,
@@ -844,230 +874,6 @@
         "status": "pending",
         "group": "legacy catalog inputs and tooling",
         "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/default/arrow.bmp",
-        "sha256": "b57a7912cf08aad7c1de2cf3db5b46afde0a5a77c136481a5d89857b92f7a2b7",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/default/compass.bmp",
-        "sha256": "2a2326be94654d1f2e32de90be52b3fb5957a8dd50ea43c230cdac873e65434d",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/default/retic.cur",
-        "sha256": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/README.md",
-        "sha256": "37102e24d392ddc48d2e416ab52875e0fa931fe7ea357dd45d412e0673c44b8b",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/corrispondenze.txt",
-        "sha256": "fa253b0ca17205b4e1773ac9f0af6414ce5d7dd5a5348c9efda74a76ed161def",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/16x16/.directory",
-        "sha256": "96d77fa12779839f9155fbb7f330a5e3064c2d17957efd5a2a720d0c7742f09f",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/16x16/blank.svg",
-        "sha256": "6d1992a198db3c1cd1f7e2b924919f3c235cc07538d94773b885d6bab95b77c1",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/16x16/map-flat.svg",
-        "sha256": "5504ef603cd4450c1d6128a1be10769f800f1a0bf56173fdab24586f15728cf3",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/16x16/view-chart-info.svg",
-        "sha256": "6e1660ee9a0fef97541b9deb7dac51b26ee8fb91354b3b54dada9419ac27e12b",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/16x16/view-split-left-right.svg",
-        "sha256": "55e6e2abee1ccdc23fac01e61d4442c391dd9b477dcf08f1bed75bdd2a9d23c2",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/16x16/view-split-top-bottom.svg",
-        "sha256": "821544969f72ed4eb9459fb89729296f9a9a6227a375ab1bdbfc45b7f7594fda",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/22x22/animation-step-backward.svg",
-        "sha256": "8bd6deb3a70489e0f5d32c0be4d125c3abbf78c24b0abcd053b61404190946d4",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/22x22/blank.svg",
-        "sha256": "578c2881c56a5e7ef66b61ff51eea101b54a382a233ef5d729e7206bf25bf60b",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/22x22/map-flat.svg",
-        "sha256": "5504ef603cd4450c1d6128a1be10769f800f1a0bf56173fdab24586f15728cf3",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/22x22/view-chart-info.svg",
-        "sha256": "11559a31570b6ba8d97ca4cd4f8aa2ffa2137817ccbf7640f99174c41807c8f1",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/22x22/view-split-left-right.svg",
-        "sha256": "aced0fac431e38d3c0b3f19894ee76176737c0e9a40e8155a17527d21b4d89f4",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/daylight/22x22/view-split-top-bottom.svg",
-        "sha256": "8a6e17c7e0e6638e8de00b54033b24f92654236c29403fd8afba9bfc4695e6bb",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/16x16/.directory",
-        "sha256": "6302c72b2763e32ee2319baf9df5b16f8d198610534a90fb82557cfe9f24ea72",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/16x16/blank.svg",
-        "sha256": "6d1992a198db3c1cd1f7e2b924919f3c235cc07538d94773b885d6bab95b77c1",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/16x16/map-flat.svg",
-        "sha256": "64d0d75f41c354efc6204a53f2010c5e9ef3c4726e5eba43709340fc3665721a",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/16x16/view-split-left-right.svg",
-        "sha256": "7832ef26516ce34962df65ad114fe98dc97dd1febf26bba51a2addc1f82715ea",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/16x16/view-split-top-bottom.svg",
-        "sha256": "a67e1f559877eb768841cffab0320d69bf3f2803a778885e693355afe479d730",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/22x22/animation-step-backward.svg",
-        "sha256": "7017293c4acdd904a5a9ecfa63a135e61a7f2ea2883026564bb27f94f70a740d",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/22x22/blank.svg",
-        "sha256": "578c2881c56a5e7ef66b61ff51eea101b54a382a233ef5d729e7206bf25bf60b",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/22x22/map-flat.svg",
-        "sha256": "64d0d75f41c354efc6204a53f2010c5e9ef3c4726e5eba43709340fc3665721a",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/22x22/view-chart-info.svg",
-        "sha256": "f4494af0672d7769df39a0905d0d76ecec5a8acdad47c2963ac788abb7379680",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/22x22/view-split-left-right.svg",
-        "sha256": "ee0880e8d60e87c41fe3df89c44dcf184aad551b5685e5983cbbae0d716221ec",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/Themes/src/svg/night-vision/22x22/view-split-top-bottom.svg",
-        "sha256": "5ab4c900a77f2973b143600b058ea96187fb92503ea9564906c093d2ee0bd586",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence.",
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
@@ -2259,27 +2065,6 @@
     ],
     "installed_data": [
       {
-        "path": "data/Themes/default/arrow.bmp",
-        "sha256": "b57a7912cf08aad7c1de2cf3db5b46afde0a5a77c136481a5d89857b92f7a2b7",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/Themes/default/compass.bmp",
-        "sha256": "2a2326be94654d1f2e32de90be52b3fb5957a8dd50ea43c230cdac873e65434d",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
-        "path": "data/Themes/default/retic.cur",
-        "sha256": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
-        "status": "pending",
-        "group": "legacy graphics",
-        "next_action": "Trace the original artwork grant, or prepare independently authored replacements with rendering/appearance evidence."
-      },
-      {
         "path": "data/alias/varcross.txt",
         "sha256": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce",
         "status": "pending",
@@ -3147,6 +2932,32 @@
     "tools/cat/vsx/vsxv.prj": "58b4804c999e5ae8b7edd94eec883dffe5e04e0fd4e8c38e1f47d9e1fd29f15c",
     "tools/cat/wds/ReadMe": "fb52cb6eb7afeed40d1cb7ccc24eb5b2b4729bb57fb02092ba504fcd3769ae13",
     "tools/cat/wds/wds.prj": "0a86cc600eae1bb2ace1957f0fe21954992fd8a2c139aa5ff0225a0c900148e8",
+    "tools/data/Themes/default/arrow.bmp": "b57a7912cf08aad7c1de2cf3db5b46afde0a5a77c136481a5d89857b92f7a2b7",
+    "tools/data/Themes/default/compass.bmp": "2a2326be94654d1f2e32de90be52b3fb5957a8dd50ea43c230cdac873e65434d",
+    "tools/data/Themes/default/retic.cur": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
+    "tools/data/Themes/src/svg/daylight/16x16/.directory": "96d77fa12779839f9155fbb7f330a5e3064c2d17957efd5a2a720d0c7742f09f",
+    "tools/data/Themes/src/svg/daylight/16x16/blank.svg": "6d1992a198db3c1cd1f7e2b924919f3c235cc07538d94773b885d6bab95b77c1",
+    "tools/data/Themes/src/svg/daylight/16x16/map-flat.svg": "5504ef603cd4450c1d6128a1be10769f800f1a0bf56173fdab24586f15728cf3",
+    "tools/data/Themes/src/svg/daylight/16x16/view-chart-info.svg": "6e1660ee9a0fef97541b9deb7dac51b26ee8fb91354b3b54dada9419ac27e12b",
+    "tools/data/Themes/src/svg/daylight/16x16/view-split-left-right.svg": "55e6e2abee1ccdc23fac01e61d4442c391dd9b477dcf08f1bed75bdd2a9d23c2",
+    "tools/data/Themes/src/svg/daylight/16x16/view-split-top-bottom.svg": "821544969f72ed4eb9459fb89729296f9a9a6227a375ab1bdbfc45b7f7594fda",
+    "tools/data/Themes/src/svg/daylight/22x22/animation-step-backward.svg": "8bd6deb3a70489e0f5d32c0be4d125c3abbf78c24b0abcd053b61404190946d4",
+    "tools/data/Themes/src/svg/daylight/22x22/blank.svg": "578c2881c56a5e7ef66b61ff51eea101b54a382a233ef5d729e7206bf25bf60b",
+    "tools/data/Themes/src/svg/daylight/22x22/map-flat.svg": "5504ef603cd4450c1d6128a1be10769f800f1a0bf56173fdab24586f15728cf3",
+    "tools/data/Themes/src/svg/daylight/22x22/view-chart-info.svg": "11559a31570b6ba8d97ca4cd4f8aa2ffa2137817ccbf7640f99174c41807c8f1",
+    "tools/data/Themes/src/svg/daylight/22x22/view-split-left-right.svg": "aced0fac431e38d3c0b3f19894ee76176737c0e9a40e8155a17527d21b4d89f4",
+    "tools/data/Themes/src/svg/daylight/22x22/view-split-top-bottom.svg": "8a6e17c7e0e6638e8de00b54033b24f92654236c29403fd8afba9bfc4695e6bb",
+    "tools/data/Themes/src/svg/night-vision/16x16/.directory": "6302c72b2763e32ee2319baf9df5b16f8d198610534a90fb82557cfe9f24ea72",
+    "tools/data/Themes/src/svg/night-vision/16x16/blank.svg": "6d1992a198db3c1cd1f7e2b924919f3c235cc07538d94773b885d6bab95b77c1",
+    "tools/data/Themes/src/svg/night-vision/16x16/map-flat.svg": "64d0d75f41c354efc6204a53f2010c5e9ef3c4726e5eba43709340fc3665721a",
+    "tools/data/Themes/src/svg/night-vision/16x16/view-split-left-right.svg": "7832ef26516ce34962df65ad114fe98dc97dd1febf26bba51a2addc1f82715ea",
+    "tools/data/Themes/src/svg/night-vision/16x16/view-split-top-bottom.svg": "a67e1f559877eb768841cffab0320d69bf3f2803a778885e693355afe479d730",
+    "tools/data/Themes/src/svg/night-vision/22x22/animation-step-backward.svg": "7017293c4acdd904a5a9ecfa63a135e61a7f2ea2883026564bb27f94f70a740d",
+    "tools/data/Themes/src/svg/night-vision/22x22/blank.svg": "578c2881c56a5e7ef66b61ff51eea101b54a382a233ef5d729e7206bf25bf60b",
+    "tools/data/Themes/src/svg/night-vision/22x22/map-flat.svg": "64d0d75f41c354efc6204a53f2010c5e9ef3c4726e5eba43709340fc3665721a",
+    "tools/data/Themes/src/svg/night-vision/22x22/view-chart-info.svg": "f4494af0672d7769df39a0905d0d76ecec5a8acdad47c2963ac788abb7379680",
+    "tools/data/Themes/src/svg/night-vision/22x22/view-split-left-right.svg": "ee0880e8d60e87c41fe3df89c44dcf184aad551b5685e5983cbbae0d716221ec",
+    "tools/data/Themes/src/svg/night-vision/22x22/view-split-top-bottom.svg": "5ab4c900a77f2973b143600b058ea96187fb92503ea9564906c093d2ee0bd586",
     "tools/data/language/launchpad/copytr.sh": "e2f72ea0f63651d5692223955a891b4f2bd4e4827d4125f392fe04850395060c",
     "tools/data/language/launchpad/diffpot.sh": "56d38093a0ea11c9d1600f9e8dd70ed0713615bb6d9282ad4954ed38857bf072",
     "tools/data/language/launchpad/mkl.sh": "3e7e85d829f6ec45cce55b0f019ec33bee66b792ea8400b4a3f58bc82b36a954",
@@ -3186,6 +2997,18 @@
     "tools/data/language/skychart.zh_TW.po": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846"
   },
   "installed_data_retirements": {
+    "data/Themes/default/arrow.bmp": {
+      "sha256": "b57a7912cf08aad7c1de2cf3db5b46afde0a5a77c136481a5d89857b92f7a2b7",
+      "size": 7478
+    },
+    "data/Themes/default/compass.bmp": {
+      "sha256": "2a2326be94654d1f2e32de90be52b3fb5957a8dd50ea43c230cdac873e65434d",
+      "size": 19254
+    },
+    "data/Themes/default/retic.cur": {
+      "sha256": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
+      "size": 326
+    },
     "data/language/lclstrconsts.el.po": {
       "sha256": "1df37c532a3a53c9da2d4d3c7ffce4c966b85d44e821350abb05e9a8a6aa98b4",
       "size": 30412

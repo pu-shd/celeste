@@ -11,19 +11,22 @@ open. Counts overlap and are not independent legal problems.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 222 | 279 |
+| REUSE metadata exceptions | 501 | 194 | 307 |
 | ScanCode review exceptions | 62 | 5 | 57 |
-| Installed-data rights records | 133 | 70 | 63 |
+| Installed-data rights records | 133 | 67 | 66 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
 require exact agreement with all three live inventories. The 1181 installed
-data identities in the starting `cb1bc9f` inventory account for 1155 current
-files and 26 retired files. The ledger retains previous identities for the
+data identities in the starting `cb1bc9f` inventory account for 1152 current
+files and 29 retired files. The ledger retains previous identities for the
 twelve replacements. CI reconstructs and checks the starting fingerprint.
 
 ## Established evidence
 
+- [Theme fallbacks](theme-fallbacks.md): native graphics and the platform
+  crosshair replace three legacy assets. The current icon index comes from
+  the 136 established mappings and the installed Breeze artwork is preserved.
 - [Reviewed locales](reviewed-locales.md): retain 19 reviewed application
   locales, restore the verified Lazarus Simplified Chinese widgets, and remove
   legacy translation files with unresolved terms. The existing English fallback
@@ -80,7 +83,6 @@ twelve replacements. CI reconstructs and checks the starting fingerprint.
 | Samples | 9 | Establish every contributing input, or replace the sample deliberately. Current USGS lookup confirms 50 of 156 location identifiers, insufficient to approve the entire historical U.S. sample. |
 | Common names and aliases | 8 | Original language/compilation grants and conversion provenance, or replacements. |
 | Scripts | 6 | Original author/package grants or functionally equivalent replacements. |
-| Theme assets | 3 | Original bitmap/cursor grants or independently authored replacements. |
 | Time/ephemeris data | 4 | Dataset-specific numerical-data terms and modified-kernel attribution, covering two time files, one legacy DE440 file and the Sun SPK. |
 | INDI/horizon configuration | 3 | Original asset grants or independently authored equivalents. |
 
