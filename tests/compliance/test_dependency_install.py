@@ -172,3 +172,30 @@ def test_scanner_installs_its_lock_without_bootstrapping_shellcheck(
         == 0
     )
     assert observed == [(interpreter, requirements)]
+
+
+def test_shellcheck_retries_expired_release_redirect_with_the_same_hash() -> None:
+    calls: list[list[str]] = []
+    delays: list[int] = []
+
+    def run(argv: list[str]) -> CompletedProcess[str]:
+        calls.append(argv)
+        if len(calls) == 1:
+            return CompletedProcess(argv, 1, "", "error: HTTP Error 618: jwt:expired")
+        return CompletedProcess(argv, 0, "", "")
+
+    assert (
+        install(
+            Path("/work/.venv/bin/python"),
+            Path("shellcheck.lock"),
+            run,
+            delays.append,
+            build_options=True,
+        )
+        == 0
+    )
+    assert delays == [2]
+    first, retry = (argv[-1] for argv in calls)
+    assert first != retry
+    assert "?download=1&retry=" in retry
+    assert first.split("sha256=")[1] == retry.split("sha256=")[1]

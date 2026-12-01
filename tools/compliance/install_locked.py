@@ -53,27 +53,35 @@ def install(
         "-r",
         str(requirements),
     ]
-    if build_options:
-        argv += [
-            "--config-settings=--build-option=setuptools_download",
-            "--config-settings=--build-option=--download-scripts=" + NATIVE_DOWNLOAD,
-        ]
+    download = NATIVE_DOWNLOAD
     for attempt in range(1, 5):
-        result = run(argv)
+        command = argv
+        if build_options:
+            command = [
+                *argv,
+                "--config-settings=--build-option=setuptools_download",
+                "--config-settings=--build-option=--download-scripts=" + download,
+            ]
+        result = run(command)
         print(result.stdout, end="")
         print(result.stderr, end="")
         if result.returncode == 0:
             print(f"PASS: hash-locked dependency installation (attempt {attempt}/4)")
             return 0
         output = (result.stdout + result.stderr).lower()
+        expired_release_url = build_options and "http error 618: jwt:expired" in output
         if (
             "hash mismatch" in output
             or "do not match the hashes" in output
-            or not any(marker in output for marker in TRANSIENT)
+            or (not expired_release_url and not any(marker in output for marker in TRANSIENT))
             or attempt == 4
         ):
             print(f"FAILED: hash-locked dependency installation, status={result.returncode}")
             return result.returncode
+        if expired_release_url:
+            download = NATIVE_DOWNLOAD.replace(
+                "?download=1\n", f"?download=1&retry={time.time_ns()}\n"
+            )
         print(f"Retrying transient dependency download after attempt {attempt}/4")
         pause(2**attempt)
     raise AssertionError("dependency retry loop did not return a result")
