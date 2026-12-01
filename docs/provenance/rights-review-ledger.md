@@ -11,19 +11,21 @@ open. Counts overlap and are not independent legal problems.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 271 | 230 |
+| REUSE metadata exceptions | 501 | 262 | 239 |
 | ScanCode review exceptions | 62 | 5 | 57 |
-| Installed-data rights records | 133 | 108 | 25 |
+| Installed-data rights records | 133 | 99 | 34 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
 require exact agreement with all three live inventories. Of the 1181 installed
-data identities in the starting `cb1bc9f` inventory, only the leap-second table
-has changed. The ledger retains its previous and replacement identities, and
+data identities in the starting `cb1bc9f` inventory, the leap-second table and
+nine star atlases have changed. The ledger retains their previous and replacement identities, and
 CI verifies the full inventory against the starting fingerprint.
 
 ## Established evidence
 
+- [Star atlases](star-atlases.md): original, reproducible bitmaps replace all
+  eight legacy presets and both copies of the default fallback.
 - [Legacy catalog sources](legacy-catalog-source-retirement.md): removed 174
   superseded inputs and tools outside the corresponding source for the
   installed catalogs. CatGen still builds user-provided catalogs.
@@ -73,10 +75,9 @@ CI verifies the full inventory against the starting fingerprint.
 | Constellations | 24 | Original grants and conversion provenance for line/boundary/label tables and translations; citations and official names alone do not settle the full files. |
 | Planet symbols/configuration | 13 | Ten symbol images and three configuration files need original grants or reviewed replacements. Already approved planet textures are not reopened. |
 | Samples | 9 | Establish every contributing input, or replace the sample deliberately. Current USGS lookup confirms 50 of 156 location identifiers, insufficient to approve the entire historical U.S. sample. |
-| Star sprites | 8 | Original bitmap grants or independently authored, visually reviewed replacements. These are not the already resolved Gaia/default-star observations. |
 | Common names and aliases | 8 | Original language/compilation grants and conversion provenance, or replacements. |
 | Scripts | 6 | Original author/package grants or functionally equivalent replacements. |
-| Theme assets | 4 | Original bitmap/cursor grants or independently authored replacements. Approved NavCeleste app icons remain unchanged. |
+| Theme assets | 3 | Original bitmap/cursor grants or independently authored replacements. |
 | Time/ephemeris data | 4 | Dataset-specific numerical-data terms and modified-kernel attribution, covering two time files, one legacy DE440 file and the Sun SPK. |
 | INDI/horizon configuration | 3 | Original asset grants or independently authored equivalents. |
 

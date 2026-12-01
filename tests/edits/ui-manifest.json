@@ -359,7 +359,7 @@
       "unit": "pu_main",
       "ancestor": "TForm",
       "minimum_components": 406,
-      "sha256": "8fd9d41bfa87a7c56c0a4c242238a78b70041c4c5658f8748ce829e955601d79"
+      "sha256": "66266270eb3d548208d94276e4a4dc05b0507727207b65ef2535caa81aed49e8"
     },
     {
       "path": "skychart/pu_manualtelescope.lfm",

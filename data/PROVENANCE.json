@@ -12199,12 +12199,14 @@
     {
       "path": "data/Themes/default/starshape.bmp",
       "source_path": "tools/data/Themes/default/starshape.bmp",
-      "sha256": "4901f92bf01ef5add77136dadf4ce74a31a1d81ed65c0cdc137eb48c8941392a",
+      "sha256": "15de824a6e2235762901d5b9f89f3c392eacbe4f79c7143dc5b771a82b476418",
       "size": 83578,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/Themes/default/starshape.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "pipeline": "tools/data_pipeline/star_atlases.py",
+      "review": "approved",
+      "evidence": "docs/provenance/star-atlases.md",
+      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     },
     {
       "path": "data/alias/varcross.txt",
@@ -14217,82 +14219,98 @@
     {
       "path": "data/stars/PhotoBW.bmp",
       "source_path": "tools/data/stars/PhotoBW.bmp",
-      "sha256": "7b1b9568c211afe1967fab0072c277866edc2122782a113b79bdc327b804c095",
+      "sha256": "22c3f35ce7479a0e43a77b3915f83eb268c1442aa7cc323a0940aadee274e42d",
       "size": 83578,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/stars/PhotoBW.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "pipeline": "tools/data_pipeline/star_atlases.py",
+      "review": "approved",
+      "evidence": "docs/provenance/star-atlases.md",
+      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     },
     {
       "path": "data/stars/PhotoColor.bmp",
       "source_path": "tools/data/stars/PhotoColor.bmp",
-      "sha256": "f66095a60eb93f01915d689437e624795816f136acd35e3c1467b5959ee9f534",
+      "sha256": "28fa220f2597c741cca41eebd49d5012c0a3b721b1a7a1acea3c71def52222d7",
       "size": 83578,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/stars/PhotoColor.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "pipeline": "tools/data_pipeline/star_atlases.py",
+      "review": "approved",
+      "evidence": "docs/provenance/star-atlases.md",
+      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     },
     {
       "path": "data/stars/PhotoHighColor.bmp",
       "source_path": "tools/data/stars/PhotoHighColor.bmp",
-      "sha256": "f673e22bef79766bb5c6419d3f6b13eeac2353ce977ebc5e5e788defd2876d5b",
+      "sha256": "6d5db5de02ce30204c1680358cc7258d6bf5d0aee1f1cfc51701b72a1f242d56",
       "size": 83578,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/stars/PhotoHighColor.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "pipeline": "tools/data_pipeline/star_atlases.py",
+      "review": "approved",
+      "evidence": "docs/provenance/star-atlases.md",
+      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     },
     {
       "path": "data/stars/PhotoPastel.bmp",
       "source_path": "tools/data/stars/PhotoPastel.bmp",
-      "sha256": "de5601f35aa4bfcd7a3e7769cd9bc460f33de83d007e17c0c12f88186f879f7c",
+      "sha256": "80599743f8f7b61d4c0e652ae4f4d3a14f63a5d3efd3aa59ea7b0447457db844",
       "size": 83578,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/stars/PhotoPastel.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "pipeline": "tools/data_pipeline/star_atlases.py",
+      "review": "approved",
+      "evidence": "docs/provenance/star-atlases.md",
+      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     },
     {
       "path": "data/stars/StarsBW.bmp",
       "source_path": "tools/data/stars/StarsBW.bmp",
-      "sha256": "85af2e8b776d37dd06e5656c0e793ea591af7c9aa40c227c08fe2fafd1e2b10d",
+      "sha256": "60c6e80a9bd1e043bad0c20e2d5fbae7013e96809df69916dc60d6e926fdf264",
       "size": 83578,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/stars/StarsBW.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "pipeline": "tools/data_pipeline/star_atlases.py",
+      "review": "approved",
+      "evidence": "docs/provenance/star-atlases.md",
+      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     },
     {
       "path": "data/stars/StarsColor.bmp",
       "source_path": "tools/data/stars/StarsColor.bmp",
-      "sha256": "55c4abd536c2261137ec0945412b2b0c9be49ae0d4885b590239b1f3644eacdb",
+      "sha256": "15de824a6e2235762901d5b9f89f3c392eacbe4f79c7143dc5b771a82b476418",
       "size": 83578,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/stars/StarsColor.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "pipeline": "tools/data_pipeline/star_atlases.py",
+      "review": "approved",
+      "evidence": "docs/provenance/star-atlases.md",
+      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     },
     {
       "path": "data/stars/StarsHighColor.bmp",
       "source_path": "tools/data/stars/StarsHighColor.bmp",
-      "sha256": "3a763ecec4a61eca673ad6823f25b1b43c2bcd6d14022188b22ce128e72f6556",
+      "sha256": "b84828acd58339762b362331d392ecea0afeb15878b6db6e276989d79589476e",
       "size": 83578,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/stars/StarsHighColor.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "pipeline": "tools/data_pipeline/star_atlases.py",
+      "review": "approved",
+      "evidence": "docs/provenance/star-atlases.md",
+      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     },
     {
       "path": "data/stars/StarsPastel.bmp",
       "source_path": "tools/data/stars/StarsPastel.bmp",
-      "sha256": "744dd5fce713ae8c6e48359ba727e814b018f627af6fb4cb026c1c7de7bef127",
+      "sha256": "4118f3a5886b9dfa48777511c38d5c3e5fcb1157d296b1114a13da54fc675d40",
       "size": 83578,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/stars/StarsPastel.bmp",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/tools/data_pipeline/star_atlases.py",
+      "pipeline": "tools/data_pipeline/star_atlases.py",
+      "review": "approved",
+      "evidence": "docs/provenance/star-atlases.md",
+      "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     }
   ]
 }
