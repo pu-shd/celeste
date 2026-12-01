@@ -26,9 +26,6 @@ data/eclipses
 data/eclipses/5MKSEcatalog.txt
 data/eclipses/5MKLEcatalog.txt
 data/horizon
-data/horizon/horizon_Geneve.txt
-data/indi/drivers.xml
-data/indi/readme.txt
 data/language
 data/language/lclstrconsts.ca.po
 data/language/lclstrconsts.cs.po

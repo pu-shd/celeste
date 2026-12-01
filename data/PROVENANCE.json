@@ -12381,36 +12381,6 @@
       "evidence_sha256": "682ad0b8f632bc0de8646e8e09effc2a46e72122ca7761abd02b1405f7c9cfb3"
     },
     {
-      "path": "data/horizon/horizon_Geneve.txt",
-      "source_path": "tools/data/horizon/horizon_Geneve.txt",
-      "sha256": "b088b71b893b4c620115d6869c64d2560de51e25894619306ffacaa3e001fd10",
-      "size": 614,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/horizon/horizon_Geneve.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/indi/drivers.xml",
-      "source_path": "tools/data/indi/drivers.xml",
-      "sha256": "be91e982646956bd6c4e00b6a63bc2bd0ba4d4f52e22da465a8f735a1ec11559",
-      "size": 1724,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/indi/drivers.xml",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/indi/readme.txt",
-      "source_path": "tools/data/indi/readme.txt",
-      "sha256": "0b6943dcdf7f3b513ce833e16f22eb00271cd810eba37c23d2a49d0d99099e83",
-      "size": 407,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/indi/readme.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/jpleph/catoastro-planfit.bin",
       "source_path": "tools/data/jpleph/catoastro-planfit.bin",
       "sha256": "b661ff5cedd47e2a3b88d5efcc355f58226d9b6eaa24da2bc8a02f5a64fcb042",

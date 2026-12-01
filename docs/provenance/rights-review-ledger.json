@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 155,
+    "reuse": 152,
     "scancode": 0,
-    "installed_data": 28
+    "installed_data": 25
   },
   "original_counts": {
     "reuse": 501,
@@ -430,6 +430,9 @@
       "data/constellation/constlabel_zh_CN.cla",
       "data/constellation/constlabel_zh_TW.cla",
       "data/deltat/leap-seconds.list",
+      "data/horizon/horizon_Geneve.txt",
+      "data/indi/drivers.xml",
+      "data/indi/readme.txt",
       "data/language/lclstrconsts.ca.po",
       "data/language/lclstrconsts.cs.po",
       "data/language/lclstrconsts.de.po",
@@ -511,15 +514,13 @@
       "data/stars/StarsPastel.bmp"
     ]
   },
-  "installed_data_count": 1132,
+  "installed_data_count": 1129,
   "unchanged_installed_data_sha256": "f4541698a46ac6e0adce3522cb17c12fca5eba4ba78e5cb3ae12ea4aeba1c49d",
   "installed_data_groups": {
     "data/alias": 1,
     "data/common_names": 7,
     "data/constellation": 3,
     "data/deltat": 2,
-    "data/horizon": 1,
-    "data/indi": 2,
     "data/jpleph": 1,
     "data/sample": 4,
     "data/script": 6,
@@ -1224,30 +1225,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/horizon/horizon_Geneve.txt",
-        "sha256": "b088b71b893b4c620115d6869c64d2560de51e25894619306ffacaa3e001fd10",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/indi/drivers.xml",
-        "sha256": "be91e982646956bd6c4e00b6a63bc2bd0ba4d4f52e22da465a8f735a1ec11559",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/indi/readme.txt",
-        "sha256": "0b6943dcdf7f3b513ce833e16f22eb00271cd810eba37c23d2a49d0d99099e83",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/jpleph/asc2eph2000-2050.f",
         "sha256": "d224f4696fca93fb47cf6ce1ecb8f9cb5c0aba2f17ce589e57144b1b5d78c452",
         "status": "pending",
@@ -1860,27 +1837,6 @@
         "status": "pending",
         "group": "scientific time and ephemeris data",
         "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights."
-      },
-      {
-        "path": "data/horizon/horizon_Geneve.txt",
-        "sha256": "b088b71b893b4c620115d6869c64d2560de51e25894619306ffacaa3e001fd10",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement."
-      },
-      {
-        "path": "data/indi/drivers.xml",
-        "sha256": "be91e982646956bd6c4e00b6a63bc2bd0ba4d4f52e22da465a8f735a1ec11559",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement."
-      },
-      {
-        "path": "data/indi/readme.txt",
-        "sha256": "0b6943dcdf7f3b513ce833e16f22eb00271cd810eba37c23d2a49d0d99099e83",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement."
       },
       {
         "path": "data/jpleph/lnxp2000p2050.440",
@@ -2606,6 +2562,9 @@
     "tools/data/constellation/constlabel_zh.cla": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
     "tools/data/constellation/constlabel_zh_CN.cla": "d5c7200a9bb780b27e591faaac2cf75caac0400b30fbb1d76e6fc2f98b3ded95",
     "tools/data/constellation/constlabel_zh_TW.cla": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
+    "tools/data/horizon/horizon_Geneve.txt": "b088b71b893b4c620115d6869c64d2560de51e25894619306ffacaa3e001fd10",
+    "tools/data/indi/drivers.xml": "be91e982646956bd6c4e00b6a63bc2bd0ba4d4f52e22da465a8f735a1ec11559",
+    "tools/data/indi/readme.txt": "0b6943dcdf7f3b513ce833e16f22eb00271cd810eba37c23d2a49d0d99099e83",
     "tools/data/language/launchpad/copytr.sh": "e2f72ea0f63651d5692223955a891b4f2bd4e4827d4125f392fe04850395060c",
     "tools/data/language/launchpad/diffpot.sh": "56d38093a0ea11c9d1600f9e8dd70ed0713615bb6d9282ad4954ed38857bf072",
     "tools/data/language/launchpad/mkl.sh": "3e7e85d829f6ec45cce55b0f019ec33bee66b792ea8400b4a3f58bc82b36a954",
@@ -2736,6 +2695,18 @@
     "data/constellation/constlabel_zh_TW.cla": {
       "sha256": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
       "size": 4763
+    },
+    "data/horizon/horizon_Geneve.txt": {
+      "sha256": "b088b71b893b4c620115d6869c64d2560de51e25894619306ffacaa3e001fd10",
+      "size": 614
+    },
+    "data/indi/drivers.xml": {
+      "sha256": "be91e982646956bd6c4e00b6a63bc2bd0ba4d4f52e22da465a8f735a1ec11559",
+      "size": 1724
+    },
+    "data/indi/readme.txt": {
+      "sha256": "0b6943dcdf7f3b513ce833e16f22eb00271cd810eba37c23d2a49d0d99099e83",
+      "size": 407
     },
     "data/language/lclstrconsts.el.po": {
       "sha256": "1df37c532a3a53c9da2d4d3c7ffce4c966b85d44e821350abb05e9a8a6aa98b4",

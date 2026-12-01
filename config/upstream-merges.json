@@ -2507,14 +2507,14 @@
     "tools/data.lst": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/constellation-labels.md",
+      "evidence": "docs/provenance/observatory-defaults.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "b86dbb4919d1f692e85a30deebf1d776621bf8b0"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "7fd2fff16928ef800aeaa703064d1ee3855fafb9"
+        "git_blob_sha1": "4bef973fa38696db5abfba1b1551bcdee043986b"
       }
     },
     "tools/data/Themes/default/arrow.bmp": {
@@ -3041,6 +3041,36 @@
         "mode": "100644",
         "git_blob_sha1": "0b5b000f8eddb78d779471f38a46b3f1260281c6"
       }
+    },
+    "tools/data/horizon/horizon_Geneve.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/observatory-defaults.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4285d27a0513b5baaa87198e41559db9efb6818e"
+      },
+      "after": null
+    },
+    "tools/data/indi/drivers.xml": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/observatory-defaults.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0bbe112633d2ebf9a8ad7e2f62a8eaff1f1e90f3"
+      },
+      "after": null
+    },
+    "tools/data/indi/readme.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/observatory-defaults.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6173327c5bf98fe917d1181ca5fc3486c99e66a1"
+      },
+      "after": null
     },
     "tools/data/language/launchpad/copytr.sh": {
       "after_tag": "upstream/4.3-5065",

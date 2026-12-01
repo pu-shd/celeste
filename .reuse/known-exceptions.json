@@ -435,21 +435,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "c91fd9551bd436193e1a2122b41cd8e702cea9fb3ad643d49f4f028d6ba3af7e"
     },
-    "tools/data/horizon/horizon_Geneve.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "b088b71b893b4c620115d6869c64d2560de51e25894619306ffacaa3e001fd10"
-    },
-    "tools/data/indi/drivers.xml": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "be91e982646956bd6c4e00b6a63bc2bd0ba4d4f52e22da465a8f735a1ec11559"
-    },
-    "tools/data/indi/readme.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "0b6943dcdf7f3b513ce833e16f22eb00271cd810eba37c23d2a49d0d99099e83"
-    },
     "tools/data/jpleph/asc2eph2000-2050.f": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
