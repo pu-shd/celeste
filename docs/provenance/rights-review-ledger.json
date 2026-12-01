@@ -4,7 +4,7 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 100,
+    "reuse": 68,
     "scancode": 0,
     "installed_data": 0
   },
@@ -15,6 +15,26 @@
   },
   "resolved": {
     "reuse": [
+      "BaseData/readme.txt",
+      "skychart/component/license.txt",
+      "skychart/library/indi/readme.txt",
+      "skychart/library/license.txt",
+      "skychart/library/openssl/make_openssl_mac.txt",
+      "skychart/library/openssl/make_openssl_windows.txt",
+      "skychart/library/readme.txt",
+      "skychart/library/sqlite/Makefile.win",
+      "skychart/library/sqlite/Readme.txt",
+      "skychart/library/sqlite/make_win32.cmd",
+      "skychart/library/sqlite/make_win64.cmd",
+      "skychart/library/xplanet/README-xplanet-mac.txt",
+      "skychart/library/xplanet/README-xplanet-windows.txt",
+      "skychart/library/zlib/Readme.txt",
+      "skychart/library/zlib/make_zlib_win.sh",
+      "skychart/units/i386-linux-gtk/readme.txt",
+      "skychart/units/i386-linux-gtk2/readme",
+      "skychart/units/i386-win32-win32/readme",
+      "skychart/units/readme",
+      "tools/Makefile.in",
       "tools/cat/abell/ReadMe",
       "tools/cat/abell/abell.prj",
       "tools/cat/abell/zwicky.prj",
@@ -253,6 +273,7 @@
       "tools/data/deltat/deltat.txt",
       "tools/data/deltat/finals.data",
       "tools/data/deltat/leap-seconds.list",
+      "tools/data/eclipses/readme",
       "tools/data/language/launchpad/copytr.sh",
       "tools/data/language/launchpad/diffpot.sh",
       "tools/data/language/launchpad/mkl.sh",
@@ -316,6 +337,8 @@
       "tools/data/language/skychart.zh.po",
       "tools/data/language/skychart.zh_HK.po",
       "tools/data/language/skychart.zh_TW.po",
+      "tools/data/pictures/readme",
+      "tools/data/planet/mkjup.sh",
       "tools/data/planet/symbol1.png",
       "tools/data/planet/symbol10.png",
       "tools/data/planet/symbol11.png",
@@ -352,14 +375,23 @@
       "tools/data/stars/StarsColor.bmp",
       "tools/data/stars/StarsHighColor.bmp",
       "tools/data/stars/StarsPastel.bmp",
+      "tools/data/zoneinfo/maketz.sh",
+      "tools/data/zoneinfo/readme",
+      "tools/exsvn.txt",
+      "tools/install_data.cmd",
       "tools/install_data.sh",
       "tools/install_win_data.sh",
+      "tools/readme.txt",
       "tools/sac_images/ongc_dss.pas",
       "tools/sac_images/ongc_img.lpr",
       "tools/sac_images/sac_dss.pas",
       "tools/sac_images/sac_img.lpr",
       "tools/sac_images/sh2_dss.pas",
-      "tools/sac_images/sh2_img.lpr"
+      "tools/sac_images/sh2_img.lpr",
+      "tools/uninstall_data.cmd",
+      "tools/uninstall_data.sh",
+      "tools/uninstall_data_darwin.sh",
+      "tools/uninstall_win_data.sh"
     ],
     "scancode": [
       "skychart/bitmaps/catgenicon/catgen.svg",
@@ -564,62 +596,6 @@
   "pending": {
     "reuse": [
       {
-        "path": "BaseData/readme.txt",
-        "sha256": "8cc28424ea901077d17a07bdf6d76f27bb6116b93f513d4b47c7a24d401b9034",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "skychart/component/license.txt",
-        "sha256": "c08d5924e6ebc8da91162aeafa563d240affb08cbcb47af147b2955715a218da",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/indi/readme.txt",
-        "sha256": "334987c0e503778368500db9a06d9f8b04e9ac4931140563cc775c88d7711f2c",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/license.txt",
-        "sha256": "c08d5924e6ebc8da91162aeafa563d240affb08cbcb47af147b2955715a218da",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/openssl/make_openssl_mac.txt",
-        "sha256": "ec700a0a4f50ff18ad806d73a23523922ab0918da713c8ea62aed077f13bb541",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/openssl/make_openssl_windows.txt",
-        "sha256": "068a9d9cbf0b21822c1149d2cbc0a8b35f2dd7d36dd36c8fb0580155926ca9d9",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/readme.txt",
-        "sha256": "1e74ce86697d3c6d323acfce111eefdcd24a7af33ce314bd1cdf7ce38399d7ef",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
         "path": "skychart/library/spice/Makefile",
         "sha256": "5c3916007591cadbc043729562bcfe9bac785b291cb0ba124a78487482de9f40",
         "status": "pending",
@@ -670,102 +646,6 @@
       {
         "path": "skychart/library/spice/cspice/Makefile.win64",
         "sha256": "50d24253593bba09472a8dd2539b65002a73cc7ff98a4b3d37ccab7bebe0dc9c",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/sqlite/Makefile.win",
-        "sha256": "ef3ff39d8e257ba19af69a7f09974df739f6a52cba074d8fb8c5b36974df16e1",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/sqlite/Readme.txt",
-        "sha256": "0b4473ba38b631ebf5c5b2234fc78ac71c2ee61a9119de999aad6457e2db4b3c",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/sqlite/make_win32.cmd",
-        "sha256": "8f4b4c9cea7e175ca4a0b0e4165ffbeae1c3ac6f8e93160849bbbde1e04e9026",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/sqlite/make_win64.cmd",
-        "sha256": "b890ed75a9f38f47003d8d3276a6b3136d72e4ef3cdf1705b2b2ee491964b9fd",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/xplanet/README-xplanet-mac.txt",
-        "sha256": "f113eabf2fea0d4ff565439f23ed5063bf97cc7497bd3d846c437e69af5aa034",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/xplanet/README-xplanet-windows.txt",
-        "sha256": "81508fefb6139e2079414315320f0c5ede8f4b39a4feb1659d96d9bd84825423",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/zlib/Readme.txt",
-        "sha256": "82119638fc4517aa592497872abe31615c86622e6d08aa69f1dde6150b7ecd3a",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/zlib/make_zlib_win.sh",
-        "sha256": "5d7728f173abe9a61cae655f839f8ce6b4381d81f27e2eff28c15f0a6ad0da80",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/units/i386-linux-gtk/readme.txt",
-        "sha256": "3a3076a1427e291781740416dbea63ed36df97bd7a9a6293d36ec9f7fd31fcac",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/units/i386-linux-gtk2/readme",
-        "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/units/i386-win32-win32/readme",
-        "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/units/readme",
-        "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b",
         "status": "pending",
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
@@ -838,14 +718,6 @@
       {
         "path": "tools/Lazarus_Patch/readme",
         "sha256": "88c61a4111d1f0ade61820f80d8b6b5fb8142ae739669d7daa14b2120623e9bb",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/Makefile.in",
-        "sha256": "8ddd3633e0328d04b70f099b2c0c7ba41b72f3d8606cb75b96309d621296e26e",
         "status": "pending",
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
@@ -964,30 +836,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/eclipses/readme",
-        "sha256": "c91fd9551bd436193e1a2122b41cd8e702cea9fb3ad643d49f4f028d6ba3af7e",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/pictures/readme",
-        "sha256": "c8983e8a6d5d4ea8c1b9d9c3c2bfbf022210a53e0d93cc39e25257d8155fead4",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/planet/mkjup.sh",
-        "sha256": "d9e2c229422da605e3d310a122d51b757cc40d2ca77778725b92dfa7b3c1becd",
-        "status": "pending",
-        "group": "planet configuration and symbols",
-        "next_action": "Establish the original configuration or symbol grant; neighboring approved textures and license files do not supply that grant.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/quicksat/quicksat.exe",
         "sha256": "e418664bba6072e69da6efb6be476bc050efa347bcaa4145a07d9fb8d8aed3b3",
         "status": "pending",
@@ -1006,22 +854,6 @@
       {
         "path": "tools/data/quicksat/quicksat.txt",
         "sha256": "2206db7a4e36dd1a1f69ce7dd38f7cb0baff15b3f2a7dea3d9747eb9fc75f4a2",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/zoneinfo/maketz.sh",
-        "sha256": "00aec506571c9f84c9480a478b08adbf87f2b9a2f99c025d2c0fb574a5253e88",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/zoneinfo/readme",
-        "sha256": "db410f32a852c82c09e574e197b444714f67b52254102fe7417d03148077b444",
         "status": "pending",
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
@@ -1132,22 +964,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
       },
       {
-        "path": "tools/exsvn.txt",
-        "sha256": "0aa22c44195a01e9afc2b8ac24ddae35cb66f2a2c078601710a062f04724a92e",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/install_data.cmd",
-        "sha256": "a2a1404816325eb0f0534dd175735c50d7e470323d6d5e2eb4a292d613edefe7",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
         "path": "tools/install_doc.sh",
         "sha256": "3c9d2fb19197d9624cbb3f2a3a412358a2ae946985b54aae7207a30512c246c3",
         "status": "pending",
@@ -1198,14 +1014,6 @@
       {
         "path": "tools/nonfree.lst",
         "sha256": "0797635e0df53e3a060ce1ce740af4df0034ba06f36b933775063e3b08fdf282",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/readme.txt",
-        "sha256": "c56bd2cd70afb11d2a6c7912a22a9c096badaf81e43bf09c2f111c47ca2c22bc",
         "status": "pending",
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
@@ -1270,38 +1078,6 @@
       {
         "path": "tools/sac_images/sh2_img.lpi",
         "sha256": "5b46353b2feddbd9d723c5c1fa89f4adc57422a9b7c156ddde666c4417787df1",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/uninstall_data.cmd",
-        "sha256": "9bf2764da6e13f6daa25d1d3d6bc99902fad41b6aad881a0fd2e9840e0b6f1db",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/uninstall_data.sh",
-        "sha256": "fabcd462bc816852cb18477f9e6a7ce0bd4d4231fbbe825156dbd3236060aa37",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/uninstall_data_darwin.sh",
-        "sha256": "2cba44e93abb2153e503a927071cce5ef78d7bb7a2ab75b77d384dd337a16bf9",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/uninstall_win_data.sh",
-        "sha256": "23c812e8eeac8710a0a6d740937530b35a7697dac16a7e811b6a02dc6e0dd165",
         "status": "pending",
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
