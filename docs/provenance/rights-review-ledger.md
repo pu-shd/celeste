@@ -9,9 +9,9 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 191 | 310 |
+| REUSE metadata exceptions | 501 | 178 | 323 |
 | ScanCode review exceptions | 62 | 5 | 57 |
-| Installed-data rights records | 133 | 64 | 69 |
+| Installed-data rights records | 133 | 51 | 82 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
