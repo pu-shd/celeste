@@ -2,15 +2,14 @@
 <!-- SPDX-FileCopyrightText: 2026 catoastro contributors -->
 # Celeste development fork
 
-Source: https://github.com/pu-shd/celeste
-Support and source requests: https://github.com/pu-shd/celeste/issues
-Packaging tooling: https://github.com/pu-shd/celeste
-
 Celeste is a modified version of SkyChart / Cartes du Ciel by Patrick Chevalley
-and contributors. It is independent and is not endorsed by the upstream authors.
-Rebranding and the Gaia default catalog are in progress; these sources do not
-assert redistribution approval or constitute a published release.
+and contributors. It is an independent fork. Current releases and support are
+managed in the Celeste repository.
+
+- [Issues and corresponding-source requests](https://github.com/pu-shd/celeste/issues)
+- [Packaging branch and build instructions](https://github.com/pu-shd/celeste/tree/packaging)
+- [Source and data license review](docs/provenance/rights-review-ledger.md)
 
 See docs/provenance/project-name-history.md for preserved historical notices,
 fixed scientific identifiers and the required branding footprint gate. The
-upstream README.md is retained as original upstream project documentation.
+repository README retains the original SkyChart project information.

@@ -14,3 +14,10 @@ def test_celeste_identity_retains_previous_profile_import() -> None:
     main = (ROOT / "skychart/pu_main.pas").read_text()
     assert "[PreviousProductName, LegacyDataDirectoryName]" in main
     assert (ROOT / "README.Celeste.md").is_file()
+
+
+def test_repository_landing_page_uses_celeste_branding() -> None:
+    text = (ROOT / "README.md").read_text()
+    assert text.splitlines()[0] == "# Celeste"
+    assert "github.com/pu-shd/celeste/issues" in text
+    assert "Original SkyChart project information" in text
