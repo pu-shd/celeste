@@ -3110,6 +3110,45 @@
       },
       "after": null
     },
+    "tools/data/sample/country.dat": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/location-samples.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4c93d5f1ae91ae9eb354649761cea41243703915"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "4b78e171378d27814e6b90ebdbeaf485ac3d5de5"
+      }
+    },
+    "tools/data/sample/us.dat": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/location-samples.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "7e050984d725d4c87ae6c26cb5e781e5dc3f5526"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "481d8389141cd0eb81d9616633c03c14b04bef5d"
+      }
+    },
+    "tools/data/sample/world.dat": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/location-samples.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ec73fba7ab94b7ee345c14aa0738c68c351c1cdf"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "ccabc21984015ecc3d0ee8af2a67a7675c4235a1"
+      }
+    },
     "tools/data/stars/PhotoBW.bmp": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,

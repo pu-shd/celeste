@@ -13783,12 +13783,14 @@
     {
       "path": "data/sample/country.dat",
       "source_path": "tools/data/sample/country.dat",
-      "sha256": "08747abd74b77517c1443b71df2b78f4f39109deb2b5ab83286c3397d8f4ab81",
-      "size": 6349,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/country.dat",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "be499802c71cacf69534f047984fbb26fcac85cf105cdcdcf3424dd5a7ea2154",
+      "size": 6040,
+      "license": "CC-BY-4.0",
+      "origin": "https://download.geonames.org/export/dump/countryInfo.txt",
+      "pipeline": "tools/data_pipeline/location_samples.py",
+      "review": "approved",
+      "evidence": "docs/provenance/location-samples.md",
+      "evidence_sha256": "78c87dd1b756408e101b6f84bf419b5d64dfb89e552d3a5b6c9f6c98b97461c4"
     },
     {
       "path": "data/sample/d2k.hdr",
@@ -13843,22 +13845,26 @@
     {
       "path": "data/sample/us.dat",
       "source_path": "tools/data/sample/us.dat",
-      "sha256": "d73cd29a272b549c23036ff2b46a15b526e3d29c37c5e0ce153b3def6619d059",
-      "size": 14356,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/us.dat",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "15482b8efda66f24931662b1dfbc512d0aa8c0f6e61bf95f1711356f9019a73a",
+      "size": 269550,
+      "license": "CC-BY-4.0",
+      "origin": "https://download.geonames.org/export/dump/cities15000.zip",
+      "pipeline": "tools/data_pipeline/location_samples.py",
+      "review": "approved",
+      "evidence": "docs/provenance/location-samples.md",
+      "evidence_sha256": "78c87dd1b756408e101b6f84bf419b5d64dfb89e552d3a5b6c9f6c98b97461c4"
     },
     {
       "path": "data/sample/world.dat",
       "source_path": "tools/data/sample/world.dat",
-      "sha256": "1afb6108b2432a175928aa2a1691b8953180793f11df2a669b7d7abaad46f46b",
-      "size": 307570,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/world.dat",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "d53e27fd4ec8a733f8d4daf3061c7539110269051c10abb66dcf5476f42df98d",
+      "size": 1940500,
+      "license": "CC-BY-4.0",
+      "origin": "https://download.geonames.org/export/dump/cities15000.zip",
+      "pipeline": "tools/data_pipeline/location_samples.py",
+      "review": "approved",
+      "evidence": "docs/provenance/location-samples.md",
+      "evidence_sha256": "78c87dd1b756408e101b6f84bf419b5d64dfb89e552d3a5b6c9f6c98b97461c4"
     },
     {
       "path": "data/script/LocationTime.cdcps",

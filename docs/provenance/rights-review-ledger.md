@@ -2,18 +2,16 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) evidence review: resolved and remaining findings
 
-This pass covers existing positive evidence and the installed-data inventory.
-It establishes rights where the actual original grant or exact licensed source
-can be demonstrated. It does not approve all application/data rights, replace
-scientific inputs, remove languages/features, alter approved imagery or perform
-any release stage. [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) and both corresponding packaging review entries remain
-open. Counts overlap and are not independent legal problems.
+This ledger records documented grants, substitutions and retirements in the
+source and installed-data inventories. [Issue #109](https://github.com/pu-shd/navceleste/issues/109)
+and both packaging review entries remain open. A single file can appear in
+more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 194 | 307 |
+| REUSE metadata exceptions | 501 | 191 | 310 |
 | ScanCode review exceptions | 62 | 5 | 57 |
-| Installed-data rights records | 133 | 67 | 66 |
+| Installed-data rights records | 133 | 64 | 69 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests

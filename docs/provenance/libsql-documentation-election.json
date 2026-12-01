@@ -6,7 +6,7 @@
   "reason": "Existing owner-authorized MAL section9a fork election applies to package documentation as well as the library source; original document and notices remain unchanged.",
   "evidence": {
     "skychart/component/libsql/ModifiedArtisticLicense.txt": "d9007a720dbf0cebe09586b2828a0891a35c1a18bf7b4b855438db7c6c215720",
-    "NOTICES.txt": "ca9369149d18d6beebad267502187475ecd5657a96322edf4f2328867c5cee5d",
+    "NOTICES.txt": "c57d389e0077af898e49e82531423bcf853bee23e7c10d1c3bf68c066e746b1d",
     "docs/provenance/libsql.md": "b2ce41fc2f3ce429cba3e83e1c06a7ecfa72ce9ccdb12a9432133627ab47bc9a"
   }
 }

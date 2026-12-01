@@ -660,11 +660,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "c875e4b7d6353dcf9a0eefe03c13b4c615da7294a6695af82ce2ec17d979fa66"
     },
-    "tools/data/sample/country.dat": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "08747abd74b77517c1443b71df2b78f4f39109deb2b5ab83286c3397d8f4ab81"
-    },
     "tools/data/sample/d2k.hdr": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -689,16 +684,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "2bc5ca7994deb99271c9dc329ac3db4bfb388362fe93df94e4c7a6030c63c6d3"
-    },
-    "tools/data/sample/us.dat": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "d73cd29a272b549c23036ff2b46a15b526e3d29c37c5e0ce153b3def6619d059"
-    },
-    "tools/data/sample/world.dat": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "1afb6108b2432a175928aa2a1691b8953180793f11df2a669b7d7abaad46f46b"
     },
     "tools/data/script/LocationTime.cdcps": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
