@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 import jsonschema
 
-from cartes import branding, config, icons
+from cartes import appbundle, branding, config, icons
 from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
 from cartes.linkmap import REQUIRED
@@ -35,6 +35,7 @@ def generate(
     created: str,
     kind: str = "candidate",
     product_identity: branding.Identity | None = None,
+    original_distribution: Path | None = None,
 ) -> dict[str, Any]:
     if kind not in {"candidate", "final"}:
         raise IntegrityError("unsupported SBOM subject kind")
@@ -70,7 +71,19 @@ def generate(
     data = {row["path"]: row for row in provenance["files"]}
     if len(data) != len(provenance["files"]):
         raise IntegrityError("duplicate data provenance in SBOM")
-    owned = icons.provenance(candidate) if (candidate / icons.MANIFEST).exists() else {}
+    icon_root = original_distribution or candidate
+    owned = icons.provenance(icon_root) if (icon_root / icons.MANIFEST).exists() else {}
+    if original_distribution is not None:
+        if product_identity is None:
+            raise IntegrityError("standalone SBOM requires the canonical product identity")
+        data = {
+            appbundle.bundle_path(Path(name), product_identity).as_posix(): row
+            for name, row in data.items()
+        }
+        owned = {
+            appbundle.bundle_path(Path(name), product_identity).as_posix(): row
+            for name, row in owned.items()
+        }
     if owned:
         if data.keys() & owned.keys():
             raise IntegrityError("product artwork conflicts with upstream data provenance")

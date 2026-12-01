@@ -262,6 +262,11 @@ def launch_check(executable: Path, seconds: float = 20.0) -> Check:
 
 
 def main_bundle(dist: Path) -> Path:
+    if dist.suffix.lower() == ".app":
+        if dist.is_symlink() or not dist.is_dir():
+            raise IntegrityError(f"missing or unsafe application bundle: {dist}")
+        branding.read_distribution_identity(dist / "Contents/Resources")
+        return dist
     metadata = dist / branding.IDENTITY_FILENAME
     name = (
         branding.read_distribution_identity(dist).applications[0].bundle_name
@@ -282,13 +287,18 @@ def make_report(
     ask: Callable[[str], str],
     pre_checks: list[Check] | None = None,
 ) -> dict[str, Any]:
-    identity = (
-        branding.validate_distribution(dist)
-        if (dist / branding.IDENTITY_FILENAME).exists()
-        else None
-    )
+    identity: branding.Identity | None
+    if dist.suffix.lower() == ".app":
+        app = main_bundle(dist)
+        identity = branding.read_distribution_identity(app / "Contents/Resources")
+    else:
+        identity = (
+            branding.validate_distribution(dist)
+            if (dist / branding.IDENTITY_FILENAME).exists()
+            else None
+        )
+        app = dist / (identity.applications[0].bundle_name if identity else "skychart.app")
     main = identity.applications[0] if identity else None
-    app = dist / (main.bundle_name if main else "skychart.app")
     executable = app / "Contents/MacOS" / (main.executable if main else "skychart")
     product = identity.name if identity else dist.name
     processes = (

@@ -31,7 +31,7 @@ exact packaging commit. See the [build guide](build.md) and
 [Keychain setup](signing.md) before preparing a release.
 
 ```zsh
-V=1.0.0-rc.9
+V=1.0.0-rc.10
 ./scripts/release.sh prepare  --version $V
 ./scripts/release.sh build    --version $V
 ./scripts/test.sh --native   --version $V     # VM window; answer the questions (docs/build.md)
@@ -56,6 +56,7 @@ of the test system.
 
 1. The tooling transfers the DMG, checks its hash, and applies quarantine.
 2. Gatekeeper assesses the DMG and the app copied into `/Applications`.
+   From rc.10, the VM copies only `Celeste.app` from the mounted image.
 3. The tooling opens `Celeste.app`. If macOS shows a prompt, click **Open**
    in the VM window within three minutes.
 4. Answer the prompts in Terminal. The tooling records loaded libraries and
@@ -69,8 +70,8 @@ a browser or use AirDrop to apply quarantine. Run the following commands there.
 
 ```zsh
 spctl --assess --type open --context context:primary-signature -vv celeste-$V-macos-arm64.dmg
-open celeste-$V-macos-arm64.dmg      # drag “Celeste” to Applications
-./scripts/run.sh report final "/Applications/Celeste" celeste-$V-macos-arm64.dmg final.json
+open celeste-$V-macos-arm64.dmg      # drag Celeste.app to Applications
+./scripts/run.sh report final "/Applications/Celeste.app" celeste-$V-macos-arm64.dmg final.json
 ```
 
 `run.sh` requires quarantine. It records Gatekeeper and launch checks and asks
@@ -91,6 +92,11 @@ conflicting existing file stops publication. Merge the evidence PR so
 `release-validation` can check the published files against the record.
 
 ## What a release contains
+
+From rc.10, install by dragging `Celeste.app` to Applications. The bundle
+contains catalogs and notices in Resources, libraries in Frameworks, and
+VarObs, CatGen and Xplanet in Helpers. Preferences and user catalogs stay
+in Application Support. Earlier candidates use the original folder layout.
 
 - The signed, notarized, and stapled `celeste-<v>-macos-arm64.dmg`
 - `celeste-<v>-source.tar.gz` with pinned source snapshots, packaging scripts,

@@ -2,9 +2,9 @@
 # Run Celeste natively and produce a native test report.
 #
 # usage:
-#   ./scripts/run.sh launch <path to distribution folder>
+#   ./scripts/run.sh launch <path to app or distribution folder>
 #   ./scripts/run.sh report candidate <distribution folder> <candidate-manifest.json> <out.json>
-#   ./scripts/run.sh report final <mounted or installed distribution folder> <dmg> <out.json>
+#   ./scripts/run.sh report final <installed app or distribution folder> <dmg> <out.json>
 #
 # Run reports in a logged-in GUI session of a non-administrator account (candidate) or on a
 # clean Mac without the development toolchain, with the DMG downloaded so quarantine is

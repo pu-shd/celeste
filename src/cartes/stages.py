@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from cartes import (
+    appbundle,
     boundary,
     branding,
     build,
@@ -492,7 +493,9 @@ def vm_clean(ctx: Context, *, goldens: bool) -> dict[str, Any]:
     }
 
 
-def _check_tree(manifest: Path, tree: Path) -> list[inventory.Entry]:
+def _check_tree(
+    manifest: Path, tree: Path, *, top_level: str | None = None
+) -> list[inventory.Entry]:
     doc = load_json(manifest)
     expected = [
         inventory.Entry(
@@ -500,7 +503,7 @@ def _check_tree(manifest: Path, tree: Path) -> list[inventory.Entry]:
         )
         for e in doc["entries"]
     ]
-    actual = inventory.scan(tree)
+    actual = inventory.scan(tree, top_level=top_level) if top_level else inventory.scan(tree)
     diffs = inventory.compare_trees(expected, actual)
     if diffs:
         raise IntegrityError(f"{tree} differs from {manifest.name}: {diffs[:10]}")
@@ -739,6 +742,10 @@ def sign_stage(ctx: Context) -> dict[str, Any]:
         ctx.runner.run(["/usr/bin/ditto", str(cand), str(signed)])
         if signed.exists():
             build.unseal_tree(signed)  # the candidate is sealed; signing writes signatures
+        if appbundle.enabled(ctx.version):
+            identity = branding.load(ctx.work() / "prepared/sources/skychart")
+            branding.validate_distribution(signed, expected=identity)
+            appbundle.embed(ctx.runner, signed, identity)
         entries = inventory.scan(signed)
         order = sign.sign_tree(ctx.runner, signed, entries, scfg.identity, entitlements)
         checks = sign.verify_tree(ctx.runner, signed, order, scfg.team_id)
@@ -821,7 +828,9 @@ def notarize_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
         dmg = work / names["dmg"]
         dmg_key = st.scratch().get("dmg_sha256")
         if not (dmg.exists() and dmg_key and sha256_file(dmg) == dmg_key):
-            package.create_dmg(ctx.runner, stapled, dmg, ctx.version, ctx.arch, names["source"])
+            package.create_dmg(
+                ctx.runner, stapled, dmg, ctx.version, ctx.arch, names["source"], identity=identity
+            )
             ctx.runner.run(
                 ["/usr/bin/codesign", "--force", "--timestamp", "--sign", scfg.identity, str(dmg)]
             )
@@ -885,11 +894,22 @@ def verify_stage(
         checks.append(boundary.Check("stapler:dmg", "pass", "ticket validates"))
         checks.append(gatekeeper.assess(ctx.runner, dmg, kind="open"))
         stapled_manifest = st.output("notarized", "stapled_manifest")
-        folder = Path(st.data("built")["candidate_dir"]).name
+        candidate_dir = Path(st.data("built")["candidate_dir"])
+        standalone = appbundle.enabled(ctx.version)
         with package.mounted(ctx.runner, dmg) as mnt:
-            _check_tree(stapled_manifest, mnt / folder)
+            if standalone:
+                if identity is None:
+                    raise IntegrityError("standalone image lacks a verified identity")
+                main = identity.applications[0].bundle_name
+                if sorted(app.name for app in mnt.glob("*.app")) != [main]:
+                    raise IntegrityError("standalone image must contain one top-level application")
+                _check_tree(stapled_manifest, mnt, top_level=main)
+                apps = [mnt / main]
+            else:
+                _check_tree(stapled_manifest, mnt / candidate_dir.name)
+                apps = sorted((mnt / candidate_dir.name).glob("*.app"))
             checks.append(boundary.Check("dmg_contents", "pass", "match stapled manifest"))
-            for app in sorted((mnt / folder).glob("*.app")):
+            for app in apps:
                 checks.append(gatekeeper.assess(ctx.runner, app, kind="execute"))
                 checks.append(sign.verify_signature(ctx.runner, app, scfg.team_id, deep=True))
                 notarize.validate_staple(ctx.runner, app)
@@ -940,6 +960,7 @@ def verify_stage(
             created=now(),
             kind="final",
             product_identity=identity,
+            original_distribution=candidate_dir if standalone else None,
         )
         sbom.validate(final_sbom, ctx.repo_root)
         sbom_file = dist / names["sbom"]
