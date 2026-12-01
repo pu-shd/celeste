@@ -1,14 +1,7 @@
 #!/bin/bash
-
-function InstData {
-  pkg=$1.tgz
-  ddir=$2
-  pkgz=../BaseData/$pkg
-  if [ ! -e $pkgz ]; then
-     wget http://sourceforge.net/projects/skychart/files/4-source_data/$pkg -O $pkgz
-  fi
-  tar xvzf $pkgz -C $ddir
-}
+# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-FileCopyrightText: 2008-2022 Patrick Chevalley
+# Modified by catoastro contributors, 2026.
 
 destdir=$1
 
@@ -37,6 +30,4 @@ do
   install -v -m 644  $f $destdir/$f
 done
 
-InstData data_jpleph $destdir
 InstData data_spicesun $destdir
-

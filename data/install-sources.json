@@ -114,16 +114,6 @@
   ],
   "archives": [
     {
-      "source_path": "BaseData/data_jpleph.tgz",
-      "sha256": "29efbc813d41cefaa095763e061edcef4c9d0c638be18f64323b17070d10bd23",
-      "files": [
-        {
-          "member": "data/jpleph/lnxp2000p2050.440",
-          "path": "data/jpleph/lnxp2000p2050.440"
-        }
-      ]
-    },
-    {
       "source_path": "BaseData/data_spicesun.tgz",
       "sha256": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
       "files": [

@@ -1,4 +1,7 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-FileCopyrightText: 2010-2022 Patrick Chevalley
+# Modified by catoastro contributors, 2026.
 
 function InstData {
   pkg=$1.tgz
@@ -37,6 +40,4 @@ do
   install -v -m 644  $f $destdir/share/skychart/$f
 done
 
-InstData data_jpleph $destdir/share/skychart
 InstData data_spicesun $destdir/share/skychart
-
