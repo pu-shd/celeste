@@ -172,6 +172,13 @@ def _required_report(args: argparse.Namespace) -> Path:
     return path
 
 
+def cmd_open_app(args: argparse.Namespace) -> Any:
+    app = nativetest.main_bundle(Path(args.dist).absolute())
+    flags = ["-W"] if args.wait else []
+    SubprocessRunner().run(["/usr/bin/open", *flags, "-n", str(app)])
+    return {"app": str(app)}
+
+
 def cmd_native_report(args: argparse.Namespace) -> Any:
     dist = Path(args.dist)
     subject = sha256_file(Path(args.subject))
@@ -189,7 +196,7 @@ def cmd_native_report(args: argparse.Namespace) -> Any:
             )
         )
         dmg_check = gatekeeper.assess(runner, Path(args.subject), kind="open")
-        app_check = gatekeeper.assess(runner, dist / "skychart.app", kind="execute")
+        app_check = gatekeeper.assess(runner, nativetest.main_bundle(dist), kind="execute")
         pre.append(Check("gatekeeper.assess_dmg", dmg_check.result, dmg_check.detail))
         pre.append(Check("gatekeeper.assess_app", app_check.result, app_check.detail))
     report = nativetest.make_report(args.kind, subject, "arm64", dist, input, pre)
@@ -305,9 +312,14 @@ def parser() -> argparse.ArgumentParser:
     vc.add_argument("--goldens", action="store_true", help="also delete outdated golden images")
     vc.set_defaults(func=cmd_vm, vm_command="vm-clean")
 
+    launch = sub.add_parser("open-app", help="open the candidate's main app on macOS")
+    launch.add_argument("--dist", required=True, help="path to the distribution folder")
+    launch.add_argument("--wait", action="store_true", help="wait for the app to quit")
+    launch.set_defaults(func=cmd_open_app)
+
     nr = sub.add_parser("native-report", help="interactive native test (run.sh)")
     nr.add_argument("--kind", choices=("candidate", "final"), required=True)
-    nr.add_argument("--dist", required=True, help="path to the 'Cartes du Ciel' folder")
+    nr.add_argument("--dist", required=True, help="path to the distribution folder")
     nr.add_argument(
         "--subject", required=True, help="candidate-manifest.json (candidate) or the DMG (final)"
     )

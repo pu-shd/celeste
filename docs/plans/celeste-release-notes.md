@@ -1,9 +1,9 @@
 # Provisional build release notes — owner review draft
 
 This is a private working build for manual testing. The exact version, fork
-commit and automated evidence are recorded in navceleste-handoff-c74.md. Signing,
+commit and automated evidence are recorded in celeste-handoff-c74.md. Signing,
 notarization, final verification and publication have not been performed.
-The future product name is NavCeleste; branding, versioning and repository renames
+The future product name is Celeste; branding, versioning and repository renames
 remain deferred until after this handoff. Existing catoastro identifiers are retained.
 
 ## Changes
@@ -35,7 +35,7 @@ direct native binding compatibility checks do not establish successful script
 execution. Cocoa also retains its existing Header/ItemEnabled handle behavior.
 The default XHIP/Hipparcos catalogue still has unapproved redistribution rights.
 The owner queued a free Gaia default and optional in-app Hipparcos download in
-[Cartes #117](https://github.com/pu-shd/navceleste/issues/117) after this handoff. Existing source/data findings leave T13.4 unresolved and the publish
+[Cartes #117](https://github.com/pu-shd/celeste/issues/117) after this handoff. Existing source/data findings leave T13.4 unresolved and the publish
 gate closed. The handoff identifies the exact candidate and remaining gates;
 this draft is not release approval.
 

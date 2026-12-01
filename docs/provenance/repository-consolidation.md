@@ -1,7 +1,7 @@
 # Repository consolidation and private CI access
 
 On 2026-11-11 the owner authorized consolidating the source and packaging
-histories into private `pu-shd/navceleste`, preserving their separate layouts.
+histories into private `pu-shd/celeste`, preserving their separate layouts.
 Application source stays on `main`; packaging lives on `packaging`. Neither
 repository is made public. Existing Cartes issue, PR and CI URLs remain valid.
 
@@ -42,7 +42,7 @@ a different branch. No release stages run during consolidation.
 ## Cutover order
 
 1. Preserve both histories and validate new code with failing-first tests.
-2. Pass all source and packaging CI gates in NavCeleste, full isolated VM build
+2. Pass all source and packaging CI gates in Celeste, full isolated VM build
    and automated native acceptance; manually dispatch the migrated detector.
 3. Delete the old source deploy key and Cartes Actions secret only after new
    same-repository CI is green. Re-run packaging CI after deletion.

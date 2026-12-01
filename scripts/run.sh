@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Run Cartes du Ciel natively and produce a native test report.
+# Run Celeste natively and produce a native test report.
 #
 # usage:
-#   ./scripts/run.sh launch <path to "Cartes du Ciel" folder>
-#   ./scripts/run.sh report candidate <"Cartes du Ciel" folder> <candidate-manifest.json> <out.json>
-#   ./scripts/run.sh report final <mounted or installed "Cartes du Ciel" folder> <dmg> <out.json>
+#   ./scripts/run.sh launch <path to distribution folder>
+#   ./scripts/run.sh report candidate <distribution folder> <candidate-manifest.json> <out.json>
+#   ./scripts/run.sh report final <mounted or installed distribution folder> <dmg> <out.json>
 #
 # Run reports in a logged-in GUI session of a non-administrator account (candidate) or on a
 # clean Mac without the development toolchain, with the DMG downloaded so quarantine is
@@ -16,13 +16,12 @@ mode="$1"; shift
 case "$mode" in
   launch)
     dist="$1"
-    [ -d "$dist/skychart.app" ] || die "$dist/skychart.app not found"
-    exec /usr/bin/open -W -n "$dist/skychart.app"
+    cartes open-app --dist "$dist" --wait
     ;;
   report)
     [ "$#" -eq 4 ] || die "report needs: <kind> <dist> <subject> <out.json>"
     kind="$1"; dist="$2"; subject="$3"; out="$4"
-    [ -d "$dist/skychart.app" ] || die "$dist/skychart.app not found"
+    [ -d "$dist" ] || die "distribution folder not found: $dist"
     [ -f "$subject" ] || die "subject $subject not found"
     if [ "$kind" = final ]; then
       # Final checks run against bytes as users receive them: quarantine must be present.

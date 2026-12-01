@@ -21,7 +21,7 @@ from cartes.runner import Runner
 
 MANIFEST = "PRODUCT-ICONS.json"
 NOTICE = (
-    "NavCeleste main, VarObs and CatGen application icons\n"
+    "Celeste main, VarObs and CatGen application icons\n"
     "Copyright 2026 NavCeleste contributors\n"
     "SPDX-License-Identifier: GPL-3.0-or-later\n"
     "Original editable SVG preferred sources are beside this notice.\n"

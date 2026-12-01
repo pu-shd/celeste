@@ -1,6 +1,6 @@
 # License review: SkyChart / Cartes du Ciel 4.3-5054 for macOS (arm64)
 
-The [source rights ledger](https://github.com/pu-shd/navceleste/blob/main/docs/provenance/rights-review-ledger.md)
+The [source rights ledger](https://github.com/pu-shd/celeste/blob/main/docs/provenance/rights-review-ledger.md)
 records each grant, substitution and removal for the current distribution. The
 review reconciles all 501 REUSE, 62 ScanCode and 133 installed-data findings
 with zero remaining in each inventory. The current data manifest covers 1,122

@@ -32,7 +32,7 @@ Prerequisites: `toolchain.lock.json` is `verified`; the packaging commit is merg
 for that exact commit. `prepare` enforces all of this and records the commit.
 
 ```zsh
-V=1.0.0-rc.1
+V=1.0.0-rc.8
 ./scripts/release.sh prepare  --version $V
 ./scripts/release.sh build    --version $V
 ./scripts/test.sh --native   --version $V     # VM window; answer the questions (docs/build.md)
@@ -58,7 +58,7 @@ window, and:
 1. copies the DMG to `~/Downloads` in the guest (hash-checked) and gives it the quarantine
    attribute a browser download gets; `quarantine.present` must pass;
 2. requires Gatekeeper to accept the DMG (`gatekeeper.assess_dmg`), mounts it read-only,
-   copies “NavCeleste” to `/Applications` (quarantine kept, as Finder would), and
+   copies “Celeste” to `/Applications` (quarantine kept, as Finder would), and
    requires Gatekeeper to accept the installed app (`gatekeeper.assess_app`);
 3. opens `skychart.app`. On first launch macOS may ask whether to open an app downloaded
    from the internet: click **Open** in the VM window (the launch waits up to 3 minutes);
@@ -74,9 +74,9 @@ clean macOS VM is fine). Transfer the DMG so it receives a quarantine attribute 
 a browser, or AirDrop), then:
 
 ```zsh
-spctl --assess --type open --context context:primary-signature -vv navceleste-$V-macos-arm64.dmg
-open navceleste-$V-macos-arm64.dmg      # drag “NavCeleste” to Applications
-./scripts/run.sh report final "/Applications/NavCeleste" navceleste-$V-macos-arm64.dmg final.json
+spctl --assess --type open --context context:primary-signature -vv celeste-$V-macos-arm64.dmg
+open celeste-$V-macos-arm64.dmg      # drag “Celeste” to Applications
+./scripts/run.sh report final "/Applications/Celeste" celeste-$V-macos-arm64.dmg final.json
 ```
 
 `run.sh` refuses a DMG without quarantine, then records `quarantine.present` and the
@@ -91,7 +91,7 @@ Copy `final.json` back:
 git switch -c release/$V && git add releases/$V && git commit -m "Release evidence $V"
 ```
 
-Publication creates a draft prerelease on `pu-shd/navceleste` targeting the packaging commit,
+Publication creates a draft prerelease on `pu-shd/celeste` targeting the packaging commit,
 uploads the DMG, source archive, license notices and checksums, downloads every asset and
 compares hashes, and only then publishes the release. Existing assets must be
 byte-identical; anything else stops publication. Merge the evidence PR;
@@ -99,11 +99,11 @@ byte-identical; anything else stops publication. Merge the evidence PR;
 
 ## What a release contains
 
-* `navceleste-<v>-macos-arm64.dmg` — signed, notarized, stapled.
-* `navceleste-<v>-source.tar.gz` — upstream snapshots at the pinned commits
+* `celeste-<v>-macos-arm64.dmg` — signed, notarized, stapled.
+* `celeste-<v>-source.tar.gz` — upstream snapshots at the pinned commits
   (SkyChart and Lazarus), the packaging repository at the release commit (scripts,
   patches, locks), and license notices.
-* `navceleste-<v>-LICENSE-NOTICES.txt` and `…-SHA256SUMS.txt`.
+* `celeste-<v>-LICENSE-NOTICES.txt` and `…-SHA256SUMS.txt`.
 * Release notes stating this is an independent macOS build, not endorsed upstream.
 
 Anyone who receives a binary must also receive the corresponding source and license
@@ -115,8 +115,8 @@ distributing beyond the team.
 
 ## Owner review drafts
 
-The [release notes](plans/navceleste-release-notes-draft.md) and
-[DMG README](plans/navceleste-dmg-readme-draft.md) are drafts, rendered from the
+The [release notes](plans/celeste-release-notes-draft.md) and
+[DMG README](plans/celeste-dmg-readme-draft.md) are drafts, rendered from the
 same canonical identity as the candidate. Icon and About review remain separate
 owner items. This run stops before manual acceptance, signing, notarization,
 verification, publication or release creation.
@@ -125,7 +125,7 @@ Product release evidence additionally requires the canonical name/slug, product
 and upstream versions, three bundle IDs and the branding-unit SHA-256. All existing
 CI, native, signing, notarization and distribution evidence requirements remain.
 
-The active packaging branch is `pu-shd/navceleste:packaging`. Set
-`CARTES_GITHUB_REPO=pu-shd/navceleste` in the operator environment; the existing
+The active packaging branch is `pu-shd/celeste:packaging`. Set
+`CARTES_GITHUB_REPO=pu-shd/celeste` in the operator environment; the existing
 private `.env` is not modified by migration. Historical Cartes evidence remains
 at its original URLs. No release is authorized by this repository consolidation.

@@ -15,7 +15,7 @@ def test_source_fetch_passes_only_agent_socket_with_keychain_and_files_disabled(
     runner = FakeRunner().on("ls-remote", out="a" * 40 + "\trefs/heads/main\n")
     assert (
         fetch.resolve_remote_ref(
-            runner, "ssh://git@github.com/pu-shd/navceleste.git", "refs/heads/main"
+            runner, "ssh://git@github.com/pu-shd/celeste.git", "refs/heads/main"
         )
         == "a" * 40
     )
@@ -42,9 +42,7 @@ def test_macos_without_agent_fails_closed_without_host_keychain_or_key_files(
     monkeypatch.delenv("SSH_AUTH_SOCK", raising=False)
     monkeypatch.setattr("cartes.fetch.sys.platform", "darwin")
     runner = FakeRunner().on("ls-remote", out="b" * 40 + "\trefs/heads/main\n")
-    fetch.resolve_remote_ref(
-        runner, "ssh://git@github.com/pu-shd/navceleste.git", "refs/heads/main"
-    )
+    fetch.resolve_remote_ref(runner, "ssh://git@github.com/pu-shd/celeste.git", "refs/heads/main")
     environment = runner.envs[0]
     assert environment is not None and "SSH_AUTH_SOCK" not in environment
     assert "UseKeychain=no" in environment["GIT_SSH_COMMAND"]
@@ -57,7 +55,5 @@ def test_linux_ci_without_agent_keeps_its_configured_read_only_source_key(
     monkeypatch.delenv("SSH_AUTH_SOCK", raising=False)
     monkeypatch.setattr("cartes.fetch.sys.platform", "linux")
     runner = FakeRunner().on("ls-remote", out="c" * 40 + "\trefs/heads/main\n")
-    fetch.resolve_remote_ref(
-        runner, "ssh://git@github.com/pu-shd/navceleste.git", "refs/heads/main"
-    )
+    fetch.resolve_remote_ref(runner, "ssh://git@github.com/pu-shd/celeste.git", "refs/heads/main")
     assert runner.envs[0] == fetch.GIT_ENV

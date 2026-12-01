@@ -16,7 +16,12 @@ from cartes.errors import IntegrityError
 
 MARKER = "<!-- cartes-evidence:v1 -->"
 OLD = "https://github.com/pu-shd/cartes"
-NEW = "https://github.com/pu-shd/navceleste"
+NEW = "https://github.com/pu-shd/celeste"
+PREVIOUS = "https://github.com/pu-shd/navceleste"
+
+
+def canonical_repository_links(text: str) -> str:
+    return re.sub(re.escape(PREVIOUS) + r"(?![\w-])", NEW, text)
 
 
 def normalize_tracking_text(
@@ -26,11 +31,15 @@ def normalize_tracking_text(
     comment_ids: dict[str, str] | None = None,
 ) -> str:
     """Compare original text while allowing only captured GitHub ID rewrites."""
-    result = value or ""
+    result = canonical_repository_links(value or "")
     for old, url in (moved_issues or {}).items():
         number = url.rsplit("/", 1)[-1]
-        result = re.sub(r"pu-shd/navceleste#" + re.escape(number) + r"\b", "#" + old, result)
-        result = re.sub(re.escape(url) + r"(?!\d)", OLD + "/issues/" + old, result)
+        result = re.sub(
+            r"pu-shd/(?:celeste|navceleste)#" + re.escape(number) + r"\b", "#" + old, result
+        )
+        result = re.sub(
+            re.escape(canonical_repository_links(url)) + r"(?!\d)", OLD + "/issues/" + old, result
+        )
     result = re.sub(
         r"issuecomment-(\d+)",
         lambda m: "issuecomment-" + (comment_ids or {}).get(m[1], m[1]),
@@ -67,7 +76,7 @@ def verify_transfer(
     if (
         original["user"]["login"] != current["user"]["login"]
         or content(original.get("body")) != content(current.get("body"))
-        or not current["html_url"].startswith(NEW + "/issues/")
+        or not canonical_repository_links(current["html_url"]).startswith(NEW + "/issues/")
         or len(original_comments) != len(current_comments)
     ):
         raise IntegrityError("native transfer changed issue content or lost comments")
@@ -178,7 +187,7 @@ def rewrite_links(text: str, mapping: dict[str, Any]) -> str:
     return re.sub(
         "(?:" + re.escape(OLD) + "|" + re.escape(NEW) + r")[^\s<>\)\]\"\x27`]*",
         lambda m: replace(m[0].rstrip(".,;!")) + m[0][len(m[0].rstrip(".,;!")) :],
-        text,
+        canonical_repository_links(text),
     )
 
 
@@ -196,7 +205,7 @@ def rewrite_references(text: str, mapping: dict[str, Any], *, legacy_numbers: se
             if (
                 number not in legacy_numbers
                 or re.search(r"\[[^\]]*$", prefix)
-                or re.search(r"(?:source|fork|NavCeleste)\s+PR\s*$", prefix, re.I)
+                or re.search(r"(?:source|fork|(?:Nav)?Celeste)\s+PR\s*$", prefix, re.I)
                 or (
                     number in mapping.get("issues", {})
                     and re.search(r"(?:PR|pull request)\s*$", prefix, re.I)
@@ -246,7 +255,7 @@ def require_complete(report: dict[str, Any], *, expected_source_id: int) -> None
     if (
         report.get("source_id") != expected_source_id
         or report.get("source_repository") != "pu-shd/cartes"
-        or report.get("target_repository") != "pu-shd/navceleste"
+        or report.get("target_repository") not in {"pu-shd/celeste", "pu-shd/navceleste"}
         or report.get("open_source_prs") != 0
     ):
         raise IntegrityError("repository retirement identity or PR precondition failed")
@@ -290,7 +299,7 @@ def main() -> None:
             "api",
             "--paginate",
             "--slurp",
-            f"repos/pu-shd/navceleste/issues/{args.issue}/comments?per_page=100",
+            f"repos/pu-shd/celeste/issues/{args.issue}/comments?per_page=100",
         ]
     )
     comments = [row["body"] for page in json.loads(result.stdout) for row in page]

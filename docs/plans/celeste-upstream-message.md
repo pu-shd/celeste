@@ -5,7 +5,7 @@
 Hello Patrick,
 
 I am preparing a private Apple Silicon build of a fork of SkyChart / Cartes du
-Ciel. The owner cleared the product name NavCeleste. Product identity is centralized
+Ciel. The owner cleared the product name Celeste. Product identity is centralized
 in one branding unit, and product-name translation overlays preserve the
 original translation files. Your history, authorship and original notices are retained.
 
@@ -50,7 +50,7 @@ history.
 
 - W15 upstream tracking is issue-only; see [the merge procedure](../upstream-merge.md).
   Upstream 4.3-5056 is already incorporated, including its Sesame and Celestrak
-  fixes. Do not offer those upstream-authored changes back as NavCeleste work.
+  fixes. Do not offer those upstream-authored changes back as Celeste work.
 - Candidates to offer remain the original BGRABitmap qualification fix
   (`4d606118`) and bundle-relative library loading (`2774e567`). Also assess the
   original explicit-profile-import early-exit diagnostics and native URL test
@@ -60,13 +60,13 @@ history.
   Keep product-specific identity/catalog policy separate from general bug fixes.
 
 - No sending action is authorized by this file.
-- Use the final build/source references in navceleste-handoff.md before sending.
+- Use the final build/source references in celeste-handoff.md before sending.
 - Keep licensing questions specific; do not imply that a project-wide grant
   licenses third-party data or code.
 
-## [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) evidence pass: additional draft candidates
+## [Cartes #49](https://github.com/pu-shd/celeste/issues/109) evidence pass: additional draft candidates
 
-Source [PR59](https://github.com/pu-shd/navceleste/pull/59) records verified
+Source [PR59](https://github.com/pu-shd/celeste/pull/59) records verified
 SPDX sidecars for existing explicit tool grants and component metadata fixes.
 Assess small metadata-only patches against the original grants before offering
 them. The scoped LCL, X.org and WebM evidence is available for provenance

@@ -1,15 +1,15 @@
 # Cartes
 
 
-Active development uses private `pu-shd/navceleste`: application branch `main`,
+Active development uses private `pu-shd/celeste`: application branch `main`,
 packaging branch `packaging`. See [repository consolidation](docs/provenance/repository-consolidation.md).
 
 Packaging, signing, notarization, and release tooling for independent **Apple Silicon**
-macOS builds of NavCeleste, a modified version of [SkyChart / Cartes du Ciel](https://www.ap-i.net/skychart) by Patrick
-Chevalley. Application sources are pinned to the private `pu-shd/navceleste` fork; the upstream
+macOS builds of Celeste, a modified version of [SkyChart / Cartes du Ciel](https://www.ap-i.net/skychart) by Patrick
+Chevalley. Application sources are pinned to the private `pu-shd/celeste` fork; the upstream
 base is recorded in the lock. Changes use reviewed fork PRs.
 
-NavCeleste is independent and is not endorsed by the upstream authors. Product
+Celeste is independent and is not endorsed by the upstream authors. Product
 identity and versions are defined once in the fork’s `skychart/cu_branding.pas`;
 upstream translations are retained with separate product overlays.
 

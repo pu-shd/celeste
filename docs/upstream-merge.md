@@ -1,13 +1,13 @@
 # Following SkyChart upstream
 
-NavCeleste follows whole release tags from `pchev/skychart`. Detection proposes
-human review through issues in `pu-shd/navceleste`; it never creates a PR, merges
+Celeste follows whole release tags from `pchev/skychart`. Detection proposes
+human review through issues in `pu-shd/celeste`; it never creates a PR, merges
 code, changes a lock, or starts a release. The owner sends any upstream messages.
 
 ## Detection and triage
 
 `.github/workflows/upstream-check.yml` runs Mondays at 06:17 UTC and supports
-manual dispatch on the packaging default branch, `navceleste`. It uses only the
+manual dispatch on the packaging default branch, `celeste`. It uses only the
 default `GITHUB_TOKEN`: `contents: read` for checkout and `issues: write` for
 notices. It has no PAT, additional secret, contents write or PR write permission.
 The workflow serializes runs so concurrent detections cannot create duplicates.
@@ -74,7 +74,7 @@ networking to build guests.
    has not moved and that the base still matches the packaging lock. Do not
    merge a new release as part of a detection-only run.
 2. In a clean fork worktree, fetch the exact upstream release tag and mirror it
-   as `upstream/<tag>` in `pu-shd/navceleste`. Verify both peeled commit IDs
+   as `upstream/<tag>` in `pu-shd/celeste`. Verify both peeled commit IDs
    match the notice before pushing that tag. Never retarget an existing mirror.
    Create a topic branch from fork `main`, then merge the complete mirrored
    tag. No cherry-picks. If an upstream change is unwanted, revert it in a
@@ -118,17 +118,17 @@ networking to build guests.
    `scripts/test.sh --container`, `scripts/scan.sh --container` and
    `scripts/compile.sh --container` on the proposed merged tree. Raw reports
    never substitute for these policy-enforced gates.
-5. Open the fork PR into `pu-shd/navceleste:main`. Require all four fork CI jobs:
+5. Open the fork PR into `pu-shd/celeste:main`. Require all four fork CI jobs:
    `compliance` (REUSE, provenance, footprint, tests), `scancode`,
    `dependency-lock`, and `compile-linux`. Require the forbidden-unit link-map
    gate and retain the map evidence; Linux compiles cdc, varobs and catgen.
    Run `./scripts/test.sh --local` before pushing and the container suites in
    CI. Missing, skipped, unparsed or failing results fail closed. Monitor every
    initiated workflow and fix failures. Merge only when all fork gates pass.
-6. Open a packaging pin PR into `pu-shd/navceleste:packaging`. Update the source
+6. Open a packaging pin PR into `pu-shd/celeste:packaging`. Update the source
    commit to the actual fork merge, `upstream_version` and the complete
    `based_on` URL/ref/peeled commit in `upstream.lock.json`. Keep the product
-   version in the T12.7 canonical identity unit; use the current NavCeleste
+   version in the T12.7 canonical identity unit; use the current Celeste
    product-version scheme rather than replacing the fork with an upstream pin.
    If a product-version change is needed, review it in the fork and pin its
    actual accepted commit. Update the deliberate pin/base regression in
@@ -149,7 +149,7 @@ networking to build guests.
 
 ## Clean-room boundary on every merge
 
-Upstream changes to code NavCeleste replaced clean-room are never ported by
+Upstream changes to code Celeste replaced clean-room are never ported by
 reading upstream's code: `mrecsort` → `recordsort`, `enhedits` → `catoedits`,
 and CheckLst / `upsi_checklst`. If a behavior change matters, create a new
 behavioral specification and have it reviewed and implemented in separate
@@ -183,43 +183,43 @@ a remote response. The gate requires the current file to equal the latest
 `after` and runs every existing branding, feature and translation check on the
 pre-merge identity. So a record can't cover a fork edit that wasn't reviewed,
 and upstream's own blob must have changed. The first record is
-[4.3-5065](https://github.com/pu-shd/navceleste/pull/218).
+[4.3-5065](https://github.com/pu-shd/celeste/pull/218).
 
 Some edits outside the delta paths also change for a merge: `.license`
 companions for changed serialized files, the edits-probe UI registry for
 changed forms, and an owner-approved notice-byte pin when frozen license
-evidence gets ordinary code changes ([PR #215](https://github.com/pu-shd/navceleste/pull/215)).
+evidence gets ordinary code changes ([PR #215](https://github.com/pu-shd/celeste/pull/215)).
 Review each one in a reviewed PR. Never rebaseline a frozen baseline or notice
 file instead.
 
-## End-to-end exercise: [Cartes #92](https://github.com/pu-shd/navceleste/issues/113) / upstream 4.3-5056
+## End-to-end exercise: [Cartes #92](https://github.com/pu-shd/celeste/issues/113) / upstream 4.3-5056
 
-[#92](https://github.com/pu-shd/navceleste/issues/113) records the complete exercise
+[#92](https://github.com/pu-shd/celeste/issues/113) records the complete exercise
 before rebranding. The mirrored
-[upstream/4.3-5056](https://github.com/pu-shd/navceleste/tree/upstream/4.3-5056)
+[upstream/4.3-5056](https://github.com/pu-shd/celeste/tree/upstream/4.3-5056)
 peels to `96b9810c6a5058fa32ee307c64f409e59752800c`; the full two-commit delta
 changes only Sesame mirror requests and the Celestrak URL. No new files/data,
 removed-component or clean-room changes needed an exception. Incoming-delta
 review is retained in the fork's
-[merge provenance](https://github.com/pu-shd/navceleste/blob/307eb96dd4224264472e0098bdce9d66f0500dfc/docs/provenance/upstream-4.3-5056.md).
+[merge provenance](https://github.com/pu-shd/celeste/blob/307eb96dd4224264472e0098bdce9d66f0500dfc/docs/provenance/upstream-4.3-5056.md).
 
-[Fork PR #40](https://github.com/pu-shd/navceleste/pull/40) merged the whole tag
+[Fork PR #40](https://github.com/pu-shd/celeste/pull/40) merged the whole tag
 as `307eb96dd4224264472e0098bdce9d66f0500dfc` after
-[all four fork gates](https://github.com/pu-shd/navceleste/actions/runs/42701056962).
+[all four fork gates](https://github.com/pu-shd/celeste/actions/runs/42701056962).
 Native URL vectors recorded 13 baseline failures, then passed all 25 checks.
-[Packaging PR #121](https://github.com/pu-shd/navceleste/issues/183) pinned the actual
+[Packaging PR #121](https://github.com/pu-shd/celeste/issues/183) pinned the actual
 fork merge and updated upstream/based_on after
-[packaging CI](https://github.com/pu-shd/navceleste/blob/packaging/docs/evidence/cartes/runs.md#run-42704790715).
+[packaging CI](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42704790715).
 
 The first normal candidate c1 failed the unchanged HTTPS gate. The accepted
 normal c2 fetch/full VM build/automated-native run used packaging
 `a8e6dbbd2958be5e89616ba390209d604acc042c`. The
-[#92 acceptance comment](https://github.com/pu-shd/navceleste/issues/113#issuecomment-6824178317)
+[#92 acceptance comment](https://github.com/pu-shd/celeste/issues/113#issuecomment-6824178317)
 includes the retained local report paths.
 It records 31 ARM64 maps, all 11 required outputs, no forbidden units/files or
 parse errors, 25 URL checks, 4477 OpenSSL checks, 37 renderer previews and the
 complete data/source/legal inventories. The 186 then-pending data rights were
 not approved. W15 adds the reusable detector, report and procedure around this
 already completed exercise; it does not claim that the later Markdown report
-or weekly deployment existed during [Cartes #92](https://github.com/pu-shd/navceleste/issues/113). No new upstream merge is needed to
+or weekly deployment existed during [Cartes #92](https://github.com/pu-shd/celeste/issues/113). No new upstream merge is needed to
 replay the exercise.

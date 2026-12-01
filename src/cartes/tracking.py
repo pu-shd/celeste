@@ -18,7 +18,7 @@ UPSTREAM = "https://github.com/pchev/skychart.git"
 SHA = re.compile(r"[0-9a-f]{40}")
 CATEGORIES = {"replaced", "data", "security", "rebrand"}
 # Cartes was retired into this repository; notices may only be filed here.
-NOTICE_REPO = "pu-shd/navceleste"
+NOTICE_REPO = "pu-shd/celeste"
 
 
 def load_rules(root: Path) -> dict[str, Any]:
