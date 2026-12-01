@@ -11,8 +11,8 @@ def test_retirement_index_covers_every_original_record(repo_root: Path) -> None:
     assert len(mapping["runs"]) == 245
     assert len(mapping["artifacts"]) == 23
     assert len(mapping["supplements"]) == 2
-    assert all("/pu-shd/navceleste/issues/" in value for value in mapping["issues"].values())
-    assert all("/pu-shd/navceleste/issues/" in value for value in mapping["pulls"].values())
+    assert all("/pu-shd/celeste/issues/" in value for value in mapping["issues"].values())
+    assert all("/pu-shd/celeste/issues/" in value for value in mapping["pulls"].values())
     for key, filename in (("runs", "runs.md"), ("artifacts", "artifacts.md")):
         text = (repo_root / "docs/evidence/cartes" / filename).read_text()
         for number in mapping[key]:

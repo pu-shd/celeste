@@ -2,7 +2,7 @@
 
 W15/#120 makes upstream tracking issue-only and records a repeatable whole-tag
 merge procedure. The implementation is deployed on packaging default branch
-`navceleste`. No newer upstream release was merged during W15.
+`celeste`. No newer upstream release was merged during W15.
 
 ## Detector and evidence
 
@@ -26,15 +26,15 @@ notice. Runs are serialized and issue listing is paginated.
 
 | Evidence | Link / result |
 | --- | --- |
-| Detector, rules and merge docs | [Packaging PR #145](https://github.com/pu-shd/navceleste/issues/206), merged as `c9d3307052845a643c6c07d97635d1aaf642435e` |
-| Successful deployed manual dispatch | [Run 42857174769](https://github.com/pu-shd/navceleste/blob/packaging/docs/evidence/cartes/runs.md#run-42857174769): base 4.3-5056, `update: false`, `notices: []` |
-| Fixture-test CI and verified pin | [Run 42856453605](https://github.com/pu-shd/navceleste/blob/packaging/docs/evidence/cartes/runs.md#run-42856453605): both jobs pass, including all 43 detector vectors |
-| Persisted container evidence | [Run 42872464465](https://github.com/pu-shd/navceleste/blob/packaging/docs/evidence/cartes/runs.md#run-42872464465): downloaded JUnit proves 675 tests, zero failures/errors/skips; both golden files match the reviewed fixture |
-| Evidence export and handoff | [Packaging PR #146](https://github.com/pu-shd/navceleste/issues/207); requires green CI before merge |
-| Packaging post-merge CI | [Run 42857172964](https://github.com/pu-shd/navceleste/blob/packaging/docs/evidence/cartes/runs.md#run-42857172964): both jobs pass on rerun |
-| Footprint report implementation | [Fork PR #53](https://github.com/pu-shd/navceleste/pull/53), merged as `d12ea84855fb50cc1f5f8a1c23c30b0f79a92c75` |
-| Fork PR CI | [Run 42848492760](https://github.com/pu-shd/navceleste/actions/runs/42848492760): all four gates pass |
-| Fork post-merge CI | [Run 42854651720](https://github.com/pu-shd/navceleste/actions/runs/42854651720): all four gates pass |
+| Detector, rules and merge docs | [Packaging PR #145](https://github.com/pu-shd/celeste/issues/206), merged as `c9d3307052845a643c6c07d97635d1aaf642435e` |
+| Successful deployed manual dispatch | [Run 42857174769](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42857174769): base 4.3-5056, `update: false`, `notices: []` |
+| Fixture-test CI and verified pin | [Run 42856453605](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42856453605): both jobs pass, including all 43 detector vectors |
+| Persisted container evidence | [Run 42872464465](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42872464465): downloaded JUnit proves 675 tests, zero failures/errors/skips; both golden files match the reviewed fixture |
+| Evidence export and handoff | [Packaging PR #146](https://github.com/pu-shd/celeste/issues/207); requires green CI before merge |
+| Packaging post-merge CI | [Run 42857172964](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42857172964): both jobs pass on rerun |
+| Footprint report implementation | [Fork PR #53](https://github.com/pu-shd/celeste/pull/53), merged as `d12ea84855fb50cc1f5f8a1c23c30b0f79a92c75` |
+| Fork PR CI | [Run 42848492760](https://github.com/pu-shd/celeste/actions/runs/42848492760): all four gates pass |
+| Fork post-merge CI | [Run 42854651720](https://github.com/pu-shd/celeste/actions/runs/42854651720): all four gates pass |
 
 The recorded 4.3-5054→4.3-5056 fixture contains exactly two commit messages and
 two changed files: `pu_search.pas` (30 additions/14 removals) and `u_constant.pas`
@@ -114,22 +114,22 @@ Both stale de-authorized files were deleted without reading their contents:
 ## Procedure, limits and next owner steps
 
 [docs/upstream-merge.md](../upstream-merge.md) is the operational procedure. The
-[plan](navceleste.md) links it in W15 and records the clean-room operating rule:
+[plan](celeste.md) links it in W15 and records the clean-room operating rule:
 never port changes to recordsort/mrecsort, catoedits/enhedits or CheckLst by
 reading upstream's code. A relevant behavior change requires a new spec and
 separate review/implementation processes, as in T5/T6/T8.4. Incoming-delta
 REUSE/ScanCode scans, SPDX metadata and new-data provenance are required on
 every merge; ambiguous rights go into `license_review`, never an unjustified
-allowlist. The procedure links the accepted [Cartes #92](https://github.com/pu-shd/navceleste/issues/113)/4.3-5056 whole-tag merge, fork
+allowlist. The procedure links the accepted [Cartes #92](https://github.com/pu-shd/celeste/issues/113)/4.3-5056 whole-tag merge, fork
 and packaging gates, failed c1 and successful full c2 VM/native exercise.
 
-[The upstream message](navceleste-upstream-message.md) stays an unsent owner
+[The upstream message](celeste-upstream-message.md) stays an unsent owner
 draft, with original fixes worth offering and an explicit distinction from
 upstream's own 5056 fixes. The owner sends any message.
 
 For the next upstream release:
 
-1. Dispatch `upstream-check.yml` on `pu-shd/cartes:navceleste` with `gh workflow
+1. Dispatch `upstream-check.yml` on `pu-shd/cartes:celeste` with `gh workflow
    run` through `cartes.runner.SubprocessRunner` argv, or read the Monday notice.
 2. Record triage in an issue comment (the detector refreshes the body): promptly review bug/security fixes, assess feature
    relevance, and obtain owner approval for replaced-code or data changes.
@@ -141,7 +141,7 @@ For the next upstream release:
    Resolve new metadata/provenance and rights findings explicitly. Require all
    four fork CI jobs, forbidden-unit maps and Linux compilation; monitor each run.
    Merge the fork-main PR only when gates pass.
-5. Open a packaging pin PR into `navceleste` for the actual fork merge. Update
+5. Open a packaging pin PR into `celeste` for the actual fork merge. Update
    source commit, upstream_version/based_on, and any deliberate product version
    through the canonical identity unit. Update the explicit pin/base regression
    to the reviewed identities. Run local and container CI; merge green.

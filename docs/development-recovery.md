@@ -3,7 +3,7 @@
 The owner intends to discard `work/`, `~/cartes-work/` and `~/cartes-vm/`.
 This guide preserves the development handoff without retaining build products.
 Application source is on `main`; packaging and this guide are on `packaging` in
-private `pu-shd/navceleste`. The old Cartes repository has been deleted.
+private `pu-shd/celeste`. The old Cartes repository has been deleted.
 
 Code development and container checks can resume from GitHub. Recreating the
 complete native test environment also requires an upstream profile baseline:
@@ -49,9 +49,9 @@ Re-establish access to the private repository with your own GitHub authenticatio
 and SSH agent. No source-access deploy key or custom Actions secret is needed.
 
 ```zsh
-git clone --branch packaging git@github.com:pu-shd/navceleste.git navceleste
-cd navceleste
-git worktree add ../navceleste-source main
+git clone --branch packaging git@github.com:pu-shd/celeste.git celeste
+cd celeste
+git worktree add ../celeste-source main
 ./scripts/bootstrap.sh --dev
 ./scripts/test.sh --local
 ./scripts/test.sh                       # ARM64 container checks used by CI
@@ -61,7 +61,7 @@ Keep application PRs targeted at `main` and packaging PRs at `packaging`.
 The new clone's `main` is application source; old local branches with the same
 name in the retired Cartes checkout are not a setup template.
 
-In `../navceleste-source`, the application gates are
+In `../celeste-source`, the application gates are
 `./scripts/test.sh --container`, `./scripts/scan.sh --container` and
 `./scripts/compile.sh --container`, plus the dependency-lock job. They run
 source tests, REUSE/data/footprint checks, ScanCode and Linux ARM64 compilation.
@@ -83,7 +83,7 @@ export CARTES_STATE_ROOT="$HOME/cartes-work/state"
 export CARTES_VM_ROOT="$HOME/cartes-vm"
 export CARTES_VM_CPUS=8
 export CARTES_VM_MEMORY_GB=16
-export CARTES_GITHUB_REPO=pu-shd/navceleste
+export CARTES_GITHUB_REPO=pu-shd/celeste
 ```
 
 `CARTES_SIGN_ROOT` is also the unsigned candidate output root; setting it does
@@ -107,7 +107,7 @@ never committed or shipped as default data.
 versioned source-tree recipes: NAIF DE441 subsets and the fitted ephemeris use
 `data/ephemerides/`; xplanet uses `data/native/xplanet-svn-r224.json`.
 The packaging materializers reconstruct these while verifying their output
-hashes. [The source planfit guide](https://github.com/pu-shd/navceleste/blob/main/tools/data-pipeline/planfit/README.md)
+hashes. [The source planfit guide](https://github.com/pu-shd/celeste/blob/main/tools/data-pipeline/planfit/README.md)
 documents the standalone ARM64 container path. Scratch scripts and cached
 subsets from the old machine are not required by the current recipe.
 
@@ -132,7 +132,7 @@ input to provisioning. Images from a different toolchain are not interchangeable
 
 ## Current work and historical candidates
 
-The latest fully built candidate is **rights49 / 1.0.0-rc.6**:
+The archived rights-review snapshot is **rights49 / 1.0.0-rc.6**:
 
 | Role | Commit |
 | --- | --- |
@@ -161,7 +161,7 @@ history, including the older `catoastro` name where historical tools require it.
 Old locks may name the deleted repository or a moving `main` ref that no longer
 points at the recorded source. Do not pretend a changed ref passed the old
 check. Prepare a reviewed reconstruction branch that uses the preserved
-NavCeleste commit and a stable matching ref, retaining all source hashes and
+Celeste commit and a stable matching ref, retaining all source hashes and
 recording the transport/ref change. New outputs belong to that reconstruction,
 with their own state and hashes. No byte-exact historical binary, source-tar
 container or native screenshot reproduction is promised: timestamps, paths,
@@ -171,10 +171,16 @@ After selecting a snapshot and its canonical product version, the normal
 unsigned build sequence is:
 
 ```zsh
-./scripts/fetch.sh --version 1.0.0-rc.6 --provisional
-./scripts/build.sh --version 1.0.0-rc.6
+./scripts/fetch.sh --version 1.0.0-rc.8 --provisional
+./scripts/build.sh --version 1.0.0-rc.8
 ./scripts/vm.sh provision --clean
-./scripts/test.sh --native --version 1.0.0-rc.6 --automated-only
+./scripts/test.sh --native --version 1.0.0-rc.8 --automated-only
+```
+
+To open the built candidate directly on this Mac, run:
+
+```zsh
+./scripts/run.sh launch "$CARTES_SIGN_ROOT/1.0.0-rc.8/arm64/candidate/Celeste"
 ```
 
 The native command requires the baseline below. It records automated results
@@ -265,11 +271,11 @@ references.
 
 ## Remaining project decisions
 
-The [license review](https://github.com/pu-shd/navceleste/issues/109) records
+The [license review](https://github.com/pu-shd/celeste/issues/109) records
 source and data clearance and the candidate evidence for the packaging lock.
-[#107](https://github.com/pu-shd/navceleste/issues/107) requires the SBOM
-on an authorized release; [#110](https://github.com/pu-shd/navceleste/issues/110)
-and [#111](https://github.com/pu-shd/navceleste/issues/111) track owner release
+[#107](https://github.com/pu-shd/celeste/issues/107) requires the SBOM
+on an authorized release; [#110](https://github.com/pu-shd/celeste/issues/110)
+and [#111](https://github.com/pu-shd/celeste/issues/111) track owner release
 steps and acceptance. These decisions survive the reset in GitHub and are not
 changed by passing a technical build. Follow the versioned clean-room operating
 rules for any replaced code; local research downloads do not authorize a port.

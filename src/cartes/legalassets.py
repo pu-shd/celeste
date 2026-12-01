@@ -149,7 +149,7 @@ def collect(sources: Path) -> dict[str, bytes]:
     except (KeyError, TypeError, ValueError) as error:
         raise IntegrityError("invalid texture credits") from error
     notice = (
-        "NavCeleste distribution\n"
+        "Celeste distribution\n"
         "Combined application: GPL-3.0-or-later. Original component terms remain in LICENSES/.\n"
         "Corresponding source accompanies this candidate; no publication is implied.\n"
         "Dataset sources and terms are recorded in LICENSES/skychart/data/PROVENANCE.json.\n\n"

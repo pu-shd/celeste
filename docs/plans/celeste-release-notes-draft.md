@@ -1,15 +1,15 @@
-# NavCeleste 1.0.0-rc.5 — draft for owner review
+# Celeste 1.0.0-rc.5 — draft for owner review
 
-NavCeleste is a modified version of SkyChart; not endorsed by its authors.
+Celeste is a modified version of SkyChart; not endorsed by its authors.
 Based on SkyChart / Cartes du Ciel, copyright Patrick Chevalley and contributors.
 The combined application is GPL-3.0-or-later; individual component and data
 licenses and credits remain separate. Upstream source version: 4.3-5056.
 Support and source requests:
-https://github.com/pu-shd/navceleste/issues
+https://github.com/pu-shd/celeste/issues
 
 The provisional build uses fork main 2f7d16f217d653b24bca39c63bf5a2dac0e1a94b
 and packaging snapshot dd1a02d6a816b937a5d075d84d2eeb3408fa3d53.
-The complete VM build, all seven automated native checks and independent artifact/source proof pass. Exact evidence is in navceleste-handoff.md.
+The complete VM build, all seven automated native checks and independent artifact/source proof pass. Exact evidence is in celeste-handoff.md.
 The owner has not approved manual tests, icon drafts, About text, release notes
 or the DMG README. Signing/notarization/verification/publishing have not run.
 
@@ -17,7 +17,7 @@ or the DMG README. Signing/notarization/verification/publishing have not run.
   and versioning; 43 separate product-name translation overlays preserve upstream
   PO files and authorship. Upstream 4.3-5056 merged and passed a full VM/native
   build before rebranding. The reviewed rebrand footprint remains 17 upstream files.
-- Private NavCeleste data directory with explicit accept/decline import of an
+- Private Celeste data directory with explicit accept/decline import of an
   existing SkyChart profile. Original upstream files remain unchanged. Required
   clean-VM checks exercise a real upstream-created database without an INI.
 - Regenerated Gaia DR3 default through G8 (62723 stars) plus exactly 70 selected

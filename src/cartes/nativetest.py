@@ -261,6 +261,19 @@ def launch_check(executable: Path, seconds: float = 20.0) -> Check:
     return Check(name, "pass", f"running after {seconds:.0f}s")
 
 
+def main_bundle(dist: Path) -> Path:
+    metadata = dist / branding.IDENTITY_FILENAME
+    name = (
+        branding.read_distribution_identity(dist).applications[0].bundle_name
+        if metadata.exists() or metadata.is_symlink()
+        else "skychart.app"
+    )
+    app = dist / name
+    if app.is_symlink() or not app.is_dir():
+        raise IntegrityError(f"missing or unsafe application bundle: {app}")
+    return app
+
+
 def make_report(
     kind: str,
     subject_sha256: str,

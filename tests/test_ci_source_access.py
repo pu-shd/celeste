@@ -6,9 +6,9 @@ from cartes import locks
 def test_ci_cannot_reinstall_the_retired_source_deploy_key(repo_root: Path) -> None:
     workflow = (repo_root / ".github/workflows/checks.yml").read_text()
     for retired in (
-        "NAVCELESTE_SOURCE_SSH_KEY",
+        "CELESTE_SOURCE_SSH_KEY",
         "CATOASTRO_SOURCE_SSH_KEY",
-        "IdentityFile ~/.ssh/navceleste-source",
+        "IdentityFile ~/.ssh/celeste-source",
     ):
         assert retired not in workflow, "CI must not require the retired deploy key"
     assert "python -m cartes verify-inputs" in workflow
@@ -19,7 +19,7 @@ def test_source_transport_supports_https_access_without_the_retired_ssh_key(
 ) -> None:
     upstream = locks.load_upstream(repo_root)
     source = upstream.source("skychart")
-    assert source.url == "https://github.com/pu-shd/navceleste.git"
+    assert source.url == "https://github.com/pu-shd/celeste.git"
     assert source.ref == "refs/heads/main"
-    assert source.commit == "52b2b295386410a447c0d4f11a85eb8a42d55d04"
+    assert source.commit == "d456a26c58a013c3500120d47598ffe572783f72"
     assert upstream.upstream_version == "4.3-5065"

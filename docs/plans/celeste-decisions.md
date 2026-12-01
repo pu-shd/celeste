@@ -1,21 +1,21 @@
-# NavCeleste owner decisions
+# Celeste owner decisions
 
 ## Current authorization (2026-11-09, supersedes kickoff decisions below)
 
-- Product NavCeleste; O2 clearance **cleared**; W12 deferral lifted.
-- O9: rename only the fork to pu-shd/navceleste; pu-shd/cartes keeps its name.
+- Product Celeste; O2 clearance **cleared**; W12 deferral lifted.
+- O9: rename only the fork to pu-shd/celeste; pu-shd/cartes keeps its name.
   Packaging branch/milestone rename last in T12.8. The old fork name must never be reused.
-- Bundle IDs: io.github.pu-shd.navceleste, .varobs and .catgen. Support/source
-  requests: https://github.com/pu-shd/navceleste/issues.
-- [Cartes #92](https://github.com/pu-shd/navceleste/issues/113) fully passed before rebranding as4.3-5056-c2. Use4.3-5056-cN provisional
+- Bundle IDs: io.github.pu-shd.celeste, .varobs and .catgen. Support/source
+  requests: https://github.com/pu-shd/celeste/issues.
+- [Cartes #92](https://github.com/pu-shd/celeste/issues/113) fully passed before rebranding as4.3-5056-c2. Use4.3-5056-cN provisional
   versions until T12.7 establishes product versioning.
 - Central branding unit, translation overlays and a checked upstream-file
   footprint. Preserve T12.6 notices and CHANGES.md unchanged during rebranding.
-- [Cartes #117](https://github.com/pu-shd/navceleste/issues/117) option1: measure Gaia gaps; only missing-star factual supplements, prefer
+- [Cartes #117](https://github.com/pu-shd/celeste/issues/117) option1: measure Gaia gaps; only missing-star factual supplements, prefer
   documented US-government public domain, otherwise attributed BSC5 rows. No
   Hipparcos/Tycho-derived data in any shipped default or release/source asset.
 - Icon, release-note and DMG README drafts await owner review. Upstream message
-  remains unsent. W15/#120 is queued after this run; [Cartes #122](https://github.com/pu-shd/navceleste/issues/119) is due before handoff.
+  remains unsent. W15/#120 is queued after this run; [Cartes #122](https://github.com/pu-shd/celeste/issues/119) is due before handoff.
 - Manual tests, signing, notarization, final verification, publishing and releases
   remain excluded. No third-party contact, host Keychain or signing/notary values.
 
@@ -31,7 +31,7 @@ unresolved OWNER markers in the original plan and kickoff brief.
 | O3 | Replace IPro (T1.2); do not rely on MPL-2.0. Still write the T1.1 research memo. |
 | O4 | Proceed with the plan's or-later interpretation (T8.1); skip T8.2. |
 | O5 | Keep Pascal Script and add the required credit (T9.1). Skip T3.2 and T7.2. |
-| O6 | Draft `docs/plans/navceleste-upstream-message.md` for Patrick Chevalley. Send nothing. |
+| O6 | Draft `docs/plans/celeste-upstream-message.md` for Patrick Chevalley. Send nothing. |
 | O7 | No legal review now. |
 | O8 | Produce draft icons filling the macOS 26+ squircle, About box and release notes. Owner review remains pending. |
 | T10.4 | Regenerate the Milky Way from Gaia DR3; do not seek permission for existing imagery. |
@@ -68,6 +68,6 @@ no refs. Acceptance criteria for all 50 milestone issues were read and recorded
 locally before changes. The baseline local suite passed 201 tests with no skips,
 plus shellcheck, ruff, format, mypy, schema and lock validation.
 
-See [navceleste-progress.md](navceleste-progress.md) for execution status. Name
+See [celeste-progress.md](celeste-progress.md) for execution status. Name
 clearance and final visual approval are still owner items; neither blocks the
 authorized provisional work.

@@ -1,8 +1,8 @@
-# NavCeleste execution brief
+# Celeste execution brief
 
-Current run: resume from navceleste-progress.md and navceleste.md. [Cartes #92](https://github.com/pu-shd/navceleste/issues/113) is accepted
+Current run: resume from celeste-progress.md and celeste.md. [Cartes #92](https://github.com/pu-shd/celeste/issues/113) is accepted
 on4.3-5056-c2; W12 and T10.8 are authorized. O2 is cleared; rename only the fork.
-Follow navceleste-decisions.md and the central branding/overlay/footprint rules.
+Follow celeste-decisions.md and the central branding/overlay/footprint rules.
 The following original kickoff instructions are historical; do not restart
 completed tasks or treat the superseded O1/O2/W12 stops as current blockers.
 
@@ -12,7 +12,7 @@ Paste this into a long-running agent or the orchestrator of an agent pool.
 
 ---
 
-You are executing `docs/plans/navceleste.md` on branch `plan/catoastro` of `pu-shd/cartes`.
+You are executing `docs/plans/celeste.md` on branch `plan/catoastro` of `pu-shd/cartes`.
 Read it fully before acting, then read `docs/licenses.md`, `AGENTS.md`, `README.md`,
 `docs/build.md` and `docs/release.md`.
 

@@ -59,7 +59,7 @@ def test_reconstructed_baseline_replaces_the_pin_only_from_identical_inputs(
     assert live_pin["version"] == "4.3-5054-c2"
     assert replacement["entries_sha256"] == live_pin["entries_sha256"]
     assert replacement["exact_rebuild_verified"] is False
-    assert replacement["reviewed_in"].startswith("https://github.com/pu-shd/navceleste/pull/")
+    assert replacement["reviewed_in"] == "https://github.com/pu-shd/navceleste/pull/221"
     original = next(r for r in catalog["candidates"] if r["id"] == "legacy/4.3-5054-c2")
     assert replacement["packaging_commit"] == original["packaging_commit"]
     for key in ("build_input", "packaging_snapshot", "snapshot:lazarus", "snapshot:skychart"):

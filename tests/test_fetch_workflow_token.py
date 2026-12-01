@@ -11,16 +11,16 @@ def test_workflow_token_is_scoped_to_its_own_repository_and_never_in_argv(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
-    monkeypatch.setenv("GITHUB_REPOSITORY", "pu-shd/navceleste")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "pu-shd/celeste")
     monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
     monkeypatch.setenv("GITHUB_TOKEN", "test-workflow-token")
     monkeypatch.setenv("UNRELATED_SECRET", "must-not-forward")
     runner = FakeRunner().on("ls-remote", out="a" * 40 + "\trefs/heads/main\n")
-    fetch.resolve_remote_ref(runner, "https://github.com/pu-shd/navceleste.git", "refs/heads/main")
+    fetch.resolve_remote_ref(runner, "https://github.com/pu-shd/celeste.git", "refs/heads/main")
     env = runner.envs[0]
     assert env is not None
     assert env["GIT_CONFIG_COUNT"] == "1"
-    assert env["GIT_CONFIG_KEY_0"] == "http.https://github.com/pu-shd/navceleste.git.extraheader"
+    assert env["GIT_CONFIG_KEY_0"] == "http.https://github.com/pu-shd/celeste.git.extraheader"
     assert (
         env["GIT_CONFIG_VALUE_0"]
         == "AUTHORIZATION: basic "
@@ -50,9 +50,7 @@ def test_invalid_workflow_token_context_fails_before_git(
     monkeypatch.setenv("GITHUB_TOKEN", token)
     runner = FakeRunner().on("ls-remote", out="a" * 40 + "\trefs/heads/main\n")
     with pytest.raises(IntegrityError, match="workflow authentication"):
-        fetch.resolve_remote_ref(
-            runner, "https://github.com/pu-shd/navceleste.git", "refs/heads/main"
-        )
+        fetch.resolve_remote_ref(runner, "https://github.com/pu-shd/celeste.git", "refs/heads/main")
     assert not runner.calls
 
 
@@ -63,7 +61,7 @@ def test_https_operator_fetch_keeps_existing_agent_only_authentication(
     monkeypatch.setenv("GITHUB_TOKEN", "must-not-use-operator-token")
     monkeypatch.setenv("SSH_AUTH_SOCK", "/tmp/existing-agent.sock")
     runner = FakeRunner().on("ls-remote", out="a" * 40 + "\trefs/heads/main\n")
-    fetch.resolve_remote_ref(runner, "https://github.com/pu-shd/navceleste.git", "refs/heads/main")
+    fetch.resolve_remote_ref(runner, "https://github.com/pu-shd/celeste.git", "refs/heads/main")
     env = runner.envs[0]
     assert env is not None
     assert env["GIT_CONFIG_KEY_0"] == "url.ssh://git@github.com/.insteadOf"

@@ -1,7 +1,7 @@
-# [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) rights review evidence pass — 2026-11-11
+# [Cartes #49](https://github.com/pu-shd/celeste/issues/109) rights review evidence pass — 2026-11-11
 
 This pass establishes existing grants and reviews the installed-data inventory.
-It reduces the unresolved findings but does not complete [Cartes #49](https://github.com/pu-shd/navceleste/issues/109). Both application
+It reduces the unresolved findings but does not complete [Cartes #49](https://github.com/pu-shd/celeste/issues/109). Both application
 and base-data `license_review` entries remain open. Release clearance still
 fails. No signing, notarization, verification, publication or release ran.
 
@@ -15,7 +15,7 @@ These counts overlap. All 1181 installed data identities, including their
 paths, hashes and sizes, are unchanged. Application implementation and the
 approved artwork are unchanged.
 
-The source [review ledger](https://github.com/pu-shd/navceleste/blob/main/docs/provenance/rights-review-ledger.md)
+The source [review ledger](https://github.com/pu-shd/celeste/blob/main/docs/provenance/rights-review-ledger.md)
 explains the decisions. Its adjacent JSON lists every resolved and pending
 path, original hash, group and next action. Tests require complete agreement
 with the live REUSE, ScanCode and data inventories.
@@ -36,22 +36,22 @@ Unmatched translations and adjacent unlicensed data receive no inferred grant.
 
 ## Accepted code and validation
 
-- Source PR [59](https://github.com/pu-shd/navceleste/pull/59), merged as
+- Source PR [59](https://github.com/pu-shd/celeste/pull/59), merged as
   `f7f41543fa96ce95d0ac373141f5afc4d804072a`.
 - All four source jobs passed on the
-  [reviewed head](https://github.com/pu-shd/navceleste/actions/runs/43124387475)
-  and [merged main](https://github.com/pu-shd/navceleste/actions/runs/43125938470).
+  [reviewed head](https://github.com/pu-shd/celeste/actions/runs/43124387475)
+  and [merged main](https://github.com/pu-shd/celeste/actions/runs/43125938470).
   Source suite: 495 tests, zero skipped. REUSE: 3685 files, 469 exceptions,
   zero errors. Fresh ScanCode: 1071 files, 315 raw findings, 295 documented
   interpretations, 20 exceptions, zero errors. Neither scan approves release.
-- Packaging PR [60](https://github.com/pu-shd/navceleste/pull/60) pins that
+- Packaging PR [60](https://github.com/pu-shd/celeste/pull/60) pins that
   source while retaining both open reviews. Packaging suite: 718 tests,
   zero skipped; lint, types and schema checks pass. Final review and integration
-  receipts are linked in [PR60 checks](https://github.com/pu-shd/navceleste/pull/60/checks)
-  and the [#49 evidence update](https://github.com/pu-shd/navceleste/issues/109).
+  receipts are linked in [PR60 checks](https://github.com/pu-shd/celeste/pull/60/checks)
+  and the [#49 evidence update](https://github.com/pu-shd/celeste/issues/109).
   Earlier reviewed heads passed both jobs in
-  [43130795589](https://github.com/pu-shd/navceleste/actions/runs/43130795589) and
-  [43131906711](https://github.com/pu-shd/navceleste/actions/runs/43131906711).
+  [43130795589](https://github.com/pu-shd/celeste/actions/runs/43130795589) and
+  [43131906711](https://github.com/pu-shd/celeste/actions/runs/43131906711).
 - The normal full macOS ARM64 VM build uses packaging snapshot
   `f17d7868bbff175dff56cfad9f1647fb5eacfb8f`. The later native harness
   fix at `b96fea0ac2baf0da9a5912aec163f2ffbd42e264` rotates prior driver output
@@ -71,7 +71,7 @@ Evidence root: `work/catoastro-execution/rights49/` in the packaging checkout.
 
 | Evidence | Relative path under the evidence root |
 | --- | --- |
-| Candidate | `sign/1.0.0-rc.6/arm64/candidate/NavCeleste` |
+| Candidate | `sign/1.0.0-rc.6/arm64/candidate/Celeste` |
 | VM build log | `sign/1.0.0-rc.6/arm64/logs/build.log` |
 | Native report | `sign/1.0.0-rc.6/arm64/reports/native-candidate.json` |
 | State | `state/1.0.0-rc.6/arm64/state.json` |
@@ -131,9 +131,9 @@ Replacement or removal needs explicit language, visual, functional or
 scientific decisions; none was silently performed. Approve each future record
 only with its original grant or reviewed replacement provenance, then rerun
 source gates, pin the reviewed source and repeat VM/native acceptance. Close
-[Cartes #49](https://github.com/pu-shd/navceleste/issues/109) only when both actual clearance reviews can be approved with evidence.
+[Cartes #49](https://github.com/pu-shd/celeste/issues/109) only when both actual clearance reviews can be approved with evidence.
 
-[Cartes #47](https://github.com/pu-shd/navceleste/issues/107) still requires attaching the validated SBOM to a release. No release
-exists, and creating one was not authorized. [Cartes #50](https://github.com/pu-shd/navceleste/issues/110) remains the owner's release
+[Cartes #47](https://github.com/pu-shd/celeste/issues/107) still requires attaching the validated SBOM to a release. No release
+exists, and creating one was not authorized. [Cartes #50](https://github.com/pu-shd/celeste/issues/110) remains the owner's release
 stages. The earlier deploy-key retirement and private repository consolidation
 remain complete; they do not grant redistribution rights.

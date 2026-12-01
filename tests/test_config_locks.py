@@ -14,7 +14,7 @@ from cartes.schemas import validate
 def test_real_locks_are_valid(repo_root: Path) -> None:
     up = locks.load_upstream(repo_root)
     tc = locks.load_toolchain(repo_root)
-    assert up.source("skychart").url == "https://github.com/pu-shd/navceleste.git"
+    assert up.source("skychart").url == "https://github.com/pu-shd/celeste.git"
     assert up.raw["based_on"]["commit"] == "9679815d1063e55902353d682d431e5cdd36376c"
     assert up.raw["based_on"]["ref"] == "refs/tags/4.3-5065"
     assert up.upstream_version == "4.3-5065"
@@ -150,7 +150,7 @@ def test_release_record_rejects_unproven_release(repo_root: Path, mutate: Any) -
 
 def test_private_fork_url_and_origin_are_validated(repo_copy: Path) -> None:
     def update(doc: dict[str, Any]) -> None:
-        doc["sources"][0]["url"] = "https://github.com/pu-shd/navceleste.git"
+        doc["sources"][0]["url"] = "https://github.com/pu-shd/celeste.git"
         doc["based_on"] = {
             "url": "https://github.com/pchev/skychart.git",
             "ref": "refs/tags/4.3-5054",
@@ -159,16 +159,16 @@ def test_private_fork_url_and_origin_are_validated(repo_copy: Path) -> None:
 
     _edit(repo_copy, "upstream.lock.json", update)
     lock = locks.load_upstream(repo_copy)
-    assert lock.source("skychart").url == "https://github.com/pu-shd/navceleste.git"
+    assert lock.source("skychart").url == "https://github.com/pu-shd/celeste.git"
 
 
 @pytest.mark.parametrize(
     "url",
     [
-        "ssh://git@evil.example/pu-shd/navceleste.git",
-        "ssh://root@github.com/pu-shd/navceleste.git",
-        "ssh://git@github.com/other/navceleste.git",
-        "https://github.com/pu-shd/navceleste.git;id",
+        "ssh://git@evil.example/pu-shd/celeste.git",
+        "ssh://root@github.com/pu-shd/celeste.git",
+        "ssh://git@github.com/other/celeste.git",
+        "https://github.com/pu-shd/celeste.git;id",
     ],
 )
 def test_private_fork_transport_rejects_untrusted_urls(repo_copy: Path, url: str) -> None:

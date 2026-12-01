@@ -201,7 +201,7 @@ def test_application_build_receives_the_source_built_library_directory(
     assert called and called[0].name == "openssl-3.5.9"
     commands = [" ".join(call) for call in runner.calls if "/usr/bin/make" in call]
     assert commands and all(
-        "NAVCELESTE_OPENSSL_LIBDIR=/source-built/lib" in command for command in commands
+        "CELESTE_OPENSSL_LIBDIR=/source-built/lib" in command for command in commands
     )
 
 

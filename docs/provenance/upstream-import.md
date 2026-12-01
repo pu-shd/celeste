@@ -81,7 +81,7 @@ The automated test exited 0; launch and no-crash checks both passed. Manual
 checks remain out of scope and the tested stage remains incomplete.
 
 Packaging CI on the fork-main pin passed:
-https://github.com/pu-shd/navceleste/blob/packaging/docs/evidence/cartes/runs.md#run-42495921655.
+https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/runs.md#run-42495921655.
 The private source verification uses a repository-scoped, read-only deploy key;
 its private value is stored in CI secrets and never enters a build VM.
 
