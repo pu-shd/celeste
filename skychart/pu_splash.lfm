@@ -21,6 +21,7 @@ object f_splash: Tf_splash
     BevelOuter = bvNone
     Caption = ''
     Color = $001E1006
+    ParentBackground = False
     ParentColor = False
     OnDblClick = logoDblClick
     TabOrder = 0

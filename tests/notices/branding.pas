@@ -49,6 +49,7 @@ begin
       (f_splash.Label4.Top + f_splash.Label4.Height <= f_splash.Label3.Top),
       'splash attribution and copyright have room');
     Require(f_splash.Panel1.Caption = '', 'splash has no embedded upstream title');
+    Require(not f_splash.Panel1.ParentBackground, 'splash uses the Celeste background');
     Application.ProcessMessages;
     f_splash.Free;
     Application.ProcessMessages;
