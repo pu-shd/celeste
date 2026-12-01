@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 152,
+    "reuse": 146,
     "scancode": 0,
-    "installed_data": 25
+    "installed_data": 19
   },
   "original_counts": {
     "reuse": 501,
@@ -327,6 +327,12 @@
       "tools/data/sample/historical_comet.txt",
       "tools/data/sample/us.dat",
       "tools/data/sample/world.dat",
+      "tools/data/script/LocationTime.cdcps",
+      "tools/data/script/Make_Horizon_Profile.cdcps",
+      "tools/data/script/ObserverTool.cdcps",
+      "tools/data/script/PHDguiding.cdcps",
+      "tools/data/script/Planisphere.cdcps",
+      "tools/data/script/SolarSystem.cdcps",
       "tools/data/stars/PhotoBW.bmp",
       "tools/data/stars/PhotoColor.bmp",
       "tools/data/stars/PhotoHighColor.bmp",
@@ -504,6 +510,12 @@
       "data/sample/historical_comet.txt",
       "data/sample/us.dat",
       "data/sample/world.dat",
+      "data/script/LocationTime.cdcps",
+      "data/script/Make_Horizon_Profile.cdcps",
+      "data/script/ObserverTool.cdcps",
+      "data/script/PHDguiding.cdcps",
+      "data/script/Planisphere.cdcps",
+      "data/script/SolarSystem.cdcps",
       "data/stars/PhotoBW.bmp",
       "data/stars/PhotoColor.bmp",
       "data/stars/PhotoHighColor.bmp",
@@ -523,7 +535,6 @@
     "data/deltat": 2,
     "data/jpleph": 1,
     "data/sample": 4,
-    "data/script": 6,
     "data/spice_eph": 1
   },
   "pending": {
@@ -1313,54 +1324,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/script/LocationTime.cdcps",
-        "sha256": "04841879b78ba15a3420d04093108934ff7785481b9a2bf796cc5c6c6a1dcb93",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/script/Make_Horizon_Profile.cdcps",
-        "sha256": "276fd8c8452cbf2f9841956a00c29199912e38e599c601d42e627153739345ea",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/script/ObserverTool.cdcps",
-        "sha256": "58a7a8bd993e27c4ba66f8013198d6b3b4331eeb610137842fba6408352f752a",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/script/PHDguiding.cdcps",
-        "sha256": "3ab0ca53975bb9a4484a20d25eeb03074c41e4a83b05dad7f6c98992ad36dd62",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/script/Planisphere.cdcps",
-        "sha256": "d42aadeafd1eb80b1feafba058a5addd532ca09e17273ec30b3e6107ca795c43",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/script/SolarSystem.cdcps",
-        "sha256": "bbb737fb5dc450031c98155f153c4473807ac82fe5c7b88c8c2c0889dc8b9752",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/spice_eph/cdc_merge.txt",
         "sha256": "b9912e6d85be61f85e18a193e10fb648e743d2695d4b54df03be3c2e4c57aad1",
         "status": "pending",
@@ -1872,48 +1835,6 @@
         "status": "pending",
         "group": "samples and name tables",
         "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/script/LocationTime.cdcps",
-        "sha256": "04841879b78ba15a3420d04093108934ff7785481b9a2bf796cc5c6c6a1dcb93",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement."
-      },
-      {
-        "path": "data/script/Make_Horizon_Profile.cdcps",
-        "sha256": "276fd8c8452cbf2f9841956a00c29199912e38e599c601d42e627153739345ea",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement."
-      },
-      {
-        "path": "data/script/ObserverTool.cdcps",
-        "sha256": "58a7a8bd993e27c4ba66f8013198d6b3b4331eeb610137842fba6408352f752a",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement."
-      },
-      {
-        "path": "data/script/PHDguiding.cdcps",
-        "sha256": "3ab0ca53975bb9a4484a20d25eeb03074c41e4a83b05dad7f6c98992ad36dd62",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement."
-      },
-      {
-        "path": "data/script/Planisphere.cdcps",
-        "sha256": "d42aadeafd1eb80b1feafba058a5addd532ca09e17273ec30b3e6107ca795c43",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement."
-      },
-      {
-        "path": "data/script/SolarSystem.cdcps",
-        "sha256": "bbb737fb5dc450031c98155f153c4473807ac82fe5c7b88c8c2c0889dc8b9752",
-        "status": "pending",
-        "group": "scripts and configuration data",
-        "next_action": "Establish the original author/package grant on this exact asset, or prepare a compatible independently authored replacement."
       },
       {
         "path": "data/spice_eph/cdcsun.bsp",

@@ -19,7 +19,7 @@ def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> 
         ],
         "installed_data": json.loads((ROOT / "data/known-pending.json").read_text()),
     }
-    assert ledger["counts"] == {"reuse": 152, "scancode": 0, "installed_data": 25}
+    assert ledger["counts"] == {"reuse": 146, "scancode": 0, "installed_data": 19}
     for category, actual in sources.items():
         rows = ledger["pending"][category]
         assert len(rows) == len(actual)
@@ -28,7 +28,7 @@ def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> 
             expected = actual[row["path"]]
             assert row["sha256"] == (expected if isinstance(expected, str) else expected["sha256"])
             assert row["status"] == "pending" and row["next_action"] and row["group"]
-    assert sum(ledger["installed_data_groups"].values()) == 25
+    assert sum(ledger["installed_data_groups"].values()) == 19
     assert not (
         set(ledger["retired_source"]) & (sources["reuse"].keys() | sources["scancode"].keys())
     )

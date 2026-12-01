@@ -13673,60 +13673,72 @@
       "source_path": "tools/data/script/LocationTime.cdcps",
       "sha256": "04841879b78ba15a3420d04093108934ff7785481b9a2bf796cc5c6c6a1dcb93",
       "size": 7317,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/LocationTime.cdcps",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-toolbox-grants.md",
+      "evidence_sha256": "6493c8e6bed6feffb28c26f1161a79ca84fbd13dfe4a249e6f7fe6f1b4a66a8c"
     },
     {
       "path": "data/script/Make_Horizon_Profile.cdcps",
       "source_path": "tools/data/script/Make_Horizon_Profile.cdcps",
       "sha256": "276fd8c8452cbf2f9841956a00c29199912e38e599c601d42e627153739345ea",
       "size": 1646,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/Make_Horizon_Profile.cdcps",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-toolbox-grants.md",
+      "evidence_sha256": "6493c8e6bed6feffb28c26f1161a79ca84fbd13dfe4a249e6f7fe6f1b4a66a8c"
     },
     {
       "path": "data/script/ObserverTool.cdcps",
       "source_path": "tools/data/script/ObserverTool.cdcps",
       "sha256": "58a7a8bd993e27c4ba66f8013198d6b3b4331eeb610137842fba6408352f752a",
       "size": 14334,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/ObserverTool.cdcps",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-toolbox-grants.md",
+      "evidence_sha256": "6493c8e6bed6feffb28c26f1161a79ca84fbd13dfe4a249e6f7fe6f1b4a66a8c"
     },
     {
       "path": "data/script/PHDguiding.cdcps",
       "source_path": "tools/data/script/PHDguiding.cdcps",
       "sha256": "3ab0ca53975bb9a4484a20d25eeb03074c41e4a83b05dad7f6c98992ad36dd62",
       "size": 13602,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/PHDguiding.cdcps",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-toolbox-grants.md",
+      "evidence_sha256": "6493c8e6bed6feffb28c26f1161a79ca84fbd13dfe4a249e6f7fe6f1b4a66a8c"
     },
     {
       "path": "data/script/Planisphere.cdcps",
       "source_path": "tools/data/script/Planisphere.cdcps",
       "sha256": "d42aadeafd1eb80b1feafba058a5addd532ca09e17273ec30b3e6107ca795c43",
       "size": 9985,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/Planisphere.cdcps",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-toolbox-grants.md",
+      "evidence_sha256": "6493c8e6bed6feffb28c26f1161a79ca84fbd13dfe4a249e6f7fe6f1b4a66a8c"
     },
     {
       "path": "data/script/SolarSystem.cdcps",
       "source_path": "tools/data/script/SolarSystem.cdcps",
       "sha256": "bbb737fb5dc450031c98155f153c4473807ac82fe5c7b88c8c2c0889dc8b9752",
       "size": 8606,
-      "license": "NOASSERTION",
+      "license": "GPL-2.0-or-later",
       "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/SolarSystem.cdcps",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/original-toolbox-grants.md",
+      "evidence_sha256": "6493c8e6bed6feffb28c26f1161a79ca84fbd13dfe4a249e6f7fe6f1b4a66a8c"
     },
     {
       "path": "data/spice_eph/cdcsun.bsp",

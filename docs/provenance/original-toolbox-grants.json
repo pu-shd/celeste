@@ -1,0 +1,57 @@
+{
+  "author": "Patrick Chevalley",
+  "author_email": "pch@ap-i.net",
+  "release_revision": "b2e4038f70bdff0cf994846aea39dff2c05a03bc",
+  "license": "GPL-2.0-or-later",
+  "grant": "https://www.ap-i.net/skychart/en/documentation/software_license",
+  "files": [
+    {
+      "source_path": "tools/data/script/LocationTime.cdcps",
+      "sha256": "04841879b78ba15a3420d04093108934ff7785481b9a2bf796cc5c6c6a1dcb93",
+      "source": "https://raw.githubusercontent.com/pchev/skychart/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/LocationTime.cdcps",
+      "revisions": 10,
+      "first_commit": "7e698570eab74dc42a392b551b09a40d56fc4c1b",
+      "last_commit": "22900cb6c32401c989b6e142967897dd835dd3a3"
+    },
+    {
+      "source_path": "tools/data/script/Make_Horizon_Profile.cdcps",
+      "sha256": "276fd8c8452cbf2f9841956a00c29199912e38e599c601d42e627153739345ea",
+      "source": "https://raw.githubusercontent.com/pchev/skychart/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/Make_Horizon_Profile.cdcps",
+      "revisions": 1,
+      "first_commit": "a4c48761ffb91000de8b612bfc80d39b01e14ca2",
+      "last_commit": "a4c48761ffb91000de8b612bfc80d39b01e14ca2"
+    },
+    {
+      "source_path": "tools/data/script/ObserverTool.cdcps",
+      "sha256": "58a7a8bd993e27c4ba66f8013198d6b3b4331eeb610137842fba6408352f752a",
+      "source": "https://raw.githubusercontent.com/pchev/skychart/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/ObserverTool.cdcps",
+      "revisions": 17,
+      "first_commit": "7e698570eab74dc42a392b551b09a40d56fc4c1b",
+      "last_commit": "05997078b7ce1e6a0118fac552b8ec6e5a27ef35"
+    },
+    {
+      "source_path": "tools/data/script/PHDguiding.cdcps",
+      "sha256": "3ab0ca53975bb9a4484a20d25eeb03074c41e4a83b05dad7f6c98992ad36dd62",
+      "source": "https://raw.githubusercontent.com/pchev/skychart/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/PHDguiding.cdcps",
+      "revisions": 13,
+      "first_commit": "e042ff5bf804837b4b1bee4c0021cee5d789eb77",
+      "last_commit": "fe331451ae54454cb128c1c7e0cabf71eb8b311c"
+    },
+    {
+      "source_path": "tools/data/script/Planisphere.cdcps",
+      "sha256": "d42aadeafd1eb80b1feafba058a5addd532ca09e17273ec30b3e6107ca795c43",
+      "source": "https://raw.githubusercontent.com/pchev/skychart/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/Planisphere.cdcps",
+      "revisions": 5,
+      "first_commit": "6da8ea8f6bc65731c5f7602118b573592dc9132d",
+      "last_commit": "b5afc95b227402bb0152b14e0f47eb6839e7bd33"
+    },
+    {
+      "source_path": "tools/data/script/SolarSystem.cdcps",
+      "sha256": "bbb737fb5dc450031c98155f153c4473807ac82fe5c7b88c8c2c0889dc8b9752",
+      "source": "https://raw.githubusercontent.com/pchev/skychart/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/script/SolarSystem.cdcps",
+      "revisions": 8,
+      "first_commit": "7e698570eab74dc42a392b551b09a40d56fc4c1b",
+      "last_commit": "ce2a48ed9404b22533d5472a520dafb3087c72e8"
+    }
+  ]
+}
