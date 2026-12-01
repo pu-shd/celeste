@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 NavCeleste contributors
+# Example profile. Columns are azimuth and altitude in degrees.
+0 0
+90 5
+180 0
+270 5
