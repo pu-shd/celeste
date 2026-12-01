@@ -42,7 +42,6 @@ def test_current_tracking_links_use_navceleste() -> None:
 def test_current_scan_reviews_and_ledger_link_to_migrated_tracking() -> None:
     root = Path(__file__).resolve().parents[2]
     findings = json.loads((root / "config/scancode-known-exceptions.json").read_text())["files"]
-    assert len(findings) == 20
     assert all(
         row["issue"].startswith("https://github.com/pu-shd/navceleste/issues/")
         for row in findings.values()

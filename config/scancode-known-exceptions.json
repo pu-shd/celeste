@@ -18,12 +18,6 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "6cf01e2b4ba51dbdf68ddf2712b39faaf4dd00e0bd88e1da41f313bbee207a40"
     },
-    "skychart/library/wcs/ang2str.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "3943c7c2c46aae93249120fc94d65bc2768b69abb8532418213b6ea7264a998a"
-    },
     "skychart/library/wcs/cdcwcs.c": {
       "expression": null,
       "issue": "https://github.com/pu-shd/navceleste/issues/87",
@@ -36,83 +30,11 @@
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "762ef52cd8e3aa8138848c293e4abfee2488d45a8e828cccc7f1270ea3603f58"
     },
-    "skychart/library/wcs/nut1981.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "098dbf72e937bafdfecf8a3f83e850e0147c6e42591ba281c5469954eff24378"
-    },
-    "skychart/library/wcs/nut2006.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "08f8353202ae14268f940328cc119241f8ba4c8787c30c27a9ac6fc3efe41ed7"
-    },
     "skychart/library/wcs/polfit.c": {
       "expression": null,
       "issue": "https://github.com/pu-shd/navceleste/issues/87",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "a875ddef6ee14cfc0091ef105fa2e155134c892b4c15993f4b3233356f550460"
-    },
-    "skychart/library/wcs/shrink.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "0f96d68af6b7667066f03d59114dcd4ba26ec5f6974124c7e35478716755861a"
-    },
-    "skychart/library/wcs/str2ang.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "4d2176fc1ca91cc889671c6b20820158860b43319993585c7bd304c8e905d9c6"
-    },
-    "skychart/library/wcs/str2dsun.c": {
-      "expression": "TCL",
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "4befde886e6d58f55d78cf7ed94576b3d9f1b03b73c5251a1cc3574c36fd9ccb"
-    },
-    "skychart/library/wcs/tabsort.c": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "80fa64f84bde93fafd48dbe61575585437cff5dc98df504f9ccdbb607067fe26"
-    },
-    "skychart/library/wcs/ucacread.c20130208": {
-      "expression": "LGPL-2.1-or-later AND LGPL-3.0-only",
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "893caf926767e0857e8ecf0ac564eeac6f2fe498340f5d2557832bc9539591fd"
-    },
-    "skychart/sample_client/Qt/cdcClient.cpp": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "f539c1ccb7d79809a75fddeec41e19b2013b58214311efabed564b243bea057c"
-    },
-    "skychart/sample_client/Qt/cdcClient.h": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "7803e15f78bb71e4800694411f70dc1217888e67d98815d499059ce063bf7b37"
-    },
-    "skychart/sample_client/Qt/main.cpp": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "5925c6dc20bfcce4ecaac53b3eec0bf36a7eeb4952fe92efd81dcba715c69194"
-    },
-    "skychart/sample_client/Qt/tcpClient.cpp": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "cd06bafb7f1bf59f5ac07a067446ca8ce19f3782ab565167e1bd7f7f9ca88b4b"
-    },
-    "skychart/sample_client/Qt/tcpClient.h": {
-      "expression": null,
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "9a95d84405f3c454a68c907a81faa4cc64adae4c76f7fd10f29bd19df7ed5bf9"
     },
     "varobs/bitmaps/mainicon/varobs.svg": {
       "expression": "CC-BY-3.0",

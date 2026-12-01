@@ -112,7 +112,8 @@ def validate_fork_edits(
             or type(entry["issue"]) is not int
             or entry["issue"] <= 0
             or not isinstance(entry["evidence"], str)
-            or not all(is_identity(entry[key]) for key in ("before", "after"))
+            or not is_identity(entry["before"])
+            or (entry["after"] is not None and not is_identity(entry["after"]))
             or entry["before"] == entry["after"]
         ):
             errors.append("invalid reviewed fork edit: " + name)

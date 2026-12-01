@@ -4,8 +4,8 @@
   "release_approved": false,
   "scope": "Existing positive evidence and installed-data rights; no blanket approval, removal or implementation rewrite.",
   "counts": {
-    "reuse": 468,
-    "scancode": 20,
+    "reuse": 445,
+    "scancode": 7,
     "installed_data": 108
   },
   "original_counts": {
@@ -15,6 +15,29 @@
   },
   "resolved": {
     "reuse": [
+      "tools/cat/gaia-dr3/1-download.sh",
+      "tools/cat/gaia-dr3/2-extractgaia.sh",
+      "tools/cat/gaia-dr3/3-extractgaiahip.sh",
+      "tools/cat/gaia-dr3/4-mergegaiahip.sh",
+      "tools/cat/gaia-dr3/extractgaia.lpi",
+      "tools/cat/gaia-dr3/extractgaia.lpr",
+      "tools/cat/gaia-dr3/extractgaiahip.lpi",
+      "tools/cat/gaia-dr3/extractgaiahip.lpr",
+      "tools/cat/gaia-dr3/gaia12.prj",
+      "tools/cat/gaia-dr3/gaia15.prj",
+      "tools/cat/gaia-dr3/gaia18.prj",
+      "tools/cat/gaia-dr3/gaia21.prj",
+      "tools/cat/gaia-dr3/mergegaiahip.lpi",
+      "tools/cat/gaia-dr3/mergegaiahip.lpr",
+      "tools/cat/gaia-dr3/propermotion.pas",
+      "tools/cat/gaia-dr3/readme.txt",
+      "tools/cat/gaia-dr3/zipsplit.txt",
+      "tools/cat/gaia-edr3/extractgaia.lpi",
+      "tools/cat/gaia-edr3/extractgaia.lpr",
+      "tools/cat/gaia-edr3/gaia1.prj",
+      "tools/cat/gaia-edr3/gaia2.prj",
+      "tools/cat/gaia-edr3/gaia3.prj",
+      "tools/cat/gaia-edr3/readme.txt",
       "tools/data/Themes/src/generateIcons.py",
       "tools/data/constellation/src/figures/convconstlunit1.pas",
       "tools/data/constellation/src/figures/xhipconstl1.pas",
@@ -85,12 +108,25 @@
       "skychart/gpl.txt",
       "skychart/library/catalog/gpl.txt",
       "skychart/library/wcs/COPYING",
+      "skychart/library/wcs/ang2str.c",
       "skychart/library/wcs/fortwcs.c",
       "skychart/library/wcs/imhfile.c",
+      "skychart/library/wcs/nut1981.c",
+      "skychart/library/wcs/nut2006.c",
+      "skychart/library/wcs/shrink.c",
+      "skychart/library/wcs/str2ang.c",
+      "skychart/library/wcs/str2dsun.c",
+      "skychart/library/wcs/tabsort.c",
+      "skychart/library/wcs/ucacread.c20130208",
       "skychart/library/wcs/webread.c",
       "skychart/library/wcs/worldpos.c",
       "skychart/pu_about.lfm",
       "skychart/pu_splash.lfm",
+      "skychart/sample_client/Qt/cdcClient.cpp",
+      "skychart/sample_client/Qt/cdcClient.h",
+      "skychart/sample_client/Qt/main.cpp",
+      "skychart/sample_client/Qt/tcpClient.cpp",
+      "skychart/sample_client/Qt/tcpClient.h",
       "varobs/splashunit.lfm"
     ],
     "installed_data": [
@@ -504,190 +540,6 @@
       {
         "path": "tools/cat/barnard/src/cdc-readme.txt",
         "sha256": "d967759a1bd85760555e47f84938a851262066267e5735ebb24c09ade75116c4",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/1-download.sh",
-        "sha256": "d07707bbb6b52b7c5a4c475bc97427c782463c3022902d37ff658e4c8566b29b",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/2-extractgaia.sh",
-        "sha256": "c52add69829cebb3dd78612f43a865efb08c8c38017c109854024c59cfcd3118",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/3-extractgaiahip.sh",
-        "sha256": "3914d8a1009639904fac43da94070a099f9976c344582ccd3045011c27b0bbe2",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/4-mergegaiahip.sh",
-        "sha256": "7df547b728193631f0bce802b794c028b854aaae5a6fb30f2341524425d4bc59",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/extractgaia.lpi",
-        "sha256": "4f6535624002016e23b06c8692363e97606a0198bd74b4ec03fa47ac445959dc",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/extractgaia.lpr",
-        "sha256": "b15cb89bcf6d53650852dc9e1c1299c626cd318f1bceac40cf01a495cecbcae5",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/extractgaiahip.lpi",
-        "sha256": "61b312c2334afa40e2f287784ceb3f80ce09a96fdf5a1005085df252cf7d5acc",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/extractgaiahip.lpr",
-        "sha256": "cd94275861989eaaab9811dff1c67c8b579d9a4d68e852dd942ac6450bedcd83",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/gaia12.prj",
-        "sha256": "63730d274adf8c167cc8c2f12e5f4b3f0e435df03b1ea9aa273822bea17cc92a",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/gaia15.prj",
-        "sha256": "fca6148ab17b1d1b3c102bbc5c662b556f7474194cb455f7c9284f173638057a",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/gaia18.prj",
-        "sha256": "41d95d05e51554ba1d60f67686ea175793e0b28555f7918843838ff721c6fb9a",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/gaia21.prj",
-        "sha256": "32b36183283af3f348d33c0208da6ff900dd4fb992f8094902c4d9a6c05d5c6c",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/mergegaiahip.lpi",
-        "sha256": "f8b9777ae264f2de5b77ff74c6c3e1530b2ea4aea376812dabd9e4cfcb6e03ae",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/mergegaiahip.lpr",
-        "sha256": "c0dd20b004f07b7688f15ee79cf8dfea46c6da85ec8e3cd5d9cff4c60b47c7fb",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/propermotion.pas",
-        "sha256": "d85fb433bf02beedb825cb76be4cb745248b288422e54857cba94a81bd90037a",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/readme.txt",
-        "sha256": "af25d3168e1168af84bd95d30ac86b88038cb0edae0078da3d9eea240064534c",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-dr3/zipsplit.txt",
-        "sha256": "a77541e1da7ac3fa060e71bd9734fbeaad5417a9c243f8328443e4bb3f18d6f5",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-edr3/extractgaia.lpi",
-        "sha256": "7974e646c44877b5a18b41737f8609ea87b5a2a4dc07d1ea3e9f55aeaadf23e0",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-edr3/extractgaia.lpr",
-        "sha256": "89fcd35e6bf8c1266246082bafa77791c83346a221e1894673b1c3e2679f2a40",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-edr3/gaia1.prj",
-        "sha256": "f5ada0cefcb5a5a6c5ac4a645d0347b154e4d3ccbf4049b853ce0d960cba446c",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-edr3/gaia2.prj",
-        "sha256": "6c51e667ed8ffe76f8a4955653256819d69977f333915cbed80d904906176e5f",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-edr3/gaia3.prj",
-        "sha256": "9162f38c3d44bce9b5dffbc9fe3d574954313d467b7729a602835714eeff0598",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/gaia-edr3/readme.txt",
-        "sha256": "efc4461be745713330678d508f3244f2f7ace3b7421b5854a208f4688cacf9bb",
         "status": "pending",
         "group": "legacy catalog inputs and tooling",
         "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
@@ -3912,14 +3764,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
       },
       {
-        "path": "skychart/library/wcs/ang2str.c",
-        "sha256": "3943c7c2c46aae93249120fc94d65bc2768b69abb8532418213b6ea7264a998a",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
         "path": "skychart/library/wcs/cdcwcs.c",
         "sha256": "2af4d0c04fc15b1b3640b3b5bf08936a803b1b381db879a6d297791a188d2e77",
         "status": "pending",
@@ -3936,107 +3780,11 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
       },
       {
-        "path": "skychart/library/wcs/nut1981.c",
-        "sha256": "098dbf72e937bafdfecf8a3f83e850e0147c6e42591ba281c5469954eff24378",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/wcs/nut2006.c",
-        "sha256": "08f8353202ae14268f940328cc119241f8ba4c8787c30c27a9ac6fc3efe41ed7",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
         "path": "skychart/library/wcs/polfit.c",
         "sha256": "a875ddef6ee14cfc0091ef105fa2e155134c892b4c15993f4b3233356f550460",
         "status": "pending",
         "group": "WCSTools source",
         "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/wcs/shrink.c",
-        "sha256": "0f96d68af6b7667066f03d59114dcd4ba26ec5f6974124c7e35478716755861a",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/wcs/str2ang.c",
-        "sha256": "4d2176fc1ca91cc889671c6b20820158860b43319993585c7bd304c8e905d9c6",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/wcs/str2dsun.c",
-        "sha256": "4befde886e6d58f55d78cf7ed94576b3d9f1b03b73c5251a1cc3574c36fd9ccb",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/wcs/tabsort.c",
-        "sha256": "80fa64f84bde93fafd48dbe61575585437cff5dc98df504f9ccdbb607067fe26",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/library/wcs/ucacread.c20130208",
-        "sha256": "893caf926767e0857e8ecf0ac564eeac6f2fe498340f5d2557832bc9539591fd",
-        "status": "pending",
-        "group": "WCSTools source",
-        "next_action": "Establish the exact original and derived-code grant, including SOFA/Tcl/textbook origins where applicable; keep editor-recovery material separate from implementation.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/sample_client/Qt/cdcClient.cpp",
-        "sha256": "f539c1ccb7d79809a75fddeec41e19b2013b58214311efabed564b243bea057c",
-        "status": "pending",
-        "group": "Qt example client",
-        "next_action": "Establish the contributor's grant for all example files; a contribution credit alone does not document the terms.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/sample_client/Qt/cdcClient.h",
-        "sha256": "7803e15f78bb71e4800694411f70dc1217888e67d98815d499059ce063bf7b37",
-        "status": "pending",
-        "group": "Qt example client",
-        "next_action": "Establish the contributor's grant for all example files; a contribution credit alone does not document the terms.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/sample_client/Qt/main.cpp",
-        "sha256": "5925c6dc20bfcce4ecaac53b3eec0bf36a7eeb4952fe92efd81dcba715c69194",
-        "status": "pending",
-        "group": "Qt example client",
-        "next_action": "Establish the contributor's grant for all example files; a contribution credit alone does not document the terms.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/sample_client/Qt/tcpClient.cpp",
-        "sha256": "cd06bafb7f1bf59f5ac07a067446ca8ce19f3782ab565167e1bd7f7f9ca88b4b",
-        "status": "pending",
-        "group": "Qt example client",
-        "next_action": "Establish the contributor's grant for all example files; a contribution credit alone does not document the terms.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "skychart/sample_client/Qt/tcpClient.h",
-        "sha256": "9a95d84405f3c454a68c907a81faa4cc64adae4c76f7fd10f29bd19df7ed5bf9",
-        "status": "pending",
-        "group": "Qt example client",
-        "next_action": "Establish the contributor's grant for all example files; a contribution credit alone does not document the terms.",
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
       },
       {
@@ -4880,5 +4628,45 @@
         "size": 5065
       }
     }
+  },
+  "retired_source": {
+    "skychart/library/wcs/ang2str.c": "3943c7c2c46aae93249120fc94d65bc2768b69abb8532418213b6ea7264a998a",
+    "skychart/library/wcs/nut1981.c": "098dbf72e937bafdfecf8a3f83e850e0147c6e42591ba281c5469954eff24378",
+    "skychart/library/wcs/nut2006.c": "08f8353202ae14268f940328cc119241f8ba4c8787c30c27a9ac6fc3efe41ed7",
+    "skychart/library/wcs/shrink.c": "0f96d68af6b7667066f03d59114dcd4ba26ec5f6974124c7e35478716755861a",
+    "skychart/library/wcs/str2ang.c": "4d2176fc1ca91cc889671c6b20820158860b43319993585c7bd304c8e905d9c6",
+    "skychart/library/wcs/str2dsun.c": "4befde886e6d58f55d78cf7ed94576b3d9f1b03b73c5251a1cc3574c36fd9ccb",
+    "skychart/library/wcs/tabsort.c": "80fa64f84bde93fafd48dbe61575585437cff5dc98df504f9ccdbb607067fe26",
+    "skychart/library/wcs/ucacread.c20130208": "893caf926767e0857e8ecf0ac564eeac6f2fe498340f5d2557832bc9539591fd",
+    "skychart/sample_client/Qt/cdc.pro": "e81cd53f18f481baa38698b34360254d11f0c2bd4b01affab29070842f91ab09",
+    "skychart/sample_client/Qt/cdcClient.cpp": "f539c1ccb7d79809a75fddeec41e19b2013b58214311efabed564b243bea057c",
+    "skychart/sample_client/Qt/cdcClient.h": "7803e15f78bb71e4800694411f70dc1217888e67d98815d499059ce063bf7b37",
+    "skychart/sample_client/Qt/main.cpp": "5925c6dc20bfcce4ecaac53b3eec0bf36a7eeb4952fe92efd81dcba715c69194",
+    "skychart/sample_client/Qt/readme": "85633863d12134cd8d53fb5c53b5e4bf7c009722f674d4598cdea357767ae4bc",
+    "skychart/sample_client/Qt/tcpClient.cpp": "cd06bafb7f1bf59f5ac07a067446ca8ce19f3782ab565167e1bd7f7f9ca88b4b",
+    "skychart/sample_client/Qt/tcpClient.h": "9a95d84405f3c454a68c907a81faa4cc64adae4c76f7fd10f29bd19df7ed5bf9",
+    "tools/cat/gaia-dr3/1-download.sh": "d07707bbb6b52b7c5a4c475bc97427c782463c3022902d37ff658e4c8566b29b",
+    "tools/cat/gaia-dr3/2-extractgaia.sh": "c52add69829cebb3dd78612f43a865efb08c8c38017c109854024c59cfcd3118",
+    "tools/cat/gaia-dr3/3-extractgaiahip.sh": "3914d8a1009639904fac43da94070a099f9976c344582ccd3045011c27b0bbe2",
+    "tools/cat/gaia-dr3/4-mergegaiahip.sh": "7df547b728193631f0bce802b794c028b854aaae5a6fb30f2341524425d4bc59",
+    "tools/cat/gaia-dr3/extractgaia.lpi": "4f6535624002016e23b06c8692363e97606a0198bd74b4ec03fa47ac445959dc",
+    "tools/cat/gaia-dr3/extractgaia.lpr": "b15cb89bcf6d53650852dc9e1c1299c626cd318f1bceac40cf01a495cecbcae5",
+    "tools/cat/gaia-dr3/extractgaiahip.lpi": "61b312c2334afa40e2f287784ceb3f80ce09a96fdf5a1005085df252cf7d5acc",
+    "tools/cat/gaia-dr3/extractgaiahip.lpr": "cd94275861989eaaab9811dff1c67c8b579d9a4d68e852dd942ac6450bedcd83",
+    "tools/cat/gaia-dr3/gaia12.prj": "63730d274adf8c167cc8c2f12e5f4b3f0e435df03b1ea9aa273822bea17cc92a",
+    "tools/cat/gaia-dr3/gaia15.prj": "fca6148ab17b1d1b3c102bbc5c662b556f7474194cb455f7c9284f173638057a",
+    "tools/cat/gaia-dr3/gaia18.prj": "41d95d05e51554ba1d60f67686ea175793e0b28555f7918843838ff721c6fb9a",
+    "tools/cat/gaia-dr3/gaia21.prj": "32b36183283af3f348d33c0208da6ff900dd4fb992f8094902c4d9a6c05d5c6c",
+    "tools/cat/gaia-dr3/mergegaiahip.lpi": "f8b9777ae264f2de5b77ff74c6c3e1530b2ea4aea376812dabd9e4cfcb6e03ae",
+    "tools/cat/gaia-dr3/mergegaiahip.lpr": "c0dd20b004f07b7688f15ee79cf8dfea46c6da85ec8e3cd5d9cff4c60b47c7fb",
+    "tools/cat/gaia-dr3/propermotion.pas": "d85fb433bf02beedb825cb76be4cb745248b288422e54857cba94a81bd90037a",
+    "tools/cat/gaia-dr3/readme.txt": "af25d3168e1168af84bd95d30ac86b88038cb0edae0078da3d9eea240064534c",
+    "tools/cat/gaia-dr3/zipsplit.txt": "a77541e1da7ac3fa060e71bd9734fbeaad5417a9c243f8328443e4bb3f18d6f5",
+    "tools/cat/gaia-edr3/extractgaia.lpi": "7974e646c44877b5a18b41737f8609ea87b5a2a4dc07d1ea3e9f55aeaadf23e0",
+    "tools/cat/gaia-edr3/extractgaia.lpr": "89fcd35e6bf8c1266246082bafa77791c83346a221e1894673b1c3e2679f2a40",
+    "tools/cat/gaia-edr3/gaia1.prj": "f5ada0cefcb5a5a6c5ac4a645d0347b154e4d3ccbf4049b853ce0d960cba446c",
+    "tools/cat/gaia-edr3/gaia2.prj": "6c51e667ed8ffe76f8a4955653256819d69977f333915cbed80d904906176e5f",
+    "tools/cat/gaia-edr3/gaia3.prj": "9162f38c3d44bce9b5dffbc9fe3d574954313d467b7729a602835714eeff0598",
+    "tools/cat/gaia-edr3/readme.txt": "efc4461be745713330678d508f3244f2f7ace3b7421b5854a208f4688cacf9bb"
   }
 }

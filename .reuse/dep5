@@ -813,13 +813,6 @@ Files: .gitignore
  skychart/revision.inc
  skychart/safe_gtkrc
  skychart/sample_client/PowerShell/democdc.ps1
- skychart/sample_client/Qt/cdc.pro
- skychart/sample_client/Qt/cdcClient.cpp
- skychart/sample_client/Qt/cdcClient.h
- skychart/sample_client/Qt/main.cpp
- skychart/sample_client/Qt/readme
- skychart/sample_client/Qt/tcpClient.cpp
- skychart/sample_client/Qt/tcpClient.h
  skychart/sample_client/astrolabe/Dask.pas
  skychart/sample_client/astrolabe/PCI-Dask.dll
  skychart/sample_client/astrolabe/README.txt
@@ -1334,19 +1327,12 @@ Files: skychart/library/wcs/1_cdcfix.sh
  skychart/library/wcs/NEWS
  skychart/library/wcs/Readme
  skychart/library/wcs/Update.sao
- skychart/library/wcs/ang2str.c
  skychart/library/wcs/cdcwcs.c
  skychart/library/wcs/distort
  skychart/library/wcs/healpix.diff
  skychart/library/wcs/healpix.doc
  skychart/library/wcs/mingw.txt
- skychart/library/wcs/nut1981.c
- skychart/library/wcs/nut2006.c
  skychart/library/wcs/polfit.c
- skychart/library/wcs/shrink.c
- skychart/library/wcs/str2ang.c
- skychart/library/wcs/tabsort.c
- skychart/library/wcs/ucacread.c20130208
 Copyright: WCSTools contributors; see retained notices
 License: LGPL-2.1-or-later
 

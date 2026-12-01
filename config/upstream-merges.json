@@ -230,6 +230,86 @@
     }
   ],
   "fork_edits": {
+    "skychart/library/wcs/ang2str.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "68c860f92c5cf001a7b078ae37979095839f72b9"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/nut1981.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "cecaa9d7529dc1d7f53fbe937f508799d7d5dd1b"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/nut2006.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "3f69d31a5afbc0fe98c2f3fd15b1acfb6ff984d3"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/shrink.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0307bcc5aa5668489a1ee8960532cc8a0c27a590"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/str2ang.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ee1ad720c301803e50ea43d7cfb85697b934f39b"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/str2dsun.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "9774edcaa585fe7bf34a4362d14f371d75da2b04"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/tabsort.c": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4f2764b9b1593dc134ecc700543bc6fbdf2aacd6"
+      },
+      "after": null
+    },
+    "skychart/library/wcs/ucacread.c20130208": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f10ffcb9e0d1a451596a3c5866ac2df4bcb3921d"
+      },
+      "after": null
+    },
     "skychart/pu_main.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -255,6 +335,306 @@
         "mode": "100644",
         "git_blob_sha1": "9d549e83f835878fe4448536860ee5fb306ff31f"
       }
+    },
+    "skychart/sample_client/Qt/cdc.pro": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "2f349c7737bb66d84a38afeadc0c00d486ef210e"
+      },
+      "after": null
+    },
+    "skychart/sample_client/Qt/cdcClient.cpp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "dcfa5b6d043467dfcb72b6a9fcfb6995101e1a53"
+      },
+      "after": null
+    },
+    "skychart/sample_client/Qt/cdcClient.h": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "1e2884616bc7d8a9474b57226861dd41fc913508"
+      },
+      "after": null
+    },
+    "skychart/sample_client/Qt/main.cpp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b7c8868c0a6ae45cc4bc93605c0c60aa36ec1d53"
+      },
+      "after": null
+    },
+    "skychart/sample_client/Qt/readme": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7c2e74098ca231c43f24b016f1c2de8c97b09245"
+      },
+      "after": null
+    },
+    "skychart/sample_client/Qt/tcpClient.cpp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "bf85072a1282982dda7f1f8ee187f6268141e171"
+      },
+      "after": null
+    },
+    "skychart/sample_client/Qt/tcpClient.h": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ac18cb485c11acec576fea214a699eb30af7024c"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/1-download.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b302d8a9d01afb7bfdd088b867b36968118814e1"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/2-extractgaia.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4280a9838602442d2dea4d76cfdba7be8cfad430"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/3-extractgaiahip.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "a04642ff0ebe59a07fc892e022609a975b7d7fa5"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/4-mergegaiahip.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f2e6930501d1fa9364ee271334c806ee7691fcf4"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/extractgaia.lpi": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "cf70458b0d08709b25497ea58a91ba65029f27b6"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/extractgaia.lpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f0442284c319d151a6fcc4786f5940b0161c8cec"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/extractgaiahip.lpi": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "12e0de0e5103654a6154dbe387a46fdb5580960a"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/extractgaiahip.lpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "bc25a6aa57ca50e064d817a5240c63f42a83533c"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/gaia12.prj": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "77c2b435cb0d6be8bffdc50a7e35902fad3c2349"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/gaia15.prj": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "12ee46e0589ace72244097cbb96a927a855decb8"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/gaia18.prj": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7b5e0639a60b989d91cd4739f3f4a17d69de2d74"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/gaia21.prj": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0114350173aa54b57a1c233d327b79187711da3c"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/mergegaiahip.lpi": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c606b9b6247547f64a6c7c4c2bb0bb746322aa6e"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/mergegaiahip.lpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "28e66c4eea188f812f58b38b8b7857c41121f941"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/propermotion.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5f5df6364d38da3da1c67ea632f1b13750866e51"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/readme.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ebeebf7e26187acd836f542d91162e4047c8f584"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-dr3/zipsplit.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "acaeffeec8a52874396851638402891dbe0b35c3"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-edr3/extractgaia.lpi": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4200e48138e771aa9ac45675ea50c5add186a953"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-edr3/extractgaia.lpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "2803b2edfe640df0ca7fde052d2d1b0f6f755a84"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-edr3/gaia1.prj": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "fa6744b0f93ec33122ed13b7b8c695eb74e4b163"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-edr3/gaia2.prj": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "2e6a3ec0a6014593a9ed8c70467c9922f5234b1d"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-edr3/gaia3.prj": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "3b1a841b9697f73a9dccea7d4d85fd11aaf59df8"
+      },
+      "after": null
+    },
+    "tools/cat/gaia-edr3/readme.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-unlicensed-sources.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5f5e603b28f5b65c3b4f7c55f36b284a72c9ac98"
+      },
+      "after": null
     },
     "tools/data/deltat/leap-seconds.list": {
       "after_tag": "upstream/4.3-5065",
