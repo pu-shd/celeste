@@ -33,7 +33,7 @@ def test_sort_launcher_consumes_the_current_isolated_build_environment(
     with (
         patch.dict(
             "os.environ",
-            {"NAVCELESTE_COMPILE_CONTAINER": "1", "NAVCELESTE_FPC": "/fixture/fpc"},
+            {"CELESTE_COMPILE_CONTAINER": "1", "CELESTE_FPC": "/fixture/fpc"},
             clear=True,
         ),
         patch("platform.system", return_value="Linux"),
@@ -56,7 +56,7 @@ def test_sort_launcher_keeps_the_container_and_architecture_boundaries(
     with (
         patch.dict(
             "os.environ",
-            {"NAVCELESTE_COMPILE_CONTAINER": flag, "NAVCELESTE_FPC": "/fixture/fpc"},
+            {"CELESTE_COMPILE_CONTAINER": flag, "CELESTE_FPC": "/fixture/fpc"},
             clear=True,
         ),
         patch("platform.system", return_value="Linux"),

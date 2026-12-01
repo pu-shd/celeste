@@ -8,8 +8,8 @@ services:
     image: catoastro-compliance:local
     network_mode: none
     environment:
-      NAVCELESTE_DATA_BASELINE: ${NAVCELESTE_DATA_BASELINE:-}
-      NAVCELESTE_REUSE_BASELINE: ${NAVCELESTE_REUSE_BASELINE:-}
+      CELESTE_DATA_BASELINE: ${CELESTE_DATA_BASELINE:-}
+      CELESTE_REUSE_BASELINE: ${CELESTE_REUSE_BASELINE:-}
     volumes:
       - ./build:/work/build
   scanner:
@@ -21,7 +21,7 @@ services:
       SCANCODE_TEMP: /work/build/scancode-tmp
       SCANCODE_CACHE: /work/build/scancode-cache
       TMPDIR: /work/build/scancode-tmp
-      NAVCELESTE_SCANCODE_BASELINE: ${NAVCELESTE_SCANCODE_BASELINE:-}
+      CELESTE_SCANCODE_BASELINE: ${CELESTE_SCANCODE_BASELINE:-}
     network_mode: none
     volumes:
       - ./build:/work/build

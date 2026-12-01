@@ -14,10 +14,10 @@ RECORD_SIZE = 1024
 WORD_SIZE = 8
 SUMMARY = struct.Struct("<2d6i")
 RECIPE = Path("data/ephemerides/sun-de440s.json")
-OUTPUT = Path("tools/data/spice_eph/navceleste-sun-de440s.bsp")
+OUTPUT = Path("tools/data/spice_eph/celeste-sun-de440s.bsp")
 SUN_SSB_ICRF_TYPE2 = (10, 0, 1, 2)
 CREDITS = (
-    "Created by NavCeleste contributors, 2026.",
+    "Created by Celeste contributors, 2026.",
     "Source: public NAIF DE440s. Sun (10) relative to the solar-system barycenter (0).",
     "The Chebyshev coefficients and time bounds from DE440s are unchanged.",
 )
@@ -57,7 +57,7 @@ def read_sun(source: bytes) -> tuple[float, float, bytes]:
 def extract(source: bytes) -> bytes:
     start, end, coefficients = read_sun(source)
     header = bytearray(source[:RECORD_SIZE])
-    header[16:76] = b"NavCeleste DE440s Sun extraction".ljust(60)
+    header[16:76] = b"Celeste DE440s Sun extraction".ljust(60)
     comment = ("\0".join(CREDITS).encode("ascii") + b"\x00\x04").ljust(1000) + bytes(24)
     summary_record = 3  # File record, one comment record, then summary and name.
     first_word = 4 * RECORD_SIZE // WORD_SIZE + 1
@@ -66,7 +66,7 @@ def extract(source: bytes) -> bytes:
     descriptor = struct.pack("<3d", 0.0, 0.0, 1.0) + SUMMARY.pack(
         start, end, *SUN_SSB_ICRF_TYPE2, first_word, last_word
     )
-    name = b"NavCeleste Sun/SSB from DE440s".ljust(RECORD_SIZE)
+    name = b"Celeste Sun/SSB from DE440s".ljust(RECORD_SIZE)
     pad = bytes((-len(coefficients)) % RECORD_SIZE)
     return (
         bytes(header) + comment + descriptor.ljust(RECORD_SIZE, b"\0") + name + coefficients + pad

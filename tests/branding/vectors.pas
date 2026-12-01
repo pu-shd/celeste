@@ -18,7 +18,7 @@ begin
   Check(VarObsExecutable <> MainExecutable, 'distinct varobs executable');
   Check(CatGenExecutable <> MainExecutable, 'distinct catgen executable');
   Check(CatGenExecutable <> VarObsExecutable, 'distinct companion executables');
-  Check(ProductName = 'NavCeleste', 'canonical product name');
+  Check(ProductName = 'Celeste', 'canonical product name');
   Check(ProductBundleID <> VarObsBundleID, 'distinct main and varobs IDs');
   Check(ProductBundleID <> CatGenBundleID, 'distinct main and catgen IDs');
   Check(VarObsBundleID <> CatGenBundleID, 'distinct companion IDs');

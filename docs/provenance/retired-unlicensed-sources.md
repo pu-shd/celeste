@@ -3,7 +3,7 @@
 # Retirement of superseded source inputs
 
 The release source tree omits three groups of historical files reviewed under
-[#109](https://github.com/pu-shd/navceleste/issues/109). The original Git history
+[#109](https://github.com/pu-shd/celeste/issues/109). The original Git history
 retains the files and their notices. The footprint and rights ledgers record their
 exact former identities.
 

@@ -7,14 +7,14 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_offline_docs_stage_twice_from_reviewed_source(tmp_path: Path) -> None:
-    destination = tmp_path / "NavCeleste with spaces"
+    destination = tmp_path / "Celeste with spaces"
     for _ in range(2):
         subprocess.run(
             ["bash", str(ROOT / "tools/stage-docs.sh"), str(destination)],
             cwd=tmp_path,
             check=True,
         )
-    names = {"navceleste-release-notes.txt", "navceleste-varobs.html"}
+    names = {"celeste-release-notes.txt", "celeste-varobs.html"}
     assert {path.name for path in (destination / "doc").iterdir()} == names
     for name in names:
         assert (destination / "doc" / name).read_bytes() == (ROOT / "tools/doc" / name).read_bytes()

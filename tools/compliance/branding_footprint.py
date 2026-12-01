@@ -308,7 +308,7 @@ def check(root: Path) -> dict[str, Any]:
 def readable_report(result: dict[str, Any]) -> str:
     """Render every changed/retired upstream path without relaxing the JSON gate."""
     lines = [
-        "# NavCeleste upstream footprint",
+        "# Celeste upstream footprint",
         "",
         "Gate: " + str(result["result"]).upper(),
         "",

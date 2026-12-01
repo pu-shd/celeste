@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Optional satellite predictions
 
-NavCeleste's release source and application packages exclude QuickSat, its
+Celeste's release source and application packages exclude QuickSat, its
 magnitude data, its documentation and the old nonfree install target. The
 calendar retains the existing compatible interface for observers with a
 separately obtained QuickSat installation. Put `quicksat.exe`, `quicksat.mag`
@@ -14,4 +14,4 @@ Wine support applies to this optional external tool.
 
 Obtain the tool and its data from [the original author](https://www.mmccants.org)
 when choosing to use this mode. The maintained distribution workflow builds
-NavCeleste and its reviewed data from source without these private inputs.
+Celeste and its reviewed data from source without these private inputs.

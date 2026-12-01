@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- SPDX-FileCopyrightText: 2026 catoastro contributors -->
-# Independent pinned HTTPS validation ([Cartes #122](https://github.com/pu-shd/navceleste/issues/119))
+# Independent pinned HTTPS validation ([Cartes #122](https://github.com/pu-shd/celeste/issues/119))
 
 The original single-endpoint gate rejected c73 and4.3-5056-c1 after three HTTP500
 responses. The original pinned payload later passed unchanged in fresh VMs;
@@ -40,4 +40,4 @@ Prototype evidence is in work/catoastro-execution/122-native-tls-mock-results.js
 122-https-live-native-report-3.json and the individual native report/log files.
 Packaging integration of these reports into the normal build and native
 candidate report, exact-head CI and the full versioned VM/native run remain
-required before [Cartes #122](https://github.com/pu-shd/navceleste/issues/119) acceptance. No existing gate is removed or relaxed.
+required before [Cartes #122](https://github.com/pu-shd/celeste/issues/119) acceptance. No existing gate is removed or relaxed.

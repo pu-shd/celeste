@@ -4,7 +4,7 @@
 
 The eight legacy star sprites and the default-theme fallback lacked an
 established artwork grant. One of those original bitmaps was also embedded in
-the chart's Lazarus form. NavCeleste now generates all nine on-disk BMPs and
+the chart's Lazarus form. Celeste now generates all nine on-disk BMPs and
 the embedded fallback from `tools/data_pipeline/star_atlases.py`.
 
 The generator uses original colour palettes and radial profiles. The compact

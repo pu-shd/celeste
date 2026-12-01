@@ -37,7 +37,7 @@ def test_windows_installer_uses_explicit_source_built_runtimes(
     command = ["bash", str(ROOT / "install_win.sh"), target, str(destination)]
     env = {
         **os.environ,
-        "NAVCELESTE_WINDOWS_RUNTIME_DIR": str(runtime),
+        "CELESTE_WINDOWS_RUNTIME_DIR": str(runtime),
         "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
     }
     result = subprocess.run(command, cwd=tmp_path, env=env, capture_output=True, text=True)

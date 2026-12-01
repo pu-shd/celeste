@@ -7,11 +7,11 @@ unit cu_branding;
 interface
 
 const
-  ProductName = 'NavCeleste';
-  ProductSlug = 'navceleste';
-  ProductVersion = '1.0.0-rc.7';
+  ProductName = 'Celeste';
+  ProductSlug = 'celeste';
+  ProductVersion = '1.0.0-rc.8';
   ProductShortVersion = '1.0.0';
-  ProductBundleVersion = '1.0.0fc7';
+  ProductBundleVersion = '1.0.0fc8';
   ProductUpstreamVersion = '4.3-5065';
   VarObsName = ProductName + ' VarObs';
   CatGenName = ProductName + ' CatGen';
@@ -21,14 +21,15 @@ const
   MainExecutable = ProductSlug;
   VarObsExecutable = ProductSlug + '-varobs';
   CatGenExecutable = ProductSlug + '-catgen';
-  ProductBundleID = 'io.github.pu-shd.navceleste';
-  VarObsBundleID = 'io.github.pu-shd.navceleste.varobs';
-  CatGenBundleID = 'io.github.pu-shd.navceleste.catgen';
-  ProductHomeURL = 'https://github.com/pu-shd/navceleste';
-  ProductSupportURL = 'https://github.com/pu-shd/navceleste/issues';
-  ProductHelpURL = 'https://github.com/pu-shd/navceleste#readme';
-  ProductReleasesURL = 'https://github.com/pu-shd/navceleste/releases';
+  ProductBundleID = 'io.github.pu-shd.celeste';
+  VarObsBundleID = 'io.github.pu-shd.celeste.varobs';
+  CatGenBundleID = 'io.github.pu-shd.celeste.catgen';
+  ProductHomeURL = 'https://github.com/pu-shd/celeste';
+  ProductSupportURL = 'https://github.com/pu-shd/celeste/issues';
+  ProductHelpURL = 'https://github.com/pu-shd/celeste#readme';
+  ProductReleasesURL = 'https://github.com/pu-shd/celeste/releases';
   ProductDataDirectoryName = ProductName;
+  PreviousProductName = 'NavCeleste';
   LegacyProductName = 'SkyChart';
   LegacyDataDirectoryName = 'skychart';
   AboutContributors = ProductName + ' contributors';
@@ -59,6 +60,7 @@ function ProductText(const Value: String): String;
 begin
   // Applied only to product-facing translations, never to authors or notices.
   Result := StringReplace(Value, '@PRODUCT_NAME@', ProductName, [rfReplaceAll]);
+  Result := StringReplace(Result, PreviousProductName, ProductName, [rfReplaceAll, rfIgnoreCase]);
   Result := StringReplace(Result, 'Cartes du Ciel', ProductName, [rfReplaceAll, rfIgnoreCase]);
   Result := StringReplace(Result, 'Sky Charts', ProductName, [rfReplaceAll, rfIgnoreCase]);
   Result := StringReplace(Result, 'SkyChart', ProductName, [rfReplaceAll, rfIgnoreCase]);

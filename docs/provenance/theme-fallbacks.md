@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Theme graphics and native fallbacks
 
-NavCeleste uses the existing vector compass, direction arrow and platform
+Celeste uses the existing vector compass, direction arrow and platform
 crosshair cursor when its optional bitmap theme files are absent. The default
 installation now takes those paths. The old `arrow.bmp`, `compass.bmp` and
 `retic.cur` had unresolved grants and leave the installer and corresponding

@@ -11,7 +11,7 @@ records the November 30, 2026 download and the hashes of both the original
 response and the selected data. [NASA's dataset license record](https://data.nasa.gov/dataset/earth-orientation-parameters-eop-products-from-the-international-earth-rotation-and-refere)
 [USNO daily products and formats](https://maia.usno.navy.mil/products/daily.htm)
 
-NavCeleste retains the USNO rapid polar motion and UT1 fields for 20,063
+Celeste retains the USNO rapid polar motion and UT1 fields for 20,063
 consecutive dates beginning January 2, 1973. The subset preserves the original
 fixed columns consumed by the app. It excludes the separate Bulletin B
 solution appended by the IERS Earth Orientation Centre and the blank tail.

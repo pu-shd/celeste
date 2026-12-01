@@ -115,7 +115,7 @@ end.
         work = Path(scratch)
         pascal = work / "leap_seconds.pas"
         pascal.write_text(driver)
-        compiler = os.environ.get("NAVCELESTE_FPC", "fpc")
+        compiler = os.environ.get("CELESTE_FPC", "fpc")
         subprocess.run([compiler, "-FE" + scratch, str(pascal)], check=True)
         for label, data in (
             ("IERS spaces", source),

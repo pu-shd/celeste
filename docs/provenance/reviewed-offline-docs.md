@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Reviewed offline documentation
 
-Two original NavCeleste documents provide release notes and an offline VarObs
+Two original Celeste documents provide release notes and an offline VarObs
 quick start. The `install_doc` and `install_win_doc` targets stage only those
 reviewed source files. The corresponding-source export uses the files from
 Git and can run without fetching a wiki export or a publisher's archive.

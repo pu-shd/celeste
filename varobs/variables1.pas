@@ -1412,7 +1412,7 @@ procedure TVarForm.Content1Click(Sender: TObject);
 var
   guide: string;
 begin
-  guide := slash(appdir) + slash('doc') + 'navceleste-varobs.html';
+  guide := slash(appdir) + slash('doc') + 'celeste-varobs.html';
   if FileExistsUTF8(guide) then
     ExecuteFile(guide)
   else

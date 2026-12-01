@@ -3,7 +3,7 @@
 # Standard star names and OpenNGC common names
 
 The IAU Working Group on Star Names identifies its standardized names as
-public-domain scientific standards. NavCeleste selects 487 names with an
+public-domain scientific standards. Celeste selects 487 names with an
 explicit Bright Star Catalogue number from the November 30, 2026 catalog.
 The default list includes the 469 that resolve in the free star catalog's
 approved identifier index. The snapshot includes names and identifiers.

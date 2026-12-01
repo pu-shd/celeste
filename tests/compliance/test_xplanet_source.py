@@ -13,7 +13,7 @@ def test_mac_renderer_is_copied_only_from_the_isolated_source_build() -> None:
     assert "xplanet-mac" not in installer
     helper = (ROOT / "scripts/copy-xplanet.sh").read_text()
     assert "set -euo pipefail" in helper
-    assert "NAVCELESTE_XPLANET_LIBDIR:?" in helper
+    assert "CELESTE_XPLANET_LIBDIR:?" in helper
     assert "kern.hv_vmm_present" in helper
     assert "libjpeg.9.dylib" in helper and "libpng16.16.dylib" in helper
     assert "libz" not in helper

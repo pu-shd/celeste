@@ -8,16 +8,16 @@ project_root="$PWD"
   [ "$(/usr/sbin/sysctl -n kern.hv_vmm_present)" = 1 ] || {
     echo "FAILED: HTTPS gate requires the Apple Silicon build VM" >&2; exit 1;
   }
-: "${NAVCELESTE_FPC:?pinned compiler is required}"
-[ -x "$NAVCELESTE_FPC" ] && [ "$("$NAVCELESTE_FPC" -iV)" = 3.2.3 ] && \
-  [ "$("$NAVCELESTE_FPC" -iTP)" = aarch64 ] || {
+: "${CELESTE_FPC:?pinned compiler is required}"
+[ -x "$CELESTE_FPC" ] && [ "$("$CELESTE_FPC" -iV)" = 3.2.3 ] && \
+  [ "$("$CELESTE_FPC" -iTP)" = aarch64 ] || {
     echo "FAILED: native pinned FPC 3.2.3 required" >&2; exit 1;
   }
 ./scripts/https-policy-vectors.sh
 test_root="$project_root/build/https"
 mkdir -p "$test_root/units" "$test_root/MacOS" "$test_root/Frameworks"
 "$project_root/scripts/copy-openssl.sh" "$test_root/Frameworks"
-"$NAVCELESTE_FPC" -MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -Xm \
+"$CELESTE_FPC" -MObjFPC -Sh -O- -CX -XX -Xs -vewni -l -Xm \
   "-Fu$project_root/skychart" \
   "-Fu$project_root/skychart/component/synapse" \
   "-FU$test_root/units" "-FE$test_root/MacOS" \

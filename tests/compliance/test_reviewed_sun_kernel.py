@@ -6,7 +6,7 @@ from pathlib import Path
 from tools.data_pipeline.sun_kernel import CREDITS, OUTPUT, RECIPE, read_sun
 
 ROOT = Path(__file__).resolve().parents[2]
-NAME = "data/spice_eph/navceleste-sun-de440s.bsp"
+NAME = "data/spice_eph/celeste-sun-de440s.bsp"
 
 
 def test_user_spk_support_uses_the_reviewed_sun_extract() -> None:

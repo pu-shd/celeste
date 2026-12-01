@@ -29,7 +29,7 @@ by this task. Original copyright notices elsewhere remain intact. The obsolete
 u_projection ScanCode exception is removed, not rehashed; any remaining detector
 finding must still pass the unchanged compatibility gate before acceptance.
 
-Native runtime and link-map evidence is pending and must be recorded in issue [Cartes #26](https://github.com/pu-shd/navceleste/issues/86)
+Native runtime and link-map evidence is pending and must be recorded in issue [Cartes #26](https://github.com/pu-shd/celeste/issues/86)
 and the packaging progress log. No manual-test success is claimed.
 
 ## Refraction license metadata clarification

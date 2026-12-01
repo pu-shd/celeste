@@ -85,11 +85,11 @@ def test_buildkit_bootstrap_requires_explicit_container_marker(
 
     monkeypatch.setattr(platform, "system", lambda: "Linux")
     monkeypatch.setattr(platform, "machine", lambda: "aarch64")
-    monkeypatch.setenv("NAVCELESTE_CONTAINER_BOOTSTRAP", "1")
+    monkeypatch.setenv("CELESTE_CONTAINER_BOOTSTRAP", "1")
     assert install_locked.container_allowed() is True
-    monkeypatch.delenv("NAVCELESTE_CONTAINER_BOOTSTRAP")
+    monkeypatch.delenv("CELESTE_CONTAINER_BOOTSTRAP")
     assert install_locked.container_allowed() is False
-    monkeypatch.setenv("NAVCELESTE_CONTAINER_BOOTSTRAP", "1")
+    monkeypatch.setenv("CELESTE_CONTAINER_BOOTSTRAP", "1")
     monkeypatch.setattr(platform, "system", lambda: "Darwin")
     assert install_locked.container_allowed() is False
 
@@ -131,6 +131,6 @@ def test_generated_data_baseline_is_kept_in_the_mounted_build_output() -> None:
     root = Path(__file__).resolve().parents[2]
     workflow = (root / ".github/workflows/checks.yml").read_text()
     assert "build/data-base-known-pending.json" in workflow
-    assert "NAVCELESTE_DATA_BASELINE=build/data-base-known-pending.json" in workflow
+    assert "CELESTE_DATA_BASELINE=build/data-base-known-pending.json" in workflow
     assert "data/base-known-pending.json" not in workflow
     assert "./build:/work/build" in (root / "docker-compose.yml").read_text()

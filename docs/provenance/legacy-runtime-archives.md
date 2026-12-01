@@ -12,7 +12,7 @@ For a local Windows build, compile SQLite using the
 OpenSSL with the MinGW target for the same architecture. Use the OpenSSL version
 in the packaging lock. The [historical OpenSSL recipe](../../skychart/library/openssl/make_openssl_windows.txt)
 shows the two MinGW target names. Copy the resulting DLLs into a directory
-outside the source tree and set `NAVCELESTE_WINDOWS_RUNTIME_DIR` to that path.
+outside the source tree and set `CELESTE_WINDOWS_RUNTIME_DIR` to that path.
 Include `sqlite3.dll` and the architecture-matching `libssl-3.dll` and
 `libcrypto-3.dll` pair (`-x64` before `.dll` for win64). For external Xplanet
 rendering, also supply a source-built `xplanet.exe`. The app retains native

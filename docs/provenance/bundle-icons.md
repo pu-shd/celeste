@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Cocoa bundle icon selection
 
-The owner approved the three original NavCeleste icons in [cartes #40](https://github.com/pu-shd/navceleste/issues/100#issuecomment-6824128191). The packaging recipe installs AppIcon.icns and selects it through CFBundleIconFile. Preferred SVGs and their exact hashes remain in the packaging repository. Upstream artwork and resources remain unchanged in this fork.
+The owner approved the three original Celeste icons in [cartes #40](https://github.com/pu-shd/celeste/issues/100#issuecomment-6824128191). The packaging recipe installs AppIcon.icns and selects it through CFBundleIconFile. Preferred SVGs and their exact hashes remain in the packaging repository. Upstream artwork and resources remain unchanged in this fork.
 
 Lazarus initializes Application.Icon from the embedded MAINICON resource. Cocoa then uses that runtime image in preference to the application bundle icon. All three Darwin launchers now clear Application.Icon immediately after initialization. Lazarus calls Cocoa with a nil image, restoring the native bundle icon. Other platforms retain their existing startup behavior. These three launchers already belong to the frozen 17-file rebrand footprint; no upstream path is added.
 

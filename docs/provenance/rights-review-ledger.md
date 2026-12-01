@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
-# [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) evidence review: resolved and remaining findings
+# [Cartes #49](https://github.com/pu-shd/celeste/issues/109) evidence review: resolved and remaining findings
 
 This ledger records documented grants, substitutions and retirements in the
-source and installed-data inventories for [issue #109](https://github.com/pu-shd/navceleste/issues/109).
+source and installed-data inventories for [issue #109](https://github.com/pu-shd/celeste/issues/109).
 All three inventories are clear. A single file can appear in more than one
 inventory.
 
@@ -98,7 +98,7 @@ variable-alias loader replaces the last bundled table that lacked a grant.
 
 ## Candidate verification
 
-The source review is complete. The [post-merge source checks](https://github.com/pu-shd/navceleste/actions/runs/46578436823)
+The source review is complete. The [post-merge source checks](https://github.com/pu-shd/celeste/actions/runs/46578436823)
 passed on `cd4e813fe290`. The Apple Silicon `1.0.0-rc.7` provisional candidate
 used the identical source tree at `dc7894d5a630`. Its eight corresponding-source
 components, 70 installed legal files, 47 link maps and SPDX SBOM passed validation.

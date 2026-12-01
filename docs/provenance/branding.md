@@ -9,7 +9,7 @@ their evidence, and inventories all earlier modified and retired upstream files.
 The packaging repository's `docs/upstream-merge.md` describes how to use this
 conflict surface before each whole-tag merge. The existing gate is unchanged.
 
-The owner cleared NavCeleste and requires one identity definition, minimal
+The owner cleared Celeste and requires one identity definition, minimal
 upstream changes and translation overlays. `skychart/cu_branding.pas` owns the
 product name, bundle IDs, URLs, user agent, private directory and About text.
 Callers reference these definitions rather than duplicating product literals.

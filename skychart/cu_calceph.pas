@@ -291,7 +291,7 @@ try
     fileeph[i]:=Pchar(eph_files[i]);
   end;
   // Keep the Sun-to-barycenter path alive while CALCEPH opens the user kernels.
-  eph_files[n]:=slash(CalcephFolder)+'navceleste-sun-de440s.bsp';
+  eph_files[n]:=slash(CalcephFolder)+'celeste-sun-de440s.bsp';
   fileeph[n]:=Pchar(eph_files[n]);
   // open the ephemeris
   ephbody:=calceph_open_array(n+1,fileeph);
