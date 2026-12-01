@@ -37,7 +37,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
-from cartes import archives, branding, fetch, gatekeeper
+from cartes import appbundle, archives, branding, fetch, gatekeeper
 from cartes.boundary import Check
 from cartes.build import DIST_DIR_NAME, BuildPaths, build_lazarus, build_skychart, collect_link_maps
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
@@ -1537,10 +1537,12 @@ def final_test(
                 ]
             )
         )
-        runner.run(guest.command(["/bin/cp", "-R", str(GUEST_MOUNT / folder), str(INSTALL_DIR)]))
+        standalone = appbundle.enabled(version)
+        item = main_bundle if standalone else folder
+        runner.run(guest.command(["/bin/cp", "-R", str(GUEST_MOUNT / item), str(INSTALL_DIR)]))
         runner.run(guest.command(["/usr/bin/hdiutil", "detach", str(GUEST_MOUNT)]), check=False)
-        installed = INSTALL_DIR / folder
-        app = installed / main_bundle
+        installed = INSTALL_DIR / item
+        app = installed if standalone else installed / main_bundle
         inherited, _ = _quarantine(runner, guest, app)
         if not inherited:
             # Finder propagates quarantine from a quarantined image; cp may not.
@@ -1570,6 +1572,15 @@ def final_test(
             libs = _bundle_libraries(runner, guest, pid, installed)
             loaded = ", ".join(libs) or "none of its own libraries yet"
             launch = Check(launch.name, launch.result, f"{launch.detail}; loaded: {loaded}")
+        if standalone and launch.result == "pass":
+            renderer = app / "Contents/Helpers/xplanet"
+            probe = runner.run(guest.command([str(renderer), "--version"]), check=False)
+            if probe.returncode != 0 or not probe.stdout.startswith("Xplanet "):
+                launch = Check(
+                    launch.name, "fail", f"embedded Xplanet did not start: {probe.stderr}"
+                )
+            else:
+                launch = Check(launch.name, "pass", f"{launch.detail}; embedded Xplanet starts")
         checks.append(launch)
         if ask is not None:
             notify(f"Use {folder} in the VM window to answer each question.")

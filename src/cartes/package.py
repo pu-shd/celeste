@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from cartes import branding, config, sourcebundle
+from cartes import appbundle, branding, config, sourcebundle
 from cartes.errors import IntegrityError
 from cartes.fsutil import sha256_file
 from cartes.locks import UpstreamLock
@@ -69,6 +69,20 @@ Support and source requests: {support_url}
 """
 
 
+PRODUCT_APP_README = """{product} {version} for macOS ({arch})
+
+{attribution}
+Upstream source version: {upstream}.
+
+Drag {main_bundle} onto the Applications link. Then open it in Applications.
+
+The combined application is distributed under GPL-3.0-or-later. Full component
+license texts and credits are in Contents/Resources/LICENSES and NOTICES.txt.
+Source code, patches and build scripts accompany the candidate as {source_name}.
+Support and source requests: {support_url}
+"""
+
+
 def dmg_readme(identity: branding.Identity, version: str, arch: str, source_name: str) -> str:
     config.parse_version(version)
     if arch != "arm64" or (identity.version is not None and identity.version != version):
@@ -86,7 +100,10 @@ def dmg_readme(identity: branding.Identity, version: str, arch: str, source_name
         upstream=identity.constants.get("ProductUpstreamVersion", "historical candidate"),
         support_url=identity.constants["ProductSupportURL"],
     )
-    return (PRODUCT_README if identity.version else README).format(**values)
+    template = PRODUCT_README if identity.version else README
+    if appbundle.enabled(version):
+        template = PRODUCT_APP_README
+    return template.format(**values)
 
 
 def notarization_zip(runner: Runner, dist: Path, dest: Path) -> Path:
@@ -98,19 +115,33 @@ def notarization_zip(runner: Runner, dist: Path, dest: Path) -> Path:
 
 
 def create_dmg(
-    runner: Runner, dist: Path, dest: Path, version: str, arch: str, source_name: str
+    runner: Runner,
+    dist: Path,
+    dest: Path,
+    version: str,
+    arch: str,
+    source_name: str,
+    *,
+    identity: branding.Identity | None = None,
 ) -> Path:
-    identity = (
-        branding.validate_distribution(dist)
-        if (dist / branding.IDENTITY_FILENAME).exists()
-        else None
-    )
+    standalone = appbundle.enabled(version)
+    if not standalone:
+        identity = (
+            branding.validate_distribution(dist)
+            if (dist / branding.IDENTITY_FILENAME).exists()
+            else None
+        )
+    if standalone and identity is None:
+        raise IntegrityError("standalone DMG requires the canonical product identity")
+    item = appbundle.packaged_app(dist, identity) if standalone and identity else dist
     folder = identity.name if identity else dist.name
     main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         staging = Path(tmp) / "staging"
         staging.mkdir()
-        runner.run(["/usr/bin/ditto", str(dist), str(staging / folder)])
+        runner.run(
+            ["/usr/bin/ditto", str(item), str(staging / (item.name if standalone else folder))]
+        )
         (staging / "Applications").symlink_to("/Applications")
         (staging / "README.txt").write_text(
             dmg_readme(identity, version, arch, source_name)

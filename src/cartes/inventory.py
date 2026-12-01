@@ -62,13 +62,16 @@ class Entry:
         }
 
 
-def scan(root: Path) -> list[Entry]:
+def scan(root: Path, *, top_level: str | None = None) -> list[Entry]:
     """Walk root; reject special files and symlinks that escape the tree."""
     if not root.is_dir():
         raise IntegrityError(f"bundle root {root} does not exist")
     real_root = root.resolve()
     entries: list[Entry] = []
     for dirpath, dirnames, filenames in os.walk(root):
+        if top_level is not None and Path(dirpath) == root:
+            dirnames[:] = [name for name in dirnames if name == top_level]
+            filenames = [name for name in filenames if name == top_level]
         dirnames.sort()
         for name in sorted(dirnames) + sorted(filenames):
             path = Path(dirpath) / name
