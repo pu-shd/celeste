@@ -507,6 +507,9 @@ type
     procedure MenuUpdGrsClick(Sender: TObject);
     procedure MenuUpdSatelliteClick(Sender: TObject);
     procedure MenuUpdSoftClick(Sender: TObject);
+    {$ifdef LCLCocoa}
+    procedure ShowMacSettings(Sender: TObject);
+    {$endif}
     procedure MosaicExecute(Sender: TObject);
     procedure MouseModeExecute(Sender: TObject);
     procedure MultiFrame1CreateChild(Sender: TObject);
@@ -897,6 +900,7 @@ implementation
 {$R *.lfm}
 
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation,
+  {$ifdef LCLCocoa}CocoaConfig, cu_sparkle_updates,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -1358,6 +1362,9 @@ begin
   end;
   InitTimer.Enabled := True;
   InitOK := True;
+  {$ifdef LCLCocoa}
+  StartSparkleUpdates;
+  {$endif}
   if VerboseMsg then
     WriteTrace('Exit Tf_main.FormShow');
 end;
@@ -2732,6 +2739,9 @@ var
   step, buf: string;
   i: integer;
   c: TBGRAPixel;
+  {$ifdef LCLCocoa}
+  MacMenu, MacItem: TMenuItem;
+  {$endif}
   {$ifdef mswindows}
   Registry: TRegistry;
   {$endif}
@@ -2745,6 +2755,28 @@ begin
        OnDestroy:=nil;
        exit;
     end;
+
+    {$ifdef LCLCocoa}
+    MacMenu := TMenuItem.Create(Self);
+    MacItem := TMenuItem.Create(MacMenu);
+    MacItem.Caption := 'About ' + ProductName;
+    MacItem.OnClick := @HelpAbout1Execute;
+    MacMenu.Add(MacItem);
+    MacItem := TMenuItem.Create(MacMenu);
+    MacItem.Caption := rsCheckForUpdates + Ellipsis;
+    MacItem.OnClick := @MenuUpdSoftClick;
+    MacMenu.Add(MacItem);
+    MacItem := TMenuItem.Create(MacMenu);
+    MacItem.Caption := '-';
+    MacMenu.Add(MacItem);
+    MacItem := TMenuItem.Create(MacMenu);
+    MacItem.Caption := 'Settings' + Ellipsis;
+    MacItem.ShortCut := Menus.ShortCut(VK_OEM_COMMA, [ssMeta]);
+    MacItem.OnClick := @ShowMacSettings;
+    MacMenu.Add(MacItem);
+    CocoaConfigMenu.appMenu.customMenus := MacMenu;
+    MenuHelpAbout.Visible := False;
+    {$endif}
 
     lclver := lcl_version;
     buf := LCLPlatformDirNames[WidgetSet.LCLPlatform];
@@ -2831,7 +2863,7 @@ begin
     TabControl1.height:=TabControl1.height+10;
     TabControl1.DragMode:=dmManual;
     {$endif}
-    {$ifdef WithUpdateMenu}
+    {$if defined(WithUpdateMenu) and not defined(LCLCocoa)}
     MenuUpdSoft.Visible := True;
     {$else}
     MenuUpdSoft.Visible := False;
@@ -12840,8 +12872,18 @@ end;
 
 procedure Tf_main.MenuUpdSoftClick(Sender: TObject);
 begin
+  {$ifdef LCLCocoa}
+  if CheckForSparkleUpdates then Exit;
+  {$endif}
   ExecuteFile(ProductReleasesURL);
 end;
+
+{$ifdef LCLCocoa}
+procedure Tf_main.ShowMacSettings(Sender: TObject);
+begin
+  ShowSparkleSettings;
+end;
+{$endif}
 
 procedure Tf_main.ToolBarFOVResize(Sender: TObject);
 var

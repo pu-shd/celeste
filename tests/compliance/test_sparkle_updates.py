@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Celeste contributors
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_macos_update_menu_uses_sparkle_and_keeps_the_release_link() -> None:
+    main = (ROOT / "skychart/pu_main.pas").read_text(encoding="latin1")
+    menu = main.split("procedure Tf_main.MenuUpdSoftClick", 1)[1].split("end;", 1)[0]
+    assert "{$ifdef LCLCocoa}" in menu
+    assert menu.index("CheckForSparkleUpdates") < menu.index("ExecuteFile(ProductReleasesURL)")
+    first_show = main.split("procedure Tf_main.FormShow", 1)[1].split(
+        "procedure Tf_main.InitTimerTimer", 1
+    )[0]
+    assert "StartSparkleUpdates" in first_show
+
+
+def test_cocoa_application_menu_has_about_updates_and_settings() -> None:
+    main = (ROOT / "skychart/pu_main.pas").read_text(encoding="latin1")
+    menu = main.split("MacMenu := TMenuItem.Create(Self);", 1)[1].split("{$endif}", 1)[0]
+    assert "MacItem.Caption := 'About ' + ProductName;" in menu
+    assert "MacItem.OnClick := @HelpAbout1Execute;" in menu
+    assert "MacItem.Caption := rsCheckForUpdates + Ellipsis;" in menu
+    assert "MacItem.OnClick := @MenuUpdSoftClick;" in menu
+    assert "MacItem.Caption := 'Settings' + Ellipsis;" in menu
+    assert "Menus.ShortCut(VK_OEM_COMMA, [ssMeta])" in menu
+    assert "CocoaConfigMenu.appMenu.customMenus := MacMenu;" in menu
+
+
+def test_settings_use_the_native_sparkle_preference() -> None:
+    sparkle = (ROOT / "skychart/cu_sparkle_updates.pas").read_text()
+    assert "NSWindow.alloc.initWithContentRect" in sparkle
+    assert "NSButton.alloc.initWithFrame" in sparkle
+    assert "Updater.automaticallyChecksForUpdates" in sparkle
+    assert (
+        "Controller.updater.setAutomaticallyChecksForUpdates(Sender.state = NSOnState)" in sparkle
+    )
+
+
+def test_releases_refresh_the_packaging_branch_pages_workflow() -> None:
+    workflow = (ROOT / ".github/workflows/pages.yml").read_text()
+    assert "types: [published, edited, deleted, unpublished]" in workflow
+    assert 'gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref packaging' in workflow
