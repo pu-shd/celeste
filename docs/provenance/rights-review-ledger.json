@@ -4,7 +4,7 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 68,
+    "reuse": 61,
     "scancode": 0,
     "installed_data": 0
   },
@@ -650,62 +650,6 @@
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "system_integration/MacOSX/data/openssl-mac.tgz",
-        "sha256": "ed46ca9aaf5e06f67de72430a31981a9be8898767ec51de03297d59cc42571d5",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/38"
-      },
-      {
-        "path": "system_integration/MacOSX/data/xplanet-mac.tgz",
-        "sha256": "876fa1a6f156505c9813d1d4bcfe5f39ca8e0316ec1e43b1bba1aa4e4f6bf025",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/38"
-      },
-      {
-        "path": "system_integration/Windows/data/openssl-win32.zip",
-        "sha256": "b792e3c1c75011d3bafa58b3dcc483071a6dce30bd8d696e6b3999abd14c0571",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/38"
-      },
-      {
-        "path": "system_integration/Windows/data/openssl-win64.zip",
-        "sha256": "cfc793bd812ab2c577eebf12bcda438b07e69dbf6239776f929c28eed1d800b9",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/38"
-      },
-      {
-        "path": "system_integration/Windows/data/sqlite3.zip",
-        "sha256": "d234763f0856a88abcdf89d69106ad58c83ce1d6f2913726c6ebb51fe1eadfb4",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/38"
-      },
-      {
-        "path": "system_integration/Windows/data/sqlite3_x64.zip",
-        "sha256": "ba2f971c1bb80de9b6605b4d90c8fdf2b52e93d41fcb05999cd30283724fe9c6",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/38"
-      },
-      {
-        "path": "system_integration/Windows/data/xplanet-windows.zip",
-        "sha256": "0c30a4f74f3eadb83dc0b5364ec63bec92f51913c1e24a4650420b4a87212725",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/38"
       },
       {
         "path": "tools/Lazarus_Patch/PascalScriptCOM.patch",
@@ -1620,6 +1564,13 @@
     "skychart/sample_client/Qt/readme": "85633863d12134cd8d53fb5c53b5e4bf7c009722f674d4598cdea357767ae4bc",
     "skychart/sample_client/Qt/tcpClient.cpp": "cd06bafb7f1bf59f5ac07a067446ca8ce19f3782ab565167e1bd7f7f9ca88b4b",
     "skychart/sample_client/Qt/tcpClient.h": "9a95d84405f3c454a68c907a81faa4cc64adae4c76f7fd10f29bd19df7ed5bf9",
+    "system_integration/MacOSX/data/openssl-mac.tgz": "ed46ca9aaf5e06f67de72430a31981a9be8898767ec51de03297d59cc42571d5",
+    "system_integration/MacOSX/data/xplanet-mac.tgz": "876fa1a6f156505c9813d1d4bcfe5f39ca8e0316ec1e43b1bba1aa4e4f6bf025",
+    "system_integration/Windows/data/openssl-win32.zip": "b792e3c1c75011d3bafa58b3dcc483071a6dce30bd8d696e6b3999abd14c0571",
+    "system_integration/Windows/data/openssl-win64.zip": "cfc793bd812ab2c577eebf12bcda438b07e69dbf6239776f929c28eed1d800b9",
+    "system_integration/Windows/data/sqlite3.zip": "d234763f0856a88abcdf89d69106ad58c83ce1d6f2913726c6ebb51fe1eadfb4",
+    "system_integration/Windows/data/sqlite3_x64.zip": "ba2f971c1bb80de9b6605b4d90c8fdf2b52e93d41fcb05999cd30283724fe9c6",
+    "system_integration/Windows/data/xplanet-windows.zip": "0c30a4f74f3eadb83dc0b5364ec63bec92f51913c1e24a4650420b4a87212725",
     "tools/cat/abell/ReadMe": "6d2cd940e60f5e5f1ff76274f603e7576115918499374ee895b87f3a5e75d385",
     "tools/cat/abell/abell.prj": "0434e127f9e9bc44c18a08f3f69ab7998aa3d22ceb23cd0c43cf7bdb28936f10",
     "tools/cat/abell/zwicky.prj": "9d1779b1f419c74366745af6c6b307213a1502d188b31335f16f6e0f1df88919",

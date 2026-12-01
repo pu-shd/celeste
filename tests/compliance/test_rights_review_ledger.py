@@ -19,7 +19,7 @@ def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> 
         ],
         "installed_data": json.loads((ROOT / "data/known-pending.json").read_text()),
     }
-    assert ledger["counts"] == {"reuse": 68, "scancode": 0, "installed_data": 0}
+    assert ledger["counts"] == {"reuse": 61, "scancode": 0, "installed_data": 0}
     for category, actual in sources.items():
         rows = ledger["pending"][category]
         assert len(rows) == len(actual)

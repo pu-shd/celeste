@@ -1,3 +1,4 @@
+# Modified by catoastro contributors, 2026.
 #
 #   Makefile.fpc for Skychart
 #
@@ -23,9 +24,9 @@ all: skychart_all varobs_all
 
 ifeq ($(OS_TARGET),win32)
 install: 
-	.\install.cmd $(PREFIX)
+	.\install.cmd "$(PREFIX)" $(OS_TARGET)
 uninstall: 
-	.\uninstall.cmd $(PREFIX)
+	.\uninstall.cmd "$(PREFIX)"
 data:
 	$(MAKE) -C tools all
 install_data:
@@ -35,9 +36,9 @@ uninstall_data:
 else
 ifeq ($(OS_TARGET),win64)
 install: 
-	.\install.cmd $(PREFIX)
+	.\install.cmd "$(PREFIX)" $(OS_TARGET)
 uninstall: 
-	.\uninstall.cmd $(PREFIX)
+	.\uninstall.cmd "$(PREFIX)"
 data:
 	$(MAKE) -C tools all
 install_data:
@@ -80,13 +81,13 @@ installdbg:
 uninstall: 
 	./uninstall.sh $(PREFIX)
 install_win: 
-	./install_win.sh win32 $(PREFIX)
+	./install_win.sh win32 "$(PREFIX)"
 uninstall_win: 
-	./uninstall_win.sh $(PREFIX)
+	./uninstall_win.sh "$(PREFIX)"
 install_win64:
-	./install_win.sh win64 $(PREFIX)
+	./install_win.sh win64 "$(PREFIX)"
 uninstall_win64: 
-	./uninstall_win.sh $(PREFIX)
+	./uninstall_win.sh "$(PREFIX)"
 install_win_data:
 	\$(MAKE) -C tools install_win 
 install_win_doc:

@@ -1,19 +1,9 @@
 #!/bin/bash
 # Modified by catoastro contributors, 2026.
+set -euo pipefail
 
-destdir=$1
-
-if [ -z "$destdir" ]; then
-   export destdir=/tmp/skychart
-fi
-
-echo Uninstall skychart from $destdir
-
-rm -fv $destdir/skychart.exe
-rm -fv $destdir/cdcicon.exe
-rm -fv $destdir/varobs.exe
-rm -fv $destdir/varobs_lpv_bulletin.exe
-rm -fv $destdir/libgetdss.dll
-rm -fv $destdir/sqlite3.dll
-rm -fv $destdir/libFPlanetRender.dll
-rm -fv $destdir/zlib1.dll
+destdir=${1:-/tmp/skychart}
+rm -fv -- "$destdir"/{skychart.exe,cdcicon.exe,catgen.exe,varobs.exe,varobs_lpv_bulletin.exe}
+rm -fv -- "$destdir"/{libcdcwcs.dll,libchealpix.dll,libcalceph.dll,sqlite3.dll}
+rm -fv -- "$destdir"/{libssl-3.dll,libcrypto-3.dll,libssl-3-x64.dll,libcrypto-3-x64.dll}
+rm -fv -- "$destdir"/{libgetdss.dll,libFPlanetRender.dll,zlib1.dll,data/planet/xplanet.exe}
