@@ -10,6 +10,7 @@ The app includes sky charts, object catalogs, and support for INDI mounts.
 
 - [Project and source information](README.Celeste.md)
 - [Build and packaging documentation](https://github.com/pu-shd/celeste/blob/packaging/docs/build.md)
+- [Chart automation and planet rendering settings](docs/provenance/startup-behavior.md)
 - [Help and issue reports](https://github.com/pu-shd/celeste/issues)
 
 ## Original SkyChart project information

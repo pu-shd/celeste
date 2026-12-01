@@ -6544,7 +6544,7 @@ begin
   cfgm.ServerIPaddr := '127.0.0.1';
   cfgm.ServerIPport := '3292'; // x'CDC' :o)
   cfgm.TextOnlyDetail := False;
-  cfgm.AutostartServer := True;
+  cfgm.AutostartServer := False;
   cfgm.ServerCoordSys:=1;
   ServerCoordSystem:=TServerCoordSys(cfgm.ServerCoordSys);
   cfgm.db := slash(dbdir) + (defaultSqliteDB);
@@ -6694,7 +6694,7 @@ begin
   def_cfgplot.starsize := 13;
   def_cfgplot.starplot := 2;
   def_cfgplot.nebplot := 1;
-  def_cfgplot.plaplot := 2;
+  def_cfgplot.plaplot := 1;
   def_cfgplot.TransparentPlanet := False;
   def_cfgplot.AutoSkycolor := False;
   def_cfgplot.DSOColorFillAst := True;
@@ -8111,8 +8111,8 @@ begin
         cfgm.ServerIPaddr := ReadString(section, 'ServerIPaddr', cfgm.ServerIPaddr);
         cfgm.ServerIPport := ReadString(section, 'ServerIPport', cfgm.ServerIPport);
         cfgm.TextOnlyDetail := ReadBool(section, 'TextOnlyDetail', cfgm.TextOnlyDetail);
-        cfgm.AutostartServer :=
-          ReadBool(section, 'AutostartServer', cfgm.AutostartServer);
+        // The old key could contain the previous default rather than a user choice.
+        cfgm.AutostartServer := ReadBool(section, 'AutostartServerOptIn', False);
         cfgm.ServerCoordSys :=
           ReadInteger(section, 'ServerCoordSys', cfgm.ServerCoordSys);
         ServerCoordSystem:=TServerCoordSys(cfgm.ServerCoordSys);
@@ -9466,7 +9466,7 @@ begin
         WriteString(section, 'ServerIPaddr', cfgm.ServerIPaddr);
         WriteString(section, 'ServerIPport', cfgm.ServerIPport);
         WriteBool(section, 'TextOnlyDetail', cfgm.TextOnlyDetail);
-        WriteBool(section, 'AutostartServer', cfgm.AutostartServer);
+        WriteBool(section, 'AutostartServerOptIn', cfgm.AutostartServer);
         WriteInteger(section, 'ServerCoordSys', cfgm.ServerCoordSys);
         WriteString(section, 'db', cfgm.db);
         WriteString(section, 'ImagePath', cfgm.ImagePath);

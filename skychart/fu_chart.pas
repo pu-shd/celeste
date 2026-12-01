@@ -4099,7 +4099,7 @@ begin
           gw := sc.planet.JupGRS(sc.cfgsc.GRSlongitude, sc.cfgsc.GRSdrift, sc.cfgsc.GRSjd, cjd)
         else
           gw := 0;
-        GetXplanet(Xplanetversion, '', searchdir, '200x200', slash(Tempdir) +
+        GetXplanet(GetXPlanetVersion, '', searchdir, '200x200', slash(Tempdir) +
           'info.png', ipla, 0, gw, cjd, i, r);
         r.Free;
         if i = 0 then
@@ -4112,7 +4112,7 @@ begin
       searchdir := slash(appdir) + slash('data') + 'planet';
       r := TStringList.Create;
       gw := 0;
-      GetXplanet(Xplanetversion, '', searchdir, '200x200', slash(Tempdir) +
+      GetXplanet(GetXPlanetVersion, '', searchdir, '200x200', slash(Tempdir) +
         'info.png', isat, 0, gw, cjd, i, r);
       r.Free;
       if i = 0 then

@@ -95,7 +95,6 @@ type
       Shift: TShiftState; X, Y: integer);
     procedure labelMouseLeave(Sender: TObject);
     procedure Setstarshape(Value: Tbitmap);
-    procedure InitXPlanetRender;
     procedure SetImage(Value: TCanvas);
     procedure InitStarBmp;
     procedure SetBGRATransparencyFromLuminance(bmp: TBGRABitmap;
@@ -274,8 +273,6 @@ begin
   TransparentColor.green := 0;
   TransparentColor.blue := 0;
   TransparentColor.alpha := 65535;
-  InitXPlanetRender;
-
   editlabelmenu := Tpopupmenu.Create(self);
   editlabelmenu.AutoPopup := True;
   editlabelmenu.OnPopup := editlabelmenuPopup;
@@ -543,12 +540,6 @@ begin
 
   end;
 
-end;
-
-procedure TSplot.InitXPlanetRender;
-begin
-  Xplanetversion := GetXPlanetVersion;
-  Xplanetrender := (Xplanetversion <> '0.0.0');
 end;
 
 procedure TSplot.FlushCnv;
@@ -2260,7 +2251,7 @@ begin
       CloseFile(f);
 
       GetXplanet_Plain(
-        Xplanetversion,
+        GetXPlanetVersion,
         searchdir,
         bsize,
         OutputFile,

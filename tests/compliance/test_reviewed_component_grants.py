@@ -46,7 +46,7 @@ GROUPS = {
     },
     "skychart/component/synapse/": {"jedi.inc", "kylix.inc", "laz_synapse.pas"},
     "skychart/library/wcs/": {"fortwcs.c", "imhfile.c", "webread.c", "worldpos.c"},
-    "skychart/": {"pu_about.lfm", "pu_splash.lfm"},
+    "skychart/": {"pu_about.lfm"},
     "varobs/": {"splashunit.lfm"},
 }
 PATHS = {prefix + name for prefix, names in GROUPS.items() for name in names}
@@ -55,7 +55,7 @@ PATHS = {prefix + name for prefix, names in GROUPS.items() for name in names}
 def test_reviewed_component_grants_resolve_exact_preexisting_findings() -> None:
     grants = source_grants.load(ROOT, required=True)
     exceptions = json.loads((ROOT / "config/scancode-known-exceptions.json").read_text())["files"]
-    assert len(PATHS) == 37
+    assert len(PATHS) == 36
     assert PATHS <= grants.keys()
     assert PATHS.isdisjoint(exceptions)
     rows = []

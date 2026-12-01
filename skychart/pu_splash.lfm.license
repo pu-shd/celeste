@@ -1,0 +1,7 @@
+SPDX-FileCopyrightText: Patrick Chevalley and contributors
+SPDX-FileCopyrightText: 2026 Celeste contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Modified by catoastro contributors, 2026.
+Replace the old splash bitmap and UI text with a live Celeste title, version,
+upstream attribution and license label.

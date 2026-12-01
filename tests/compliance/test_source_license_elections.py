@@ -47,7 +47,7 @@ def test_exact_source_grants_resolve_known_classifier_failures() -> None:
     result = scan_policy.check(ROOT, report, {}, expected={row["path"] for row in rows})
     assert result["result"] == "pass"
     assert result["exceptions"] == []
-    assert len(result["interpretations"]) == 46
+    assert len(result["interpretations"]) == 45
 
 
 def test_existing_o4_ntp_choice_is_compatible_with_the_reviewed_policy() -> None:
@@ -124,7 +124,7 @@ def test_source_grants_reject_changed_inventory_and_supporting_evidence(tmp_path
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)
-    assert len(source_grants.load(tmp_path, required=True)) == 46
+    assert len(source_grants.load(tmp_path, required=True)) == 45
     target = tmp_path / source_grants.MANIFEST
     target.write_bytes(target.read_bytes() + b" ")
     with pytest.raises(ValueError, match="inventory changed"):

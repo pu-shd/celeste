@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 MANIFEST = "docs/provenance/source-license-elections.json"
-MANIFEST_SHA256 = "06213692b83a34d3a0640fa50ba37402bc52285b07045fa49a8de476ba20241b"
+MANIFEST_SHA256 = "9de7e23d729918d4f3716456e2169cbb673f5cf6bb3651cfdde11d4cd0f7762e"
 MODIFICATION_NOTICE = b"{ Modified by catoastro contributors, 2026. }\n"
 
 

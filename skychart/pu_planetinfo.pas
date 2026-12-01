@@ -2447,7 +2447,7 @@ begin
     aConfig:='xplanet3.config';   // config without Earth, to avoid to draw earth surface in front of the planet
 
   GetXplanet_Plain(
-    Xplanetversion,searchdir,sz,slash(Tempdir)+'info2.png',
+    GetXPlanetVersion,searchdir,sz,slash(Tempdir)+'info2.png',
       0,gw,config.CurJDTT,irc,r,rectangular, fov,
       UseOriginFile, UseLatLong,
       UseOrigin, origin,
