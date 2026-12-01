@@ -333,3 +333,29 @@ def test_fork_edit_is_pinned_after_its_reviewed_upstream_base(tmp_path: Path) ->
         ]
         == "pass"
     )
+
+
+def test_documented_fork_retirement_keeps_prior_review(tmp_path: Path) -> None:
+    merged_tree(tmp_path)
+    (tmp_path / "rights.md").write_text("review evidence")
+    (tmp_path / "unit.pas").unlink()
+    entry = {
+        "after_tag": "upstream/4.3-5065",
+        "before": blob("fork with upstream fix"),
+        "after": None,
+        "issue": 109,
+        "evidence": "rights.md",
+    }
+    records = merge()
+    result = compare(
+        tmp_path, inventory(), {}, upstream_merges=records, fork_edits={"unit.pas": entry}
+    )
+    assert result["result"] == "pass", result["errors"]
+    assert "unit.pas" in result["retired"]
+    entry["before"] = blob("unreviewed replacement")
+    assert (
+        compare(tmp_path, inventory(), {}, upstream_merges=records, fork_edits={"unit.pas": entry})[
+            "result"
+        ]
+        == "fail"
+    )

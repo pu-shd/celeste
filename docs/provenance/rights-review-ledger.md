@@ -9,10 +9,10 @@ scientific inputs, remove languages/features, alter approved imagery or perform
 any release stage. [Cartes #49](https://github.com/pu-shd/navceleste/issues/109) and both corresponding packaging review entries remain
 open. Counts overlap and are not independent legal problems.
 
-| Inventory | Before | Remaining | Resolved in this pass |
+| Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 468 | 33 |
-| ScanCode review exceptions | 62 | 20 | 42 |
+| REUSE metadata exceptions | 501 | 445 | 56 |
+| ScanCode review exceptions | 62 | 7 | 55 |
 | Installed-data rights records | 133 | 108 | 25 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
@@ -24,6 +24,9 @@ CI verifies the full inventory against the starting fingerprint.
 
 ## Established evidence
 
+- [Superseded source](retired-unlicensed-sources.md): retired the old Gaia
+  converters, contributed Qt client example and unused WCSTools files from
+  the release source tree. Their existing alternatives remain available.
 - [IERS leap-second table](leap-seconds.md): the publisher's public-domain
   snapshot replaces the expired bundled file. The 28 numerical records match.
   Both application readers now handle the publisher's space-separated rows.
@@ -75,12 +78,9 @@ CI verifies the full inventory against the starting fingerprint.
 The exact paths and identities are in the ledger. Source-only inventories also
 contain catalog tools/inputs, examples, documentation and original assets not
 installed in the app. They still need review before distributing the full
-source archive; this pass does not silently exclude them. The 20 ScanCode
-records identify original source artwork, the retained MAL document, a
-separately credited timezone unit, WCSTools files with unresolved original or
-derived-code terms (including a binary editor-recovery artifact), and Qt
-example-client files. Their issue labels are historical tracking links, not
-proof that the remaining rights are approved.
+source archive. Seven ScanCode records remain across original source artwork,
+the retained MAL document, a separately credited timezone unit, and WCSTools
+files with unresolved original or derived-code terms.
 
 No third party was contacted. Cases requiring permission need an owner-sent
 request. Replacement/removal choices should identify the intended language,
