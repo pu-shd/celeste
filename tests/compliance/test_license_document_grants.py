@@ -12,7 +12,13 @@ import pytest
 from tools.compliance import scan_policy
 
 ROOT = Path(__file__).resolve().parents[2]
-PATHS = {"skychart/gpl.txt", "skychart/library/catalog/gpl.txt", "skychart/library/wcs/COPYING"}
+MAL = "skychart/component/libsql/ModifiedArtisticLicense.txt"
+PATHS = {
+    MAL,
+    "skychart/gpl.txt",
+    "skychart/library/catalog/gpl.txt",
+    "skychart/library/wcs/COPYING",
+}
 
 
 def test_verbatim_license_documents_are_distinguished_from_program_grants() -> None:
@@ -25,7 +31,10 @@ def test_verbatim_license_documents_are_distinguished_from_program_grants() -> N
     rows = []
     for name, record in records.items():
         content = (ROOT / name).read_bytes()
-        assert b"Everyone is permitted to copy and distribute verbatim copies" in content
+        if name == MAL:
+            assert b"1. You may make and give away copies" in content
+        else:
+            assert b"Everyone is permitted to copy and distribute verbatim copies" in content
         assert license_documents.resolve(records, name, content, record["scan_expression"])
         assert (
             license_documents.resolve(records, name, content + b" ", record["scan_expression"])
@@ -75,7 +84,7 @@ def test_license_document_inventory_and_evidence_fail_closed(tmp_path: Path) -> 
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)
-    assert len(license_documents.load(tmp_path, required=True)) == 3
+    assert set(license_documents.load(tmp_path, required=True)) == PATHS
     for name in [license_documents.MANIFEST, *document["evidence"]]:
         target = tmp_path / name
         raw = target.read_bytes()
