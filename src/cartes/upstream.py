@@ -164,7 +164,8 @@ def open_fork_notice(runner: Runner, repo: str, proposal: dict[str, Any]) -> dic
         f"Upstream **{version}** is available at `{commit}`.\n\n"
         f"Original repository: {proposal['upstream']['url']}\n"
         f"Current fork: {proposal['fork']['url']} at `{proposal['fork']['commit']}`.\n\n"
-        "Review the upstream diff and merge through a fork PR before changing the packaging pin. "
+        "Review the tagged delta in a separate review clone and adapt approved changes on a "
+        "Celeste branch before changing the packaging pin. "
         "Check removed components, frozen clean-room evidence, license/data inventories, "
         "link maps, full VM build and automated native tests. Do not replace the fork pin "
         "with an upstream commit. No release is started by this notice.\n"
@@ -180,7 +181,7 @@ def open_fork_notice(runner: Runner, repo: str, proposal: dict[str, Any]) -> dic
                 "--repo",
                 repo,
                 "--title",
-                f"Upstream {version}: reviewed fork merge required",
+                f"Upstream {version}: integration review",
                 "--body-file",
                 str(path),
             ]

@@ -197,9 +197,11 @@ def issue_body(delta: dict[str, Any], rules: dict[str, Any]) -> str:
             if found["replaced"] or found["data"]
             else ""
         )
-        + "Follow [the merge procedure](../blob/packaging/docs/upstream-merge.md): "
-        "whole tags through a fork PR, delta licensing/provenance review, all fork gates, "
-        "then a packaging pin PR and full VM build plus automated native test. "
+        + "Follow [the merge procedure](../blob/packaging/docs/upstream-merge.md). "
+        "Review the full tagged delta in a separate review clone. "
+        "After licensing and provenance review, adapt approved changes on a Celeste branch. "
+        "Run the history check and all fork gates, then update the packaging pin and "
+        "run the full VM build and automated native tests. "
         "Clean-room replacements must use a new spec and separate review/implementation "
         "processes; never port by reading upstream replacement code.\n\n"
         "This notice changes no pin and starts no PR, merge or release. "
@@ -272,7 +274,7 @@ def upsert(
                 "--repo",
                 repo,
                 "--title",
-                f"Upstream {delta['to']}: reviewed fork merge required",
+                f"Upstream {delta['to']}: integration review",
                 "--body-file",
                 str(path),
             ]

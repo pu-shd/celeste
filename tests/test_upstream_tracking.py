@@ -334,3 +334,6 @@ def test_issue_body_links_the_merge_procedure_on_packaging(repo_root: Path) -> N
     assert "(../blob/packaging/docs/upstream-merge.md)" in body
     assert (Path(__file__).parents[1] / "docs/upstream-merge.md").is_file()
     assert "blob/celeste/" not in body
+    assert "separate review clone" in body
+    assert "adapt approved changes" in body
+    assert "whole tags through a fork PR" not in body
