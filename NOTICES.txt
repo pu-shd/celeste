@@ -163,9 +163,8 @@ Navigation and Ancillary Information Facility (NAIF), SPICE system.
 https://naif.jpl.nasa.gov/naif/rules.html
 
 The current default extracted kernels and long-span fitted output derive from
-DE441. The legacy short-span DE440 file data/jpleph/lnxp2000p2050.440 remains
-bundled and is credited separately here; it is not the default DE441 kernel.
-The former DE406 defaults were retired.
+DE441. This replaces the former DE406 defaults and the legacy short-span
+DE440 file data/jpleph/lnxp2000p2050.440.
 The separate cdcsun.bsp Sun kernel retains its pinned NAIF-distributed source.
 Source URLs, intervals, hashes and fitting/extraction methods are retained in
 the ephemeris provenance. NAIF license/disclaimer terms remain applicable;

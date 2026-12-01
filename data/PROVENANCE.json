@@ -12423,18 +12423,6 @@
       "evidence_sha256": "c2a7f1acff36a553804ab34a55a17ba129e51164c1ad0a0027d2e4772874abfe"
     },
     {
-      "path": "data/jpleph/lnxp2000p2050.440",
-      "source_path": "BaseData/data_jpleph.tgz",
-      "archive_member": "data/jpleph/lnxp2000p2050.440",
-      "source_archive_sha256": "29efbc813d41cefaa095763e061edcef4c9d0c638be18f64323b17070d10bd23",
-      "sha256": "73bb84b42c4a8bdbac003202cc350c3d22c221859578e3bfe6041d2e3527918b",
-      "size": 4772384,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/BaseData/data_jpleph.tgz",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/language/lclstrconsts.ca.po",
       "source_path": "tools/data/language/lclstrconsts.ca.po",
       "sha256": "e82ab14d6d85eda585565608cdf91004c601fd667adba4bc23ed41b4849d7935",

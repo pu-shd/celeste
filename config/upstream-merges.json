@@ -230,6 +230,16 @@
     }
   ],
   "fork_edits": {
+    "BaseData/data_jpleph.tgz": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-de440.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "30681a5a0f3dbab6760daa785ce0640124eff323"
+      },
+      "after": null
+    },
     "skychart/component/synapse/synautil.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -3072,6 +3082,26 @@
       },
       "after": null
     },
+    "tools/data/jpleph/asc2eph2000-2050.f": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-de440.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7e089e70838ddf9b0af75ccc3f24a2bb6c884db9"
+      },
+      "after": null
+    },
+    "tools/data/jpleph/makeeph.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-de440.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "db58137e2bc8930db69ed21f266276a38c3349a8"
+      },
+      "after": null
+    },
     "tools/data/language/launchpad/copytr.sh": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -3804,6 +3834,32 @@
       "after": {
         "mode": "100755",
         "git_blob_sha1": "3d98ceec4dfd892c8fbed0a1633b5313867e4428"
+      }
+    },
+    "tools/install_data.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-de440.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "4b83523fcf21d2ecb277a59319f9fe976a4e9234"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "8e930f13c525acf8e60f61cf3b7a4390de8f2518"
+      }
+    },
+    "tools/install_win_data.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/retired-de440.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "9bc5fcaeaba6d2641ad711669dd9721f2374c04d"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "2c5ddcb38e17918bd6f737bd06a2f671dfe3bdda"
       }
     }
   }

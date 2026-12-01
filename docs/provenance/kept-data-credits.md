@@ -16,7 +16,7 @@ merge/CatGen pipeline. Delta T make_deltat.sh identifies IERS/USNO series and
 NASA CDDIS mirror; the leap-second file names IERS/BIPM responsibility. Those
 files and the scientific data bytes are unchanged by this notice correction.
 Primary credits/reference links are retained in NOTICES.txt. Current default/fitted data derive from DE441 and old DE406 defaults were
-retired. The short-span legacy DE440 file lnxp2000p2050.440 remains installed
+retired. The short-span legacy DE440 file lnxp2000p2050.440 was later retired
 and is explicitly credited; the separate Sun SPICE kernel is identified too.
 
 Attribution and rights approval are distinct. Positive original grants resolved
