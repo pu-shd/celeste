@@ -26,6 +26,18 @@ main {
 
 header { margin-bottom: 2.25rem; }
 
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.1rem);
+}
+
+.app-icon {
+  width: clamp(2.75rem, 8vw, 4.5rem);
+  height: auto;
+  border-radius: 23%;
+}
+
 h1 {
   margin: 0;
   font-size: clamp(3rem, 10vw, 5.25rem);

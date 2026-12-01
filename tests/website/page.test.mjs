@@ -17,3 +17,14 @@ test("the download page uses the Celeste introduction and bundles its credited b
   assert.equal(image.toString("ascii", 0, 4), "RIFF");
   assert.equal(image.toString("ascii", 8, 12), "WEBP");
 });
+
+test("the Celeste heading pairs the app name with the bundled app icon", async () => {
+  const site = new URL("../../website/", import.meta.url);
+  const [page, icon] = await Promise.all([
+    readFile(new URL("index.html", site), "utf8"),
+    readFile(new URL("app-icon.png", site)),
+  ]);
+
+  assert.match(page, /<div class="app-title">\s*<img\b[^>]*src="\.\/app-icon\.png"[^>]*alt=""[^>]*>\s*<h1>Celeste<\/h1>/);
+  assert.equal(icon.toString("ascii", 1, 4), "PNG");
+});
