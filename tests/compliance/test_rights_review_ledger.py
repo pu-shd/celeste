@@ -19,7 +19,7 @@ def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> 
         ],
         "installed_data": json.loads((ROOT / "data/known-pending.json").read_text()),
     }
-    assert ledger["counts"] == {"reuse": 176, "scancode": 0, "installed_data": 49}
+    assert ledger["counts"] == {"reuse": 155, "scancode": 0, "installed_data": 28}
     for category, actual in sources.items():
         rows = ledger["pending"][category]
         assert len(rows) == len(actual)
@@ -28,7 +28,7 @@ def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> 
             expected = actual[row["path"]]
             assert row["sha256"] == (expected if isinstance(expected, str) else expected["sha256"])
             assert row["status"] == "pending" and row["next_action"] and row["group"]
-    assert sum(ledger["installed_data_groups"].values()) == 49
+    assert sum(ledger["installed_data_groups"].values()) == 28
     assert not (
         set(ledger["retired_source"]) & (sources["reuse"].keys() | sources["scancode"].keys())
     )
@@ -37,9 +37,9 @@ def test_rights_ledger_covers_every_remaining_finding_without_approving_it() -> 
         assert not (ROOT / path).exists()
     data = json.loads((ROOT / "data/PROVENANCE.json").read_text())["files"]
     identity = {row["path"]: [row["sha256"], row["size"]] for row in data}
-    assert len(identity) == ledger["installed_data_count"] == 1152
+    assert len(identity) == ledger["installed_data_count"] == 1132
     replacements = ledger["installed_data_replacements"]
-    assert len(replacements) == 30
+    assert len(replacements) == 31
     for path, replacement in replacements.items():
         assert path in ledger["resolved"]["installed_data"]
         assert identity[path] == [replacement["after"]["sha256"], replacement["after"]["size"]]

@@ -1,0 +1,91 @@
+; Preferred source is data/sources/constellations/label-positions.tsv
+; Original d3-celestial label positions and official Latin names
+0.050000 ; +43.000000 ; And ; Andromeda
+10.400000 ; -36.000000 ; Ant ; Antlia
+16.000000 ; -74.000000 ; Aps ; Apus
+19.400000 ; +8.000000 ; Aql ; Aquila
+22.500000 ; -5.000000 ; Aqr ; Aquarius
+17.200000 ; -56.000000 ; Ara ; Ara
+2.800000 ; +22.000000 ; Ari ; Aries
+5.500000 ; +37.000000 ; Aur ; Auriga
+14.900000 ; +35.000000 ; Boo ; Bootes
+6.500000 ; -26.000000 ; CMa ; Canis Major
+7.300000 ; +5.000000 ; CMi ; Canis Minor
+12.800000 ; +43.000000 ; CVn ; Canes Venatici
+4.900000 ; -42.000000 ; Cae ; Caelum
+5.600000 ; +72.000000 ; Cam ; Camelopardalis
+21.000000 ; -22.000000 ; Cap ; Capricornus
+9.600000 ; -66.000000 ; Car ; Carina
+23.600000 ; +55.500000 ; Cas ; Cassiopeia
+13.300000 ; -40.000000 ; Cen ; Centaurus
+22.500000 ; +71.000000 ; Cep ; Cepheus
+1.900000 ; -5.000000 ; Cet ; Cetus
+12.600000 ; -81.000000 ; Cha ; Chamaeleon
+14.500000 ; -67.000000 ; Cir ; Circinus
+8.550000 ; +27.000000 ; Cnc ; Cancer
+5.700000 ; -39.000000 ; Col ; Columba
+12.900000 ; +24.000000 ; Com ; Coma Berenices
+18.800000 ; -40.000000 ; CrA ; Corona Australis
+15.900000 ; +32.000000 ; CrB ; Corona Borealis
+11.650000 ; -15.000000 ; Crt ; Crater
+12.900000 ; -62.000000 ; Cru ; Crux
+12.400000 ; -19.500000 ; Crv ; Corvus
+20.500000 ; +50.000000 ; Cyg ; Cygnus
+20.600000 ; +6.000000 ; Del ; Delphinus
+5.100000 ; -64.000000 ; Dor ; Dorado
+17.900000 ; +64.000000 ; Dra ; Draco
+21.350000 ; +11.500000 ; Equ ; Equuleus
+3.500000 ; -18.000000 ; Eri ; Eridanus
+2.700000 ; -28.000000 ; For ; Fornax
+7.150000 ; +23.500000 ; Gem ; Gemini
+22.800000 ; -41.500000 ; Gru ; Grus
+16.900000 ; +35.000000 ; Her ; Hercules
+3.400000 ; -52.000000 ; Hor ; Horologium
+10.000000 ; -22.000000 ; Hya ; Hydra
+2.300000 ; -72.000000 ; Hyi ; Hydrus
+21.200000 ; -55.500000 ; Ind ; Indus
+10.500000 ; +30.000000 ; LMi ; Leo Minor
+22.800000 ; +47.000000 ; Lac ; Lacerta
+10.600000 ; +15.000000 ; Leo ; Leo
+5.900000 ; -25.000000 ; Lep ; Lepus
+15.400000 ; -26.000000 ; Lib ; Libra
+15.250000 ; -35.000000 ; Lup ; Lupus
+8.100000 ; +49.000000 ; Lyn ; Lynx
+18.600000 ; +30.000000 ; Lyr ; Lyra
+5.500000 ; -80.000000 ; Men ; Mensa
+21.100000 ; -37.000000 ; Mic ; Microscopium
+7.650000 ; -6.000000 ; Mon ; Monoceros
+13.000000 ; -73.000000 ; Mus ; Musca
+16.200000 ; -52.000000 ; Nor ; Norma
+20.000000 ; -80.000000 ; Oct ; Octans
+17.200000 ; +3.000000 ; Oph ; Ophiuchus
+5.600000 ; +13.000000 ; Ori ; Orion
+19.800000 ; -62.000000 ; Pav ; Pavo
+22.300000 ; +16.000000 ; Peg ; Pegasus
+4.400000 ; +45.000000 ; Per ; Perseus
+1.100000 ; -43.000000 ; Phe ; Phoenix
+5.500000 ; -50.000000 ; Pic ; Pictor
+22.200000 ; -29.000000 ; PsA ; Piscis Austrinus
+1.300000 ; +15.000000 ; Psc ; Pisces
+7.400000 ; -46.000000 ; Pup ; Puppis
+8.800000 ; -24.000000 ; Pyx ; Pyxis
+3.700000 ; -61.000000 ; Ret ; Reticulum
+0.100000 ; -33.000000 ; Scl ; Sculptor
+16.600000 ; -38.000000 ; Sco ; Scorpius
+18.800000 ; -12.500000 ; Sct ; Scutum
+15.500000 ; +5.000000 ; Ser ; Serpens Caput
+18.700000 ; +3.000000 ; Ser ; Serpens Cauda
+10.500000 ; -7.000000 ; Sex ; Sextans
+19.400000 ; +18.000000 ; Sge ; Sagitta
+19.500000 ; -34.000000 ; Sgr ; Sagittarius
+3.600000 ; +15.000000 ; Tau ; Taurus
+18.500000 ; -54.000000 ; Tel ; Telescopium
+16.000000 ; -67.500000 ; TrA ; Triangulum Australe
+1.800000 ; +34.000000 ; Tri ; Triangulum
+23.200000 ; -64.000000 ; Tuc ; Tucana
+11.000000 ; +48.000000 ; UMa ; Ursa Major
+15.100000 ; +68.000000 ; UMi ; Ursa Minor
+9.550000 ; -46.000000 ; Vel ; Vela
+13.300000 ; -4.000000 ; Vir ; Virgo
+7.400000 ; -73.000000 ; Vol ; Volans
+19.700000 ; +21.000000 ; Vul ; Vulpecula

@@ -9,15 +9,15 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 176 | 325 |
+| REUSE metadata exceptions | 501 | 155 | 346 |
 | ScanCode review exceptions | 62 | 0 | 62 |
-| Installed-data rights records | 133 | 49 | 84 |
+| Installed-data rights records | 133 | 28 | 105 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
 require exact agreement with all three live inventories. The 1181 installed
-data identities in the starting `cb1bc9f` inventory account for 1152 current
-files and 29 retired files. The ledger retains previous identities for the
+data identities in the starting `cb1bc9f` inventory account for 1132 current
+files and 49 retired files. The ledger retains previous identities for the
 twelve replacements. CI reconstructs and checks the starting fingerprint.
 
 ## Established evidence
@@ -76,7 +76,7 @@ twelve replacements. CI reconstructs and checks the starting fingerprint.
 
 | Group | Pending files | What is missing |
 | --- | ---: | --- |
-| Constellations | 24 | Line, boundary, and label inputs and their conversions. |
+| Constellations | 3 | Line and boundary inputs and their conversions. |
 | Samples | 4 | The legacy DS2000 user-catalog example and its project metadata. |
 | Common names and aliases | 8 | Source grants for the names and cross-identifications or reviewed replacements. |
 | Scripts | 6 | Original author/package grants or functionally equivalent replacements. |
