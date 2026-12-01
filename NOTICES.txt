@@ -265,3 +265,9 @@ https://creativecommons.org/licenses/by/4.0/
 NavCeleste selected populated places and converted country, state and city
 records into its sample database import formats. The source snapshot and
 conversion details are in docs/provenance/location-samples.md.
+
+Comet samples use NASA/JPL Solar System Dynamics, JPL Small-Body Database
+orbit solutions, retrieved November 30, 2026. https://ssd.jpl.nasa.gov/
+NavCeleste selected and reformatted the JPL orbit file records. The source
+and changes are in docs/provenance/comet-samples.md. NASA, Caltech and JPL
+do not endorse this project.

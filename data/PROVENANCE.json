@@ -13787,12 +13787,14 @@
     {
       "path": "data/sample/Cometsample.dat",
       "source_path": "tools/data/sample/Cometsample.dat",
-      "sha256": "c875e4b7d6353dcf9a0eefe03c13b4c615da7294a6695af82ce2ec17d979fa66",
-      "size": 178881,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/Cometsample.dat",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "637ecbf4be0a4e5e19656014e5a1a2bcc107f7eea6090115dc3737469157a932",
+      "size": 220707,
+      "license": "LicenseRef-JPL-SSD-Public-Domain",
+      "origin": "https://ssd-api.jpl.nasa.gov/sbdb_query.api?sb-kind=c&fields=full_name,pdes,epoch,tp,q,e,w,om,i,M1,K1,source,first_obs,last_obs&full-prec=true",
+      "pipeline": "tools/data_pipeline/comet_samples.py",
+      "review": "approved",
+      "evidence": "docs/provenance/comet-samples.md",
+      "evidence_sha256": "ec5a347802b58bc820d938a1b13ca59d15a38749e7e451f0ea77247fdb129901"
     },
     {
       "path": "data/sample/MPCsample.dat",
@@ -13861,12 +13863,14 @@
     {
       "path": "data/sample/historical_comet.txt",
       "source_path": "tools/data/sample/historical_comet.txt",
-      "sha256": "2bc5ca7994deb99271c9dc329ac3db4bfb388362fe93df94e4c7a6030c63c6d3",
-      "size": 5829,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/sample/historical_comet.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "9447d4373324e7a43b4e1522f677b7df0b82527a3021ead8d598381c8565ad65",
+      "size": 53800,
+      "license": "LicenseRef-JPL-SSD-Public-Domain",
+      "origin": "https://ssd-api.jpl.nasa.gov/sbdb_query.api?sb-kind=c&fields=full_name,pdes,epoch,tp,q,e,w,om,i,M1,K1,source,first_obs,last_obs&full-prec=true",
+      "pipeline": "tools/data_pipeline/comet_samples.py",
+      "review": "approved",
+      "evidence": "docs/provenance/comet-samples.md",
+      "evidence_sha256": "ec5a347802b58bc820d938a1b13ca59d15a38749e7e451f0ea77247fdb129901"
     },
     {
       "path": "data/sample/us.dat",

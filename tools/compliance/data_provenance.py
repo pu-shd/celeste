@@ -56,6 +56,16 @@ IERS_LEAP_SECONDS = {
     "origin": "https://hpiers.obspm.fr/iers/bul/bulc/ntp/leap-seconds.list",
     "evidence": "LICENSES/LicenseRef-IERS-Leap-Seconds-Public-Domain.txt",
 }
+JPL_COMET_SAMPLES = {
+    "data/sample/Cometsample.dat": (
+        "637ecbf4be0a4e5e19656014e5a1a2bcc107f7eea6090115dc3737469157a932",
+        220707,
+    ),
+    "data/sample/historical_comet.txt": (
+        "9447d4373324e7a43b4e1522f677b7df0b82527a3021ead8d598381c8565ad65",
+        53800,
+    ),
+}
 
 
 def digest(path: Path) -> str:
@@ -313,6 +323,13 @@ def check(
                 or lcl_grants.matches(lcl_records, row)
                 or xorg_rgb_grant.matches(xorg_records, row)
                 or all(row.get(key) == value for key, value in IERS_LEAP_SECONDS.items())
+                or (
+                    license_id == "LicenseRef-JPL-SSD-Public-Domain"
+                    and JPL_COMET_SAMPLES.get(name) == (checksum, size)
+                    and row.get("source_path") == "tools/" + name
+                    and row.get("pipeline") == "tools/data_pipeline/comet_samples.py"
+                    and row.get("evidence") == "docs/provenance/comet-samples.md"
+                )
             )
         ):
             try:

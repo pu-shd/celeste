@@ -3279,6 +3279,19 @@
         "git_blob_sha1": "041ed98c2084c3e9cfae70ccd250d00fdb3cece9"
       }
     },
+    "tools/data/sample/Cometsample.dat": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/comet-samples.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d29010c25a19ecfadf20dcca813c4aef62b4033f"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "45e6d2938d0103788fe06a0145f3695c0eaad515"
+      }
+    },
     "tools/data/sample/country.dat": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -3290,6 +3303,19 @@
       "after": {
         "mode": "100644",
         "git_blob_sha1": "4b78e171378d27814e6b90ebdbeaf485ac3d5de5"
+      }
+    },
+    "tools/data/sample/historical_comet.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/comet-samples.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5699efa1c78f3a371f4ece8eb4e4f23f3a38545e"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "906ec4dbd90232aa9132e2f567933263a304b34d"
       }
     },
     "tools/data/sample/us.dat": {

@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 178,
+    "reuse": 176,
     "scancode": 5,
-    "installed_data": 51
+    "installed_data": 49
   },
   "original_counts": {
     "reuse": 501,
@@ -321,7 +321,9 @@
       "tools/data/planet/xplanet.config",
       "tools/data/planet/xplanet2.config",
       "tools/data/planet/xplanet3.config",
+      "tools/data/sample/Cometsample.dat",
       "tools/data/sample/country.dat",
+      "tools/data/sample/historical_comet.txt",
       "tools/data/sample/us.dat",
       "tools/data/sample/world.dat",
       "tools/data/stars/PhotoBW.bmp",
@@ -470,7 +472,9 @@
       "data/planet/xplanet.config",
       "data/planet/xplanet2.config",
       "data/planet/xplanet3.config",
+      "data/sample/Cometsample.dat",
       "data/sample/country.dat",
+      "data/sample/historical_comet.txt",
       "data/sample/us.dat",
       "data/sample/world.dat",
       "data/stars/PhotoBW.bmp",
@@ -493,7 +497,7 @@
     "data/horizon": 1,
     "data/indi": 2,
     "data/jpleph": 1,
-    "data/sample": 6,
+    "data/sample": 4,
     "data/script": 6,
     "data/spice_eph": 1
   },
@@ -1444,14 +1448,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/sample/Cometsample.dat",
-        "sha256": "c875e4b7d6353dcf9a0eefe03c13b4c615da7294a6695af82ce2ec17d979fa66",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/sample/d2k.hdr",
         "sha256": "be3101843a82863518a68d01009965560d8c94a7579a4059f698983128bbd12e",
         "status": "pending",
@@ -1478,14 +1474,6 @@
       {
         "path": "tools/data/sample/ds2000.cdc3",
         "sha256": "29e22843c512557c85252b3f83d064b5beb65111b749b87813d5e8c8df907c1a",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/sample/historical_comet.txt",
-        "sha256": "2bc5ca7994deb99271c9dc329ac3db4bfb388362fe93df94e4c7a6030c63c6d3",
         "status": "pending",
         "group": "samples and name tables",
         "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
@@ -2234,13 +2222,6 @@
         "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights."
       },
       {
-        "path": "data/sample/Cometsample.dat",
-        "sha256": "c875e4b7d6353dcf9a0eefe03c13b4c615da7294a6695af82ce2ec17d979fa66",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
         "path": "data/sample/d2k.hdr",
         "sha256": "be3101843a82863518a68d01009965560d8c94a7579a4059f698983128bbd12e",
         "status": "pending",
@@ -2264,13 +2245,6 @@
       {
         "path": "data/sample/ds2000.cdc3",
         "sha256": "29e22843c512557c85252b3f83d064b5beb65111b749b87813d5e8c8df907c1a",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/sample/historical_comet.txt",
-        "sha256": "2bc5ca7994deb99271c9dc329ac3db4bfb388362fe93df94e4c7a6030c63c6d3",
         "status": "pending",
         "group": "samples and name tables",
         "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
@@ -2559,6 +2533,16 @@
         "size": 326
       }
     },
+    "data/sample/Cometsample.dat": {
+      "before": {
+        "sha256": "c875e4b7d6353dcf9a0eefe03c13b4c615da7294a6695af82ce2ec17d979fa66",
+        "size": 178881
+      },
+      "after": {
+        "sha256": "637ecbf4be0a4e5e19656014e5a1a2bcc107f7eea6090115dc3737469157a932",
+        "size": 220707
+      }
+    },
     "data/sample/country.dat": {
       "before": {
         "sha256": "08747abd74b77517c1443b71df2b78f4f39109deb2b5ab83286c3397d8f4ab81",
@@ -2567,6 +2551,16 @@
       "after": {
         "sha256": "be499802c71cacf69534f047984fbb26fcac85cf105cdcdcf3424dd5a7ea2154",
         "size": 6040
+      }
+    },
+    "data/sample/historical_comet.txt": {
+      "before": {
+        "sha256": "2bc5ca7994deb99271c9dc329ac3db4bfb388362fe93df94e4c7a6030c63c6d3",
+        "size": 5829
+      },
+      "after": {
+        "sha256": "9447d4373324e7a43b4e1522f677b7df0b82527a3021ead8d598381c8565ad65",
+        "size": 53800
       }
     },
     "data/sample/us.dat": {

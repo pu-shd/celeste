@@ -1,0 +1,12 @@
+NASA/JPL Solar System Dynamics, JPL Small-Body Database
+https://ssd.jpl.nasa.gov/faq.html
+
+Under the publisher's answer about republication, "The data provided on this
+site are considered public domain." The publisher recommends identifying
+NASA/JPL Solar System Dynamics, recording the retrieval date, and stating
+modifications. Use of these data does not imply NASA, Caltech or JPL endorsement.
+
+This identifier applies to the pinned Small-Body Database comet orbit solutions
+with the ORB source marker and their reformatted copies. The applicable paths,
+exact source identities and transformations are described in
+docs/provenance/comet-samples.md.
