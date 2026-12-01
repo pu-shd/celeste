@@ -36,13 +36,17 @@ def test_undocumented_named_figures_and_their_raw_inputs_are_removed() -> None:
 
     retirement = check(ROOT)
     assert retirement["result"] == "pass", retirement["errors"]
+    records = {row["path"]: row for row in manifest["files"]}
     for row in vector["retained"]:
         if row["path"] == COORDINATE_PATH:
             assert not (ROOT / row["path"]).exists()
             assert row["path"].removeprefix("tools/") not in install
         else:
-            assert hashlib.sha256((ROOT / row["path"]).read_bytes()).hexdigest() == row["sha256"]
-            assert row["path"].removeprefix("tools/") in install
+            installed = row["path"].removeprefix("tools/")
+            digest = hashlib.sha256((ROOT / row["path"]).read_bytes()).hexdigest()
+            assert records[installed]["review"] == "approved"
+            assert records[installed]["sha256"] == digest
+            assert installed in install
 
 
 def test_ui_file_picker_lists_only_the_kept_bundled_cln_files() -> None:

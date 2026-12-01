@@ -44,15 +44,21 @@ def check(root: Path) -> dict[str, Any]:
             COORDINATE_PATH
         ]:
             raise ValueError("coordinate retirement differs from the original recorded identity")
+        installed_replacements = json.loads(
+            (root / "docs/provenance/rights-review-ledger.json").read_text()
+        )["installed_data_replacements"]
         for name, row in retained.items():
             if name == COORDINATE_PATH:
                 continue
             path = root / name
+            replacement = installed_replacements[name.removeprefix("tools/")]
+            if replacement["before"] != {key: row[key] for key in ("size", "sha256")}:
+                errors.append("historical HR connection file identity changed: " + name)
             if (
                 path.is_symlink()
                 or not path.is_file()
-                or path.stat().st_size != row["size"]
-                or hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]
+                or path.stat().st_size != replacement["after"]["size"]
+                or hashlib.sha256(path.read_bytes()).hexdigest() != replacement["after"]["sha256"]
             ):
                 errors.append("retained HR connection file changed: " + name)
         for name in retired:
@@ -105,7 +111,7 @@ def check(root: Path) -> dict[str, Any]:
         if (len(bundle.gaia), len(bundle.bright), len(bundle.required_hr), len(recipe)) != (
             62723,
             70,
-            820,
+            672,
             107,
         ):
             raise ValueError("free replacement is not the reviewed complete input selection")
@@ -115,7 +121,7 @@ def check(root: Path) -> dict[str, Any]:
         "result": "fail" if errors else "pass",
         "retired_files": 60,
         "retained_connection_files": 2,
-        "required_endpoints": 820,
+        "required_endpoints": 672,
         "replacement_files": 107,
         "errors": errors,
     }

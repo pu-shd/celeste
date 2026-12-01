@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "required_hr_endpoints": 820,
+  "required_hr_endpoints": 672,
   "existing_named_hr": 2819,
   "aliases": 2853,
   "unavailable_optional_hr": [

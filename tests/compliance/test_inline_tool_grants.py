@@ -12,11 +12,17 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_inline_tool_grants_supply_metadata_without_changing_sources_or_outputs() -> None:
     proof = json.loads((ROOT / "docs/provenance/inline-tool-grants.json").read_text())
     exceptions = json.loads((ROOT / ".reuse/known-exceptions.json").read_text())["files"]
+    ledger = json.loads((ROOT / "docs/provenance/rights-review-ledger.json").read_text())
+    retired = ledger["retired_source"]
     assert len(proof["files"]) == 9
     for row in proof["files"]:
         source = ROOT / row["path"]
-        assert hashlib.sha256(source.read_bytes()).hexdigest() == row["sha256"]
         assert row["path"] not in exceptions
+        if row["path"] in retired:
+            assert retired[row["path"]] == row["sha256"]
+            assert not source.exists() and not source.with_name(source.name + ".license").exists()
+            continue
+        assert hashlib.sha256(source.read_bytes()).hexdigest() == row["sha256"]
         text = source.read_text()
         assert row["copyright_notice"] in text
         metadata = source.with_name(source.name + ".license").read_text()

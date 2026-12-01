@@ -2,7 +2,7 @@
   "schema_version": 1,
   "pipeline": "tools/data_pipeline/default_stars.py",
   "input_manifest": "data/stars/default-inputs.json",
-  "input_manifest_sha256": "03080f061b5c98d90d61546da54794f79081d9e277a6a53542dfc4097038f5dd",
+  "input_manifest_sha256": "0268586003d40da722ff05b8ff10c50edaf768d751c5b4d0b51ed05d5be0f4a1",
   "gaia_records": 62723,
   "bright_records": 70,
   "identifier_records": 2853,

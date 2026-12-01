@@ -2945,6 +2945,45 @@
       },
       "after": null
     },
+    "tools/data/constellation/DefaultConstL.cln": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e155559f824981d5ed7ac7e1ce9e0abbdd9641d9"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "9e197a7d9627ef5bcb1455ce60ae0d9e572bc3f6"
+      }
+    },
+    "tools/data/constellation/IAU_ConstL.cln": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "89003d5e78ee35ed3ee4e290ea0d43d5cbff393b"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "9e197a7d9627ef5bcb1455ce60ae0d9e572bc3f6"
+      }
+    },
+    "tools/data/constellation/constb.cby": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "73aa5d46c72d20a02865678965394d4ded4d0252"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "dedca803c614e1a2862a3546a62b341a0485d0c6"
+      }
+    },
     "tools/data/constellation/constlabel.cla": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -3155,6 +3194,206 @@
       "before": {
         "mode": "100644",
         "git_blob_sha1": "2864ba279b803f66a156a201bbcbe78c34f09f41"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/boundaries/Bounds.dat": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ac44eaa6b6f25c6ca7aec555a4e616a7616d9c4d"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/boundaries/bound_20.dat": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "1cd3354c27c5d8b75268bcd9df84318655247f9a"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/boundaries/constb.dat": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f44519efb80f1f8ebf29b955faba212282d1cee1"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/boundaries/constb.dpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7706fb074420b593dd8fce0bc3b731b27345ccb5"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/boundaries/constbUnit1.dfm": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "739d2369929286431c5919bacfafe051359f8326"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/boundaries/constbUnit1.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "43f1a4f818b72eb0d99881674acaf6dd132be1e8"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/DefaultConstL.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ec138ee957c664f379c03c787b6fc4b80c1f10d7"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/Readme.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0389777ef5f288607985166f5854b95f88b24ddf"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/convconstl.ico": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0341321b5d952e1662a3d9444a73cf9f42a7db37"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/convconstl.lpi": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f67e2462654c68cf6db924ad67bb8d7efcada503"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/convconstl.lpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "cbd0d83e322ab2312ba33a35d287b69b0c6285a2"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/convconstl.res": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7c6cf3e4be6fa881cb2f2caa9bda693328155c28"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/convconstlunit1.lfm": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "035bef62931170a46198d814b672375322a52e0c"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/convconstlunit1.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0436741ceb07fdbe430de74455d16a7fcb5a9d48"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/xhipconstl.ico": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0341321b5d952e1662a3d9444a73cf9f42a7db37"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/xhipconstl.lpi": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b9d6069d1950b5a786ba65e75a24f8b482dfe674"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/xhipconstl.lpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "3086c394e2d3f14901c6cb8aa95f91ea8e6b4f5d"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/xhipconstl.res": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7c6cf3e4be6fa881cb2f2caa9bda693328155c28"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/xhipconstl1.lfm": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "471ed2abd8579f7b701e447bbe7c4de871ff3a03"
+      },
+      "after": null
+    },
+    "tools/data/constellation/src/figures/xhipconstl1.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/constellation-geometry.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "48846f512b21f05d51084013594e91b8c60309e8"
       },
       "after": null
     },
