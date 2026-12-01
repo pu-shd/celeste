@@ -101,7 +101,9 @@
     {
       "path": "tools/Makefile.in",
       "sha256": "8ddd3633e0328d04b70f099b2c0c7ba41b72f3d8606cb75b96309d621296e26e",
-      "copyright": "2008-2012 Patrick Chevalley"
+      "copyright": "2008-2012 Patrick Chevalley",
+      "current_sha256": "31aba707d92b18982f4c77efc9d97c38f22b187a462f2d3929fe48bb2ed69b12",
+      "amendment": "docs/provenance/private-satellite-runtime.md"
     },
     {
       "path": "tools/data/eclipses/readme",
@@ -151,17 +153,23 @@
     {
       "path": "tools/uninstall_data.sh",
       "sha256": "fabcd462bc816852cb18477f9e6a7ce0bd4d4231fbbe825156dbd3236060aa37",
-      "copyright": "2008-2012 Patrick Chevalley"
+      "copyright": "2008-2012 Patrick Chevalley",
+      "current_sha256": "3becc59d7c3cc1a0ba088bd9c630a7513ab2fb2317a6a7cd4359fddd9ea738fe",
+      "amendment": "docs/provenance/private-satellite-runtime.md"
     },
     {
       "path": "tools/uninstall_data_darwin.sh",
       "sha256": "2cba44e93abb2153e503a927071cce5ef78d7bb7a2ab75b77d384dd337a16bf9",
-      "copyright": "2008-2012 Patrick Chevalley"
+      "copyright": "2008-2012 Patrick Chevalley",
+      "current_sha256": "f0f9b5d6e99bb53f53860371e46a048f5c905e30dd42af9df861d4cc7832f08f",
+      "amendment": "docs/provenance/private-satellite-runtime.md"
     },
     {
       "path": "tools/uninstall_win_data.sh",
       "sha256": "23c812e8eeac8710a0a6d740937530b35a7697dac16a7e811b6a02dc6e0dd165",
-      "copyright": "2008-2012 Patrick Chevalley"
+      "copyright": "2008-2012 Patrick Chevalley",
+      "current_sha256": "9addc68dcdabb0065f83ceed0c612140d5937c25db9e9a37935cbc7dab8b23b8",
+      "amendment": "docs/provenance/private-satellite-runtime.md"
     }
   ]
 }

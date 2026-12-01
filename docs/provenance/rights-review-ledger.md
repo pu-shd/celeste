@@ -9,7 +9,7 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 28 | 473 |
+| REUSE metadata exceptions | 501 | 20 | 481 |
 | ScanCode review exceptions | 62 | 0 | 62 |
 | Installed-data rights records | 133 | 0 | 133 |
 
@@ -21,6 +21,9 @@ files and 59 retired files. The ledger retains previous identities for the
 twelve replacements. CI reconstructs and checks the starting fingerprint.
 
 ## Established evidence
+
+- [Optional satellite predictions](private-satellite-runtime.md) use private
+  tools and TLE inputs. The QuickSat files and nonfree installer are retired.
 
 - [Superseded tools](legacy-tool-retirement.md) leave the source tree with
   current alternatives for catalog imports, DSS images and observatory setup.

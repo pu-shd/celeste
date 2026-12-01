@@ -13,7 +13,9 @@ def test_original_build_files_keep_their_verified_grant() -> None:
     assert len(evidence["files"]) == 32
     for row in evidence["files"]:
         path = ROOT / row["path"]
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == row.get(
+            "current_sha256", row["sha256"]
+        )
         assert row["path"] not in pending
         assert path.with_name(path.name + ".license").read_text().splitlines() == [
             f"SPDX-FileCopyrightText: {row['copyright']}",

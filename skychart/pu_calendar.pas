@@ -240,6 +240,9 @@ implementation
 
 uses u_util, u_projection, Clipbrd, LazUTF8, LazFileUtils;
 
+resourcestring
+  rsPrivateQuickSat = 'Place the optional QuickSat executable and magnitude file in %s.';
+
 type
   {For Planet graphs}
   TPGScaledTime = record
@@ -1074,7 +1077,7 @@ procedure Tf_calendar.RefreshSatellite;
 var
   f: textfile;
   buf, mm, y, d, ed, hh, mi, ss, dat1, s1, s2: string;
-  prgdir,  srcdir, wrkdir: string;
+  prgdir: string;
   h, jda, ar, de, ma, tzo: double;
   th,tm,ts,tms: word;
   i, k, a, m, j: integer;
@@ -1082,7 +1085,13 @@ const
   mois: array[1..12] of string =
     ('Jan ', 'Feb ', 'Mar ', 'Apr ', 'May ', 'June', 'July', 'Aug ', 'Sept', 'Oct ', 'Nov ', 'Dec ');
 begin
-  prgdir := slash(appdir) + slash('data') + slash('quicksat');
+  prgdir := slash(SatDir);
+  if not (FileExistsUTF8(prgdir + 'quicksat.exe') and
+          FileExistsUTF8(prgdir + 'quicksat.mag')) then
+  begin
+    ShowMessage(Format(rsPrivateQuickSat, [prgdir]));
+    Exit;
+  end;
   config.tz.JD := date1.JD;
   tzo := config.tz.SecondsOffset / 3600;
   dat61 := date1.jd;
@@ -1095,13 +1104,9 @@ begin
     screen.Cursor := crHourGlass;
     Application.ProcessMessages;
     ed := IntToStr(a + round(date2.jd - date1.jd));
-    srcdir := SysToUTF8(slash(prgdir));
-    wrkdir := SysToUTF8(slash(satdir));
     DeleteFile(slash(satdir) + 'satlist.out');
     DeleteFile(slash(satdir) + 'quicksat.ctl');
     DeleteFile(slash(satdir) + 'qs.mag');
-    if not fileexists(slash(satdir) + 'quicksat.mag') then
-      CopyFile(srcdir + 'quicksat.mag', wrkdir + 'quicksat.mag');
     SatelliteList(IntToStr(j), IntToStr(m), IntToStr(a), ed, maglimit.Text,
       tle1.Text, SatDir, prgdir, formatfloat(f1, config.tz.SecondsOffset / 3600),
       config.ObsName, MinSatAlt.Text, config.ObsLatitude, config.ObsLongitude,
@@ -2372,8 +2377,7 @@ begin
             sattle := tle1.Text;
             config.tz.JD:=p.jd;
             DetailSat(p.jd, config.ObsLatitude, config.ObsLongitude,
-              config.ObsAltitude, 0, 0, 0, 0, satmag, sattle, SatDir, slash(appdir) + slash(
-              'data') + slash('quicksat'), formatfloat(f1, config.tz.SecondsOffset / 3600),
+              config.ObsAltitude, 0, 0, 0, 0, satmag, sattle, SatDir, SatDir, formatfloat(f1, config.tz.SecondsOffset / 3600),
               config.ObsName, MinSatAlt.Text, False);
             csconfig.racentre := p.ra;
             csconfig.decentre := p.Dec;

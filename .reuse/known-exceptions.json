@@ -1,29 +1,9 @@
 {
   "files": {
-    "tools/data/quicksat/quicksat.exe": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "e418664bba6072e69da6efb6be476bc050efa347bcaa4145a07d9fb8d8aed3b3"
-    },
-    "tools/data/quicksat/quicksat.mag": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "955ad6f65e49dc8d95a2bc00f2930a9bcce9fb31dd7ccdfdfa64c3f145c91b67"
-    },
-    "tools/data/quicksat/quicksat.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "2206db7a4e36dd1a1f69ce7dd38f7cb0baff15b3f2a7dea3d9747eb9fc75f4a2"
-    },
     "tools/dir-doc.lst": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "6644d27daca472a8db343741bf90dc336a57908483a1a285d95951b12835a194"
-    },
-    "tools/dir-nonfree.lst": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "d9c135beed1cc0bc34950f4249acc91c0f1dd8b4b554f1f8012b78ce43f59b99"
     },
     "tools/doc.lst": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
@@ -90,30 +70,10 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "87eb5173f13036e70f3df3ddf0ecb37e00b4d3af65b96655e7251e412c355160"
     },
-    "tools/install_nonfree.sh": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "ba9e4a3ae2a52094855d3b8ae1f21dd2558cbc8bfcb539d2cb24af5a8e2d9052"
-    },
-    "tools/install_nonfree_darwin.sh": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "6257f9a36041950b06ac5846f5de60b71a24012ee8e2187affafa3b3b93a2abd"
-    },
     "tools/install_win_doc.sh": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "918210de5db9eeaf40acd15c17568ffb69707eb28cd1d59ff9a312ac62333fb1"
-    },
-    "tools/install_win_nonfree.sh": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "6257f9a36041950b06ac5846f5de60b71a24012ee8e2187affafa3b3b93a2abd"
-    },
-    "tools/nonfree.lst": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "0797635e0df53e3a060ce1ce740af4df0034ba06f36b933775063e3b08fdf282"
     },
     "tools/refresh_wiki_doc.sh": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",

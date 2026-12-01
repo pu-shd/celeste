@@ -243,14 +243,183 @@
     "Makefile.in": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/legacy-runtime-archives.md",
+      "evidence": "docs/provenance/private-satellite-runtime.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "1675db927a93c18c05d9a80af1e938aa9603433d"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "4a36239a747c4f87e6574825acc7c16ce01ab812"
+        "git_blob_sha1": "6dabb1558f79d92e27cb0f5ff6159365ad687e42"
+      }
+    },
+    "build_astrolabe.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e29ea637236f7b0d03936571b090c2134b890672"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "86d2472b2281c44a89100b7511ca512b0f4ba74e"
+      }
+    },
+    "build_valdereuil.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "d746b95f107131dae49403d891525c501c2512c5"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "005d0571c37d94c203c34769f89af0c13ac57b45"
+      }
+    },
+    "buildarm.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "ed3c7ac7a8ef10490c4b2cd3a5eb69729e902dc4"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "cdfa121b4f2194d8081c72fab5efe1a9d0697d90"
+      }
+    },
+    "buildarm64.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "1072b38f530dd3c53b1f2f020aaf22316ddab3ca"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "c416b444fc9c9d870c9282423544ded0545181bf"
+      }
+    },
+    "builddbg.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "ff034cd995e898f7730091bb2af4f39d26f9294a"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "5effdfa46a339679e98f017e6d3c1960844d6d63"
+      }
+    },
+    "buildpkg.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "41ddb4c64d154cf68141a2ee5df4e7a1adbb76e9"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "821238897b87fbe4ed149e04840ea4826ebcbdea"
+      }
+    },
+    "buildpkg_freebsd.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "f8be1fa6d371718c1c23ada969f2ad59cd9da648"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "6008d3125165f4705174a768ba66a41c126cc493"
+      }
+    },
+    "buildpkg_mac64.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "d5375e4ef3006e808a1a94adfa80f40f8360823a"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "cf52594808baa9c9c859a840ba9c7438a03f1838"
+      }
+    },
+    "buildpkg_macarm.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "de43d3e55e598e2b45d37cfde4efe5c3a773e5cf"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "205a98be279e7a5648d99691fb2af446ae6cb526"
+      }
+    },
+    "buildqt6.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "71cb77fb222e2dcf1a4b6edd960d99a19c2a51a9"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "bc3543807662174863ffbd31ce78fe6ae1a8a8ae"
+      }
+    },
+    "buildqt6arm.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "e5ec50e49673638deef1004c8e2963abf501fcdf"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "473214a623dc24d3dcedb20415a64df12cfd4466"
+      }
+    },
+    "buildwindows.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "0b8845d5e97d2f258ad1e8041abef8c370b385df"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "fc5bd876bfa60efd5d1db71954c617187b26e68a"
+      }
+    },
+    "configure": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "e8a567d2b878f452d5f695a953092608fbc07391"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "da02e72ca47293696d0cca88e952704b197b8c0f"
       }
     },
     "install.cmd": {
@@ -500,6 +669,19 @@
       },
       "after": null
     },
+    "skychart/pu_calendar.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "09f366d9a725dd7265c870015ae18ed5834a6304"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "52188a2cb1a2f45c684350204ecbc33be0440777"
+      }
+    },
     "skychart/pu_main.lfm": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -711,6 +893,19 @@
         "git_blob_sha1": "5a1b8a33cc198ec2fd146393655de6fb5710fbfb"
       },
       "after": null
+    },
+    "tools/Makefile.in": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e0b6017acd0ed3de631adb7345b6e38a7c6006a5"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "cb27b07342d040aacda15f8e230e275be3953449"
+      }
     },
     "tools/asteroides/mpc5000.sh": {
       "after_tag": "upstream/4.3-5065",
@@ -4306,6 +4501,36 @@
         "git_blob_sha1": "041ed98c2084c3e9cfae70ccd250d00fdb3cece9"
       }
     },
+    "tools/data/quicksat/quicksat.exe": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0d4d4ee74421fbfccbab93cc0db535018f465d98"
+      },
+      "after": null
+    },
+    "tools/data/quicksat/quicksat.mag": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7821bf65138db6d91f27bfdd213aaefaff1e6d67"
+      },
+      "after": null
+    },
+    "tools/data/quicksat/quicksat.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "38580faf4e6806571d3dc5113f6a040ee6215e01"
+      },
+      "after": null
+    },
     "tools/data/sample/Cometsample.dat": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -4495,6 +4720,16 @@
         "git_blob_sha1": "3d98ceec4dfd892c8fbed0a1633b5313867e4428"
       }
     },
+    "tools/dir-nonfree.lst": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "23cedb4fb1fc6932bab3581f4284230ff73a40c6"
+      },
+      "after": null
+    },
     "tools/install_data.sh": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -4508,6 +4743,26 @@
         "git_blob_sha1": "d8a75d3663fe583b02df9c37d286ca19e9e8b1f9"
       }
     },
+    "tools/install_nonfree.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "92274f4388a257863c42f7bf6722762539af69d6"
+      },
+      "after": null
+    },
+    "tools/install_nonfree_darwin.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "ccab338a317461a81ebd1cf61b573e1491cff8fd"
+      },
+      "after": null
+    },
     "tools/install_win_data.sh": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -4520,6 +4775,26 @@
         "mode": "100755",
         "git_blob_sha1": "2c5ddcb38e17918bd6f737bd06a2f671dfe3bdda"
       }
+    },
+    "tools/install_win_nonfree.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "ccab338a317461a81ebd1cf61b573e1491cff8fd"
+      },
+      "after": null
+    },
+    "tools/nonfree.lst": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "46929728a989aeb87a167d2abb8eb18b6fdaaa5b"
+      },
+      "after": null
     },
     "tools/sac_images/ongc_dss.lfm": {
       "after_tag": "upstream/4.3-5065",
@@ -4650,6 +4925,45 @@
         "git_blob_sha1": "7c3a4791e802abdec35a88a7183d1bc2068e6b22"
       },
       "after": null
+    },
+    "tools/uninstall_data.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "4de1025ffe0ba5bce4a28350ef8a338bf2efb670"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "dab4b69d35bb10c193142d8b1f61437c98aca480"
+      }
+    },
+    "tools/uninstall_data_darwin.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "32ef04d574dc12c7cb72611caa328a376ec593a2"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "e45bfd6263c09a6f3b6134efb9c3a7ce502452a3"
+      }
+    },
+    "tools/uninstall_win_data.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "416dd1a32171ee0c9faab35f21a0812efa24fb3c"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "e1a8e5e612124017699936d9aefc14215ce8a4d8"
+      }
     },
     "tools/web/geoip/README": {
       "after_tag": "upstream/4.3-5065",

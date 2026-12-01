@@ -4,7 +4,7 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 28,
+    "reuse": 20,
     "scancode": 0,
     "installed_data": 0
   },
@@ -609,40 +609,8 @@
   "pending": {
     "reuse": [
       {
-        "path": "tools/data/quicksat/quicksat.exe",
-        "sha256": "e418664bba6072e69da6efb6be476bc050efa347bcaa4145a07d9fb8d8aed3b3",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/quicksat/quicksat.mag",
-        "sha256": "955ad6f65e49dc8d95a2bc00f2930a9bcce9fb31dd7ccdfdfa64c3f145c91b67",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/quicksat/quicksat.txt",
-        "sha256": "2206db7a4e36dd1a1f69ce7dd38f7cb0baff15b3f2a7dea3d9747eb9fc75f4a2",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/dir-doc.lst",
         "sha256": "6644d27daca472a8db343741bf90dc336a57908483a1a285d95951b12835a194",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/dir-nonfree.lst",
-        "sha256": "d9c135beed1cc0bc34950f4249acc91c0f1dd8b4b554f1f8012b78ce43f59b99",
         "status": "pending",
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
@@ -753,40 +721,8 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
       },
       {
-        "path": "tools/install_nonfree.sh",
-        "sha256": "ba9e4a3ae2a52094855d3b8ae1f21dd2558cbc8bfcb539d2cb24af5a8e2d9052",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/install_nonfree_darwin.sh",
-        "sha256": "6257f9a36041950b06ac5846f5de60b71a24012ee8e2187affafa3b3b93a2abd",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
         "path": "tools/install_win_doc.sh",
         "sha256": "918210de5db9eeaf40acd15c17568ffb69707eb28cd1d59ff9a312ac62333fb1",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/install_win_nonfree.sh",
-        "sha256": "6257f9a36041950b06ac5846f5de60b71a24012ee8e2187affafa3b3b93a2abd",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/nonfree.lst",
-        "sha256": "0797635e0df53e3a060ce1ce740af4df0034ba06f36b933775063e3b08fdf282",
         "status": "pending",
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
@@ -1647,8 +1583,16 @@
     "tools/data/language/skychart.zh.po": "da5850458be8c5dad191325841e4e780f46016855829c57cc67b471e66ec8a23",
     "tools/data/language/skychart.zh_HK.po": "82fbb7363cf0a4efc506d178fcafdc3628a4c739667ed18a6fd1d7a54cf04702",
     "tools/data/language/skychart.zh_TW.po": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846",
+    "tools/data/quicksat/quicksat.exe": "e418664bba6072e69da6efb6be476bc050efa347bcaa4145a07d9fb8d8aed3b3",
+    "tools/data/quicksat/quicksat.mag": "955ad6f65e49dc8d95a2bc00f2930a9bcce9fb31dd7ccdfdfa64c3f145c91b67",
+    "tools/data/quicksat/quicksat.txt": "2206db7a4e36dd1a1f69ce7dd38f7cb0baff15b3f2a7dea3d9747eb9fc75f4a2",
     "tools/data/spice_eph/cdc_merge.txt": "b9912e6d85be61f85e18a193e10fb648e743d2695d4b54df03be3c2e4c57aad1",
     "tools/data/spice_eph/make_cdc_spice.sh": "d1e12d7296ffee11b7ea0bd32afa55b274067fbd31405ea8e20697787f495222",
+    "tools/dir-nonfree.lst": "d9c135beed1cc0bc34950f4249acc91c0f1dd8b4b554f1f8012b78ce43f59b99",
+    "tools/install_nonfree.sh": "ba9e4a3ae2a52094855d3b8ae1f21dd2558cbc8bfcb539d2cb24af5a8e2d9052",
+    "tools/install_nonfree_darwin.sh": "6257f9a36041950b06ac5846f5de60b71a24012ee8e2187affafa3b3b93a2abd",
+    "tools/install_win_nonfree.sh": "6257f9a36041950b06ac5846f5de60b71a24012ee8e2187affafa3b3b93a2abd",
+    "tools/nonfree.lst": "0797635e0df53e3a060ce1ce740af4df0034ba06f36b933775063e3b08fdf282",
     "tools/sac_images/ongc_dss.lfm": "8442f3425d36b5265f257d176fce918c6c1be1802ab2f761494d85fdf18948f9",
     "tools/sac_images/ongc_dss.pas": "635ae0f50bed1dcf02d05f25ae61f0ea157da964ecb1170a84b8600b6f3de618",
     "tools/sac_images/ongc_dss.pas.license": "f2ae14f74d18d6753e8246f1e13a0613ad35fdd588e2377339bb5192d9967d5a",

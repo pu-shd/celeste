@@ -12,5 +12,5 @@ apply under GPL version 2 or later.
 
 SPDX sidecars record that grant and the author history for each file. Third-party
 packages named in the build instructions continue to carry their individual
-notices. The existing build instructions and source files keep their original
-bytes.
+notices. The hashes distinguish original upstream bytes and later reviewed
+amendments.

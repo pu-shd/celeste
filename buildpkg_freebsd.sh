@@ -1,4 +1,5 @@
 #!/bin/bash 
+# Modified by catoastro contributors, 2026.
 
 version=4.3
 
@@ -41,8 +42,6 @@ if [[ $lastrev -ne $currentrev ]]; then
   gmake install_data
   if [[ $? -ne 0 ]]; then exit 1;fi
   gmake install_doc
-  if [[ $? -ne 0 ]]; then exit 1;fi
-  gmake install_nonfree
   if [[ $? -ne 0 ]]; then exit 1;fi
   # tar
   cd $builddir
