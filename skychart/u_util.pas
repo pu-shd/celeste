@@ -50,6 +50,7 @@ function sgn(x: double): double;
 function PadZeros(x: string; l: integer): string;
 function mm2pi(l, PrinterResolution: single): integer;
 function Slash(nom: string): string;
+function AppLibraryPath(const LibName: string): string;
 function LoadAppLibrary(const LibName: string): TLibHandle;
 function NoSlash(nom: string): string;
 function IsNumber(n: string): boolean;
@@ -427,7 +428,7 @@ begin
     Result := Result + PathDelim;
 end;
 
-function LoadAppLibrary(const LibName: string): TLibHandle;
+function AppLibraryPath(const LibName: string): string;
 {$ifdef darwin}
 var
   BundleContents: string;
@@ -436,12 +437,24 @@ begin
 {$ifdef darwin}
   BundleContents := FindCelesteBundleContents(ParamStr(0));
   if BundleContents <> '' then
-    Exit(LoadLibrary(slash(BundleContents) + 'Frameworks/' + LibName));
-  // Legacy folder distributions keep their libraries beside the application.
-  Result := LoadLibrary(slash(Appdir) + LibName);
-  if Result = 0 then
+    Exit(slash(BundleContents) + 'Frameworks/' + LibName);
 {$endif}
-    Result := LoadLibrary(LibName);
+  Result := slash(Appdir) + LibName;
+end;
+
+function LoadAppLibrary(const LibName: string): TLibHandle;
+{$ifdef darwin}
+var
+  ResolvedPath: string;
+{$endif}
+begin
+{$ifdef darwin}
+  ResolvedPath := AppLibraryPath(LibName);
+  Result := LoadLibrary(ResolvedPath);
+  if (Result <> 0) or (ResolvedPath <> slash(Appdir) + LibName) then
+    Exit;
+{$endif}
+  Result := LoadLibrary(LibName);
 end;
 
 function IsNumber(n: string): boolean;

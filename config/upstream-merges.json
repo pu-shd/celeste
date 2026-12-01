@@ -536,6 +536,19 @@
         "git_blob_sha1": "d14e5b370581ee7bf6eff714ec54b662bf8c5332"
       }
     },
+    "skychart/cu_planet.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 3,
+      "evidence": "docs/provenance/standalone-bundle.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "94f4a5d523556427bfb87310c23dcf667da3cbd2"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "633f944184b72d83fce6bf5c988085d58a166eda"
+      }
+    },
     "skychart/cu_plot.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 110,
@@ -957,7 +970,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "8ccd01f290b433d7a7338d8a736bf9e759029b85"
+        "git_blob_sha1": "7e62fc6d3b247c5e1284c4db7e72972b874a43db"
       }
     },
     "system_integration/MacOSX/data/openssl-mac.tgz": {
