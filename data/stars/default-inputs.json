@@ -100,11 +100,11 @@
     "sha256": "7ac3cf1e8256c9ab26588a8380b0d4794fc1fe2c601eb8c753b2bbd35fc1c68e",
     "size": 100461,
     "rows": 2853,
-    "required_constellation_endpoints": 820
+    "required_constellation_endpoints": 672
   },
   "selection": {
     "path": "data/stars/selection.json",
-    "sha256": "b39e183a587d0ed4182a52d4c1dcb2e4a4442b211f03691c5f7e066528081a01",
+    "sha256": "5860cde89de7be425faf630047c2bbe5addb0d24588eb0f4224fbd28d8d7adae",
     "size": 1482
   },
   "readme": {
@@ -115,13 +115,13 @@
   "constellation_inputs": [
     {
       "path": "tools/data/constellation/IAU_ConstL.cln",
-      "sha256": "528c2c6f59fdd683457f7b88e08da985d7289b8c6977a7c1358a4baae58ef421",
-      "size": 16113
+      "sha256": "2fb51146926b5d1a7404b487154f913170db7c2fca0c05c7696d0f3ab779574c",
+      "size": 9888
     },
     {
       "path": "tools/data/constellation/DefaultConstL.cln",
-      "sha256": "f803eb853d54700b9648c1fc34163d50dcb355450a168ba211016d9c87ff07aa",
-      "size": 12059
+      "sha256": "2fb51146926b5d1a7404b487154f913170db7c2fca0c05c7696d0f3ab779574c",
+      "size": 9888
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "figure-lines.dat": {
+    "url": "https://raw.githubusercontent.com/MarcvdSluys/ConstellationLines/158ea7c588dd78a295dc977326e72ad29004d8eb/ConstellationLines.dat",
+    "license": "CC-BY-4.0",
+    "sha256": "8115433215be8cff8f5edec763d808ce21bad9704bcd5202be19b205d09cb4f1"
+  },
+  "borders-j2000.geojson": {
+    "url": "https://raw.githubusercontent.com/dieghernan/celestial_data/532d20f2ef33d9365d5b6292d38a6fb2ea7e546c/data/constellations.borders.min.geojson",
+    "license": "BSD-3-Clause",
+    "sha256": "20af3e33ded70927492e35121a7b4c180b59423f809584ff4af76ab630c1eef9"
+  }
+}

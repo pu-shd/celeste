@@ -9,9 +9,9 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 122 | 379 |
+| REUSE metadata exceptions | 501 | 101 | 400 |
 | ScanCode review exceptions | 62 | 0 | 62 |
-| Installed-data rights records | 133 | 4 | 129 |
+| Installed-data rights records | 133 | 1 | 132 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
@@ -76,7 +76,6 @@ twelve replacements. CI reconstructs and checks the starting fingerprint.
 
 | Group | Pending files | What is missing |
 | --- | ---: | --- |
-| Constellations | 3 | Line and boundary inputs and their conversions. |
 | Variable-star aliases | 1 | Cross-identifications. |
 
 The ledger lists exact paths and identities. The source inventory still has

@@ -14,7 +14,7 @@ def test_noncommercial_star_payloads_and_full_research_input_are_retired() -> No
     assert report["result"] == "pass", report["errors"]
     assert report["retired_files"] == 60
     assert report["retained_connection_files"] == 2
-    assert report["required_endpoints"] == 820 and report["replacement_files"] == 107
+    assert report["required_endpoints"] == 672 and report["replacement_files"] == 107
 
 
 @pytest.mark.parametrize(
@@ -26,6 +26,7 @@ def test_star_retirement_and_replacement_checks_fail_closed(tmp_path: Path, muta
     for folder in (
         "data/stars",
         "data/sources",
+        "docs/provenance",
         "tools/data/constellation",
         "tests/constellations",
     ):
@@ -33,6 +34,7 @@ def test_star_retirement_and_replacement_checks_fail_closed(tmp_path: Path, muta
     files = [
         "data/PROVENANCE.json",
         "data/known-pending.json",
+        "docs/provenance/rights-review-ledger.json",
         "data/sources/gaia-dr3-g8.csv",
         "tools/cat.lst",
         "tools/data.lst",

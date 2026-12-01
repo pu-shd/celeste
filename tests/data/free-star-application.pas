@@ -75,11 +75,11 @@ begin
       Total := 0; Endpoints := 0; Mixed := 0;
       CheckConnections('IAU_ConstL.cln');
       CheckConnections('DefaultConstL.cln');
-      Require((Total = 1395) and (Endpoints = 2790) and (Mixed = 232), 'All recorded segments and mixed-epoch connections checked');
+      Require((Total = 1432) and (Endpoints = 2864) and (Mixed = 238), 'All recorded segments and mixed-epoch connections checked');
       Catalog.FindDefaultStars('HR15', First.ra, First.dec, OK);
       Require(OK and Catalog.FindRecOK, 'Actual named-HR application lookup resolves');
       WriteLn('PASS: 4 free-star configuration vectors');
-      WriteLn('PASS: 2 complete retained constellation loaders; segments=', Total, ' endpoints=', Endpoints, ' mixed=', Mixed);
+      WriteLn('PASS: 2 complete reviewed constellation loaders; segments=', Total, ' endpoints=', Endpoints, ' mixed=', Mixed);
       WriteLn('PASS: actual named-HR application lookup');
     finally Fields.Free; Lines.Free; Catalog.Free; end;
   except on E: Exception do begin WriteLn(StdErr, 'FAILED: ', E.Message); Halt(1); end; end;
