@@ -1,0 +1,167 @@
+{
+  "release_revision": "b2e4038f70bdff0cf994846aea39dff2c05a03bc",
+  "software_grant": "https://www.ap-i.net/skychart/en/documentation/software_license",
+  "license": "GPL-2.0-or-later",
+  "files": [
+    {
+      "path": "BaseData/readme.txt",
+      "sha256": "8cc28424ea901077d17a07bdf6d76f27bb6116b93f513d4b47c7a24d401b9034",
+      "copyright": "2010 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/component/license.txt",
+      "sha256": "c08d5924e6ebc8da91162aeafa563d240affb08cbcb47af147b2955715a218da",
+      "copyright": "2002 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/indi/readme.txt",
+      "sha256": "334987c0e503778368500db9a06d9f8b04e9ac4931140563cc775c88d7711f2c",
+      "copyright": "2004 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/license.txt",
+      "sha256": "c08d5924e6ebc8da91162aeafa563d240affb08cbcb47af147b2955715a218da",
+      "copyright": "2002-2003 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/openssl/make_openssl_mac.txt",
+      "sha256": "ec700a0a4f50ff18ad806d73a23523922ab0918da713c8ea62aed077f13bb541",
+      "copyright": "2022-2025 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/openssl/make_openssl_windows.txt",
+      "sha256": "068a9d9cbf0b21822c1149d2cbc0a8b35f2dd7d36dd36c8fb0580155926ca9d9",
+      "copyright": "2022 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/readme.txt",
+      "sha256": "1e74ce86697d3c6d323acfce111eefdcd24a7af33ce314bd1cdf7ce38399d7ef",
+      "copyright": "2002 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/sqlite/Makefile.win",
+      "sha256": "ef3ff39d8e257ba19af69a7f09974df739f6a52cba074d8fb8c5b36974df16e1",
+      "copyright": "2010 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/sqlite/Readme.txt",
+      "sha256": "0b4473ba38b631ebf5c5b2234fc78ac71c2ee61a9119de999aad6457e2db4b3c",
+      "copyright": "2010 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/sqlite/make_win32.cmd",
+      "sha256": "8f4b4c9cea7e175ca4a0b0e4165ffbeae1c3ac6f8e93160849bbbde1e04e9026",
+      "copyright": "2010 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/sqlite/make_win64.cmd",
+      "sha256": "b890ed75a9f38f47003d8d3276a6b3136d72e4ef3cdf1705b2b2ee491964b9fd",
+      "copyright": "2010 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/xplanet/README-xplanet-mac.txt",
+      "sha256": "f113eabf2fea0d4ff565439f23ed5063bf97cc7497bd3d846c437e69af5aa034",
+      "copyright": "2025 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/xplanet/README-xplanet-windows.txt",
+      "sha256": "81508fefb6139e2079414315320f0c5ede8f4b39a4feb1659d96d9bd84825423",
+      "copyright": "2025 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/zlib/Readme.txt",
+      "sha256": "82119638fc4517aa592497872abe31615c86622e6d08aa69f1dde6150b7ecd3a",
+      "copyright": "2010-2019 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/library/zlib/make_zlib_win.sh",
+      "sha256": "5d7728f173abe9a61cae655f839f8ce6b4381d81f27e2eff28c15f0a6ad0da80",
+      "copyright": "2019-2024 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/units/i386-linux-gtk/readme.txt",
+      "sha256": "3a3076a1427e291781740416dbea63ed36df97bd7a9a6293d36ec9f7fd31fcac",
+      "copyright": "2006 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/units/i386-linux-gtk2/readme",
+      "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b",
+      "copyright": "2006 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/units/i386-win32-win32/readme",
+      "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b",
+      "copyright": "2006 Patrick Chevalley"
+    },
+    {
+      "path": "skychart/units/readme",
+      "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b",
+      "copyright": "2006 Patrick Chevalley"
+    },
+    {
+      "path": "tools/Makefile.in",
+      "sha256": "8ddd3633e0328d04b70f099b2c0c7ba41b72f3d8606cb75b96309d621296e26e",
+      "copyright": "2008-2012 Patrick Chevalley"
+    },
+    {
+      "path": "tools/data/eclipses/readme",
+      "sha256": "c91fd9551bd436193e1a2122b41cd8e702cea9fb3ad643d49f4f028d6ba3af7e",
+      "copyright": "2006-2021 Patrick Chevalley"
+    },
+    {
+      "path": "tools/data/pictures/readme",
+      "sha256": "c8983e8a6d5d4ea8c1b9d9c3c2bfbf022210a53e0d93cc39e25257d8155fead4",
+      "copyright": "2008 Patrick Chevalley"
+    },
+    {
+      "path": "tools/data/planet/mkjup.sh",
+      "sha256": "d9e2c229422da605e3d310a122d51b757cc40d2ca77778725b92dfa7b3c1becd",
+      "copyright": "2016 Patrick Chevalley"
+    },
+    {
+      "path": "tools/data/zoneinfo/maketz.sh",
+      "sha256": "00aec506571c9f84c9480a478b08adbf87f2b9a2f99c025d2c0fb574a5253e88",
+      "copyright": "2008-2021 Patrick Chevalley"
+    },
+    {
+      "path": "tools/data/zoneinfo/readme",
+      "sha256": "db410f32a852c82c09e574e197b444714f67b52254102fe7417d03148077b444",
+      "copyright": "2008 Patrick Chevalley"
+    },
+    {
+      "path": "tools/exsvn.txt",
+      "sha256": "0aa22c44195a01e9afc2b8ac24ddae35cb66f2a2c078601710a062f04724a92e",
+      "copyright": "2010 Patrick Chevalley"
+    },
+    {
+      "path": "tools/install_data.cmd",
+      "sha256": "a2a1404816325eb0f0534dd175735c50d7e470323d6d5e2eb4a292d613edefe7",
+      "copyright": "2008-2010 Patrick Chevalley"
+    },
+    {
+      "path": "tools/readme.txt",
+      "sha256": "c56bd2cd70afb11d2a6c7912a22a9c096badaf81e43bf09c2f111c47ca2c22bc",
+      "copyright": "2006 Patrick Chevalley"
+    },
+    {
+      "path": "tools/uninstall_data.cmd",
+      "sha256": "9bf2764da6e13f6daa25d1d3d6bc99902fad41b6aad881a0fd2e9840e0b6f1db",
+      "copyright": "2008 Patrick Chevalley"
+    },
+    {
+      "path": "tools/uninstall_data.sh",
+      "sha256": "fabcd462bc816852cb18477f9e6a7ce0bd4d4231fbbe825156dbd3236060aa37",
+      "copyright": "2008-2012 Patrick Chevalley"
+    },
+    {
+      "path": "tools/uninstall_data_darwin.sh",
+      "sha256": "2cba44e93abb2153e503a927071cce5ef78d7bb7a2ab75b77d384dd337a16bf9",
+      "copyright": "2008-2012 Patrick Chevalley"
+    },
+    {
+      "path": "tools/uninstall_win_data.sh",
+      "sha256": "23c812e8eeac8710a0a6d740937530b35a7697dac16a7e811b6a02dc6e0dd165",
+      "copyright": "2008-2012 Patrick Chevalley"
+    }
+  ]
+}
