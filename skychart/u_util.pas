@@ -186,7 +186,7 @@ var
 implementation
 
 uses
-  u_projection;
+  cu_branding, u_projection;
 
 var
   dummy_ext: extended;
@@ -425,10 +425,16 @@ begin
 end;
 
 function LoadAppLibrary(const LibName: string): TLibHandle;
+{$ifdef darwin}
+var
+  BundleContents: string;
+{$endif}
 begin
 {$ifdef darwin}
-  // The hardened runtime required for notarization does not search the current
-  // directory for a bare library name, so load the libraries beside the application.
+  BundleContents := FindCelesteBundleContents(ParamStr(0));
+  if BundleContents <> '' then
+    Exit(LoadLibrary(slash(BundleContents) + 'Frameworks/' + LibName));
+  // Legacy folder distributions keep their libraries beside the application.
   Result := LoadLibrary(slash(Appdir) + LibName);
   if Result = 0 then
 {$endif}
@@ -3724,6 +3730,18 @@ begin
 
 end;
 
+{$ifdef darwin}
+function MacXPlanetExecutable: string;
+var
+  BundleContents: string;
+begin
+  BundleContents := FindCelesteBundleContents(ParamStr(0));
+  if BundleContents <> '' then
+    Exit(slash(BundleContents) + 'Helpers/xplanet');
+  Result := slash(appdir) + slash(xplanet_dir) + 'xplanet';
+end;
+{$endif}
+
 function GetXPlanetVersion: string;
 var
   p: TProcess;
@@ -3753,7 +3771,7 @@ begin
 
     {$ifdef darwin}
     p.Environment.Add('LC_ALL=C');
-    p.Executable := slash(appdir) + slash(xplanet_dir) + 'xplanet';
+    p.Executable := MacXPlanetExecutable;
     {$endif}
 
     {$ifdef mswindows}
@@ -3820,7 +3838,7 @@ begin
   {$endif}
   {$ifdef darwin}
   p.Environment.Add('LC_ALL=C');
-  p.Executable := slash(appdir) + slash(xplanet_dir) + 'xplanet';
+  p.Executable := MacXPlanetExecutable;
   {$endif}
   {$ifdef mswindows}
   p.Executable := slash(appdir) + slash(xplanet_dir) + 'xplanet.exe';
