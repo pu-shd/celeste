@@ -526,6 +526,19 @@
         "git_blob_sha1": "ee5064e1f79e40c1512756050140583f28691521"
       }
     },
+    "skychart/pu_scriptengine.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "9511600b189ac1825f1a21eb80f18bdfe81321f2"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "85a0b3c32d8f599d88e4871ad1ce4016f1f23a9d"
+      }
+    },
     "skychart/pu_tray.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -676,6 +689,36 @@
       "before": {
         "mode": "100755",
         "git_blob_sha1": "4235c0650da634d9d39be26070d956c67f9b1009"
+      },
+      "after": null
+    },
+    "tools/Lazarus_Patch/PascalScriptCOM.patch": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b5256cdf298853511b9bef3e459e566e3e0adf1c"
+      },
+      "after": null
+    },
+    "tools/Lazarus_Patch/readme": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5a1b8a33cc198ec2fd146393655de6fb5710fbfb"
+      },
+      "after": null
+    },
+    "tools/asteroides/mpc5000.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "e867472ddc7902f434ed7afbe259950f043dcf55"
       },
       "after": null
     },
@@ -2649,6 +2692,76 @@
       },
       "after": null
     },
+    "tools/cat/xhip/src/Readme": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "1dce1a8a473cc8e07a523ff4b1de9960daa3865e"
+      },
+      "after": null
+    },
+    "tools/cat/xhip/src/cdc_xhip.pp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d27ccd399a0c4bfb59e59897463901c33e5da64c"
+      },
+      "after": null
+    },
+    "tools/cat/xhip/src/cdc_xhip_hr.pp": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4c2cd5c213a87c373e1be8cefc8a6b253d03bfc0"
+      },
+      "after": null
+    },
+    "tools/cat/xhip/src/gaiacrossid_flag.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4ff3fbd130f62430e5726a89f90d2e089ab6351c"
+      },
+      "after": null
+    },
+    "tools/cat/xhip/src/gaiahip.prj": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "280f7116ccd4a84b127d5cc397ce4c842fa6f37e"
+      },
+      "after": null
+    },
+    "tools/cat/xhip/src/makexhip.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "0c7b5db6b71a815a2d4bd9c620e75b62db0ad9de"
+      },
+      "after": null
+    },
+    "tools/cat/xhip/src/starsname.dat": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "3234f93aad3cd0cb5f9e13ce7b820adb9dc9ea8c"
+      },
+      "after": null
+    },
     "tools/data.lst": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -4408,6 +4521,156 @@
         "git_blob_sha1": "2c5ddcb38e17918bd6f737bd06a2f671dfe3bdda"
       }
     },
+    "tools/sac_images/ongc_dss.lfm": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7cc199ce6c6dfc87516648c73b46427e2a6e23aa"
+      },
+      "after": null
+    },
+    "tools/sac_images/ongc_dss.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5df64b309fad1533208312e3a81977251be18286"
+      },
+      "after": null
+    },
+    "tools/sac_images/ongc_img.lpi": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b142924a15c494f6021097f23c5a5bc4f4c53efc"
+      },
+      "after": null
+    },
+    "tools/sac_images/ongc_img.lpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b4ac0a7e346a2b33a7a1c59150ec355a6e83c54b"
+      },
+      "after": null
+    },
+    "tools/sac_images/sac_dss.lfm": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "2a1793d503ef0066647b677e9b9c4cbe14defa1c"
+      },
+      "after": null
+    },
+    "tools/sac_images/sac_dss.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "b420dac5487eed5344e64f6f34b22d2335de3a28"
+      },
+      "after": null
+    },
+    "tools/sac_images/sac_img.lpi": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4d282503df697b5ecf408eab6429a4cc5391e409"
+      },
+      "after": null
+    },
+    "tools/sac_images/sac_img.lpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "0bb5b5b3da8a2e0600f847088b9fa552baaab123"
+      },
+      "after": null
+    },
+    "tools/sac_images/sac_img.res": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "eada04033eaa260ed1daafb0af5b78fcdaf322d7"
+      },
+      "after": null
+    },
+    "tools/sac_images/sh2_dss.lfm": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b0e9bf23ece37c5234e300c97f6ca1465756c8c8"
+      },
+      "after": null
+    },
+    "tools/sac_images/sh2_dss.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f9af68f9256cb9d0fceab0e7dd5afbeb0948165a"
+      },
+      "after": null
+    },
+    "tools/sac_images/sh2_img.lpi": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "001d8786c7e388f01cd18528b69ce78aa65dee76"
+      },
+      "after": null
+    },
+    "tools/sac_images/sh2_img.lpr": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7c3a4791e802abdec35a88a7183d1bc2068e6b22"
+      },
+      "after": null
+    },
+    "tools/web/geoip/README": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "42de1095a4876bbe294e46bc338c55c3bcd8434a"
+      },
+      "after": null
+    },
+    "tools/web/geoip/iploc.php": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f23808d48b5edf1c7086ca3109c8ce6c3f69b266"
+      },
+      "after": null
+    },
     "uninstall.cmd": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -4433,6 +4696,16 @@
         "mode": "100755",
         "git_blob_sha1": "270e93ab9dbe90d9445a51f8ddb28814e5927e8a"
       }
+    },
+    "varobs/units/dummy": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/legacy-tool-retirement.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "8c692c6ea2fbd8e5afb30f2b4274b6d8ceca145e"
+      },
+      "after": null
     }
   }
 }

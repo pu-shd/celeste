@@ -9,7 +9,7 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 48 | 453 |
+| REUSE metadata exceptions | 501 | 28 | 473 |
 | ScanCode review exceptions | 62 | 0 | 62 |
 | Installed-data rights records | 133 | 0 | 133 |
 
@@ -21,6 +21,9 @@ files and 59 retired files. The ledger retains previous identities for the
 twelve replacements. CI reconstructs and checks the starting fingerprint.
 
 ## Established evidence
+
+- [Superseded tools](legacy-tool-retirement.md) leave the source tree with
+  current alternatives for catalog imports, DSS images and observatory setup.
 
 - [Catalog and SPICE build inputs](catalog-and-spice-build-grants.md) retain
   13 exact source files under their individual grants.

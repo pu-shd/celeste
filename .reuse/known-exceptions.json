@@ -1,55 +1,5 @@
 {
   "files": {
-    "tools/Lazarus_Patch/PascalScriptCOM.patch": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "5629eb2a6a99599e8827ea0cdd8e8179eedac6d4d05a943ae0d3b2a04bb23f1f"
-    },
-    "tools/Lazarus_Patch/readme": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "88c61a4111d1f0ade61820f80d8b6b5fb8142ae739669d7daa14b2120623e9bb"
-    },
-    "tools/asteroides/mpc5000.sh": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "d5fdbc7c677491c628b362a83d3e7c59247683798bec0bf546c66f900e17eab2"
-    },
-    "tools/cat/xhip/src/Readme": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "cab98788b8616d380c3d6dd5958edcd9a5c1f6df41dbd24e7dcfd22429d75467"
-    },
-    "tools/cat/xhip/src/cdc_xhip.pp": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "9244df4a58d0e82cf5f318eb5347560f41c560f69752676bd24c490f0e701635"
-    },
-    "tools/cat/xhip/src/cdc_xhip_hr.pp": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "47ffcdf936083c26a81b16eff5a1992fa6a53d9e14ab6a1eb1db68f627b1c312"
-    },
-    "tools/cat/xhip/src/gaiacrossid_flag.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "a712edf6b0f56f13ff08f7590805b5541df25b400cda6df2d2d08fbe6916b46e"
-    },
-    "tools/cat/xhip/src/gaiahip.prj": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "35419756bc2c8f24be9fc56ec0fd7d76b9f16b76c7a35847f7cbd751a0c503aa"
-    },
-    "tools/cat/xhip/src/makexhip.sh": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "d3f7d73436693712c15fd95541c170e982909065a53014be999d3c823c30404a"
-    },
-    "tools/cat/xhip/src/starsname.dat": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55"
-    },
     "tools/data/quicksat/quicksat.exe": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -170,51 +120,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "d688f223060bb61c7a5af3304250d1d616c3c64491c44cbdf79b691ef1abdeb1"
     },
-    "tools/sac_images/ongc_dss.lfm": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "8442f3425d36b5265f257d176fce918c6c1be1802ab2f761494d85fdf18948f9"
-    },
-    "tools/sac_images/ongc_img.lpi": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "6eb8dfe6148ad472412ef3b509129b18eaf8bedfe9e9199713fb2314584f1282"
-    },
-    "tools/sac_images/sac_dss.lfm": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "2cf744a121cf833ef6115436081fca0fa2c18181a915880168e3e42cd8f41fd2"
-    },
-    "tools/sac_images/sac_img.lpi": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "4c72a0e4870ffe8992ce9a991fd2c08ed46616e3bab5e426bfc6a48b7c8f39b5"
-    },
-    "tools/sac_images/sac_img.res": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "323af7b63202a58ea3e1d52c51681e98b024ea2028f375765bf2b0ff4a1eab2a"
-    },
-    "tools/sac_images/sh2_dss.lfm": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "902096cc30c12963d5eeacffc12a54970b079442c7133ea5ae43e8d596b8132a"
-    },
-    "tools/sac_images/sh2_img.lpi": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "5b46353b2feddbd9d723c5c1fa89f4adc57422a9b7c156ddde666c4417787df1"
-    },
-    "tools/web/geoip/README": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "0fb5f7cd2938b1ca5deeea36e1a175b2177441e8d1e10fe17ebe605617442614"
-    },
-    "tools/web/geoip/iploc.php": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "13cfe5156e6ebc87b17a7574100c8040aa3c9b62684c52d52dfb90d5e0fa765f"
-    },
     "tools/wiki_doc/copydoc.sh": {
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
@@ -234,11 +139,6 @@
       "issue": "https://github.com/pu-shd/cartes/issues/27",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "24ea4b66d4c392156a36ca23bf27f66bf972505ae32db15fe7bde24cf032a10a"
-    },
-    "varobs/units/dummy": {
-      "issue": "https://github.com/pu-shd/cartes/issues/27",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b"
     }
   },
   "release_approved": false,

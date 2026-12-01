@@ -4,7 +4,7 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 48,
+    "reuse": 28,
     "scancode": 0,
     "installed_data": 0
   },
@@ -609,86 +609,6 @@
   "pending": {
     "reuse": [
       {
-        "path": "tools/Lazarus_Patch/PascalScriptCOM.patch",
-        "sha256": "5629eb2a6a99599e8827ea0cdd8e8179eedac6d4d05a943ae0d3b2a04bb23f1f",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/Lazarus_Patch/readme",
-        "sha256": "88c61a4111d1f0ade61820f80d8b6b5fb8142ae739669d7daa14b2120623e9bb",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/asteroides/mpc5000.sh",
-        "sha256": "d5fdbc7c677491c628b362a83d3e7c59247683798bec0bf546c66f900e17eab2",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/cat/xhip/src/Readme",
-        "sha256": "cab98788b8616d380c3d6dd5958edcd9a5c1f6df41dbd24e7dcfd22429d75467",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/xhip/src/cdc_xhip.pp",
-        "sha256": "9244df4a58d0e82cf5f318eb5347560f41c560f69752676bd24c490f0e701635",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/xhip/src/cdc_xhip_hr.pp",
-        "sha256": "47ffcdf936083c26a81b16eff5a1992fa6a53d9e14ab6a1eb1db68f627b1c312",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/xhip/src/gaiacrossid_flag.txt",
-        "sha256": "a712edf6b0f56f13ff08f7590805b5541df25b400cda6df2d2d08fbe6916b46e",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/xhip/src/gaiahip.prj",
-        "sha256": "35419756bc2c8f24be9fc56ec0fd7d76b9f16b76c7a35847f7cbd751a0c503aa",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/xhip/src/makexhip.sh",
-        "sha256": "d3f7d73436693712c15fd95541c170e982909065a53014be999d3c823c30404a",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/cat/xhip/src/starsname.dat",
-        "sha256": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55",
-        "status": "pending",
-        "group": "legacy catalog inputs and tooling",
-        "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/quicksat/quicksat.exe",
         "sha256": "e418664bba6072e69da6efb6be476bc050efa347bcaa4145a07d9fb8d8aed3b3",
         "status": "pending",
@@ -881,78 +801,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
       },
       {
-        "path": "tools/sac_images/ongc_dss.lfm",
-        "sha256": "8442f3425d36b5265f257d176fce918c6c1be1802ab2f761494d85fdf18948f9",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/sac_images/ongc_img.lpi",
-        "sha256": "6eb8dfe6148ad472412ef3b509129b18eaf8bedfe9e9199713fb2314584f1282",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/sac_images/sac_dss.lfm",
-        "sha256": "2cf744a121cf833ef6115436081fca0fa2c18181a915880168e3e42cd8f41fd2",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/sac_images/sac_img.lpi",
-        "sha256": "4c72a0e4870ffe8992ce9a991fd2c08ed46616e3bab5e426bfc6a48b7c8f39b5",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/sac_images/sac_img.res",
-        "sha256": "323af7b63202a58ea3e1d52c51681e98b024ea2028f375765bf2b0ff4a1eab2a",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/sac_images/sh2_dss.lfm",
-        "sha256": "902096cc30c12963d5eeacffc12a54970b079442c7133ea5ae43e8d596b8132a",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/sac_images/sh2_img.lpi",
-        "sha256": "5b46353b2feddbd9d723c5c1fa89f4adc57422a9b7c156ddde666c4417787df1",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/web/geoip/README",
-        "sha256": "0fb5f7cd2938b1ca5deeea36e1a175b2177441e8d1e10fe17ebe605617442614",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "tools/web/geoip/iploc.php",
-        "sha256": "13cfe5156e6ebc87b17a7574100c8040aa3c9b62684c52d52dfb90d5e0fa765f",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
         "path": "tools/wiki_doc/copydoc.sh",
         "sha256": "0fcd5902f5c4dba61baf218f6300cb4898d49898306e62c3aadb1529ffffbe49",
         "status": "pending",
@@ -979,14 +827,6 @@
       {
         "path": "tools/wiki_doc/skychart.export.txt",
         "sha256": "24ea4b66d4c392156a36ca23bf27f66bf972505ae32db15fe7bde24cf032a10a",
-        "status": "pending",
-        "group": "other source and documentation",
-        "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/27"
-      },
-      {
-        "path": "varobs/units/dummy",
-        "sha256": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b",
         "status": "pending",
         "group": "other source and documentation",
         "next_action": "Establish the operative original grant and missing metadata. Keep unresolved records explicit; do not assign a guessed directory-wide license.",
@@ -1480,6 +1320,9 @@
     "system_integration/Windows/data/sqlite3.zip": "d234763f0856a88abcdf89d69106ad58c83ce1d6f2913726c6ebb51fe1eadfb4",
     "system_integration/Windows/data/sqlite3_x64.zip": "ba2f971c1bb80de9b6605b4d90c8fdf2b52e93d41fcb05999cd30283724fe9c6",
     "system_integration/Windows/data/xplanet-windows.zip": "0c30a4f74f3eadb83dc0b5364ec63bec92f51913c1e24a4650420b4a87212725",
+    "tools/Lazarus_Patch/PascalScriptCOM.patch": "5629eb2a6a99599e8827ea0cdd8e8179eedac6d4d05a943ae0d3b2a04bb23f1f",
+    "tools/Lazarus_Patch/readme": "88c61a4111d1f0ade61820f80d8b6b5fb8142ae739669d7daa14b2120623e9bb",
+    "tools/asteroides/mpc5000.sh": "d5fdbc7c677491c628b362a83d3e7c59247683798bec0bf546c66f900e17eab2",
     "tools/cat/abell/ReadMe": "6d2cd940e60f5e5f1ff76274f603e7576115918499374ee895b87f3a5e75d385",
     "tools/cat/abell/abell.prj": "0434e127f9e9bc44c18a08f3f69ab7998aa3d22ceb23cd0c43cf7bdb28936f10",
     "tools/cat/abell/zwicky.prj": "9d1779b1f419c74366745af6c6b307213a1502d188b31335f16f6e0f1df88919",
@@ -1677,6 +1520,13 @@
     "tools/cat/vsx/vsxv.prj": "58b4804c999e5ae8b7edd94eec883dffe5e04e0fd4e8c38e1f47d9e1fd29f15c",
     "tools/cat/wds/ReadMe": "fb52cb6eb7afeed40d1cb7ccc24eb5b2b4729bb57fb02092ba504fcd3769ae13",
     "tools/cat/wds/wds.prj": "0a86cc600eae1bb2ace1957f0fe21954992fd8a2c139aa5ff0225a0c900148e8",
+    "tools/cat/xhip/src/Readme": "cab98788b8616d380c3d6dd5958edcd9a5c1f6df41dbd24e7dcfd22429d75467",
+    "tools/cat/xhip/src/cdc_xhip.pp": "9244df4a58d0e82cf5f318eb5347560f41c560f69752676bd24c490f0e701635",
+    "tools/cat/xhip/src/cdc_xhip_hr.pp": "47ffcdf936083c26a81b16eff5a1992fa6a53d9e14ab6a1eb1db68f627b1c312",
+    "tools/cat/xhip/src/gaiacrossid_flag.txt": "a712edf6b0f56f13ff08f7590805b5541df25b400cda6df2d2d08fbe6916b46e",
+    "tools/cat/xhip/src/gaiahip.prj": "35419756bc2c8f24be9fc56ec0fd7d76b9f16b76c7a35847f7cbd751a0c503aa",
+    "tools/cat/xhip/src/makexhip.sh": "d3f7d73436693712c15fd95541c170e982909065a53014be999d3c823c30404a",
+    "tools/cat/xhip/src/starsname.dat": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55",
     "tools/data/Themes/default/arrow.bmp": "b57a7912cf08aad7c1de2cf3db5b46afde0a5a77c136481a5d89857b92f7a2b7",
     "tools/data/Themes/default/compass.bmp": "2a2326be94654d1f2e32de90be52b3fb5957a8dd50ea43c230cdac873e65434d",
     "tools/data/Themes/default/retic.cur": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
@@ -1798,7 +1648,29 @@
     "tools/data/language/skychart.zh_HK.po": "82fbb7363cf0a4efc506d178fcafdc3628a4c739667ed18a6fd1d7a54cf04702",
     "tools/data/language/skychart.zh_TW.po": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846",
     "tools/data/spice_eph/cdc_merge.txt": "b9912e6d85be61f85e18a193e10fb648e743d2695d4b54df03be3c2e4c57aad1",
-    "tools/data/spice_eph/make_cdc_spice.sh": "d1e12d7296ffee11b7ea0bd32afa55b274067fbd31405ea8e20697787f495222"
+    "tools/data/spice_eph/make_cdc_spice.sh": "d1e12d7296ffee11b7ea0bd32afa55b274067fbd31405ea8e20697787f495222",
+    "tools/sac_images/ongc_dss.lfm": "8442f3425d36b5265f257d176fce918c6c1be1802ab2f761494d85fdf18948f9",
+    "tools/sac_images/ongc_dss.pas": "635ae0f50bed1dcf02d05f25ae61f0ea157da964ecb1170a84b8600b6f3de618",
+    "tools/sac_images/ongc_dss.pas.license": "f2ae14f74d18d6753e8246f1e13a0613ad35fdd588e2377339bb5192d9967d5a",
+    "tools/sac_images/ongc_img.lpi": "6eb8dfe6148ad472412ef3b509129b18eaf8bedfe9e9199713fb2314584f1282",
+    "tools/sac_images/ongc_img.lpr": "e46f39eaaf699296ca1d14910018d1524f70fe7afbb31a9ab98f908b9cb4e015",
+    "tools/sac_images/ongc_img.lpr.license": "f2ae14f74d18d6753e8246f1e13a0613ad35fdd588e2377339bb5192d9967d5a",
+    "tools/sac_images/sac_dss.lfm": "2cf744a121cf833ef6115436081fca0fa2c18181a915880168e3e42cd8f41fd2",
+    "tools/sac_images/sac_dss.pas": "be88c4c17996ccb2b1b19dbe0ba6bca7f35655dd4ecdb28dfc4b6cf035043219",
+    "tools/sac_images/sac_dss.pas.license": "f2ae14f74d18d6753e8246f1e13a0613ad35fdd588e2377339bb5192d9967d5a",
+    "tools/sac_images/sac_img.lpi": "4c72a0e4870ffe8992ce9a991fd2c08ed46616e3bab5e426bfc6a48b7c8f39b5",
+    "tools/sac_images/sac_img.lpr": "3ab481ca57756df030a08702594821ae0ec31f737c1e576600727c1d67012831",
+    "tools/sac_images/sac_img.lpr.license": "f2ae14f74d18d6753e8246f1e13a0613ad35fdd588e2377339bb5192d9967d5a",
+    "tools/sac_images/sac_img.res": "323af7b63202a58ea3e1d52c51681e98b024ea2028f375765bf2b0ff4a1eab2a",
+    "tools/sac_images/sh2_dss.lfm": "902096cc30c12963d5eeacffc12a54970b079442c7133ea5ae43e8d596b8132a",
+    "tools/sac_images/sh2_dss.pas": "27f93a3385982ef01059e87de3b362e81bc6949e9347be6cd44589044aaa52c0",
+    "tools/sac_images/sh2_dss.pas.license": "f2ae14f74d18d6753e8246f1e13a0613ad35fdd588e2377339bb5192d9967d5a",
+    "tools/sac_images/sh2_img.lpi": "5b46353b2feddbd9d723c5c1fa89f4adc57422a9b7c156ddde666c4417787df1",
+    "tools/sac_images/sh2_img.lpr": "6c282b63457f35bf555fb22c65985e2ca649c326c5353fcbe12c1ca36c99210e",
+    "tools/sac_images/sh2_img.lpr.license": "f2ae14f74d18d6753e8246f1e13a0613ad35fdd588e2377339bb5192d9967d5a",
+    "tools/web/geoip/README": "0fb5f7cd2938b1ca5deeea36e1a175b2177441e8d1e10fe17ebe605617442614",
+    "tools/web/geoip/iploc.php": "13cfe5156e6ebc87b17a7574100c8040aa3c9b62684c52d52dfb90d5e0fa765f",
+    "varobs/units/dummy": "bdfc70733dab7bc5fd94f19f38a87da5ffc532d2fa3f6acaba615a78fe743d7b"
   },
   "installed_data_retirements": {
     "data/Themes/default/arrow.bmp": {
