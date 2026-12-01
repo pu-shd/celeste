@@ -41,3 +41,10 @@ def test_program_bootstrap_uses_central_product_title() -> None:
     assert "cu_branding" in bootstrap
     assert "Application.Title := ProductName" in bootstrap
     assert "Application.Title:='Skychart'" not in bootstrap
+
+
+def test_planet_image_renderer_uses_bundled_xplanet_on_macos() -> None:
+    orbits = (ROOT / "skychart/u_orbits.pas").read_text()
+    implementation = orbits.split("procedure GetXplanet_Plain", 2)[2]
+    darwin = implementation.split("{$ifdef darwin}", 1)[1].split("{$endif}", 1)[0]
+    assert "p.Executable:=MacXPlanetExecutable;" in darwin

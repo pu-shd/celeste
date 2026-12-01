@@ -151,6 +151,9 @@ function RoundInt(x: double): integer;
 function GetThreadCount: integer;
 function capitalize(txt: string): string;
 function isANSIstr(str: string): boolean;
+{$ifdef darwin}
+function MacXPlanetExecutable: string;
+{$endif}
 function GetXPlanetVersion: string;
 procedure GetXplanet(Xplanetversion, originfile, searchdir, bsize, outfile: string;
   ipla: integer; pa, grsl, jd: double; var irc: integer; var r: TStringList);
