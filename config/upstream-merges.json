@@ -263,6 +263,19 @@
       },
       "after": null
     },
+    "skychart/cu_calceph.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/sun-kernel.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7de2528e4a8dfae6f62f1ebd5abf3a84c7055941"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "b01a5e8e5eb2e19d63e60dfda974fcea071676e1"
+      }
+    },
     "skychart/library/wcs/Makefile": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -2517,14 +2530,14 @@
     "tools/data.lst": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/observatory-defaults.md",
+      "evidence": "docs/provenance/sun-kernel.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "b86dbb4919d1f692e85a30deebf1d776621bf8b0"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "4bef973fa38696db5abfba1b1551bcdee043986b"
+        "git_blob_sha1": "cfe217989bb31fe68b6f117cf46be17c2169d9f7"
       }
     },
     "tools/data/Themes/default/arrow.bmp": {
@@ -3768,6 +3781,26 @@
         "git_blob_sha1": "ccabc21984015ecc3d0ee8af2a67a7675c4235a1"
       }
     },
+    "tools/data/spice_eph/cdc_merge.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/sun-kernel.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "59d6aad1389f7b339f2e8f5968fb88ac6dc69265"
+      },
+      "after": null
+    },
+    "tools/data/spice_eph/make_cdc_spice.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/sun-kernel.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "e6de14caa2d1fcb635b168e1ca3494aa44001411"
+      },
+      "after": null
+    },
     "tools/data/stars/PhotoBW.bmp": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -3875,14 +3908,14 @@
     "tools/install_data.sh": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/retired-de440.md",
+      "evidence": "docs/provenance/sun-kernel.md",
       "before": {
         "mode": "100755",
         "git_blob_sha1": "4b83523fcf21d2ecb277a59319f9fe976a4e9234"
       },
       "after": {
         "mode": "100755",
-        "git_blob_sha1": "8e930f13c525acf8e60f61cf3b7a4390de8f2518"
+        "git_blob_sha1": "d8a75d3663fe583b02df9c37d286ca19e9e8b1f9"
       }
     },
     "tools/install_win_data.sh": {

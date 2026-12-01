@@ -285,12 +285,14 @@ try
   CloseCalcephBody;
   // put all the files in array
   n:=min(MaxSpkFiles-1,csc.SPKlist.Count);
-  SetLength(eph_files,n);
+  SetLength(eph_files,n+1);
   for i:=0 to n-1 do begin
     eph_files[i]:=slash(SPKdir)+csc.SPKlist[i];
     fileeph[i]:=Pchar(eph_files[i]);
   end;
-  fileeph[n]:=Pchar(slash(CalcephFolder)+'cdcsun.bsp'); // Add Sun-Barycenter file because Horizon spk can be one or the other
+  // Keep the Sun-to-barycenter path alive while CALCEPH opens the user kernels.
+  eph_files[n]:=slash(CalcephFolder)+'navceleste-sun-de440s.bsp';
+  fileeph[n]:=Pchar(eph_files[n]);
   // open the ephemeris
   ephbody:=calceph_open_array(n+1,fileeph);
   result := ephbody<>nil;
