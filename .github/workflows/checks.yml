@@ -3,8 +3,16 @@
 name: checks
 on:
   pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'README.Celeste.md'
+      - 'docs/**/*.md'
   push:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'README.Celeste.md'
+      - 'docs/**/*.md'
   workflow_dispatch:
 permissions:
   contents: read
