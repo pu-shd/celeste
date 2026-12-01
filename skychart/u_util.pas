@@ -192,6 +192,7 @@ var
   dummy_ext: extended;
   dummy_int: integer;
   ftrace: textfile;
+  CachedXPlanetVersion: string;
 
 {$ifdef lclgtk2} {$define cdcutf8} {$define greekutf8} {$endif}
 {$ifdef lclqt} {$define cdcutf8} {$define greekutf8} {$endif}
@@ -3731,6 +3732,8 @@ var
   i: integer;
   ok: boolean;
 begin
+  if CachedXPlanetVersion <> '' then
+    Exit(CachedXPlanetVersion);
   Result := '0.0.0';
 
   p := TProcess.Create(nil);
@@ -3782,6 +3785,7 @@ begin
           if copy(buf, 1, 7) = 'Xplanet' then
           begin
             Result := trim(words(buf, '', 2, 1));
+            CachedXPlanetVersion := Result;
             break;
           end;
 

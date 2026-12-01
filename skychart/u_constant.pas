@@ -1516,8 +1516,6 @@ var
   SampClientCoordpointAtsky, SampClientImageLoadFits, SampClientTableLoadVotable:
   TStringList;
   SesameUrlNum, SesameCatNum: integer;
-  Xplanetrender: boolean;
-  Xplanetversion: string;
   nummainbar, numobjectbar, numleftbar, numrightbar: integer;
   configmainbar, configobjectbar, configleftbar, configrightbar: TStringList;
   DefAstMagDiff, DefComMagDiff: double;

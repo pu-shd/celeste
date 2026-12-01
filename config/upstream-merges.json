@@ -255,15 +255,15 @@
     },
     "README.md": {
       "after_tag": "upstream/4.3-5065",
-      "issue": 111,
-      "evidence": "docs/provenance/project-name-history.md",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "25440d4fc15aa1b2bb099927a9d4ed1932b9e80b"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "7ab62f4ec9878b3f9f44dff65cc6c084d654474c"
+        "git_blob_sha1": "7afeed1762c0005d49f6dcf9189e1f0965313aa0"
       }
     },
     "build_astrolabe.sh": {
@@ -536,6 +536,32 @@
         "git_blob_sha1": "d14e5b370581ee7bf6eff714ec54b662bf8c5332"
       }
     },
+    "skychart/cu_plot.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "3fd8c98d493d0c14b6a550810c6a8c99b1577fe5"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "69772ec16b96318075930dbacd4e2b4b2b829eaa"
+      }
+    },
+    "skychart/fu_chart.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0f9c796acfbd420b5ba7c09f8a6f78c0b0ead5d1"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "e441a82f141b21110a64b02c220c89f99f263cde"
+      }
+    },
     "skychart/library/wcs/Makefile": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -736,15 +762,15 @@
     },
     "skychart/pu_main.pas": {
       "after_tag": "upstream/4.3-5065",
-      "issue": 109,
-      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "c84965c72f6e8c2d4a5e76918ba7db03a99a2286"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "6b9d76c0c37213a5b500144afbe1121487ef8eaa"
+        "git_blob_sha1": "27f89ca0155d8f0ca22ea0bb82cb5edb61d7ff2b"
       }
     },
     "skychart/pu_observatory_db.pas": {
@@ -760,6 +786,19 @@
         "git_blob_sha1": "2f8435fa1e948ccef85e0b6ecbf65d45f132f95d"
       }
     },
+    "skychart/pu_planetinfo.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0bd08d865f27b52de8ac4aaab8d83f6760abad5c"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "69ea73e717df6b60ccfb5168fdb3f9886a2f229e"
+      }
+    },
     "skychart/pu_scriptengine.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -771,6 +810,32 @@
       "after": {
         "mode": "100644",
         "git_blob_sha1": "85a0b3c32d8f599d88e4871ad1ce4016f1f23a9d"
+      }
+    },
+    "skychart/pu_splash.lfm": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e99bb4a9cc10ba81f92c33d683f634e44496d213"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "edbc94b8bb76e1b8b96ac8704f6582f70b51cd2a"
+      }
+    },
+    "skychart/pu_splash.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "420a700f0590290f634114264b13a577c5e3d520"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "3199ee8dcb1286a5278f439a22f376cc6a3fe7a2"
       }
     },
     "skychart/pu_tray.pas": {
@@ -855,6 +920,45 @@
         "git_blob_sha1": "ac18cb485c11acec576fea214a699eb30af7024c"
       },
       "after": null
+    },
+    "skychart/u_constant.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "8c9651fadb9c7a5fe509c893084521236bed1cc6"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "3387a97304de39ff05ab9147cb391baa2f1e998f"
+      }
+    },
+    "skychart/u_orbits.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b3b5e8ef6d8f20bb0044e0a812e692716460413e"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "f09055b7e348fd11e050ccc8981cc3190f5ef6f1"
+      }
+    },
+    "skychart/u_util.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 110,
+      "evidence": "docs/provenance/startup-behavior.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "899d6cf045e2f0303db6baf42357b7c5d5a4e01e"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "aa9a146f71330e13a7bad29f71b0a250e59a2b30"
+      }
     },
     "system_integration/MacOSX/data/openssl-mac.tgz": {
       "after_tag": "upstream/4.3-5065",

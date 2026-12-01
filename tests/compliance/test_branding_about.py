@@ -24,3 +24,7 @@ def test_splash_uses_central_product_identity_before_translations_load() -> None
     splash = (ROOT / "skychart/pu_splash.pas").read_text()
     assert "Label1.Caption := ProductName" in splash
     assert "AboutAttribution" in splash
+    assert "ProductVersion" in splash
+    form = (ROOT / "skychart/pu_splash.lfm").read_text()
+    assert "Cartes du Ciel" not in form
+    assert "Picture.Data" not in form

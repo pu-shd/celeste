@@ -40,7 +40,7 @@ type
   { Tf_splash }
 
   Tf_splash = class(TForm)
-    Image1: TImage;
+    Accent: TShape;
     Label1: TLabel;
     Label2: TLabel;
     Label3: TLabel;
@@ -72,22 +72,17 @@ procedure Tf_splash.SetLang;
 begin
   Caption := ProductName;
   Label1.Caption := ProductName;
+  Label2.Caption := rsVersion + blank + ProductVersion;
   Label3.Caption := AboutCopyright;
-  Label4.Caption := rsThisProgramI + LineEnding + AboutAttribution;
+  Label4.Caption := AboutAttribution + LineEnding + rsThisProgramI;
 end;
 
 procedure Tf_splash.FormCreate(Sender: TObject);
 begin
   ScaleDPI(Self);
-  label2.Caption := rsVersion + blank + cdcversion;
+  LabelDate.Visible := cdcbeta;
   if cdcbeta then
-  begin
-    label2.Caption := label2.Caption +blank+'beta-'+ RevisionStr;
     LabelDate.Caption := compile_time;
-    LabelDate.Visible := True;
-  end
-  else
-    LabelDate.Visible := False;
   SetLang;
 end;
 

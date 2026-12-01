@@ -827,7 +827,7 @@ begin
     OutputFile := slash(Tempdir)+'info2.png';
 
     GetXplanet_Plain(
-      Xplanetversion,searchdir,sz,OutputFile,
+      GetXPlanetVersion,searchdir,sz,OutputFile,
         0,gw,Aconfig.CurJDTT,irc,r,AProjection, Afov,
         UseOriginFile, UseLatLong,
         UseOrigin, origin,

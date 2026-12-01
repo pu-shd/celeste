@@ -37,9 +37,18 @@ begin
     f_about.Free;
     Application.ProcessMessages;
     Application.CreateForm(Tf_splash, f_splash);
+    f_splash.Show;
     f_splash.Timer1.Enabled := False;
+    Application.ProcessMessages;
     Require(f_splash.Label1.Caption = ProductName, 'canonical splash title');
-    Require(Pos(AboutAttribution, f_splash.Label4.Caption) > 0, 'splash upstream attribution');
+    Require(f_splash.Label1.IsVisible and
+      (f_splash.Label1.Font.Height < f_splash.Label4.Font.Height), 'splash product title is prominent');
+    Require(Pos(ProductVersion, f_splash.Label2.Caption) > 0, 'canonical splash version');
+    Require(Pos(AboutAttribution, f_splash.Label4.Caption) = 1, 'splash upstream attribution');
+    Require(f_splash.Label4.IsVisible and
+      (f_splash.Label4.Top + f_splash.Label4.Height <= f_splash.Label3.Top),
+      'splash attribution and copyright have room');
+    Require(f_splash.Panel1.Caption = '', 'splash has no embedded upstream title');
     Application.ProcessMessages;
     f_splash.Free;
     Application.ProcessMessages;

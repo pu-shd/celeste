@@ -521,7 +521,7 @@
       "unit": "pu_splash",
       "ancestor": "TForm",
       "minimum_components": 8,
-      "sha256": "5ce2a16c713756b51ee185f36db893ff6e91f52246670d7d24a37ca4aa5b42d0"
+      "sha256": "04e158d8b1772460ce8d06e3b55d63bd83608a87517da8e978571aa0d91c38cd"
     },
     {
       "path": "skychart/pu_tour.lfm",
