@@ -18,3 +18,14 @@ def test_startup_registers_exit_audit_before_forms_and_logs_exceptions() -> None
     assert "ExitCode" in trace
     assert "all: startup-trace-check" in (ROOT / "skychart/Makefile.in").read_text()
     assert "startup-trace-vectors.sh" in (ROOT / "skychart/Makefile.in").read_text()
+
+
+def test_daemon_arms_chart_command_timer_after_initialization() -> None:
+    main = (ROOT / "skychart/pu_main.pas").read_text(encoding="latin1")
+    daemon = main.split("else if cmd = '--daemon' then", 1)[1].split("    end", 1)[0]
+    assert "InitTimer.Enabled" not in daemon
+    initialization = main.split("procedure Tf_main.Init;", 1)[1].split(
+        "procedure Tf_main.ShowReleaseNotes", 1
+    )[0]
+    ready = initialization.index("InitOK := True;")
+    assert ready < initialization.index("InitTimer.Enabled := True;")
