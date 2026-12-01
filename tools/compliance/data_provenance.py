@@ -66,6 +66,16 @@ JPL_COMET_SAMPLES = {
         53800,
     ),
 }
+USNO_RSPC_EARTH_ORIENTATION = {
+    "data/deltat/finals.data": (
+        "2cb2d54d4616b12a6ba04008bfdd9be1ce4a3579de7dde802ebf03e0682b7199",
+        1584977,
+    ),
+    "data/deltat/deltat.txt": (
+        "c01179d7ff6aa4f87c9e4c929b6bd5ca7bbcda3b4d6b3496478cab2204293bb8",
+        16375,
+    ),
+}
 
 
 def digest(path: Path) -> str:
@@ -329,6 +339,14 @@ def check(
                     and row.get("source_path") == "tools/" + name
                     and row.get("pipeline") == "tools/data_pipeline/comet_samples.py"
                     and row.get("evidence") == "docs/provenance/comet-samples.md"
+                )
+                or (
+                    license_id == "LicenseRef-USNO-RSPC-Earth-Orientation"
+                    and USNO_RSPC_EARTH_ORIENTATION.get(name) == (checksum, size)
+                    and row.get("source_path") == "tools/" + name
+                    and row.get("pipeline") == "tools/data_pipeline/earth_orientation.py"
+                    and row.get("origin") == "https://maia.usno.navy.mil/ser7/finals.daily.extended"
+                    and row.get("evidence") == "docs/provenance/earth-orientation.md"
                 )
             )
         ):

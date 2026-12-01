@@ -410,21 +410,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "b95f6869967003d9f2bfe3197f604daad12d1db4e5690f3059cceaa92b7e27b8"
     },
-    "tools/data/deltat/deltat.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "cee15b9d23ef01c2d0874cce2f7c762de991864dfb80c778fa5570119798456b"
-    },
-    "tools/data/deltat/finals.data": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "6e44a4956adc45dd1827be99cfd8ae436667f8a2f396a9add4f6e09df2d3841f"
-    },
-    "tools/data/deltat/make_deltat.sh": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "e6d24f3afcca0bc6699c81c18e16a3014cee78d5f8ce98686bc5cbac35eec133"
-    },
     "tools/data/eclipses/readme": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

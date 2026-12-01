@@ -3039,6 +3039,32 @@
       },
       "after": null
     },
+    "tools/data/deltat/deltat.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/earth-orientation.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d31f4eee0f0251879f10c9f2eaf73bd5cb0e58db"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "fea42afd7f97ad8cffa17c7b10ae56782064009b"
+      }
+    },
+    "tools/data/deltat/finals.data": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/earth-orientation.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5fd997479af1cb38e6f7084d79ec619bdbffe026"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "cda7cd1c761b7fbd07d3f53eac714c64126760d9"
+      }
+    },
     "tools/data/deltat/leap-seconds.list": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -3051,6 +3077,16 @@
         "mode": "100644",
         "git_blob_sha1": "0b5b000f8eddb78d779471f38a46b3f1260281c6"
       }
+    },
+    "tools/data/deltat/make_deltat.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/earth-orientation.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "d41aa27e59575b20f9d48c77677c749abcc4c7bc"
+      },
+      "after": null
     },
     "tools/data/horizon/horizon_Geneve.txt": {
       "after_tag": "upstream/4.3-5065",

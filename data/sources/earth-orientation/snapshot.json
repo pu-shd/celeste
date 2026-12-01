@@ -1,0 +1,8 @@
+{
+  "retrieved": "2026-11-30",
+  "source": "https://maia.usno.navy.mil/ser7/finals.daily.extended",
+  "nasa_collection": "C1708906874-CDDIS",
+  "source_sha256": "576f085125136c76152d67d6c8c6bbc24c72eaba4d42e326fad578f98aa3ce1f",
+  "selected_sha256": "2cb2d54d4616b12a6ba04008bfdd9be1ce4a3579de7dde802ebf03e0682b7199",
+  "selected_rows": 20063
+}

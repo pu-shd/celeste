@@ -174,17 +174,16 @@ Earth rotation, leap seconds and Delta T
 
 IERS: International Earth Rotation and Reference Systems Service, Earth
 Orientation Centre / Paris Observatory and Rapid Service/Prediction Centre.
-USNO: United States Naval Observatory; BIPM: Bureau International des Poids
-et Mesures. Data include IERS finals.data Earth-orientation values, IERS leap
-second decisions and USNO historical/current/predicted Delta T series.
+USNO: United States Naval Observatory. BIPM: Bureau International des Poids
+et Mesures. The installer uses the USNO rapid Earth-orientation solution and
+the IERS leap-second decisions.
 https://www.iers.org/IERS/EN/DataProducts/EarthOrientationData/eop.html
 https://maia.usno.navy.mil/ser7/
 
-The bundled Delta T table was assembled/resampled by SkyChart's
-make_deltat.sh from those published series; leap-second and finals records
-retain their original content. Current application update URLs use the
-SkyChart mirror. These credits describe the retained data's documented origin;
-file-specific rights review stays separate from attribution.
+NavCeleste selected the rapid polar-motion and UT1 fields and combined them
+with the IERS table to derive Delta T. NASA's CDDIS collection
+C1708906874-CDDIS records the US government-works terms. The source identity
+and transformations are in docs/provenance/earth-orientation.md.
 
 GNU FreeFont: FreeMono Bold
 
