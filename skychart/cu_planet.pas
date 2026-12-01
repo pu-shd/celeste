@@ -4387,7 +4387,7 @@ function TPlanet.load_de(t: double): boolean;
 var
   i: integer;
 begin
-  if EphemerisLoadDate(t, de_folder1, de_folder2, slash(Appdir) + cu_calceph.libname) then
+  if EphemerisLoadDate(t, de_folder1, de_folder2, AppLibraryPath(cu_calceph.libname)) then
   begin
     if EphemerisMethod='DE441' then de_type:=441 else de_type:=-1;
     de_filename := EphemerisFilename;

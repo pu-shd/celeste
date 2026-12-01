@@ -102,3 +102,10 @@ def test_native_vectors_are_mandatory_in_both_builds() -> None:
     assert "all: ephemeris-check" in (ROOT / "skychart/Makefile.in").read_text()
     assert "./scripts/ephemeris-vectors.sh" in (ROOT / "scripts/compile.sh").read_text()
     assert "tools.data_pipeline.fetch_ephemeris" in (ROOT / "Dockerfile.compile").read_text()
+
+
+def test_primary_ephemeris_uses_the_application_library_path() -> None:
+    planet = (ROOT / "skychart/cu_planet.pas").read_text(encoding="latin1")
+    assert (
+        "EphemerisLoadDate(t, de_folder1, de_folder2, AppLibraryPath(cu_calceph.libname))" in planet
+    )
