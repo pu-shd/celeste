@@ -556,7 +556,7 @@ begin
  {$endif}
  {$ifdef darwin}
    p.Environment.Add('LC_ALL=C');
-   p.Executable:=slash(appdir)+slash(xplanet_dir)+'xplanet';
+   p.Executable:=MacXPlanetExecutable;
  {$endif}
  {$ifdef mswindows}
    p.Executable:=slash(appdir)+slash(xplanet_dir)+'xplanet.exe';

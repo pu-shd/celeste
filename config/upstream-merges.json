@@ -770,7 +770,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "cbea47f946e8823dba5a55a45fb32f66dfcead0e"
+        "git_blob_sha1": "5463db0b04235d3f38c7bf119eff2a8fa87e8f7e"
       }
     },
     "skychart/pu_observatory_db.pas": {
@@ -944,7 +944,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "f09055b7e348fd11e050ccc8981cc3190f5ef6f1"
+        "git_blob_sha1": "a02fd5340d6294094abad0b257087035a16d265f"
       }
     },
     "skychart/u_util.pas": {
@@ -957,7 +957,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "92bb610ad7ec8380555d8683bda94decfb5fa81c"
+        "git_blob_sha1": "8ccd01f290b433d7a7338d8a736bf9e759029b85"
       }
     },
     "system_integration/MacOSX/data/openssl-mac.tgz": {

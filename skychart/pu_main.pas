@@ -1755,7 +1755,11 @@ begin
        Application.QueueAsyncCall(OpenUpdCatalogAsync,0);
     end;
     if not Application.ShowMainForm then
-      InitOK := True;  // no formshow if --daemon
+    begin
+      InitOK := True;
+      // Process chart commands after startup has created the chart.
+      InitTimer.Enabled := True;
+    end;
   except
     on E: Exception do
     begin
@@ -11325,7 +11329,6 @@ begin
       showsplash := False;
       Application.ShowMainForm := False;
       InitTimer.Interval:=2000;
-      InitTimer.Enabled:=true;
     end
     else if cmd = '--nosplash' then
     begin
