@@ -24,7 +24,7 @@ sources and reasons are in the records for [DSS CD-ROM extraction](online-dss.md
 [Earth maps](earthmaps.md) and [planet textures](planet-textures.md) describe
 replacements that reuse an existing path.
 
-The local rewrite removed the historical copies at 647 retired paths and
+The rewrite removed the historical copies at 647 retired paths and
 6,774 identified Git objects. The object check covers copies at other paths
 and reviewed replacements whose current files use the same name. The
 current source and packaging trees and both original `rc.9` trees had the
@@ -33,9 +33,14 @@ still records the original build commits.
 
 ## GitHub publication
 
-The local trial does not change the hosted repository. At the time of review,
-63 hosted pull-request refs had a retired WCSTools file in their head trees.
-GitHub treats pull-request refs as read-only. Publish from a clean repository
-that has no refs to the original history, and keep the hosted review history
-private. Fetch original upstream tags into private staging for review.
-[GitHub history removal guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+The public repository starts from the rewritten history. The
+[private archive](https://github.com/pu-shd/celeste-archive) holds the original
+pull requests, CI runs and references. Issue and PR numbers in pre-cutover
+provenance refer to that archive.
+
+The [history inventory](public-history-inventory.json) records the retired
+paths, original Git blob IDs, any aliases, and the evidence behind each
+removal. Run `python3 -m tools.compliance.public_history` after fetching
+Celeste's refs and before pushing changes. The source compliance job runs
+the same check. Use a separate review clone for original SkyChart commits.
+[Upstream integration and contributions](https://github.com/pu-shd/celeste/blob/packaging/docs/upstream-merge.md)

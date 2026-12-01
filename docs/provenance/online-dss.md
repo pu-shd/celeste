@@ -23,7 +23,7 @@ rehashed or represented as a grant over old code.
 
 Five packaging regression cases failed before changes; source build/UI tests
 and the real DSS form FITS harness were also committed before removal. Exact
-VM, CI, map and scan evidence will be linked from [Cartes #13](https://github.com/pu-shd/celeste/issues/73) before merge.
+VM, CI, map and scan evidence will be linked from [Cartes #13](https://github.com/pu-shd/celeste-archive/issues/73) before merge.
 
 c23 passed all 20 real DSS form checks but the strict native gate detected the
 second copy of the plate lists under tools/cat/RealSky. A recorded predecessor

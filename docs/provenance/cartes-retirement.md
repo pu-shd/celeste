@@ -6,11 +6,11 @@ Issue tracking now lives in private `pu-shd/celeste` alongside application
 source (`main`) and packaging (`packaging`). The owner authorized migration of
 the old Cartes records and retirement of that repository.
 
-- Rights review: [Celeste #109](https://github.com/pu-shd/celeste/issues/109).
-- SBOM release attachment: [Celeste #107](https://github.com/pu-shd/celeste/issues/107).
-- Owner release steps: [Celeste #110](https://github.com/pu-shd/celeste/issues/110).
+- Rights review: [Celeste #109](https://github.com/pu-shd/celeste-archive/issues/109).
+- SBOM release attachment: [Celeste #107](https://github.com/pu-shd/celeste-archive/issues/107).
+- Owner release steps: [Celeste #110](https://github.com/pu-shd/celeste-archive/issues/110).
 - [Complete issue, PR, run and artifact index](https://github.com/pu-shd/celeste/blob/packaging/docs/evidence/cartes/README.md).
-- [Verified evidence snapshot and retirement receipt](https://github.com/pu-shd/celeste/issues/61).
+- [Verified evidence snapshot and retirement receipt](https://github.com/pu-shd/celeste-archive/issues/61).
 
 Approved clean-room specifications and review documents keep their original
 bytes and are checked by SHA256. Their original tracking references resolve

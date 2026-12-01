@@ -21,4 +21,4 @@ functional package names/build options; the new descriptors carry the new
 contributor GPL-3.0-or-later grant. This does not relabel the old unknown files
 or broaden their frozen exceptions. Deleted parser exceptions are removed.
 
-Validation evidence is recorded in [Cartes #12](https://github.com/pu-shd/celeste/issues/72) and the task PR before merge.
+Validation evidence is recorded in [Cartes #12](https://github.com/pu-shd/celeste-archive/issues/72) and the task PR before merge.

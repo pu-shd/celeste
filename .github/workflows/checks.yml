@@ -28,6 +28,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Check published Git history
+        run: python3 -m tools.compliance.public_history
       - name: Provide docker-compose
         run: |
           set -euo pipefail

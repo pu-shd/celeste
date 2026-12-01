@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 NavCeleste contributors -->
 # Legacy catalog conversion material
 
-The [release rights review](https://github.com/pu-shd/celeste/issues/109)
+The [release rights review](https://github.com/pu-shd/celeste-archive/issues/109)
 retired 174 files in 25 superseded catalog conversion directories under
 `tools/cat`. They include historical source observations, correction tables,
 sample inputs, conversion tools and project configurations with undocumented

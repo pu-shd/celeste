@@ -2,8 +2,8 @@
 <!-- SPDX-FileCopyrightText: 2026 catoastro contributors -->
 # Upstream 4.3-5065 merge (includes 4.3-5059)
 
-Tracking issues: [#213](https://github.com/pu-shd/celeste/issues/213)
-(4.3-5059) and [#214](https://github.com/pu-shd/celeste/issues/214)
+Tracking issues: [#213](https://github.com/pu-shd/celeste-archive/issues/213)
+(4.3-5059) and [#214](https://github.com/pu-shd/celeste-archive/issues/214)
 (4.3-5065). One whole-tag merge of 4.3-5065 covers both, because 4.3-5059 is
 its ancestor.
 
