@@ -35,6 +35,7 @@ NAMES = {
     "tr",
     "uk",
     "zh-cn",
+    "zh_CN",
 }
 PATHS = {"data/language/lclstrconsts." + name + ".po" for name in NAMES}
 PATHS.add("data/language/lclstrconsts.po")
@@ -46,7 +47,7 @@ def test_lcl_approvals_match_exact_historical_release_bytes_and_grants() -> None
     document = json.loads((ROOT / PROOF).read_text())
     records = lcl_grants.load(ROOT, required=True)
     assert set(records) == PATHS
-    assert len(records) == 21
+    assert len(records) == 22
     manifest = {
         row["path"]: row for row in json.loads((ROOT / "data/PROVENANCE.json").read_text())["files"]
     }
@@ -97,7 +98,7 @@ def test_lcl_grant_rejects_modified_supporting_evidence(tmp_path: Path) -> None:
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)
-    assert len(lcl_grants.load(tmp_path, required=True)) == 21
+    assert len(lcl_grants.load(tmp_path, required=True)) == 22
     for name in [PROOF, *document["evidence"]]:
         target = tmp_path / name
         original = target.read_bytes()

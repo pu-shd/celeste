@@ -12,20 +12,20 @@ msgstr "Project-Id-Version: skychart.fr\nReport-Msgid-Bugs-To: \nPOT-Creation-Da
 #: u_translation.rsanewversiono
 #, object-pascal-format
 msgid "A new version %s of Skychart is available.%sDo you want to download it now?"
-msgstr "A new version %s of @PRODUCT_NAME@ is available.%sDo you want to download it now?"
+msgstr "Une nouvelle version %s de @PRODUCT_NAME@ est disponible.%sVoulez-vous la télécharger maintenant ?"
 
 #: u_translation.rsdirectorynot2
 msgid "Directory not found! Please install the Skychart Pictures package."
-msgstr "Directory not found! Please install the @PRODUCT_NAME@ Pictures package."
+msgstr "Répertoire introuvable ! Veuillez installer le paquet @PRODUCT_NAME@ Pictures."
 
 #: u_translation.rssampisamessa
 #, object-pascal-format
 msgid "SAMP is a messaging protocol that enables astronomy software tools to interoperate and communicate.%sSkychart can send and receive coordinates position, FITS images and VO tables."
-msgstr "SAMP is a messaging protocol that enables astronomy software tools to interoperate and communicate.%s@PRODUCT_NAME@ can send and receive coordinates position, FITS images and VO tables."
+msgstr "SAMP est un protocole de messagerie qui permet aux logiciels d'astronomie d'interagir ensembles.%s@PRODUCT_NAME@ peut envoyer et recevoir des coordonnées, des images FITS et des tables VO."
 
 #: u_translation.rsskycharthome
 msgid "Skychart homepage"
-msgstr "@PRODUCT_NAME@ homepage"
+msgstr "Page web de @PRODUCT_NAME@"
 
 #: u_translation.rsskycharticon
 msgid "Skychart icon setup"

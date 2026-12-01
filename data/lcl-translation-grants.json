@@ -18,7 +18,8 @@
   },
   "evidence": {
     "LICENSES/LicenseRef-Lazarus-LCL-1.0.14.txt": "ccde857c90f0eccf1182e870c15195582ba06c2fba3e7a8d1ef9abc34a5e3a96",
-    "docs/provenance/lcl-translations.md": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
+    "docs/provenance/lcl-translations.md": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d",
+    "docs/provenance/reviewed-locales.md": "456912401d4ebbca35c0355a9ac79e8bac69d02fc136df19ebb6310d4a3a72c7"
   },
   "records": [
     {
@@ -269,6 +270,18 @@
       "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.zh_CN.po",
       "evidence": "docs/provenance/lcl-translations.md",
       "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d",
+      "commit": "403d22e9e87bc374fb528672413608caead72759",
+      "url": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.zh_CN.po",
+      "upstream_name": "lclstrconsts.zh_CN.po"
+    },
+    {
+      "path": "data/language/lclstrconsts.zh_CN.po",
+      "source_path": "tools/data/language/lclstrconsts.zh_CN.po",
+      "sha256": "605abb9d8c8a987bf4225939a6d71885c14578e00af92c1eccbdb9c285222206",
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.zh_CN.po",
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "evidence_sha256": "456912401d4ebbca35c0355a9ac79e8bac69d02fc136df19ebb6310d4a3a72c7",
       "commit": "403d22e9e87bc374fb528672413608caead72759",
       "url": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.zh_CN.po",
       "upstream_name": "lclstrconsts.zh_CN.po"

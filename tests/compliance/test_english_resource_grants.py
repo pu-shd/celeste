@@ -72,10 +72,10 @@ def test_english_approval_does_not_extend_to_other_translators_or_change_payload
     assert english["license"] == "GPL-2.0-or-later" and english["review"] == "approved"
     pending = json.loads((ROOT / "data/known-pending.json").read_text())
     assert english["path"] not in pending
-    for name in ("data/language/skychart.de.po", "data/language/skychart.fr.po"):
-        assert name in pending
-        row = next(row for row in manifest if row["path"] == name)
-        assert row["review"] == "pending" and row["license"] == "NOASSERTION"
+    french = next(row for row in manifest if row["path"] == "data/language/skychart.fr.po")
+    assert french["evidence"] == "docs/provenance/reviewed-locales.md"
+    assert french["evidence"] != english["evidence"]
+    assert all(row["path"] != "data/language/skychart.de.po" for row in manifest)
     exceptions = json.loads((ROOT / ".reuse/known-exceptions.json").read_text())["files"]
     for name in ("tools/data/language/skychart.en.po", "tools/data/language/skychart.po"):
         assert name not in exceptions

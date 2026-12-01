@@ -12729,16 +12729,6 @@
       "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
-      "path": "data/language/lclstrconsts.el.po",
-      "source_path": "tools/data/language/lclstrconsts.el.po",
-      "sha256": "1df37c532a3a53c9da2d4d3c7ffce4c966b85d44e821350abb05e9a8a6aa98b4",
-      "size": 30412,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.el.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/language/lclstrconsts.en.po",
       "source_path": "tools/data/language/lclstrconsts.en.po",
       "sha256": "1b3435dbcf0bc07827aa8e14f21e064b7a956489235eef3ac343c3dc9368b6de",
@@ -12811,16 +12801,6 @@
       "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
-      "path": "data/language/lclstrconsts.is.po",
-      "source_path": "tools/data/language/lclstrconsts.is.po",
-      "sha256": "c360e054f941a5a8e1c2a457161b461f0bb37334dd96326a72a3f9b1dbd47564",
-      "size": 22397,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.is.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/language/lclstrconsts.it.po",
       "source_path": "tools/data/language/lclstrconsts.it.po",
       "sha256": "a50651ea43cda99c950a1ec4c7798994aa06849de5d07f4720889aee68fe1a52",
@@ -12869,16 +12849,6 @@
       "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
-      "path": "data/language/lclstrconsts.pb.po",
-      "source_path": "tools/data/language/lclstrconsts.pb.po",
-      "sha256": "be89f62663825d8be9c7c552f525b8aa84e26212582d026ecb83985d35aa83f0",
-      "size": 21973,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.pb.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/language/lclstrconsts.pl.po",
       "source_path": "tools/data/language/lclstrconsts.pl.po",
       "sha256": "b9a495000a219ee7c1f033bfe6ce401f64089027aad9786f934db94812882326",
@@ -12889,26 +12859,6 @@
       "review": "approved",
       "evidence": "docs/provenance/lcl-translations.md",
       "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
-    },
-    {
-      "path": "data/language/lclstrconsts.pliso.po",
-      "source_path": "tools/data/language/lclstrconsts.pliso.po",
-      "sha256": "908f2712501f4081124b37b7636632cf85e993df20cf013b5631d27053948025",
-      "size": 20220,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.pliso.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/lclstrconsts.plwin.po",
-      "source_path": "tools/data/language/lclstrconsts.plwin.po",
-      "sha256": "4e13cd24aa944c52efb2208c3b91a9c8345c92c496a3a017c90d323f8ff5cecc",
-      "size": 20216,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.plwin.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
     },
     {
       "path": "data/language/lclstrconsts.po",
@@ -12933,16 +12883,6 @@
       "review": "approved",
       "evidence": "docs/provenance/lcl-translations.md",
       "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
-    },
-    {
-      "path": "data/language/lclstrconsts.pt_BR.po",
-      "source_path": "tools/data/language/lclstrconsts.pt_BR.po",
-      "sha256": "f3ece6b1373398898c65ed3bd217a24a8d60d832cd46b7f63bdbb4303ada529c",
-      "size": 42955,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.pt_BR.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
     },
     {
       "path": "data/language/lclstrconsts.ru.po",
@@ -13005,24 +12945,16 @@
       "evidence_sha256": "0c2809712ad83429a415088d4ebb98b603b430f3c805f00f47e69dc55f1f235d"
     },
     {
-      "path": "data/language/lclstrconsts.zh.po",
-      "source_path": "tools/data/language/lclstrconsts.zh.po",
-      "sha256": "751b94671fc5afd247a512bafad601854e5dbac1e02b788d3b72465de76f81aa",
-      "size": 16713,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.zh.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/language/lclstrconsts.zh_CN.po",
       "source_path": "tools/data/language/lclstrconsts.zh_CN.po",
-      "sha256": "cbefdb70c22f9d80c9e2bdd353c123b23328ddff4da76ed2834de6519e297921",
-      "size": 36234,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/lclstrconsts.zh_CN.po",
+      "sha256": "605abb9d8c8a987bf4225939a6d71885c14578e00af92c1eccbdb9c285222206",
+      "size": 37555,
+      "license": "LicenseRef-Lazarus-LCL-1.0.14",
+      "origin": "https://gitlab.com/freepascal.org/lazarus/lazarus/-/raw/403d22e9e87bc374fb528672413608caead72759/lcl/languages/lclstrconsts.zh_CN.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "evidence_sha256": "456912401d4ebbca35c0355a9ac79e8bac69d02fc136df19ebb6310d4a3a72c7"
     },
     {
       "path": "data/language/skychart.ar.po",
@@ -13037,46 +12969,6 @@
       "evidence_sha256": "dd852ebebefa32d50cf49f13d18e8353242db7cd3965ce0b014c73e9b66eb92d"
     },
     {
-      "path": "data/language/skychart.ca.po",
-      "source_path": "tools/data/language/skychart.ca.po",
-      "sha256": "a5485e9029ecfe32e54cf408e7833067de1b58a1c328e941f05ffcd62a92263a",
-      "size": 148148,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.ca.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.cs.po",
-      "source_path": "tools/data/language/skychart.cs.po",
-      "sha256": "f6a529fc017bf8d87a6ab3954b9d9248fdc196ce79927525ed7004506727695c",
-      "size": 147006,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.cs.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.de.po",
-      "source_path": "tools/data/language/skychart.de.po",
-      "sha256": "9c41d1a7080fbf1df1608e39a8f83cf5b1331b8685fe91640d8840b0aa3683b8",
-      "size": 148024,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.de.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.el.po",
-      "source_path": "tools/data/language/skychart.el.po",
-      "sha256": "ea3c10e900d9ec6251e2155d8d0bf27771e97337e87d05a7d59a69a2ae446cb2",
-      "size": 160102,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.el.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/language/skychart.en.po",
       "source_path": "tools/data/language/skychart.en.po",
       "sha256": "6f6a8d512189dedb79197a11d29974c611d8f15ff05ae7e8d39e1a66b48cf779",
@@ -13087,16 +12979,6 @@
       "review": "approved",
       "evidence": "docs/provenance/english-resource-grants.md",
       "evidence_sha256": "8a03109c2bb4c23442da2a6157402cebf520d57e77ecb6b8c81d48213dd3f2d8"
-    },
-    {
-      "path": "data/language/skychart.es.po",
-      "source_path": "tools/data/language/skychart.es.po",
-      "sha256": "49a4b2e1d4334ec6a8241e41dd35005e39bffd518157464bffc10a1cc431c1f1",
-      "size": 150120,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.es.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
     },
     {
       "path": "data/language/skychart.fa.po",
@@ -13115,10 +12997,12 @@
       "source_path": "tools/data/language/skychart.fr.po",
       "sha256": "8d16379cab291a31e2ba0777a1a75b85fd00c0f792db4119324853ef03bfbc01",
       "size": 150215,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.fr.po",
+      "license": "GPL-2.0-or-later",
+      "origin": "https://github.com/pchev/skychart/blob/f72c963b37b0360a92845e3d30826b12b0ac2390/tools/data/language/skychart.fr.po",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "evidence_sha256": "456912401d4ebbca35c0355a9ac79e8bac69d02fc136df19ebb6310d4a3a72c7"
     },
     {
       "path": "data/language/skychart.gu.po",
@@ -13131,46 +13015,6 @@
       "review": "approved",
       "evidence": "docs/provenance/language-grants.md",
       "evidence_sha256": "dd852ebebefa32d50cf49f13d18e8353242db7cd3965ce0b014c73e9b66eb92d"
-    },
-    {
-      "path": "data/language/skychart.hr.po",
-      "source_path": "tools/data/language/skychart.hr.po",
-      "sha256": "f21e19b4e7756135a14024f3f1373a6c6e77efa65563920993b286b1dfdca810",
-      "size": 132650,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.hr.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.hu.po",
-      "source_path": "tools/data/language/skychart.hu.po",
-      "sha256": "e76c0ad47b6e106a95009f1fe987b8b31d9f26d247da2270f521cf863cd7b3c5",
-      "size": 138922,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.hu.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.is.po",
-      "source_path": "tools/data/language/skychart.is.po",
-      "sha256": "ded8704183d3f6453e68950ca3007a2930369695df2f0ce0235741b79bf7be30",
-      "size": 134549,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.is.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.it.po",
-      "source_path": "tools/data/language/skychart.it.po",
-      "sha256": "f8c89caf9f7f1aa3ecbc1604ce1849888fa9b255839b2792ff69c8d770bcbfc2",
-      "size": 147654,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.it.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
     },
     {
       "path": "data/language/skychart.ja.po",
@@ -13199,12 +13043,14 @@
     {
       "path": "data/language/skychart.lang",
       "source_path": "tools/data/language/skychart.lang",
-      "sha256": "456632095995ab898050999c174fe78aa54813daf570c955601da79c49b10b35",
-      "size": 1107,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.lang",
+      "sha256": "9832731d1b44f3ded3f44435881d15f416ba35307689cc7ec9d2193157970b15",
+      "size": 283,
+      "license": "GPL-3.0-or-later",
+      "origin": "https://github.com/pu-shd/navceleste/blob/main/docs/provenance/reviewed-locales.md",
       "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "review": "approved",
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "evidence_sha256": "456912401d4ebbca35c0355a9ac79e8bac69d02fc136df19ebb6310d4a3a72c7"
     },
     {
       "path": "data/language/skychart.lo.po",
@@ -13243,36 +13089,6 @@
       "evidence_sha256": "dd852ebebefa32d50cf49f13d18e8353242db7cd3965ce0b014c73e9b66eb92d"
     },
     {
-      "path": "data/language/skychart.nb.po",
-      "source_path": "tools/data/language/skychart.nb.po",
-      "sha256": "c4cc7da52f14929fd8db101926c9a2af5f463ca8b818f87a6b4d8d54de05aba9",
-      "size": 139003,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.nb.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.nl.po",
-      "source_path": "tools/data/language/skychart.nl.po",
-      "sha256": "1ae98ef8e02480ee1b29713931f2c183725fd3d35b5be1039999c00133b83ddc",
-      "size": 145390,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.nl.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.no.po",
-      "source_path": "tools/data/language/skychart.no.po",
-      "sha256": "88f32000908aabab43f238ef8e8848f8b363b2e84851fd8477dc89b592941746",
-      "size": 138355,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.no.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/language/skychart.oc.po",
       "source_path": "tools/data/language/skychart.oc.po",
       "sha256": "410161cc92ea1aea444011bf45e75851731b53c9f0891c806f372c1aff95c881",
@@ -13283,46 +13099,6 @@
       "review": "approved",
       "evidence": "docs/provenance/language-grants.md",
       "evidence_sha256": "dd852ebebefa32d50cf49f13d18e8353242db7cd3965ce0b014c73e9b66eb92d"
-    },
-    {
-      "path": "data/language/skychart.pl.po",
-      "source_path": "tools/data/language/skychart.pl.po",
-      "sha256": "9edc23eaa853cc8d8ffa1aaf2efb5946e9004ef5fc2bccb9f6ea3094581453c9",
-      "size": 145747,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.pl.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.pt.po",
-      "source_path": "tools/data/language/skychart.pt.po",
-      "sha256": "59f125ba3e07d36a0080f86480e4728cf41c4a19f2204c986f356ac007a15c48",
-      "size": 149812,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.pt.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.pt_BR.po",
-      "source_path": "tools/data/language/skychart.pt_BR.po",
-      "sha256": "2977be1142aa36fba0848df592a9952714cfa397d5ca338438f0b6bcf2296ca0",
-      "size": 149002,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.pt_BR.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/language/skychart.ru.po",
-      "source_path": "tools/data/language/skychart.ru.po",
-      "sha256": "1e7fee022aa99d7877efe31c2f5de35496c648a4d674dc5bba41e88f5da5a7f8",
-      "size": 173543,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.ru.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
     },
     {
       "path": "data/language/skychart.sc.po",
@@ -13359,16 +13135,6 @@
       "review": "approved",
       "evidence": "docs/provenance/language-grants.md",
       "evidence_sha256": "dd852ebebefa32d50cf49f13d18e8353242db7cd3965ce0b014c73e9b66eb92d"
-    },
-    {
-      "path": "data/language/skychart.sl.po",
-      "source_path": "tools/data/language/skychart.sl.po",
-      "sha256": "4af9da60e5ab2de8e3dfa08e191b84a6d7078468f2c02cec1becfd8a18324dd5",
-      "size": 144287,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.sl.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
     },
     {
       "path": "data/language/skychart.sr.po",
@@ -13419,16 +13185,6 @@
       "evidence_sha256": "dd852ebebefa32d50cf49f13d18e8353242db7cd3965ce0b014c73e9b66eb92d"
     },
     {
-      "path": "data/language/skychart.uk.po",
-      "source_path": "tools/data/language/skychart.uk.po",
-      "sha256": "76ffd13f192c8656b42e40185683df49e3222b24ef472421b503b09b96b27b3f",
-      "size": 149148,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.uk.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/language/skychart.zh_CN.po",
       "source_path": "tools/data/language/skychart.zh_CN.po",
       "sha256": "7d178c921366f298864fe3758e0c442ce58cde48b5bf94b1c92d0a332191add9",
@@ -13439,16 +13195,6 @@
       "review": "approved",
       "evidence": "docs/provenance/language-grants.md",
       "evidence_sha256": "dd852ebebefa32d50cf49f13d18e8353242db7cd3965ce0b014c73e9b66eb92d"
-    },
-    {
-      "path": "data/language/skychart.zh_TW.po",
-      "source_path": "tools/data/language/skychart.zh_TW.po",
-      "sha256": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846",
-      "size": 128358,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/language/skychart.zh_TW.po",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
     },
     {
       "path": "data/milkyway/milkyway.dat",

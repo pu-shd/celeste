@@ -15,6 +15,8 @@ from typing import Any
 BASELINE_SHA256 = "32fa60938987c3c186d904bd0e726e0dc91362d6350ec15e0eed703413a36502"
 MERGE_TAG = re.compile(r"upstream/(\d+)\.(\d+)-(\d+)")
 MERGE_ENTRY = {"before", "after", "upstream_before", "upstream_after"}
+LCL_ZH_ALIAS = "tools/data/language/lclstrconsts.zh_CN.po"
+LCL_ZH_VERIFIED = "tools/data/language/lclstrconsts.zh-cn.po"
 
 
 def safe_path(root: Path, name: str) -> Path:
@@ -104,7 +106,6 @@ def validate_fork_edits(
     for name, entry in sorted(edits.items()):
         if (
             name not in files
-            or name.endswith(".po")
             or not isinstance(entry, dict)
             or set(entry) != {"after_tag", "issue", "evidence", "before", "after"}
             or not isinstance(entry["after_tag"], str)
@@ -118,6 +119,14 @@ def validate_fork_edits(
         ):
             errors.append("invalid reviewed fork edit: " + name)
             continue
+        if (
+            name.endswith(".po")
+            and entry["after"] is not None
+            and (
+                name != LCL_ZH_ALIAS or entry["after"] != identity(safe_path(root, LCL_ZH_VERIFIED))
+            )
+        ):
+            errors.append("upstream translation must use an overlay: " + name)
         try:
             evidence = safe_path(root, entry["evidence"]).is_file()
         except ValueError:

@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Existing positive evidence and installed-data rights; no blanket approval, removal or implementation rewrite.",
   "counts": {
-    "reuse": 262,
+    "reuse": 222,
     "scancode": 5,
-    "installed_data": 99
+    "installed_data": 70
   },
   "original_counts": {
     "reuse": 501,
@@ -217,29 +217,69 @@
       "tools/data/constellation/src/figures/convconstlunit1.pas",
       "tools/data/constellation/src/figures/xhipconstl1.pas",
       "tools/data/deltat/leap-seconds.list",
+      "tools/data/language/launchpad/copytr.sh",
+      "tools/data/language/launchpad/diffpot.sh",
+      "tools/data/language/launchpad/mkl.sh",
+      "tools/data/language/launchpad/mkpot.sh",
+      "tools/data/language/launchpad/mktr.sh",
       "tools/data/language/lclstrconsts.ca.po",
       "tools/data/language/lclstrconsts.cs.po",
       "tools/data/language/lclstrconsts.de.po",
+      "tools/data/language/lclstrconsts.el.po",
       "tools/data/language/lclstrconsts.en.po",
       "tools/data/language/lclstrconsts.es.po",
       "tools/data/language/lclstrconsts.fi.po",
       "tools/data/language/lclstrconsts.fr.po",
       "tools/data/language/lclstrconsts.he.po",
       "tools/data/language/lclstrconsts.id.po",
+      "tools/data/language/lclstrconsts.is.po",
       "tools/data/language/lclstrconsts.it.po",
       "tools/data/language/lclstrconsts.lt.po",
       "tools/data/language/lclstrconsts.nl.po",
       "tools/data/language/lclstrconsts.no.po",
+      "tools/data/language/lclstrconsts.pb.po",
       "tools/data/language/lclstrconsts.pl.po",
+      "tools/data/language/lclstrconsts.pliso.po",
+      "tools/data/language/lclstrconsts.plwin.po",
       "tools/data/language/lclstrconsts.po",
       "tools/data/language/lclstrconsts.pt.po",
+      "tools/data/language/lclstrconsts.pt_BR.po",
       "tools/data/language/lclstrconsts.ru.po",
       "tools/data/language/lclstrconsts.sk.po",
       "tools/data/language/lclstrconsts.tr.po",
       "tools/data/language/lclstrconsts.uk.po",
       "tools/data/language/lclstrconsts.zh-cn.po",
+      "tools/data/language/lclstrconsts.zh.po",
+      "tools/data/language/lclstrconsts.zh_CN.po",
+      "tools/data/language/searchlang.sh",
+      "tools/data/language/skychart.br.po",
+      "tools/data/language/skychart.ca.po",
+      "tools/data/language/skychart.cs.po",
+      "tools/data/language/skychart.da.po",
+      "tools/data/language/skychart.de.po",
+      "tools/data/language/skychart.el.po",
       "tools/data/language/skychart.en.po",
+      "tools/data/language/skychart.en_GB.po",
+      "tools/data/language/skychart.es.po",
+      "tools/data/language/skychart.fr.po",
+      "tools/data/language/skychart.hr.po",
+      "tools/data/language/skychart.hu.po",
+      "tools/data/language/skychart.is.po",
+      "tools/data/language/skychart.it.po",
+      "tools/data/language/skychart.lang",
+      "tools/data/language/skychart.nb.po",
+      "tools/data/language/skychart.nl.po",
+      "tools/data/language/skychart.no.po",
+      "tools/data/language/skychart.pl.po",
       "tools/data/language/skychart.po",
+      "tools/data/language/skychart.pt.po",
+      "tools/data/language/skychart.pt_BR.po",
+      "tools/data/language/skychart.ru.po",
+      "tools/data/language/skychart.sl.po",
+      "tools/data/language/skychart.uk.po",
+      "tools/data/language/skychart.zh.po",
+      "tools/data/language/skychart.zh_HK.po",
+      "tools/data/language/skychart.zh_TW.po",
       "tools/data/stars/PhotoBW.bmp",
       "tools/data/stars/PhotoColor.bmp",
       "tools/data/stars/PhotoHighColor.bmp",
@@ -320,25 +360,54 @@
       "data/language/lclstrconsts.ca.po",
       "data/language/lclstrconsts.cs.po",
       "data/language/lclstrconsts.de.po",
+      "data/language/lclstrconsts.el.po",
       "data/language/lclstrconsts.en.po",
       "data/language/lclstrconsts.es.po",
       "data/language/lclstrconsts.fi.po",
       "data/language/lclstrconsts.fr.po",
       "data/language/lclstrconsts.he.po",
       "data/language/lclstrconsts.id.po",
+      "data/language/lclstrconsts.is.po",
       "data/language/lclstrconsts.it.po",
       "data/language/lclstrconsts.lt.po",
       "data/language/lclstrconsts.nl.po",
       "data/language/lclstrconsts.no.po",
+      "data/language/lclstrconsts.pb.po",
       "data/language/lclstrconsts.pl.po",
+      "data/language/lclstrconsts.pliso.po",
+      "data/language/lclstrconsts.plwin.po",
       "data/language/lclstrconsts.po",
       "data/language/lclstrconsts.pt.po",
+      "data/language/lclstrconsts.pt_BR.po",
       "data/language/lclstrconsts.ru.po",
       "data/language/lclstrconsts.sk.po",
       "data/language/lclstrconsts.tr.po",
       "data/language/lclstrconsts.uk.po",
       "data/language/lclstrconsts.zh-cn.po",
+      "data/language/lclstrconsts.zh.po",
+      "data/language/lclstrconsts.zh_CN.po",
+      "data/language/skychart.ca.po",
+      "data/language/skychart.cs.po",
+      "data/language/skychart.de.po",
+      "data/language/skychart.el.po",
       "data/language/skychart.en.po",
+      "data/language/skychart.es.po",
+      "data/language/skychart.fr.po",
+      "data/language/skychart.hr.po",
+      "data/language/skychart.hu.po",
+      "data/language/skychart.is.po",
+      "data/language/skychart.it.po",
+      "data/language/skychart.lang",
+      "data/language/skychart.nb.po",
+      "data/language/skychart.nl.po",
+      "data/language/skychart.no.po",
+      "data/language/skychart.pl.po",
+      "data/language/skychart.pt.po",
+      "data/language/skychart.pt_BR.po",
+      "data/language/skychart.ru.po",
+      "data/language/skychart.sl.po",
+      "data/language/skychart.uk.po",
+      "data/language/skychart.zh_TW.po",
       "data/planet/COPYING",
       "data/planet/rgb.txt",
       "data/stars/PhotoBW.bmp",
@@ -351,7 +420,7 @@
       "data/stars/StarsPastel.bmp"
     ]
   },
-  "installed_data_count": 1181,
+  "installed_data_count": 1155,
   "unchanged_installed_data_sha256": "f4541698a46ac6e0adce3522cb17c12fca5eba4ba78e5cb3ae12ea4aeba1c49d",
   "installed_data_groups": {
     "data/Themes": 3,
@@ -362,7 +431,6 @@
     "data/horizon": 1,
     "data/indi": 2,
     "data/jpleph": 1,
-    "data/language": 29,
     "data/planet": 13,
     "data/sample": 9,
     "data/script": 6,
@@ -1499,326 +1567,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/language/launchpad/copytr.sh",
-        "sha256": "e2f72ea0f63651d5692223955a891b4f2bd4e4827d4125f392fe04850395060c",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/launchpad/diffpot.sh",
-        "sha256": "56d38093a0ea11c9d1600f9e8dd70ed0713615bb6d9282ad4954ed38857bf072",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/launchpad/mkl.sh",
-        "sha256": "3e7e85d829f6ec45cce55b0f019ec33bee66b792ea8400b4a3f58bc82b36a954",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/launchpad/mkpot.sh",
-        "sha256": "2def228f5e696c949a489ee2e22579ded8e853b815d46ce00860579e23a19394",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/launchpad/mktr.sh",
-        "sha256": "8637b06f8269c6cbc17b369848b4d003848b6adb9a3707f3f3132f4d7a1f5712",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/lclstrconsts.el.po",
-        "sha256": "1df37c532a3a53c9da2d4d3c7ffce4c966b85d44e821350abb05e9a8a6aa98b4",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/lclstrconsts.is.po",
-        "sha256": "c360e054f941a5a8e1c2a457161b461f0bb37334dd96326a72a3f9b1dbd47564",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/lclstrconsts.pb.po",
-        "sha256": "be89f62663825d8be9c7c552f525b8aa84e26212582d026ecb83985d35aa83f0",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/lclstrconsts.pliso.po",
-        "sha256": "908f2712501f4081124b37b7636632cf85e993df20cf013b5631d27053948025",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/lclstrconsts.plwin.po",
-        "sha256": "4e13cd24aa944c52efb2208c3b91a9c8345c92c496a3a017c90d323f8ff5cecc",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/lclstrconsts.pt_BR.po",
-        "sha256": "f3ece6b1373398898c65ed3bd217a24a8d60d832cd46b7f63bdbb4303ada529c",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/lclstrconsts.zh.po",
-        "sha256": "751b94671fc5afd247a512bafad601854e5dbac1e02b788d3b72465de76f81aa",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/lclstrconsts.zh_CN.po",
-        "sha256": "cbefdb70c22f9d80c9e2bdd353c123b23328ddff4da76ed2834de6519e297921",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/searchlang.sh",
-        "sha256": "60728c86015ab66c2b0495e1f29448a139b02bd1f566c8f28117d1046ab445b3",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.br.po",
-        "sha256": "7950eaaddbb1623504341cd6a006953fad14115c5b215966d8dc0aacd9f67eb0",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.ca.po",
-        "sha256": "a5485e9029ecfe32e54cf408e7833067de1b58a1c328e941f05ffcd62a92263a",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.cs.po",
-        "sha256": "f6a529fc017bf8d87a6ab3954b9d9248fdc196ce79927525ed7004506727695c",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.da.po",
-        "sha256": "4cec61d1dfd42802e0f8003072398143060f139bb88838641ddc3c66dfa6e831",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.de.po",
-        "sha256": "9c41d1a7080fbf1df1608e39a8f83cf5b1331b8685fe91640d8840b0aa3683b8",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.el.po",
-        "sha256": "ea3c10e900d9ec6251e2155d8d0bf27771e97337e87d05a7d59a69a2ae446cb2",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.en_GB.po",
-        "sha256": "f1c0c4254d2fa531630f632069866de0627cb6afefcc14d750724f515ef4e5a2",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.es.po",
-        "sha256": "49a4b2e1d4334ec6a8241e41dd35005e39bffd518157464bffc10a1cc431c1f1",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.fr.po",
-        "sha256": "8d16379cab291a31e2ba0777a1a75b85fd00c0f792db4119324853ef03bfbc01",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.hr.po",
-        "sha256": "f21e19b4e7756135a14024f3f1373a6c6e77efa65563920993b286b1dfdca810",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.hu.po",
-        "sha256": "e76c0ad47b6e106a95009f1fe987b8b31d9f26d247da2270f521cf863cd7b3c5",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.is.po",
-        "sha256": "ded8704183d3f6453e68950ca3007a2930369695df2f0ce0235741b79bf7be30",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.it.po",
-        "sha256": "f8c89caf9f7f1aa3ecbc1604ce1849888fa9b255839b2792ff69c8d770bcbfc2",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.lang",
-        "sha256": "456632095995ab898050999c174fe78aa54813daf570c955601da79c49b10b35",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.nb.po",
-        "sha256": "c4cc7da52f14929fd8db101926c9a2af5f463ca8b818f87a6b4d8d54de05aba9",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.nl.po",
-        "sha256": "1ae98ef8e02480ee1b29713931f2c183725fd3d35b5be1039999c00133b83ddc",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.no.po",
-        "sha256": "88f32000908aabab43f238ef8e8848f8b363b2e84851fd8477dc89b592941746",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.pl.po",
-        "sha256": "9edc23eaa853cc8d8ffa1aaf2efb5946e9004ef5fc2bccb9f6ea3094581453c9",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.pt.po",
-        "sha256": "59f125ba3e07d36a0080f86480e4728cf41c4a19f2204c986f356ac007a15c48",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.pt_BR.po",
-        "sha256": "2977be1142aa36fba0848df592a9952714cfa397d5ca338438f0b6bcf2296ca0",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.ru.po",
-        "sha256": "1e7fee022aa99d7877efe31c2f5de35496c648a4d674dc5bba41e88f5da5a7f8",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.sl.po",
-        "sha256": "4af9da60e5ab2de8e3dfa08e191b84a6d7078468f2c02cec1becfd8a18324dd5",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.uk.po",
-        "sha256": "76ffd13f192c8656b42e40185683df49e3222b24ef472421b503b09b96b27b3f",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.zh.po",
-        "sha256": "da5850458be8c5dad191325841e4e780f46016855829c57cc67b471e66ec8a23",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.zh_HK.po",
-        "sha256": "82fbb7363cf0a4efc506d178fcafdc3628a4c739667ed18a6fd1d7a54cf04702",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/language/skychart.zh_TW.po",
-        "sha256": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/pictures/readme",
         "sha256": "c8983e8a6d5d4ea8c1b9d9c3c2bfbf022210a53e0d93cc39e25257d8155fead4",
         "status": "pending",
@@ -2798,209 +2546,6 @@
         "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights."
       },
       {
-        "path": "data/language/lclstrconsts.el.po",
-        "sha256": "1df37c532a3a53c9da2d4d3c7ffce4c966b85d44e821350abb05e9a8a6aa98b4",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/lclstrconsts.is.po",
-        "sha256": "c360e054f941a5a8e1c2a457161b461f0bb37334dd96326a72a3f9b1dbd47564",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/lclstrconsts.pb.po",
-        "sha256": "be89f62663825d8be9c7c552f525b8aa84e26212582d026ecb83985d35aa83f0",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/lclstrconsts.pliso.po",
-        "sha256": "908f2712501f4081124b37b7636632cf85e993df20cf013b5631d27053948025",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/lclstrconsts.plwin.po",
-        "sha256": "4e13cd24aa944c52efb2208c3b91a9c8345c92c496a3a017c90d323f8ff5cecc",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/lclstrconsts.pt_BR.po",
-        "sha256": "f3ece6b1373398898c65ed3bd217a24a8d60d832cd46b7f63bdbb4303ada529c",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/lclstrconsts.zh.po",
-        "sha256": "751b94671fc5afd247a512bafad601854e5dbac1e02b788d3b72465de76f81aa",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/lclstrconsts.zh_CN.po",
-        "sha256": "cbefdb70c22f9d80c9e2bdd353c123b23328ddff4da76ed2834de6519e297921",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.ca.po",
-        "sha256": "a5485e9029ecfe32e54cf408e7833067de1b58a1c328e941f05ffcd62a92263a",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.cs.po",
-        "sha256": "f6a529fc017bf8d87a6ab3954b9d9248fdc196ce79927525ed7004506727695c",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.de.po",
-        "sha256": "9c41d1a7080fbf1df1608e39a8f83cf5b1331b8685fe91640d8840b0aa3683b8",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.el.po",
-        "sha256": "ea3c10e900d9ec6251e2155d8d0bf27771e97337e87d05a7d59a69a2ae446cb2",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.es.po",
-        "sha256": "49a4b2e1d4334ec6a8241e41dd35005e39bffd518157464bffc10a1cc431c1f1",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.fr.po",
-        "sha256": "8d16379cab291a31e2ba0777a1a75b85fd00c0f792db4119324853ef03bfbc01",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.hr.po",
-        "sha256": "f21e19b4e7756135a14024f3f1373a6c6e77efa65563920993b286b1dfdca810",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.hu.po",
-        "sha256": "e76c0ad47b6e106a95009f1fe987b8b31d9f26d247da2270f521cf863cd7b3c5",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.is.po",
-        "sha256": "ded8704183d3f6453e68950ca3007a2930369695df2f0ce0235741b79bf7be30",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.it.po",
-        "sha256": "f8c89caf9f7f1aa3ecbc1604ce1849888fa9b255839b2792ff69c8d770bcbfc2",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.lang",
-        "sha256": "456632095995ab898050999c174fe78aa54813daf570c955601da79c49b10b35",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.nb.po",
-        "sha256": "c4cc7da52f14929fd8db101926c9a2af5f463ca8b818f87a6b4d8d54de05aba9",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.nl.po",
-        "sha256": "1ae98ef8e02480ee1b29713931f2c183725fd3d35b5be1039999c00133b83ddc",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.no.po",
-        "sha256": "88f32000908aabab43f238ef8e8848f8b363b2e84851fd8477dc89b592941746",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.pl.po",
-        "sha256": "9edc23eaa853cc8d8ffa1aaf2efb5946e9004ef5fc2bccb9f6ea3094581453c9",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.pt.po",
-        "sha256": "59f125ba3e07d36a0080f86480e4728cf41c4a19f2204c986f356ac007a15c48",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.pt_BR.po",
-        "sha256": "2977be1142aa36fba0848df592a9952714cfa397d5ca338438f0b6bcf2296ca0",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.ru.po",
-        "sha256": "1e7fee022aa99d7877efe31c2f5de35496c648a4d674dc5bba41e88f5da5a7f8",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.sl.po",
-        "sha256": "4af9da60e5ab2de8e3dfa08e191b84a6d7078468f2c02cec1becfd8a18324dd5",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.uk.po",
-        "sha256": "76ffd13f192c8656b42e40185683df49e3222b24ef472421b503b09b96b27b3f",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
-        "path": "data/language/skychart.zh_TW.po",
-        "sha256": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846",
-        "status": "pending",
-        "group": "translations",
-        "next_action": "Establish the exact file-specific grant or an exact licensed upstream identity; project names or export headers alone do not approve other translations."
-      },
-      {
         "path": "data/planet/symbol1.png",
         "sha256": "033c74dc0d035df0a55b55f8cf6fc5e47df9ac1960e34b6f0349deae7fa51542",
         "status": "pending",
@@ -3286,6 +2831,26 @@
       "after": {
         "sha256": "db5a895f16853b03bfc865e8d68f9fc8710ef1740e3400c701cd46a5bbbc3433",
         "size": 5065
+      }
+    },
+    "data/language/lclstrconsts.zh_CN.po": {
+      "before": {
+        "sha256": "cbefdb70c22f9d80c9e2bdd353c123b23328ddff4da76ed2834de6519e297921",
+        "size": 36234
+      },
+      "after": {
+        "sha256": "605abb9d8c8a987bf4225939a6d71885c14578e00af92c1eccbdb9c285222206",
+        "size": 37555
+      }
+    },
+    "data/language/skychart.lang": {
+      "before": {
+        "sha256": "456632095995ab898050999c174fe78aa54813daf570c955601da79c49b10b35",
+        "size": 1107
+      },
+      "after": {
+        "sha256": "9832731d1b44f3ded3f44435881d15f416ba35307689cc7ec9d2193157970b15",
+        "size": 283
       }
     },
     "data/stars/PhotoBW.bmp": {
@@ -3581,6 +3146,149 @@
     "tools/cat/vsx/vsxb.prj": "e19b4d53a4011f1cfdd7936224f06a1e7c189dc034577e4c65034e9e223fce37",
     "tools/cat/vsx/vsxv.prj": "58b4804c999e5ae8b7edd94eec883dffe5e04e0fd4e8c38e1f47d9e1fd29f15c",
     "tools/cat/wds/ReadMe": "fb52cb6eb7afeed40d1cb7ccc24eb5b2b4729bb57fb02092ba504fcd3769ae13",
-    "tools/cat/wds/wds.prj": "0a86cc600eae1bb2ace1957f0fe21954992fd8a2c139aa5ff0225a0c900148e8"
+    "tools/cat/wds/wds.prj": "0a86cc600eae1bb2ace1957f0fe21954992fd8a2c139aa5ff0225a0c900148e8",
+    "tools/data/language/launchpad/copytr.sh": "e2f72ea0f63651d5692223955a891b4f2bd4e4827d4125f392fe04850395060c",
+    "tools/data/language/launchpad/diffpot.sh": "56d38093a0ea11c9d1600f9e8dd70ed0713615bb6d9282ad4954ed38857bf072",
+    "tools/data/language/launchpad/mkl.sh": "3e7e85d829f6ec45cce55b0f019ec33bee66b792ea8400b4a3f58bc82b36a954",
+    "tools/data/language/launchpad/mkpot.sh": "2def228f5e696c949a489ee2e22579ded8e853b815d46ce00860579e23a19394",
+    "tools/data/language/launchpad/mktr.sh": "8637b06f8269c6cbc17b369848b4d003848b6adb9a3707f3f3132f4d7a1f5712",
+    "tools/data/language/lclstrconsts.el.po": "1df37c532a3a53c9da2d4d3c7ffce4c966b85d44e821350abb05e9a8a6aa98b4",
+    "tools/data/language/lclstrconsts.is.po": "c360e054f941a5a8e1c2a457161b461f0bb37334dd96326a72a3f9b1dbd47564",
+    "tools/data/language/lclstrconsts.pb.po": "be89f62663825d8be9c7c552f525b8aa84e26212582d026ecb83985d35aa83f0",
+    "tools/data/language/lclstrconsts.pliso.po": "908f2712501f4081124b37b7636632cf85e993df20cf013b5631d27053948025",
+    "tools/data/language/lclstrconsts.plwin.po": "4e13cd24aa944c52efb2208c3b91a9c8345c92c496a3a017c90d323f8ff5cecc",
+    "tools/data/language/lclstrconsts.pt_BR.po": "f3ece6b1373398898c65ed3bd217a24a8d60d832cd46b7f63bdbb4303ada529c",
+    "tools/data/language/lclstrconsts.zh.po": "751b94671fc5afd247a512bafad601854e5dbac1e02b788d3b72465de76f81aa",
+    "tools/data/language/searchlang.sh": "60728c86015ab66c2b0495e1f29448a139b02bd1f566c8f28117d1046ab445b3",
+    "tools/data/language/skychart.br.po": "7950eaaddbb1623504341cd6a006953fad14115c5b215966d8dc0aacd9f67eb0",
+    "tools/data/language/skychart.ca.po": "a5485e9029ecfe32e54cf408e7833067de1b58a1c328e941f05ffcd62a92263a",
+    "tools/data/language/skychart.cs.po": "f6a529fc017bf8d87a6ab3954b9d9248fdc196ce79927525ed7004506727695c",
+    "tools/data/language/skychart.da.po": "4cec61d1dfd42802e0f8003072398143060f139bb88838641ddc3c66dfa6e831",
+    "tools/data/language/skychart.de.po": "9c41d1a7080fbf1df1608e39a8f83cf5b1331b8685fe91640d8840b0aa3683b8",
+    "tools/data/language/skychart.el.po": "ea3c10e900d9ec6251e2155d8d0bf27771e97337e87d05a7d59a69a2ae446cb2",
+    "tools/data/language/skychart.en_GB.po": "f1c0c4254d2fa531630f632069866de0627cb6afefcc14d750724f515ef4e5a2",
+    "tools/data/language/skychart.es.po": "49a4b2e1d4334ec6a8241e41dd35005e39bffd518157464bffc10a1cc431c1f1",
+    "tools/data/language/skychart.hr.po": "f21e19b4e7756135a14024f3f1373a6c6e77efa65563920993b286b1dfdca810",
+    "tools/data/language/skychart.hu.po": "e76c0ad47b6e106a95009f1fe987b8b31d9f26d247da2270f521cf863cd7b3c5",
+    "tools/data/language/skychart.is.po": "ded8704183d3f6453e68950ca3007a2930369695df2f0ce0235741b79bf7be30",
+    "tools/data/language/skychart.it.po": "f8c89caf9f7f1aa3ecbc1604ce1849888fa9b255839b2792ff69c8d770bcbfc2",
+    "tools/data/language/skychart.nb.po": "c4cc7da52f14929fd8db101926c9a2af5f463ca8b818f87a6b4d8d54de05aba9",
+    "tools/data/language/skychart.nl.po": "1ae98ef8e02480ee1b29713931f2c183725fd3d35b5be1039999c00133b83ddc",
+    "tools/data/language/skychart.no.po": "88f32000908aabab43f238ef8e8848f8b363b2e84851fd8477dc89b592941746",
+    "tools/data/language/skychart.pl.po": "9edc23eaa853cc8d8ffa1aaf2efb5946e9004ef5fc2bccb9f6ea3094581453c9",
+    "tools/data/language/skychart.pt.po": "59f125ba3e07d36a0080f86480e4728cf41c4a19f2204c986f356ac007a15c48",
+    "tools/data/language/skychart.pt_BR.po": "2977be1142aa36fba0848df592a9952714cfa397d5ca338438f0b6bcf2296ca0",
+    "tools/data/language/skychart.ru.po": "1e7fee022aa99d7877efe31c2f5de35496c648a4d674dc5bba41e88f5da5a7f8",
+    "tools/data/language/skychart.sl.po": "4af9da60e5ab2de8e3dfa08e191b84a6d7078468f2c02cec1becfd8a18324dd5",
+    "tools/data/language/skychart.uk.po": "76ffd13f192c8656b42e40185683df49e3222b24ef472421b503b09b96b27b3f",
+    "tools/data/language/skychart.zh.po": "da5850458be8c5dad191325841e4e780f46016855829c57cc67b471e66ec8a23",
+    "tools/data/language/skychart.zh_HK.po": "82fbb7363cf0a4efc506d178fcafdc3628a4c739667ed18a6fd1d7a54cf04702",
+    "tools/data/language/skychart.zh_TW.po": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846"
+  },
+  "installed_data_retirements": {
+    "data/language/lclstrconsts.el.po": {
+      "sha256": "1df37c532a3a53c9da2d4d3c7ffce4c966b85d44e821350abb05e9a8a6aa98b4",
+      "size": 30412
+    },
+    "data/language/lclstrconsts.is.po": {
+      "sha256": "c360e054f941a5a8e1c2a457161b461f0bb37334dd96326a72a3f9b1dbd47564",
+      "size": 22397
+    },
+    "data/language/lclstrconsts.pb.po": {
+      "sha256": "be89f62663825d8be9c7c552f525b8aa84e26212582d026ecb83985d35aa83f0",
+      "size": 21973
+    },
+    "data/language/lclstrconsts.pliso.po": {
+      "sha256": "908f2712501f4081124b37b7636632cf85e993df20cf013b5631d27053948025",
+      "size": 20220
+    },
+    "data/language/lclstrconsts.plwin.po": {
+      "sha256": "4e13cd24aa944c52efb2208c3b91a9c8345c92c496a3a017c90d323f8ff5cecc",
+      "size": 20216
+    },
+    "data/language/lclstrconsts.pt_BR.po": {
+      "sha256": "f3ece6b1373398898c65ed3bd217a24a8d60d832cd46b7f63bdbb4303ada529c",
+      "size": 42955
+    },
+    "data/language/lclstrconsts.zh.po": {
+      "sha256": "751b94671fc5afd247a512bafad601854e5dbac1e02b788d3b72465de76f81aa",
+      "size": 16713
+    },
+    "data/language/skychart.ca.po": {
+      "sha256": "a5485e9029ecfe32e54cf408e7833067de1b58a1c328e941f05ffcd62a92263a",
+      "size": 148148
+    },
+    "data/language/skychart.cs.po": {
+      "sha256": "f6a529fc017bf8d87a6ab3954b9d9248fdc196ce79927525ed7004506727695c",
+      "size": 147006
+    },
+    "data/language/skychart.de.po": {
+      "sha256": "9c41d1a7080fbf1df1608e39a8f83cf5b1331b8685fe91640d8840b0aa3683b8",
+      "size": 148024
+    },
+    "data/language/skychart.el.po": {
+      "sha256": "ea3c10e900d9ec6251e2155d8d0bf27771e97337e87d05a7d59a69a2ae446cb2",
+      "size": 160102
+    },
+    "data/language/skychart.es.po": {
+      "sha256": "49a4b2e1d4334ec6a8241e41dd35005e39bffd518157464bffc10a1cc431c1f1",
+      "size": 150120
+    },
+    "data/language/skychart.hr.po": {
+      "sha256": "f21e19b4e7756135a14024f3f1373a6c6e77efa65563920993b286b1dfdca810",
+      "size": 132650
+    },
+    "data/language/skychart.hu.po": {
+      "sha256": "e76c0ad47b6e106a95009f1fe987b8b31d9f26d247da2270f521cf863cd7b3c5",
+      "size": 138922
+    },
+    "data/language/skychart.is.po": {
+      "sha256": "ded8704183d3f6453e68950ca3007a2930369695df2f0ce0235741b79bf7be30",
+      "size": 134549
+    },
+    "data/language/skychart.it.po": {
+      "sha256": "f8c89caf9f7f1aa3ecbc1604ce1849888fa9b255839b2792ff69c8d770bcbfc2",
+      "size": 147654
+    },
+    "data/language/skychart.nb.po": {
+      "sha256": "c4cc7da52f14929fd8db101926c9a2af5f463ca8b818f87a6b4d8d54de05aba9",
+      "size": 139003
+    },
+    "data/language/skychart.nl.po": {
+      "sha256": "1ae98ef8e02480ee1b29713931f2c183725fd3d35b5be1039999c00133b83ddc",
+      "size": 145390
+    },
+    "data/language/skychart.no.po": {
+      "sha256": "88f32000908aabab43f238ef8e8848f8b363b2e84851fd8477dc89b592941746",
+      "size": 138355
+    },
+    "data/language/skychart.pl.po": {
+      "sha256": "9edc23eaa853cc8d8ffa1aaf2efb5946e9004ef5fc2bccb9f6ea3094581453c9",
+      "size": 145747
+    },
+    "data/language/skychart.pt.po": {
+      "sha256": "59f125ba3e07d36a0080f86480e4728cf41c4a19f2204c986f356ac007a15c48",
+      "size": 149812
+    },
+    "data/language/skychart.pt_BR.po": {
+      "sha256": "2977be1142aa36fba0848df592a9952714cfa397d5ca338438f0b6bcf2296ca0",
+      "size": 149002
+    },
+    "data/language/skychart.ru.po": {
+      "sha256": "1e7fee022aa99d7877efe31c2f5de35496c648a4d674dc5bba41e88f5da5a7f8",
+      "size": 173543
+    },
+    "data/language/skychart.sl.po": {
+      "sha256": "4af9da60e5ab2de8e3dfa08e191b84a6d7078468f2c02cec1becfd8a18324dd5",
+      "size": 144287
+    },
+    "data/language/skychart.uk.po": {
+      "sha256": "76ffd13f192c8656b42e40185683df49e3222b24ef472421b503b09b96b27b3f",
+      "size": 149148
+    },
+    "data/language/skychart.zh_TW.po": {
+      "sha256": "ab416a35bb325f8dae181dd45e1b66b596b70c709c6a8f0db3fc8a80dfaa1846",
+      "size": 128358
+    }
   }
 }

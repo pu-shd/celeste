@@ -11,19 +11,23 @@ open. Counts overlap and are not independent legal problems.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 262 | 239 |
+| REUSE metadata exceptions | 501 | 222 | 279 |
 | ScanCode review exceptions | 62 | 5 | 57 |
-| Installed-data rights records | 133 | 99 | 34 |
+| Installed-data rights records | 133 | 70 | 63 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
-require exact agreement with all three live inventories. Of the 1181 installed
-data identities in the starting `cb1bc9f` inventory, the leap-second table and
-nine star atlases have changed. The ledger retains their previous and replacement identities, and
-CI verifies the full inventory against the starting fingerprint.
+require exact agreement with all three live inventories. The 1181 installed
+data identities in the starting `cb1bc9f` inventory account for 1155 current
+files and 26 retired files. The ledger retains previous identities for the
+twelve replacements. CI reconstructs and checks the starting fingerprint.
 
 ## Established evidence
 
+- [Reviewed locales](reviewed-locales.md): retain 19 reviewed application
+  locales, restore the verified Lazarus Simplified Chinese widgets, and remove
+  legacy translation files with unresolved terms. The existing English fallback
+  covers settings for retired locales.
 - [Star atlases](star-atlases.md): original, reproducible bitmaps replace all
   eight legacy presets and both copies of the default fallback.
 - [Legacy catalog sources](legacy-catalog-source-retirement.md): removed 174
@@ -71,7 +75,6 @@ CI verifies the full inventory against the starting fingerprint.
 
 | Group | Pending files | What is missing |
 | --- | ---: | --- |
-| Languages | 29 | 21 SkyChart translations and eight unmatched LCL files need their own grant or a proven licensed source identity. Removing languages or replacing translations changes supported coverage. |
 | Constellations | 24 | Original grants and conversion provenance for line/boundary/label tables and translations; citations and official names alone do not settle the full files. |
 | Planet symbols/configuration | 13 | Ten symbol images and three configuration files need original grants or reviewed replacements. Already approved planet textures are not reopened. |
 | Samples | 9 | Establish every contributing input, or replace the sample deliberately. Current USGS lookup confirms 50 of 156 location identifiers, insufficient to approve the entire historical U.S. sample. |

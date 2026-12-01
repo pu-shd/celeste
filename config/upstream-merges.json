@@ -2389,6 +2389,19 @@
       },
       "after": null
     },
+    "tools/data.lst": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b86dbb4919d1f692e85a30deebf1d776621bf8b0"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "7ba7748a81455ccc802ec74b7c9a952886f7115b"
+      }
+    },
     "tools/data/Themes/default/starshape.bmp": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -2414,6 +2427,402 @@
         "mode": "100644",
         "git_blob_sha1": "0b5b000f8eddb78d779471f38a46b3f1260281c6"
       }
+    },
+    "tools/data/language/launchpad/copytr.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "6b01278ed1751ab2843935e07a5a817747bd9856"
+      },
+      "after": null
+    },
+    "tools/data/language/launchpad/diffpot.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "0577d9316d4477917de3966426b606b3c95cb2c3"
+      },
+      "after": null
+    },
+    "tools/data/language/launchpad/mkl.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "38829f10c818342d1c81195b2bfa3f5e36543774"
+      },
+      "after": null
+    },
+    "tools/data/language/launchpad/mkpot.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "eec4695d7fea5aacd75924bef1ef0e98d89f46b3"
+      },
+      "after": null
+    },
+    "tools/data/language/launchpad/mktr.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "cbb7207854d009a4107ccd7f81b56c8c9b1175ab"
+      },
+      "after": null
+    },
+    "tools/data/language/lclstrconsts.el.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "611d5894decb33d488adec020f0a80dfb8823a8a"
+      },
+      "after": null
+    },
+    "tools/data/language/lclstrconsts.is.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "943faffbca17e6db14f5806cfa9675bb7b3b7127"
+      },
+      "after": null
+    },
+    "tools/data/language/lclstrconsts.pb.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "34655b8a2827788ed96831f9dd6e25282aefda03"
+      },
+      "after": null
+    },
+    "tools/data/language/lclstrconsts.pliso.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0dccfb94c1c5b639ddba3b9d73f45f3faadfc4b1"
+      },
+      "after": null
+    },
+    "tools/data/language/lclstrconsts.plwin.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6a5eba27c7619022afa8eb3c34d808a60b46d47a"
+      },
+      "after": null
+    },
+    "tools/data/language/lclstrconsts.pt_BR.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "94ae96b64bd5f1b859b65f2855211c56b87c776e"
+      },
+      "after": null
+    },
+    "tools/data/language/lclstrconsts.zh.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "56e8639bf214d1dac84e631ef606fbd903d27a4c"
+      },
+      "after": null
+    },
+    "tools/data/language/lclstrconsts.zh_CN.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4d7369604568c00185bc40330307712f66527fd7"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "504f1057fd7191b0979caded3158fc1bae22638e"
+      }
+    },
+    "tools/data/language/searchlang.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "e82fe674a7d2b9c0365d6970bb516220c5eab2e0"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.br.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "9edd7310bc3d14adcdae00ff8045eff2ec8c978f"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.ca.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "96e925f7e9215f7537209197359d072a5af4c055"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.cs.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4c4bab45a498761ebefaf3848bdaa2499622feb6"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.da.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "2147ad6a5c03e85ee55f2fa8fc07ba4aa0740e8d"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.de.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6943c9d752703dbe3345ad69638c984dbb6646a1"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.el.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "530e3566f62f122ce59e48b533d6d8a514f62b96"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.en_GB.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6d3a313d9b77b55e28be5e062a2a09d9c03560cc"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.es.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6904fffbdab9654439018dab424ac78d1421b505"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.hr.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e1844d2e3ee2f55bf2b7737ab4ef1b3c882390b4"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.hu.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "43baaf438774154a3c0971b13a923b7de023918a"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.is.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "af4a780e66bc235fb882cef79fe73ad091569ee4"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.it.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "a2ffe43d1362a2af1149459d1187a0674e5c8678"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.lang": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "46d169cc819f83ebcc6fd28e0675d365d8cb2851"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "b9e02ddf447a03dc8b7ed2dd685d72f4897aa64d"
+      }
+    },
+    "tools/data/language/skychart.nb.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "583f28ec51f3c5f8654f416100c422283690c274"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.nl.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "e91d8e6524fcc9ea9d8959e69759a43e300c1f21"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.no.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "0d11190a656c3f833ada66383dd343a657179628"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.pl.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "1310b8a2d89a57a20b2408208c07e0e86957577d"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.pt.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "1dc5930d864582caf644336032628ff993e18498"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.pt_BR.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "a17db46eaae5f70bdd24d5bd028e25e9af0abf2e"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.ru.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "2ff855e2f8c16ac2ee9ff53739b35c7ba353c832"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.sl.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6c8bbcfd58c9d1cc5897efe1c7a95522b4fe7a97"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.uk.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6015d794487b9631a9bbe2648d222dc1af333d9f"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.zh.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c9cc85f67c6597925784f73653498d5db8aaa10d"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.zh_HK.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "99054d8868ea3c2e75feae0dcea5245b47b3b616"
+      },
+      "after": null
+    },
+    "tools/data/language/skychart.zh_TW.po": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-locales.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "988cb7cffdac73be7129cd4e59dc6a77e793bdc4"
+      },
+      "after": null
     },
     "tools/data/stars/PhotoBW.bmp": {
       "after_tag": "upstream/4.3-5065",
