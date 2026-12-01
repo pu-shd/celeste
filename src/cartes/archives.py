@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import shutil
 import stat
 import tarfile
+import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -62,6 +64,39 @@ def safe_extract(archive: Path, dest: Path, sha256: str) -> list[str]:
     if zipfile.is_zipfile(archive):
         return _extract_zip(archive, dest)
     raise IntegrityError(f"unsupported archive format: {archive}")
+
+
+def extract_sparkle(archive: Path, destination: Path, sha256: str) -> None:
+    """Extract the release framework and license with its internal symlinks."""
+    verify_hash(archive, sha256)
+    if destination.is_symlink():
+        raise IntegrityError("Sparkle extraction destination is a symlink")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
+        root = Path(temporary) / "sparkle-runtime"
+        root.mkdir()
+        framework = root / "Sparkle.framework"
+        with tarfile.open(archive, "r:xz") as source:
+            members = []
+            for member in source.getmembers():
+                name = _check_member_name(member.name)
+                if not name.parts or name.parts[0] not in ("Sparkle.framework", "LICENSE"):
+                    continue
+                if not (member.isfile() or member.isdir() or member.issym()):
+                    raise IntegrityError(f"unsupported Sparkle member type: {member.name}")
+                members.append(member)
+            try:
+                source.extractall(root, members=members, filter="data")
+            except tarfile.FilterError as error:
+                raise IntegrityError("unsafe Sparkle framework archive") from error
+        if not (framework / "Versions/B/Sparkle").is_file() or not (root / "LICENSE").is_file():
+            raise IntegrityError("Sparkle framework or license is missing")
+        for path in framework.rglob("*"):
+            if path.is_symlink() and not path.resolve().is_relative_to(framework.resolve()):
+                raise IntegrityError(f"Sparkle framework link leaves its bundle: {path.name}")
+        if destination.exists():
+            shutil.rmtree(destination)
+        root.replace(destination)
 
 
 def _extract_tar(archive: Path, dest: Path) -> list[str]:

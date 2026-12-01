@@ -109,6 +109,8 @@ def _read(root: Path, path: Path) -> bytes:
 
 def collect(sources: Path) -> dict[str, bytes]:
     payload: dict[str, bytes] = {}
+    if (sources / "sparkle").is_dir():
+        payload["LICENSES/sparkle/LICENSE"] = _read(sources, sources / "sparkle/LICENSE")
     for component, names in REQUIRED.items():
         for name in names:
             payload[f"LICENSES/{component}/{name}"] = _read(sources, sources / component / name)

@@ -87,13 +87,14 @@ def test_source_archive_and_checksums(tmp_path: Path) -> None:
 
 def test_license_notices_include_every_license_file(repo_root: Path, tmp_path: Path) -> None:
     lock = locks.load_upstream(repo_root)
-    tree = tmp_path / "skychart"
-    for rel in lock.source("skychart").license_files:
-        (tree / rel).parent.mkdir(parents=True, exist_ok=True)
-        (tree / rel).write_text(f"TEXT OF {rel}")
-    text = package.license_notices(lock, {"skychart": tree})
-    for rel in lock.source("skychart").license_files:
-        assert f"TEXT OF {rel}" in text
+    trees = {source.name: tmp_path / source.name for source in lock.sources}
+    licenses = [trees[source.name] / rel for source in lock.sources for rel in source.license_files]
+    for path in licenses:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"TEXT OF {path.relative_to(tmp_path)}")
+    text = package.license_notices(lock, trees)
+    for path in licenses:
+        assert f"TEXT OF {path.relative_to(tmp_path)}" in text
     for source in lock.raw["archives"]:
         assert source["name"] in text and source["sha256"] in text and source["license"] in text
     assert "xplanet" in text and "UNRESOLVED" not in text
@@ -110,7 +111,7 @@ def test_license_notices_include_every_license_file(repo_root: Path, tmp_path: P
             }
         ],
     }
-    unresolved = package.license_notices(replace(lock, raw=raw), {"skychart": tree})
+    unresolved = package.license_notices(replace(lock, raw=raw), trees)
     assert "UNRESOLVED: source needed" in unresolved
 
 

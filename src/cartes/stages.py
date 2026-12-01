@@ -30,6 +30,7 @@ from cartes import (
     rights_review,
     sbom,
     sign,
+    sparkle,
     vm,
 )
 from cartes.errors import ConfigError, IntegrityError, StateError
@@ -745,7 +746,9 @@ def sign_stage(ctx: Context) -> dict[str, Any]:
         if appbundle.enabled(ctx.version):
             identity = branding.load(ctx.work() / "prepared/sources/skychart")
             branding.validate_distribution(signed, expected=identity)
-            appbundle.embed(ctx.runner, signed, identity)
+            app = appbundle.embed(ctx.runner, signed, identity)
+            if sparkle.enabled(ctx.version):
+                sparkle.install(ctx.work() / "prepared/sources", app, ctx.version)
         entries = inventory.scan(signed)
         order = sign.sign_tree(ctx.runner, signed, entries, scfg.identity, entitlements)
         checks = sign.verify_tree(ctx.runner, signed, order, scfg.team_id)

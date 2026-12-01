@@ -36,7 +36,7 @@ def bundle_dirs(entries: list[Entry]) -> list[str]:
     return [
         e.path
         for e in entries
-        if e.kind == "dir" and e.path.endswith((".app", ".framework", ".bundle"))
+        if e.kind == "dir" and e.path.endswith((".app", ".framework", ".bundle", ".xpc"))
     ]
 
 
@@ -81,7 +81,9 @@ def sign_tree(
             "--sign",
             identity,
         ]
-        if target.suffix in (".app", "") and not rel.endswith(".dylib"):
+        if "Sparkle.framework" in target.parts:
+            args += ["--preserve-metadata=identifier,entitlements"]
+        elif target.suffix in (".app", "") and not rel.endswith(".dylib"):
             args += ["--entitlements", str(entitlements)]
         runner.run([*args, str(target)])
     return order

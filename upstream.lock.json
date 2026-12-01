@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "https://github.com/pu-shd/celeste.git",
       "ref": "refs/heads/main",
-      "commit": "87f6cabd9c0f125856ee5690cd7fd43955e392d6",
+      "commit": "aa6e807cabd6567af819d56fcdc54d8fb492aef6",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",
@@ -19,6 +19,14 @@
         "tools/data/Themes/src/LICENSE-KDE-BREEZE-ICONS",
         "tools/data/Themes/src/LICENSE-SKYCHART-BREEZE-ICONS"
       ]
+    },
+    {
+      "name": "sparkle",
+      "url": "https://github.com/sparkle-project/Sparkle.git",
+      "ref": "refs/tags/2.10.1",
+      "commit": "ab7d71291238df6e0492143b120c9b696a35f603",
+      "license": "MIT AND BSD-2-Clause AND Zlib",
+      "license_files": ["LICENSE"]
     }
   ],
   "archives": [
@@ -97,12 +105,27 @@
       "sha256": "ba885c1319578d6c94d46e9b0dceb4014caafe2490e437a0dbca3f270a223f5a",
       "license": "GPL-3.0-or-later WITH Autoconf-exception-3.0",
       "extract_to": "skychart/native-sources/autoconf-aux"
+    },
+    {
+      "name": "sparkle-runtime",
+      "url": "https://github.com/sparkle-project/Sparkle/releases/download/2.10.1/Sparkle-2.10.1.tar.xz",
+      "version": "2.10.1",
+      "sha256": "1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27",
+      "license": "MIT AND BSD-2-Clause AND Zlib",
+      "format": "sparkle-framework",
+      "extract_to": "sparkle-runtime"
     }
   ],
   "patches": [],
   "vendored_binaries": [],
   "excluded_install_targets": [],
   "license_review": [
+    {
+      "component": "Sparkle macOS update notifications",
+      "status": "approved",
+      "notes": "Sparkle 2.10.1 and its bundled components use the MIT, BSD-2-Clause and Zlib terms. The complete upstream license and pinned corresponding Git source accompany the release.",
+      "evidence": "https://github.com/sparkle-project/Sparkle/blob/ab7d71291238df6e0492143b120c9b696a35f603/LICENSE"
+    },
     {
       "component": "SkyChart application and libraries",
       "status": "approved",

@@ -210,7 +210,7 @@ def license_notices(lock: UpstreamLock, trees: dict[str, Path]) -> str:
         for rel in src.license_files:
             text = (trees[src.name] / rel).read_text(errors="replace")
             parts += ["=" * 78, f"{src.name}: {rel}", "=" * 78, text, ""]
-    parts += ["=" * 78, "Pinned source archive dependencies", "=" * 78]
+    parts += ["=" * 78, "Pinned archive dependencies", "=" * 78]
     for source in lock.raw["archives"]:
         parts.append(
             f"- {source['name']} {source['version']}: {source['license']}\n"

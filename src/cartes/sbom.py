@@ -205,7 +205,9 @@ def generate(
                 "licenseConcluded": "NOASSERTION",
                 "copyrightText": "NOASSERTION",
                 "sourceInfo": (
-                    "Locked source input; checksum identifies the source input. "
+                    "Pinned framework distribution with separate corresponding Git source."
+                    if source.get("format") == "sparkle-framework"
+                    else "Locked source input; checksum identifies the source input. "
                     "Installed products have separate file hashes."
                 ),
             }
