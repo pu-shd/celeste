@@ -1,6 +1,21 @@
+import re
 from pathlib import Path
 
 from cartes import locks
+
+
+def test_packaging_checks_ignore_pages_only_changes(repo_root: Path) -> None:
+    workflow = (repo_root / ".github/workflows/checks.yml").read_text()
+    filters = re.findall(r"^    paths-ignore:\n((?:      - '[^'\n]+'\n)+)", workflow, re.MULTILINE)
+    assert len(filters) == 2  # PRs and pushes to packaging
+    pages_paths = {
+        "website/**",
+        "tests/website/**",
+        "scripts/generate-appcasts.mjs",
+        ".github/workflows/pages.yml",
+    }
+    for block in filters:
+        assert pages_paths <= set(re.findall(r"'([^']+)'", block))
 
 
 def test_ci_cannot_reinstall_the_retired_source_deploy_key(repo_root: Path) -> None:
