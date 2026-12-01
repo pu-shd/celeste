@@ -64,14 +64,6 @@
       "extract_to": "skychart/native-sources/openssl"
     },
     {
-      "name": "spicesun",
-      "url": "https://downloads.sourceforge.net/project/skychart/4-source_data/data_spicesun.tgz",
-      "version": "legacy-archive-sha6af3e926",
-      "sha256": "6af3e926ef8be4d8cb76ad66b087f4724fb366fe282c6f3f79da4ab3a52c0418",
-      "license": "NOASSERTION",
-      "extract_to": "skychart/BaseData/data-spicesun"
-    },
-    {
       "name": "xplanet",
       "url": "https://svn.code.sf.net/p/xplanet/code/!svn/bc/224/trunk/",
       "version": "svn-r224",

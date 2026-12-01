@@ -24,7 +24,7 @@ def test_free_star_evidence_requires_complete_native_records_and_application_vec
     summary = validate_export(root)
     assert summary["result"] == "pass" and summary["records"] == 62793
     assert summary["files"] == 107 and summary["identifiers"] == 2853
-    assert summary["segments"] == 1395 and summary["mixed_epoch_segments"] == 232
+    assert summary["segments"] == 1432 and summary["mixed_epoch_segments"] == 238
 
 
 @pytest.mark.parametrize(
@@ -74,7 +74,7 @@ def test_free_star_evidence_fails_closed(tmp_path: Path, mutation: str) -> None:
     elif mutation == "missing_vectors":
         (root / "application-vectors.txt").unlink()
     elif mutation == "wrong_vectors":
-        (root / "application-vectors.txt").write_text(APPLICATION.replace("1395", "1394"))
+        (root / "application-vectors.txt").write_text(APPLICATION.replace("1432", "1431"))
     elif mutation == "extra_vectors":
         (root / "application-vectors.txt").write_text(APPLICATION + "skipped check\n")
     else:

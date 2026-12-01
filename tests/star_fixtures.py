@@ -33,13 +33,13 @@ REPORT = {
         "max_parallax_error_arcsec": 0.0,
     },
     "identifier_records": 2853,
-    "required_constellation_endpoints": 820,
-    "input_manifest_sha256": "03080f061b5c98d90d61546da54794f79081d9e277a6a53542dfc4097038f5dd",
-    "recipe_sha256": "eb7c1e8d6b58eaa66ecf6ba79b7ef128faa0a3520f4f574fdf5921a29d8408be",
+    "required_constellation_endpoints": 672,
+    "input_manifest_sha256": "0268586003d40da722ff05b8ff10c50edaf768d751c5b4d0b51ed05d5be0f4a1",
+    "recipe_sha256": "1681874a79be100b514554bc3ec1ee505f9b75d6002002306c48d003476f8eef",
 }
 APPLICATION = (
     "PASS: 4 free-star configuration vectors\n"
-    "PASS: 2 complete retained constellation loaders; segments=1395 endpoints=2790 mixed=232\n"
+    "PASS: 2 complete reviewed constellation loaders; segments=1432 endpoints=2864 mixed=238\n"
     "PASS: actual named-HR application lookup\n"
 )
 
