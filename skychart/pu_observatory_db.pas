@@ -332,25 +332,8 @@ begin
 end;
 
 procedure Tf_observatory_db.LocCodeClick(Sender: TObject);
-var
-  us: boolean;
-  country, desigfile: string;
 begin
-  us := False;
-  if countrylist.ItemIndex >= 0 then
-  begin
-    country := countrycode[countrylist.ItemIndex];
-    if copy(country, 1, 3) = 'US-' then
-      us := True;
-  end;
-  if us then
-    country := 'Location_US_Designations.html'
-  else
-    country := 'Location_World_Designations.html';
-  desigfile := slash(helpdir) + slash('html_doc') + slash(lang) + country;
-  if not FileExists(desigfile) then
-    desigfile := slash(helpdir) + slash('html_doc') + slash('en') + country;
-  ExecuteFile(desigfile);
+  ExecuteFile('https://www.geonames.org/export/codes.html');
 end;
 
 procedure Tf_observatory_db.ShowObsCoord;

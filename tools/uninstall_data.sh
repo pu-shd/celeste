@@ -15,21 +15,17 @@ do
 done
 
 
-for f in $(cat doc.lst)
+for f in $(cat docs.lst)
 do
   rm -fv $destdir/share/skychart/$f
 done
-rm -rf $destdir/share/skychart/doc/wiki_doc
 
 for f in $(cat cat.lst)
 do
   rm -fv $destdir/share/skychart/$f
 done
 
-for f in $(sort -r dir-doc.lst)
-do
-  rmdir -v $destdir/share/skychart/$f
-done
+rmdir "$destdir/share/skychart/doc" 2>/dev/null || true
 for f in $(sort -r dir.lst)
 do
   rmdir -v $destdir/share/skychart/$f

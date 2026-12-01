@@ -1,4 +1,5 @@
 @echo off
+rem Modified by catoastro contributors, 2026.
 
 set destdir=%1%
 
@@ -17,11 +18,11 @@ for /F "usebackq" %%d in (`sed "s#/#\\#g" data.lst`) do (
   del /F /Q  %destdir%\%%d > null 2>&1
 )
 
-for /F "usebackq" %%d in (`sed "s#/#\\#g" doc.lst`) do (
+for /F "usebackq" %%d in (`sed "s#/#\\#g" docs.lst`) do (
   del /F /Q  %destdir%\%%d > null 2>&1
 )
 
-del /F /S /Q %destdir%\doc\wiki_doc > null 2>&1
+rmdir "%destdir%\doc" 2>NUL
 
 for /F "usebackq" %%d in (`sed "s#/#\\#g" cat.lst`) do (
   del /F /Q  %destdir%\%%d > null 2>&1

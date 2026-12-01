@@ -396,6 +396,19 @@
         "git_blob_sha1": "473214a623dc24d3dcedb20415a64df12cfd4466"
       }
     },
+    "buildsrc.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "4b8e1c4baf56c96235d7495855426d70734ada32"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "da28db60ecdeab03962655ec635bc44dea8629b4"
+      }
+    },
     "buildwindows.sh": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -698,14 +711,27 @@
     "skychart/pu_main.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/private-variable-aliases.md",
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "c84965c72f6e8c2d4a5e76918ba7db03a99a2286"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "ee5064e1f79e40c1512756050140583f28691521"
+        "git_blob_sha1": "1a1647ed0c01635eea6b4ee72cbba39af9ed9e51"
+      }
+    },
+    "skychart/pu_observatory_db.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "46bb205f6a368937d81fcaf407940c625186887f"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "2f8435fa1e948ccef85e0b6ecbf65d45f132f95d"
       }
     },
     "skychart/pu_scriptengine.pas": {
@@ -897,14 +923,14 @@
     "tools/Makefile.in": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "e0b6017acd0ed3de631adb7345b6e38a7c6006a5"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "cb27b07342d040aacda15f8e230e275be3953449"
+        "git_blob_sha1": "6f6ac700f6817c94a1eacfc1e6270f704a343879"
       }
     },
     "tools/asteroides/mpc5000.sh": {
@@ -2960,14 +2986,14 @@
     "tools/data.lst": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/private-variable-aliases.md",
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "b86dbb4919d1f692e85a30deebf1d776621bf8b0"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "2d137717b15338b65b6e4b00af53f77495bee66a"
+        "git_blob_sha1": "72e0b05c489f7a6223126af448bb92317fc7fb29"
       }
     },
     "tools/data/Themes/default/arrow.bmp": {
@@ -4720,6 +4746,16 @@
         "git_blob_sha1": "3d98ceec4dfd892c8fbed0a1633b5313867e4428"
       }
     },
+    "tools/dir-doc.lst": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "cd3dc315c473ea9115f2a3d5f8fbf03ea05e9185"
+      },
+      "after": null
+    },
     "tools/dir-nonfree.lst": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -4727,6 +4763,116 @@
       "before": {
         "mode": "100644",
         "git_blob_sha1": "23cedb4fb1fc6932bab3581f4284230ff73a40c6"
+      },
+      "after": null
+    },
+    "tools/doc.lst": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "87f1ca2094680975f956fb31fa13ffb72950de33"
+      },
+      "after": null
+    },
+    "tools/doc/cdctitle.png": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "d6b48f96375b687812c6735cfd03b3dedceacd1c"
+      },
+      "after": null
+    },
+    "tools/doc/docpdf.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "7a5db101928387b4f50e5a04b367220cc7b05aa3"
+      },
+      "after": null
+    },
+    "tools/doc/html_doc/en/Location_US_Designations.html": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "24d05b074b27f7025aa968e8b60536b41490a3d1"
+      },
+      "after": null
+    },
+    "tools/doc/html_doc/en/Location_World_Designations.html": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "87ffd45a730bb706bf97bbc135ae0cc3e7987c8d"
+      },
+      "after": null
+    },
+    "tools/doc/html_doc/en/feature_class.html": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "323f3a7ece9b3a23c9393201c0bf3df0af630516"
+      },
+      "after": null
+    },
+    "tools/doc/html_doc/en/feature_class_fichiers/common.css": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "141593aa7ce5eec55befa9a0ce3a8bdb35f01e7e"
+      },
+      "after": null
+    },
+    "tools/doc/html_doc/en/feature_class_fichiers/custom.css": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "20d8868eeaf9bf2bf27387b1c0bfe86c8f57c71f"
+      },
+      "after": null
+    },
+    "tools/doc/releasenotes.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "664945f664bfd299b697ad606776d095fee6c44c"
+      },
+      "after": null
+    },
+    "tools/doc/releasenotes_fr.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "f2c561859f88ab18e6418150e5ceb7ceb062b7b8"
+      },
+      "after": null
+    },
+    "tools/doc/varobs/varobs.html": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4330074e2fccdfe5a39766c993cfeb7b7ccfd7b2"
       },
       "after": null
     },
@@ -4742,6 +4888,26 @@
         "mode": "100755",
         "git_blob_sha1": "d8a75d3663fe583b02df9c37d286ca19e9e8b1f9"
       }
+    },
+    "tools/install_doc.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "71fa2ad9421fed105c508ce5f814e59ba7727da7"
+      },
+      "after": null
+    },
+    "tools/install_doc_darwin.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "20d3b8a01ecabf1be63b2d0e6b3d3eb947f0b747"
+      },
+      "after": null
     },
     "tools/install_nonfree.sh": {
       "after_tag": "upstream/4.3-5065",
@@ -4776,6 +4942,16 @@
         "git_blob_sha1": "2c5ddcb38e17918bd6f737bd06a2f671dfe3bdda"
       }
     },
+    "tools/install_win_doc.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "855fea2d2c8776606ae02c003f8a98676123a8b3"
+      },
+      "after": null
+    },
     "tools/install_win_nonfree.sh": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -4793,6 +4969,16 @@
       "before": {
         "mode": "100644",
         "git_blob_sha1": "46929728a989aeb87a167d2abb8eb18b6fdaaa5b"
+      },
+      "after": null
+    },
+    "tools/refresh_wiki_doc.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "dd4f7b5ea8b8109a069dd328544c40bd4aef05fe"
       },
       "after": null
     },
@@ -4926,43 +5112,56 @@
       },
       "after": null
     },
+    "tools/uninstall_data.cmd": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "44c7e33968d4e484f6a1e00b8c3469a8989a643f"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "62a46c78133e6b1d16c2cdc3d8cfa55262e8ac3d"
+      }
+    },
     "tools/uninstall_data.sh": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
       "before": {
         "mode": "100755",
         "git_blob_sha1": "4de1025ffe0ba5bce4a28350ef8a338bf2efb670"
       },
       "after": {
         "mode": "100755",
-        "git_blob_sha1": "dab4b69d35bb10c193142d8b1f61437c98aca480"
+        "git_blob_sha1": "334ceb9797c554b3dd551b2af940082ecfb42a4b"
       }
     },
     "tools/uninstall_data_darwin.sh": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
       "before": {
         "mode": "100755",
         "git_blob_sha1": "32ef04d574dc12c7cb72611caa328a376ec593a2"
       },
       "after": {
         "mode": "100755",
-        "git_blob_sha1": "e45bfd6263c09a6f3b6134efb9c3a7ce502452a3"
+        "git_blob_sha1": "00d70c3b3cb6075c3940c63358af4dfcc9f5d463"
       }
     },
     "tools/uninstall_win_data.sh": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/private-satellite-runtime.md",
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
       "before": {
         "mode": "100755",
         "git_blob_sha1": "416dd1a32171ee0c9faab35f21a0812efa24fb3c"
       },
       "after": {
         "mode": "100755",
-        "git_blob_sha1": "e1a8e5e612124017699936d9aefc14215ce8a4d8"
+        "git_blob_sha1": "28ff064e5887c3a5586d88588737b79bf1384345"
       }
     },
     "tools/web/geoip/README": {
@@ -4982,6 +5181,46 @@
       "before": {
         "mode": "100644",
         "git_blob_sha1": "f23808d48b5edf1c7086ca3109c8ce6c3f69b266"
+      },
+      "after": null
+    },
+    "tools/wiki_doc/copydoc.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "82b405e86626497cb54bb86be080947f205b1027"
+      },
+      "after": null
+    },
+    "tools/wiki_doc/getdoc.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "7b6fbbe49f4ff42cf50a4b054e670881d24bfd2e"
+      },
+      "after": null
+    },
+    "tools/wiki_doc/print.css": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "86e686b69422b81bbd9875615e5cf70317b21e37"
+      },
+      "after": null
+    },
+    "tools/wiki_doc/skychart.export.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "81bc21911aa890c2c9dd7796ca7bfb350b270231"
       },
       "after": null
     },
@@ -5020,6 +5259,19 @@
         "git_blob_sha1": "8c692c6ea2fbd8e5afb30f2b4274b6d8ceca145e"
       },
       "after": null
+    },
+    "varobs/variables1.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-offline-docs.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "dc4faa500f6bd6e8e66579fe8809bfd1e2579bae"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "980e9f62c2be10f913448b6c7aac4ba71f79e63c"
+      }
     }
   }
 }

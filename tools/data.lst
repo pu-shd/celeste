@@ -976,11 +976,6 @@ data/Themes/default/night-vision/32x32/i97.png
 data/Themes/default/night-vision/32x32/i98.png
 data/Themes/default/night-vision/32x32/i99.png
 data/Themes/default/night-vision/32x32/i9.png
-doc
-doc/releasenotes_fr.txt
-doc/releasenotes_ru.txt
-doc/releasenotes.txt
-doc/releasenotes_ua.txt
 data/jpleph/default-de441-1.bsp
 data/jpleph/default-de441-2.bsp
 data/jpleph/catoastro-planfit.bin

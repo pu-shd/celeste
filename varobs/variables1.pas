@@ -1409,8 +1409,14 @@ begin
 end;
 
 procedure TVarForm.Content1Click(Sender: TObject);
+var
+  guide: string;
 begin
-  executefile(slash(appdir) + slash('doc') + slash('varobs') + 'varobs.html');
+  guide := slash(appdir) + slash('doc') + 'navceleste-varobs.html';
+  if FileExistsUTF8(guide) then
+    ExecuteFile(guide)
+  else
+    ExecuteFile(ProductHelpURL);
 end;
 
 procedure TVarForm.BitBtn3Click(Sender: TObject);
