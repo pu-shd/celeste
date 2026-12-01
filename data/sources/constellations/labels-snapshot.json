@@ -1,0 +1,6 @@
+{
+  "source": "https://raw.githubusercontent.com/ofrohn/d3-celestial/7e720a3de062059d4c5400a379146a601d9010e0/data/constellations.json",
+  "source_sha256": "ab4ae692027cbc042c0d6791a84456a65eb7c55656107fd00c58ff6e55d4d8b2",
+  "positions_sha256": "d37318485c7f1e0bf07f5accd490c4dfbf1d477a8dd7d47a32077806a70ac936",
+  "placements": 89
+}

@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 176,
+    "reuse": 155,
     "scancode": 0,
-    "installed_data": 49
+    "installed_data": 28
   },
   "original_counts": {
     "reuse": 501,
@@ -242,6 +242,7 @@
       "tools/data/Themes/src/svg/night-vision/22x22/view-chart-info.svg",
       "tools/data/Themes/src/svg/night-vision/22x22/view-split-left-right.svg",
       "tools/data/Themes/src/svg/night-vision/22x22/view-split-top-bottom.svg",
+      "tools/data/constellation/constlabel.cla",
       "tools/data/constellation/src/figures/convconstlunit1.pas",
       "tools/data/constellation/src/figures/xhipconstl1.pas",
       "tools/data/deltat/leap-seconds.list",
@@ -407,6 +408,27 @@
       "data/Themes/default/compass.bmp",
       "data/Themes/default/retic.cur",
       "data/Themes/default/starshape.bmp",
+      "data/constellation/constlabel.cla",
+      "data/constellation/constlabel_de.cla",
+      "data/constellation/constlabel_el.cla",
+      "data/constellation/constlabel_es.cla",
+      "data/constellation/constlabel_fr.cla",
+      "data/constellation/constlabel_hr.cla",
+      "data/constellation/constlabel_hu.cla",
+      "data/constellation/constlabel_is.cla",
+      "data/constellation/constlabel_it.cla",
+      "data/constellation/constlabel_nl.cla",
+      "data/constellation/constlabel_no.cla",
+      "data/constellation/constlabel_pl.cla",
+      "data/constellation/constlabel_pt.cla",
+      "data/constellation/constlabel_ru.cla",
+      "data/constellation/constlabel_sl.cla",
+      "data/constellation/constlabel_sv.cla",
+      "data/constellation/constlabel_th.cla",
+      "data/constellation/constlabel_uk.cla",
+      "data/constellation/constlabel_zh.cla",
+      "data/constellation/constlabel_zh_CN.cla",
+      "data/constellation/constlabel_zh_TW.cla",
       "data/deltat/leap-seconds.list",
       "data/language/lclstrconsts.ca.po",
       "data/language/lclstrconsts.cs.po",
@@ -489,12 +511,12 @@
       "data/stars/StarsPastel.bmp"
     ]
   },
-  "installed_data_count": 1152,
+  "installed_data_count": 1132,
   "unchanged_installed_data_sha256": "f4541698a46ac6e0adce3522cb17c12fca5eba4ba78e5cb3ae12ea4aeba1c49d",
   "installed_data_groups": {
     "data/alias": 1,
     "data/common_names": 7,
-    "data/constellation": 24,
+    "data/constellation": 3,
     "data/deltat": 2,
     "data/horizon": 1,
     "data/indi": 2,
@@ -1020,174 +1042,6 @@
       {
         "path": "tools/data/constellation/constb.cby",
         "sha256": "c87d1e39484874796c11095c20d0a57a7a1f99d4054fafd1ab1ba7f2a5499868",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel.cla",
-        "sha256": "1dedae4389c188813cdf0f8959905cea826eb23bac3bb303065542a4da176a9e",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_de.cla",
-        "sha256": "ac20e17a37c4e616ee498a25692ab5dd4b5760b12435ad4cbd7260095be66d6b",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_el.cla",
-        "sha256": "236715546088e524696938142f73d2bf5c80aa20f72a2965dae6dc959ee05c08",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_es.cla",
-        "sha256": "ea8c767698c01d8a63704d526c5af92d27f77d388973b369c9db5262f0686aae",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_fr.cla",
-        "sha256": "3e1f63eed4d1676651c988d637f258293af9e4c1db066b4928d5a869bdec3cd0",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_hr.cla",
-        "sha256": "a7b11ccae7f8f35cc6bf9342062ae379e17f5bd85760862c3d4fdba31f01d725",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_hu.cla",
-        "sha256": "c5821bd678fe80b325ce24f90353b5ae1daafdfc365b44a8ea41d2567071168e",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_is.cla",
-        "sha256": "34b16d8bee0338b68519c9d4e66a69ba289b89f755b898a432f16a58a8a294a6",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_it.cla",
-        "sha256": "6ce51a74eb87296b3092022641c0c915cb6dbbf9b883523dc7c2d5e2dcc228cd",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_nl.cla",
-        "sha256": "298e7468645e9dcc4bd9c010c2678e16d0f004b6d9b2dc4a433cf01bfd97d3c3",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_no.cla",
-        "sha256": "915e6ac07043daa43ac30611b99e21cbe8ece9434219e432aff9b47e661f1872",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_pl.cla",
-        "sha256": "15ec8cfb696a9723ed49e582340fb658a4f3b5c77a3af5a04de9310453dfbcac",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_pt.cla",
-        "sha256": "49b237251c71dbaa97faf25c0d113a409ab57c104b62f02774d28dce859dc39c",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_ru.cla",
-        "sha256": "1ca2e0e6b3b549792f9c629491d74f8112567e60ea4456d39e9be6f26b6d427d",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_sl.cla",
-        "sha256": "93d4fb632dec7301d8d412a87590cb51eeb57e67e5c753465cd388817d647814",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_sv.cla",
-        "sha256": "a39e0a378f9ced15fef155854870eb2d0d72312e824a02a7415e8e0abffcdbcc",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_th.cla",
-        "sha256": "448e77da5d541bc175b5cf1886a2e2ac35691a53abadbad81e6b82d99454fd6a",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_uk.cla",
-        "sha256": "b85bc3fcf0964c93be0c98a1c667ae839d294d22d9ba2f165ef80d0c67dfddda",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_zh.cla",
-        "sha256": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_zh_CN.cla",
-        "sha256": "d5c7200a9bb780b27e591faaac2cf75caac0400b30fbb1d76e6fc2f98b3ded95",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/constellation/constlabel_zh_TW.cla",
-        "sha256": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
         "status": "pending",
         "group": "constellation data and tooling",
         "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review.",
@@ -1994,153 +1848,6 @@
         "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
       },
       {
-        "path": "data/constellation/constlabel.cla",
-        "sha256": "1dedae4389c188813cdf0f8959905cea826eb23bac3bb303065542a4da176a9e",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_de.cla",
-        "sha256": "ac20e17a37c4e616ee498a25692ab5dd4b5760b12435ad4cbd7260095be66d6b",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_el.cla",
-        "sha256": "236715546088e524696938142f73d2bf5c80aa20f72a2965dae6dc959ee05c08",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_es.cla",
-        "sha256": "ea8c767698c01d8a63704d526c5af92d27f77d388973b369c9db5262f0686aae",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_fr.cla",
-        "sha256": "3e1f63eed4d1676651c988d637f258293af9e4c1db066b4928d5a869bdec3cd0",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_hr.cla",
-        "sha256": "a7b11ccae7f8f35cc6bf9342062ae379e17f5bd85760862c3d4fdba31f01d725",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_hu.cla",
-        "sha256": "c5821bd678fe80b325ce24f90353b5ae1daafdfc365b44a8ea41d2567071168e",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_is.cla",
-        "sha256": "34b16d8bee0338b68519c9d4e66a69ba289b89f755b898a432f16a58a8a294a6",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_it.cla",
-        "sha256": "6ce51a74eb87296b3092022641c0c915cb6dbbf9b883523dc7c2d5e2dcc228cd",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_nl.cla",
-        "sha256": "298e7468645e9dcc4bd9c010c2678e16d0f004b6d9b2dc4a433cf01bfd97d3c3",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_no.cla",
-        "sha256": "915e6ac07043daa43ac30611b99e21cbe8ece9434219e432aff9b47e661f1872",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_pl.cla",
-        "sha256": "15ec8cfb696a9723ed49e582340fb658a4f3b5c77a3af5a04de9310453dfbcac",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_pt.cla",
-        "sha256": "49b237251c71dbaa97faf25c0d113a409ab57c104b62f02774d28dce859dc39c",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_ru.cla",
-        "sha256": "1ca2e0e6b3b549792f9c629491d74f8112567e60ea4456d39e9be6f26b6d427d",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_sl.cla",
-        "sha256": "93d4fb632dec7301d8d412a87590cb51eeb57e67e5c753465cd388817d647814",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_sv.cla",
-        "sha256": "a39e0a378f9ced15fef155854870eb2d0d72312e824a02a7415e8e0abffcdbcc",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_th.cla",
-        "sha256": "448e77da5d541bc175b5cf1886a2e2ac35691a53abadbad81e6b82d99454fd6a",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_uk.cla",
-        "sha256": "b85bc3fcf0964c93be0c98a1c667ae839d294d22d9ba2f165ef80d0c67dfddda",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_zh.cla",
-        "sha256": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_zh_CN.cla",
-        "sha256": "d5c7200a9bb780b27e591faaac2cf75caac0400b30fbb1d76e6fc2f98b3ded95",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
-        "path": "data/constellation/constlabel_zh_TW.cla",
-        "sha256": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
-        "status": "pending",
-        "group": "constellation data and tooling",
-        "next_action": "Establish the original line/boundary/label or tool grant and conversion provenance; otherwise prepare a documented replacement for review."
-      },
-      {
         "path": "data/deltat/deltat.txt",
         "sha256": "cee15b9d23ef01c2d0874cce2f7c762de991864dfb80c778fa5570119798456b",
         "status": "pending",
@@ -2332,6 +2039,16 @@
       "after": {
         "sha256": "15de824a6e2235762901d5b9f89f3c392eacbe4f79c7143dc5b771a82b476418",
         "size": 83578
+      }
+    },
+    "data/constellation/constlabel.cla": {
+      "before": {
+        "sha256": "1dedae4389c188813cdf0f8959905cea826eb23bac3bb303065542a4da176a9e",
+        "size": 4197
+      },
+      "after": {
+        "sha256": "f91f7ddc01707e0e015f9ea8fcb77d27ba1b2ceda919a58c74718360bb92991a",
+        "size": 3619
       }
     },
     "data/deltat/leap-seconds.list": {
@@ -2869,6 +2586,26 @@
     "tools/data/Themes/src/svg/night-vision/22x22/view-chart-info.svg": "f4494af0672d7769df39a0905d0d76ecec5a8acdad47c2963ac788abb7379680",
     "tools/data/Themes/src/svg/night-vision/22x22/view-split-left-right.svg": "ee0880e8d60e87c41fe3df89c44dcf184aad551b5685e5983cbbae0d716221ec",
     "tools/data/Themes/src/svg/night-vision/22x22/view-split-top-bottom.svg": "5ab4c900a77f2973b143600b058ea96187fb92503ea9564906c093d2ee0bd586",
+    "tools/data/constellation/constlabel_de.cla": "ac20e17a37c4e616ee498a25692ab5dd4b5760b12435ad4cbd7260095be66d6b",
+    "tools/data/constellation/constlabel_el.cla": "236715546088e524696938142f73d2bf5c80aa20f72a2965dae6dc959ee05c08",
+    "tools/data/constellation/constlabel_es.cla": "ea8c767698c01d8a63704d526c5af92d27f77d388973b369c9db5262f0686aae",
+    "tools/data/constellation/constlabel_fr.cla": "3e1f63eed4d1676651c988d637f258293af9e4c1db066b4928d5a869bdec3cd0",
+    "tools/data/constellation/constlabel_hr.cla": "a7b11ccae7f8f35cc6bf9342062ae379e17f5bd85760862c3d4fdba31f01d725",
+    "tools/data/constellation/constlabel_hu.cla": "c5821bd678fe80b325ce24f90353b5ae1daafdfc365b44a8ea41d2567071168e",
+    "tools/data/constellation/constlabel_is.cla": "34b16d8bee0338b68519c9d4e66a69ba289b89f755b898a432f16a58a8a294a6",
+    "tools/data/constellation/constlabel_it.cla": "6ce51a74eb87296b3092022641c0c915cb6dbbf9b883523dc7c2d5e2dcc228cd",
+    "tools/data/constellation/constlabel_nl.cla": "298e7468645e9dcc4bd9c010c2678e16d0f004b6d9b2dc4a433cf01bfd97d3c3",
+    "tools/data/constellation/constlabel_no.cla": "915e6ac07043daa43ac30611b99e21cbe8ece9434219e432aff9b47e661f1872",
+    "tools/data/constellation/constlabel_pl.cla": "15ec8cfb696a9723ed49e582340fb658a4f3b5c77a3af5a04de9310453dfbcac",
+    "tools/data/constellation/constlabel_pt.cla": "49b237251c71dbaa97faf25c0d113a409ab57c104b62f02774d28dce859dc39c",
+    "tools/data/constellation/constlabel_ru.cla": "1ca2e0e6b3b549792f9c629491d74f8112567e60ea4456d39e9be6f26b6d427d",
+    "tools/data/constellation/constlabel_sl.cla": "93d4fb632dec7301d8d412a87590cb51eeb57e67e5c753465cd388817d647814",
+    "tools/data/constellation/constlabel_sv.cla": "a39e0a378f9ced15fef155854870eb2d0d72312e824a02a7415e8e0abffcdbcc",
+    "tools/data/constellation/constlabel_th.cla": "448e77da5d541bc175b5cf1886a2e2ac35691a53abadbad81e6b82d99454fd6a",
+    "tools/data/constellation/constlabel_uk.cla": "b85bc3fcf0964c93be0c98a1c667ae839d294d22d9ba2f165ef80d0c67dfddda",
+    "tools/data/constellation/constlabel_zh.cla": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
+    "tools/data/constellation/constlabel_zh_CN.cla": "d5c7200a9bb780b27e591faaac2cf75caac0400b30fbb1d76e6fc2f98b3ded95",
+    "tools/data/constellation/constlabel_zh_TW.cla": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
     "tools/data/language/launchpad/copytr.sh": "e2f72ea0f63651d5692223955a891b4f2bd4e4827d4125f392fe04850395060c",
     "tools/data/language/launchpad/diffpot.sh": "56d38093a0ea11c9d1600f9e8dd70ed0713615bb6d9282ad4954ed38857bf072",
     "tools/data/language/launchpad/mkl.sh": "3e7e85d829f6ec45cce55b0f019ec33bee66b792ea8400b4a3f58bc82b36a954",
@@ -2919,6 +2656,86 @@
     "data/Themes/default/retic.cur": {
       "sha256": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
       "size": 326
+    },
+    "data/constellation/constlabel_de.cla": {
+      "sha256": "ac20e17a37c4e616ee498a25692ab5dd4b5760b12435ad4cbd7260095be66d6b",
+      "size": 3434
+    },
+    "data/constellation/constlabel_el.cla": {
+      "sha256": "236715546088e524696938142f73d2bf5c80aa20f72a2965dae6dc959ee05c08",
+      "size": 4868
+    },
+    "data/constellation/constlabel_es.cla": {
+      "sha256": "ea8c767698c01d8a63704d526c5af92d27f77d388973b369c9db5262f0686aae",
+      "size": 3350
+    },
+    "data/constellation/constlabel_fr.cla": {
+      "sha256": "3e1f63eed4d1676651c988d637f258293af9e4c1db066b4928d5a869bdec3cd0",
+      "size": 4201
+    },
+    "data/constellation/constlabel_hr.cla": {
+      "sha256": "a7b11ccae7f8f35cc6bf9342062ae379e17f5bd85760862c3d4fdba31f01d725",
+      "size": 4161
+    },
+    "data/constellation/constlabel_hu.cla": {
+      "sha256": "c5821bd678fe80b325ce24f90353b5ae1daafdfc365b44a8ea41d2567071168e",
+      "size": 4258
+    },
+    "data/constellation/constlabel_is.cla": {
+      "sha256": "34b16d8bee0338b68519c9d4e66a69ba289b89f755b898a432f16a58a8a294a6",
+      "size": 4176
+    },
+    "data/constellation/constlabel_it.cla": {
+      "sha256": "6ce51a74eb87296b3092022641c0c915cb6dbbf9b883523dc7c2d5e2dcc228cd",
+      "size": 4209
+    },
+    "data/constellation/constlabel_nl.cla": {
+      "sha256": "298e7468645e9dcc4bd9c010c2678e16d0f004b6d9b2dc4a433cf01bfd97d3c3",
+      "size": 4118
+    },
+    "data/constellation/constlabel_no.cla": {
+      "sha256": "915e6ac07043daa43ac30611b99e21cbe8ece9434219e432aff9b47e661f1872",
+      "size": 3404
+    },
+    "data/constellation/constlabel_pl.cla": {
+      "sha256": "15ec8cfb696a9723ed49e582340fb658a4f3b5c77a3af5a04de9310453dfbcac",
+      "size": 4298
+    },
+    "data/constellation/constlabel_pt.cla": {
+      "sha256": "49b237251c71dbaa97faf25c0d113a409ab57c104b62f02774d28dce859dc39c",
+      "size": 4364
+    },
+    "data/constellation/constlabel_ru.cla": {
+      "sha256": "1ca2e0e6b3b549792f9c629491d74f8112567e60ea4456d39e9be6f26b6d427d",
+      "size": 4918
+    },
+    "data/constellation/constlabel_sl.cla": {
+      "sha256": "93d4fb632dec7301d8d412a87590cb51eeb57e67e5c753465cd388817d647814",
+      "size": 4162
+    },
+    "data/constellation/constlabel_sv.cla": {
+      "sha256": "a39e0a378f9ced15fef155854870eb2d0d72312e824a02a7415e8e0abffcdbcc",
+      "size": 3453
+    },
+    "data/constellation/constlabel_th.cla": {
+      "sha256": "448e77da5d541bc175b5cf1886a2e2ac35691a53abadbad81e6b82d99454fd6a",
+      "size": 5505
+    },
+    "data/constellation/constlabel_uk.cla": {
+      "sha256": "b85bc3fcf0964c93be0c98a1c667ae839d294d22d9ba2f165ef80d0c67dfddda",
+      "size": 4819
+    },
+    "data/constellation/constlabel_zh.cla": {
+      "sha256": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
+      "size": 4763
+    },
+    "data/constellation/constlabel_zh_CN.cla": {
+      "sha256": "d5c7200a9bb780b27e591faaac2cf75caac0400b30fbb1d76e6fc2f98b3ded95",
+      "size": 4680
+    },
+    "data/constellation/constlabel_zh_TW.cla": {
+      "sha256": "eaa004fef698a297ab77e9596b6c192aecbdc92679dde341307ec00a93eb75d1",
+      "size": 4763
     },
     "data/language/lclstrconsts.el.po": {
       "sha256": "1df37c532a3a53c9da2d4d3c7ffce4c966b85d44e821350abb05e9a8a6aa98b4",
