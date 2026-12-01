@@ -2530,14 +2530,14 @@
     "tools/data.lst": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/sun-kernel.md",
+      "evidence": "docs/provenance/reviewed-object-names.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "b86dbb4919d1f692e85a30deebf1d776621bf8b0"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "cfe217989bb31fe68b6f117cf46be17c2169d9f7"
+        "git_blob_sha1": "c35252a28cb6da1084f928f4439e933a645b6d41"
       }
     },
     "tools/data/Themes/default/arrow.bmp": {
@@ -2836,6 +2836,112 @@
       "before": {
         "mode": "100644",
         "git_blob_sha1": "295e14c2fb686bb232fa4c278908cec6a53c839a"
+      },
+      "after": null
+    },
+    "tools/data/common_names/IAU-CSN.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "db09c6ed0673f2563ded7c173404ab5527b15f8e"
+      },
+      "after": null
+    },
+    "tools/data/common_names/NebulaNames.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "a975866d6bba5c9b6017e6ab887c13130201065d"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "ba78b7c39db1c7253e132518fe0fb8c26d197ffd"
+      }
+    },
+    "tools/data/common_names/NebulaNames_is.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "fb8a77b16472172d4003b14c54678102c15e5986"
+      },
+      "after": null
+    },
+    "tools/data/common_names/NebulaNames_zh_CN.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "6e8ca8c9ed5c640355d5427179f3504a8b527110"
+      },
+      "after": null
+    },
+    "tools/data/common_names/StarsNames.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "3234f93aad3cd0cb5f9e13ce7b820adb9dc9ea8c"
+      },
+      "after": {
+        "mode": "100755",
+        "git_blob_sha1": "b377ce646e1ef5d7849a5883b902c8f1e1da4f9e"
+      }
+    },
+    "tools/data/common_names/StarsNames_is.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "b89c758d31b831e5934e2def76f60f958f49f03b"
+      },
+      "after": null
+    },
+    "tools/data/common_names/StarsNames_ru.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "08c21e29ad93d8a666489bda5abb5e8908e8007f"
+      },
+      "after": null
+    },
+    "tools/data/common_names/StarsNames_ua.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "2e4bd98b1b66811d73bbe341845bad287297fc96"
+      },
+      "after": null
+    },
+    "tools/data/common_names/StarsNames_zh_CN.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "ba88afca669221ee0cd081f5d080543f6b67c370"
+      },
+      "after": null
+    },
+    "tools/data/common_names/iau_name.sh": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "before": {
+        "mode": "100755",
+        "git_blob_sha1": "47c5fcf0ed0fab9da427a98c4f4d4ab2917307f6"
       },
       "after": null
     },

@@ -1,0 +1,7 @@
+International Astronomical Union Working Group on Star Names
+https://exopla.net/star-names/modern-iau-star-names/
+
+The Working Group identifies its standardized star names as free to use and
+in the public domain. The names and their factual links to Bright Star
+Catalogue identifiers are the only fields used here. The catalog's explanatory
+text, illustrations and etymologies are outside this identifier's scope.
