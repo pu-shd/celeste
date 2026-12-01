@@ -47,6 +47,15 @@ INITIAL_UNAVAILABLE = frozenset(
     ]
 )
 SHA256 = re.compile(r"[0-9a-f]{64}")
+IERS_LEAP_SECONDS = {
+    "path": "data/deltat/leap-seconds.list",
+    "source_path": "tools/data/deltat/leap-seconds.list",
+    "sha256": "db5a895f16853b03bfc865e8d68f9fc8710ef1740e3400c701cd46a5bbbc3433",
+    "size": 5065,
+    "license": "LicenseRef-IERS-Leap-Seconds-Public-Domain",
+    "origin": "https://hpiers.obspm.fr/iers/bul/bulc/ntp/leap-seconds.list",
+    "evidence": "LICENSES/LicenseRef-IERS-Leap-Seconds-Public-Domain.txt",
+}
 
 
 def digest(path: Path) -> str:
@@ -303,6 +312,7 @@ def check(
                 or limited_star_facts(root, row, star_records)
                 or lcl_grants.matches(lcl_records, row)
                 or xorg_rgb_grant.matches(xorg_records, row)
+                or all(row.get(key) == value for key, value in IERS_LEAP_SECONDS.items())
             )
         ):
             try:

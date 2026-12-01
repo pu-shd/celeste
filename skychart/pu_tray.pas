@@ -935,7 +935,8 @@ begin
     // first loop to get the size
     repeat
       readln(f, buf);
-      Splitrec(buf,tab,line);
+      line.Clear;
+      ExtractStrings([' ', #9], [], PChar(buf), line);
       if (line.Count>=2)and(StrToFloatDef(trim(line[0]),-1)>0) then
         Inc(n);
     until EOF(f);
@@ -945,7 +946,8 @@ begin
     i := 0;
     repeat
       readln(f, buf);
-      Splitarg(buf,tab,line);
+      line.Clear;
+      ExtractStrings([' ', #9], [], PChar(buf), line);
       if line.Count>=2 then begin
         if line[0]='#' then begin
           continue;

@@ -228,5 +228,46 @@
         }
       }
     }
-  ]
+  ],
+  "fork_edits": {
+    "skychart/pu_main.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/leap-seconds.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "c84965c72f6e8c2d4a5e76918ba7db03a99a2286"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "1154225f9ffb80221f88a6d4e1ee798d36705484"
+      }
+    },
+    "skychart/pu_tray.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/leap-seconds.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "5026960d628488c74c23130b6e8108a5bafc5744"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "9d549e83f835878fe4448536860ee5fb306ff31f"
+      }
+    },
+    "tools/data/deltat/leap-seconds.list": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/leap-seconds.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "31a0c6929fb550a3e3107a362c9be5b2b66c5466"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "0b5b000f8eddb78d779471f38a46b3f1260281c6"
+      }
+    }
+  }
 }

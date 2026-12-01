@@ -1,0 +1,6 @@
+SPDX-FileCopyrightText: NONE
+SPDX-License-Identifier: LicenseRef-IERS-Leap-Seconds-Public-Domain
+
+Modified by catoastro contributors, 2026.
+Replaced the bundled copy with the byte-identical IERS distribution of the
+reviewed snapshot. See docs/provenance/leap-seconds.md.

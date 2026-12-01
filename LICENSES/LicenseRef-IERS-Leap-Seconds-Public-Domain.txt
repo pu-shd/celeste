@@ -1,0 +1,5 @@
+IERS Earth Orientation Centre, Paris Observatory
+Source: https://hpiers.obspm.fr/iers/bul/bulc/ntp/leap-seconds.list
+
+COPYRIGHT STATUS OF THIS FILE
+This file is in the public domain.

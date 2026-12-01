@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Existing positive evidence and installed-data rights; no blanket approval, removal or implementation rewrite.",
   "counts": {
-    "reuse": 469,
+    "reuse": 468,
     "scancode": 20,
-    "installed_data": 109
+    "installed_data": 108
   },
   "original_counts": {
     "reuse": 501,
@@ -18,6 +18,7 @@
       "tools/data/Themes/src/generateIcons.py",
       "tools/data/constellation/src/figures/convconstlunit1.pas",
       "tools/data/constellation/src/figures/xhipconstl1.pas",
+      "tools/data/deltat/leap-seconds.list",
       "tools/data/language/lclstrconsts.ca.po",
       "tools/data/language/lclstrconsts.cs.po",
       "tools/data/language/lclstrconsts.de.po",
@@ -93,6 +94,7 @@
       "varobs/splashunit.lfm"
     ],
     "installed_data": [
+      "data/deltat/leap-seconds.list",
       "data/language/lclstrconsts.ca.po",
       "data/language/lclstrconsts.cs.po",
       "data/language/lclstrconsts.de.po",
@@ -126,7 +128,7 @@
     "data/alias": 1,
     "data/common_names": 7,
     "data/constellation": 24,
-    "data/deltat": 3,
+    "data/deltat": 2,
     "data/horizon": 1,
     "data/indi": 2,
     "data/jpleph": 1,
@@ -2796,14 +2798,6 @@
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
-        "path": "tools/data/deltat/leap-seconds.list",
-        "sha256": "67ddcb6d5cbb5e63c1eeba3916c60016289c14f3ad4a0d7313fab1964bfcd2cf",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
         "path": "tools/data/deltat/make_deltat.sh",
         "sha256": "e6d24f3afcca0bc6699c81c18e16a3014cee78d5f8ce98686bc5cbac35eec133",
         "status": "pending",
@@ -4322,13 +4316,6 @@
         "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights."
       },
       {
-        "path": "data/deltat/leap-seconds.list",
-        "sha256": "67ddcb6d5cbb5e63c1eeba3916c60016289c14f3ad4a0d7313fab1964bfcd2cf",
-        "status": "pending",
-        "group": "scientific time and ephemeris data",
-        "next_action": "Establish the original numerical-data grant and modification/attribution compliance; a mirror or image-use policy does not establish numerical-data rights."
-      },
-      {
         "path": "data/horizon/horizon_Geneve.txt",
         "sha256": "b088b71b893b4c620115d6869c64d2560de51e25894619306ffacaa3e001fd10",
         "status": "pending",
@@ -4881,5 +4868,17 @@
     "120": "https://github.com/pu-shd/navceleste/issues/118",
     "122": "https://github.com/pu-shd/navceleste/issues/119"
   },
-  "tracking_note": "original_tracking_issue retains its original Cartes identity; use tracking_issue_migrations for live NavCeleste records. No rights status or file identity changed."
+  "tracking_note": "original_tracking_issue retains its original Cartes identity; use tracking_issue_migrations for live NavCeleste records. The issue migration preserved rights status and file identities.",
+  "installed_data_replacements": {
+    "data/deltat/leap-seconds.list": {
+      "before": {
+        "sha256": "67ddcb6d5cbb5e63c1eeba3916c60016289c14f3ad4a0d7313fab1964bfcd2cf",
+        "size": 4949
+      },
+      "after": {
+        "sha256": "db5a895f16853b03bfc865e8d68f9fc8710ef1740e3400c701cd46a5bbbc3433",
+        "size": 5065
+      }
+    }
+  }
 }
