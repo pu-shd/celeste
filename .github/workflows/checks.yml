@@ -5,11 +5,19 @@ on:
     paths-ignore:
       - 'README.md'
       - 'docs/**/*.md'
+      - 'website/**'
+      - 'tests/website/**'
+      - 'scripts/generate-appcasts.mjs'
+      - '.github/workflows/pages.yml'
   push:
     branches: [packaging]
     paths-ignore:
       - 'README.md'
       - 'docs/**/*.md'
+      - 'website/**'
+      - 'tests/website/**'
+      - 'scripts/generate-appcasts.mjs'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
