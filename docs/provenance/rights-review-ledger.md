@@ -12,7 +12,7 @@ open. Counts overlap and are not independent legal problems.
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
 | REUSE metadata exceptions | 501 | 445 | 56 |
-| ScanCode review exceptions | 62 | 7 | 55 |
+| ScanCode review exceptions | 62 | 5 | 57 |
 | Installed-data rights records | 133 | 108 | 25 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
@@ -24,6 +24,8 @@ CI verifies the full inventory against the starting fingerprint.
 
 ## Established evidence
 
+- [Original companion artwork](original-companion-artwork.md): the CatGen
+  and VarObs SVGs name Mattia Verga and carry the explicit CC BY 4.0 grant.
 - [Superseded source](retired-unlicensed-sources.md): retired the old Gaia
   converters, contributed Qt client example and unused WCSTools files from
   the release source tree. Their existing alternatives remain available.
@@ -78,9 +80,9 @@ CI verifies the full inventory against the starting fingerprint.
 The exact paths and identities are in the ledger. Source-only inventories also
 contain catalog tools/inputs, examples, documentation and original assets not
 installed in the app. They still need review before distributing the full
-source archive. Seven ScanCode records remain across original source artwork,
-the retained MAL document, a separately credited timezone unit, and WCSTools
-files with unresolved original or derived-code terms.
+source archive. Five ScanCode records remain across the retained MAL document,
+a separately credited timezone unit, and WCSTools files with unresolved
+original or derived-code terms.
 
 No third party was contacted. Cases requiring permission need an owner-sent
 request. Replacement/removal choices should identify the intended language,

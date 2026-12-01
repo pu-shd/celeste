@@ -1,11 +1,5 @@
 {
   "files": {
-    "skychart/bitmaps/catgenicon/catgen.svg": {
-      "expression": "CC-BY-3.0",
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "5378507471c3ac07482f8c1d6458fc3238df5d87282943c9e0db6f830f2334c3"
-    },
     "skychart/component/libsql/ModifiedArtisticLicense.txt": {
       "expression": "(Artistic-2.0 AND Artistic-1.0) AND (Artistic-2.0 AND Artistic-1.0-Perl AND GPL-1.0-or-later AND LicenseRef-scancode-unknown-license-reference) AND (LicenseRef-scancode-proprietary-license AND GPL-1.0-or-later) AND LicenseRef-scancode-public-domain AND ((MPL-2.0 OR GPL-2.0-only) AND LGPL-2.0-or-later AND Artistic-2.0 AND GPL-1.0-or-later) AND (LicenseRef-scancode-unknown-license-reference AND LicenseRef-scancode-proprietary-license) AND LicenseRef-scancode-warranty-disclaimer",
       "issue": "https://github.com/pu-shd/navceleste/issues/82",
@@ -35,12 +29,6 @@
       "issue": "https://github.com/pu-shd/navceleste/issues/87",
       "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
       "sha256": "a875ddef6ee14cfc0091ef105fa2e155134c892b4c15993f4b3233356f550460"
-    },
-    "varobs/bitmaps/mainicon/varobs.svg": {
-      "expression": "CC-BY-3.0",
-      "issue": "https://github.com/pu-shd/navceleste/issues/87",
-      "reason": "Existing pinned-source classifier finding; review/resolve in the linked task before release approval.",
-      "sha256": "4c8c59bb966bc0354c3ecfb63bc54267f778f7e28490ed0f4588644a8b11c1cf"
     }
   },
   "release_approved": false,

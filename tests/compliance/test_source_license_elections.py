@@ -12,6 +12,21 @@ from tools.compliance.interpretations import load_interpretations
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_original_artwork_uses_its_embedded_cc_by_4_grants() -> None:
+    from tools.compliance import source_grants
+
+    records = source_grants.load(ROOT, required=True)
+    for path in (
+        "skychart/bitmaps/catgenicon/catgen.svg",
+        "varobs/bitmaps/mainicon/varobs.svg",
+    ):
+        content = (ROOT / path).read_bytes()
+        assert b"Mattia Verga" in content
+        assert b"http://creativecommons.org/licenses/by/4.0/" in content
+        resolved = source_grants.resolve(records, path, content, "CC-BY-3.0")
+        assert resolved is not None and resolved["effective_expression"] == "CC-BY-4.0"
+
+
 def test_exact_source_grants_resolve_known_classifier_failures() -> None:
     document = json.loads((ROOT / "docs/provenance/source-license-elections.json").read_text())
     rows = []
@@ -32,7 +47,7 @@ def test_exact_source_grants_resolve_known_classifier_failures() -> None:
     result = scan_policy.check(ROOT, report, {}, expected={row["path"] for row in rows})
     assert result["result"] == "pass"
     assert result["exceptions"] == []
-    assert len(result["interpretations"]) == 44
+    assert len(result["interpretations"]) == 46
 
 
 def test_existing_o4_ntp_choice_is_compatible_with_the_reviewed_policy() -> None:
@@ -109,7 +124,7 @@ def test_source_grants_reject_changed_inventory_and_supporting_evidence(tmp_path
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)
-    assert len(source_grants.load(tmp_path, required=True)) == 44
+    assert len(source_grants.load(tmp_path, required=True)) == 46
     target = tmp_path / source_grants.MANIFEST
     target.write_bytes(target.read_bytes() + b" ")
     with pytest.raises(ValueError, match="inventory changed"):
