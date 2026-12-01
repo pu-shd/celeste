@@ -32,7 +32,7 @@ Prerequisites: `toolchain.lock.json` is `verified`; the packaging commit is merg
 for that exact commit. `prepare` enforces all of this and records the commit.
 
 ```zsh
-V=1.0.0-rc.8
+V=1.0.0-rc.9
 ./scripts/release.sh prepare  --version $V
 ./scripts/release.sh build    --version $V
 ./scripts/test.sh --native   --version $V     # VM window; answer the questions (docs/build.md)

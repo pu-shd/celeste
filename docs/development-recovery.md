@@ -171,16 +171,16 @@ After selecting a snapshot and its canonical product version, the normal
 unsigned build sequence is:
 
 ```zsh
-./scripts/fetch.sh --version 1.0.0-rc.8 --provisional
-./scripts/build.sh --version 1.0.0-rc.8
+./scripts/fetch.sh --version 1.0.0-rc.9 --provisional
+./scripts/build.sh --version 1.0.0-rc.9
 ./scripts/vm.sh provision --clean
-./scripts/test.sh --native --version 1.0.0-rc.8 --automated-only
+./scripts/test.sh --native --version 1.0.0-rc.9 --automated-only
 ```
 
 To open the built candidate directly on this Mac, run:
 
 ```zsh
-./scripts/run.sh launch "$CARTES_SIGN_ROOT/1.0.0-rc.8/arm64/candidate/Celeste"
+./scripts/run.sh launch "$CARTES_SIGN_ROOT/1.0.0-rc.9/arm64/candidate/Celeste"
 ```
 
 The native command requires the baseline below. It records automated results

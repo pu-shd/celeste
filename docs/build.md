@@ -149,7 +149,7 @@ accepted versions, in a reviewed PR. The next build provisions a new golden imag
 ## Verify the boundary
 
 ```zsh
-./scripts/release.sh boundary-check --version 1.0.0-rc.8
+./scripts/release.sh boundary-check --version 1.0.0-rc.9
 ```
 
 Every check must report `pass`. With the VM backend this boots a clone of the golden image
@@ -161,8 +161,8 @@ Proves the toolchain and produces an unsigned candidate. Provisional builds skip
 and verified-toolchain gates and can never be published.
 
 ```zsh
-./scripts/fetch.sh --version 1.0.0-rc.8 --provisional
-./scripts/build.sh --version 1.0.0-rc.8
+./scripts/fetch.sh --version 1.0.0-rc.9 --provisional
+./scripts/build.sh --version 1.0.0-rc.9
 ```
 
 `fetch.sh` verifies that every pinned ref still resolves to the pinned commit, checks the
@@ -182,7 +182,7 @@ operator's session. With the VM backend it runs in a throwaway clone of the gold
 with a visible window:
 
 ```zsh
-./scripts/test.sh --native --version 1.0.0-rc.8
+./scripts/test.sh --native --version 1.0.0-rc.9
 ```
 
 Run this in your own Terminal (it asks questions). It:
@@ -206,7 +206,7 @@ this repository in the build account's GUI session, then pass the report with
 `--report`:
 
 ```zsh
-./scripts/test.sh --native --version 1.0.0-rc.8 --report /Users/Shared/candidate-report.json
+./scripts/test.sh --native --version 1.0.0-rc.9 --report /Users/Shared/candidate-report.json
 ```
 
 ## Container tests
@@ -282,7 +282,7 @@ not downloaded code or signature verification, and do not ship in the app.
 The preferred fork source defines all product identity in
 `skychart/cu_branding.pas`; packaging reads its restricted constant expressions as
 data and never executes that source on the operator account. Product candidates
-use `1.0.0-rc.N`, currently `1.0.0-rc.8`. The requested version, upstream lock and
+use `1.0.0-rc.N`, currently `1.0.0-rc.9`. The requested version, upstream lock and
 canonical source must agree before a build proceeds. Bundle names, executables,
 IDs and Apple version metadata are checked for all three applications before
 manifest generation and native testing. Artifact names and the source-tar prefix
