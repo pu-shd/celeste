@@ -46,7 +46,7 @@ def cmd_verify_inputs(args: argparse.Namespace) -> Any:
     """Fetch every pinned input, verify it, and apply patches. Executes nothing fetched."""
     import tempfile
 
-    from cartes import fetch
+    from cartes import fetch, rights_review
 
     runner = SubprocessRunner()
     up = locks.load_upstream(args.repo_root)
@@ -58,6 +58,7 @@ def cmd_verify_inputs(args: argparse.Namespace) -> Any:
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         trees = fetch.fetch_all(runner, up, args.repo_root, work)
+        source_review = rights_review.check(trees["skychart"]) if up.licenses_approved else None
         snapshots = {}
         for src in up.sources:
             snapshots[src.name] = fetch.git_snapshot(
@@ -69,6 +70,7 @@ def cmd_verify_inputs(args: argparse.Namespace) -> Any:
     return {
         "sources": {s.name: s.commit for s in up.sources},
         "snapshots": snapshots,
+        "source_license_review": source_review,
         "lazarus": laz_commit,
         "patches_applied": len(up.patches),
         "vendored_verified": len(up.vendored),

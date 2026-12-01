@@ -15,11 +15,11 @@ if TYPE_CHECKING:
     from cartes.runner import Runner
 
 RELATIVE = "native-tests/stars/report.json"
-INPUT_SHA256 = "03080f061b5c98d90d61546da54794f79081d9e277a6a53542dfc4097038f5dd"
-RECIPE_SHA256 = "eb7c1e8d6b58eaa66ecf6ba79b7ef128faa0a3520f4f574fdf5921a29d8408be"
+INPUT_SHA256 = "0268586003d40da722ff05b8ff10c50edaf768d751c5b4d0b51ed05d5be0f4a1"
+RECIPE_SHA256 = "1681874a79be100b514554bc3ec1ee505f9b75d6002002306c48d003476f8eef"
 APPLICATION = [
     "PASS: 4 free-star configuration vectors",
-    "PASS: 2 complete retained constellation loaders; segments=1395 endpoints=2790 mixed=232",
+    "PASS: 2 complete reviewed constellation loaders; segments=1432 endpoints=2864 mixed=238",
     "PASS: actual named-HR application lookup",
 ]
 
@@ -53,7 +53,7 @@ def validate_export(root: Path) -> dict[str, Any]:
             "result": "pass",
             "files": 107,
             "identifier_records": 2853,
-            "required_constellation_endpoints": 820,
+            "required_constellation_endpoints": 672,
             "input_manifest_sha256": INPUT_SHA256,
             "recipe_sha256": RECIPE_SHA256,
         }
@@ -111,9 +111,9 @@ def validate_export(root: Path) -> dict[str, Any]:
         "records": 62793,
         "files": 107,
         "identifiers": 2853,
-        "required_endpoints": 820,
-        "segments": 1395,
-        "mixed_epoch_segments": 232,
+        "required_endpoints": 672,
+        "segments": 1432,
+        "mixed_epoch_segments": 238,
         "input_manifest_sha256": INPUT_SHA256,
         "recipe_sha256": RECIPE_SHA256,
     }

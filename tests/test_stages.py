@@ -215,10 +215,14 @@ def _publishable_state(repo: Path, tmp: Path) -> stages.Context:
 
 def test_publish_refuses_while_license_review_is_open(repo_copy: Path, tmp_path: Path) -> None:
     ctx = _publishable_state(repo_copy, tmp_path)
-    with pytest.raises(StateError, match=r"license review.*open"):
-        stages.publish_stage(ctx, dry_run=True)
     lock = repo_copy / "upstream.lock.json"
     doc = json.loads(lock.read_text())
+    original_status = doc["license_review"][0]["status"]
+    doc["license_review"][0]["status"] = "open"
+    lock.write_text(json.dumps(doc))
+    with pytest.raises(StateError, match=r"license review.*open"):
+        stages.publish_stage(ctx, dry_run=True)
+    doc["license_review"][0]["status"] = original_status
     for item in doc["license_review"]:
         if item["status"] == "open":
             item["status"] = "approved"

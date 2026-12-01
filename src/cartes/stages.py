@@ -26,6 +26,7 @@ from cartes import (
     notarize,
     package,
     publish,
+    rights_review,
     sbom,
     sign,
     vm,
@@ -114,6 +115,9 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
         st.begin("prepared")
         prep.mkdir(parents=True, exist_ok=True)
         trees = fetch.fetch_all(ctx.runner, upstream, ctx.repo_root, prep)
+        source_review = (
+            rights_review.check(trees["skychart"]) if upstream.licenses_approved else None
+        )
         laz = tc_arch.lazarus_source()
         fetch.fetch_git(ctx.runner, laz, prep / "sources" / "lazarus")
         fpc = tc_arch.fpc_source()
@@ -182,6 +186,7 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
             "toolchain_status": toolchain.status,
             "ci": ci_checks,
             "sources": sources,
+            "source_license_review": source_review,
             "archives": archive_hashes,
             "patches": [p.file for p in upstream.patches],
         }
@@ -981,7 +986,7 @@ def _vm_final_report(
 # --------------------------------------------------------------------------- publish
 
 
-def _require_license_clearance(repo_root: Path) -> None:
+def _require_license_clearance(repo_root: Path, prepared: dict[str, Any] | None = None) -> None:
     """Public releases wait until the license review is closed (docs/licenses.md)."""
     lock = locks.load_upstream(repo_root)
     open_items = [i["component"] for i in lock.raw["license_review"] if i["status"] == "open"]
@@ -996,6 +1001,20 @@ def _require_license_clearance(repo_root: Path) -> None:
     ]
     if unresolved:
         raise StateError("corresponding source is UNRESOLVED for: " + ", ".join(unresolved))
+    if not lock.licenses_approved or any(
+        not item.get("evidence") for item in lock.raw["license_review"]
+    ):
+        raise StateError("each license review item requires approval and provenance evidence")
+    if prepared is not None:
+        source_commit = lock.source("skychart").commit
+        source_commits = [
+            row["commit"] for row in prepared.get("sources", []) if row["name"] == "skychart"
+        ]
+        proof = prepared.get("source_license_review") or {}
+        if source_commits != [source_commit] or set(proof.get("sha256", {})) != set(
+            rights_review.SOURCE_FILES
+        ):
+            raise StateError("prepared inputs do not match the approved source license review")
 
 
 def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
@@ -1007,7 +1026,7 @@ def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
         prepared = st.data("prepared")
         if prepared["provisional"] or prepared["toolchain_status"] != "verified":
             raise StateError("provisional builds cannot be published")
-        _require_license_clearance(ctx.repo_root)
+        _require_license_clearance(ctx.repo_root, prepared)
         assets = [
             publish.Asset(st.output("verified", k), st.stage("verified")["outputs"][k]["sha256"])
             for k in ("dmg", "source", "notices", "legal_archive", "sbom", "sums")

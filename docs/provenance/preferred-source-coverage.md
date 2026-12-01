@@ -20,3 +20,13 @@ gate passed against the actual c70 complete source archive: eight mandatory
 components and54 nonempty required SkyChart files. Preferred font archive
 contents are additionally checked by the fork's existing FreeMono tests and
 recorded47-file nested-source proof. No source inputs or license texts are dropped.
+
+## License review closure inputs
+
+The platform build now uses the checked-in, reproducible DE440s Sun subset
+and its pinned NAIF source recipe. The old `spicesun` download leaves the
+packaging lock and the corresponding-source bundle. The bundle requires the
+source rights ledger and its live inventories, the default star recipes,
+GeoNames source and snapshot, the current data conversion tools and the
+reviewed offline documentation. The existing compiler, native library and
+complete license-text checks continue to apply.

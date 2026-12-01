@@ -292,6 +292,26 @@ def build_skychart(
             ),
             stdout_path=log,
         )
+    if lock.licenses_approved:
+        runner.run(
+            ex.command(
+                [
+                    "/bin/sh",
+                    "-c",
+                    'cd "$1" && shift && exec "$@"',
+                    "sh",
+                    str(paths.src),
+                    ".venv/bin/python",
+                    "-m",
+                    "tools.compliance.data_provenance",
+                    "--installed",
+                    str(paths.prefix),
+                    "--require-approved",
+                ],
+                env,
+            ),
+            stdout_path=log,
+        )
     if not is_dir(runner, ex, paths.prefix / "skychart.app"):
         raise CartesError(f"build finished but {paths.prefix}/skychart.app was not produced")
     # Catgen is compiled by the source build but not installed by upstream Darwin packaging.

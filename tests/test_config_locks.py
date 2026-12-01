@@ -20,7 +20,7 @@ def test_real_locks_are_valid(repo_root: Path) -> None:
     assert up.upstream_version == "4.3-5065"
     assert up.patches == ()
     assert set(tc.architectures) == {"arm64"}
-    assert "install_nonfree" in up.excluded_targets
+    assert "install_nonfree" not in up.excluded_targets
 
 
 def _edit(root: Path, name: str, fn: object) -> None:

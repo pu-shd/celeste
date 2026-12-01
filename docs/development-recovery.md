@@ -173,6 +173,7 @@ unsigned build sequence is:
 ```zsh
 ./scripts/fetch.sh --version 1.0.0-rc.6 --provisional
 ./scripts/build.sh --version 1.0.0-rc.6
+./scripts/vm.sh provision --clean
 ./scripts/test.sh --native --version 1.0.0-rc.6 --automated-only
 ```
 
@@ -264,9 +265,9 @@ references.
 
 ## Remaining project decisions
 
-[#109](https://github.com/pu-shd/navceleste/issues/109) retains 469 REUSE
-exceptions, 20 ScanCode findings and 109 pending data-rights records (overlapping
-counts). [#107](https://github.com/pu-shd/navceleste/issues/107) requires the SBOM
+The [license review](https://github.com/pu-shd/navceleste/issues/109) records
+source and data clearance and the candidate evidence for the packaging lock.
+[#107](https://github.com/pu-shd/navceleste/issues/107) requires the SBOM
 on an authorized release; [#110](https://github.com/pu-shd/navceleste/issues/110)
 and [#111](https://github.com/pu-shd/navceleste/issues/111) track owner release
 steps and acceptance. These decisions survive the reset in GitHub and are not

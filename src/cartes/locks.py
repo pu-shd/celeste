@@ -56,6 +56,11 @@ class UpstreamLock:
     excluded_targets: tuple[str, ...]
     raw: dict[str, Any]
 
+    @property
+    def licenses_approved(self) -> bool:
+        review = self.raw.get("license_review", [])
+        return bool(review) and all(item["status"] == "approved" for item in review)
+
     def source(self, name: str) -> GitSource:
         for src in self.sources:
             if src.name == name:

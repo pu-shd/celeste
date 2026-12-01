@@ -253,7 +253,9 @@ is read, and no profile or database fixture is committed.
 Keep the c2 candidate and its `candidate-manifest.json` under the configured signing
 workspace. `config/upstream-profile-baseline.json` pins the complete manifest entries;
 the test rechecks every installed baseline byte and mode before transfer. Missing or
-changed baseline inputs fail the test. The clean image must already be provisioned.
+changed baseline inputs fail the test. On a fresh machine, provision the clean
+test image once with `./scripts/vm.sh provision --clean` before running the
+automated native test.
 Archived source builds stamp `revision.inc` from the provisional version and locked
 fork commit, preserving its legal notices.
 
