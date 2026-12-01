@@ -1,12 +1,5 @@
 {
   "data/alias/varcross.txt": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce",
-  "data/common_names/NebulaNames.txt": "ca0b1dc20d94ab6fb959277f8e41114703c2580b7f52192ee85e2f7765a369b2",
-  "data/common_names/NebulaNames_is.txt": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b",
-  "data/common_names/NebulaNames_zh_CN.txt": "8169c28c18782220e5cf203e359b6b023e1d35876f42f40392249db58d6acf0c",
-  "data/common_names/StarsNames.txt": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55",
-  "data/common_names/StarsNames_is.txt": "078987a96b4bc17185f662b5a79a3ba60ad4650cba820fdc2021a90d174e311f",
-  "data/common_names/StarsNames_ru.txt": "36adfe5d31596f9b953330f768c68438b760a871128fd0dd50427654493e58bd",
-  "data/common_names/StarsNames_zh_CN.txt": "72e2416937e0bb859acf7b390796c3f0eaacb8837c13fffbee9d0e907d887e3d",
   "data/constellation/DefaultConstL.cln": "f803eb853d54700b9648c1fc34163d50dcb355450a168ba211016d9c87ff07aa",
   "data/constellation/IAU_ConstL.cln": "528c2c6f59fdd683457f7b88e08da985d7289b8c6977a7c1358a4baae58ef421",
   "data/constellation/constb.cby": "c87d1e39484874796c11095c20d0a57a7a1f99d4054fafd1ab1ba7f2a5499868"

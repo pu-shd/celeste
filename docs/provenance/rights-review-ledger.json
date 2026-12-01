@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 132,
+    "reuse": 122,
     "scancode": 0,
-    "installed_data": 11
+    "installed_data": 4
   },
   "original_counts": {
     "reuse": 501,
@@ -242,6 +242,8 @@
       "tools/data/Themes/src/svg/night-vision/22x22/view-chart-info.svg",
       "tools/data/Themes/src/svg/night-vision/22x22/view-split-left-right.svg",
       "tools/data/Themes/src/svg/night-vision/22x22/view-split-top-bottom.svg",
+      "tools/data/common_names/NebulaNames.txt",
+      "tools/data/common_names/StarsNames.txt",
       "tools/data/constellation/constlabel.cla",
       "tools/data/constellation/src/figures/convconstlunit1.pas",
       "tools/data/constellation/src/figures/xhipconstl1.pas",
@@ -422,6 +424,13 @@
       "data/Themes/default/compass.bmp",
       "data/Themes/default/retic.cur",
       "data/Themes/default/starshape.bmp",
+      "data/common_names/NebulaNames.txt",
+      "data/common_names/NebulaNames_is.txt",
+      "data/common_names/NebulaNames_zh_CN.txt",
+      "data/common_names/StarsNames.txt",
+      "data/common_names/StarsNames_is.txt",
+      "data/common_names/StarsNames_ru.txt",
+      "data/common_names/StarsNames_zh_CN.txt",
       "data/constellation/constlabel.cla",
       "data/constellation/constlabel_de.cla",
       "data/constellation/constlabel_el.cla",
@@ -542,11 +551,10 @@
       "data/stars/StarsPastel.bmp"
     ]
   },
-  "installed_data_count": 1128,
+  "installed_data_count": 1123,
   "unchanged_installed_data_sha256": "f4541698a46ac6e0adce3522cb17c12fca5eba4ba78e5cb3ae12ea4aeba1c49d",
   "installed_data_groups": {
     "data/alias": 1,
-    "data/common_names": 7,
     "data/constellation": 3
   },
   "pending": {
@@ -954,86 +962,6 @@
       {
         "path": "tools/data/alias/varcross.txt",
         "sha256": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/IAU-CSN.txt",
-        "sha256": "84fac0c90f1b19abc491c2793469e0caa7b003ad1bc93a790ca41147010d0eb0",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/NebulaNames.txt",
-        "sha256": "ca0b1dc20d94ab6fb959277f8e41114703c2580b7f52192ee85e2f7765a369b2",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/NebulaNames_is.txt",
-        "sha256": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/NebulaNames_zh_CN.txt",
-        "sha256": "8169c28c18782220e5cf203e359b6b023e1d35876f42f40392249db58d6acf0c",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/StarsNames.txt",
-        "sha256": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/StarsNames_is.txt",
-        "sha256": "078987a96b4bc17185f662b5a79a3ba60ad4650cba820fdc2021a90d174e311f",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/StarsNames_ru.txt",
-        "sha256": "36adfe5d31596f9b953330f768c68438b760a871128fd0dd50427654493e58bd",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/StarsNames_ua.txt",
-        "sha256": "4287ac1779cfed6fb0b2aafa5a1c9ac84a48dd02c4a69889994f42f09be38036",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/StarsNames_zh_CN.txt",
-        "sha256": "72e2416937e0bb859acf7b390796c3f0eaacb8837c13fffbee9d0e907d887e3d",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/common_names/iau_name.sh",
-        "sha256": "05abf4dae80558eed444d09f5bd3136c5cb21e0f760ebcd50786a957f00730d2",
         "status": "pending",
         "group": "samples and name tables",
         "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
@@ -1618,55 +1546,6 @@
         "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
       },
       {
-        "path": "data/common_names/NebulaNames.txt",
-        "sha256": "ca0b1dc20d94ab6fb959277f8e41114703c2580b7f52192ee85e2f7765a369b2",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/common_names/NebulaNames_is.txt",
-        "sha256": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/common_names/NebulaNames_zh_CN.txt",
-        "sha256": "8169c28c18782220e5cf203e359b6b023e1d35876f42f40392249db58d6acf0c",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/common_names/StarsNames.txt",
-        "sha256": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/common_names/StarsNames_is.txt",
-        "sha256": "078987a96b4bc17185f662b5a79a3ba60ad4650cba820fdc2021a90d174e311f",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/common_names/StarsNames_ru.txt",
-        "sha256": "36adfe5d31596f9b953330f768c68438b760a871128fd0dd50427654493e58bd",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
-        "path": "data/common_names/StarsNames_zh_CN.txt",
-        "sha256": "72e2416937e0bb859acf7b390796c3f0eaacb8837c13fffbee9d0e907d887e3d",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      },
-      {
         "path": "data/constellation/DefaultConstL.cln",
         "sha256": "f803eb853d54700b9648c1fc34163d50dcb355450a168ba211016d9c87ff07aa",
         "status": "pending",
@@ -1760,6 +1639,26 @@
       "after": {
         "sha256": "15de824a6e2235762901d5b9f89f3c392eacbe4f79c7143dc5b771a82b476418",
         "size": 83578
+      }
+    },
+    "data/common_names/NebulaNames.txt": {
+      "before": {
+        "sha256": "ca0b1dc20d94ab6fb959277f8e41114703c2580b7f52192ee85e2f7765a369b2",
+        "size": 19869
+      },
+      "after": {
+        "sha256": "bdbfc132ba18cefe6025f87f2977a8b74f691611e14e44475aaad42592185abf",
+        "size": 7089
+      }
+    },
+    "data/common_names/StarsNames.txt": {
+      "before": {
+        "sha256": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55",
+        "size": 9324
+      },
+      "after": {
+        "sha256": "02f6cf06ac1c28d59dc006ea192c0c4d8858a67d604f44ab515a4e5041c05298",
+        "size": 8039
       }
     },
     "data/constellation/constlabel.cla": {
@@ -2339,6 +2238,14 @@
     "tools/data/Themes/src/svg/night-vision/22x22/view-chart-info.svg": "f4494af0672d7769df39a0905d0d76ecec5a8acdad47c2963ac788abb7379680",
     "tools/data/Themes/src/svg/night-vision/22x22/view-split-left-right.svg": "ee0880e8d60e87c41fe3df89c44dcf184aad551b5685e5983cbbae0d716221ec",
     "tools/data/Themes/src/svg/night-vision/22x22/view-split-top-bottom.svg": "5ab4c900a77f2973b143600b058ea96187fb92503ea9564906c093d2ee0bd586",
+    "tools/data/common_names/IAU-CSN.txt": "84fac0c90f1b19abc491c2793469e0caa7b003ad1bc93a790ca41147010d0eb0",
+    "tools/data/common_names/NebulaNames_is.txt": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b",
+    "tools/data/common_names/NebulaNames_zh_CN.txt": "8169c28c18782220e5cf203e359b6b023e1d35876f42f40392249db58d6acf0c",
+    "tools/data/common_names/StarsNames_is.txt": "078987a96b4bc17185f662b5a79a3ba60ad4650cba820fdc2021a90d174e311f",
+    "tools/data/common_names/StarsNames_ru.txt": "36adfe5d31596f9b953330f768c68438b760a871128fd0dd50427654493e58bd",
+    "tools/data/common_names/StarsNames_ua.txt": "4287ac1779cfed6fb0b2aafa5a1c9ac84a48dd02c4a69889994f42f09be38036",
+    "tools/data/common_names/StarsNames_zh_CN.txt": "72e2416937e0bb859acf7b390796c3f0eaacb8837c13fffbee9d0e907d887e3d",
+    "tools/data/common_names/iau_name.sh": "05abf4dae80558eed444d09f5bd3136c5cb21e0f760ebcd50786a957f00730d2",
     "tools/data/constellation/constlabel_de.cla": "ac20e17a37c4e616ee498a25692ab5dd4b5760b12435ad4cbd7260095be66d6b",
     "tools/data/constellation/constlabel_el.cla": "236715546088e524696938142f73d2bf5c80aa20f72a2965dae6dc959ee05c08",
     "tools/data/constellation/constlabel_es.cla": "ea8c767698c01d8a63704d526c5af92d27f77d388973b369c9db5262f0686aae",
@@ -2417,6 +2324,26 @@
     "data/Themes/default/retic.cur": {
       "sha256": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
       "size": 326
+    },
+    "data/common_names/NebulaNames_is.txt": {
+      "sha256": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b",
+      "size": 27143
+    },
+    "data/common_names/NebulaNames_zh_CN.txt": {
+      "sha256": "8169c28c18782220e5cf203e359b6b023e1d35876f42f40392249db58d6acf0c",
+      "size": 18514
+    },
+    "data/common_names/StarsNames_is.txt": {
+      "sha256": "078987a96b4bc17185f662b5a79a3ba60ad4650cba820fdc2021a90d174e311f",
+      "size": 10591
+    },
+    "data/common_names/StarsNames_ru.txt": {
+      "sha256": "36adfe5d31596f9b953330f768c68438b760a871128fd0dd50427654493e58bd",
+      "size": 16792
+    },
+    "data/common_names/StarsNames_zh_CN.txt": {
+      "sha256": "72e2416937e0bb859acf7b390796c3f0eaacb8837c13fffbee9d0e907d887e3d",
+      "size": 62890
     },
     "data/constellation/constlabel_de.cla": {
       "sha256": "ac20e17a37c4e616ee498a25692ab5dd4b5760b12435ad4cbd7260095be66d6b",

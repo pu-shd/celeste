@@ -12191,72 +12191,26 @@
     {
       "path": "data/common_names/NebulaNames.txt",
       "source_path": "tools/data/common_names/NebulaNames.txt",
-      "sha256": "ca0b1dc20d94ab6fb959277f8e41114703c2580b7f52192ee85e2f7765a369b2",
-      "size": 19869,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/common_names/NebulaNames.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/common_names/NebulaNames_is.txt",
-      "source_path": "tools/data/common_names/NebulaNames_is.txt",
-      "sha256": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b",
-      "size": 27143,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/common_names/NebulaNames_is.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/common_names/NebulaNames_zh_CN.txt",
-      "source_path": "tools/data/common_names/NebulaNames_zh_CN.txt",
-      "sha256": "8169c28c18782220e5cf203e359b6b023e1d35876f42f40392249db58d6acf0c",
-      "size": 18514,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/common_names/NebulaNames_zh_CN.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "bdbfc132ba18cefe6025f87f2977a8b74f691611e14e44475aaad42592185abf",
+      "size": 7089,
+      "license": "CC-BY-SA-4.0",
+      "origin": "https://github.com/mattiaverga/OpenNGC",
+      "pipeline": "tools/data_pipeline/common_names.py",
+      "review": "approved",
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "evidence_sha256": "dadc34f5b9c716b4b7a885d599ef76b83fb92fd71ca378a2930337e29430eec0"
     },
     {
       "path": "data/common_names/StarsNames.txt",
       "source_path": "tools/data/common_names/StarsNames.txt",
-      "sha256": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55",
-      "size": 9324,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/common_names/StarsNames.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/common_names/StarsNames_is.txt",
-      "source_path": "tools/data/common_names/StarsNames_is.txt",
-      "sha256": "078987a96b4bc17185f662b5a79a3ba60ad4650cba820fdc2021a90d174e311f",
-      "size": 10591,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/common_names/StarsNames_is.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/common_names/StarsNames_ru.txt",
-      "source_path": "tools/data/common_names/StarsNames_ru.txt",
-      "sha256": "36adfe5d31596f9b953330f768c68438b760a871128fd0dd50427654493e58bd",
-      "size": 16792,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/common_names/StarsNames_ru.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
-      "path": "data/common_names/StarsNames_zh_CN.txt",
-      "source_path": "tools/data/common_names/StarsNames_zh_CN.txt",
-      "sha256": "72e2416937e0bb859acf7b390796c3f0eaacb8837c13fffbee9d0e907d887e3d",
-      "size": 62890,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/common_names/StarsNames_zh_CN.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
+      "sha256": "02f6cf06ac1c28d59dc006ea192c0c4d8858a67d604f44ab515a4e5041c05298",
+      "size": 8039,
+      "license": "LicenseRef-IAU-Standard-Star-Names",
+      "origin": "https://exopla.net/star-names/modern-iau-star-names/",
+      "pipeline": "tools/data_pipeline/common_names.py",
+      "review": "approved",
+      "evidence": "docs/provenance/reviewed-object-names.md",
+      "evidence_sha256": "dadc34f5b9c716b4b7a885d599ef76b83fb92fd71ca378a2930337e29430eec0"
     },
     {
       "path": "data/constellation/DefaultConstL.cln",

@@ -9,15 +9,15 @@ more than one inventory.
 
 | Inventory | Before | Remaining | Resolved or retired |
 | --- | ---: | ---: | ---: |
-| REUSE metadata exceptions | 501 | 132 | 369 |
+| REUSE metadata exceptions | 501 | 122 | 379 |
 | ScanCode review exceptions | 62 | 0 | 62 |
-| Installed-data rights records | 133 | 11 | 122 |
+| Installed-data rights records | 133 | 4 | 129 |
 
 The [machine-readable ledger](rights-review-ledger.json) lists every remaining
 path, original hash, group and next action, plus every resolved path. CI tests
 require exact agreement with all three live inventories. The 1181 installed
-data identities in the starting `cb1bc9f` inventory account for 1128 current
-files and 53 retired files. The ledger retains previous identities for the
+data identities in the starting `cb1bc9f` inventory account for 1123 current
+files and 58 retired files. The ledger retains previous identities for the
 twelve replacements. CI reconstructs and checks the starting fingerprint.
 
 ## Established evidence
@@ -77,7 +77,7 @@ twelve replacements. CI reconstructs and checks the starting fingerprint.
 | Group | Pending files | What is missing |
 | --- | ---: | --- |
 | Constellations | 3 | Line and boundary inputs and their conversions. |
-| Common names and aliases | 8 | Source grants for the names and cross-identifications or reviewed replacements. |
+| Variable-star aliases | 1 | Cross-identifications. |
 
 The ledger lists exact paths and identities. The source inventory still has
 findings for catalog tools and inputs, examples, documentation and other assets

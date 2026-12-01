@@ -1,0 +1,157 @@
+5.64510000 ; -69.10088889 ; 30 Dor Cluster
+0.40148889 ; -72.08144444 ; 47 Tuc Cluster
+5.60356111 ; -1.20191667 ; Alnilam
+18.85166389 ; -6.27002778 ; Amas de l'Ecu de Sobieski
+0.71231944 ; +41.26905556 ; Andromeda Galaxy
+12.03139167 ; -18.86761111 ; Antennae Galaxies (NGC4038)
+12.03153056 ; -18.88619444 ; Antennae Galaxies (NGC4039)
+1.70546944 ; +51.57547222 ; Barbell Nebula
+19.74937222 ; -14.80344444 ; Barnard's Galaxy
+3.77225278 ; +23.93980556 ; Barnard's Merope Nebula
+8.22073333 ; +45.98980556 ; Bear Claw Nebula
+8.22073333 ; +45.98980556 ; Bear-Paw Galaxy
+8.67283333 ; +19.67205556 ; Beehive
+12.94545556 ; +21.68297222 ; Black Eye Galaxy
+19.74669722 ; +50.52502778 ; Blinking Planetary
+20.37305278 ; +20.10452778 ; Blue Flash Nebula
+11.83831944 ; -57.18233333 ; Blue Planetary
+9.92588056 ; +69.06530556 ; Bode's Galaxy
+0.21695278 ; +72.52194444 ; Bow-Tie nebula
+17.23452778 ; -12.91055556 ; Box Nebula
+9.07631111 ; +14.59577778 ; Browning
+23.34600000 ; +61.21236111 ; Bubble Nebula
+17.22906389 ; -37.10313889 ; Bug Nebula
+17.67243056 ; -32.25416667 ; Butterfly Cluster
+12.60908611 ; +11.25800000 ; Butterfly Galaxies (NGC4567)
+12.60951667 ; +11.23888889 ; Butterfly Galaxies (NGC4568)
+17.22906389 ; -37.10313889 ; Butterfly Nebula
+4.05400556 ; +36.36747222 ; California Nebula
+10.75236944 ; -59.86669444 ; Carina Nebula
+7.29531111 ; -15.64130556 ; Caroline's Cluster
+17.97594167 ; +66.63319444 ; Cat's Eye Nebula
+13.42433889 ; -43.01911111 ; Centaurus A
+18.34641944 ; -16.17152778 ; Checkmark Nebula
+6.68284722 ; +9.89547222 ; Christmas Tree Cluster
+9.93131389 ; +69.67938889 ; Cigar Galaxy
+12.70467500 ; -62.99575000 ; Coalsack Cluster
+13.15480278 ; -5.27280556 ; Cocoon Galaxy
+21.89132222 ; +47.26691667 ; Cocoon Nebula
+10.47318889 ; +68.41213889 ; Coddington's Nebula
+12.31377778 ; +14.41650000 ; Coma Pinwheel
+23.43163889 ; +42.53494444 ; Copeland's Blue Snowball
+1.70546944 ; +51.57547222 ; Cork Nebula
+5.57554722 ; +22.01447222 ; Crab Nebula
+20.20181944 ; +38.35494444 ; Crescent Nebula
+19.99343889 ; +22.72102778 ; Dumbbell Nebula
+18.31561667 ; -13.84538889 ; Eagle Nebula (IC4703)
+18.31338056 ; -13.80722222 ; Eagle Nebula (NGC6611)
+20.93863056 ; +31.74275000 ; Eastern Veil (NGC6992)
+20.95298889 ; +31.23516667 ; Eastern Veil (NGC6995)
+10.11714722 ; -40.43658333 ; Eight-Burst Nebula
+7.48632222 ; +20.91183333 ; Eskimo Nebula
+12.94545556 ; +21.68297222 ; Evil Eye Galaxy
+12.46124722 ; +13.07894444 ; Eyes (NGC4435)
+12.46266389 ; +13.00883333 ; Eyes (NGC4438)
+20.76616111 ; +30.59513889 ; Filamentary Nebula
+20.58120000 ; +60.15391667 ; Fireworks Galaxy
+5.68357778 ; -2.45377778 ; Flame Nebula
+5.27485556 ; +34.35616667 ; Flaming Star Nebula
+3.37825556 ; -37.20822222 ; Fornax A
+3.37896944 ; -37.10369444 ; Fornax B
+2.66337222 ; -34.25825000 ; Fornax Dwarf Cluster 3
+19.68835833 ; +40.18675000 ; Foxhead Cluster
+6.27705833 ; +22.53166667 ; Gem A
+6.86258333 ; +0.45919444 ; Great Bird Cluster
+5.58791111 ; -5.38966667 ; Great Orion Nebula
+8.92630833 ; +58.73438889 ; Helix Galaxy
+22.49404722 ; -20.83733333 ; Helix Nebula
+16.69489722 ; +36.46130556 ; Hercules Globular Cluster
+12.89363333 ; -60.35630556 ; Herschel's Jewel Box
+4.36650833 ; +19.53516667 ; Hind's Nebula
+4.36650833 ; +19.53516667 ; Hind's Variable Nebula
+6.65264167 ; +8.74433333 ; Hubble's Nebula
+21.02656111 ; +68.16955556 ; Iris Nebula
+10.41280000 ; -18.64222222 ; Jupiter's Ghost Nebula
+18.06146389 ; -24.38016667 ; Lagoon Nebula
+1.70546944 ; +51.57547222 ; Little Dumbbell Nebula
+17.82085000 ; -20.00950000 ; Little Gem
+19.73270278 ; -14.15316667 ; Little Gem Nebula
+17.48902778 ; -23.75944444 ; Little Ghost Nebula
+18.34641944 ; -16.17152778 ; Lobster Nebula
+5.59055278 ; -5.90988889 ; Lower Sword
+3.76377500 ; +24.36786111 ; Maia Nebula
+5.59205000 ; -5.26747222 ; Mairan's Nebula
+12.23596389 ; +54.52683333 ; Medusa Galaxy Merger
+3.76946944 ; +23.76497222 ; Merope Nebula
+12.76963889 ; +30.72722222 ; Mice Galaxy
+11.86322778 ; +48.68313889 ; Miniature Spiral
+6.15656111 ; +20.65958333 ; Monkey Head Nebula
+12.60577222 ; +25.98766667 ; Needle Galaxy
+20.93863056 ; +31.74275000 ; Network Nebula (NGC6992)
+20.95298889 ; +31.23516667 ; Network Nebula (NGC6995)
+20.98809444 ; +44.52877778 ; North America Nebula
+13.44608056 ; -47.47686111 ; Omega Centauri
+5.68357778 ; -2.45377778 ; Orion B
+5.58791111 ; -5.38966667 ; Orion Nebula
+1.32573611 ; +58.29069444 ; Owl Cluster
+11.24658611 ; +55.01902778 ; Owl Nebula
+11.60399722 ; -61.60516667 ; Pearl Cluster
+20.85020000 ; +44.40150000 ; Pelican Nebula
+9.00470556 ; -45.94805556 ; Pencil Nebula
+3.33004444 ; +41.51169444 ; Perseus A
+19.04361111 ; -0.44938889 ; Phantom Streak Nebula
+1.69370278 ; -89.33452778 ; Polarissima Australis
+11.78722222 ; +89.09305556 ; Polarissima Borealis
+8.67283333 ; +19.67205556 ; Praesepe Cluster
+17.89755000 ; -34.79283333 ; Ptolemy's Cluster
+18.08697222 ; -19.84297222 ; Red Spider Nebula
+16.66828889 ; -48.66227778 ; Rim Nebula
+18.89305833 ; +33.02858333 ; Ring Nebula
+6.51516944 ; +5.04916667 ; Rosette A
+6.54272222 ; +5.12827778 ; Rosette B
+6.51121389 ; +5.01305556 ; Rosette Nebula
+16.31405000 ; -57.93458333 ; S Nor Cluster
+21.06966389 ; -11.36325000 ; Saturn Nebula
+21.69556389 ; +42.84180556 ; Schmidt's Nova Cygni
+0.79253333 ; -25.28822222 ; Sculptor Filament
+12.60908611 ; +11.25800000 ; Siamese Twins (NGC4567)
+12.60951667 ; +11.23888889 ; Siamese Twins (NGC4568)
+0.79253333 ; -25.28822222 ; Silver Coin
+0.87910556 ; -72.82861111 ; Small Magellanic Cloud
+18.28225556 ; -18.51455556 ; Small Sgr Star Cloud
+12.66650833 ; -11.62305556 ; Sombrero Galaxy
+13.61693056 ; -29.86541667 ; Southern Pinwheel Galaxy
+10.08721667 ; -7.71858333 ; Spindle Galaxy
+18.31561667 ; -13.84538889 ; Star Queen
+13.26370278 ; +42.02927778 ; Sunflower Galaxy
+18.34641944 ; -16.17152778 ; Swan Nebula
+5.64510000 ; -69.10088889 ; Tarantula Nebula
+7.94748611 ; -59.12577778 ; Toby Jug Nebula
+1.56413611 ; +30.66022222 ; Triangulum Galaxy
+1.56413611 ; +30.66022222 ; Triangulum Pinwheel
+18.04503056 ; -22.97188889 ; Trifid Nebula
+12.72850833 ; +16.39338889 ; Umbrella Galaxy
+5.58599722 ; -4.42505556 ; Upper Sword
+20.76616111 ; +30.59513889 ; Veil Nebula
+12.31377778 ; +14.41650000 ; Virgo Cluster Pinwheel
+12.51372778 ; +12.39111111 ; Virgo Galaxy
+20.76616111 ; +30.59513889 ; Western Veil
+12.70222500 ; +32.54150000 ; Whale Galaxy
+13.49797500 ; +47.19516667 ; Whirlpool Galaxy
+18.85166389 ; -6.27002778 ; Wild Duck Cluster
+11.09661667 ; -58.77050000 ; Wishing Well Cluster
+2.37558333 ; +57.14411111 ; chi Persei Cluster
+10.75236944 ; -59.86669444 ; eta Car Nebula
+20.37046944 ; +40.25669444 ; gam Cyg
+2.31626667 ; +57.11725000 ; h Persei Cluster
+12.89363333 ; -60.35630556 ; kappa Crucis Cluster
+11.59636944 ; -63.01983333 ; lam Cen Nebula
+18.34641944 ; -16.17152778 ; omega Neb
+3.74283056 ; +32.16283333 ; omi Per Cloud
+8.67552222 ; -53.03547222 ; omi Vel Cluster
+16.42532500 ; -23.43658333 ; rho Oph Nebula
+10.71596389 ; -64.39419444 ; tet Car Cluster
+11.18700000 ; +28.69647222 ; the Guitar
+5.58772222 ; -4.84433333 ; the Running Man Nebula
+17.41210278 ; -34.20133333 ; the War and Peace Nebula
+5.08206667 ; -7.26563889 ; the Witch Head Nebula

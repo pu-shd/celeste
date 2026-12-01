@@ -255,56 +255,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce"
     },
-    "tools/data/common_names/IAU-CSN.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "84fac0c90f1b19abc491c2793469e0caa7b003ad1bc93a790ca41147010d0eb0"
-    },
-    "tools/data/common_names/NebulaNames.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "ca0b1dc20d94ab6fb959277f8e41114703c2580b7f52192ee85e2f7765a369b2"
-    },
-    "tools/data/common_names/NebulaNames_is.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b"
-    },
-    "tools/data/common_names/NebulaNames_zh_CN.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "8169c28c18782220e5cf203e359b6b023e1d35876f42f40392249db58d6acf0c"
-    },
-    "tools/data/common_names/StarsNames.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55"
-    },
-    "tools/data/common_names/StarsNames_is.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "078987a96b4bc17185f662b5a79a3ba60ad4650cba820fdc2021a90d174e311f"
-    },
-    "tools/data/common_names/StarsNames_ru.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "36adfe5d31596f9b953330f768c68438b760a871128fd0dd50427654493e58bd"
-    },
-    "tools/data/common_names/StarsNames_ua.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "4287ac1779cfed6fb0b2aafa5a1c9ac84a48dd02c4a69889994f42f09be38036"
-    },
-    "tools/data/common_names/StarsNames_zh_CN.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "72e2416937e0bb859acf7b390796c3f0eaacb8837c13fffbee9d0e907d887e3d"
-    },
-    "tools/data/common_names/iau_name.sh": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "05abf4dae80558eed444d09f5bd3136c5cb21e0f760ebcd50786a957f00730d2"
-    },
     "tools/data/constellation/DefaultConstL.cln": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

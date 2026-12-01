@@ -56,6 +56,16 @@ IERS_LEAP_SECONDS = {
     "origin": "https://hpiers.obspm.fr/iers/bul/bulc/ntp/leap-seconds.list",
     "evidence": "LICENSES/LicenseRef-IERS-Leap-Seconds-Public-Domain.txt",
 }
+IAU_STANDARD_STAR_NAMES = {
+    "path": "data/common_names/StarsNames.txt",
+    "source_path": "tools/data/common_names/StarsNames.txt",
+    "sha256": "02f6cf06ac1c28d59dc006ea192c0c4d8858a67d604f44ab515a4e5041c05298",
+    "size": 8039,
+    "license": "LicenseRef-IAU-Standard-Star-Names",
+    "origin": "https://exopla.net/star-names/modern-iau-star-names/",
+    "pipeline": "tools/data_pipeline/common_names.py",
+    "evidence": "docs/provenance/reviewed-object-names.md",
+}
 JPL_COMET_SAMPLES = {
     "data/sample/Cometsample.dat": (
         "637ecbf4be0a4e5e19656014e5a1a2bcc107f7eea6090115dc3737469157a932",
@@ -333,6 +343,7 @@ def check(
                 or lcl_grants.matches(lcl_records, row)
                 or xorg_rgb_grant.matches(xorg_records, row)
                 or all(row.get(key) == value for key, value in IERS_LEAP_SECONDS.items())
+                or all(row.get(key) == value for key, value in IAU_STANDARD_STAR_NAMES.items())
                 or (
                     license_id == "LicenseRef-JPL-SSD-Public-Domain"
                     and JPL_COMET_SAMPLES.get(name) == (checksum, size)
