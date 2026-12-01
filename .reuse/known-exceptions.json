@@ -250,11 +250,6 @@
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
       "sha256": "968d3b8bdff2e6ae97090b0ee43e419de581c6e955b4676fd4750ee2e0566a55"
     },
-    "tools/data/alias/varcross.txt": {
-      "issue": "https://github.com/pu-shd/cartes/issues/30",
-      "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",
-      "sha256": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce"
-    },
     "tools/data/eclipses/readme": {
       "issue": "https://github.com/pu-shd/cartes/issues/30",
       "reason": "Existing source/data with unresolved per-file provenance; metadata is not a redistribution grant.",

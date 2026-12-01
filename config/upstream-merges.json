@@ -276,6 +276,19 @@
         "git_blob_sha1": "b01a5e8e5eb2e19d63e60dfda974fcea071676e1"
       }
     },
+    "skychart/cu_catalog.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-variable-aliases.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "3f9d4944039f1a73cf129192c7c00245811aed67"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "d14e5b370581ee7bf6eff714ec54b662bf8c5332"
+      }
+    },
     "skychart/library/wcs/Makefile": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -464,14 +477,14 @@
     "skychart/pu_main.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/leap-seconds.md",
+      "evidence": "docs/provenance/private-variable-aliases.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "c84965c72f6e8c2d4a5e76918ba7db03a99a2286"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "1154225f9ffb80221f88a6d4e1ee798d36705484"
+        "git_blob_sha1": "ee5064e1f79e40c1512756050140583f28691521"
       }
     },
     "skychart/pu_tray.pas": {
@@ -2530,14 +2543,14 @@
     "tools/data.lst": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
-      "evidence": "docs/provenance/reviewed-object-names.md",
+      "evidence": "docs/provenance/private-variable-aliases.md",
       "before": {
         "mode": "100644",
         "git_blob_sha1": "b86dbb4919d1f692e85a30deebf1d776621bf8b0"
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "c35252a28cb6da1084f928f4439e933a645b6d41"
+        "git_blob_sha1": "2d137717b15338b65b6e4b00af53f77495bee66a"
       }
     },
     "tools/data/Themes/default/arrow.bmp": {
@@ -2836,6 +2849,16 @@
       "before": {
         "mode": "100644",
         "git_blob_sha1": "295e14c2fb686bb232fa4c278908cec6a53c839a"
+      },
+      "after": null
+    },
+    "tools/data/alias/varcross.txt": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 109,
+      "evidence": "docs/provenance/private-variable-aliases.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7424422d50dc2e3e28ccaf998b81b59052449a39"
       },
       "after": null
     },

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 NavCeleste contributors
+# Example of an observer's own alias for a GCVS designation.
+GCVS RT SGR=MY_RT_SGR

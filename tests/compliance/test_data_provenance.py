@@ -152,7 +152,7 @@ def test_real_installer_inventory_rejects_unaccounted_missing_inputs(tmp_path: P
         )
 
 
-def test_real_data_inventory_is_complete_and_frozen_pending_stays_visible() -> None:
+def test_real_data_inventory_passes_the_strict_release_check() -> None:
     import json
 
     from tools.compliance.data_provenance import inventory
@@ -161,11 +161,14 @@ def test_real_data_inventory_is_complete_and_frozen_pending_stays_visible() -> N
     manifest = json.loads((root / "data/PROVENANCE.json").read_text())
     pending = json.loads((root / "data/known-pending.json").read_text())
     sources = json.loads((root / "data/install-sources.json").read_text())
-    result = check(root, manifest, pending, expected=inventory(root, sources))
+    assert pending == {}
+    result = check(
+        root, manifest, pending, expected=inventory(root, sources), require_approved=True
+    )
     assert not result["errors"], result["errors"]
     assert result["files"] > 1000
-    assert result["release_approved"] is False
-    assert result["pending"]
+    assert result["release_approved"] is True
+    assert result["pending"] == []
 
 
 def test_macos_data_installer_never_downloads_and_fails_closed() -> None:

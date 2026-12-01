@@ -4,9 +4,9 @@
   "release_approved": false,
   "scope": "Documented grants, substitutions, and retirements in the corresponding-source and installed-data inventories.",
   "counts": {
-    "reuse": 101,
+    "reuse": 100,
     "scancode": 0,
-    "installed_data": 1
+    "installed_data": 0
   },
   "original_counts": {
     "reuse": 501,
@@ -427,6 +427,7 @@
       "data/Themes/default/compass.bmp",
       "data/Themes/default/retic.cur",
       "data/Themes/default/starshape.bmp",
+      "data/alias/varcross.txt",
       "data/common_names/NebulaNames.txt",
       "data/common_names/NebulaNames_is.txt",
       "data/common_names/NebulaNames_zh_CN.txt",
@@ -557,11 +558,9 @@
       "data/stars/StarsPastel.bmp"
     ]
   },
-  "installed_data_count": 1123,
+  "installed_data_count": 1122,
   "unchanged_installed_data_sha256": "f4541698a46ac6e0adce3522cb17c12fca5eba4ba78e5cb3ae12ea4aeba1c49d",
-  "installed_data_groups": {
-    "data/alias": 1
-  },
+  "installed_data_groups": {},
   "pending": {
     "reuse": [
       {
@@ -962,14 +961,6 @@
         "status": "pending",
         "group": "legacy catalog inputs and tooling",
         "next_action": "Establish original per-input and per-tool grants. Separately review what source-only material must be retained, replaced or excluded from distribution.",
-        "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
-      },
-      {
-        "path": "tools/data/alias/varcross.txt",
-        "sha256": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table.",
         "original_tracking_issue": "https://github.com/pu-shd/cartes/issues/30"
       },
       {
@@ -1374,15 +1365,7 @@
       }
     ],
     "scancode": [],
-    "installed_data": [
-      {
-        "path": "data/alias/varcross.txt",
-        "sha256": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce",
-        "status": "pending",
-        "group": "samples and name tables",
-        "next_action": "Trace each input and its redistribution terms; partial matches or citations do not approve an entire mixed table."
-      }
-    ]
+    "installed_data": []
   },
   "tracking_issue": "https://github.com/pu-shd/navceleste/issues/109",
   "tracking_issue_migrations": {
@@ -2084,6 +2067,7 @@
     "tools/data/Themes/src/svg/night-vision/22x22/view-chart-info.svg": "f4494af0672d7769df39a0905d0d76ecec5a8acdad47c2963ac788abb7379680",
     "tools/data/Themes/src/svg/night-vision/22x22/view-split-left-right.svg": "ee0880e8d60e87c41fe3df89c44dcf184aad551b5685e5983cbbae0d716221ec",
     "tools/data/Themes/src/svg/night-vision/22x22/view-split-top-bottom.svg": "5ab4c900a77f2973b143600b058ea96187fb92503ea9564906c093d2ee0bd586",
+    "tools/data/alias/varcross.txt": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce",
     "tools/data/common_names/IAU-CSN.txt": "84fac0c90f1b19abc491c2793469e0caa7b003ad1bc93a790ca41147010d0eb0",
     "tools/data/common_names/NebulaNames_is.txt": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b",
     "tools/data/common_names/NebulaNames_zh_CN.txt": "8169c28c18782220e5cf203e359b6b023e1d35876f42f40392249db58d6acf0c",
@@ -2192,6 +2176,10 @@
     "data/Themes/default/retic.cur": {
       "sha256": "f1cb0961a8021e5412ca231e111b9c7c35730a34c5bc7caf46eaeabef2214a69",
       "size": 326
+    },
+    "data/alias/varcross.txt": {
+      "sha256": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce",
+      "size": 254765
     },
     "data/common_names/NebulaNames_is.txt": {
       "sha256": "09fa09d1f32b7d39549f8d619075bec57bb753b134b92099065d895fdc47714b",

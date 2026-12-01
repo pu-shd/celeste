@@ -12179,16 +12179,6 @@
       "evidence_sha256": "2d7d2935c1f7852f8f9ac523732369d59435ddc57d42b95f7f8ddd8e683b5c7a"
     },
     {
-      "path": "data/alias/varcross.txt",
-      "source_path": "tools/data/alias/varcross.txt",
-      "sha256": "12f3252ec1dd9bff2fc067296c012276b6066cf90cde1ab1b450785001ac88ce",
-      "size": 254765,
-      "license": "NOASSERTION",
-      "origin": "https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/tools/data/alias/varcross.txt",
-      "pipeline": "tools/data_pipeline/import_data.py",
-      "review": "pending"
-    },
-    {
       "path": "data/common_names/NebulaNames.txt",
       "source_path": "tools/data/common_names/NebulaNames.txt",
       "sha256": "bdbfc132ba18cefe6025f87f2977a8b74f691611e14e44475aaad42592185abf",
