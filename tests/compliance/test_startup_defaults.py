@@ -34,3 +34,10 @@ def test_explicit_planet_renderers_resolve_the_helper_version() -> None:
     for name in ("cu_plot.pas", "pu_planetinfo.pas", "u_orbits.pas"):
         plain_render = source(name).rsplit("GetXplanet_Plain(", 1)[1]
         assert plain_render.lstrip().startswith("GetXPlanetVersion,")
+
+
+def test_milky_way_uses_smooth_rendering_by_default() -> None:
+    main = source("pu_main.pas")
+    assert "def_cfgsc.ShowMilkyWay := True;" in main
+    assert "def_cfgsc.LinemodeMilkyway := False;" in main
+    assert "ReadBool(section, 'LinemodeMilkyway', csc.LinemodeMilkyway)" in main
