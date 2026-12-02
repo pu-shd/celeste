@@ -11,12 +11,13 @@ State lives at `$CARTES_STATE_ROOT/<version>/arm64/state.json`.
 
 ## Versions
 
-Use `1.0.0-rc.N` with a counter from 1 to 255. Set the product version,
-Apple short version (`1.0.0`), and build version (`1.0.0fcN`) in
-`skychart/cu_branding.pas`. The requested version and upstream lock must
-match that unit. The product version appears in filenames, About, startup
-logs, and the network identity. Profile compatibility follows the upstream
-settings schema. Give each build correction a new counter and reviewed commit.
+Use `X.Y.Z` for stable releases and `X.Y.Z-rc.N` for release candidates
+with a counter from 1 to 255. In `skychart/cu_branding.pas`, set the product
+version, Apple short version (`X.Y.Z`), and build version (`X.Y.Z` for stable
+releases or `X.Y.ZfcN` for candidates). The requested version and upstream
+lock must match that unit. The product version appears in filenames, About,
+startup logs, and the network identity. Profile compatibility follows the
+upstream settings schema. Increment the version for each corrected build.
 
 Use `<upstream>-c<N>` identifiers for historical evidence and baseline tests.
 New artifacts use the product slug. Publish each release under `v<version>`
@@ -31,7 +32,7 @@ exact packaging commit. See the [build guide](build.md) and
 [Keychain setup](signing.md) before preparing a release.
 
 ```zsh
-V=1.0.0-rc.10
+V=1.0.1
 ./scripts/release.sh prepare  --version $V
 ./scripts/release.sh build    --version $V
 ./scripts/test.sh --native   --version $V     # VM window; answer the questions (docs/build.md)

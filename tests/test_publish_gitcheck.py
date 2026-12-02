@@ -25,12 +25,16 @@ class FakeGitHub:
         exists: bool = False,
         tag_commit: str | None = None,
         corrupt_downloads: bool = False,
+        tag: str = TAG,
     ) -> None:
         self.assets = dict(assets or {})
         self.draft = draft
         self.exists = exists or bool(assets)
         self.tag_commit = tag_commit
         self.corrupt = corrupt_downloads
+        self.tag = tag
+        self.create_args: list[str] = []
+        self.edit_args: list[str] = []
         self.mutations: list[str] = []
 
     def runner(self) -> FakeRunner:
@@ -45,7 +49,7 @@ class FakeGitHub:
         )
 
     def _ls_remote(self, a: list[str]) -> tuple[int, str, str]:
-        return 0, (f"{self.tag_commit}\trefs/tags/{TAG}\n" if self.tag_commit else ""), ""
+        return 0, (f"{self.tag_commit}\trefs/tags/{self.tag}\n" if self.tag_commit else ""), ""
 
     def _view(self, a: list[str]) -> tuple[int, str, str]:
         if not self.exists:
@@ -54,7 +58,7 @@ class FakeGitHub:
             0,
             json.dumps(
                 {
-                    "tagName": TAG,
+                    "tagName": self.tag,
                     "isDraft": self.draft,
                     "url": "u",
                     "assets": [{"name": n} for n in self.assets],
@@ -64,6 +68,7 @@ class FakeGitHub:
         )
 
     def _create(self, a: list[str]) -> tuple[int, str, str]:
+        self.create_args = a
         self.mutations.append("create")
         self.exists = True
         self.tag_commit = a[a.index("--target") + 1]
@@ -85,6 +90,7 @@ class FakeGitHub:
         return 0, "", ""
 
     def _edit(self, a: list[str]) -> tuple[int, str, str]:
+        self.edit_args = a
         self.mutations.append("undraft")
         self.draft = False
         return 0, "", ""
@@ -103,7 +109,7 @@ def _publish(gh: FakeGitHub, tmp_path: Path, dry_run: bool = False) -> dict[str,
     notes = tmp_path / "notes.md"
     notes.write_text("n")
     return publish.publish(
-        gh.runner(), REPO, TAG, COMMIT, _assets(tmp_path), notes, dry_run=dry_run
+        gh.runner(), REPO, gh.tag, COMMIT, _assets(tmp_path), notes, dry_run=dry_run
     )
 
 
@@ -115,6 +121,18 @@ def test_fresh_publication(tmp_path: Path) -> None:
         "a.dmg": f"https://github.com/{REPO}/releases/download/{TAG}/a.dmg",
         "src.tar.gz": f"https://github.com/{REPO}/releases/download/{TAG}/src.tar.gz",
     }
+
+
+def test_stable_publication_creates_a_latest_release_and_retries_safely(tmp_path: Path) -> None:
+    gh = FakeGitHub(tag="v1.0.1")
+    assert _publish(gh, tmp_path, dry_run=True)["create_release"]
+    assert gh.mutations == []
+    _publish(gh, tmp_path)
+    assert "--prerelease" not in gh.create_args
+    assert "--latest" in gh.edit_args
+    gh.mutations.clear()
+    assert _publish(gh, tmp_path)["already_published"]
+    assert gh.mutations == []
 
 
 def test_dry_run_makes_no_changes(tmp_path: Path) -> None:

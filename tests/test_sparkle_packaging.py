@@ -72,9 +72,16 @@ def test_signing_tools_cannot_be_symlinks(tmp_path: Path) -> None:
         extract_sparkle(archive, tmp_path / "sparkle-runtime", sha256_file(archive))
 
 
-@pytest.mark.parametrize(("version", "keyed"), [("1.0.0-rc.12", False), ("1.0.0-rc.13", True)])
-def test_install_configures_the_rc_feed_and_keeps_updates_opt_in(
-    repo_root: Path, tmp_path: Path, version: str, keyed: bool
+@pytest.mark.parametrize(
+    ("version", "keyed", "feed"),
+    [
+        ("1.0.0-rc.12", False, "appcast-rc.xml"),
+        ("1.0.0-rc.13", True, "appcast-rc.xml"),
+        ("1.0.1", True, "appcast.xml"),
+    ],
+)
+def test_install_configures_the_release_feed_and_keeps_updates_opt_in(
+    repo_root: Path, tmp_path: Path, version: str, keyed: bool, feed: str
 ) -> None:
     archive = _archive(tmp_path / "sparkle.tar.xz")
     sources = tmp_path / "sources"
@@ -88,7 +95,7 @@ def test_install_configures_the_rc_feed_and_keeps_updates_opt_in(
     info.write_bytes(plistlib.dumps({"CFBundleShortVersionString": "1.0.0"}))
     sparkle.install(sources, app, version, repo_root)
     settings = plistlib.loads(info.read_bytes())
-    assert settings["SUFeedURL"] == "https://pu-shd.github.io/celeste/appcast-rc.xml"
+    assert settings["SUFeedURL"] == f"https://pu-shd.github.io/celeste/{feed}"
     assert settings["SUEnableAutomaticChecks"] is False
     assert settings["SUAllowsAutomaticUpdates"] is False
     assert (app / "Contents/Frameworks/Sparkle.framework/Sparkle").is_symlink()
