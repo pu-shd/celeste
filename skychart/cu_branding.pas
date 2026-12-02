@@ -28,7 +28,7 @@ const
   ProductSupportURL = 'https://github.com/pu-shd/celeste/issues';
   ProductHelpURL = 'https://github.com/pu-shd/celeste#readme';
   ProductReleasesURL = 'https://github.com/pu-shd/celeste/releases';
-  ProductLicenseURL = 'https://www.gnu.org/licenses/gpl-3.0.html';
+  ProductLicenseURL = ProductHomeURL + '/blob/main/LICENSES/GPL-3.0-or-later.txt';
   UpstreamProjectName = 'SkyChart / Cartes du Ciel';
   ProductDataDirectoryName = ProductName;
   PreviousProductName = 'NavCeleste';

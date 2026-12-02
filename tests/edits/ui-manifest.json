@@ -125,7 +125,7 @@
       "unit": "pu_about",
       "ancestor": "TForm",
       "minimum_components": 7,
-      "sha256": "b14b758e57d3fd2fa425eb0a6ca36d49894282360d9586449b54b8290d8a0b8a"
+      "sha256": "a4953b18b7c574a28b2e14e8aa2cf947df4ba76372d2efb00da9506f45693031"
     },
     {
       "path": "skychart/pu_addlabel.lfm",

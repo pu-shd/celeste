@@ -59,7 +59,6 @@ object f_about: Tf_about
     Height = 29
     Top = 374
     Width = 192
-    Caption = 'License agreement'
     OnClick = LicenseClick
     TabOrder = 1
   end
