@@ -1,9 +1,8 @@
 # Development after a machine reset
 
-The owner intends to discard `work/`, `~/cartes-work/` and `~/cartes-vm/`.
-This guide preserves the development handoff without retaining build products.
-Application source is on `main`; packaging and this guide are on `packaging` in
-private `pu-shd/celeste`. The old Cartes repository has been deleted.
+Application source is on `main`. Release tooling and this guide are on
+`packaging` in [Celeste](https://github.com/pu-shd/celeste). Use these two
+branches to resume development on a fresh machine.
 
 Code development and container checks can resume from GitHub. Recreating the
 complete native test environment also requires an upstream profile baseline:
@@ -45,21 +44,29 @@ Docker environment with `docker-compose`. For macOS builds, follow the exact
 host, disk and toolchain requirements in [build.md](build.md) and the selected
 snapshot's `toolchain.lock.json`. Install the required Apple developer tools;
 their availability is an external prerequisite, not bundled in this repository.
-Re-establish access to the private repository with your own GitHub authentication
-and SSH agent. No source-access deploy key or custom Actions secret is needed.
+Authenticate to GitHub for pushing branches, merging pull requests and
+publishing releases. Configure the Git signing identity used for release tags.
+The current input locks use public sources.
 
 ```zsh
 git clone --branch packaging git@github.com:pu-shd/celeste.git celeste
 cd celeste
-git worktree add ../celeste-source main
+git worktree add --track -b main ../celeste-source origin/main
 ./scripts/bootstrap.sh --dev
 ./scripts/test.sh --local
 ./scripts/test.sh                       # ARM64 container checks used by CI
 ```
 
 Keep application PRs targeted at `main` and packaging PRs at `packaging`.
-The new clone's `main` is application source; old local branches with the same
-name in the retired Cartes checkout are not a setup template.
+The new clone's `main` is application source. To fetch SkyChart upstream changes
+in that worktree, add `upstream` with
+`git -C ../celeste-source remote add upstream https://github.com/pchev/skychart.git`.
+
+For releases, restore the Developer ID Application certificate with its private
+key, the App Store Connect notarization credentials and the existing Celeste
+Sparkle private key. The Sparkle public key in the repository lets installed
+copies verify updates. See [Signing setup](signing.md) for restoring and
+checking these credentials on the new Mac.
 
 In `../celeste-source`, the application gates are
 `./scripts/test.sh --container`, `./scripts/scan.sh --container` and
@@ -200,12 +207,12 @@ not a database copied from the operator account. Its recorded inputs are:
   `0002-macos-load-bundle-libraries-from-appdir.patch`, in that packaging tree.
 - Full installed-entry fingerprint:
   `f8cfa0fc1592c0dc83993f742819f379994f8a39104cd833b34610738ce44f73`,
-  still enforced by `config/upstream-profile-baseline.json`.
+  recorded for the original fixture. The current pin is in
+  `config/upstream-profile-baseline.json`.
 
-The binary is local and has not been archived remotely. Its exact reconstruction
-has not been verified. Discarding it means the existing native profile test will
-fail until a matching baseline is rebuilt or a replacement is reviewed.
-Source/container development and ordinary VM compilation can proceed meanwhile.
+The original binary was local. The reviewed reconstruction and its recovery
+archive are documented below. Code development, container checks, and ordinary
+VM compilation can proceed without the native profile fixture.
 
 To restore this prerequisite without keeping the old binary:
 
@@ -254,15 +261,23 @@ in the private repository `pu-shd/navceleste-archive` as
 `profile-baseline-4.3-5054-c2.tar.xz` (SHA-256 `76ef4a8e…`; the full value
 is in the catalog). The regenerable `prepared` inputs are omitted. Before
 upload, a fresh clone of that repository was restored into an empty sign root
-and passed the unchanged pin and tree check. On a new machine:
+and passed the pin and tree check. Carry the archive file to the new machine
+as a private backup. A copy of the archive is sufficient for the fixture
+restore. To retrieve a copy from GitHub, clone `pu-shd/navceleste-archive`
+with an account that can access it.
+
+In the directory containing the archive, set `CARTES_SIGN_ROOT` to your new
+signing workspace, then run:
 
 ```zsh
-gh repo clone pu-shd/navceleste-archive ../navceleste-archive
-cd ../navceleste-archive
 shasum -a 256 -c <<< "76ef4a8ee61211fa2c1f362cc7a0950f2734ac1a91d13c460e593dabd2314edb  profile-baseline-4.3-5054-c2.tar.xz"
 mkdir -p "$CARTES_SIGN_ROOT"
-tar -xJf profile-baseline-4.3-5054-c2.tar.xz -C "$CARTES_SIGN_ROOT"
+tar -xpJf profile-baseline-4.3-5054-c2.tar.xz -C "$CARTES_SIGN_ROOT"
 ```
+
+`tar -p` preserves the recorded file modes. The release gate checks those
+modes and file hashes against the manifest. The fixture includes retired
+upstream assets. Store it privately.
 
 With the baseline restored, the native test needs no new reconstruction or
 review. That repository also holds the rc.7 reports, logs and incoming-tag scan
