@@ -4,7 +4,7 @@ program ProductVersioning;
 {$mode objfpc}{$H+}
 uses SysUtils, cu_branding, cu_update_artifact;
 const
-  Asset = 'celeste-1.0.0-rc.13-macos-arm64.dmg';
+  Asset = 'celeste-1.0.1-macos-arm64.dmg';
   Digest = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 var Checks: Integer = 0;
 procedure Require(Value: Boolean; const Description: String);
@@ -14,9 +14,9 @@ begin
 end;
 begin
   try
-    Require(ProductVersion = '1.0.0-rc.13', 'Product prerelease version');
-    Require(ProductShortVersion = '1.0.0', 'Three-component display version');
-    Require(ProductBundleVersion = '1.0.0fc13', 'Apple final-candidate build version');
+    Require(ProductVersion = '1.0.1', 'Product release version');
+    Require(ProductShortVersion = '1.0.1', 'Three-component display version');
+    Require(ProductBundleVersion = '1.0.1', 'Apple release build version');
     Require(ProductUpstreamVersion = '4.3-5065', 'Separate upstream source version');
     Require(ProductBuildLabel('g0123456789ab') = ProductVersion +
       ' g0123456789ab (SkyChart ' + ProductUpstreamVersion + ')', 'Build label preserves provenance');
@@ -24,7 +24,7 @@ begin
       'Canonical product network version');
     Require(ProductReleaseNotesURL = ProductReleasesURL + '/tag/v' + ProductVersion,
       'Help points to the installed release');
-    Require(UpdateArtifactPrefix(ProductVersion) + '.dmg' = Asset, 'canonical candidate asset');
+    Require(UpdateArtifactPrefix(ProductVersion) + '.dmg' = Asset, 'canonical release asset');
     Require(UpdateArtifactPrefix('1.0.0') = 'celeste-1.0.0-macos-arm64', 'stable asset');
     Require(UpdateArtifactPrefix('1.0.0-rc.256') = '', 'invalid candidate number');
     Require(UpdateArtifactPrefix('1.0.0/other') = '', 'unexpected suffix');
