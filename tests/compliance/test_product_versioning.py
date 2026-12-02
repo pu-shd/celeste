@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_product_versions_have_one_canonical_definition_and_preserve_upstream_schema() -> None:
     identity = (ROOT / "skychart/cu_branding.pas").read_text()
     for name, value in {
-        "ProductVersion": "1.0.0-rc.12",
+        "ProductVersion": "1.0.0-rc.13",
         "ProductShortVersion": "1.0.0",
-        "ProductBundleVersion": "1.0.0fc12",
+        "ProductBundleVersion": "1.0.0fc13",
         "ProductUpstreamVersion": "4.3-5065",
     }.items():
         assert f"{name} = '{value}';" in identity
@@ -20,7 +20,7 @@ def test_product_versions_have_one_canonical_definition_and_preserve_upstream_sc
     assert "{$i cdc_version.inc}" in (ROOT / "skychart/u_constant.pas").read_text()
     for path in (ROOT / "skychart").rglob("*.pas"):
         if path.name != "cu_branding.pas":
-            assert "'1.0.0-rc.12'" not in path.read_text(encoding="latin1")
+            assert "'1.0.0-rc.13'" not in path.read_text(encoding="latin1")
 
 
 def test_product_display_and_network_versions_reference_the_canonical_unit() -> None:
