@@ -206,9 +206,10 @@ def _identity(constants: dict[str, str], source_unit_sha256: str) -> Identity:
         match = config.PRODUCT_VERSION_RE.fullmatch(constants["ProductVersion"])
         if (
             match is None
-            or int(match["n"]) > 255
+            or int(match["n"] or "0") > config.MAX_PRODUCT_RC
             or constants["ProductShortVersion"] != match["base"]
-            or constants["ProductBundleVersion"] != match["base"] + "fc" + match["n"]
+            or constants["ProductBundleVersion"]
+            != match["base"] + (f"fc{match['n']}" if match["n"] else "")
             or config.VERSION_RE.fullmatch(constants["ProductUpstreamVersion"] + "-c1") is None
         ):
             raise IntegrityError("inconsistent canonical product version")

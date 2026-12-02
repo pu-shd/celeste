@@ -1069,16 +1069,16 @@ def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
             for k in ("dmg", "source", "notices", "legal_archive", "sbom", "sums")
         ]
         notes = ctx.work() / "release-notes.md"
-        notes.write_text(
-            release_notes(
-                ctx.version,
-                prepared,
-                identity=branding.load(ctx.work() / "prepared/sources/skychart")
-                if config.PRODUCT_VERSION_RE.fullmatch(ctx.version)
-                else None,
-            )
-        )
         if not dry_run:
+            notes.write_text(
+                release_notes(
+                    ctx.version,
+                    prepared,
+                    identity=branding.load(ctx.work() / "prepared/sources/skychart")
+                    if config.PRODUCT_VERSION_RE.fullmatch(ctx.version)
+                    else None,
+                )
+            )
             st.begin("published")
         result = publish.publish(
             ctx.runner, pcfg.repo, tag, prepared["packaging_commit"], assets, notes, dry_run=dry_run

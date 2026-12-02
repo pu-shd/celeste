@@ -274,8 +274,8 @@ not downloaded code or signature verification, and do not ship in the app.
 
 The preferred fork source defines all product identity in
 `skychart/cu_branding.pas`; packaging reads its restricted constant expressions as
-data and never executes that source on the operator account. Product candidates
-use `1.0.0-rc.N`, currently `1.0.0-rc.9`. The requested version, upstream lock and
+data and never executes that source on the operator account. Use `X.Y.Z` for stable
+releases and `X.Y.Z-rc.N` for release candidates. The requested version, upstream lock and
 canonical source must agree before a build proceeds. Bundle names, executables,
 IDs and Apple version metadata are checked for all three applications before
 manifest generation and native testing. Artifact names and the source-tar prefix

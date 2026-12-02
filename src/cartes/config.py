@@ -16,8 +16,9 @@ from cartes.errors import ConfigError
 
 VERSION_RE = re.compile(r"^(?P<upstream>[0-9]+\.[0-9]+-[0-9]+)-c(?P<n>[0-9]+)$")
 PRODUCT_VERSION_RE = re.compile(
-    r"(?P<base>[1-9][0-9]{0,3}\.(?:0|[1-9][0-9]?)\.(?:0|[1-9][0-9]?))-rc\.(?P<n>[1-9][0-9]{0,2})"
+    r"(?P<base>[1-9][0-9]{0,3}\.(?:0|[1-9][0-9]?)\.(?:0|[1-9][0-9]?))(?:-rc\.(?P<n>[1-9][0-9]{0,2}))?"
 )
+MAX_PRODUCT_RC = 255
 ARCH = "arm64"  # Apple Silicon only
 
 _PATTERNS: dict[str, tuple[str, str]] = {
@@ -55,14 +56,26 @@ def _path(env: Mapping[str, str], name: str) -> Path:
     return path
 
 
+def product_version_order(version: str) -> tuple[int, int, int, int] | None:
+    match = PRODUCT_VERSION_RE.fullmatch(version)
+    if match is None:
+        return None
+    candidate = match["n"]
+    if candidate is not None and int(candidate) > MAX_PRODUCT_RC:
+        return None
+    major, minor, patch = (int(part) for part in match["base"].split("."))
+    # Within a product version the final release follows all permitted candidates.
+    return major, minor, patch, int(candidate) if candidate is not None else MAX_PRODUCT_RC + 1
+
+
 def parse_version(version: str) -> tuple[str, int]:
     product = PRODUCT_VERSION_RE.fullmatch(version)
-    if product is not None and int(product["n"]) <= 255:
-        return product["base"], int(product["n"])
+    if product is not None and int(product["n"] or "0") <= MAX_PRODUCT_RC:
+        return product["base"], int(product["n"] or "0")
     match = VERSION_RE.fullmatch(version)
     if not match:
         raise ConfigError(
-            f"release version {version!r} is invalid; expected a product X.Y.Z-rc.N "
+            f"release version {version!r} is invalid; expected X.Y.Z, X.Y.Z-rc.N "
             "(N=1..255) or historical <upstream>-c<N>"
         )
     return match["upstream"], int(match["n"])

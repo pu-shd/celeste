@@ -25,16 +25,8 @@ class UpdateSigning:
     public_key: str
 
 
-def _product_version(version: str) -> tuple[int, int, int, int] | None:
-    product = config.PRODUCT_VERSION_RE.fullmatch(version)
-    if product is None or int(product["n"]) > 255:
-        return None
-    major, minor, patch = (int(part) for part in product["base"].split("."))
-    return major, minor, patch, int(product["n"])
-
-
 def enabled(version: str) -> bool:
-    product = _product_version(version)
+    product = config.product_version_order(version)
     return product is not None and product >= (1, 0, 0, 11)
 
 
@@ -47,17 +39,18 @@ def _valid_base64(value: str, size: int) -> bool:
 
 
 def signing_settings(repo_root: Path, version: str) -> UpdateSigning | None:
-    product = _product_version(version)
+    product = config.product_version_order(version)
     if product is None or not enabled(version):
         return None
     path = repo_root / "config/sparkle-updates.json"
     try:
         settings = json.loads(path.read_text())
-        first = _product_version(settings["first_version"])
+        first = config.product_version_order(settings["first_version"])
         account = settings["keychain_account"]
         key = settings["public_key"]
         if (
             first is None
+            or first[3] > config.MAX_PRODUCT_RC
             or first < (1, 0, 0, 11)
             or not re.fullmatch(r"[A-Za-z0-9._-]{1,100}", account)
             or not _valid_base64(key, 32)

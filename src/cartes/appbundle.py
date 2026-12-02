@@ -16,11 +16,8 @@ RENDERER_LIBRARIES = tuple(
 
 def enabled(version: str) -> bool:
     """Earlier release candidates retain their original distribution layout."""
-    product = config.PRODUCT_VERSION_RE.fullmatch(version)
-    if product is None:
-        return False
-    major, minor, patch = (int(part) for part in product["base"].split("."))
-    return (major, minor, patch, int(product["n"])) >= (1, 0, 0, 10)
+    product = config.product_version_order(version)
+    return product is not None and product >= (1, 0, 0, 10)
 
 
 def bundle_path(relative: Path, identity: branding.Identity) -> Path:

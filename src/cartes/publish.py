@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from cartes import config
 from cartes.errors import CommandError, ConflictError, IntegrityError
 from cartes.fsutil import sha256_file
 from cartes.runner import Runner
@@ -144,6 +145,10 @@ def publish(
     steps = plan(runner, repo, tag, commit, assets)
     if dry_run:
         return {"dry_run": True, **steps}
+    version = tag.removeprefix("v")
+    product = config.PRODUCT_VERSION_RE.fullmatch(version)
+    stable = product is not None and product["n"] is None
+    title = f"Celeste {version}" if product is not None else f"Cartes du Ciel {tag}"
     by_name = {a.name: a for a in assets}
     with tempfile.TemporaryDirectory() as tmp:
         tmpdir = Path(tmp)
@@ -164,11 +169,11 @@ def publish(
                     "--repo",
                     repo,
                     "--draft",
-                    "--prerelease",
+                    *([] if stable else ["--prerelease"]),
                     "--target",
                     commit,
                     "--title",
-                    f"Cartes du Ciel {tag}",
+                    title,
                     "--notes-file",
                     str(notes),
                 ],
@@ -184,7 +189,8 @@ def publish(
                 raise IntegrityError(f"downloaded {a.name} hash {got} != verified {a.sha256}")
             urls[a.name] = f"https://github.com/{repo}/releases/download/{tag}/{a.name}"
     if not steps["already_published"]:
-        _gh(runner, ["release", "edit", tag, "--repo", repo, "--draft=false"])
+        visibility = ["--prerelease=false", "--latest"] if stable else []
+        _gh(runner, ["release", "edit", tag, "--repo", repo, "--draft=false", *visibility])
     if remote_tag_commit(runner, repo, tag) != commit:
         raise IntegrityError(f"tag {tag} does not point to packaging commit {commit}")
     return {"dry_run": False, **steps, "urls": urls}

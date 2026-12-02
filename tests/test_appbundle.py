@@ -27,7 +27,13 @@ def fixture(tmp_path: Path) -> tuple[Path, branding.Identity]:
 
 @pytest.mark.parametrize(
     ("version", "expected"),
-    [("4.3-5065-c7", False), ("1.0.0-rc.9", False), ("1.0.0-rc.10", True), ("1.1.0-rc.1", True)],
+    [
+        ("4.3-5065-c7", False),
+        ("1.0.0-rc.9", False),
+        ("1.0.0-rc.10", True),
+        ("1.1.0-rc.1", True),
+        ("1.0.1", True),
+    ],
 )
 def test_standalone_layout_preserves_historical_candidates(version: str, expected: bool) -> None:
     assert appbundle.enabled(version) is expected

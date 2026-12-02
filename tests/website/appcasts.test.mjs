@@ -88,3 +88,27 @@ test("unverified update assets remain announcements", async () => {
     assert.doesNotMatch(feeds["appcast-rc.xml"], /<enclosure/);
   }
 });
+
+test("the signed stable release reaches existing RC13 installations", async () => {
+  const version = "1.0.1";
+  const name = `celeste-${version}-macos-arm64.dmg`;
+  const url = `https://github.com/pu-shd/celeste/releases/download/v${version}/${name}`;
+  const published = release(version, {
+    assets: [{ name, state: "uploaded", size: 12345, digest: `sha256:${updateHash}` }],
+  });
+  const evidence = {
+    version,
+    architecture: "arm64",
+    distribution: [{ name, size: 12345, sha256: updateHash, url, sparkle_ed_signature: updateSignature }],
+  };
+  const feeds = await generateAppcasts(
+    async () => new Response(JSON.stringify([release("1.0.0-rc.13"), published])),
+    async (releaseVersion) => releaseVersion === version ? evidence : null,
+  );
+  for (const feed of Object.values(feeds)) {
+    assert.match(feed, /<sparkle:version>1\.0\.1<\/sparkle:version>/);
+    assert.ok(feed.includes(`<enclosure url="${url}" sparkle:edSignature="${updateSignature}"`));
+  }
+  assert.match(feeds["appcast-rc.xml"], /<sparkle:version>1\.0\.0fc13<\/sparkle:version>/);
+  assert.doesNotMatch(feeds["appcast.xml"], /<sparkle:version>1\.0\.0fc13<\/sparkle:version>/);
+});

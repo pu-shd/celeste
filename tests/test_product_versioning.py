@@ -27,6 +27,7 @@ def versioned_source(root: Path) -> Path:
 def test_product_candidate_version_is_distinct_from_the_upstream_counter() -> None:
     assert config.parse_version("1.0.0-rc.1") == ("1.0.0", 1)
     assert config.parse_version("1.0.0-rc.255") == ("1.0.0", 255)
+    assert config.parse_version("1.0.1") == ("1.0.1", 0)
     assert config.parse_version("4.3-5056-c8") == ("4.3-5056", 8)
 
 
@@ -39,6 +40,9 @@ def test_product_candidate_version_is_distinct_from_the_upstream_counter() -> No
         "1.00.0-rc.1",
         "1.0.0-rc.01",
         "1.100.0-rc.1",
+        "1.100.0",
+        "1.0.01",
+        "v1.0.1",
         "1.0.0-rc.1/../x",
         "1.0.0-rc.1;exit",
         "1.0.0-rc.1\n",
@@ -196,3 +200,38 @@ def test_manual_report_routes_only_to_the_canonical_bundle_with_mocked_processes
     assert opened == [["/usr/bin/open", "-W", "-n", str(dist / "Example Observatory.app")]]
     assert crashes == [("observatory", "observatory-varobs", "observatory-catgen", "xplanet")]
     assert {row["name"]: row["result"] for row in report["checks"]}["launch.skychart"] == "pass"
+
+
+def test_stable_product_matches_bundle_artifacts_and_evidence(
+    tmp_path: Path, repo_root: Path
+) -> None:
+    import json
+
+    from cartes.schemas import validate
+
+    source = versioned_source(tmp_path / "source")
+    unit = source / "skychart/cu_branding.pas"
+    unit.write_text(
+        unit.read_text()
+        .replace("1.0.0-rc.1", "1.0.1")
+        .replace("1.0.0fc1", "1.0.1")
+        .replace("'1.0.0'", "'1.0.1'")
+    )
+    identity = branding.load(source)
+    branding.validate_release_version(identity, "1.0.1", "4.3-5056")
+    assert package.dist_names("1.0.1", "arm64", identity=identity)["dmg"] == (
+        "observatory-1.0.1-macos-arm64.dmg"
+    )
+    dist = upstream_distribution(tmp_path)
+    branding.apply_to_distribution(dist, identity)
+    assert len(build.set_bundle_versions(dist, "4.3-5056", identity=identity)) == 3
+    for app in identity.applications:
+        info = plistlib.loads((dist / app.bundle_name / "Contents/Info.plist").read_bytes())
+        assert info["CFBundleShortVersionString"] == info["CFBundleVersion"] == "1.0.1"
+
+    record = json.loads((repo_root / "tests/fixtures/release-record.json").read_text())
+    record["version"] = "1.0.1"
+    with pytest.raises(ConfigError):
+        validate("release", record, repo_root, label="stable fixture")
+    record["product"] = branding.release_record(identity)
+    validate("release", record, repo_root, label="stable fixture")
