@@ -6,7 +6,7 @@
       "name": "skychart",
       "url": "https://github.com/pu-shd/celeste.git",
       "ref": "refs/heads/main",
-      "commit": "132f1288e48d960b4ad0ae4fda1bd675e7014092",
+      "commit": "152b3a5d51d8205487f19524e8cf1ee9a5fb355f",
       "license": "GPL-2.0-or-later (application); components and libraries carry individual licenses",
       "license_files": [
         "skychart/gpl.txt",

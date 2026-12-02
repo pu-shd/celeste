@@ -748,7 +748,7 @@ def sign_stage(ctx: Context) -> dict[str, Any]:
             branding.validate_distribution(signed, expected=identity)
             app = appbundle.embed(ctx.runner, signed, identity)
             if sparkle.enabled(ctx.version):
-                sparkle.install(ctx.work() / "prepared/sources", app, ctx.version)
+                sparkle.install(ctx.work() / "prepared/sources", app, ctx.version, ctx.repo_root)
         entries = inventory.scan(signed)
         order = sign.sign_tree(ctx.runner, signed, entries, scfg.identity, entitlements)
         checks = sign.verify_tree(ctx.runner, signed, order, scfg.team_id)
@@ -985,7 +985,16 @@ def verify_stage(
             "sums": sums,
             "native_final_report": kept,
         }
-        data = {"checks": [c.as_dict() for c in checks], "native_final": final}
+        data: dict[str, Any] = {"checks": [c.as_dict() for c in checks], "native_final": final}
+        if update_signing := sparkle.signing_settings(ctx.repo_root, ctx.version):
+            runtime = next((a for a in upstream.archives if a.name == "sparkle-runtime"), None)
+            if runtime is None or runtime.format != "sparkle-framework":
+                raise IntegrityError("the release lock is missing the Sparkle runtime archive")
+            cache = ctx.work() / "prepared/cache"
+            cached_runtime = cache / f"{runtime.name}-{runtime.version}-{runtime.sha256[:12]}"
+            data["sparkle_ed_signature"] = sparkle.sign_update(
+                ctx.runner, cached_runtime, runtime.sha256, dmg_copy, update_signing
+            )
         st.complete("verified", outputs, data)
         return data
 
@@ -1051,6 +1060,10 @@ def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
         if prepared["provisional"] or prepared["toolchain_status"] != "verified":
             raise StateError("provisional builds cannot be published")
         _require_license_clearance(ctx.repo_root, prepared)
+        if sparkle.signing_settings(ctx.repo_root, ctx.version) and not st.data("verified").get(
+            "sparkle_ed_signature"
+        ):
+            raise StateError("the verified disk image is missing its Sparkle signature")
         assets = [
             publish.Asset(st.output("verified", k), st.stage("verified")["outputs"][k]["sha256"])
             for k in ("dmg", "source", "notices", "legal_archive", "sbom", "sums")
@@ -1165,6 +1178,10 @@ def evidence(
             if h["event"].startswith(("begin", "resume"))
         ],
     }
+    if update_signature := st.data("verified").get("sparkle_ed_signature"):
+        dmg_name = st.output("verified", "dmg").name
+        asset = next(item for item in record["distribution"] if item["name"] == dmg_name)
+        asset["sparkle_ed_signature"] = update_signature
     if config.PRODUCT_VERSION_RE.fullmatch(ctx.version):
         identity = branding.load(ctx.work() / "prepared/sources/skychart")
         branding.validate_release_version(

@@ -67,7 +67,7 @@ def safe_extract(archive: Path, dest: Path, sha256: str) -> list[str]:
 
 
 def extract_sparkle(archive: Path, destination: Path, sha256: str) -> None:
-    """Extract the release framework and license with its internal symlinks."""
+    """Extract the release framework, license, and signing tools."""
     verify_hash(archive, sha256)
     if destination.is_symlink():
         raise IntegrityError("Sparkle extraction destination is a symlink")
@@ -80,6 +80,11 @@ def extract_sparkle(archive: Path, destination: Path, sha256: str) -> None:
             members = []
             for member in source.getmembers():
                 name = _check_member_name(member.name)
+                if name.as_posix() in ("bin/generate_keys", "bin/sign_update"):
+                    if not member.isfile():
+                        raise IntegrityError(f"Sparkle signing tool must be a regular file: {name}")
+                    members.append(member)
+                    continue
                 if not name.parts or name.parts[0] not in ("Sparkle.framework", "LICENSE"):
                     continue
                 if not (member.isfile() or member.isdir() or member.issym()):

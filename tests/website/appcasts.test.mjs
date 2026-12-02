@@ -37,3 +37,54 @@ test("a repository without stable releases serves a valid empty stable feed", as
 test("a Releases API error stops generation before writing either feed", async () => {
   await assert.rejects(generateAppcasts(async () => new Response("", { status: 503 })), /503/);
 });
+
+const updateVersion = "1.0.0-rc.14";
+const updateName = `celeste-${updateVersion}-macos-arm64.dmg`;
+const updateUrl = `https://github.com/pu-shd/celeste/releases/download/v${updateVersion}/${updateName}`;
+const updateHash = "a".repeat(64);
+const updateSignature = Buffer.alloc(64, 0xa5).toString("base64");
+
+function updateRelease(changes = {}) {
+  return release(updateVersion, {
+    assets: [{ name: updateName, state: "uploaded", size: 12345, digest: `sha256:${updateHash}`, ...changes }],
+  });
+}
+
+function updateEvidence(changes = {}) {
+  return {
+    version: updateVersion,
+    architecture: "arm64",
+    distribution: [{ name: updateName, size: 12345, sha256: updateHash, url: updateUrl,
+      sparkle_ed_signature: updateSignature, ...changes }],
+  };
+}
+
+test("verified Sparkle signatures enable in-place upgrades for key-bearing builds", async () => {
+  const feeds = await generateAppcasts(
+    async () => new Response(JSON.stringify([updateRelease()])),
+    async () => updateEvidence(),
+  );
+  const feed = feeds["appcast-rc.xml"];
+  assert.match(feed, /<sparkle:belowVersion>1\.0\.0fc13<\/sparkle:belowVersion>/);
+  assert.ok(feed.includes(`<enclosure url="${updateUrl}"`));
+  assert.ok(feed.includes(`sparkle:edSignature="${updateSignature}" length="12345"`));
+  assert.doesNotMatch(feeds["appcast.xml"], /<enclosure/);
+});
+
+test("unverified update assets remain announcements", async () => {
+  const inputs = [
+    [updateRelease(), null],
+    [updateRelease({ digest: `sha256:${"e".repeat(64)}` }), updateEvidence()],
+    [updateRelease({ size: 12346 }), updateEvidence()],
+    [updateRelease(), updateEvidence({ url: "https://example.com/update.dmg" })],
+    [updateRelease(), updateEvidence({ sparkle_ed_signature: "bad signature" })],
+  ];
+  for (const [published, evidence] of inputs) {
+    const feeds = await generateAppcasts(
+      async () => new Response(JSON.stringify([published])),
+      async () => evidence,
+    );
+    assert.match(feeds["appcast-rc.xml"], /celeste\/releases\/tag\/v1\.0\.0-rc\.14/);
+    assert.doesNotMatch(feeds["appcast-rc.xml"], /<enclosure/);
+  }
+});
