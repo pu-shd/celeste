@@ -19,7 +19,7 @@ def test_packaging_pins_the_reviewed_4_3_5065_fork_merge(
     from cartes import locks
 
     lock = locks.load_upstream(repo_root)
-    assert lock.source("skychart").commit == "132f1288e48d960b4ad0ae4fda1bd675e7014092"
+    assert lock.source("skychart").commit == "152b3a5d51d8205487f19524e8cf1ee9a5fb355f"
     assert lock.raw["based_on"]["commit"] == "9679815d1063e55902353d682d431e5cdd36376c"
     assert lock.upstream_version == "4.3-5065"
 
