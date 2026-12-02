@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import io
 import json
 import shutil
@@ -253,7 +254,11 @@ def source_archive(
     members[f"{prefix}/packaging/{packaging.name}"] = packaging
     members[f"{prefix}/LICENSE-NOTICES.txt"] = notices
     partial = dest.with_name(dest.name + ".partial")
-    with tarfile.open(partial, "w:gz", format=tarfile.PAX_FORMAT, compresslevel=9) as tf:
+    with (
+        partial.open("wb") as stream,
+        gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0, compresslevel=9) as gz,
+        tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as tf,
+    ):
         info = _reset(tarfile.TarInfo(f"{prefix}/SOURCE-MANIFEST.json"))
         info.size = len(manifest)
         info.mode = 0o644
