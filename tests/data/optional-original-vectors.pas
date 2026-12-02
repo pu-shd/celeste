@@ -92,10 +92,9 @@ begin
         About := Tf_about.Create(nil);
         try
           About.Show; Application.ProcessMessages;
-          About.PageControl1.ActivePage := About.Page2; Application.ProcessMessages;
-          Require(About.Memo1.IsVisible and (Pos(OptionalHipTerms, About.Memo1.Text) > 0),
+          Require(About.CreditsMemo.IsVisible and (Pos(OptionalHipTerms, About.CreditsMemo.Text) > 0),
             'Actual visible About Authors tab contains exact installed ESA credit');
-          Require(Pos('Patrick Chevalley', About.Memo1.Text) > 0, 'Actual About retains original author');
+          Require(Pos('Patrick Chevalley', About.CreditsMemo.Text) > 0, 'Actual About retains original author');
           Require(About.ScriptCredit.Caption = 'made using RemObjects Pascal Script', 'Actual About retains required Script credit');
         finally About.Free; end;
         AppendOptionalHipCredit(Memo, Root);

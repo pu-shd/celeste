@@ -124,8 +124,8 @@
       "class": "Tf_about",
       "unit": "pu_about",
       "ancestor": "TForm",
-      "minimum_components": 22,
-      "sha256": "93c192e7d39132a95dfd80961a2e28ccff7a252e76e8961b93493a34ceabcd2f"
+      "minimum_components": 7,
+      "sha256": "b14b758e57d3fd2fa425eb0a6ca36d49894282360d9586449b54b8290d8a0b8a"
     },
     {
       "path": "skychart/pu_addlabel.lfm",

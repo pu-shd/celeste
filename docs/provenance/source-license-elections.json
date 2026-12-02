@@ -455,16 +455,6 @@
       ]
     },
     {
-      "path": "skychart/pu_about.lfm",
-      "original_sha256": "93c192e7d39132a95dfd80961a2e28ccff7a252e76e8961b93493a34ceabcd2f",
-      "scan_expression": "GPL-2.0-only",
-      "effective_expression": "GPL-2.0-or-later",
-      "reason": "Paired original GPL2-or-later application unit includes this form resource; embedded license-display text is not an additional operative grant.",
-      "supporting_evidence": [
-        "skychart/pu_about.pas"
-      ]
-    },
-    {
       "path": "varobs/splashunit.lfm",
       "original_sha256": "f7ca47952f42198d22f0e3dfb75981a89c61bcb2441e675a723ba7234aacced7",
       "scan_expression": "GPL-1.0-or-later",
@@ -531,7 +521,6 @@
     "skychart/library/wcs/imhfile.c": "2193ddec23832d132d4914476a1989ce207343e22623364ad5e84c2393958c2a",
     "skychart/library/wcs/webread.c": "56cffd969c55b3dbd366e254bbe3c35864dc24cfdccb9d88d04b2e05db391eef",
     "skychart/library/wcs/worldpos.c": "63ba1d6688eaceb1dc667322a143c071e8278ddbf61944caccd0e2eda2dfb367",
-    "skychart/pu_about.pas": "aee00b876eb71f73ac77a76573c81e9fe25a9bb61f268a353e947d37a19e9c08",
     "varobs/splashunit.pas": "115aa0df978619ced4dcdd82e425e73a7ccc60d429b67c1f720c06e7461f8ad9",
     "docs/provenance/component-finding-review.md": "5cb59d2faa77faba359657b6f1e120d3d659b4a239a955ce76f252b6e984971a",
     "LICENSES/LGPL-2.1-or-later.txt": "5749785c8bdefafcb5d798270ed0a967036fe2ca63dcedade1627565dfef81d2",

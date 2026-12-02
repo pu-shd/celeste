@@ -4947,7 +4947,7 @@ end;
 
 procedure Tf_main.MenuReleaseNotesClick(Sender: TObject);
 begin
-  ShowReleaseNotes(False);
+  ExecuteFile(ProductReleaseNotesURL);
 end;
 
 procedure Tf_main.SetupTimeExecute(Sender: TObject);
