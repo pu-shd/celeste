@@ -6846,7 +6846,7 @@ begin
   def_cfgsc.ShowEquator := False;
   def_cfgsc.ShowMilkyWay := True;
   def_cfgsc.FillMilkyWay := True;
-  def_cfgsc.LinemodeMilkyway := True;
+  def_cfgsc.LinemodeMilkyway := False;
   def_cfgsc.showstars := True;
   def_cfgsc.shownebulae := True;
   def_cfgsc.showline := True;
