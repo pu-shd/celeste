@@ -747,6 +747,32 @@
       },
       "after": null
     },
+    "skychart/pu_about.lfm": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 19,
+      "evidence": "docs/provenance/rc12-about.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "19b1e393f04744b64cd748d9ab6a07821970af5a"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "b1dd6a3875eddb13b67048aa470db0e95266247d"
+      }
+    },
+    "skychart/pu_about.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 19,
+      "evidence": "docs/provenance/rc12-about.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "a3ea6ae0eeaadf11dd19a74487bd293eb55fc5be"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "332ed468639bd3a082fc7f806235f46a51d7f9d2"
+      }
+    },
     "skychart/pu_calendar.pas": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,
@@ -783,7 +809,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "90ce4bd6098406af91523cbdf599905cdfe48120"
+        "git_blob_sha1": "de463f10b6822df256b568db7916a0a9e8cd499b"
       }
     },
     "skychart/pu_observatory_db.pas": {

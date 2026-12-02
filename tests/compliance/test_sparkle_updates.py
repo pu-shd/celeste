@@ -38,6 +38,23 @@ def test_settings_use_the_native_sparkle_preference() -> None:
     )
 
 
+def test_settings_button_and_download_use_the_sparkle_update_result() -> None:
+    sparkle = (ROOT / "skychart/cu_sparkle_updates.pas").read_text()
+    assert "ObjCSelector('checkNow:')" in sparkle
+    assert "if not CheckForSparkleUpdates then" in sparkle
+    assert "message 'updater:didFindValidUpdate:'" in sparkle
+    assert "QueueUpdateDownload(StrPas(Version.UTF8String))" in sparkle
+    assert "SetAutomaticUpdateDownloads(Sender.state = NSOnState)" in sparkle
+
+
+def test_help_release_notes_link_uses_the_installed_version() -> None:
+    main = (ROOT / "skychart/pu_main.pas").read_text(encoding="latin1")
+    handler = main.split("procedure Tf_main.MenuReleaseNotesClick", 1)[1].split("end;", 1)[0]
+    branding = (ROOT / "skychart/cu_branding.pas").read_text()
+    assert "ExecuteFile(ProductReleaseNotesURL)" in handler
+    assert "ProductReleasesURL + '/tag/v' + ProductVersion" in branding
+
+
 def test_releases_refresh_the_packaging_branch_pages_workflow() -> None:
     workflow = (ROOT / ".github/workflows/pages.yml").read_text()
     assert "types: [published, edited, deleted, unpublished]" in workflow

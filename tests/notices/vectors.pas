@@ -13,7 +13,7 @@ begin
   Application.Initialize;
   Application.CreateForm(Tf_about,f_about);
   f_about.Show; Application.ProcessMessages;
-  Require(f_about.PageControl1.ActivePage=f_about.Page1,'About default tab');
+  Require(f_about.CreditsMemo.IsVisible,'single credits view');
   Require(f_about.ScriptCredit<>nil,'credit created');
   Require(f_about.ScriptWebsite<>nil,'website created');
   Require(f_about.ScriptCredit.Caption='made using RemObjects Pascal Script','credit text');
@@ -21,9 +21,9 @@ begin
   Require(f_about.ScriptCredit.IsVisible,'credit visible');
   Require(f_about.ScriptWebsite.IsVisible,'URL visible');
   Require(Assigned(f_about.ScriptWebsite.OnClick),'website link bound; not clicked');
-  Require(f_about.ScriptCredit.Top+f_about.ScriptCredit.Height<=f_about.Page1.ClientHeight,'credit fits');
-  Require(f_about.ScriptWebsite.Top+f_about.ScriptWebsite.Height<=f_about.Page1.ClientHeight,'URL fits');
-  Require(f_about.ScriptWebsite.Left+f_about.ScriptWebsite.Width<=f_about.Page1.ClientWidth,'URL width fits');
+  Require(f_about.ScriptCredit.Top+f_about.ScriptCredit.Height<=f_about.ClientHeight,'credit fits');
+  Require(f_about.ScriptWebsite.Top+f_about.ScriptWebsite.Height<=f_about.ClientHeight,'URL fits');
+  Require(f_about.ScriptWebsite.Left+f_about.ScriptWebsite.Width<=f_about.ClientWidth,'URL width fits');
   f_about.SetLang;
   Require(f_about.ScriptCredit.Caption='made using RemObjects Pascal Script','credit survives language refresh');
   Require(f_about.ScriptCredit.IsVisible and f_about.ScriptWebsite.IsVisible,'credit stays visible');

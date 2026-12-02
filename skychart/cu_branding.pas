@@ -9,9 +9,9 @@ interface
 const
   ProductName = 'Celeste';
   ProductSlug = 'celeste';
-  ProductVersion = '1.0.0-rc.11';
+  ProductVersion = '1.0.0-rc.12';
   ProductShortVersion = '1.0.0';
-  ProductBundleVersion = '1.0.0fc11';
+  ProductBundleVersion = '1.0.0fc12';
   ProductUpstreamVersion = '4.3-5065';
   VarObsName = ProductName + ' VarObs';
   CatGenName = ProductName + ' CatGen';
@@ -28,6 +28,8 @@ const
   ProductSupportURL = 'https://github.com/pu-shd/celeste/issues';
   ProductHelpURL = 'https://github.com/pu-shd/celeste#readme';
   ProductReleasesURL = 'https://github.com/pu-shd/celeste/releases';
+  ProductLicenseURL = ProductHomeURL + '/blob/main/LICENSES/GPL-3.0-or-later.txt';
+  UpstreamProjectName = 'SkyChart / Cartes du Ciel';
   ProductDataDirectoryName = ProductName;
   PreviousProductName = 'NavCeleste';
   LegacyProductName = 'SkyChart';
@@ -40,6 +42,7 @@ const
 
 function FindCelesteBundleContents(const ExecutablePath: String): String;
 function ProductBuildLabel(const Revision: String): String;
+function ProductReleaseNotesURL: String;
 function ProductUserAgent(const Version: String): String;
 function ProductText(const Value: String): String;
 
@@ -71,6 +74,11 @@ end;
 function ProductBuildLabel(const Revision: String): String;
 begin
   Result := ProductVersion + ' ' + Revision + ' (SkyChart ' + ProductUpstreamVersion + ')';
+end;
+
+function ProductReleaseNotesURL: String;
+begin
+  Result := ProductReleasesURL + '/tag/v' + ProductVersion;
 end;
 
 function ProductUserAgent(const Version: String): String;

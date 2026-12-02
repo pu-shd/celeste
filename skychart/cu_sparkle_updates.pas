@@ -16,7 +16,7 @@ procedure ShowSparkleSettings;
 
 implementation
 
-uses CocoaAll;
+uses CocoaAll, SysUtils, cu_branding, cu_update_downloads;
 
 type
   NSObjectClass = class of NSObject;
@@ -32,16 +32,23 @@ type
     procedure checkForUpdates(Sender: id); message 'checkForUpdates:';
     function updater: TSparkleUpdater; message 'updater';
   end;
+  TSparkleUpdateItem = objcclass external name 'SUAppcastItem' (NSObject)
+    function displayVersionString: NSString; message 'displayVersionString';
+  end;
   TSparkleSettingsTarget = objcclass(NSObject)
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
+    procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
+    procedure checkNow(Sender: NSButton); message 'checkNow:';
+    procedure didFindUpdate(Updater: TSparkleUpdater; Item: TSparkleUpdateItem);
+      message 'updater:didFindValidUpdate:';
   end;
 
 var
   Controller: TSparkleController;
   SettingsTarget: TSparkleSettingsTarget;
   SettingsWindow: NSWindow;
-  AutoCheck: NSButton;
-  UnavailableLabel: NSTextField;
+  AutoCheck, AutoDownload: NSButton;
+  DownloadLocationLabel: NSTextField;
 
 procedure StartSparkleUpdates;
 var
@@ -65,9 +72,12 @@ begin
   if (Framework = nil) or not Framework.load then Exit;
   ControllerClass := NSObjectClass(NSClassFromString(NSStr('SPUStandardUpdaterController')));
   if ControllerClass <> nil then
+  begin
+    if SettingsTarget = nil then SettingsTarget := TSparkleSettingsTarget.alloc.init;
     Controller := TSparkleController(
-      TSparkleController(ControllerClass.alloc).initWithStartingUpdater(True, nil, nil)
+      TSparkleController(ControllerClass.alloc).initWithStartingUpdater(True, SettingsTarget, nil)
     );
+  end;
 end;
 
 function CheckForSparkleUpdates: Boolean;
@@ -80,49 +90,96 @@ end;
 procedure TSparkleSettingsTarget.automaticChecksChanged(Sender: NSButton);
 begin
   if Controller <> nil then
+  begin
     Controller.updater.setAutomaticallyChecksForUpdates(Sender.state = NSOnState);
+    AutoDownload.setEnabled(Sender.state = NSOnState);
+  end;
+end;
+
+procedure TSparkleSettingsTarget.automaticDownloadsChanged(Sender: NSButton);
+begin
+  SetAutomaticUpdateDownloads(Sender.state = NSOnState);
+end;
+
+procedure TSparkleSettingsTarget.checkNow(Sender: NSButton);
+begin
+  if not CheckForSparkleUpdates then
+    NSWorkspace.sharedWorkspace.openURL(NSURL.URLWithString(NSStr(ProductReleasesURL)));
+end;
+
+procedure TSparkleSettingsTarget.didFindUpdate(Updater: TSparkleUpdater; Item: TSparkleUpdateItem);
+var
+  Version: NSString;
+begin
+  Version := Item.displayVersionString;
+  if Version <> nil then QueueUpdateDownload(StrPas(Version.UTF8String));
 end;
 
 procedure ShowSparkleSettings;
 var
   View: NSView;
   Updater: TSparkleUpdater;
+  CheckNowButton: NSButton;
+  ChecksEnabled: Boolean;
 begin
   StartSparkleUpdates;
   if SettingsWindow = nil then
   begin
     SettingsWindow := NSWindow.alloc.initWithContentRect_styleMask_backing_defer(
-      NSMakeRect(0, 0, 350, 88), NSTitledWindowMask or NSClosableWindowMask,
+      NSMakeRect(0, 0, 360, 143), NSTitledWindowMask or NSClosableWindowMask,
       NSBackingStoreBuffered, False
     );
     SettingsWindow.setTitle(NSStr('Settings'));
     SettingsWindow.setReleasedWhenClosed(False);
     View := NSView(SettingsWindow.contentView);
-    SettingsTarget := TSparkleSettingsTarget.alloc.init;
-    AutoCheck := NSButton.alloc.initWithFrame(NSMakeRect(20, 48, 310, 20));
+    if SettingsTarget = nil then SettingsTarget := TSparkleSettingsTarget.alloc.init;
+    AutoCheck := NSButton.alloc.initWithFrame(NSMakeRect(20, 106, 320, 20));
     AutoCheck.setButtonType(NSSwitchButton);
     AutoCheck.setTitle(NSStr('Automatically check for updates'));
     AutoCheck.setTarget(SettingsTarget);
     AutoCheck.setAction(ObjCSelector('automaticChecksChanged:'));
     View.addSubview(AutoCheck);
     AutoCheck.release;
-    UnavailableLabel := NSTextField.alloc.initWithFrame(NSMakeRect(20, 18, 310, 20));
-    UnavailableLabel.setStringValue(NSStr('Automatic update checks are unavailable.'));
-    UnavailableLabel.setEditable(False);
-    UnavailableLabel.setBordered(False);
-    UnavailableLabel.setDrawsBackground(False);
-    View.addSubview(UnavailableLabel);
-    UnavailableLabel.release;
+    AutoDownload := NSButton.alloc.initWithFrame(NSMakeRect(20, 80, 320, 20));
+    AutoDownload.setButtonType(NSSwitchButton);
+    AutoDownload.setTitle(NSStr('Automatically download updates'));
+    AutoDownload.setTarget(SettingsTarget);
+    AutoDownload.setAction(ObjCSelector('automaticDownloadsChanged:'));
+    View.addSubview(AutoDownload);
+    AutoDownload.release;
+    DownloadLocationLabel := NSTextField.alloc.initWithFrame(NSMakeRect(36, 56, 304, 18));
+    DownloadLocationLabel.setEditable(False);
+    DownloadLocationLabel.setSelectable(False);
+    DownloadLocationLabel.setBordered(False);
+    DownloadLocationLabel.setDrawsBackground(False);
+    View.addSubview(DownloadLocationLabel);
+    DownloadLocationLabel.release;
+    CheckNowButton := NSButton.alloc.initWithFrame(NSMakeRect(16, 14, 160, 32));
+    CheckNowButton.setBezelStyle(NSRoundedBezelStyle);
+    CheckNowButton.setTitle(NSStr(rsCheckForUpdates));
+    CheckNowButton.setTarget(SettingsTarget);
+    CheckNowButton.setAction(ObjCSelector('checkNow:'));
+    View.addSubview(CheckNowButton);
+    CheckNowButton.release;
     SettingsWindow.center;
   end;
   Updater := nil;
   if Controller <> nil then Updater := Controller.updater;
+  ChecksEnabled := (Updater <> nil) and Updater.automaticallyChecksForUpdates;
   AutoCheck.setEnabled(Updater <> nil);
-  UnavailableLabel.setHidden(Updater <> nil);
-  if (Updater <> nil) and Updater.automaticallyChecksForUpdates then
+  AutoDownload.setEnabled(ChecksEnabled);
+  if Updater <> nil then
+    DownloadLocationLabel.setStringValue(NSStr('Disk images are saved to Downloads.'))
+  else
+    DownloadLocationLabel.setStringValue(NSStr('Automatic updates require macOS 12 or later.'));
+  if ChecksEnabled then
     AutoCheck.setState(NSOnState)
   else
     AutoCheck.setState(NSOffState);
+  if AutomaticUpdateDownloads then
+    AutoDownload.setState(NSOnState)
+  else
+    AutoDownload.setState(NSOffState);
   SettingsWindow.makeKeyAndOrderFront(nil);
 end;
 

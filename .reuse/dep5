@@ -280,10 +280,6 @@ Files: skychart/pu_splash.lfm
 Copyright: Copyright (C) '
 License: GPL-2.0-or-later
 
-Files: skychart/pu_about.lfm
-Copyright: Copyright (C) 1989, 1991 Free Software Foundation, Inc.
-License: GPL-2.0-or-later
-
 Files: skychart/chealpix.pas
 Copyright: Copyright (C) 1997-2012 Krzysztof M. Gorski, Eric Hivon, Martin Reinecke,
 License: GPL-2.0-or-later
