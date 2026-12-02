@@ -28,6 +28,20 @@ runs in GitHub Actions and the build VM (or build account) has no access to them
    The profile name is configuration, not isolation: any process running as the operator
    can use it, which is why compilation runs as a different account.
 
+## Sparkle update signing
+
+Starting with `1.0.0-rc.13`, release verification also requires the Celeste
+Sparkle Ed25519 key in the operator's login Keychain. The account and public
+key are pinned in `config/sparkle-updates.json`. The release tooling checks
+the Keychain public key before signing and verifies the signature on the
+finished DMG. GitHub Actions and the build VM use public data only.
+
+On a fresh signing Mac, restore the private key from the protected operator
+backup using `generate_keys --account io.github.pu-shd.celeste.sparkle -f <backup>`.
+Use the `generate_keys` tool in `prepared/sources/sparkle-runtime/bin`, extracted
+from the pinned Sparkle 2.10.1 archive. Run it with the same account and `-p`
+to verify that its public key matches the repository configuration.
+
 ## What the stages do
 
 **sign** — copies the tested candidate into a fresh `signed/` directory, then signs
@@ -55,7 +69,8 @@ logs are kept in `…/logs/` with only nonsecret fields.
 (`--type open --context context:primary-signature`) and on each app inside the mounted
 DMG (`--type execute`), and requires `accepted` with `source=Notarized Developer ID`.
 It compares the mounted contents with the stapled manifest and imports the final native
-test report.
+test report. For builds with Sparkle update signing, it signs the final DMG
+with the pinned Sparkle tools and includes the verified signature in release evidence.
 
 ## Entitlements
 

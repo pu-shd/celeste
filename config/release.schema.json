@@ -186,11 +186,14 @@
         "type": "object",
         "additionalProperties": false,
         "required": ["name", "size", "sha256", "url"],
+        "if": {"required": ["sparkle_ed_signature"]},
+        "then": {"properties": {"name": {"pattern": "\\.dmg$"}}},
         "properties": {
           "name": {"type": "string"},
           "size": {"type": "integer", "minimum": 1},
           "sha256": {"$ref": "#/$defs/sha256"},
-          "url": {"type": "string"}
+          "url": {"type": "string"},
+          "sparkle_ed_signature": {"type": "string", "pattern": "^[A-Za-z0-9+/]{86}==$"}
         }
       }
     },

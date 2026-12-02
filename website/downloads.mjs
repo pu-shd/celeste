@@ -25,18 +25,19 @@ export function selectDownloads(releases, { requireDiskImage = false } = {}) {
 
     const tag = release.tag_name;
     const assetName = `celeste-${tag.replace(/^v/, "")}-macos-arm64.dmg`;
-    const hasDiskImage = release.assets?.some(
+    const diskImage = release.assets?.find(
       (asset) => asset.name === assetName && asset.state === "uploaded",
     );
-    if (requireDiskImage && !hasDiskImage) continue;
+    if (requireDiskImage && !diskImage) continue;
     channels[channel] = {
       tag,
       version,
       publishedAt: release.published_at,
       notes: `${releasesPage}/tag/${encodeURIComponent(tag)}`,
-      download: hasDiskImage
+      download: diskImage
         ? `${releasesPage}/download/${encodeURIComponent(tag)}/${assetName}`
         : null,
+      diskImage: diskImage ? { name: assetName, size: diskImage.size, digest: diskImage.digest } : null,
     };
   }
   return channels;

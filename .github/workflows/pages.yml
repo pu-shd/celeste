@@ -3,10 +3,10 @@ name: Download site
 on:
   pull_request:
     branches: [packaging]
-    paths: ['website/**', 'tests/website/**', 'scripts/generate-appcasts.mjs', '.github/workflows/pages.yml']
+    paths: ['website/**', 'tests/website/**', 'scripts/generate-appcasts.mjs', 'config/sparkle-updates.json', 'releases/**', '.github/workflows/pages.yml']
   push:
     branches: [packaging]
-    paths: ['website/**', 'tests/website/**', 'scripts/generate-appcasts.mjs', '.github/workflows/pages.yml']
+    paths: ['website/**', 'tests/website/**', 'scripts/generate-appcasts.mjs', 'config/sparkle-updates.json', 'releases/**', '.github/workflows/pages.yml']
   workflow_dispatch:
   release:
     types: [published, edited, deleted, unpublished]
