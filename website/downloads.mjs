@@ -44,20 +44,29 @@ export function selectDownloads(releases, { requireDiskImage = false } = {}) {
 }
 
 export async function loadDownloads(fetchPage = fetch, options) {
+  const request = (url) => fetchPage(url, {
+    headers: { Accept: "application/vnd.github+json" },
+    signal: AbortSignal.timeout(8000),
+  });
   const releases = [];
   for (let page = 1; ; page += 1) {
-    const response = await fetchPage(`${api}?per_page=100&page=${page}`, {
-      headers: { Accept: "application/vnd.github+json" },
-      signal: AbortSignal.timeout(8000),
-    });
+    const response = await request(`${api}?per_page=100&page=${page}`);
     if (!response.ok) throw new Error(`GitHub Releases returned ${response.status}`);
     const entries = await response.json();
     if (!Array.isArray(entries)) throw new Error("Invalid GitHub Releases response");
     releases.push(...entries);
-    if (!response.headers.get("link")?.includes('rel="next"')) {
-      return selectDownloads(releases, options);
-    }
+    if (!response.headers.get("link")?.includes('rel="next"')) break;
   }
+  const downloads = selectDownloads(releases, options);
+  if (downloads.stable) return downloads;
+
+  // GitHub can expose a newly published stable release here before updating its listing.
+  const latest = await request(`${api}/latest`).catch(() => null);
+  const release = latest?.ok ? await latest.json().catch(() => null) : null;
+  if (release?.published_at) {
+    downloads.stable = selectDownloads([release], options).stable;
+  }
+  return downloads;
 }
 
 function showChannel(name, release) {
