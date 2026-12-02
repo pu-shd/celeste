@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import io
 import os
 import subprocess
@@ -77,6 +78,9 @@ def test_source_archive_and_checksums(tmp_path: Path) -> None:
         ]
     )
     first = out.read_bytes()
+    with gzip.GzipFile(fileobj=io.BytesIO(first)) as compressed:
+        compressed.read(1)
+        assert compressed.mtime == 0
     package.source_archive(tmp_path / "src.tar.gz", "4.3-5054-c1", snapshots, pkg, notices)
     assert out.read_bytes() == first, "source archive must be reproducible"
     with pytest.raises(IntegrityError, match="mismatch"):
