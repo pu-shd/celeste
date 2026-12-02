@@ -70,3 +70,22 @@ test("looks on later pages for both release channels", async () => {
 test("reports REST errors so the interface can point to the release listing", async () => {
   await assert.rejects(loadDownloads(async () => new Response("", { status: 403 })), /403/);
 });
+
+test("uses the latest endpoint when the release listing has not indexed the stable release", async () => {
+  const { stable, candidate } = await loadDownloads(async (url) => new Response(
+    JSON.stringify(url.endsWith("/releases/latest")
+      ? release("v1.0.1")
+      : [release("v1.0.0-rc.13")]),
+  ), { requireDiskImage: true });
+  assert.equal(stable.tag, "v1.0.1");
+  assert.equal(candidate.tag, "v1.0.0-rc.13");
+});
+
+test("keeps candidate downloads when the latest stable endpoint is unavailable", async () => {
+  const { stable, candidate } = await loadDownloads(async (url) => {
+    if (url.endsWith("/releases/latest")) return new Response("", { status: 404 });
+    return new Response(JSON.stringify([release("v1.0.0-rc.13")]));
+  });
+  assert.equal(stable, null);
+  assert.equal(candidate.tag, "v1.0.0-rc.13");
+});
