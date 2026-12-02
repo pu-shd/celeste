@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 interface
 
 uses
-  cu_optionalstars, cu_starconfig, cu_freestars,
+  cu_optionalstars, cu_starconfig, cu_freestars, cu_toolbar,
   u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,
@@ -302,14 +302,14 @@ type
     SubSetup: TMenuItem;
     Search1: TAction;
     PanelLeft: TPanel;
-    ToolBarLeft: TToolBar;
+    ToolBarLeft: TCelesteToolBar;
     PanelRight: TPanel;
-    ToolBarRight: TToolBar;
+    ToolBarRight: TCelesteToolBar;
     PanelBottom: TPanel;
     PPanels0: TPanel;
     PPanels1: TPanel;
     PanelTop: TPanel;
-    ToolBarMain: TToolBar;
+    ToolBarMain: TCelesteToolBar;
     MagPanel: TPanel;
     zoomplus: TAction;
     zoomminus: TAction;
@@ -356,7 +356,7 @@ type
     LessStar: TAction;
     MoreNeb: TAction;
     LessNeb: TAction;
-    ToolBarObj: TToolBar;
+    ToolBarObj: TCelesteToolBar;
     ShowStars: TAction;
     ShowNebulae: TAction;
     ShowPictures: TAction;

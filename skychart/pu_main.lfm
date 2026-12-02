@@ -30,7 +30,7 @@ object f_main: Tf_main
     ParentFont = False
     TabOrder = 0
     TabStop = True
-    object ToolBarObj: TToolBar
+    object ToolBarObj: TCelesteToolBar
       Left = 0
       Height = 27
       Top = 54
@@ -59,7 +59,7 @@ object f_main: Tf_main
       ClientWidth = 885
       ParentFont = False
       TabOrder = 1
-      object ToolBarMain: TToolBar
+      object ToolBarMain: TCelesteToolBar
         Left = 0
         Height = 25
         Top = 0
@@ -184,7 +184,7 @@ object f_main: Tf_main
     FullRepaint = False
     ParentFont = False
     TabOrder = 1
-    object ToolBarLeft: TToolBar
+    object ToolBarLeft: TCelesteToolBar
       Left = 0
       Height = 431
       Top = 0
@@ -217,7 +217,7 @@ object f_main: Tf_main
     FullRepaint = False
     ParentFont = False
     TabOrder = 3
-    object ToolBarRight: TToolBar
+    object ToolBarRight: TCelesteToolBar
       Left = 0
       Height = 431
       Top = 0
