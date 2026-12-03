@@ -112,3 +112,26 @@ test("the signed stable release reaches existing RC13 installations", async () =
   assert.match(feeds["appcast-rc.xml"], /<sparkle:version>1\.0\.0fc13<\/sparkle:version>/);
   assert.doesNotMatch(feeds["appcast.xml"], /<sparkle:version>1\.0\.0fc13<\/sparkle:version>/);
 });
+
+test("published notes appear inline on the matching Sparkle update", async () => {
+  const stable = release("1.0.2", { body: "  ## What's new\r\n\r\n- Fix Light to Dark toolbar icons.\r\n- Open **Settings → Appearance**.  " });
+  const candidate = release("1.0.3-rc.1", { body: "Use A & B, <text> and ]]> safely.\u0001" });
+  const feeds = await generateAppcasts(async () => new Response(JSON.stringify([candidate, stable])));
+  const stableNotes = `<description sparkle:format="markdown">## What's new\n\n- Fix Light to Dark toolbar icons.\n- Open **Settings → Appearance**.</description>`;
+  assert.ok(feeds["appcast.xml"].includes(stableNotes));
+  assert.ok(feeds["appcast-rc.xml"].includes(stableNotes));
+  assert.match(feeds["appcast-rc.xml"], /<description sparkle:format="markdown">Use A &amp; B, &lt;text&gt; and \]\]&gt; safely\.<\/description>/);
+  assert.doesNotMatch(feeds["appcast.xml"], /Use A &amp; B/);
+  assert.ok(!feeds["appcast-rc.xml"].includes("\u0001"));
+});
+
+test("empty and malformed notes leave the published release link available", async () => {
+  const feeds = await generateAppcasts(async () => new Response(JSON.stringify([
+    release("1.0.2", { body: " \r\n " }),
+    release("1.0.3-rc.1", { body: null }),
+  ])));
+  for (const feed of Object.values(feeds)) {
+    assert.match(feed, /<link>https:\/\/github\.com\/pu-shd\/celeste\/releases\/tag\/v1\.0\.2<\/link>/);
+    assert.doesNotMatch(feed, /<description sparkle:format=/);
+  }
+});

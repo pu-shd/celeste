@@ -86,11 +86,16 @@ to the Mac that prepared the release.
 git switch -c release/$V && git add releases/$V && git commit -m "Release evidence $V"
 ```
 
-Run publication when the repository owner approves it. The tool creates a
-draft prerelease for the packaging commit in `pu-shd/celeste`. It uploads
-the release files and checks their hashes after downloading them. Any
+Run publication when the repository owner approves it. The tool stages a
+draft for the packaging commit in `pu-shd/celeste`. It uploads the release
+files and checks their hashes after downloading them before publishing. Any
 conflicting existing file stops publication. Merge the evidence PR so
 `release-validation` can check the published files against the record.
+
+Use the reviewed Markdown as the GitHub release body. For an existing release,
+set the body with `gh release edit "v$V" --repo pu-shd/celeste --notes-file "$NOTES"`,
+where `NOTES` points to the approved file. Publishing or editing the release
+refreshes the Sparkle appcast. [Appearance release notes](release-notes/appearance.md)
 
 ## What a release contains
 

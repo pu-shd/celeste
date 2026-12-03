@@ -34,6 +34,7 @@ export function selectDownloads(releases, { requireDiskImage = false } = {}) {
       version,
       publishedAt: release.published_at,
       notes: `${releasesPage}/tag/${encodeURIComponent(tag)}`,
+      notesMarkdown: typeof release.body === "string" ? release.body : "",
       download: diskImage
         ? `${releasesPage}/download/${encodeURIComponent(tag)}/${assetName}`
         : null,
