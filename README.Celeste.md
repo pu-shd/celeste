@@ -41,6 +41,10 @@ SkyChart uses `~/Library/Application Support/skychart`. Each app saves changes
 to its own profile. Imported paths to external catalogs still point to the
 same files.
 
+Celeste uses Light appearance by default on macOS. To match your Mac's Light,
+Dark, or Auto setting, open **Celeste → Settings** and enable **Follow macOS
+appearance**. Celeste saves the choice and applies it immediately.
+
 Enable chart automation in system settings and restart Celeste. If you run the
 TCP server in both apps, give each server a different port.
 [Chart automation settings](docs/provenance/startup-behavior.md) ·

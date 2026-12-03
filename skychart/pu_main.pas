@@ -704,6 +704,9 @@ type
     procedure ProcessParamsQuit;
     procedure ShowError(msg: string);
     procedure SetButtonImage(bsize,msize:integer);
+    {$ifdef LCLCocoa}
+    procedure SystemThemeChanged(Sender: TObject);
+    {$endif}
     function CreateChild(const CName: string; copyactive: boolean;
       cfg1: Tconf_skychart; cfgp: Tconf_plot; locked: boolean = False): boolean;
     procedure RefreshAllChild(applydef: boolean);
@@ -900,7 +903,7 @@ implementation
 {$R *.lfm}
 
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation,
-  {$ifdef LCLCocoa}CocoaConfig, cu_sparkle_updates,{$endif}
+  {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -1363,6 +1366,8 @@ begin
   InitTimer.Enabled := True;
   InitOK := True;
   {$ifdef LCLCocoa}
+  SetMacAppearanceChangeHandler(SystemThemeChanged);
+  SystemThemeChanged(nil);
   StartSparkleUpdates;
   {$endif}
   if VerboseMsg then
@@ -2738,9 +2743,10 @@ procedure Tf_main.FormCreate(Sender: TObject);
 var
   step, buf: string;
   i: integer;
-  c: TBGRAPixel;
   {$ifdef LCLCocoa}
   MacMenu, MacItem: TMenuItem;
+  {$else}
+  c: TBGRAPixel;
   {$endif}
   {$ifdef mswindows}
   Registry: TRegistry;
@@ -2757,6 +2763,7 @@ begin
     end;
 
     {$ifdef LCLCocoa}
+    ApplyMacAppearance;
     MacMenu := TMenuItem.Create(Self);
     MacItem := TMenuItem.Create(MacMenu);
     MacItem.Caption := 'About ' + ProductName;
@@ -2953,12 +2960,12 @@ begin
       );
     // detect if theme color is dark
     {$ifdef lclcocoa}
-    c:=ColorToBGRA(ColorToRGB(clBackground));
+    DarkTheme := MacAppearanceIsDark;
     {$else}
     c:=ColorToBGRA(ColorToRGB(clBtnFace));
-    {$endif}
     i:=round((c.red+c.green+c.blue)/3);
     DarkTheme:=(i<128);
+    {$endif}
     step := 'Load cdcwcs';
     if VerboseMsg then
       WriteTrace(step);
@@ -3133,6 +3140,9 @@ end;
 
 procedure Tf_main.FormDestroy(Sender: TObject);
 begin
+  {$ifdef LCLCocoa}
+  SetMacAppearanceChangeHandler(nil);
+  {$endif}
   try
     if VerboseMsg then
       WriteTrace('Destroy Tf_main');
@@ -12143,10 +12153,32 @@ begin
         starshape.Picture.Bitmap;
 end;
 
+{$ifdef LCLCocoa}
+procedure Tf_main.SystemThemeChanged(Sender: TObject);
+var
+  IsDark: Boolean;
+  ScriptImages: TImageList;
+  I: Integer;
+begin
+  IsDark := MacAppearanceIsDark;
+  if DarkTheme = IsDark then Exit;
+  DarkTheme := IsDark;
+  SetButtonImage(ToolBarMain.ButtonHeight, MainMenu1.Images.Height);
+  if DarkTheme then
+    ScriptImages := Img16Night
+  else
+    ScriptImages := Img16Day;
+  for I := 0 to numscript - 1 do
+    Fscript[I].ImageNormal := ScriptImages;
+end;
+{$endif}
+
 procedure Tf_main.SetButtonImage(bsize,msize:integer);
 var
   btn: TPortableNetworkGraphic;
   Ilist,MenuIlist: Timagelist;
+  FOVTextColor: TColor;
+  I: Integer;
 begin
   try
     if DarkTheme then begin
@@ -12165,29 +12197,8 @@ begin
          MenuIlist:=Img22Night
       else
          MenuIlist:=Img32Night;
-         ToolBarFOV.Font.Color:=clSilver;
-         tbFOV1.Font.Color:=clSilver;
-         tbFOV2.Font.Color:=clSilver;
-         tbFOV3.Font.Color:=clSilver;
-         tbFOV4.Font.Color:=clSilver;
-         tbFOV5.Font.Color:=clSilver;
-         tbFOV6.Font.Color:=clSilver;
-         tbFOV7.Font.Color:=clSilver;
-         tbFOV8.Font.Color:=clSilver;
-         tbFOV9.Font.Color:=clSilver;
-         tbFOV10.Font.Color:=clSilver;
-         {$ifdef lclcocoa}
-         tbFOV1.Color:=clBackground;
-         tbFOV2.Color:=clBackground;
-         tbFOV3.Color:=clBackground;
-         tbFOV4.Color:=clBackground;
-         tbFOV5.Color:=clBackground;
-         tbFOV6.Color:=clBackground;
-         tbFOV7.Color:=clBackground;
-         tbFOV8.Color:=clBackground;
-         tbFOV9.Color:=clBackground;
-         tbFOV10.Color:=clBackground;
-         {$endif}
+      ToolBarFOV.Font.Color := clSilver;
+      FOVTextColor := clSilver;
     end
     else begin
       // light theme, use daylight
@@ -12205,8 +12216,18 @@ begin
          MenuIlist:=Img22Day
       else
          MenuIlist:=Img32Day;
-      ToolBarFOV.Font.Color:=clGray;
+      ToolBarFOV.Font.Color := clGray;
+      FOVTextColor := clNavy;
     end;
+    for I := 0 to ToolBarFOV.ControlCount - 1 do
+      if ToolBarFOV.Controls[I] is TSpeedButton then
+        with TSpeedButton(ToolBarFOV.Controls[I]) do
+        begin
+          Font.Color := FOVTextColor;
+          {$ifdef LCLCocoa}
+          if DarkTheme then Color := clBackground else Color := clBtnFace;
+          {$endif}
+        end;
     //replace image list
     ActionListFile.Images := Ilist;
     ActionListEdit.Images := Ilist;
