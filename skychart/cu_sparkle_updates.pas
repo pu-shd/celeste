@@ -16,12 +16,15 @@ procedure ShowSparkleSettings;
 
 implementation
 
-uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads, u_translation;
+uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads, u_translation
+  {$ifdef CELESTE_SWIFT_SETTINGS}, cu_swift_settings{$endif};
 
+{$ifndef CELESTE_SWIFT_SETTINGS}
 resourcestring
   rsAppearanceLight = 'Light';
   rsAppearanceDark = 'Dark';
   rsAppearanceAuto = 'Auto';
+{$endif}
 
 type
   NSObjectClass = class of NSObject;
@@ -40,11 +43,22 @@ type
   TSparkleUpdateItem = objcclass external name 'SUAppcastItem' (NSObject)
     function displayVersionString: NSString; message 'displayVersionString';
   end;
-  TSparkleSettingsTarget = objcclass(NSObject)
+  TSparkleSettingsTarget = objcclass(NSObject{$ifdef CELESTE_SWIFT_SETTINGS}, TCelesteSettingsActions{$endif})
+    {$ifdef CELESTE_SWIFT_SETTINGS}
+    function appearanceSelection: NSInteger; message 'appearanceSelection';
+    procedure setAppearanceSelection(Value: NSInteger); message 'setAppearanceSelection:';
+    function updatesAvailable: ObjCBOOL; message 'updatesAvailable';
+    function automaticChecksEnabled: ObjCBOOL; message 'automaticChecksEnabled';
+    procedure setAutomaticChecksEnabled(Value: ObjCBOOL); message 'setAutomaticChecksEnabled:';
+    function automaticDownloadsEnabled: ObjCBOOL; message 'automaticDownloadsEnabled';
+    procedure setAutomaticDownloadsEnabled(Value: ObjCBOOL); message 'setAutomaticDownloadsEnabled:';
+    procedure checkForUpdates; message 'checkForUpdates';
+    {$else}
     procedure appearanceChanged(Sender: NSPopUpButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
     procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
     procedure checkNow(Sender: NSButton); message 'checkNow:';
+    {$endif}
     procedure didFindUpdate(Updater: TSparkleUpdater; Item: TSparkleUpdateItem);
       message 'updater:didFindValidUpdate:';
   end;
@@ -52,10 +66,14 @@ type
 var
   Controller: TSparkleController;
   SettingsTarget: TSparkleSettingsTarget;
+  {$ifdef CELESTE_SWIFT_SETTINGS}
+  SettingsWindow: TCelesteSettingsWindow;
+  {$else}
   SettingsWindow: NSWindow;
   AppearanceControl: NSPopUpButton;
   AutoCheck, AutoDownload: NSButton;
   DownloadLocationLabel: NSTextField;
+  {$endif}
 
 procedure StartSparkleUpdates;
 var
@@ -94,6 +112,46 @@ begin
   if Result then Controller.checkForUpdates(nil);
 end;
 
+{$ifdef CELESTE_SWIFT_SETTINGS}
+function TSparkleSettingsTarget.appearanceSelection: NSInteger;
+begin
+  Result := Ord(GetMacAppearance);
+end;
+
+procedure TSparkleSettingsTarget.setAppearanceSelection(Value: NSInteger);
+begin
+  if (Value >= Ord(Low(TMacAppearance))) and (Value <= Ord(High(TMacAppearance))) then
+    SetMacAppearance(TMacAppearance(Value));
+end;
+
+function TSparkleSettingsTarget.updatesAvailable: ObjCBOOL;
+begin
+  Result := (Controller <> nil) and (Controller.updater <> nil);
+end;
+
+function TSparkleSettingsTarget.automaticChecksEnabled: ObjCBOOL;
+begin
+  Result := updatesAvailable and Controller.updater.automaticallyChecksForUpdates;
+end;
+
+procedure TSparkleSettingsTarget.setAutomaticChecksEnabled(Value: ObjCBOOL);
+begin
+  if updatesAvailable then
+    Controller.updater.setAutomaticallyChecksForUpdates(Value);
+end;
+
+function TSparkleSettingsTarget.automaticDownloadsEnabled: ObjCBOOL;
+begin
+  Result := AutomaticUpdateDownloads;
+end;
+
+procedure TSparkleSettingsTarget.setAutomaticDownloadsEnabled(Value: ObjCBOOL);
+begin
+  SetAutomaticUpdateDownloads(Value);
+end;
+
+procedure TSparkleSettingsTarget.checkForUpdates;
+{$else}
 procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSPopUpButton);
 var
   ItemIndex: NSInteger;
@@ -118,6 +176,7 @@ begin
 end;
 
 procedure TSparkleSettingsTarget.checkNow(Sender: NSButton);
+{$endif}
 begin
   if not CheckForSparkleUpdates then
     NSWorkspace.sharedWorkspace.openURL(NSURL.URLWithString(NSStr(ProductReleasesURL)));
@@ -132,6 +191,19 @@ begin
 end;
 
 procedure ShowSparkleSettings;
+{$ifdef CELESTE_SWIFT_SETTINGS}
+begin
+  StartSparkleUpdates;
+  if SettingsWindow = nil then
+  begin
+    if SettingsTarget = nil then SettingsTarget := TSparkleSettingsTarget.alloc.init;
+    SettingsWindow := TCelesteSettingsWindow.makeWithActions(SettingsTarget,
+      NSStr(rsAppearance), NSStr(rsCheckForUpdates));
+    SettingsWindow.retain;
+  end;
+  SettingsWindow.showSettings;
+end;
+{$else}
 var
   View: NSView;
   Updater: TSparkleUpdater;
@@ -218,6 +290,7 @@ begin
     AutoDownload.setState(NSOffState);
   SettingsWindow.makeKeyAndOrderFront(nil);
 end;
+{$endif}
 
 finalization
   if SettingsWindow <> nil then SettingsWindow.release;

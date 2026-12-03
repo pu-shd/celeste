@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Celeste contributors
+set -euo pipefail
+
+if [ "$#" -lt 2 ]; then
+  echo "Usage: $0 build <object> | link <object> <fpc> [compiler arguments]" >&2
+  exit 2
+fi
+mode="$1"
+object="$2"
+shift 2
+case "$mode" in
+  build)
+    project_root="$(cd "$(dirname "$0")/.." && pwd)"
+    mkdir -p "$(dirname "$object")"
+    temporary="$(mktemp -d "$(dirname "$object")/.swift-settings.XXXXXXXX")"
+    trap 'rm -rf -- "$temporary"' EXIT
+    xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 \
+      -module-name CelesteSettings -parse-as-library -O -emit-object \
+      "$project_root/skychart/macos/Settings.swift" -o "$temporary/settings.o"
+    mv -- "$temporary/settings.o" "$object"
+    ;;
+  link)
+    [ "$#" -gt 0 ] && [ -f "$object" ] || {
+      echo "A compiler and the built Swift Settings object are required." >&2
+      exit 2
+    }
+    compiler="$1"
+    shift
+    sdk="$(xcrun --sdk macosx --show-sdk-path)"
+    swift="$(xcrun --sdk macosx --find swiftc)"
+    swift_lib="$(dirname "$swift")/../lib/swift/macosx"
+    clang_resources="$(xcrun --sdk macosx clang -print-resource-dir)"
+    # Match swiftc's runtime and compatibility libraries for macOS 11.
+    exec "$compiler" -dCELESTE_SWIFT_SETTINGS "-k$object" \
+      "-k-L$sdk/usr/lib/swift" "-k-L$swift_lib" -k-rpath -k/usr/lib/swift \
+      -k-force_load "-k$swift_lib/libswiftCompatibilityConcurrency.a" \
+      -k-force_load "-k$swift_lib/libswiftCompatibility56.a" \
+      "-k$swift_lib/libswiftCompatibilityPacks.a" \
+      "-k$clang_resources/lib/darwin/libclang_rt.osx.a" "$@"
+    ;;
+  *)
+    echo "Unknown Swift Settings build step: $mode" >&2
+    exit 2
+    ;;
+esac

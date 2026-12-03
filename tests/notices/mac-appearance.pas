@@ -5,7 +5,8 @@ program MacAppearance;
 {$mode objfpc}{$H+}
 {$modeswitch objectivec1}
 
-uses Interfaces, Forms, CocoaAll, Cocoa_extra, cu_mac_appearance, cu_sparkle_updates;
+uses Interfaces, Forms, CocoaAll, Cocoa_extra, cu_mac_appearance, cu_sparkle_updates,
+  cu_swift_settings, cu_update_downloads;
 
 type
   TAppearanceChanges = class
@@ -33,33 +34,28 @@ begin
   Inc(Checks);
 end;
 
-function AppearanceSelector: NSPopUpButton;
+function FindSettingsWindow: TCelesteSettingsWindow;
 var
-  Windows, Views: NSArray;
+  Windows: NSArray;
   Window: NSWindow;
-  View: NSView;
-  I, J: NSInteger;
+  I: NSInteger;
 begin
   Result := nil;
   Windows := NSApp.windows;
   for I := 0 to NSInteger(Windows.count) - 1 do
   begin
     Window := NSWindow(Windows.objectAtIndex(I));
-    if not Window.title.isEqualToString(NSStr('Settings')) then Continue;
-    Views := NSView(Window.contentView).subviews;
-    for J := 0 to NSInteger(Views.count) - 1 do
-    begin
-      View := NSView(Views.objectAtIndex(J));
-      if View.isKindOfClass(NSPopUpButton) then
-        Exit(NSPopUpButton(View));
-    end;
+    if Window.isKindOfClass(TCelesteSettingsWindow) then
+      Exit(TCelesteSettingsWindow(Window));
   end;
 end;
 
 var
   Defaults: NSUserDefaults;
   Key, LegacyKey: NSString;
-  Selector: NSPopUpButton;
+  Window: TCelesteSettingsWindow;
+  Model: TCelesteSettingsModel;
+  SavedDownloads: Boolean;
   Changes: TAppearanceChanges;
   SystemIsDark: Boolean;
 begin
@@ -74,39 +70,52 @@ begin
   SystemIsDark := MacAppearanceIsDark;
 
   ShowSparkleSettings;
-  Selector := AppearanceSelector;
-  Check((Selector <> nil) and not Selector.pullsDown, 'Settings has an appearance dropdown');
-  Check(Selector.numberOfItems = 3, 'there are three appearance choices');
-  Check(Selector.itemTitleAtIndex(0).isEqualToString(NSStr('Light')) and
-    Selector.itemTitleAtIndex(1).isEqualToString(NSStr('Dark')) and
-    Selector.itemTitleAtIndex(2).isEqualToString(NSStr('Auto')), 'appearance choices match macOS');
-  Check(Selector.indexOfSelectedItem = Ord(maAuto), 'Settings selects Auto by default');
+  Window := FindSettingsWindow;
+  Check(Window <> nil, 'Settings has a Swift-hosted window');
+  Check(Pos('NSHostingController',
+    StrPas(NSStringFromClass(Window.contentViewController.classClass).UTF8String)) > 0,
+    'the window hosts a SwiftUI view');
+  Model := Window.settingsModel;
+  Check(Model.appearanceSelection = Ord(maAuto), 'Settings selects Auto by default');
+  Check(not Model.updatesAvailable and not Model.automaticChecksEnabled,
+    'Settings disables automatic checks when Sparkle is unavailable');
+  Model.setAutomaticChecksEnabled(True);
+  Check(not Model.automaticChecksEnabled, 'unavailable automatic checks stay off');
+  SavedDownloads := AutomaticUpdateDownloads;
+  try
+    Model.setAutomaticDownloadsEnabled(not SavedDownloads);
+    Check(Model.automaticDownloadsEnabled = not SavedDownloads,
+      'Settings reads and writes the existing download preference');
+  finally
+    SetAutomaticUpdateDownloads(SavedDownloads);
+  end;
 
   Changes := TAppearanceChanges.Create;
   try
     SetMacAppearanceChangeHandler(@Changes.AppearanceChanged);
-    Selector.selectItemAtIndex(Ord(maLight));
-    Check(Selector.sendAction_to(Selector.action, Selector.target), 'Light activates the selector');
+    Model.setAppearanceSelection(Ord(maLight));
     Check(GetMacAppearance = maLight, 'choosing Light saves the preference');
     Check(NSApp.appearance.name.isEqualToString(NSAppearanceNameAqua) and
       not MacAppearanceIsDark, 'Light applies Aqua and the daylight icons');
 
-    Selector.selectItemAtIndex(Ord(maDark));
-    Check(Selector.sendAction_to(Selector.action, Selector.target), 'Dark activates the selector');
+    Model.setAppearanceSelection(Ord(maDark));
     Check(GetMacAppearance = maDark, 'choosing Dark saves the preference');
     Check(NSApp.appearance.name.isEqualToString(NSStr('NSAppearanceNameDarkAqua')) and
       MacAppearanceIsDark, 'Dark applies Dark Aqua and the dark icons');
     Check((Changes.Count > 0) and Changes.LastDark, 'Dark notifies Celeste');
+    Window.close;
     ShowSparkleSettings;
-    Check(Selector.indexOfSelectedItem = Ord(maDark), 'reopening Settings shows the saved choice');
+    Check(FindSettingsWindow = Window, 'reopening Settings reuses the window');
+    Check(Model.appearanceSelection = Ord(maDark), 'reopening Settings shows the saved choice');
     NSApp.setAppearance(nil);
     ApplyMacAppearance;
     Check(NSApp.appearance.name.isEqualToString(NSStr('NSAppearanceNameDarkAqua')),
       'startup restores a saved Dark choice');
 
-    Selector.selectItemAtIndex(Ord(maAuto));
-    Check(Selector.sendAction_to(Selector.action, Selector.target), 'Auto activates the selector');
+    Model.setAppearanceSelection(Ord(maAuto));
     Check(GetMacAppearance = maAuto, 'choosing Auto saves the preference');
+    Model.setAppearanceSelection(-1);
+    Check(Model.appearanceSelection = Ord(maAuto), 'invalid selections leave the saved setting intact');
     Check((NSApp.appearance = nil) and (MacAppearanceIsDark = SystemIsDark),
       'Auto returns to the system appearance');
 
