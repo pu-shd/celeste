@@ -66,6 +66,15 @@ def test_publish_requires_all_prior_stages(repo_copy: Path, tmp_path: Path) -> N
         )
 
 
+def test_publish_dry_run_rejects_empty_reviewed_notes(repo_copy: Path, tmp_path: Path) -> None:
+    ctx = _ctx(repo_copy, tmp_path)
+    notes = tmp_path / "notes.md"
+    notes.write_text(" \n")
+    with pytest.raises(ConfigError, match="release notes are empty"):
+        stages.publish_stage(ctx, dry_run=True, notes_file=notes)
+    assert not ctx.work().exists()
+
+
 # ------------------------------------------------------------------ notarize stage
 
 IDENT = "A" * 40

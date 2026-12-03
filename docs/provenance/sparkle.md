@@ -10,6 +10,10 @@ checks in **Celeste → Settings**. The GitHub Pages appcasts follow published
 releases with Apple Silicon disk images. The RC feed includes candidate and
 stable releases. The stable feed includes stable releases.
 
+Sparkle displays the published GitHub release body as Markdown in the update
+window when the release has notes. The appcast keeps the GitHub release link
+available. [Sparkle’s publishing documentation](https://sparkle-project.org/documentation/publishing/#embedded-release-notes)
+
 Celeste `1.0.0-rc.13` is the first build with the Sparkle public key. Install
 that build by dragging its app into Applications. Later signed releases offer
 **Install Update**. Earlier builds continue to offer **Learn More**. The

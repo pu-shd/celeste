@@ -138,6 +138,7 @@ def publish(
     notes: Path,
     *,
     dry_run: bool,
+    replace_draft_notes: bool = False,
 ) -> dict[str, Any]:
     for a in assets:
         if sha256_file(a.path) != a.sha256:
@@ -190,7 +191,13 @@ def publish(
             urls[a.name] = f"https://github.com/{repo}/releases/download/{tag}/{a.name}"
     if not steps["already_published"]:
         visibility = ["--prerelease=false", "--latest"] if stable else []
-        _gh(runner, ["release", "edit", tag, "--repo", repo, "--draft=false", *visibility])
+        reviewed_notes = (
+            ["--notes-file", str(notes)] if steps["draft"] and replace_draft_notes else []
+        )
+        _gh(
+            runner,
+            ["release", "edit", tag, "--repo", repo, "--draft=false", *visibility, *reviewed_notes],
+        )
     if remote_tag_commit(runner, repo, tag) != commit:
         raise IntegrityError(f"tag {tag} does not point to packaging commit {commit}")
     return {"dry_run": False, **steps, "urls": urls}

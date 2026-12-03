@@ -143,7 +143,7 @@ def cmd_stage(args: argparse.Namespace) -> Any:
             report = _required_report(args) if args.report else None
             return stages.verify_stage(ctx, report, ask=None if args.automated_only else input)
         case "publish":
-            return stages.publish_stage(ctx, dry_run=args.dry_run)
+            return stages.publish_stage(ctx, dry_run=args.dry_run, notes_file=args.notes_file)
         case "status":
             return stages.status(ctx)
     raise CartesError(f"unknown stage {args.stage}")
@@ -289,6 +289,10 @@ def parser() -> argparse.ArgumentParser:
             )
         if stage in ("notarize", "publish"):
             sp.add_argument("--dry-run", action="store_true")
+        if stage == "publish":
+            sp.add_argument(
+                "--notes-file", type=Path, help="reviewed Markdown for GitHub and Sparkle"
+            )
         if stage == "build":
             sp.add_argument(
                 "--keep-vm",

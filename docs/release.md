@@ -80,15 +80,20 @@ about rendering, catalogs, HTTPS, and telescope setup. Copy `final.json` back
 to the Mac that prepared the release.
 
 ```zsh
+NOTES=path/to/reviewed-release-notes.md
 ./scripts/release.sh verify   --version $V --report final.json
-./scripts/release.sh publish  --version $V --dry-run
-./scripts/release.sh publish  --version $V
+./scripts/release.sh publish  --version $V --notes-file "$NOTES" --dry-run
+./scripts/release.sh publish  --version $V --notes-file "$NOTES"
 git switch -c release/$V && git add releases/$V && git commit -m "Release evidence $V"
 ```
 
-Run publication when the repository owner approves it. The tool creates a
-draft prerelease for the packaging commit in `pu-shd/celeste`. It uploads
-the release files and checks their hashes after downloading them. Any
+Use the reviewed Markdown for the release you are publishing. GitHub shows it
+on the release page, and the appcast embeds it in the Sparkle update window.
+[Appearance release notes](release-notes/appearance.md)
+
+Run publication when the repository owner approves it. The tool stages a
+draft for the packaging commit in `pu-shd/celeste`. It uploads the release
+files and checks their hashes after downloading them before publishing. Any
 conflicting existing file stops publication. Merge the evidence PR so
 `release-validation` can check the published files against the record.
 

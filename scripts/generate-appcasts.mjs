@@ -19,6 +19,15 @@ async function readReleaseEvidence(version) {
   }
 }
 
+function embeddedReleaseNotes(markdown) {
+  const notes = markdown.replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
+    .trim();
+  if (!notes) return "";
+  const escaped = notes.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  return `\n      <description sparkle:format="markdown">${escaped}</description>`;
+}
+
 async function appcastItem(release, readEvidence) {
   const [major, minor, patch, candidate] = release.version;
   const version = `${major}.${minor}.${patch}${candidate ? `fc${candidate}` : ""}`;
@@ -27,7 +36,7 @@ async function appcastItem(release, readEvidence) {
   const enclosure = await signedEnclosure(release, display, readEvidence);
   return `    <item>
       <title>Celeste ${display}</title>
-      <link>${release.notes}</link>
+      <link>${release.notes}</link>${embeddedReleaseNotes(release.notesMarkdown)}
       <pubDate>${published}</pubDate>
       <sparkle:version>${version}</sparkle:version>
       <sparkle:shortVersionString>${display}</sparkle:shortVersionString>
