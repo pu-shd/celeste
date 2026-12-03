@@ -112,6 +112,9 @@ if [ "$widget" = cocoa ]; then
   "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/mac-appearance.pas
   "$binary_root/mac-appearance"
+  # Reuse the application's Pascal units without the Swift object, as other native tools do.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-settings-fallback.pas
+  "$binary_root/swift-settings-fallback"
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/bundle-icons.pas
   if "$binary_root/bundle-icons" --without-restore >"$test_root/icon-without-restore.log" 2>&1; then
     echo "FAILED: missing bundle icon restoration must fail" >&2

@@ -30,7 +30,9 @@ def test_cocoa_application_menu_has_about_updates_and_settings() -> None:
 
 def test_settings_use_the_native_sparkle_preference() -> None:
     sparkle = (ROOT / "skychart/cu_sparkle_updates.pas").read_text()
-    assert "TCelesteSettingsWindow.makeWithActions(SettingsTarget," in sparkle
+    assert "SettingsClass.makeWithActions(SettingsTarget," in sparkle
+    assert "NSClassFromString(NSStr('CDCSettingsWindow'))" in sparkle
+    assert "if ShowSwiftSettings then Exit;" in sparkle
     assert "Updater.automaticallyChecksForUpdates" in sparkle
     assert "Controller.updater.setAutomaticallyChecksForUpdates(Value)" in sparkle
     assert "SetAutomaticUpdateDownloads(Value)" in sparkle
