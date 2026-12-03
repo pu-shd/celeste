@@ -30,21 +30,29 @@ def test_cocoa_application_menu_has_about_updates_and_settings() -> None:
 
 def test_settings_use_the_native_sparkle_preference() -> None:
     sparkle = (ROOT / "skychart/cu_sparkle_updates.pas").read_text()
-    assert "NSWindow.alloc.initWithContentRect" in sparkle
-    assert "NSButton.alloc.initWithFrame" in sparkle
+    assert "TCelesteSettingsWindow.makeWithActions(SettingsTarget," in sparkle
     assert "Updater.automaticallyChecksForUpdates" in sparkle
-    assert (
-        "Controller.updater.setAutomaticallyChecksForUpdates(Sender.state = NSOnState)" in sparkle
-    )
+    assert "Controller.updater.setAutomaticallyChecksForUpdates(Value)" in sparkle
+    assert "SetAutomaticUpdateDownloads(Value)" in sparkle
+
+
+def test_release_settings_window_hosts_a_swiftui_form() -> None:
+    settings = ROOT / "skychart/macos/Settings.swift"
+    assert settings.is_file()
+    swift = settings.read_text()
+    assert "NSHostingController" in swift
+    assert "Form {" in swift
+    assert "MenuPickerStyle()" in swift
+    makefile = (ROOT / "skychart/Makefile.in").read_text()
+    assert "swift-settings.sh" in makefile
 
 
 def test_settings_button_and_download_use_the_sparkle_update_result() -> None:
     sparkle = (ROOT / "skychart/cu_sparkle_updates.pas").read_text()
-    assert "ObjCSelector('checkNow:')" in sparkle
+    assert "procedure TSparkleSettingsTarget.checkForUpdates;" in sparkle
     assert "if not CheckForSparkleUpdates then" in sparkle
     assert "message 'updater:didFindValidUpdate:'" in sparkle
     assert "QueueUpdateDownload(StrPas(Version.UTF8String))" in sparkle
-    assert "SetAutomaticUpdateDownloads(Sender.state = NSOnState)" in sparkle
 
 
 def test_help_release_notes_link_uses_the_installed_version() -> None:

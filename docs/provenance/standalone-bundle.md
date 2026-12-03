@@ -32,3 +32,17 @@ updates its image lists through `Tf_script.ImageNormal`. The prior blobs were
 `bee6a19199dbbf5ebe3ed8d627232b07a19c91b6` for `pu_main.pas` and
 `4cf87f121203ca718949e14af1de665c8584c96d` for `fu_script.pas`.
 [Previous macOS toolbar work](https://github.com/pu-shd/celeste/pull/23)
+
+## SwiftUI Settings build
+
+The Apple Silicon Cocoa build compiles Settings with Apple Swift 6.4.2
+from Xcode or Command Line Tools 27.2, using Swift 5 language mode and a
+macOS 11 deployment target. Run the regular `configure` and `make` steps
+with that toolchain selected. The `cdc` target links the Swift object and
+the Swift compatibility libraries into the main executable. The native
+`about-credit-check` target exercises the SwiftUI window and the Pascal
+preferences bridge in the macOS build VM. Cocoa builds through the Lazarus
+project and the Intel make target use the AppKit Settings form.
+
+The prior reviewed `skychart/Makefile.in` blob was
+`ce56cf594d6a7ff2a1e5787119eb175ca600307c`.
