@@ -9,8 +9,11 @@ interface
 
 uses Classes;
 
-function FollowMacAppearance: Boolean;
-procedure SetFollowMacAppearance(Follow: Boolean);
+type
+  TMacAppearance = (maLight, maDark, maAuto);
+
+function GetMacAppearance: TMacAppearance;
+procedure SetMacAppearance(Appearance: TMacAppearance);
 procedure ApplyMacAppearance;
 function MacAppearanceIsDark: Boolean;
 procedure SetMacAppearanceChangeHandler(Handler: TNotifyEvent);
@@ -27,29 +30,49 @@ type
   end;
 
 const
-  FollowAppearanceKey = 'FollowMacOSAppearance';
+  AppearanceKey = 'MacOSAppearance';
+  LegacyFollowAppearanceKey = 'FollowMacOSAppearance';
   EffectiveAppearanceKey = 'effectiveAppearance';
+  AppearanceValues: array[TMacAppearance] of String = ('light', 'dark', 'auto');
+  DarkAppearanceName = 'NSAppearanceNameDarkAqua';
 
 var
   Observer: TMacAppearanceObserver;
 
-function FollowMacAppearance: Boolean;
+function GetMacAppearance: TMacAppearance;
+var
+  Defaults: NSUserDefaults;
+  Value: NSString;
+  Appearance: TMacAppearance;
 begin
-  Result := NSUserDefaults.standardUserDefaults.boolForKey(NSStr(FollowAppearanceKey));
+  Defaults := NSUserDefaults.standardUserDefaults;
+  Value := Defaults.stringForKey(NSStr(AppearanceKey));
+  if Value <> nil then
+  begin
+    for Appearance := Low(TMacAppearance) to High(TMacAppearance) do
+      if Value.isEqualToString(NSStr(AppearanceValues[Appearance])) then
+        Exit(Appearance);
+  end
+  else if (Defaults.objectForKey(NSStr(LegacyFollowAppearanceKey)) <> nil) and
+    not Defaults.boolForKey(NSStr(LegacyFollowAppearanceKey)) then
+    Exit(maLight);
+  Result := maAuto;
 end;
 
-procedure SetFollowMacAppearance(Follow: Boolean);
+procedure SetMacAppearance(Appearance: TMacAppearance);
 begin
-  NSUserDefaults.standardUserDefaults.setBool_forKey(Follow, NSStr(FollowAppearanceKey));
+  NSUserDefaults.standardUserDefaults.setObject_forKey(
+    NSStr(AppearanceValues[Appearance]), NSStr(AppearanceKey));
   ApplyMacAppearance;
 end;
 
 procedure ApplyMacAppearance;
 begin
-  if FollowMacAppearance then
-    NSApp.setAppearance(nil)
-  else
-    NSApp.setAppearance(NSAppearance.appearanceNamed(NSAppearanceNameAqua));
+  case GetMacAppearance of
+    maLight: NSApp.setAppearance(NSAppearance.appearanceNamed(NSAppearanceNameAqua));
+    maDark: NSApp.setAppearance(NSAppearance.appearanceNamed(NSStr(DarkAppearanceName)));
+    maAuto: NSApp.setAppearance(nil);
+  end;
   NSAppearance.setCurrentAppearance(NSApp.effectiveAppearance);
 end;
 
@@ -58,7 +81,7 @@ var
   Name: NSString;
 begin
   Name := NSApp.effectiveAppearance.name;
-  Result := Name.isEqualToString(NSStr('NSAppearanceNameDarkAqua')) or
+  Result := Name.isEqualToString(NSStr(DarkAppearanceName)) or
     Name.isEqualToString(NSAppearanceNameVibrantDark) or
     Name.isEqualToString(NSStr('NSAppearanceNameAccessibilityHighContrastDarkAqua')) or
     Name.isEqualToString(NSStr('NSAppearanceNameAccessibilityHighContrastVibrantDark'));

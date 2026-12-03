@@ -16,10 +16,12 @@ procedure ShowSparkleSettings;
 
 implementation
 
-uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads;
+uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads, u_translation;
 
 resourcestring
-  rsFollowMacAppearance = 'Follow macOS appearance';
+  rsAppearanceLight = 'Light';
+  rsAppearanceDark = 'Dark';
+  rsAppearanceAuto = 'Auto';
 
 type
   NSObjectClass = class of NSObject;
@@ -39,7 +41,7 @@ type
     function displayVersionString: NSString; message 'displayVersionString';
   end;
   TSparkleSettingsTarget = objcclass(NSObject)
-    procedure appearanceChanged(Sender: NSButton); message 'appearanceChanged:';
+    procedure appearanceChanged(Sender: NSPopUpButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
     procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
     procedure checkNow(Sender: NSButton); message 'checkNow:';
@@ -51,7 +53,8 @@ var
   Controller: TSparkleController;
   SettingsTarget: TSparkleSettingsTarget;
   SettingsWindow: NSWindow;
-  FollowAppearance, AutoCheck, AutoDownload: NSButton;
+  AppearanceControl: NSPopUpButton;
+  AutoCheck, AutoDownload: NSButton;
   DownloadLocationLabel: NSTextField;
 
 procedure StartSparkleUpdates;
@@ -91,9 +94,13 @@ begin
   if Result then Controller.checkForUpdates(nil);
 end;
 
-procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSButton);
+procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSPopUpButton);
+var
+  ItemIndex: NSInteger;
 begin
-  SetFollowMacAppearance(Sender.state = NSOnState);
+  ItemIndex := Sender.indexOfSelectedItem;
+  if (ItemIndex >= Ord(Low(TMacAppearance))) and (ItemIndex <= Ord(High(TMacAppearance))) then
+    SetMacAppearance(TMacAppearance(ItemIndex));
 end;
 
 procedure TSparkleSettingsTarget.automaticChecksChanged(Sender: NSButton);
@@ -129,6 +136,7 @@ var
   View: NSView;
   Updater: TSparkleUpdater;
   CheckNowButton: NSButton;
+  AppearanceLabel: NSTextField;
   ChecksEnabled: Boolean;
 begin
   StartSparkleUpdates;
@@ -142,13 +150,24 @@ begin
     SettingsWindow.setReleasedWhenClosed(False);
     View := NSView(SettingsWindow.contentView);
     if SettingsTarget = nil then SettingsTarget := TSparkleSettingsTarget.alloc.init;
-    FollowAppearance := NSButton.alloc.initWithFrame(NSMakeRect(20, 140, 320, 20));
-    FollowAppearance.setButtonType(NSSwitchButton);
-    FollowAppearance.setTitle(NSStr(rsFollowMacAppearance));
-    FollowAppearance.setTarget(SettingsTarget);
-    FollowAppearance.setAction(ObjCSelector('appearanceChanged:'));
-    View.addSubview(FollowAppearance);
-    FollowAppearance.release;
+    AppearanceLabel := NSTextField.alloc.initWithFrame(NSMakeRect(20, 138, 100, 20));
+    AppearanceLabel.setEditable(False);
+    AppearanceLabel.setSelectable(False);
+    AppearanceLabel.setBezeled(False);
+    AppearanceLabel.setDrawsBackground(False);
+    AppearanceLabel.setStringValue(NSStr(rsAppearance));
+    View.addSubview(AppearanceLabel);
+    AppearanceLabel.release;
+    AppearanceControl := NSPopUpButton.alloc.initWithFrame_pullsDown(
+      NSMakeRect(120, 134, 160, 28), False);
+    AppearanceControl.addItemWithTitle(NSStr(rsAppearanceLight));
+    AppearanceControl.addItemWithTitle(NSStr(rsAppearanceDark));
+    AppearanceControl.addItemWithTitle(NSStr(rsAppearanceAuto));
+    AppearanceControl.setAccessibilityLabel(NSStr(rsAppearance));
+    AppearanceControl.setTarget(SettingsTarget);
+    AppearanceControl.setAction(ObjCSelector('appearanceChanged:'));
+    View.addSubview(AppearanceControl);
+    AppearanceControl.release;
     AutoCheck := NSButton.alloc.initWithFrame(NSMakeRect(20, 106, 320, 20));
     AutoCheck.setButtonType(NSSwitchButton);
     AutoCheck.setTitle(NSStr('Automatically check for updates'));
@@ -182,10 +201,7 @@ begin
   Updater := nil;
   if Controller <> nil then Updater := Controller.updater;
   ChecksEnabled := (Updater <> nil) and Updater.automaticallyChecksForUpdates;
-  if FollowMacAppearance then
-    FollowAppearance.setState(NSOnState)
-  else
-    FollowAppearance.setState(NSOffState);
+  AppearanceControl.selectItemAtIndex(Ord(GetMacAppearance));
   AutoCheck.setEnabled(Updater <> nil);
   AutoDownload.setEnabled(ChecksEnabled);
   if Updater <> nil then

@@ -23,9 +23,10 @@ preferences still override the default. [Issue #27](https://github.com/pu-shd/ce
 
 ## macOS appearance
 
-Celeste applies the native Light appearance at startup unless the user enables
-**Follow macOS appearance** in Celeste Settings. The choice lives in the app's
-macOS preferences. Celeste observes AppKit's effective appearance, refreshes
+Celeste Settings offers **Light**, **Dark**, and **Auto**. Auto follows macOS
+and is the default for a profile with no saved choice. The app preserves
+explicit choices from the earlier appearance checkbox. Celeste observes
+AppKit's effective appearance, refreshes
 Lazarus colors, and swaps the toolbar and menu image lists. The script toolbox
 updates its image lists through `Tf_script.ImageNormal`. The prior blobs were
 `bee6a19199dbbf5ebe3ed8d627232b07a19c91b6` for `pu_main.pas` and
