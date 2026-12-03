@@ -1,0 +1,235 @@
+{
+  "architecture": "arm64",
+  "build_boundary": {
+    "backend": "vm",
+    "checks": [
+      {
+        "name": "no_host_shares",
+        "result": "pass"
+      },
+      {
+        "name": "virtual_machine",
+        "result": "pass"
+      },
+      {
+        "name": "guest_account",
+        "result": "pass"
+      },
+      {
+        "name": "no_shared_folders",
+        "result": "pass"
+      },
+      {
+        "name": "no_passwordless_sudo",
+        "result": "pass"
+      },
+      {
+        "name": "no_signing_identities",
+        "result": "pass"
+      },
+      {
+        "name": "no_credentials",
+        "result": "pass"
+      },
+      {
+        "name": "no_notary_profile",
+        "result": "pass"
+      }
+    ],
+    "environment": "cartes-golden-871eb2ec224989d3"
+  },
+  "candidate": {
+    "file_count": 1245,
+    "macho_count": 11,
+    "manifest_sha256": "72b80e2ccd1310b564c28d8f60efaeedf210baa378098322028d5fb6e9411eb4"
+  },
+  "ci": {
+    "checks": [
+      {
+        "conclusion": "success",
+        "name": "lint-and-test",
+        "url": "https://github.com/pu-shd/celeste/actions/runs/47142963921/job/144383184296"
+      },
+      {
+        "conclusion": "success",
+        "name": "validate-inputs",
+        "url": "https://github.com/pu-shd/celeste/actions/runs/47142963921/job/144383183725"
+      }
+    ],
+    "commit": "fb099bb5a5d4267e4bf230ccff1fb8310540acaa"
+  },
+  "distribution": [
+    {
+      "name": "celeste-1.0.2-macos-arm64.dmg",
+      "sha256": "9fdbba72f93b64006b378a965f71b7c3010f591708553a37d3cc41d6f0452550",
+      "size": 217837712,
+      "sparkle_ed_signature": "sgaWfcRd+/6hFoyKY188B1xiCHhnAtNvmqrtqLKWbc86dempP7YXehkI3GNR9b+W71ZJ9easJHZ9mRLDyCo5Ag==",
+      "url": "https://github.com/pu-shd/celeste/releases/download/v1.0.2/celeste-1.0.2-macos-arm64.dmg"
+    },
+    {
+      "name": "celeste-1.0.2-source.tar.gz",
+      "sha256": "f2407a8e938efa63caa2d4943225615de282d621c0887e6f0b34b3787cc1f1d0",
+      "size": 237389688,
+      "url": "https://github.com/pu-shd/celeste/releases/download/v1.0.2/celeste-1.0.2-source.tar.gz"
+    },
+    {
+      "name": "celeste-1.0.2-LICENSE-NOTICES.txt",
+      "sha256": "71ac16b414911e54d3de8185e0ad75029c8af02819efdccef093c3a630dc0da3",
+      "size": 926112,
+      "url": "https://github.com/pu-shd/celeste/releases/download/v1.0.2/celeste-1.0.2-LICENSE-NOTICES.txt"
+    },
+    {
+      "name": "celeste-1.0.2-legal.tar.gz",
+      "sha256": "f3d6bd424df753590ffdda83cb6736ec1a5a590c2c478be9677d4a4a505ed7f5",
+      "size": 268149,
+      "url": "https://github.com/pu-shd/celeste/releases/download/v1.0.2/celeste-1.0.2-legal.tar.gz"
+    },
+    {
+      "name": "celeste-1.0.2-macos-arm64-sbom.spdx.json",
+      "sha256": "82c119c996f652b57c2ff15cf77190374101ae7dde1588adedb828c17c7e7ca3",
+      "size": 863070,
+      "url": "https://github.com/pu-shd/celeste/releases/download/v1.0.2/celeste-1.0.2-macos-arm64-sbom.spdx.json"
+    },
+    {
+      "name": "celeste-1.0.2-macos-arm64-SHA256SUMS.txt",
+      "sha256": "e0f721e648dede03519f46d6d69592110397710ff2d9a0ba8549e7b5cf2cc4d0",
+      "size": 490,
+      "url": "https://github.com/pu-shd/celeste/releases/download/v1.0.2/celeste-1.0.2-macos-arm64-SHA256SUMS.txt"
+    }
+  ],
+  "native_environment": {
+    "arch": "arm64",
+    "developer_tools": "27.2.0.0.1792721180",
+    "developer_tools_kind": "command_line_tools",
+    "fpc": "3.2.3",
+    "fpc_sha256": "32537e1f78cbf254d64eb0914707af01ccb75cb8aa98abec8a81d3eee4774b29",
+    "lazarus_commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf",
+    "macos": "27.2",
+    "macos_sdk": "27.2"
+  },
+  "native_tests": {
+    "candidate": {
+      "failed": 0,
+      "macos": "27.2",
+      "passed": 16,
+      "report_sha256": "3d9b466ffeb5254eaa414b8763b60ff7e6b60cb5052c0d3dc16c23802a140bd6"
+    },
+    "final": {
+      "failed": 0,
+      "macos": "27.2",
+      "passed": 14,
+      "report_sha256": "17cb619d6ea8697a9fdba7ba3e41be76183d33aec7a2206781c31f16ba7578ea"
+    }
+  },
+  "notarization": [
+    {
+      "artifact": "app-notarization.zip",
+      "sha256": "e32b65f4ba01048c2cd19c70fd365acc6faa7e028e7a4dea9a994433ac604fcb",
+      "status": "Accepted",
+      "submission_id": "c4b8f486-8ebd-4490-88ab-8d35fb2c548d"
+    },
+    {
+      "artifact": "celeste-1.0.2-macos-arm64.dmg",
+      "sha256": "d089e3cf8c7277a0fc67b505f59a3879465b4d28a31c9fc44e442a9b8aa10421",
+      "status": "Accepted",
+      "submission_id": "dddc64d2-30a8-4b80-a765-8c61c9c56fd0"
+    }
+  ],
+  "packaging": {
+    "commit": "fb099bb5a5d4267e4bf230ccff1fb8310540acaa",
+    "repository": "pu-shd/celeste"
+  },
+  "product": {
+    "branding_source_sha256": "f4991e61c4925d9af0980bec3e4d09af60a26dcb31d336e08096dc4fa33db234",
+    "bundle_identifiers": [
+      "io.github.pu-shd.celeste",
+      "io.github.pu-shd.celeste.varobs",
+      "io.github.pu-shd.celeste.catgen"
+    ],
+    "bundle_version": "1.0.2",
+    "name": "Celeste",
+    "short_version": "1.0.2",
+    "slug": "celeste",
+    "upstream_version": "4.3-5065",
+    "version": "1.0.2"
+  },
+  "retries": [
+    "begin prepared",
+    "begin built",
+    "begin prepared",
+    "begin built",
+    "begin tested",
+    "begin signed",
+    "begin notarized",
+    "begin verified",
+    "begin published"
+  ],
+  "schema_version": 1,
+  "signing": {
+    "entitlements_sha256": "88f5c0ce8dca4b0ed63bb7a72e20d81b8062052010b78daf149afdb9351c9926",
+    "identity_sha1": "DA60E7B212999B7B7E206C24A5FAD397FE2DF0E4",
+    "team_id": "W7EJE9LZ23"
+  },
+  "sources": [
+    {
+      "commit": "90871c03bfd611bb583963db87a8e6d9baa49c8a",
+      "name": "skychart",
+      "snapshot_sha256": "59d1a59df5b341f1f03ae3e83649c6409dc669b65532defc280316b7a3d736d3",
+      "url": "https://github.com/pu-shd/celeste.git"
+    },
+    {
+      "commit": "ab7d71291238df6e0492143b120c9b696a35f603",
+      "name": "sparkle",
+      "snapshot_sha256": "89aa64f15267e72cc685bb4145196b8d505980636ecb4b65a248039b265e3a9b",
+      "url": "https://github.com/sparkle-project/Sparkle.git"
+    },
+    {
+      "commit": "62c14a4d18c81f222127d42ce9b89b922c63fcbf",
+      "name": "lazarus",
+      "snapshot_sha256": "f13cfe50aee01e5adf5d9b46d7cbaf385dfb62b572bc874e62521f00587b2cac",
+      "url": "https://gitlab.com/freepascal.org/lazarus/lazarus.git"
+    },
+    {
+      "commit": "12e49a77d1c5b801fe8e4a2f77df27aa3dce848b",
+      "name": "fpc",
+      "snapshot_sha256": "89901bd50bfe13711996808da47e8fefb2bd0178146a57f8eff72aee277a81d4",
+      "url": "https://gitlab.com/freepascal.org/fpc/source.git"
+    }
+  ],
+  "stages": {
+    "built": "2026-12-03T16:11:23Z",
+    "notarized": "2026-12-03T16:28:33Z",
+    "prepared": "2026-12-03T15:51:44Z",
+    "published": "2026-12-03T16:39:23Z",
+    "signed": "2026-12-03T16:25:38Z",
+    "tested": "2026-12-03T16:25:27Z",
+    "verified": "2026-12-03T16:35:51Z"
+  },
+  "verification": [
+    {
+      "name": "stapler:dmg",
+      "result": "pass"
+    },
+    {
+      "name": "gatekeeper:celeste-1.0.2-macos-arm64.dmg",
+      "result": "pass"
+    },
+    {
+      "name": "dmg_contents",
+      "result": "pass"
+    },
+    {
+      "name": "gatekeeper:Celeste.app",
+      "result": "pass"
+    },
+    {
+      "name": "codesign:Celeste.app",
+      "result": "pass"
+    },
+    {
+      "name": "stapler:Celeste.app",
+      "result": "pass"
+    }
+  ],
+  "version": "1.0.2"
+}
