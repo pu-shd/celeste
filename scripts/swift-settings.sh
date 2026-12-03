@@ -33,7 +33,7 @@ case "$mode" in
     swift_lib="$(dirname "$swift")/../lib/swift/macosx"
     clang_resources="$(xcrun --sdk macosx clang -print-resource-dir)"
     # Match swiftc's runtime and compatibility libraries for macOS 11.
-    exec "$compiler" -dCELESTE_SWIFT_SETTINGS "-k$object" \
+    exec "$compiler" "-k$object" \
       "-k-L$sdk/usr/lib/swift" "-k-L$swift_lib" -k-rpath -k/usr/lib/swift \
       -k-force_load "-k$swift_lib/libswiftCompatibilityConcurrency.a" \
       -k-force_load "-k$swift_lib/libswiftCompatibility56.a" \
