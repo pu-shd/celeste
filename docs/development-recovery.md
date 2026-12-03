@@ -76,18 +76,22 @@ The exact CI setup, including comparison with the base exception inventories,
 is in that branch's `.github/workflows/checks.yml`. Keep those comparisons when
 reviewing changes; a scan passing its documented exceptions is not release clearance.
 
-Create configuration from `example.env` and set paths for the new username.
-No old `.env`, signing credentials or VM SSH key is needed for code development.
+Create configuration from `example.env` and set paths for the new checkout.
+A fresh checkout starts without `build/`. Tests and VM builds create their
+output directories as needed. The VM can be provisioned from pinned inputs.
+Code development needs no old `.env`, signing credentials or VM SSH key.
+For the full release test, restore the
+[profile migration fixture](#reconstruction-of-2026-11-30) separately.
 For an unsigned development build, these nonsecret settings can instead be
 exported from a terminal in the packaging checkout:
 
 ```zsh
 export CARTES_ENV_FILE=/dev/null
 export CARTES_BUILD_BACKEND=vm
-export CARTES_BUILD_ROOT="$HOME/cartes-work/build"
-export CARTES_SIGN_ROOT="$HOME/cartes-work/sign"
-export CARTES_STATE_ROOT="$HOME/cartes-work/state"
-export CARTES_VM_ROOT="$HOME/cartes-vm"
+export CARTES_BUILD_ROOT="$PWD/build/compile"
+export CARTES_SIGN_ROOT="$PWD/build/signing"
+export CARTES_STATE_ROOT="$PWD/build/state"
+export CARTES_VM_ROOT="$PWD/build/vm"
 export CARTES_VM_CPUS=8
 export CARTES_VM_MEMORY_GB=16
 export CARTES_GITHUB_REPO=pu-shd/celeste
