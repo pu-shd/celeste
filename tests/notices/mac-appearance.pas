@@ -33,7 +33,7 @@ begin
   Inc(Checks);
 end;
 
-function AppearanceSelector: NSSegmentedControl;
+function AppearanceSelector: NSPopUpButton;
 var
   Windows, Views: NSArray;
   Window: NSWindow;
@@ -50,8 +50,8 @@ begin
     for J := 0 to NSInteger(Views.count) - 1 do
     begin
       View := NSView(Views.objectAtIndex(J));
-      if View.isKindOfClass(NSSegmentedControl) then
-        Exit(NSSegmentedControl(View));
+      if View.isKindOfClass(NSPopUpButton) then
+        Exit(NSPopUpButton(View));
     end;
   end;
 end;
@@ -59,7 +59,7 @@ end;
 var
   Defaults: NSUserDefaults;
   Key, LegacyKey: NSString;
-  Selector: NSSegmentedControl;
+  Selector: NSPopUpButton;
   Changes: TAppearanceChanges;
   SystemIsDark: Boolean;
 begin
@@ -75,36 +75,36 @@ begin
 
   ShowSparkleSettings;
   Selector := AppearanceSelector;
-  Check(Selector <> nil, 'Settings has a native appearance selector');
-  Check(Selector.segmentCount = 3, 'there are three appearance choices');
-  Check(Selector.labelForSegment(0).isEqualToString(NSStr('Light')) and
-    Selector.labelForSegment(1).isEqualToString(NSStr('Dark')) and
-    Selector.labelForSegment(2).isEqualToString(NSStr('Auto')), 'appearance choices match macOS');
-  Check(Selector.selectedSegment = Ord(maAuto), 'Settings selects Auto by default');
+  Check((Selector <> nil) and not Selector.pullsDown, 'Settings has an appearance dropdown');
+  Check(Selector.numberOfItems = 3, 'there are three appearance choices');
+  Check(Selector.itemTitleAtIndex(0).isEqualToString(NSStr('Light')) and
+    Selector.itemTitleAtIndex(1).isEqualToString(NSStr('Dark')) and
+    Selector.itemTitleAtIndex(2).isEqualToString(NSStr('Auto')), 'appearance choices match macOS');
+  Check(Selector.indexOfSelectedItem = Ord(maAuto), 'Settings selects Auto by default');
 
   Changes := TAppearanceChanges.Create;
   try
     SetMacAppearanceChangeHandler(@Changes.AppearanceChanged);
-    Selector.setSelectedSegment(Ord(maLight));
+    Selector.selectItemAtIndex(Ord(maLight));
     Check(Selector.sendAction_to(Selector.action, Selector.target), 'Light activates the selector');
     Check(GetMacAppearance = maLight, 'choosing Light saves the preference');
     Check(NSApp.appearance.name.isEqualToString(NSAppearanceNameAqua) and
       not MacAppearanceIsDark, 'Light applies Aqua and the daylight icons');
 
-    Selector.setSelectedSegment(Ord(maDark));
+    Selector.selectItemAtIndex(Ord(maDark));
     Check(Selector.sendAction_to(Selector.action, Selector.target), 'Dark activates the selector');
     Check(GetMacAppearance = maDark, 'choosing Dark saves the preference');
     Check(NSApp.appearance.name.isEqualToString(NSStr('NSAppearanceNameDarkAqua')) and
       MacAppearanceIsDark, 'Dark applies Dark Aqua and the dark icons');
     Check((Changes.Count > 0) and Changes.LastDark, 'Dark notifies Celeste');
     ShowSparkleSettings;
-    Check(Selector.selectedSegment = Ord(maDark), 'reopening Settings shows the saved choice');
+    Check(Selector.indexOfSelectedItem = Ord(maDark), 'reopening Settings shows the saved choice');
     NSApp.setAppearance(nil);
     ApplyMacAppearance;
     Check(NSApp.appearance.name.isEqualToString(NSStr('NSAppearanceNameDarkAqua')),
       'startup restores a saved Dark choice');
 
-    Selector.setSelectedSegment(Ord(maAuto));
+    Selector.selectItemAtIndex(Ord(maAuto));
     Check(Selector.sendAction_to(Selector.action, Selector.target), 'Auto activates the selector');
     Check(GetMacAppearance = maAuto, 'choosing Auto saves the preference');
     Check((NSApp.appearance = nil) and (MacAppearanceIsDark = SystemIsDark),

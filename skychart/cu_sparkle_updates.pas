@@ -41,7 +41,7 @@ type
     function displayVersionString: NSString; message 'displayVersionString';
   end;
   TSparkleSettingsTarget = objcclass(NSObject)
-    procedure appearanceChanged(Sender: NSSegmentedControl); message 'appearanceChanged:';
+    procedure appearanceChanged(Sender: NSPopUpButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
     procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
     procedure checkNow(Sender: NSButton); message 'checkNow:';
@@ -53,7 +53,7 @@ var
   Controller: TSparkleController;
   SettingsTarget: TSparkleSettingsTarget;
   SettingsWindow: NSWindow;
-  AppearanceControl: NSSegmentedControl;
+  AppearanceControl: NSPopUpButton;
   AutoCheck, AutoDownload: NSButton;
   DownloadLocationLabel: NSTextField;
 
@@ -94,13 +94,13 @@ begin
   if Result then Controller.checkForUpdates(nil);
 end;
 
-procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSSegmentedControl);
+procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSPopUpButton);
 var
-  Segment: NSInteger;
+  ItemIndex: NSInteger;
 begin
-  Segment := Sender.selectedSegment;
-  if (Segment >= Ord(Low(TMacAppearance))) and (Segment <= Ord(High(TMacAppearance))) then
-    SetMacAppearance(TMacAppearance(Segment));
+  ItemIndex := Sender.indexOfSelectedItem;
+  if (ItemIndex >= Ord(Low(TMacAppearance))) and (ItemIndex <= Ord(High(TMacAppearance))) then
+    SetMacAppearance(TMacAppearance(ItemIndex));
 end;
 
 procedure TSparkleSettingsTarget.automaticChecksChanged(Sender: NSButton);
@@ -158,11 +158,11 @@ begin
     AppearanceLabel.setStringValue(NSStr(rsAppearance));
     View.addSubview(AppearanceLabel);
     AppearanceLabel.release;
-    AppearanceControl := NSSegmentedControl.alloc.initWithFrame(NSMakeRect(120, 134, 210, 28));
-    AppearanceControl.setSegmentCount(Ord(High(TMacAppearance)) + 1);
-    AppearanceControl.setLabel_forSegment(NSStr(rsAppearanceLight), Ord(maLight));
-    AppearanceControl.setLabel_forSegment(NSStr(rsAppearanceDark), Ord(maDark));
-    AppearanceControl.setLabel_forSegment(NSStr(rsAppearanceAuto), Ord(maAuto));
+    AppearanceControl := NSPopUpButton.alloc.initWithFrame_pullsDown(
+      NSMakeRect(120, 134, 160, 28), False);
+    AppearanceControl.addItemWithTitle(NSStr(rsAppearanceLight));
+    AppearanceControl.addItemWithTitle(NSStr(rsAppearanceDark));
+    AppearanceControl.addItemWithTitle(NSStr(rsAppearanceAuto));
     AppearanceControl.setAccessibilityLabel(NSStr(rsAppearance));
     AppearanceControl.setTarget(SettingsTarget);
     AppearanceControl.setAction(ObjCSelector('appearanceChanged:'));
@@ -201,7 +201,7 @@ begin
   Updater := nil;
   if Controller <> nil then Updater := Controller.updater;
   ChecksEnabled := (Updater <> nil) and Updater.automaticallyChecksForUpdates;
-  AppearanceControl.setSelectedSegment(Ord(GetMacAppearance));
+  AppearanceControl.selectItemAtIndex(Ord(GetMacAppearance));
   AutoCheck.setEnabled(Updater <> nil);
   AutoDownload.setEnabled(ChecksEnabled);
   if Updater <> nil then
