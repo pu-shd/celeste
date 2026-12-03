@@ -25,17 +25,23 @@ provisioning), and room under `CARTES_VM_ROOT` for the IPSW (about 26 GB), the g
 (up to `disk_gb`, 100 GB, allocated sparsely), and one build clone at a time (copy on
 write).
 
-Settings in `.env`:
+Set the four VM build roots in `.env` to absolute paths under the checkout’s
+git-ignored `build/` directory. Replace `/absolute/path/to/checkout` with the
+path printed by `pwd` in the packaging checkout.
 
 ```
 CARTES_BUILD_BACKEND=vm
-CARTES_VM_ROOT=/Users/OPERATOR/cartes-vm      # Tart home, caches, VM-only SSH key
-CARTES_BUILD_ROOT=/Users/OPERATOR/cartes-work/build   # receives candidates from the VM
+CARTES_VM_ROOT=/absolute/path/to/checkout/build/vm
+CARTES_BUILD_ROOT=/absolute/path/to/checkout/build/compile
+CARTES_SIGN_ROOT=/absolute/path/to/checkout/build/signing
+CARTES_STATE_ROOT=/absolute/path/to/checkout/build/state
 CARTES_VM_CPUS=8
 CARTES_VM_MEMORY_GB=16
 ```
 
-The first build or `./scripts/vm.sh provision` creates the build image.
+A fresh checkout has no `build/` directory. The scripts create their output
+directories as needed. The first build or `./scripts/vm.sh provision` creates
+the build image.
 
 1. **Tart.** Downloads the pinned Tart release (`toolchain.lock.json` → `vm.tart`), checks
    its SHA-256, Developer ID Team ID (`9M2P8L4D89`), and Gatekeeper/notarization status,
