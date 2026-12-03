@@ -47,6 +47,13 @@ def test_release_settings_window_hosts_a_swiftui_form() -> None:
     assert "swift-settings.sh" in makefile
 
 
+def test_settings_separate_software_updates_from_appearance() -> None:
+    swift = (ROOT / "skychart/macos/Settings.swift").read_text()
+    assert "GroupBox {" in swift
+    assert 'Text("Software Updates")\n                    .font(.headline)' in swift
+    assert ".accessibilityAddTraits(.isHeader)" in swift
+
+
 def test_settings_button_and_download_use_the_sparkle_update_result() -> None:
     sparkle = (ROOT / "skychart/cu_sparkle_updates.pas").read_text()
     assert "procedure TSparkleSettingsTarget.checkForUpdates;" in sparkle

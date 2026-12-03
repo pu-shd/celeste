@@ -75,25 +75,33 @@ private struct SettingsView: View {
     }
 
     var body: some View {
-        Form {
-            Picker(appearanceLabel, selection: $model.appearanceSelection) {
-                Text("Light").tag(0)
-                Text("Dark").tag(1)
-                Text("Auto").tag(2)
+        VStack(alignment: .leading, spacing: 20) {
+            Form {
+                Picker(appearanceLabel, selection: $model.appearanceSelection) {
+                    Text("Light").tag(0)
+                    Text("Dark").tag(1)
+                    Text("Auto").tag(2)
+                }
+                .pickerStyle(MenuPickerStyle())
+                .accessibilityLabel(Text(appearanceLabel))
+                .accessibilityIdentifier("settings.appearance")
             }
-            .pickerStyle(MenuPickerStyle())
-            .accessibilityLabel(Text(appearanceLabel))
-            .accessibilityIdentifier("settings.appearance")
-
-            Section(header: Text("Software Updates")) {
-                Toggle("Automatically check for updates", isOn: $model.automaticChecksEnabled)
-                    .disabled(!model.updatesAvailable)
-                Toggle("Automatically download updates", isOn: $model.automaticDownloadsEnabled)
-                    .disabled(!model.automaticChecksEnabled)
-                Text(updateMessage)
-                    .font(.footnote)
-                    .foregroundColor(.secondary)
-                Button(checkForUpdatesLabel, action: model.checkForUpdates)
+            GroupBox {
+                VStack(alignment: .leading, spacing: 8) {
+                    Toggle("Automatically check for updates", isOn: $model.automaticChecksEnabled)
+                        .disabled(!model.updatesAvailable)
+                    Toggle("Automatically download updates", isOn: $model.automaticDownloadsEnabled)
+                        .disabled(!model.automaticChecksEnabled)
+                    Text(updateMessage)
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                    Button(checkForUpdatesLabel, action: model.checkForUpdates)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } label: {
+                Text("Software Updates")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
             }
         }
         .padding(20)
