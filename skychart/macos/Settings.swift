@@ -109,14 +109,16 @@ final class SettingsWindow: NSWindow {
 
     private init(actions: SettingsActions, appearanceLabel: String, checkForUpdatesLabel: String) {
         settingsModel = SettingsModel(actions: actions)
-        super.init(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        super.init(
+            contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
         title = "Settings"
         isReleasedWhenClosed = false
-        contentViewController = NSHostingController(rootView: SettingsView(
-            model: settingsModel,
-            appearanceLabel: appearanceLabel,
-            checkForUpdatesLabel: checkForUpdatesLabel
-        ))
+        contentViewController = NSHostingController(
+            rootView: SettingsView(
+                model: settingsModel,
+                appearanceLabel: appearanceLabel,
+                checkForUpdatesLabel: checkForUpdatesLabel
+            ))
         center()
     }
 
