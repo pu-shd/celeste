@@ -106,6 +106,8 @@ echo "OK: product version, bundle version and upstream source identity are disti
 if [ "$widget" = cocoa ]; then
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-tooltips.pas
   "$binary_root/toolbar-tooltips"
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/mac-appearance.pas
+  "$binary_root/mac-appearance"
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/bundle-icons.pas
   if "$binary_root/bundle-icons" --without-restore >"$test_root/icon-without-restore.log" 2>&1; then
     echo "FAILED: missing bundle icon restoration must fail" >&2

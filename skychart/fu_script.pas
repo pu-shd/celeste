@@ -97,6 +97,7 @@ type
     procedure SetAsteroidMark(Value: TExecuteCmd);
     procedure SetGetScopeRates(Value: TExecuteCmd);
     procedure SetSendInfo(Value: TSendInfo);
+    procedure SetImageNormal(Value: TImageList);
     procedure SetActiveChart(Value: Tf_chart);
     procedure SetMainmenu(Value: TMenu);
     procedure SetMultiFrame(Value: TMultiFrame);
@@ -130,7 +131,7 @@ type
     procedure TelescopeConnectEvent(origin: string; connected: boolean);
     procedure ActivateEvent;
     property ScriptFilename: string read FScriptFilename write FScriptFilename;
-    property ImageNormal: TImageList read FImageNormal write FImageNormal;
+    property ImageNormal: TImageList read FImageNormal write SetImageNormal;
     property ContainerPanel: TPanel read FContainerPanel write FContainerPanel;
     property ToolButtonMouseUp: TMouseEvent read FToolButtonMouseUp
       write FToolButtonMouseUp;
@@ -287,12 +288,17 @@ begin
     fscriptengine.LoadFile(FScriptFilename);
 end;
 
+procedure Tf_script.SetImageNormal(Value: TImageList);
+begin
+  FImageNormal := Value;
+  ToolBar1.Images := Value;
+  ToolBar2.Images := Value;
+  fedittoolbar.Images := Value;
+end;
+
 procedure Tf_script.Init;
 begin
   LabelShortcut.Caption := 'F' + IntToStr(tag + 1);
-  ToolBar1.Images := FImageNormal;
-  ToolBar2.Images := FImageNormal;
-  fedittoolbar.Images := FImageNormal;
   fedittoolbar.DisabledContainer := FContainerPanel;
   fedittoolbar.TBOnMouseUp := FToolButtonMouseUp;
   fedittoolbar.TBOnMouseDown := FToolButtonMouseDown;

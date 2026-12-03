@@ -16,7 +16,10 @@ procedure ShowSparkleSettings;
 
 implementation
 
-uses CocoaAll, SysUtils, cu_branding, cu_update_downloads;
+uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads;
+
+resourcestring
+  rsFollowMacAppearance = 'Follow macOS appearance';
 
 type
   NSObjectClass = class of NSObject;
@@ -36,6 +39,7 @@ type
     function displayVersionString: NSString; message 'displayVersionString';
   end;
   TSparkleSettingsTarget = objcclass(NSObject)
+    procedure appearanceChanged(Sender: NSButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
     procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
     procedure checkNow(Sender: NSButton); message 'checkNow:';
@@ -47,7 +51,7 @@ var
   Controller: TSparkleController;
   SettingsTarget: TSparkleSettingsTarget;
   SettingsWindow: NSWindow;
-  AutoCheck, AutoDownload: NSButton;
+  FollowAppearance, AutoCheck, AutoDownload: NSButton;
   DownloadLocationLabel: NSTextField;
 
 procedure StartSparkleUpdates;
@@ -85,6 +89,11 @@ begin
   StartSparkleUpdates;
   Result := Controller <> nil;
   if Result then Controller.checkForUpdates(nil);
+end;
+
+procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSButton);
+begin
+  SetFollowMacAppearance(Sender.state = NSOnState);
 end;
 
 procedure TSparkleSettingsTarget.automaticChecksChanged(Sender: NSButton);
@@ -126,13 +135,20 @@ begin
   if SettingsWindow = nil then
   begin
     SettingsWindow := NSWindow.alloc.initWithContentRect_styleMask_backing_defer(
-      NSMakeRect(0, 0, 360, 143), NSTitledWindowMask or NSClosableWindowMask,
+      NSMakeRect(0, 0, 360, 177), NSTitledWindowMask or NSClosableWindowMask,
       NSBackingStoreBuffered, False
     );
     SettingsWindow.setTitle(NSStr('Settings'));
     SettingsWindow.setReleasedWhenClosed(False);
     View := NSView(SettingsWindow.contentView);
     if SettingsTarget = nil then SettingsTarget := TSparkleSettingsTarget.alloc.init;
+    FollowAppearance := NSButton.alloc.initWithFrame(NSMakeRect(20, 140, 320, 20));
+    FollowAppearance.setButtonType(NSSwitchButton);
+    FollowAppearance.setTitle(NSStr(rsFollowMacAppearance));
+    FollowAppearance.setTarget(SettingsTarget);
+    FollowAppearance.setAction(ObjCSelector('appearanceChanged:'));
+    View.addSubview(FollowAppearance);
+    FollowAppearance.release;
     AutoCheck := NSButton.alloc.initWithFrame(NSMakeRect(20, 106, 320, 20));
     AutoCheck.setButtonType(NSSwitchButton);
     AutoCheck.setTitle(NSStr('Automatically check for updates'));
@@ -166,6 +182,10 @@ begin
   Updater := nil;
   if Controller <> nil then Updater := Controller.updater;
   ChecksEnabled := (Updater <> nil) and Updater.automaticallyChecksForUpdates;
+  if FollowMacAppearance then
+    FollowAppearance.setState(NSOnState)
+  else
+    FollowAppearance.setState(NSOffState);
   AutoCheck.setEnabled(Updater <> nil);
   AutoDownload.setEnabled(ChecksEnabled);
   if Updater <> nil then
