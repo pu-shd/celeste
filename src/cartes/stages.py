@@ -1050,15 +1050,7 @@ def _require_license_clearance(repo_root: Path, prepared: dict[str, Any] | None 
             raise StateError("prepared inputs do not match the approved source license review")
 
 
-def publish_stage(ctx: Context, *, dry_run: bool, notes_file: Path | None = None) -> dict[str, Any]:
-    reviewed_notes = None
-    if notes_file is not None:
-        try:
-            reviewed_notes = notes_file.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as exc:
-            raise ConfigError(f"cannot read UTF-8 release notes from {notes_file}") from exc
-        if not reviewed_notes.strip():
-            raise ConfigError(f"release notes are empty: {notes_file}")
+def publish_stage(ctx: Context, *, dry_run: bool) -> dict[str, Any]:
     pcfg = config.publish(ctx.env)
     tag = f"v{ctx.version}"
     with ctx.store().open() as st:
@@ -1079,27 +1071,17 @@ def publish_stage(ctx: Context, *, dry_run: bool, notes_file: Path | None = None
         notes = ctx.work() / "release-notes.md"
         if not dry_run:
             notes.write_text(
-                reviewed_notes
-                if reviewed_notes is not None
-                else release_notes(
+                release_notes(
                     ctx.version,
                     prepared,
                     identity=branding.load(ctx.work() / "prepared/sources/skychart")
                     if config.PRODUCT_VERSION_RE.fullmatch(ctx.version)
                     else None,
-                ),
-                encoding="utf-8",
+                )
             )
             st.begin("published")
         result = publish.publish(
-            ctx.runner,
-            pcfg.repo,
-            tag,
-            prepared["packaging_commit"],
-            assets,
-            notes,
-            dry_run=dry_run,
-            replace_draft_notes=notes_file is not None,
+            ctx.runner, pcfg.repo, tag, prepared["packaging_commit"], assets, notes, dry_run=dry_run
         )
         if dry_run:
             return result

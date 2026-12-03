@@ -227,27 +227,3 @@ def test_ci_checks() -> None:
     pending = {**ok, "status": "in_progress", "conclusion": ""}
     with pytest.raises(IntegrityError):
         gitcheck.required_checks_passed(_checks(pending), REPO, COMMIT, ("checks",))
-
-
-def test_reviewed_notes_are_published_with_a_resumed_draft(tmp_path: Path) -> None:
-    gh = FakeGitHub(assets={"a.dmg": b"dmg"}, tag_commit=COMMIT)
-    notes = tmp_path / "reviewed.md"
-    notes.write_text("## What's new\n\n- Keep toolbar icons readable when switching appearance.\n")
-    assets = _assets(tmp_path)
-
-    assert publish.publish(
-        gh.runner(), REPO, TAG, COMMIT, assets, notes, dry_run=True, replace_draft_notes=True
-    )["draft"]
-    assert gh.mutations == []
-
-    publish.publish(
-        gh.runner(), REPO, TAG, COMMIT, assets, notes, dry_run=False, replace_draft_notes=True
-    )
-    assert gh.edit_args[gh.edit_args.index("--notes-file") + 1] == str(notes)
-    assert gh.mutations == ["upload src.tar.gz", "undraft"]
-
-    gh.mutations.clear()
-    publish.publish(
-        gh.runner(), REPO, TAG, COMMIT, assets, notes, dry_run=False, replace_draft_notes=True
-    )
-    assert gh.mutations == []
