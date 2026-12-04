@@ -107,7 +107,7 @@ if [ "$widget" = cocoa ]; then
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-tooltips.pas
   "$binary_root/toolbar-tooltips"
   xcrun --sdk macosx swift-format lint --strict --configuration '{"indentation":{"spaces":4}}' \
-    "$project_root/skychart/macos/Settings.swift"
+    "$project_root/skychart/macos/Settings.swift" "$project_root/tools/icons/render_symbols.swift"
   swift_settings_object="$project_root/skychart/units/$target-$widget/celeste_settings.o"
   "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/mac-appearance.pas
