@@ -1,0 +1,9 @@
+SPDX-FileCopyrightText: Copyright 2014 Uri Herrera and others
+SPDX-FileCopyrightText: Copyright 2019 Mattia Verga
+SPDX-FileCopyrightText: 2026 Celeste contributors
+SPDX-License-Identifier: LGPL-3.0-or-later
+SPDX-License-Identifier: MIT
+
+Contact sheet of the theme icons in tools/data/Themes/default/daylight/32x32,
+built by tools/icons/review_sheets.py. Each icon keeps the licence that
+.reuse/dep5 gives its source file.
