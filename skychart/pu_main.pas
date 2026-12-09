@@ -925,6 +925,10 @@ uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation
   pu_scriptconfig, pu_splash, pu_manualtelescope, pu_print, pu_clock, pu_mosaic;
 
 const msgnossl='Please install the libssl3 package from your distribution';
+{$ifdef LCLCocoa}
+  // Extra toolbar row height on macOS, in pixels at 96 PPI.
+  MacToolbarPadding = 6;
+{$endif}
 
 procedure Tf_main.ShowError(msg: string);
 begin
@@ -6136,23 +6140,28 @@ end;
 procedure Tf_main.ResizeBtn;
 var
   showcapt: boolean;
-  sz,msz: integer;
+  sz,msz,bh: integer;
 begin
   showcapt := cfgm.btncaption and (cfgm.btnsize > 32);
   sz := DoScaleX(cfgm.btnsize);
   msz :=  DoScaleX(16);
-  if (ToolBarMain.ButtonHeight <> sz) or (ToolBarMain.ShowCaptions <> showcapt) then
+  bh := sz;
+  {$ifdef LCLCocoa}
+  // Taller horizontal toolbars give the icons and toolbar controls more room.
+  bh := sz + DoScaleY(MacToolbarPadding);
+  {$endif}
+  if (ToolBarMain.ButtonHeight <> bh) or (ToolBarMain.ShowCaptions <> showcapt) then
   begin
     SetButtonImage(sz,msz);
-    PanelToolBarMain.Height:=sz+4;
-    ToolBarMain.ButtonHeight := sz;
+    PanelToolBarMain.Height:=bh+4;
+    ToolBarMain.ButtonHeight := bh;
     ToolBarMain.ButtonWidth := sz;
-    ToolBarMain.Height := sz + 4;
+    ToolBarMain.Height := bh + 4;
     ToolBarMain.ShowCaptions := showcapt;
     ToolBarMain.Invalidate;
-    ToolBarObj.ButtonHeight := sz;
+    ToolBarObj.ButtonHeight := bh;
     ToolBarObj.ButtonWidth := sz;
-    ToolBarObj.Height := sz + 4;
+    ToolBarObj.Height := bh + 4;
     ToolBarObj.ShowCaptions := showcapt;
     ToolBarObj.Invalidate;
     PanelLeft.Width := sz + 4;
@@ -6165,9 +6174,9 @@ begin
     ToolBarRight.ButtonWidth := sz;
     ToolBarRight.Width := sz + 4;
     ToolBarRight.Invalidate;
-    BtnRestoreChild.Height:=sz;
+    BtnRestoreChild.Height:=bh;
     BtnRestoreChild.Width:=sz;
-    BtnCloseChild.Height:=sz;
+    BtnCloseChild.Height:=bh;
     BtnCloseChild.Width:=sz;
     BtnCloseChild.Left:=sz;
     ViewTopPanel;

@@ -60,3 +60,13 @@ and 12, and native tools that do not link the Swift object keep every PNG icon.
 The prior reviewed blobs were `46440c6dc6272b5a4cf491571349d243ac1a444a` for
 `pu_main.pas` and `d2b74a362a9870060e95f20d76c9b1b7640cae75` for `Makefile.in`.
 [Issue #43](https://github.com/pu-shd/celeste/issues/43)
+
+## Taller macOS toolbar rows
+
+On every Cocoa build, `Tf_main.ResizeBtn` in `skychart/pu_main.pas` makes the
+horizontal toolbar rows 6 pixels (at 96 PPI) taller than the button size. The
+buttons keep their width, and the vertical toolbars are unchanged. The padding
+constant and the extra height are inside `LCLCocoa` blocks, so Linux and Windows
+keep the original row height.
+The prior reviewed blob was `bab4de001a1031b3ce329457cadf490126b9b7e2` for
+`pu_main.pas`.
