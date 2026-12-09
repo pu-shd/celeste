@@ -137,3 +137,14 @@ action buttons; separators and dividers stay plain. On Linux and Windows,
 tools without the Swift object, it keeps the Lazarus states.
 The prior reviewed blob was `af603fd4612fb7ee04385e35d08c8a94abc00a90` for
 `pu_edittoolbar.pas`.
+
+## Status bar on one line
+
+On macOS the status bar at the bottom of the main window shows one line.
+`Tf_main.InitFonts` in `skychart/pu_main.pas` sizes the bar to one line of text,
+centres the text and insets it by `StatusCornerInset` from
+`skychart/cu_status_line.pas`, so the window's rounded corners do not clip it.
+`SetLPanel0` and `SetLPanel1` join each two-line message with `OneLineStatus`.
+The copy command and the server commands that return the status text still return
+both lines. Linux and Windows keep the two-line bar.
+The prior reviewed blob was `8ad50972ea2aa9c3dcb6c811e1b740dcac5f7cb8` for `pu_main.pas`.

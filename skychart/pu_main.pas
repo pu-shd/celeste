@@ -32,7 +32,7 @@ interface
 
 uses
   cu_optionalstars, cu_starconfig, cu_freestars, cu_toolbar,
-  {$ifdef LCLCocoa}cu_swift_toolbar,{$endif}
+  {$ifdef LCLCocoa}cu_swift_toolbar, cu_status_line,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,
@@ -669,6 +669,7 @@ type
   private
     { Private declarations }
     FittingToolbars: boolean;
+    StatusText0, StatusText1: string;
     {$ifdef LCLCocoa}
     SymbolsApplied: boolean;
     SwiftToolbar: TSwiftToolbarControls;
@@ -6489,8 +6490,22 @@ begin
     ts := ts1
   else
     ts := ts2;
+{$ifdef LCLCocoa}
+  // One line, centred, and inset so the window's rounded corners do not clip it.
+  ts := P0L1.Canvas.TextExtent(OneLineStatus(rsAz + ':+222h22m22s ' + rsAlt +
+    '+22d22m22s' + rsAirmass + '22.2' + crlf + rsRA + ':222h22m22.2s ' + rsDE +
+    '+22d22m22s' + rsLHA + '+22d22m'));
+  PanelBottom.Height := ts.cy + 2 * StatusLinePadding;
+  LPanels0.BorderSpacing.Left := StatusCornerInset;
+  LPanels1.BorderSpacing.Left := StatusLinePadding * 2;
+  LPanels1.BorderSpacing.Right := StatusCornerInset;
+  P0L1.Layout := tlCenter;
+  P1L1.Layout := tlCenter;
+  PPanels0.Width := ts.cx + StatusCornerInset + 2 * StatusLinePadding;
+{$else}
   PanelBottom.Height := 2 * ts.cy + 4;
   PPanels0.Width := ts.cx + 4;
+{$endif}
   P0L1.Align := alClient;
 end;
 
@@ -6544,7 +6559,12 @@ begin
     end;
     txt := txt + catalog.LongLabel(buf2);                        // Alt name
   end;
-  P1L1.Caption := txt + crlf + txt2;
+  StatusText1 := txt + crlf + txt2;
+  {$ifdef LCLCocoa}
+  P1L1.Caption := OneLineStatus(StatusText1);
+  {$else}
+  P1L1.Caption := StatusText1;
+  {$endif}
   if sendmsg then begin
     buf := txt1;
     if (ServerCoordSystem=csJ2000) and (txt2000<>'') then begin
@@ -6591,12 +6611,17 @@ end;
 
 procedure Tf_main.StatusCopyClick(Sender: TObject);
 begin
-  Clipboard.SetTextBuf(PChar(P1L1.Caption));
+  Clipboard.SetTextBuf(PChar(StatusText1));
 end;
 
 procedure Tf_main.SetLPanel0(txt: string);
 begin
+  StatusText0 := txt;
+  {$ifdef LCLCocoa}
+  P0L1.Caption := OneLineStatus(txt);
+  {$else}
   P0L1.Caption := txt;
+  {$endif}
   if PPanels0.Width < P0L1.Width then
     PPanels0.Width := P0L1.Width + 8;
 end;
@@ -11259,8 +11284,8 @@ begin
        else
          Result := msgNotFound;
       end;
-    6: Result := msgOK + blank + P1L1.Caption;
-    7: Result := msgOK + blank + P0L1.Caption;
+    6: Result := msgOK + blank + StatusText1;
+    7: Result := msgOK + blank + StatusText0;
     8: Result := msgOK + blank + topmsg;
     9: Result := Find(StrToIntDef(arg[1], 99), arg[2]);
     10: Result := SaveChart(arg[1]);

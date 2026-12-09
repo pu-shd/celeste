@@ -157,6 +157,9 @@ if [ "$widget" = cocoa ]; then
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-states.pas
   "$binary_root/toolbar-states" |
     grep -Ex "PASS: [0-9]+ toolbar button state checks with SF Symbols"
+  # The macOS status bar shows each two-line message on one line.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/status-line.pas
+  "$binary_root/status-line" | grep -Ex "PASS: [0-9]+ status line checks"
   # Without Swift the Pascal toolbar controls stay; with it, SwiftUI controls replace them.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-toolbar.pas
   "$binary_root/swift-toolbar" |
