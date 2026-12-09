@@ -609,13 +609,17 @@ var
   i, j, k, n, m, p, t, lpos, w, h: integer;
   b: TToolButton;
   act,hi: string;
-  visiblebar: boolean;
+  visiblebar, wrapable: boolean;
 begin
   if (numeditbar > 0) and (numaction > 0) then
   begin
     for p := 0 to numeditbar - 1 do
     begin
       lpos := 0; // first button to the left
+      // Each new control goes to the end of the first row. On a wrapping bar the
+      // first row is not the end, so wrap again only once every control is placed.
+      wrapable := editbar[p].Wrapable;
+      editbar[p].Wrapable := False;
       // clear bar
       visiblebar := editbar[p].Visible;
       editbar[p].Visible := False;
@@ -699,6 +703,7 @@ begin
           begin
             editControl[n].Parent := editbar[p];
             editControl[n].Visible := True;
+            editControl[n].Top := 0;
             editControl[n].Left := lpos;
             if editControl[n].Name = 'quicksearch' then
             begin
@@ -783,6 +788,7 @@ begin
             editbar[p].Buttons[i].Left := lpos;
         end;
       editbar[p].EndUpdate;
+      editbar[p].Wrapable := wrapable;
     end;
   end;
 end;

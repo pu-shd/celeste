@@ -799,6 +799,19 @@
         "git_blob_sha1": "52188a2cb1a2f45c684350204ecbc33be0440777"
       }
     },
+    "skychart/pu_edittoolbar.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 43,
+      "evidence": "docs/provenance/standalone-bundle.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "7bd690c1ea4de56359fff4b07865b08041115491"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "af603fd4612fb7ee04385e35d08c8a94abc00a90"
+      }
+    },
     "skychart/pu_main.lfm": {
       "after_tag": "upstream/4.3-5065",
       "issue": 109,

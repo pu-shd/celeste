@@ -103,6 +103,14 @@ rm -rf -- "$test_root/bundle-layout-fixture"
 "$binary_root/versioning"
 echo "OK: product version, bundle version and upstream source identity are distinct"
 
+# The toolbar editor keeps the saved order when a bar wraps.
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-layout.pas
+if [ "$widget" = gtk2 ]; then
+  timeout --kill-after=10s 60s xvfb-run -a "$binary_root/toolbar-layout" | grep -Fx "PASS: 6 toolbar layout checks"
+else
+  "$binary_root/toolbar-layout" | grep -Fx "PASS: 6 toolbar layout checks"
+fi
+
 if [ "$widget" = cocoa ]; then
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-tooltips.pas
   "$binary_root/toolbar-tooltips"

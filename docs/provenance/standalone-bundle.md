@@ -87,3 +87,14 @@ centre. All of these changes are inside `LCLCocoa` blocks. Builds and native too
 that do not link the Swift object, Linux and Windows keep the Pascal controls.
 The prior reviewed blobs were `8f7202c947dfbe1deb34ddca83bc6430916c9e3f` for
 `pu_main.pas` and `6156ce1b4345750474d9aba8f85dac3f934dab9a` for `Makefile.in`.
+
+## Toolbar editor keeps the saved order on wrapped bars
+
+`Tf_edittoolbar.ActivateToolbar` in `skychart/pu_edittoolbar.pas` places each saved
+control at the end of the first row. On a bar that wraps, the first row is not the
+end, so the last controls came out in reverse order. It now turns wrapping off
+while it places the controls and turns it back on after. It also moves a reused
+control, such as the search box, back to the first row before placing it. The
+left and right bars already wrap, so this applies to them on every system.
+The prior reviewed blob was the upstream `skychart/pu_edittoolbar.pas` blob
+`7bd690c1ea4de56359fff4b07865b08041115491`.
