@@ -108,12 +108,17 @@ if [ "$widget" = cocoa ]; then
   "$binary_root/toolbar-tooltips"
   xcrun --sdk macosx swift-format lint --strict --configuration '{"indentation":{"spaces":4}}' \
     "$project_root/skychart/macos/Settings.swift" "$project_root/skychart/macos/Symbols.swift" \
+    "$project_root/skychart/macos/Toolbar.swift" "$project_root/tests/icons/ToolbarModelTests.swift" \
     "$project_root/skychart/macos/SymbolMap.swift" "$project_root/tests/icons/SymbolImagesTests.swift" \
     "$project_root/tools/icons/render_symbols.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
     "$project_root/tests/icons/SymbolImagesTests.swift" -o "$binary_root/symbol-images"
   "$binary_root/symbol-images"
+  xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
+    "$project_root/skychart/macos/Toolbar.swift" "$project_root/tests/icons/ToolbarModelTests.swift" \
+    -o "$binary_root/toolbar-model"
+  "$binary_root/toolbar-model"
   swift_settings_object="$project_root/skychart/units/$target-$widget/celeste_settings.o"
   "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/mac-appearance.pas
@@ -128,6 +133,14 @@ if [ "$widget" = cocoa ]; then
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/sf-symbols.pas
   "$binary_root/sf-symbols" |
     grep -Fx "PASS: mapped icons become SF Symbols at 1x and 2x; custom icons keep PNG"
+  # Without Swift the Pascal toolbar controls stay; with it, SwiftUI controls replace them.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-toolbar.pas
+  "$binary_root/swift-toolbar" |
+    grep -Fx "PASS: without the Swift object the Pascal toolbar controls stay"
+  "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
+    "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-toolbar.pas
+  "$binary_root/swift-toolbar" |
+    grep -Fx "PASS: SwiftUI toolbar controls stay attached and reach Pascal"
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/bundle-icons.pas
   if "$binary_root/bundle-icons" --without-restore >"$test_root/icon-without-restore.log" 2>&1; then
     echo "FAILED: missing bundle icon restoration must fail" >&2

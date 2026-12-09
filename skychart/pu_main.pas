@@ -32,6 +32,7 @@ interface
 
 uses
   cu_optionalstars, cu_starconfig, cu_freestars, cu_toolbar,
+  {$ifdef LCLCocoa}cu_swift_toolbar,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,
@@ -669,6 +670,7 @@ type
     { Private declarations }
     {$ifdef LCLCocoa}
     SymbolsApplied: boolean;
+    SwiftToolbar: TSwiftToolbarControls;
     {$endif}
     ConfigTime: Tf_configtime;
     ConfigObservatory: Tf_configobservatory;
@@ -786,6 +788,13 @@ type
     procedure RunCatgen(Sender: TObject);
     procedure RunCatgenAsync(Data: PtrInt);
     procedure quicksearchTop(data: PtrInt);
+    {$ifdef LCLCocoa}
+    procedure CreateSwiftToolbar;
+    procedure PushSwiftToolbar;
+    procedure SwiftSearch(const Text: string);
+    procedure SwiftTimeStep(Value: integer);
+    procedure SwiftTimeUnit(Value: integer);
+    {$endif}
 
   public
     { Public declarations }
@@ -2364,6 +2373,10 @@ begin
   begin
     Fscript[i].EditTimeVal.Text := EditTimeVal.Text;
   end;
+  {$ifdef LCLCocoa}
+  if SwiftToolbar <> nil then
+    SwiftToolbar.SetTimeStep(TimeVal.Position);
+  {$endif}
 end;
 
 procedure Tf_main.TimeValChangingEx(Sender: TObject; var AllowChange: boolean;
@@ -3149,6 +3162,7 @@ procedure Tf_main.FormDestroy(Sender: TObject);
 begin
   {$ifdef LCLCocoa}
   SetMacAppearanceChangeHandler(nil);
+  FreeAndNil(SwiftToolbar);
   {$endif}
   try
     if VerboseMsg then
@@ -4931,6 +4945,10 @@ begin
           quicksearch.Items.Insert(0, num);
           quicksearch.ItemIndex:=quicksearch.Items.Count-1;
           quicksearch.ItemIndex := 0;
+          {$ifdef LCLCocoa}
+          if SwiftToolbar <> nil then
+            SwiftToolbar.SetHistory(quicksearch.Items);
+          {$endif}
         end;
         Result := msgOK;
       end
@@ -6179,6 +6197,10 @@ begin
     BtnCloseChild.Height:=bh;
     BtnCloseChild.Width:=sz;
     BtnCloseChild.Left:=sz;
+    {$ifdef LCLCocoa}
+    if SwiftToolbar <> nil then
+      SwiftToolbar.SetRowHeight(bh);
+    {$endif}
     ViewTopPanel;
   end;
 end;
@@ -10401,6 +10423,10 @@ begin
   TimeU.Items.Add(rsSynodicMonth);
   TimeU.Items.Add(rsSaros);
   TimeU.ItemIndex := 0;
+  {$ifdef LCLCocoa}
+  if SwiftToolbar <> nil then
+    SwiftToolbar.SetTimeUnits(TimeU.Items, TimeU.ItemIndex);
+  {$endif}
   TimeU.Hint := rsTimeUnits;
   TimeVal.Hint := rsTime;
   // quicksearch
@@ -10520,7 +10546,56 @@ end;
 procedure Tf_main.quicksearchTop(data: PtrInt);
 begin
   quicksearch.ItemIndex := 0;
+  {$ifdef LCLCocoa}
+  if SwiftToolbar <> nil then
+    SwiftToolbar.SetHistory(quicksearch.Items);
+  {$endif}
 end;
+
+{$ifdef LCLCocoa}
+procedure Tf_main.CreateSwiftToolbar;
+begin
+  SwiftToolbar := CreateSwiftToolbarControls(ContainerPanel, quicksearch.Name,
+    TimeValPanel.Name, TimeU.Name, rsSearch, rsSearch,
+    rsTime, rsTimeUnits, DoScaleX(170), DoScaleX(84), DoScaleX(130),
+    ToolBarMain.ButtonHeight);
+  if SwiftToolbar = nil then
+    Exit;
+  SwiftToolbar.OnSearch := SwiftSearch;
+  SwiftToolbar.OnTimeStep := SwiftTimeStep;
+  SwiftToolbar.OnTimeUnit := SwiftTimeUnit;
+end;
+
+procedure Tf_main.PushSwiftToolbar;
+begin
+  if SwiftToolbar = nil then
+    Exit;
+  SwiftToolbar.SetHistory(quicksearch.Items);
+  SwiftToolbar.SetTimeStep(StrToIntDef(EditTimeVal.Text, 1));
+  SwiftToolbar.SetTimeUnits(TimeU.Items, TimeU.ItemIndex);
+end;
+
+procedure Tf_main.SwiftSearch(const Text: string);
+var
+  key: word;
+begin
+  quicksearch.Text := Text;
+  key := VK_RETURN;
+  quicksearchKeyDown(quicksearch, key, []);
+end;
+
+procedure Tf_main.SwiftTimeStep(Value: integer);
+begin
+  EditTimeVal.Text := IntToStr(Value);
+  EditTimeValChange(EditTimeVal);
+end;
+
+procedure Tf_main.SwiftTimeUnit(Value: integer);
+begin
+  TimeU.ItemIndex := Value;
+  TimeUChange(TimeU);
+end;
+{$endif}
 
 procedure Tf_main.GetObjectCoord(obj: string; var lbl: string; var ra, de: double);
 var
@@ -11973,6 +12048,10 @@ begin
     EditTimeVal.Enabled := True;
     TimeVal.Enabled := True;
     TimeU.Enabled := True;
+    {$ifdef LCLCocoa}
+    if SwiftToolbar <> nil then
+      SwiftToolbar.EndStepEditing;
+    {$endif}
   end;
 end;
 
@@ -12579,8 +12658,26 @@ begin
 end;
 
 procedure Tf_main.InitToolBar;
+var
+  SearchControl, TimeStepControl, TimeUnitControl: TControl;
 begin
   ResizeBtn;
+  SearchControl := quicksearch;
+  TimeStepControl := TimeValPanel;
+  TimeUnitControl := TimeU;
+  {$ifdef LCLCocoa}
+  // Use the SwiftUI controls when the Swift object is linked in. The Pascal
+  // controls stay hidden and keep the search history, time step and unit.
+  if SwiftToolbar = nil then
+    CreateSwiftToolbar;
+  if SwiftToolbar <> nil then
+  begin
+    SearchControl := SwiftToolbar.SearchHost;
+    TimeStepControl := SwiftToolbar.TimeStepHost;
+    TimeUnitControl := SwiftToolbar.TimeUnitHost;
+    PushSwiftToolbar;
+  end;
+  {$endif}
   f_edittoolbar.DisabledContainer := ContainerPanel;
   f_edittoolbar.TBOnMouseUp := ToolButtonMouseUp;
   f_edittoolbar.TBOnMouseDown := ToolButtonMouseDown;
@@ -12595,10 +12692,10 @@ begin
   f_edittoolbar.AddAction(ActionListWindow, rsWindow);
   f_edittoolbar.ClearControl;
   f_edittoolbar.AddOtherControl(MagPanel, rsStarAndNebul, CatFilter, rsChart, 99);
-  f_edittoolbar.AddOtherControl(quicksearch, rsSearchBox, CatSearch, rsEdit, 102);
-  f_edittoolbar.AddOtherControl(TimeValPanel, rsEditTimeIncr, CatAnimation,
+  f_edittoolbar.AddOtherControl(SearchControl, rsSearchBox, CatSearch, rsEdit, 102);
+  f_edittoolbar.AddOtherControl(TimeStepControl, rsEditTimeIncr, CatAnimation,
     rsChart, 103);
-  f_edittoolbar.AddOtherControl(TimeU, rsSelectTimeUn, CatAnimation, rsChart, 104);
+  f_edittoolbar.AddOtherControl(TimeUnitControl, rsSelectTimeUn, CatAnimation, rsChart, 104);
   f_edittoolbar.AddOtherControl(ToolBarFOV, rsFOVBar, CatFOV, rsChart, 32);
   f_edittoolbar.ClearToolbar;
   f_edittoolbar.DefaultToolbar := ToolBarMain.Caption;
@@ -13962,6 +14059,11 @@ begin
   begin
     Fscript[i].TimeU.ItemIndex := TimeU.ItemIndex;
   end;
+  {$ifdef LCLCocoa}
+  // Script panels change the unit here too; keep the SwiftUI picker in step.
+  if SwiftToolbar <> nil then
+    SwiftToolbar.SetTimeUnits(TimeU.Items, TimeU.ItemIndex);
+  {$endif}
 end;
 
 function Tf_main.CometMark(cname: string; arg: TStringList): string;

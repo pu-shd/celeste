@@ -70,3 +70,20 @@ constant and the extra height are inside `LCLCocoa` blocks, so Linux and Windows
 keep the original row height.
 The prior reviewed blob was `bab4de001a1031b3ce329457cadf490126b9b7e2` for
 `pu_main.pas`.
+
+## SwiftUI toolbar controls
+
+On the Apple Silicon Cocoa build, the search box, the time step and the time unit
+selector on the toolbars are SwiftUI controls. `skychart/Makefile.in` compiles
+`skychart/macos/Toolbar.swift` into the same Swift object as Settings and makes
+`cdc` depend on `skychart/cu_swift_toolbar.pas`. In `skychart/pu_main.pas`,
+`Tf_main.InitToolBar` gives the toolbar editor SwiftUI host panels in place of
+`quicksearch`, `TimeValPanel` and `TimeU`. The hosts take those component names,
+so saved toolbar layouts still find them. The Pascal controls stay hidden and keep
+the search history, time step and unit; Celeste pushes their values to SwiftUI, and
+SwiftUI edits come back through the same Pascal handlers. `Tf_main.ResizeBtn`
+gives the hosts the toolbar row height, so the controls sit in its vertical
+centre. All of these changes are inside `LCLCocoa` blocks. Builds and native tools
+that do not link the Swift object, Linux and Windows keep the Pascal controls.
+The prior reviewed blobs were `8f7202c947dfbe1deb34ddca83bc6430916c9e3f` for
+`pu_main.pas` and `6156ce1b4345750474d9aba8f85dac3f934dab9a` for `Makefile.in`.
