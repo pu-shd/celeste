@@ -121,6 +121,7 @@ dependencies = [
 dev = [
     { name = "mypy" },
     { name = "pillow" },
+    { name = "potracer" },
     { name = "pytest" },
     { name = "ruff" },
     { name = "shellcheck-py" },
@@ -143,6 +144,7 @@ requires-dist = [
 dev = [
     { name = "mypy", specifier = "==2.4.1" },
     { name = "pillow", specifier = "==13.0.0" },
+    { name = "potracer", specifier = "==0.0.4" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "ruff", specifier = "==0.17.4" },
     { name = "shellcheck-py", specifier = "==0.11.0.1" },
@@ -914,6 +916,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/e5/69/882ee5c9d017149285cab114ebeab373308ef0f874fcdac9beb90e0ac4da/ply-3.11.tar.gz", hash = "sha256:00c7c1aaa88358b9c765b6d3000c6eec0ba42abca5351b095321aef446081da3", size = 159130, upload-time = "2018-02-15T19:01:31.097Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a3/58/35da89ee790598a0700ea49b2a66594140f44dec458c07e8e3d4979137fc/ply-3.11-py2.py3-none-any.whl", hash = "sha256:096f9b8350b65ebd2fd1346b12452efe5b9607f7482813ffca50c22722a807ce", size = 49567, upload-time = "2018-02-15T19:01:27.172Z" },
+]
+
+[[package]]
+name = "potracer"
+version = "0.0.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d4/5f/d84189372d95ffd144ae515907f775d385863dc3fb7e123331428c8a2a3e/potracer-0.0.4.tar.gz", hash = "sha256:32cbdb984446066bcfbe8b600142a54b90fa6da274b69219473205d6e4c09713", size = 19267, upload-time = "2022-01-26T11:23:22.514Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/44/1b/98a371d1b72cf004555698362266889a87c9bb0bed14a814652b32972034/potracer-0.0.4-py2.py3-none-any.whl", hash = "sha256:350bb2c7c8532059165264974617d460999e0215cf2f459c0616fa8805c27ce6", size = 24892, upload-time = "2022-01-26T11:23:21.123Z" },
 ]
 
 [[package]]

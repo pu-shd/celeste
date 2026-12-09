@@ -103,11 +103,38 @@ rm -rf -- "$test_root/bundle-layout-fixture"
 "$binary_root/versioning"
 echo "OK: product version, bundle version and upstream source identity are distinct"
 
+# Toolbars wrap their buttons onto extra rows instead of cutting them off.
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-rows.pas
+if [ "$widget" = gtk2 ]; then
+  timeout --kill-after=10s 60s xvfb-run -a "$binary_root/toolbar-rows" | grep -Fx "PASS: 6 toolbar row and column checks"
+else
+  "$binary_root/toolbar-rows" | grep -Fx "PASS: 6 toolbar row and column checks"
+fi
+# The toolbar editor keeps the saved order when a bar wraps.
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-layout.pas
+if [ "$widget" = gtk2 ]; then
+  timeout --kill-after=10s 60s xvfb-run -a "$binary_root/toolbar-layout" | grep -Fx "PASS: 6 toolbar layout checks"
+else
+  "$binary_root/toolbar-layout" | grep -Fx "PASS: 6 toolbar layout checks"
+fi
+
 if [ "$widget" = cocoa ]; then
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-tooltips.pas
   "$binary_root/toolbar-tooltips"
   xcrun --sdk macosx swift-format lint --strict --configuration '{"indentation":{"spaces":4}}' \
-    "$project_root/skychart/macos/Settings.swift"
+    "$project_root/skychart/macos/Settings.swift" "$project_root/skychart/macos/Symbols.swift" \
+    "$project_root/skychart/macos/Toolbar.swift" "$project_root/tests/icons/ToolbarModelTests.swift" \
+    "$project_root/skychart/macos/SymbolMap.swift" "$project_root/tests/icons/SymbolImagesTests.swift" \
+    "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
+  xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
+    "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
+    "$project_root/skychart/macos/CustomSymbols.swift" \
+    "$project_root/tests/icons/SymbolImagesTests.swift" -o "$binary_root/symbol-images"
+  "$binary_root/symbol-images"
+  xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
+    "$project_root/skychart/macos/Toolbar.swift" "$project_root/tests/icons/ToolbarModelTests.swift" \
+    -o "$binary_root/toolbar-model"
+  "$binary_root/toolbar-model"
   swift_settings_object="$project_root/skychart/units/$target-$widget/celeste_settings.o"
   "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/mac-appearance.pas
@@ -115,6 +142,32 @@ if [ "$widget" = cocoa ]; then
   # Reuse the application's Pascal units without the Swift object, as other native tools do.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-settings-fallback.pas
   "$binary_root/swift-settings-fallback"
+  # The PNG theme stays without the Swift renderer; with it, mapped and traced icons replace it.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/sf-symbols.pas
+  "$binary_root/sf-symbols" | grep -Fx "PASS: without the Swift renderer every PNG icon stays"
+  "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
+    "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/sf-symbols.pas
+  "$binary_root/sf-symbols" |
+    grep -Fx "PASS: mapped and custom icons become symbols at 1x and 2x; others keep PNG"
+  # Toolbar buttons keep the Lazarus states without Swift; with it, SwiftUI's states.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-states.pas
+  "$binary_root/toolbar-states" |
+    grep -Fx "PASS: without the Swift renderer toolbar buttons keep the Lazarus states"
+  "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
+    "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-states.pas
+  "$binary_root/toolbar-states" |
+    grep -Ex "PASS: [0-9]+ toolbar button state checks with SF Symbols"
+  # The macOS status bar shows each two-line message on one line.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/status-line.pas
+  "$binary_root/status-line" | grep -Ex "PASS: [0-9]+ status line checks"
+  # Without Swift the Pascal toolbar controls stay; with it, SwiftUI controls replace them.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-toolbar.pas
+  "$binary_root/swift-toolbar" |
+    grep -Fx "PASS: without the Swift object the Pascal toolbar controls stay"
+  "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
+    "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-toolbar.pas
+  "$binary_root/swift-toolbar" |
+    grep -Fx "PASS: SwiftUI toolbar controls stay attached and reach Pascal"
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/bundle-icons.pas
   if "$binary_root/bundle-icons" --without-restore >"$test_root/icon-without-restore.log" 2>&1; then
     echo "FAILED: missing bundle icon restoration must fail" >&2

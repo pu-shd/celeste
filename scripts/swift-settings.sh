@@ -16,9 +16,14 @@ case "$mode" in
     mkdir -p "$(dirname "$object")"
     temporary="$(mktemp -d "$(dirname "$object")/.swift-settings.XXXXXXXX")"
     trap 'rm -rf -- "$temporary"' EXIT
+    # One whole-module object holds Settings, the toolbar controls and the SF Symbols renderer.
     xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 \
-      -module-name CelesteSettings -parse-as-library -O -emit-object \
-      "$project_root/skychart/macos/Settings.swift" -o "$temporary/settings.o"
+      -module-name CelesteSettings -parse-as-library -O -wmo -emit-object \
+      "$project_root/skychart/macos/Settings.swift" \
+      "$project_root/skychart/macos/Toolbar.swift" \
+      "$project_root/skychart/macos/Symbols.swift" \
+      "$project_root/skychart/macos/SymbolMap.swift" \
+      "$project_root/skychart/macos/CustomSymbols.swift" -o "$temporary/settings.o"
     mv -- "$temporary/settings.o" "$object"
     ;;
   link)

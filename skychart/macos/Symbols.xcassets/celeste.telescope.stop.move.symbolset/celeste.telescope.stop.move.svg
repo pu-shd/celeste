@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-FileCopyrightText: 2019 Mattia Verga -->
+<!-- SPDX-FileCopyrightText: 2026 Celeste contributors -->
+<!-- Traced from tools/data/Themes/src/svg/daylight/22x22/telescope-stop-move.svg by tools/icons/trace_symbols.py. Do not edit; run the tracer. -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3300" height="2200">
+ <g id="Notes">
+  <rect height="2200" id="artboard" style="fill:white;opacity:1" width="3300" x="0" y="0"/>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;" transform="matrix(1 0 0 1 263 322)">celeste.telescope.stop.move</text>
+  <text id="template-version" style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:end;" transform="matrix(1 0 0 1 3036 1933)">Template v.3.0</text>
+ </g>
+ <g id="Guides">
+  <line id="Baseline-S" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="696" y2="696"/>
+  <line id="Capline-S" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="625.541" y2="625.541"/>
+  <line id="Baseline-M" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1126" y2="1126"/>
+  <line id="Capline-M" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1055.54" y2="1055.54"/>
+  <line id="Baseline-L" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1556" y2="1556"/>
+  <line id="Capline-L" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1485.54" y2="1485.54"/>
+  <line id="left-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5;opacity:1.0;" x1="1400" x2="1400" y1="1030" y2="1150"/>
+  <line id="right-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5;opacity:1.0;" x1="1488" x2="1488" y1="1030" y2="1150"/>
+ </g>
+ <g id="Symbols">
+  <g id="Regular-M" transform="matrix(1 0 0 1 1400 1126)">
+   <path class="monochrome-0 multicolor-0:tintColor hierarchical-0:primary" d="M38.75 -3.37C28.31 -3.95 19.94 -6.17 17.04 -9.11C15.97 -10.19 16.07 -8.44 16.03 -27.35C15.99 -44.40 16.01 -45.31 16.45 -47.47C17.85 -54.27 22.89 -60.41 29.98 -63.97C34.87 -66.42 41.11 -67.60 46.62 -67.10C53.83 -66.45 60.14 -63.71 64.85 -59.17C68.37 -55.79 70.58 -51.89 71.59 -47.31L71.92 -45.79L71.97 -38.51L72.02 -31.23L70.01 -31.23L68.00 -31.23L68.00 -34.10C68.00 -35.69 67.98 -36.98 67.95 -36.98C67.92 -36.98 67.43 -36.69 66.85 -36.33C63.09 -33.99 57.21 -32.30 50.12 -31.52C47.30 -31.21 40.67 -31.21 37.88 -31.52C30.84 -32.30 25.31 -33.87 21.41 -36.19C20.74 -36.59 20.15 -36.94 20.09 -36.96C20.04 -36.98 20.00 -31.15 20.00 -24.01L20.00 -11.01L20.26 -10.68C21.50 -9.11 28.54 -7.79 38.06 -7.36C39.58 -7.29 41.53 -7.23 42.41 -7.23L44.00 -7.23L44.00 -5.23L44.00 -3.23L42.28 -3.25C41.34 -3.26 39.75 -3.31 38.75 -3.37ZM50.62 -35.54C57.18 -36.20 62.42 -37.66 65.44 -39.67C67.22 -40.85 68.00 -41.99 68.00 -43.42C68.00 -46.06 67.09 -49.34 65.67 -51.79C64.72 -53.42 63.81 -54.58 62.26 -56.10C60.05 -58.29 57.64 -59.88 54.68 -61.10C52.33 -62.07 52.55 -62.10 51.66 -60.65C47.63 -54.10 45.32 -47.98 44.24 -40.98C44.11 -40.12 44.00 -39.38 44.00 -39.32C44.00 -39.09 39.02 -39.34 35.75 -39.74C33.69 -39.99 30.01 -40.68 28.79 -41.05C28.17 -41.24 28.14 -41.26 28.20 -41.64C28.23 -41.86 28.34 -42.72 28.44 -43.54C29.23 -49.66 31.40 -56.03 34.22 -60.52C35.09 -61.90 35.14 -61.86 33.38 -61.14C27.83 -58.89 23.30 -54.60 21.32 -49.72C20.51 -47.75 20.00 -45.28 20.00 -43.42C20.00 -41.99 20.78 -40.85 22.56 -39.67C26.04 -37.35 32.22 -35.83 40.31 -35.31C41.96 -35.20 48.78 -35.35 50.62 -35.54Z"/>
+   <path class="monochrome-1 multicolor-1:systemRedColor hierarchical-1:secondary" d="M57.86 -3.42C55.46 -3.86 53.35 -4.98 51.55 -6.78C48.18 -10.15 47.13 -14.90 48.75 -19.39C49.89 -22.53 52.70 -25.34 55.84 -26.48C60.33 -28.10 65.08 -27.05 68.45 -23.68C71.82 -20.31 72.87 -15.56 71.25 -11.07C70.11 -7.93 67.30 -5.12 64.16 -3.98C62.15 -3.26 59.89 -3.06 57.86 -3.42ZM61.69 -7.42C65.45 -8.20 68.18 -11.78 67.96 -15.60C67.90 -16.71 67.43 -18.42 67.05 -18.96L66.84 -19.26L61.43 -13.85C58.45 -10.87 56.05 -8.38 56.09 -8.32C56.20 -8.12 57.26 -7.70 58.19 -7.47C59.27 -7.20 60.54 -7.18 61.69 -7.42ZM63.74 -22.26C63.28 -22.64 61.51 -23.13 60.38 -23.19C55.72 -23.46 51.77 -19.51 52.04 -14.85C52.10 -13.75 52.57 -12.04 52.95 -11.50L53.16 -11.20L58.58 -16.62C63.95 -21.98 64.00 -22.04 63.74 -22.26Z"/>
+  </g>
+ </g>
+</svg>

@@ -32,6 +32,8 @@ interface
 
 uses
   cu_optionalstars, cu_starconfig, cu_freestars, cu_toolbar,
+  {$ifdef LCLCocoa}cu_swift_toolbar,{$endif}
+  {$ifdef LCLCocoa}cu_status_line,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,
@@ -667,6 +669,12 @@ type
       Shift: TShiftState; X, Y: integer);
   private
     { Private declarations }
+    FittingToolbars: boolean;
+    StatusText0, StatusText1: string;
+    {$ifdef LCLCocoa}
+    SymbolsApplied: boolean;
+    SwiftToolbar: TSwiftToolbarControls;
+    {$endif}
     ConfigTime: Tf_configtime;
     ConfigObservatory: Tf_configobservatory;
     ConfigChart: Tf_configchart;
@@ -716,6 +724,7 @@ type
     procedure ScaleMainForm;
     procedure ResizeBtn;
     procedure ViewTopPanel;
+    procedure FitToolbars;
     procedure RefreshActiveChart(Sender: TObject);
     procedure ActivatePictures(Sender: TObject);
     procedure ApplyConfig(Sender: TObject);
@@ -783,6 +792,13 @@ type
     procedure RunCatgen(Sender: TObject);
     procedure RunCatgenAsync(Data: PtrInt);
     procedure quicksearchTop(data: PtrInt);
+    {$ifdef LCLCocoa}
+    procedure CreateSwiftToolbar;
+    procedure PushSwiftToolbar;
+    procedure SwiftSearch(const Text: string);
+    procedure SwiftTimeStep(Value: integer);
+    procedure SwiftTimeUnit(Value: integer);
+    {$endif}
 
   public
     { Public declarations }
@@ -903,7 +919,7 @@ implementation
 {$R *.lfm}
 
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation,
-  {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates,{$endif}
+  {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -922,6 +938,10 @@ uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation
   pu_scriptconfig, pu_splash, pu_manualtelescope, pu_print, pu_clock, pu_mosaic;
 
 const msgnossl='Please install the libssl3 package from your distribution';
+{$ifdef LCLCocoa}
+  // Extra toolbar row height on macOS, in pixels at 96 PPI.
+  MacToolbarPadding = 6;
+{$endif}
 
 procedure Tf_main.ShowError(msg: string);
 begin
@@ -2357,6 +2377,10 @@ begin
   begin
     Fscript[i].EditTimeVal.Text := EditTimeVal.Text;
   end;
+  {$ifdef LCLCocoa}
+  if SwiftToolbar <> nil then
+    SwiftToolbar.SetTimeStep(TimeVal.Position);
+  {$endif}
 end;
 
 procedure Tf_main.TimeValChangingEx(Sender: TObject; var AllowChange: boolean;
@@ -3142,6 +3166,7 @@ procedure Tf_main.FormDestroy(Sender: TObject);
 begin
   {$ifdef LCLCocoa}
   SetMacAppearanceChangeHandler(nil);
+  FreeAndNil(SwiftToolbar);
   {$endif}
   try
     if VerboseMsg then
@@ -4924,6 +4949,10 @@ begin
           quicksearch.Items.Insert(0, num);
           quicksearch.ItemIndex:=quicksearch.Items.Count-1;
           quicksearch.ItemIndex := 0;
+          {$ifdef LCLCocoa}
+          if SwiftToolbar <> nil then
+            SwiftToolbar.SetHistory(quicksearch.Items);
+          {$endif}
         end;
         Result := msgOK;
       end
@@ -6133,23 +6162,28 @@ end;
 procedure Tf_main.ResizeBtn;
 var
   showcapt: boolean;
-  sz,msz: integer;
+  sz,msz,bh: integer;
 begin
   showcapt := cfgm.btncaption and (cfgm.btnsize > 32);
   sz := DoScaleX(cfgm.btnsize);
   msz :=  DoScaleX(16);
-  if (ToolBarMain.ButtonHeight <> sz) or (ToolBarMain.ShowCaptions <> showcapt) then
+  bh := sz;
+  {$ifdef LCLCocoa}
+  // Taller horizontal toolbars give the icons and toolbar controls more room.
+  bh := sz + DoScaleY(MacToolbarPadding);
+  {$endif}
+  if (ToolBarMain.ButtonHeight <> bh) or (ToolBarMain.ShowCaptions <> showcapt) then
   begin
     SetButtonImage(sz,msz);
-    PanelToolBarMain.Height:=sz+4;
-    ToolBarMain.ButtonHeight := sz;
+    PanelToolBarMain.Height:=bh+4;
+    ToolBarMain.ButtonHeight := bh;
     ToolBarMain.ButtonWidth := sz;
-    ToolBarMain.Height := sz + 4;
+    ToolBarMain.Height := bh + 4;
     ToolBarMain.ShowCaptions := showcapt;
     ToolBarMain.Invalidate;
-    ToolBarObj.ButtonHeight := sz;
+    ToolBarObj.ButtonHeight := bh;
     ToolBarObj.ButtonWidth := sz;
-    ToolBarObj.Height := sz + 4;
+    ToolBarObj.Height := bh + 4;
     ToolBarObj.ShowCaptions := showcapt;
     ToolBarObj.Invalidate;
     PanelLeft.Width := sz + 4;
@@ -6162,12 +6196,69 @@ begin
     ToolBarRight.ButtonWidth := sz;
     ToolBarRight.Width := sz + 4;
     ToolBarRight.Invalidate;
-    BtnRestoreChild.Height:=sz;
+    BtnRestoreChild.Height:=bh;
     BtnRestoreChild.Width:=sz;
-    BtnCloseChild.Height:=sz;
+    BtnCloseChild.Height:=bh;
     BtnCloseChild.Width:=sz;
     BtnCloseChild.Left:=sz;
+    {$ifdef LCLCocoa}
+    if SwiftToolbar <> nil then
+      SwiftToolbar.SetRowHeight(bh);
+    {$endif}
     ViewTopPanel;
+  end;
+end;
+
+procedure Tf_main.FitToolbars;
+var
+  MainHeight, ObjHeight: integer;
+
+  procedure FitSideBar(Panel: TPanel; Bar: TCelesteToolBar);
+  var
+    BarWidth: integer;
+  begin
+    // A vertical bar wraps onto extra columns when its buttons do not fit.
+    BarWidth := max(Bar.ButtonWidth, Bar.ColumnsWidth(Bar.Height)) + 4;
+    if Panel.Width <> BarWidth then
+    begin
+      Panel.Width := BarWidth;
+      Bar.Width := BarWidth;
+    end;
+  end;
+
+begin
+  // ViewTopPanel calls FormResize, which calls this again.
+  if FittingToolbars then
+    exit;
+  FittingToolbars := True;
+  try
+    // Wrap buttons that do not fit the window width onto extra rows.
+    ToolBarMain.Wrapable := True;
+    ToolBarObj.Wrapable := True;
+    MainHeight := max(ToolBarMain.ButtonHeight, ToolBarMain.RowsHeight(ToolBarMain.Width)) + 4;
+    ObjHeight := max(ToolBarObj.ButtonHeight, ToolBarObj.RowsHeight(ToolBarObj.Width)) + 4;
+    if (PanelToolBarMain.Height <> MainHeight) or (ToolBarObj.Height <> ObjHeight) or
+      (PanelToolBarMain.Top > ToolBarObj.Top) then
+    begin
+      PanelTop.DisableAlign;
+      try
+        PanelToolBarMain.Height := MainHeight;
+        ToolBarMain.Height := MainHeight;
+        ToolBarObj.Height := ObjHeight;
+        // Bottom-aligned bars stack by their bottom edge. Keep the main bar above
+        // the object bar when the main bar grows.
+        PanelToolBarMain.Top := 0;
+        ToolBarObj.Top := PanelTop.Height;
+      finally
+        PanelTop.EnableAlign;
+      end;
+      ViewTopPanel;
+    end;
+    // The side bars get shorter when the top bars take more rows.
+    FitSideBar(PanelLeft, ToolBarLeft);
+    FitSideBar(PanelRight, ToolBarRight);
+  finally
+    FittingToolbars := False;
   end;
 end;
 
@@ -6400,8 +6491,22 @@ begin
     ts := ts1
   else
     ts := ts2;
+{$ifdef LCLCocoa}
+  // One line, centred, and inset so the window's rounded corners do not clip it.
+  ts := P0L1.Canvas.TextExtent(OneLineStatus(rsAz + ':+222h22m22s ' + rsAlt +
+    '+22d22m22s' + rsAirmass + '22.2' + crlf + rsRA + ':222h22m22.2s ' + rsDE +
+    '+22d22m22s' + rsLHA + '+22d22m'));
+  PanelBottom.Height := ts.cy + 2 * StatusLinePadding;
+  LPanels0.BorderSpacing.Left := StatusCornerInset;
+  LPanels1.BorderSpacing.Left := StatusLinePadding * 2;
+  LPanels1.BorderSpacing.Right := StatusCornerInset;
+  P0L1.Layout := tlCenter;
+  P1L1.Layout := tlCenter;
+  PPanels0.Width := ts.cx + StatusCornerInset + 2 * StatusLinePadding;
+{$else}
   PanelBottom.Height := 2 * ts.cy + 4;
   PPanels0.Width := ts.cx + 4;
+{$endif}
   P0L1.Align := alClient;
 end;
 
@@ -6455,7 +6560,12 @@ begin
     end;
     txt := txt + catalog.LongLabel(buf2);                        // Alt name
   end;
-  P1L1.Caption := txt + crlf + txt2;
+  StatusText1 := txt + crlf + txt2;
+  {$ifdef LCLCocoa}
+  P1L1.Caption := OneLineStatus(StatusText1);
+  {$else}
+  P1L1.Caption := StatusText1;
+  {$endif}
   if sendmsg then begin
     buf := txt1;
     if (ServerCoordSystem=csJ2000) and (txt2000<>'') then begin
@@ -6502,12 +6612,17 @@ end;
 
 procedure Tf_main.StatusCopyClick(Sender: TObject);
 begin
-  Clipboard.SetTextBuf(PChar(P1L1.Caption));
+  Clipboard.SetTextBuf(PChar(StatusText1));
 end;
 
 procedure Tf_main.SetLPanel0(txt: string);
 begin
+  StatusText0 := txt;
+  {$ifdef LCLCocoa}
+  P0L1.Caption := OneLineStatus(txt);
+  {$else}
   P0L1.Caption := txt;
+  {$endif}
   if PPanels0.Width < P0L1.Width then
     PPanels0.Width := P0L1.Width + 8;
 end;
@@ -6552,6 +6667,7 @@ end;
 procedure Tf_main.FormResize(Sender: TObject);
 begin
   SaveState := WindowState;
+  FitToolbars;
   if Divider_ToolBarMain_end <> nil then
     quicksearch.Width := min(300, max(90, (quicksearch.Width +
       ToolBarMain.Width - Divider_ToolBarMain_end.Left -
@@ -10389,6 +10505,10 @@ begin
   TimeU.Items.Add(rsSynodicMonth);
   TimeU.Items.Add(rsSaros);
   TimeU.ItemIndex := 0;
+  {$ifdef LCLCocoa}
+  if SwiftToolbar <> nil then
+    SwiftToolbar.SetTimeUnits(TimeU.Items, TimeU.ItemIndex);
+  {$endif}
   TimeU.Hint := rsTimeUnits;
   TimeVal.Hint := rsTime;
   // quicksearch
@@ -10508,7 +10628,56 @@ end;
 procedure Tf_main.quicksearchTop(data: PtrInt);
 begin
   quicksearch.ItemIndex := 0;
+  {$ifdef LCLCocoa}
+  if SwiftToolbar <> nil then
+    SwiftToolbar.SetHistory(quicksearch.Items);
+  {$endif}
 end;
+
+{$ifdef LCLCocoa}
+procedure Tf_main.CreateSwiftToolbar;
+begin
+  SwiftToolbar := CreateSwiftToolbarControls(ContainerPanel, quicksearch.Name,
+    TimeValPanel.Name, TimeU.Name, rsSearch, rsSearch,
+    rsTime, rsTimeUnits, DoScaleX(340), DoScaleX(84), DoScaleX(130),
+    ToolBarMain.ButtonHeight);
+  if SwiftToolbar = nil then
+    Exit;
+  SwiftToolbar.OnSearch := SwiftSearch;
+  SwiftToolbar.OnTimeStep := SwiftTimeStep;
+  SwiftToolbar.OnTimeUnit := SwiftTimeUnit;
+end;
+
+procedure Tf_main.PushSwiftToolbar;
+begin
+  if SwiftToolbar = nil then
+    Exit;
+  SwiftToolbar.SetHistory(quicksearch.Items);
+  SwiftToolbar.SetTimeStep(StrToIntDef(EditTimeVal.Text, 1));
+  SwiftToolbar.SetTimeUnits(TimeU.Items, TimeU.ItemIndex);
+end;
+
+procedure Tf_main.SwiftSearch(const Text: string);
+var
+  key: word;
+begin
+  quicksearch.Text := Text;
+  key := VK_RETURN;
+  quicksearchKeyDown(quicksearch, key, []);
+end;
+
+procedure Tf_main.SwiftTimeStep(Value: integer);
+begin
+  EditTimeVal.Text := IntToStr(Value);
+  EditTimeValChange(EditTimeVal);
+end;
+
+procedure Tf_main.SwiftTimeUnit(Value: integer);
+begin
+  TimeU.ItemIndex := Value;
+  TimeUChange(TimeU);
+end;
+{$endif}
 
 procedure Tf_main.GetObjectCoord(obj: string; var lbl: string; var ra, de: double);
 var
@@ -11116,8 +11285,8 @@ begin
        else
          Result := msgNotFound;
       end;
-    6: Result := msgOK + blank + P1L1.Caption;
-    7: Result := msgOK + blank + P0L1.Caption;
+    6: Result := msgOK + blank + StatusText1;
+    7: Result := msgOK + blank + StatusText0;
     8: Result := msgOK + blank + topmsg;
     9: Result := Find(StrToIntDef(arg[1], 99), arg[2]);
     10: Result := SaveChart(arg[1]);
@@ -11961,6 +12130,10 @@ begin
     EditTimeVal.Enabled := True;
     TimeVal.Enabled := True;
     TimeU.Enabled := True;
+    {$ifdef LCLCocoa}
+    if SwiftToolbar <> nil then
+      SwiftToolbar.EndStepEditing;
+    {$endif}
   end;
 end;
 
@@ -12093,6 +12266,10 @@ begin
   Load1Theme(slash(tdir)+slash('night-vision')+slash('16x16'),Img16Night);
   Load1Theme(slash(tdir)+slash('night-vision')+slash('22x22'),Img22Night);
   Load1Theme(slash(tdir)+slash('night-vision')+slash('32x32'),Img32Night);
+  {$ifdef LCLCocoa}
+  // The lists hold fresh PNGs again; SetTheme draws the symbols over them.
+  SymbolsApplied := False;
+  {$endif}
   if not ok then SetLPanel1('Error loading theme '+tdir+'Button can be mixed up');
 end;
 
@@ -12105,6 +12282,21 @@ begin
 
   if cfgm.ThemeName<>CurrentTheme then
     LoadTheme(cfgm.ThemeName);
+  {$ifdef LCLCocoa}
+  // On macOS 13 and later, draw SF Symbols over the PNG icons that have one.
+  // At startup the lists hold the PNGs stored in the form, so this runs even
+  // when LoadTheme does not.
+  if not SymbolsApplied then
+  begin
+    ApplySFSymbols(Img16Day, False);
+    ApplySFSymbols(Img22Day, False);
+    ApplySFSymbols(Img32Day, False);
+    ApplySFSymbols(Img16Night, True);
+    ApplySFSymbols(Img22Night, True);
+    ApplySFSymbols(Img32Night, True);
+    SymbolsApplied := True;
+  end;
+  {$endif}
 
   SetButtonImage(ToolBarMain.ButtonHeight,MainMenu1.Images.Height);
 
@@ -12548,8 +12740,26 @@ begin
 end;
 
 procedure Tf_main.InitToolBar;
+var
+  SearchControl, TimeStepControl, TimeUnitControl: TControl;
 begin
   ResizeBtn;
+  SearchControl := quicksearch;
+  TimeStepControl := TimeValPanel;
+  TimeUnitControl := TimeU;
+  {$ifdef LCLCocoa}
+  // Use the SwiftUI controls when the Swift object is linked in. The Pascal
+  // controls stay hidden and keep the search history, time step and unit.
+  if SwiftToolbar = nil then
+    CreateSwiftToolbar;
+  if SwiftToolbar <> nil then
+  begin
+    SearchControl := SwiftToolbar.SearchHost;
+    TimeStepControl := SwiftToolbar.TimeStepHost;
+    TimeUnitControl := SwiftToolbar.TimeUnitHost;
+    PushSwiftToolbar;
+  end;
+  {$endif}
   f_edittoolbar.DisabledContainer := ContainerPanel;
   f_edittoolbar.TBOnMouseUp := ToolButtonMouseUp;
   f_edittoolbar.TBOnMouseDown := ToolButtonMouseDown;
@@ -12564,10 +12774,10 @@ begin
   f_edittoolbar.AddAction(ActionListWindow, rsWindow);
   f_edittoolbar.ClearControl;
   f_edittoolbar.AddOtherControl(MagPanel, rsStarAndNebul, CatFilter, rsChart, 99);
-  f_edittoolbar.AddOtherControl(quicksearch, rsSearchBox, CatSearch, rsEdit, 102);
-  f_edittoolbar.AddOtherControl(TimeValPanel, rsEditTimeIncr, CatAnimation,
+  f_edittoolbar.AddOtherControl(SearchControl, rsSearchBox, CatSearch, rsEdit, 102);
+  f_edittoolbar.AddOtherControl(TimeStepControl, rsEditTimeIncr, CatAnimation,
     rsChart, 103);
-  f_edittoolbar.AddOtherControl(TimeU, rsSelectTimeUn, CatAnimation, rsChart, 104);
+  f_edittoolbar.AddOtherControl(TimeUnitControl, rsSelectTimeUn, CatAnimation, rsChart, 104);
   f_edittoolbar.AddOtherControl(ToolBarFOV, rsFOVBar, CatFOV, rsChart, 32);
   f_edittoolbar.ClearToolbar;
   f_edittoolbar.DefaultToolbar := ToolBarMain.Caption;
@@ -13931,6 +14141,11 @@ begin
   begin
     Fscript[i].TimeU.ItemIndex := TimeU.ItemIndex;
   end;
+  {$ifdef LCLCocoa}
+  // Script panels change the unit here too; keep the SwiftUI picker in step.
+  if SwiftToolbar <> nil then
+    SwiftToolbar.SetTimeUnits(TimeU.Items, TimeU.ItemIndex);
+  {$endif}
 end;
 
 function Tf_main.CometMark(cname: string; arg: TStringList): string;

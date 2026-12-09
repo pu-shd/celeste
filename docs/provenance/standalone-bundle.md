@@ -46,3 +46,116 @@ project and the Intel make target use the AppKit Settings form.
 
 The prior reviewed `skychart/Makefile.in` blob was
 `ce56cf594d6a7ff2a1e5787119eb175ca600307c`.
+
+## SF Symbols toolbar and menu icons
+
+On macOS 13 and later, the Apple Silicon Cocoa build draws SF Symbols over the
+theme icons that `docs/specs/sf-symbols-icon-map.md` marks Exact or Close.
+`skychart/Makefile.in` compiles `skychart/macos/Symbols.swift` and the
+generated `skychart/macos/SymbolMap.swift` into the same Swift object as
+Settings. `Tf_main.SetTheme` in `skychart/pu_main.pas` calls `ApplySFSymbols`
+on the six theme image lists after the PNG theme is in place, inside an
+`LCLCocoa` block. The PNG theme files are unchanged. Linux, Windows, macOS 11
+and 12, and native tools that do not link the Swift object keep every PNG icon.
+The prior reviewed blobs were `46440c6dc6272b5a4cf491571349d243ac1a444a` for
+`pu_main.pas` and `d2b74a362a9870060e95f20d76c9b1b7640cae75` for `Makefile.in`.
+[Issue #43](https://github.com/pu-shd/celeste/issues/43)
+
+## Taller macOS toolbar rows
+
+On every Cocoa build, `Tf_main.ResizeBtn` in `skychart/pu_main.pas` makes the
+horizontal toolbar rows 6 pixels (at 96 PPI) taller than the button size. The
+buttons keep their width, and the vertical toolbars are unchanged. The padding
+constant and the extra height are inside `LCLCocoa` blocks, so Linux and Windows
+keep the original row height.
+The prior reviewed blob was `bab4de001a1031b3ce329457cadf490126b9b7e2` for
+`pu_main.pas`.
+
+## SwiftUI toolbar controls
+
+On the Apple Silicon Cocoa build, the search box, the time step and the time unit
+selector on the toolbars are SwiftUI controls. `skychart/Makefile.in` compiles
+`skychart/macos/Toolbar.swift` into the same Swift object as Settings and makes
+`cdc` depend on `skychart/cu_swift_toolbar.pas`. In `skychart/pu_main.pas`,
+`Tf_main.InitToolBar` gives the toolbar editor SwiftUI host panels in place of
+`quicksearch`, `TimeValPanel` and `TimeU`. The hosts take those component names,
+so saved toolbar layouts still find them. The Pascal controls stay hidden and keep
+the search history, time step and unit; Celeste pushes their values to SwiftUI, and
+SwiftUI edits come back through the same Pascal handlers. `Tf_main.ResizeBtn`
+gives the hosts the toolbar row height, so the controls sit in its vertical
+centre. All of these changes are inside `LCLCocoa` blocks. Builds and native tools
+that do not link the Swift object, Linux and Windows keep the Pascal controls.
+The prior reviewed blobs were `8f7202c947dfbe1deb34ddca83bc6430916c9e3f` for
+`pu_main.pas` and `6156ce1b4345750474d9aba8f85dac3f934dab9a` for `Makefile.in`.
+
+## Toolbar editor keeps the saved order on wrapped bars
+
+`Tf_edittoolbar.ActivateToolbar` in `skychart/pu_edittoolbar.pas` places each saved
+control at the end of the first row. On a bar that wraps, the first row is not the
+end, so the last controls came out in reverse order. It now turns wrapping off
+while it places the controls and turns it back on after. It also moves a reused
+control, such as the search box, back to the first row before placing it. The
+left and right bars already wrap, so this applies to them on every system.
+The prior reviewed blob was the upstream `skychart/pu_edittoolbar.pas` blob
+`7bd690c1ea4de56359fff4b07865b08041115491`.
+
+## Toolbars wrap instead of cutting buttons off
+
+On every system, the toolbars now wrap buttons that do not fit. `Tf_main.FitToolbars`
+in `skychart/pu_main.pas` runs from `FormResize`. It turns on wrapping for the main
+and object bars and sizes each horizontal bar to the rows its buttons need. It
+sizes the left and right panels to the columns their buttons need. Before this, the
+horizontal bars did not wrap and the side panels were one button wide, so buttons
+past the window edge or below the window were not shown. At 48-pixel buttons the
+main bar also moved below the object bar, because bottom-aligned controls stack by
+their bottom edge; `FitToolbars` keeps the main bar on top.
+`skychart/cu_toolbar.pas` adds `RowsHeight` and `ColumnsWidth` to
+`TCelesteToolBar` to measure the wrapped size.
+The prior reviewed blob was `c90d6214da822443e4c0611bd8fd35eb78fce1a8` for `pu_main.pas`.
+
+## Traced custom symbols
+
+On the Apple Silicon Cocoa build, the 30 toolbar and menu icons that no SF Symbol
+matches are drawn from symbols traced from Celeste's own theme SVGs.
+`tools/icons/trace_symbols.py` writes them as SF Symbols templates in
+`skychart/macos/Symbols.xcassets` and as path data in
+`skychart/macos/CustomSymbols.swift`; each keeps its source icon's licence.
+`skychart/Makefile.in` compiles `CustomSymbols.swift` into the same Swift object as
+Settings. Linux, Windows and builds without the Swift object keep the PNG theme.
+The prior reviewed blob was `b5076af460d7b554ba5fa27a824cb6d27b4517aa` for
+`Makefile.in`.
+
+## Toolbar button states
+
+On macOS 13 and later, Celeste's toolbar buttons draw their states as toolbar toggles
+in Xcode and Finder. A button that is on shows its symbol in the accent colour on a
+light grey capsule. A disabled button is faded. In a window that is not key, the
+symbols fade. `skychart/pu_edittoolbar.pas` creates
+`TCelesteToolButton` from `skychart/cu_toolbar.pas` in place of `TToolButton` for
+action buttons; separators and dividers stay plain. On Linux and Windows,
+`TCelesteToolButton` adds nothing to `TToolButton`. On macOS 11 and 12, and in native
+tools without the Swift object, it keeps the Lazarus states.
+The prior reviewed blob was `af603fd4612fb7ee04385e35d08c8a94abc00a90` for
+`pu_edittoolbar.pas`.
+
+## Status bar on one line
+
+On macOS the status bar at the bottom of the main window shows one line.
+`Tf_main.InitFonts` in `skychart/pu_main.pas` sizes the bar to one line of text,
+centres the text and insets it by `StatusCornerInset` from
+`skychart/cu_status_line.pas`, so the window's rounded corners do not clip it.
+`SetLPanel0` and `SetLPanel1` join each two-line message with `OneLineStatus`.
+The copy command and the server commands that return the status text still return
+both lines. Linux and Windows keep the two-line bar.
+The prior reviewed blob was `8ad50972ea2aa9c3dcb6c811e1b740dcac5f7cb8` for `pu_main.pas`.
+
+## Wider search box
+
+On macOS the SwiftUI search box in the main toolbar is 340 points wide, twice its
+former width, so longer object names and catalogue numbers fit.
+`Tf_main.CreateSwiftToolbar` in `skychart/pu_main.pas` passes the width.
+The prior reviewed blob was `448d430ab3ec64b9dcbd8c7dd9239129ca12a1ab` for `pu_main.pas`.
+
+`cu_status_line` has its own `uses` line, so the line that names `cu_swift_toolbar`
+stays as it was.
+The prior reviewed blob was `57a5f5598134476a2427061850a720751f5fec0b` for `pu_main.pas`.

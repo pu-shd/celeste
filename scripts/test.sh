@@ -19,8 +19,8 @@ case "$mode" in
     "$(dirname "$py")/shellcheck" scripts/*.sh
     for script in scripts/*.sh; do bash -n "$script"; done
     echo "OK: shellcheck and shell syntax"
-    "$py" -m ruff check tools/compliance tools/data_pipeline tools/data-pipeline/planfit tools/testing tests/compliance tests/sort/cleanroom
-    "$py" -m ruff format --check tools/compliance tools/data_pipeline tools/data-pipeline/planfit tools/testing tests/compliance tests/sort/cleanroom
+    "$py" -m ruff check tools/compliance tools/data_pipeline tools/data-pipeline/planfit tools/icons tools/testing tests/compliance tests/sort/cleanroom
+    "$py" -m ruff format --check tools/compliance tools/data_pipeline tools/data-pipeline/planfit tools/icons tools/testing tests/compliance tests/sort/cleanroom
     "$py" -m mypy
     "$py" -m pytest -q --junitxml=build/test-results/junit.xml
     "$py" -c 'import xml.etree.ElementTree as E; r=E.parse("build/test-results/junit.xml").getroot(); s=r.find("testsuite"); assert s is not None; c={k:int(s.get(k,0)) for k in ("tests","failures","errors","skipped")}; print(c); assert c["tests"]>0 and not any(c[k] for k in ("failures","errors","skipped"))'
@@ -41,6 +41,10 @@ case "$mode" in
     "$py" -m tools.compliance.data_provenance "$@"
     "$py" -m tools.compliance.modification_notices
     "$py" -m tools.compliance.branding_footprint
+    if [ "$(uname -s)" = Darwin ]; then
+      # Tracing renders the theme SVGs with AppKit, so only macOS can rebuild them.
+      "$py" -m tools.icons.trace_symbols --check
+    fi
     echo "OK: all compliance checks passed (see explicit exception summary)"
     ;;
   *) echo "FAILED: usage: $0 [--container|--local]" >&2; exit 2 ;;
