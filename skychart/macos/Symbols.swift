@@ -26,36 +26,46 @@ final class SymbolImages: NSObject {
             pointSize: CGFloat(pixels), weight: .regular)
         guard
             let symbol = NSImage(systemSymbolName: name, accessibilityDescription: nil)?
-                .withSymbolConfiguration(configuration),
+                .withSymbolConfiguration(configuration)
+        else { return nil }
+        let colour = tint(index: index, light: light)
+        return png(pixels: pixels) { side in
+            let box = side * 0.875
+            let size = symbol.size
+            let scale = min(box / size.width, box / size.height)
+            let target = NSRect(
+                x: (side - size.width * scale) / 2, y: (side - size.height * scale) / 2,
+                width: size.width * scale, height: size.height * scale)
+            let tinted = NSImage(size: size, flipped: false) { rect in
+                symbol.draw(in: rect)
+                colour.set()
+                rect.fill(using: .sourceAtop)
+                return true
+            }
+            tinted.draw(in: target)
+        }
+    }
+
+    /// Red for off-state icons; otherwise light for dark backgrounds or dark for light ones.
+    static func tint(index: Int, light: Bool) -> NSColor {
+        if SymbolMap.offState.contains(index) { return .systemRed }
+        return light ? NSColor(white: 1, alpha: 0.9) : NSColor(white: 0, alpha: 0.8)
+    }
+
+    /// PNG data for a transparent square bitmap `pixels` wide, drawn by `draw`, which
+    /// gets the side length.
+    static func png(pixels: Int, draw: (CGFloat) -> Void) -> Data? {
+        guard
             let rep = NSBitmapImageRep(
                 bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels,
                 bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
                 colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
             let context = NSGraphicsContext(bitmapImageRep: rep)
         else { return nil }
-        let colour: NSColor
-        if SymbolMap.offState.contains(index) {
-            colour = .systemRed
-        } else {
-            colour = light ? NSColor(white: 1, alpha: 0.9) : NSColor(white: 0, alpha: 0.8)
-        }
-        let side = CGFloat(pixels)
-        let box = side * 0.875
-        let size = symbol.size
-        let scale = min(box / size.width, box / size.height)
-        let target = NSRect(
-            x: (side - size.width * scale) / 2, y: (side - size.height * scale) / 2,
-            width: size.width * scale, height: size.height * scale)
-        let tinted = NSImage(size: size, flipped: false) { rect in
-            symbol.draw(in: rect)
-            colour.set()
-            rect.fill(using: .sourceAtop)
-            return true
-        }
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = context
         context.imageInterpolation = .high
-        tinted.draw(in: target)
+        draw(CGFloat(pixels))
         NSGraphicsContext.restoreGraphicsState()
         return rep.representation(using: .png, properties: [:])
     }
