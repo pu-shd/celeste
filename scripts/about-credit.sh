@@ -103,6 +103,13 @@ rm -rf -- "$test_root/bundle-layout-fixture"
 "$binary_root/versioning"
 echo "OK: product version, bundle version and upstream source identity are distinct"
 
+# Toolbars wrap their buttons onto extra rows instead of cutting them off.
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-rows.pas
+if [ "$widget" = gtk2 ]; then
+  timeout --kill-after=10s 60s xvfb-run -a "$binary_root/toolbar-rows" | grep -Fx "PASS: 6 toolbar row and column checks"
+else
+  "$binary_root/toolbar-rows" | grep -Fx "PASS: 6 toolbar row and column checks"
+fi
 # The toolbar editor keeps the saved order when a bar wraps.
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-layout.pas
 if [ "$widget" = gtk2 ]; then

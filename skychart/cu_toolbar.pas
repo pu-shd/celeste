@@ -15,6 +15,11 @@ uses
 
 type
   TCelesteToolBar = class(TToolBar)
+  public
+    { Height that the buttons of a horizontal bar need when wrapped to AWidth. }
+    function RowsHeight(AWidth: Integer): Integer;
+    { Width that the buttons of a vertical bar need when wrapped to AHeight. }
+    function ColumnsWidth(AHeight: Integer): Integer;
   {$ifdef LCLcocoa}
   private
     FToolTipOwner: NSObject;
@@ -149,6 +154,20 @@ begin
   RegisterButtons(Self);
 end;
 {$endif}
+
+function TCelesteToolBar.RowsHeight(AWidth: Integer): Integer;
+var
+  NewWidth: Integer;
+begin
+  WrapButtons(AWidth, NewWidth, Result, True);
+end;
+
+function TCelesteToolBar.ColumnsWidth(AHeight: Integer): Integer;
+var
+  NewHeight: Integer;
+begin
+  WrapButtons(AHeight, Result, NewHeight, True);
+end;
 
 initialization
   RegisterClass(TCelesteToolBar);

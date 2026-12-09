@@ -8,6 +8,10 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+COCOA_ONLY = (
+    'if [ "$widget" = cocoa ]; then\n'
+    '  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-tooltips.pas'
+)
 COCOA = re.compile(r"\{\$ifdef LCLCocoa\}(.*?)\{\$endif\}", re.S)
 
 
@@ -16,7 +20,9 @@ def _source() -> str:
 
 
 def _procedure(source: str, name: str) -> str:
-    body = source[source.index(f"procedure Tf_main.{name};") :]
+    found = re.search(rf"^procedure Tf_main\.{name}[;(]", source, re.M)
+    assert found, name
+    body = source[found.start() :]
     return body[: body.index("\nend;")]
 
 
@@ -46,3 +52,33 @@ def test_vertical_bars_keep_their_width() -> None:
         assert f"{bar}.ButtonHeight := sz;" in body
         assert f"{bar}.Width := sz + 4;" in body
     assert "PanelLeft.Width := sz + 4;" in body
+
+
+def test_bars_wrap_instead_of_cutting_buttons_off() -> None:
+    source = _source()
+    assert "  FitToolbars;" in _procedure(source, "FormResize")
+    body = _procedure(source, "FitToolbars")
+    # Not Cocoa-only: every system wraps the bars.
+    assert not COCOA.search(body)
+    assert "ToolBarMain.Wrapable := True;" in body
+    assert "ToolBarObj.Wrapable := True;" in body
+    assert "ToolBarMain.RowsHeight(ToolBarMain.Width)" in body
+    assert "ToolBarObj.RowsHeight(ToolBarObj.Width)" in body
+    assert "Bar.ColumnsWidth(Bar.Height)" in body
+    assert "FitSideBar(PanelLeft, ToolBarLeft);" in body
+    assert "FitSideBar(PanelRight, ToolBarRight);" in body
+    # ViewTopPanel calls FormResize, which calls FitToolbars again.
+    assert "if FittingToolbars then" in body
+
+
+def test_main_bar_stays_above_the_object_bar() -> None:
+    body = _procedure(_source(), "FitToolbars")
+    main = body.index("PanelToolBarMain.Top := 0;")
+    obj = body.index("ToolBarObj.Top := PanelTop.Height;")
+    assert body.index("PanelTop.DisableAlign;") < main < obj < body.index("PanelTop.EnableAlign;")
+
+
+def test_native_suite_checks_wrapping_on_every_system() -> None:
+    suite = (ROOT / "scripts" / "about-credit.sh").read_text()
+    assert suite.index("tests/notices/toolbar-rows.pas") < suite.index(COCOA_ONLY)
+    assert suite.count('grep -Fx "PASS: 6 toolbar row and column checks"') == 2

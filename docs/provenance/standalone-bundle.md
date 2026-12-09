@@ -98,3 +98,17 @@ control, such as the search box, back to the first row before placing it. The
 left and right bars already wrap, so this applies to them on every system.
 The prior reviewed blob was the upstream `skychart/pu_edittoolbar.pas` blob
 `7bd690c1ea4de56359fff4b07865b08041115491`.
+
+## Toolbars wrap instead of cutting buttons off
+
+On every system, the toolbars now wrap buttons that do not fit. `Tf_main.FitToolbars`
+in `skychart/pu_main.pas` runs from `FormResize`. It turns on wrapping for the main
+and object bars and sizes each horizontal bar to the rows its buttons need. It
+sizes the left and right panels to the columns their buttons need. Before this, the
+horizontal bars did not wrap and the side panels were one button wide, so buttons
+past the window edge or below the window were not shown. At 48-pixel buttons the
+main bar also moved below the object bar, because bottom-aligned controls stack by
+their bottom edge; `FitToolbars` keeps the main bar on top.
+`skychart/cu_toolbar.pas` adds `RowsHeight` and `ColumnsWidth` to
+`TCelesteToolBar` to measure the wrapped size.
+The prior reviewed blob was `c90d6214da822443e4c0611bd8fd35eb78fce1a8` for `pu_main.pas`.

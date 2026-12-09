@@ -668,6 +668,7 @@ type
       Shift: TShiftState; X, Y: integer);
   private
     { Private declarations }
+    FittingToolbars: boolean;
     {$ifdef LCLCocoa}
     SymbolsApplied: boolean;
     SwiftToolbar: TSwiftToolbarControls;
@@ -721,6 +722,7 @@ type
     procedure ScaleMainForm;
     procedure ResizeBtn;
     procedure ViewTopPanel;
+    procedure FitToolbars;
     procedure RefreshActiveChart(Sender: TObject);
     procedure ActivatePictures(Sender: TObject);
     procedure ApplyConfig(Sender: TObject);
@@ -6205,6 +6207,59 @@ begin
   end;
 end;
 
+procedure Tf_main.FitToolbars;
+var
+  MainHeight, ObjHeight: integer;
+
+  procedure FitSideBar(Panel: TPanel; Bar: TCelesteToolBar);
+  var
+    BarWidth: integer;
+  begin
+    // A vertical bar wraps onto extra columns when its buttons do not fit.
+    BarWidth := max(Bar.ButtonWidth, Bar.ColumnsWidth(Bar.Height)) + 4;
+    if Panel.Width <> BarWidth then
+    begin
+      Panel.Width := BarWidth;
+      Bar.Width := BarWidth;
+    end;
+  end;
+
+begin
+  // ViewTopPanel calls FormResize, which calls this again.
+  if FittingToolbars then
+    exit;
+  FittingToolbars := True;
+  try
+    // Wrap buttons that do not fit the window width onto extra rows.
+    ToolBarMain.Wrapable := True;
+    ToolBarObj.Wrapable := True;
+    MainHeight := max(ToolBarMain.ButtonHeight, ToolBarMain.RowsHeight(ToolBarMain.Width)) + 4;
+    ObjHeight := max(ToolBarObj.ButtonHeight, ToolBarObj.RowsHeight(ToolBarObj.Width)) + 4;
+    if (PanelToolBarMain.Height <> MainHeight) or (ToolBarObj.Height <> ObjHeight) or
+      (PanelToolBarMain.Top > ToolBarObj.Top) then
+    begin
+      PanelTop.DisableAlign;
+      try
+        PanelToolBarMain.Height := MainHeight;
+        ToolBarMain.Height := MainHeight;
+        ToolBarObj.Height := ObjHeight;
+        // Bottom-aligned bars stack by their bottom edge. Keep the main bar above
+        // the object bar when the main bar grows.
+        PanelToolBarMain.Top := 0;
+        ToolBarObj.Top := PanelTop.Height;
+      finally
+        PanelTop.EnableAlign;
+      end;
+      ViewTopPanel;
+    end;
+    // The side bars get shorter when the top bars take more rows.
+    FitSideBar(PanelLeft, ToolBarLeft);
+    FitSideBar(PanelRight, ToolBarRight);
+  finally
+    FittingToolbars := False;
+  end;
+end;
+
 procedure Tf_main.ViewTopPanel;
 var
   i: integer;
@@ -6586,6 +6641,7 @@ end;
 procedure Tf_main.FormResize(Sender: TObject);
 begin
   SaveState := WindowState;
+  FitToolbars;
   if Divider_ToolBarMain_end <> nil then
     quicksearch.Width := min(300, max(90, (quicksearch.Width +
       ToolBarMain.Width - Divider_ToolBarMain_end.Left -
