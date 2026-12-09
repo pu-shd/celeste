@@ -62,20 +62,23 @@ Custom symbols at run time:
   2x, so toolbars stay sharp on Retina screens. `Tf_main.SetTheme` calls it on Cocoa
   after the PNG theme is in place.
 - Toolbar buttons (`TCelesteToolButton` in `skychart/cu_toolbar.pas`) draw their states
-  as SwiftUI draws toggle buttons in a macOS toolbar. The values were measured from a
-  SwiftUI reference toolbar on macOS 27:
+  as toolbar toggles in Xcode and Finder. The faded opacity and the hover and inactive
+  fills were measured from a SwiftUI reference toolbar on macOS 27. SwiftUI's
+  accent-filled capsule was too strong in a row of toggles, so an on button uses the
+  accent colour on its symbol instead:
 
   | State | Key window | Other windows |
   |---|---|---|
   | Off | Symbol | Symbol at 30% opacity |
-  | On | White symbol on an accent-colour capsule | Symbol at 30% on a light grey capsule |
+  | On | Accent-colour symbol on a light grey capsule | Symbol at 30% on a light grey capsule |
   | Disabled | Symbol at 30% opacity | Symbol at 30% opacity |
-  | Disabled and on | White symbol on a grey capsule | White symbol on a grey capsule |
+  | Disabled and on | Symbol at 30% on a faint grey capsule | Symbol at 30% on a faint grey capsule |
   | Pointer over / pressed | Faint grey capsule | No change |
 
-  `cu_sf_symbols.pas` builds the white and faded image lists on first use.
-  `Symbols.swift` draws the capsules with AppKit colours, so they follow the user's
-  accent colour and the light or dark appearance.
+  `cu_sf_symbols.pas` builds the accent and faded image lists on first use.
+  `Symbols.swift` takes the accent colour and the capsule fills from AppKit, so they
+  follow the light or dark appearance. A change of accent colour shows after a
+  restart.
 
 Every other icon keeps its PNG. Linux, Windows and macOS 11 and 12 use the PNG theme
 unchanged, and so do native tools that do not link the Swift object.

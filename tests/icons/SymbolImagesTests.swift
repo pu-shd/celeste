@@ -136,9 +136,9 @@ enum SymbolImagesTests {
             count(night) { $0.redComponent > 0.7 && $0.alphaComponent > 0.5 } > 200,
             "night comet 61 should be light")
 
-        // Button states: selected icons are white in every layer; faded icons keep
-        // their colours at 30% opacity.
-        func opaque(_ index: Int, light: Bool, state: Int) -> [NSColor] {
+        // Button states: selected icons are in the accent colour in every layer; faded
+        // icons keep their colours at 30% opacity.
+        func opaque(_ index: Int, light: Bool, state: Int, raw: Bool = false) -> [NSColor] {
             guard
                 let rep = image(
                     SymbolImages.pngData(index: index, pixels: 64, light: light, state: state))
@@ -149,7 +149,10 @@ enum SymbolImagesTests {
             var found: [NSColor] = []
             for x in 0..<64 {
                 for y in 0..<64 {
-                    if let c = rep.colorAt(x: x, y: y)?.usingColorSpace(.deviceRGB),
+                    // Raw values are the drawn sRGB components; reading them back
+                    // converts from calibrated RGB and shifts the hue.
+                    let pixel = rep.colorAt(x: x, y: y)
+                    if let c = raw ? pixel : pixel?.usingColorSpace(.deviceRGB),
                         c.alphaComponent > 0.02
                     {
                         found.append(c)
@@ -160,12 +163,19 @@ enum SymbolImagesTests {
         }
         for index in [0, 16, 49, 61, 127] {
             for light in [false, true] {
-                let selected = opaque(index, light: light, state: 1)
+                let selected = opaque(index, light: light, state: 1, raw: true)
                 check(selected.count > 100, "selected icon \(index) should be visible")
-                let white = selected.allSatisfy {
-                    min($0.redComponent, $0.greenComponent, $0.blueComponent) > 0.95
+                var accent = NSColor.controlAccentColor
+                NSAppearance(named: light ? .darkAqua : .aqua)?.performAsCurrentDrawingAppearance {
+                    accent = NSColor.controlAccentColor.usingColorSpace(.sRGB) ?? .blue
                 }
-                check(white, "selected icon \(index) should be white")
+                // Faint edge pixels lose colour precision to premultiplied alpha.
+                let tinted = selected.filter { $0.alphaComponent > 0.5 }.allSatisfy {
+                    abs($0.redComponent - accent.redComponent) < 0.08
+                        && abs($0.greenComponent - accent.greenComponent) < 0.08
+                        && abs($0.blueComponent - accent.blueComponent) < 0.08
+                }
+                check(tinted, "selected icon \(index) should be in the accent colour")
                 let normal = opaque(index, light: light, state: 0)
                 let faded = opaque(index, light: light, state: 2)
                 let strongest = { (colours: [NSColor]) in
@@ -185,7 +195,7 @@ enum SymbolImagesTests {
             SymbolImages.pngData(index: 0, pixels: 16, light: false, state: 9) == nil,
             "unknown icon state")
 
-        // Backgrounds are capsules: accent for on, neutral fills for the other states.
+        // Backgrounds are neutral capsules; the accent colour is on the icon instead.
         func background(kind: Int, dark: Bool) -> NSBitmapImageRep? {
             guard
                 let rep = NSBitmapImageRep(
@@ -202,17 +212,10 @@ enum SymbolImagesTests {
             rep?.colorAt(x: x, y: y)?.usingColorSpace(.deviceRGB) ?? .clear
         }
         for dark in [false, true] {
-            let accent = NSColor.controlAccentColor.usingColorSpace(.deviceRGB) ?? .blue
-            let on = pixel(background(kind: 1, dark: dark), 20, 10)
-            check(
-                on.alphaComponent > 0.99
-                    && abs(on.redComponent - accent.redComponent) < 0.05
-                    && abs(on.blueComponent - accent.blueComponent) < 0.05,
-                "an on button should be filled with the accent colour")
             check(
                 pixel(background(kind: 1, dark: dark), 0, 0).alphaComponent < 0.1,
                 "the background should be a capsule with round ends")
-            let expected: [Int: CGFloat] = [2: 0.2, 3: 0.1, 4: 0.06, 5: 0.12]
+            let expected: [Int: CGFloat] = [1: 0.1, 2: 0.06, 3: 0.1, 4: 0.06, 5: 0.12]
             for (kind, alpha) in expected {
                 let fill = pixel(background(kind: kind, dark: dark), 20, 10)
                 check(

@@ -4,9 +4,9 @@ program toolbar_states;
 
 { Checks the SF Symbol toolbar button states in cu_toolbar and cu_sf_symbols, both
   with and without the Swift renderer linked in. Without it, buttons keep the
-  Lazarus states. With it, a button that is on is white on an accent capsule, a
-  disabled button is faded, and in a window that is not key the accent turns grey
-  and icons fade. }
+  Lazarus states. With it, a button that is on has an accent-coloured icon on a
+  light grey capsule, a disabled button is faded, and in a window that is not key
+  the icons fade. }
 
 {$mode objfpc}{$H+}
 {$modeswitch objectivec1}
@@ -81,10 +81,10 @@ begin
   // The cases the SwiftUI reference shows.
   Look := SymbolButtonLook(True, True, True, False, False);
   Check((Look.Icon = sbiSelected) and (Look.Background = sbSelected),
-    'an on button is white on the accent colour');
+    'an on button is in the accent colour on grey');
   Look := SymbolButtonLook(True, False, True, False, False);
-  Check((Look.Icon = sbiSelected) and (Look.Background = sbSelectedDisabled),
-    'a disabled on button is white on grey');
+  Check((Look.Icon = sbiFaded) and (Look.Background = sbSelectedDisabled),
+    'a disabled on button is faded on faint grey');
   Look := SymbolButtonLook(True, True, False, False, False);
   Check((Look.Icon = sbiFaded) and (Look.Background = sbSelectedInactive),
     'an on button in an inactive window is faded on light grey');
@@ -224,8 +224,8 @@ begin
         for I in [16, 32] do
         begin
           Icon := Stats(Selected, MappedIcon, I);
-          Check((Icon.White > 5) and (Icon.Lime = 0) and (Icon.White = Icon.Visible),
-            Format('selected icon is white at %d px', [I]));
+          Check((Icon.Visible > 5) and (Icon.Lime = 0) and (Icon.White = 0),
+            Format('selected icon is in the accent colour at %d px', [I]));
           Icon := Stats(Faded, MappedIcon, I);
           Check((Icon.MaxAlpha > $1000) and (Icon.MaxAlpha < $6000),
             Format('faded icon is at 30%% opacity at %d px', [I]));
@@ -236,11 +236,11 @@ begin
         // The icon follows the window's key state, whichever it is here.
         Button.Down := True;
         if Key then
-          Check(CurrentList(Button) = Selected, 'an on button is white')
+          Check(CurrentList(Button) = Selected, 'an on button is in the accent colour')
         else
           Check(CurrentList(Button) = Faded, 'an on button in an inactive window fades');
         Button.Enabled := False;
-        Check(CurrentList(Button) = Selected, 'a disabled on button is white on grey');
+        Check(CurrentList(Button) = Faded, 'a disabled on button fades');
         Button.Down := False;
         Check(CurrentList(Button) = Faded, 'a disabled button fades');
         Button.Enabled := True;
@@ -258,8 +258,8 @@ begin
       end;
 
       Background := CentreAndCorner(sbSelected, Drawn);
-      Check(Drawn and (Background.X < 200) and (Background.Y > 240),
-        'the on capsule fills the centre in the accent colour with round ends');
+      Check(Drawn and (Background.X > 220) and (Background.X < 240) and (Background.Y > 250),
+        'the on capsule is a light grey with round ends');
       Background := CentreAndCorner(sbHover, Drawn);
       Check(Drawn and (Background.X > 225) and (Background.X < 250),
         'the hover capsule is a faint grey');

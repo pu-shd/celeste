@@ -20,7 +20,7 @@ final class SymbolImages: NSObject {
     enum IconState: Int {
         /// Dark on light backgrounds, light on dark ones.
         case normal = 0
-        /// White, for a button that is on, drawn over `drawBackground`.
+        /// In the accent colour, for a button that is on, drawn over `drawBackground`.
         case selected = 1
         /// Faded, for a disabled button or a button in an inactive window.
         case faded = 2
@@ -37,12 +37,12 @@ final class SymbolImages: NSObject {
         pngData(index: index, pixels: pixels, light: light, state: IconState.normal.rawValue)
     }
 
-    /// Like `pngData(index:pixels:light:)`, in an `IconState`. A selected icon is white
-    /// in every layer, so it reads on the accent colour.
+    /// Like `pngData(index:pixels:light:)`, in an `IconState`. A selected icon is in
+    /// the accent colour in every layer, as in toolbar toggles in Xcode and Finder.
     @objc static func pngData(index: Int, pixels: Int, light: Bool, state: Int) -> Data? {
         guard available, pixels > 0, pixels <= 512, let state = IconState(rawValue: state)
         else { return nil }
-        let colour = state == .selected ? NSColor.white : tint(index: index, light: light)
+        let colour = state == .selected ? accent(light: light) : tint(index: index, light: light)
         let opacity = state == .faded ? fadedOpacity : 1
         guard let name = SymbolMap.names[index] else {
             return CustomSymbols.layers[index].flatMap {
@@ -76,7 +76,7 @@ final class SymbolImages: NSObject {
 
     /// Backgrounds drawn behind a toolbar icon. Pascal passes the raw values.
     enum Background: Int {
-        /// A button that is on, in the accent colour.
+        /// A button that is on: a light neutral fill under the accent-coloured icon.
         case selected = 1
         /// A disabled button that is on.
         case selectedDisabled = 2
@@ -89,8 +89,9 @@ final class SymbolImages: NSObject {
     }
 
     /// Draws a toolbar button background as a capsule filling the rectangle, in the
-    /// current graphics state of `context`. `dark` picks the dark appearance. The
-    /// accent fill and the neutral fills follow SwiftUI toggle buttons in a toolbar.
+    /// current graphics state of `context`. `dark` picks the dark appearance. Every
+    /// fill is neutral, so an on button is marked by its accent-coloured icon and a
+    /// light capsule, as in toolbar toggles in Xcode and Finder.
     @objc static func drawBackground(
         _ context: CGContext, x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat,
         kind: Int, dark: Bool
@@ -104,8 +105,8 @@ final class SymbolImages: NSObject {
         appearance.performAsCurrentDrawingAppearance {
             let fill: NSColor
             switch kind {
-            case .selected: fill = .controlAccentColor
-            case .selectedDisabled: fill = neutral.withAlphaComponent(0.2)
+            case .selected: fill = neutral.withAlphaComponent(0.1)
+            case .selectedDisabled: fill = neutral.withAlphaComponent(0.06)
             case .selectedInactive: fill = neutral.withAlphaComponent(0.1)
             case .hover: fill = neutral.withAlphaComponent(0.06)
             case .pressed: fill = neutral.withAlphaComponent(0.12)
@@ -212,6 +213,15 @@ final class SymbolImages: NSObject {
             }
         }
         return path.isEmpty ? nil : path
+    }
+
+    /// The accent colour for light icons on dark backgrounds or dark icons on light ones.
+    static func accent(light: Bool) -> NSColor {
+        var colour = NSColor.controlAccentColor
+        NSAppearance(named: light ? .darkAqua : .aqua)?.performAsCurrentDrawingAppearance {
+            colour = NSColor.controlAccentColor.usingColorSpace(.sRGB) ?? colour
+        }
+        return colour
     }
 
     /// Red for off-state icons; otherwise light for dark backgrounds or dark for light ones.

@@ -43,10 +43,10 @@ type
   {$endif}
 
   { A toolbar button. On macOS 13 and later, when the toolbar's images are SF
-    Symbols, it draws its states as SwiftUI draws toolbar toggle buttons: an icon
-    that is on is white on an accent capsule, a disabled icon is faded, and in a
-    window that is not key the accent turns grey and icons fade. Elsewhere it is a
-    plain TToolButton. }
+    Symbols, it draws its states as toolbar toggles in Xcode and Finder: an icon
+    that is on is in the accent colour on a light grey capsule, a disabled icon is
+    faded, and in a window that is not key the icons fade. Elsewhere it is a plain
+    TToolButton. }
   TCelesteToolButton = class(TToolButton)
   {$ifdef LCLcocoa}
   private
@@ -239,7 +239,7 @@ begin
   begin
     if not Enabled then
     begin
-      Result.Icon := sbiSelected;
+      Result.Icon := sbiFaded;
       Result.Background := sbSelectedDisabled;
     end
     else if not WindowIsKey then

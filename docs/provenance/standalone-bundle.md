@@ -127,10 +127,10 @@ The prior reviewed blob was `b5076af460d7b554ba5fa27a824cb6d27b4517aa` for
 
 ## Toolbar button states
 
-On macOS 13 and later, Celeste's toolbar buttons draw their states as SwiftUI draws
-toggle buttons in a toolbar. A button that is on shows a white symbol on an
-accent-colour capsule. A disabled button is faded. In a window that is not key, the
-capsule turns grey and the symbols fade. `skychart/pu_edittoolbar.pas` creates
+On macOS 13 and later, Celeste's toolbar buttons draw their states as toolbar toggles
+in Xcode and Finder. A button that is on shows its symbol in the accent colour on a
+light grey capsule. A disabled button is faded. In a window that is not key, the
+symbols fade. `skychart/pu_edittoolbar.pas` creates
 `TCelesteToolButton` from `skychart/cu_toolbar.pas` in place of `TToolButton` for
 action buttons; separators and dividers stay plain. On Linux and Windows,
 `TCelesteToolButton` adds nothing to `TToolButton`. On macOS 11 and 12, and in native
