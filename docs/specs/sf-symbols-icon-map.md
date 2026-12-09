@@ -27,7 +27,7 @@ The test suite fails if the column is out of date. The other columns are written
 |---|---:|---|
 | Exact | 52 | The symbol shows the same thing as the current icon. |
 | Close | 51 | The symbol works, but it changes the picture or loses detail. |
-| Custom | 30 | No suitable symbol exists. Draw a custom symbol from the SVG source. |
+| Custom | 30 | No suitable symbol exists. Celeste draws a symbol traced from the SVG source. |
 | Not needed | 3 | Toolbar spacers (100, 101) and an icon no control uses (34). |
 
 ## Checks
@@ -47,18 +47,56 @@ The test suite fails if the column is out of date. The other columns are written
 
 ## Runtime
 
-On macOS 13 and later, Celeste draws the Exact and Close symbols at run time:
+On macOS 13 and later, Celeste draws the Exact and Close symbols and the traced
+Custom symbols at run time:
 
 - `skychart/macos/SymbolMap.swift` lists them. `tools/icons/icon_map.py --write`
   generates it from this table, and the test suite fails if it is out of date.
+- `skychart/macos/CustomSymbols.swift` holds the traced Custom symbols. See
+  [Custom symbols](#custom-symbols).
 - `skychart/macos/Symbols.swift` (`CDCSymbolImages`) draws one symbol as a PNG,
   dark for the daylight lists, light for the night lists, and red for off-state icons.
+  It draws a Custom symbol's light grey layer at half opacity and keeps its accent
+  layers in their system colours.
 - `skychart/cu_sf_symbols.pas` replaces those icons in each theme image list at 1x and
   2x, so toolbars stay sharp on Retina screens. `Tf_main.SetTheme` calls it on Cocoa
   after the PNG theme is in place.
 
 Every other icon keeps its PNG. Linux, Windows and macOS 11 and 12 use the PNG theme
 unchanged, and so do native tools that do not link the Swift object.
+
+## Custom symbols
+
+`tools/icons/trace_symbols.py` traces a symbol for each Custom row. It renders the
+22 px daylight SVG from `tools/data/Themes/src` with AppKit at 704 px and splits it
+into layers:
+
+- dark grey artwork (primary);
+- light grey or translucent fills (secondary), such as the bands of Jupiter in 127;
+- one layer for each accent colour, named after the nearest system colour.
+
+White parts stay open. potrace traces each layer. The tracer writes an SF Symbols
+template for each icon to `skychart/macos/Symbols.xcassets`, named after the theme
+icon (`telescope-move` becomes `celeste.telescope.move`). Each template carries the
+licence and copyright of its source SVG from `.reuse/dep5`. You can open the
+templates in the SF Symbols app.
+
+The build machines have the Command Line Tools but not Xcode's `actool`, so they cannot
+compile the asset catalog. The tracer therefore also writes the template paths to
+`skychart/macos/CustomSymbols.swift`, and Celeste draws them itself. A traced symbol
+fills the icon box as its source does, so icons the theme draws smaller stay smaller.
+
+Rendering needs AppKit, so run the tracer on macOS after you change a Custom row or its
+SVG source:
+
+```sh
+.venv/bin/python -m tools.icons.trace_symbols --write
+.venv/bin/python -m tools.icons.trace_symbols --sheet build/icon-review/traced-symbols.png
+```
+
+The sheet shows each current icon next to its traced symbol. `scripts/test.sh --local`
+runs `--check` on macOS, which fails if the catalog or the Swift file is out of date.
+The compliance tests check on every system that the Swift file matches the catalog.
 
 ## Review sheets
 

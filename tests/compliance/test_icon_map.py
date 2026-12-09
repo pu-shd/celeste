@@ -130,7 +130,7 @@ def test_swift_symbol_map_is_generated_from_the_table(rows: list[Row]) -> None:
 def test_macos_build_compiles_the_symbol_renderer() -> None:
     script = (ROOT / "scripts" / "swift-settings.sh").read_text()
     makefile = (ROOT / "skychart" / "Makefile.in").read_text()
-    for name in ("Settings.swift", "Symbols.swift", "SymbolMap.swift"):
+    for name in ("Settings.swift", "Symbols.swift", "SymbolMap.swift", "CustomSymbols.swift"):
         assert f"skychart/macos/{name}" in script
         assert f"macos/{name}" in makefile
 

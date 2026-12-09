@@ -128,6 +128,7 @@ if [ "$widget" = cocoa ]; then
     "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
+    "$project_root/skychart/macos/CustomSymbols.swift" \
     "$project_root/tests/icons/SymbolImagesTests.swift" -o "$binary_root/symbol-images"
   "$binary_root/symbol-images"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
@@ -141,13 +142,13 @@ if [ "$widget" = cocoa ]; then
   # Reuse the application's Pascal units without the Swift object, as other native tools do.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-settings-fallback.pas
   "$binary_root/swift-settings-fallback"
-  # The PNG theme stays without the Swift renderer; with it, mapped icons become SF Symbols.
+  # The PNG theme stays without the Swift renderer; with it, mapped and traced icons replace it.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/sf-symbols.pas
   "$binary_root/sf-symbols" | grep -Fx "PASS: without the Swift renderer every PNG icon stays"
   "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/sf-symbols.pas
   "$binary_root/sf-symbols" |
-    grep -Fx "PASS: mapped icons become SF Symbols at 1x and 2x; custom icons keep PNG"
+    grep -Fx "PASS: mapped and custom icons become symbols at 1x and 2x; others keep PNG"
   # Without Swift the Pascal toolbar controls stay; with it, SwiftUI controls replace them.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-toolbar.pas
   "$binary_root/swift-toolbar" |

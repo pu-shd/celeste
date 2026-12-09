@@ -3,8 +3,8 @@
 program sf_symbols;
 
 { Checks cu_sf_symbols both with and without the Swift renderer linked in.
-  Without it, every PNG icon must stay. With it, mapped icons become symbols at 1x
-  and 2x while custom icons keep their PNG. }
+  Without it, every PNG icon must stay. With it, mapped and traced custom icons
+  become symbols at 1x and 2x, while icons with neither keep their PNG. }
 
 {$mode objfpc}{$H+}
 {$modeswitch objectivec1}
@@ -13,7 +13,8 @@ uses Interfaces, Forms, Classes, SysUtils, Graphics, Controls, ImgList, CocoaAll
 
 const
   MappedIcon = 0;   // doc.badge.plus
-  CustomIcon = 61;  // comets: no symbol
+  CustomIcon = 61;  // comets: traced custom symbol
+  UnusedIcon = 34;  // no symbol
 
 var
   List: TImageList;
@@ -75,9 +76,11 @@ begin
         Halt(3);
       if Icon(MappedIcon, 16) or Icon(MappedIcon, 32) then
         Halt(4);
-      if not Icon(CustomIcon, 16) or not Icon(CustomIcon, 32) then
+      if Icon(CustomIcon, 16) or Icon(CustomIcon, 32) then
         Halt(5);
-      WriteLn('PASS: mapped icons become SF Symbols at 1x and 2x; custom icons keep PNG');
+      if not Icon(UnusedIcon, 16) or not Icon(UnusedIcon, 32) then
+        Halt(6);
+      WriteLn('PASS: mapped and custom icons become symbols at 1x and 2x; others keep PNG');
     end;
   finally
     Probe.Free;

@@ -112,3 +112,15 @@ their bottom edge; `FitToolbars` keeps the main bar on top.
 `skychart/cu_toolbar.pas` adds `RowsHeight` and `ColumnsWidth` to
 `TCelesteToolBar` to measure the wrapped size.
 The prior reviewed blob was `c90d6214da822443e4c0611bd8fd35eb78fce1a8` for `pu_main.pas`.
+
+## Traced custom symbols
+
+On the Apple Silicon Cocoa build, the 30 toolbar and menu icons that no SF Symbol
+matches are drawn from symbols traced from Celeste's own theme SVGs.
+`tools/icons/trace_symbols.py` writes them as SF Symbols templates in
+`skychart/macos/Symbols.xcassets` and as path data in
+`skychart/macos/CustomSymbols.swift`; each keeps its source icon's licence.
+`skychart/Makefile.in` compiles `CustomSymbols.swift` into the same Swift object as
+Settings. Linux, Windows and builds without the Swift object keep the PNG theme.
+The prior reviewed blob was `b5076af460d7b554ba5fa27a824cb6d27b4517aa` for
+`Makefile.in`.

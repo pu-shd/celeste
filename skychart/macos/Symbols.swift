@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Celeste contributors
 import AppKit
 
-/// Draws SF Symbols for the theme icon slots listed in `SymbolMap`.
+/// Draws SF Symbols for the theme icon slots listed in `SymbolMap`, and the symbols
+/// traced from the theme for the slots in `CustomSymbols`.
 ///
 /// Apple's licence allows SF Symbols only in apps for Apple platforms and does not
 /// allow redistributing rendered images, so Celeste draws them at run time. Every
@@ -15,12 +16,16 @@ final class SymbolImages: NSObject {
         return false
     }
 
-    /// PNG data for the symbol mapped to `index`, `pixels` wide and high, drawn light
-    /// for dark backgrounds or dark for light ones. Returns nil when the index has no
-    /// symbol, the system is older than macOS 13, or the symbol cannot be drawn.
+    /// PNG data for the symbol mapped or traced for `index`, `pixels` wide and high,
+    /// drawn light for dark backgrounds or dark for light ones. Returns nil when the
+    /// index has no symbol, the system is older than macOS 13, or the symbol cannot be
+    /// drawn.
     @objc static func pngData(index: Int, pixels: Int, light: Bool) -> Data? {
-        guard available, pixels > 0, pixels <= 512, let name = SymbolMap.names[index] else {
-            return nil
+        guard available, pixels > 0, pixels <= 512 else { return nil }
+        guard let name = SymbolMap.names[index] else {
+            return CustomSymbols.layers[index].flatMap {
+                customPNG($0, pixels: pixels, tint: tint(index: index, light: light))
+            }
         }
         let configuration = NSImage.SymbolConfiguration(
             pointSize: CGFloat(pixels), weight: .regular)
@@ -44,6 +49,93 @@ final class SymbolImages: NSObject {
             }
             tinted.draw(in: target)
         }
+    }
+
+    /// A traced symbol fills the square as its source icon fills the theme's icon box,
+    /// so icons drawn smaller in the theme, such as fewer stars, stay smaller.
+    static func customPNG(
+        _ layers: [(colour: String, path: String)], pixels: Int, tint: NSColor
+    ) -> Data? {
+        let paths = layers.compactMap { layer in
+            bezierPath(layer.path).map { (colour: layerColour(layer.colour, tint: tint), path: $0) }
+        }
+        guard paths.count == layers.count else { return nil }
+        return png(pixels: pixels) { side in
+            // Path y grows downwards from CustomSymbols.top; AppKit y grows upwards.
+            let scale = side / CGFloat(CustomSymbols.box)
+            let transform = AffineTransform(
+                m11: scale, m12: 0, m21: 0, m22: -scale, tX: 0,
+                tY: side + CGFloat(CustomSymbols.top) * scale)
+            for layer in paths {
+                layer.path.transform(using: transform)
+                layer.colour.setFill()
+                layer.path.fill()
+            }
+        }
+    }
+
+    /// The tint for primary layers, the tint at half its opacity for secondary layers,
+    /// and the named system colour for accent layers.
+    static func layerColour(_ name: String, tint: NSColor) -> NSColor {
+        switch name {
+        case "secondary": return tint.withAlphaComponent(tint.alphaComponent * 0.5)
+        case "systemRedColor": return .systemRed
+        case "systemOrangeColor": return .systemOrange
+        case "systemYellowColor": return .systemYellow
+        case "systemGreenColor": return .systemGreen
+        case "systemBlueColor": return .systemBlue
+        case "systemPurpleColor": return .systemPurple
+        default: return tint
+        }
+    }
+
+    /// A path from SVG path data that uses absolute M, L, C and Z commands only, as the
+    /// tracer writes them. Returns nil for anything else.
+    static func bezierPath(_ data: String) -> NSBezierPath? {
+        var tokens: [Substring] = []
+        var start: String.Index?
+        for index in data.indices {
+            let character = data[index]
+            if character.isLetter || character == " " {
+                if let begin = start { tokens.append(data[begin..<index]) }
+                start = nil
+                if character.isLetter { tokens.append(data[index...index]) }
+            } else if start == nil {
+                start = index
+            }
+        }
+        if let begin = start { tokens.append(data[begin...]) }
+        let path = NSBezierPath()
+        var position = 0
+        func point() -> NSPoint? {
+            guard position + 1 < tokens.count, let x = Double(tokens[position]),
+                let y = Double(tokens[position + 1])
+            else { return nil }
+            position += 2
+            return NSPoint(x: x, y: y)
+        }
+        while position < tokens.count {
+            let command = tokens[position]
+            position += 1
+            switch command {
+            case "M":
+                guard let to = point() else { return nil }
+                path.move(to: to)
+            case "L":
+                guard let to = point() else { return nil }
+                path.line(to: to)
+            case "C":
+                guard let control1 = point(), let control2 = point(), let to = point() else {
+                    return nil
+                }
+                path.curve(to: to, controlPoint1: control1, controlPoint2: control2)
+            case "Z":
+                path.close()
+            default:
+                return nil
+            }
+        }
+        return path.isEmpty ? nil : path
     }
 
     /// Red for off-state icons; otherwise light for dark backgrounds or dark for light ones.
