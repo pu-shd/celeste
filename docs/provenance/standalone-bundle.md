@@ -46,3 +46,17 @@ project and the Intel make target use the AppKit Settings form.
 
 The prior reviewed `skychart/Makefile.in` blob was
 `ce56cf594d6a7ff2a1e5787119eb175ca600307c`.
+
+## SF Symbols toolbar and menu icons
+
+On macOS 13 and later, the Apple Silicon Cocoa build draws SF Symbols over the
+theme icons that `docs/specs/sf-symbols-icon-map.md` marks Exact or Close.
+`skychart/Makefile.in` compiles `skychart/macos/Symbols.swift` and the
+generated `skychart/macos/SymbolMap.swift` into the same Swift object as
+Settings. `Tf_main.SetTheme` in `skychart/pu_main.pas` calls `ApplySFSymbols`
+on the six theme image lists after the PNG theme is in place, inside an
+`LCLCocoa` block. The PNG theme files are unchanged. Linux, Windows, macOS 11
+and 12, and native tools that do not link the Swift object keep every PNG icon.
+The prior reviewed blobs were `46440c6dc6272b5a4cf491571349d243ac1a444a` for
+`pu_main.pas` and `d2b74a362a9870060e95f20d76c9b1b7640cae75` for `Makefile.in`.
+[Issue #43](https://github.com/pu-shd/celeste/issues/43)

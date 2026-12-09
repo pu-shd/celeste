@@ -12,7 +12,17 @@ import pytest
 from PIL import Image
 
 from tools.icons.icon_hints import ICON_COUNT, icon_text, resolve, tooltip_cell
-from tools.icons.icon_map import FITS, MAP_PATH, ROOT, Row, load_rows, parse_row, theme_names
+from tools.icons.icon_map import (
+    FITS,
+    MAP_PATH,
+    ROOT,
+    SWIFT_MAP_PATH,
+    Row,
+    load_rows,
+    parse_row,
+    swift_map,
+    theme_names,
+)
 from tools.icons.review_sheets import contact_sheet
 
 CONTACT_SHEET = MAP_PATH.with_name("sf-symbols-icon-contact-sheet.png")
@@ -105,3 +115,56 @@ def test_contact_sheet_layout_and_committed_copy() -> None:
     with Image.open(CONTACT_SHEET) as committed:
         assert committed.size == sheet.size
     assert Path(f"{CONTACT_SHEET}.license").is_file()
+
+
+def test_swift_symbol_map_is_generated_from_the_table(rows: list[Row]) -> None:
+    assert SWIFT_MAP_PATH.read_text() == swift_map(rows), (
+        "run: .venv/bin/python -m tools.icons.icon_map --write"
+    )
+    named = {r.index for r in rows if r.fit in ("Exact", "Close")}
+    assert (
+        set(map(int, re.findall(r"^        (\d+): \"", SWIFT_MAP_PATH.read_text(), re.M))) == named
+    )
+
+
+def test_macos_build_compiles_the_symbol_renderer() -> None:
+    script = (ROOT / "scripts" / "swift-settings.sh").read_text()
+    makefile = (ROOT / "skychart" / "Makefile.in").read_text()
+    for name in ("Settings.swift", "Symbols.swift", "SymbolMap.swift"):
+        assert f"skychart/macos/{name}" in script
+        assert f"macos/{name}" in makefile
+
+
+def _procedure(source: str, name: str) -> str:
+    body = source[source.index(f"procedure Tf_main.{name}") :]
+    return body[: body.index("\nend;")]
+
+
+def test_symbols_apply_only_on_cocoa_after_the_png_theme_loads() -> None:
+    source = (ROOT / "skychart" / "pu_main.pas").read_text(encoding="utf-8", errors="replace")
+    # At startup LoadTheme is skipped and the lists hold the form's PNGs, so SetTheme
+    # draws the symbols, after any theme reload.
+    body = _procedure(source, "SetTheme")
+    reload = body.index("LoadTheme(cfgm.ThemeName)")
+    block = re.search(r"\{\$ifdef LCLCocoa\}(.*?)\{\$endif\}", body[reload:], re.S)
+    assert block, "ApplySFSymbols must sit in a LCLCocoa block after the theme loads"
+    calls = re.findall(r"ApplySFSymbols\((Img\d+(?:Day|Night)), (True|False)\)", block.group(1))
+    assert sorted(calls) == sorted(
+        (f"Img{size}{tone}", "True" if tone == "Night" else "False")
+        for size in (16, 22, 32)
+        for tone in ("Day", "Night")
+    )
+    assert source.count("ApplySFSymbols(") == 6
+    # A theme reload puts the PNGs back, so the symbols must be drawn again.
+    load = _procedure(source, "LoadTheme")
+    assert re.search(r"\{\$ifdef LCLCocoa\}\s*//[^\n]*\n\s*SymbolsApplied := False;", load)
+
+
+def test_png_theme_keeps_every_icon_for_other_systems() -> None:
+    theme = ROOT / "tools" / "data" / "Themes" / "default"
+    for tone in ("daylight", "night-vision"):
+        for size in ("16x16", "22x22", "32x32"):
+            folder = theme / tone / size
+            assert {p.name for p in folder.glob("i*.png")} == {
+                f"i{i}.png" for i in range(ICON_COUNT)
+            }, folder

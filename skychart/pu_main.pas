@@ -667,6 +667,9 @@ type
       Shift: TShiftState; X, Y: integer);
   private
     { Private declarations }
+    {$ifdef LCLCocoa}
+    SymbolsApplied: boolean;
+    {$endif}
     ConfigTime: Tf_configtime;
     ConfigObservatory: Tf_configobservatory;
     ConfigChart: Tf_configchart;
@@ -903,7 +906,7 @@ implementation
 {$R *.lfm}
 
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation,
-  {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates,{$endif}
+  {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -12093,6 +12096,10 @@ begin
   Load1Theme(slash(tdir)+slash('night-vision')+slash('16x16'),Img16Night);
   Load1Theme(slash(tdir)+slash('night-vision')+slash('22x22'),Img22Night);
   Load1Theme(slash(tdir)+slash('night-vision')+slash('32x32'),Img32Night);
+  {$ifdef LCLCocoa}
+  // The lists hold fresh PNGs again; SetTheme draws the symbols over them.
+  SymbolsApplied := False;
+  {$endif}
   if not ok then SetLPanel1('Error loading theme '+tdir+'Button can be mixed up');
 end;
 
@@ -12105,6 +12112,21 @@ begin
 
   if cfgm.ThemeName<>CurrentTheme then
     LoadTheme(cfgm.ThemeName);
+  {$ifdef LCLCocoa}
+  // On macOS 13 and later, draw SF Symbols over the PNG icons that have one.
+  // At startup the lists hold the PNGs stored in the form, so this runs even
+  // when LoadTheme does not.
+  if not SymbolsApplied then
+  begin
+    ApplySFSymbols(Img16Day, False);
+    ApplySFSymbols(Img22Day, False);
+    ApplySFSymbols(Img32Day, False);
+    ApplySFSymbols(Img16Night, True);
+    ApplySFSymbols(Img22Night, True);
+    ApplySFSymbols(Img32Night, True);
+    SymbolsApplied := True;
+  end;
+  {$endif}
 
   SetButtonImage(ToolBarMain.ButtonHeight,MainMenu1.Images.Height);
 

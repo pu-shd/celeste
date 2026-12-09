@@ -484,7 +484,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "d2b74a362a9870060e95f20d76c9b1b7640cae75"
+        "git_blob_sha1": "6156ce1b4345750474d9aba8f85dac3f934dab9a"
       }
     },
     "skychart/component/synapse/synautil.pas": {
@@ -822,7 +822,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "46440c6dc6272b5a4cf491571349d243ac1a444a"
+        "git_blob_sha1": "bab4de001a1031b3ce329457cadf490126b9b7e2"
       }
     },
     "skychart/pu_observatory_db.pas": {

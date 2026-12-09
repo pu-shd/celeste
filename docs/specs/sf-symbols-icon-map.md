@@ -45,6 +45,21 @@ The test suite fails if the column is out of date. The other columns are written
   settings), 69 (Show mark, Pole precession), 77 (pictures and DSS image), 111 (Telescope
   settings, INDI control panel) and 115 (All configuration options, Calendar settings).
 
+## Runtime
+
+On macOS 13 and later, Celeste draws the Exact and Close symbols at run time:
+
+- `skychart/macos/SymbolMap.swift` lists them. `tools/icons/icon_map.py --write`
+  generates it from this table, and the test suite fails if it is out of date.
+- `skychart/macos/Symbols.swift` (`CDCSymbolImages`) draws one symbol as a PNG,
+  dark for the daylight lists, light for the night lists, and red for off-state icons.
+- `skychart/cu_sf_symbols.pas` replaces those icons in each theme image list at 1x and
+  2x, so toolbars stay sharp on Retina screens. `Tf_main.SetTheme` calls it on Cocoa
+  after the PNG theme is in place.
+
+Every other icon keeps its PNG. Linux, Windows and macOS 11 and 12 use the PNG theme
+unchanged, and so do native tools that do not link the Swift object.
+
 ## Review sheets
 
 ![Current icons with their index](sf-symbols-icon-contact-sheet.png)
