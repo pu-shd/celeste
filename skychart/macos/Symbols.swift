@@ -16,15 +16,39 @@ final class SymbolImages: NSObject {
         return false
     }
 
+    /// How a toolbar icon is drawn. Pascal passes the raw values.
+    enum IconState: Int {
+        /// Dark on light backgrounds, light on dark ones.
+        case normal = 0
+        /// White, for a button that is on, drawn over `drawBackground`.
+        case selected = 1
+        /// Faded, for a disabled button or a button in an inactive window.
+        case faded = 2
+    }
+
+    /// Opacity of a faded icon, as SwiftUI draws a disabled toolbar button.
+    static let fadedOpacity: CGFloat = 0.3
+
     /// PNG data for the symbol mapped or traced for `index`, `pixels` wide and high,
     /// drawn light for dark backgrounds or dark for light ones. Returns nil when the
     /// index has no symbol, the system is older than macOS 13, or the symbol cannot be
     /// drawn.
     @objc static func pngData(index: Int, pixels: Int, light: Bool) -> Data? {
-        guard available, pixels > 0, pixels <= 512 else { return nil }
+        pngData(index: index, pixels: pixels, light: light, state: IconState.normal.rawValue)
+    }
+
+    /// Like `pngData(index:pixels:light:)`, in an `IconState`. A selected icon is white
+    /// in every layer, so it reads on the accent colour.
+    @objc static func pngData(index: Int, pixels: Int, light: Bool, state: Int) -> Data? {
+        guard available, pixels > 0, pixels <= 512, let state = IconState(rawValue: state)
+        else { return nil }
+        let colour = state == .selected ? NSColor.white : tint(index: index, light: light)
+        let opacity = state == .faded ? fadedOpacity : 1
         guard let name = SymbolMap.names[index] else {
             return CustomSymbols.layers[index].flatMap {
-                customPNG($0, pixels: pixels, tint: tint(index: index, light: light))
+                customPNG(
+                    $0, pixels: pixels, tint: colour, monochrome: state == .selected,
+                    opacity: opacity)
             }
         }
         let configuration = NSImage.SymbolConfiguration(
@@ -33,8 +57,7 @@ final class SymbolImages: NSObject {
             let symbol = NSImage(systemSymbolName: name, accessibilityDescription: nil)?
                 .withSymbolConfiguration(configuration)
         else { return nil }
-        let colour = tint(index: index, light: light)
-        return png(pixels: pixels) { side in
+        return png(pixels: pixels, opacity: opacity) { side in
             let box = side * 0.875
             let size = symbol.size
             let scale = min(box / size.width, box / size.height)
@@ -51,16 +74,69 @@ final class SymbolImages: NSObject {
         }
     }
 
+    /// Backgrounds drawn behind a toolbar icon. Pascal passes the raw values.
+    enum Background: Int {
+        /// A button that is on, in the accent colour.
+        case selected = 1
+        /// A disabled button that is on.
+        case selectedDisabled = 2
+        /// A button that is on, in a window that is not the key window.
+        case selectedInactive = 3
+        /// The pointer is over the button.
+        case hover = 4
+        /// The button is being pressed.
+        case pressed = 5
+    }
+
+    /// Draws a toolbar button background as a capsule filling the rectangle, in the
+    /// current graphics state of `context`. `dark` picks the dark appearance. The
+    /// accent fill and the neutral fills follow SwiftUI toggle buttons in a toolbar.
+    @objc static func drawBackground(
+        _ context: CGContext, x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat,
+        kind: Int, dark: Bool
+    ) {
+        guard width > 0, height > 0, let kind = Background(rawValue: kind),
+            let appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+        else { return }
+        let neutral: NSColor = dark ? .white : .black
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: true)
+        appearance.performAsCurrentDrawingAppearance {
+            let fill: NSColor
+            switch kind {
+            case .selected: fill = .controlAccentColor
+            case .selectedDisabled: fill = neutral.withAlphaComponent(0.2)
+            case .selectedInactive: fill = neutral.withAlphaComponent(0.1)
+            case .hover: fill = neutral.withAlphaComponent(0.06)
+            case .pressed: fill = neutral.withAlphaComponent(0.12)
+            }
+            fill.setFill()
+            let rect = NSRect(x: x, y: y, width: width, height: height)
+            let radius = min(width, height) / 2
+            NSBezierPath(roundedRect: rect, xRadius: radius, yRadius: radius).fill()
+        }
+        NSGraphicsContext.restoreGraphicsState()
+    }
+
     /// A traced symbol fills the square as its source icon fills the theme's icon box,
     /// so icons drawn smaller in the theme, such as fewer stars, stay smaller.
+    /// `monochrome` draws accent layers in the tint too.
     static func customPNG(
-        _ layers: [(colour: String, path: String)], pixels: Int, tint: NSColor
+        _ layers: [(colour: String, path: String)], pixels: Int, tint: NSColor,
+        monochrome: Bool = false, opacity: CGFloat = 1
     ) -> Data? {
         let paths = layers.compactMap { layer in
-            bezierPath(layer.path).map { (colour: layerColour(layer.colour, tint: tint), path: $0) }
+            bezierPath(layer.path).map {
+                (
+                    colour: layerColour(
+                        monochrome && layer.colour != "secondary" ? "primary" : layer.colour,
+                        tint: tint),
+                    path: $0
+                )
+            }
         }
         guard paths.count == layers.count else { return nil }
-        return png(pixels: pixels) { side in
+        return png(pixels: pixels, opacity: opacity) { side in
             // Path y grows downwards from CustomSymbols.top; AppKit y grows upwards.
             let scale = side / CGFloat(CustomSymbols.box)
             let transform = AffineTransform(
@@ -145,8 +221,8 @@ final class SymbolImages: NSObject {
     }
 
     /// PNG data for a transparent square bitmap `pixels` wide, drawn by `draw`, which
-    /// gets the side length.
-    static func png(pixels: Int, draw: (CGFloat) -> Void) -> Data? {
+    /// gets the side length, and composited at `opacity`.
+    static func png(pixels: Int, opacity: CGFloat = 1, draw: (CGFloat) -> Void) -> Data? {
         guard
             let rep = NSBitmapImageRep(
                 bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels,
@@ -157,7 +233,11 @@ final class SymbolImages: NSObject {
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = context
         context.imageInterpolation = .high
+        // One transparency layer fades the whole icon evenly, overlaps included.
+        context.cgContext.setAlpha(opacity)
+        context.cgContext.beginTransparencyLayer(auxiliaryInfo: nil)
         draw(CGFloat(pixels))
+        context.cgContext.endTransparencyLayer()
         NSGraphicsContext.restoreGraphicsState()
         return rep.representation(using: .png, properties: [:])
     }
