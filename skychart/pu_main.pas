@@ -10638,7 +10638,7 @@ procedure Tf_main.CreateSwiftToolbar;
 begin
   SwiftToolbar := CreateSwiftToolbarControls(ContainerPanel, quicksearch.Name,
     TimeValPanel.Name, TimeU.Name, rsSearch, rsSearch,
-    rsTime, rsTimeUnits, DoScaleX(170), DoScaleX(84), DoScaleX(130),
+    rsTime, rsTimeUnits, DoScaleX(340), DoScaleX(84), DoScaleX(130),
     ToolBarMain.ButtonHeight);
   if SwiftToolbar = nil then
     Exit;

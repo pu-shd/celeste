@@ -148,3 +148,10 @@ centres the text and insets it by `StatusCornerInset` from
 The copy command and the server commands that return the status text still return
 both lines. Linux and Windows keep the two-line bar.
 The prior reviewed blob was `8ad50972ea2aa9c3dcb6c811e1b740dcac5f7cb8` for `pu_main.pas`.
+
+## Wider search box
+
+On macOS the SwiftUI search box in the main toolbar is 340 points wide, twice its
+former width, so longer object names and catalogue numbers fit.
+`Tf_main.CreateSwiftToolbar` in `skychart/pu_main.pas` passes the width.
+The prior reviewed blob was `448d430ab3ec64b9dcbd8c7dd9239129ca12a1ab` for `pu_main.pas`.
