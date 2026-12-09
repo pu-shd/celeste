@@ -4,7 +4,7 @@ program ProductVersioning;
 {$mode objfpc}{$H+}
 uses SysUtils, cu_branding, cu_update_artifact;
 const
-  Asset = 'celeste-1.0.2-macos-arm64.dmg';
+  Asset = 'celeste-1.0.3-macos-arm64.dmg';
   Digest = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 var Checks: Integer = 0;
 procedure Require(Value: Boolean; const Description: String);
@@ -14,9 +14,9 @@ begin
 end;
 begin
   try
-    Require(ProductVersion = '1.0.2', 'Product release version');
-    Require(ProductShortVersion = '1.0.2', 'Three-component display version');
-    Require(ProductBundleVersion = '1.0.2', 'Apple release build version');
+    Require(ProductVersion = '1.0.3', 'Product release version');
+    Require(ProductShortVersion = '1.0.3', 'Three-component display version');
+    Require(ProductBundleVersion = '1.0.3', 'Apple release build version');
     Require(ProductUpstreamVersion = '4.3-5065', 'Separate upstream source version');
     Require(ProductBuildLabel('g0123456789ab') = ProductVersion +
       ' g0123456789ab (SkyChart ' + ProductUpstreamVersion + ')', 'Build label preserves provenance');
