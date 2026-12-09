@@ -41,6 +41,10 @@ case "$mode" in
     "$py" -m tools.compliance.data_provenance "$@"
     "$py" -m tools.compliance.modification_notices
     "$py" -m tools.compliance.branding_footprint
+    if [ "$(uname -s)" = Darwin ]; then
+      # Tracing renders the theme SVGs with AppKit, so only macOS can rebuild them.
+      "$py" -m tools.icons.trace_symbols --check
+    fi
     echo "OK: all compliance checks passed (see explicit exception summary)"
     ;;
   *) echo "FAILED: usage: $0 [--container|--local]" >&2; exit 2 ;;

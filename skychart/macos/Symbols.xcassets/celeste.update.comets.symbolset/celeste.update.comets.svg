@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-FileCopyrightText: 2019 Mattia Verga -->
+<!-- SPDX-FileCopyrightText: 2026 Celeste contributors -->
+<!-- Traced from tools/data/Themes/src/svg/daylight/22x22/update-comets.svg by tools/icons/trace_symbols.py. Do not edit; run the tracer. -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3300" height="2200">
+ <g id="Notes">
+  <rect height="2200" id="artboard" style="fill:white;opacity:1" width="3300" x="0" y="0"/>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;" transform="matrix(1 0 0 1 263 322)">celeste.update.comets</text>
+  <text id="template-version" style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:end;" transform="matrix(1 0 0 1 3036 1933)">Template v.3.0</text>
+ </g>
+ <g id="Guides">
+  <line id="Baseline-S" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="696" y2="696"/>
+  <line id="Capline-S" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="625.541" y2="625.541"/>
+  <line id="Baseline-M" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1126" y2="1126"/>
+  <line id="Capline-M" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1055.54" y2="1055.54"/>
+  <line id="Baseline-L" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1556" y2="1556"/>
+  <line id="Capline-L" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1485.54" y2="1485.54"/>
+  <line id="left-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5;opacity:1.0;" x1="1400" x2="1400" y1="1030" y2="1150"/>
+  <line id="right-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5;opacity:1.0;" x1="1488" x2="1488" y1="1030" y2="1150"/>
+ </g>
+ <g id="Symbols">
+  <g id="Regular-M" transform="matrix(1 0 0 1 1400 1126)">
+   <path class="monochrome-0 multicolor-0:tintColor hierarchical-0:primary" d="M64.81 -3.37C60.47 -3.99 55.95 -7.32 53.64 -11.60C52.92 -12.95 52.28 -14.97 52.11 -16.44L51.96 -17.69L37.70 -25.47C29.85 -29.76 23.25 -33.40 23.02 -33.57C21.90 -34.41 22.02 -35.99 23.25 -36.83C24.20 -37.47 23.54 -37.78 38.81 -29.44C46.44 -25.27 52.69 -21.85 52.70 -21.85C52.72 -21.85 52.88 -22.12 53.06 -22.44L53.39 -23.03L32.89 -43.54C21.18 -55.24 12.33 -64.19 12.26 -64.39C12.04 -64.98 12.10 -65.66 12.41 -66.11C13.00 -66.98 13.92 -67.31 14.84 -66.97C15.04 -66.90 23.99 -58.05 35.69 -46.35L56.20 -25.85L56.84 -26.20L57.47 -26.55L49.90 -40.54C41.58 -55.94 41.88 -55.29 42.52 -56.23C43.36 -57.46 44.95 -57.58 45.78 -56.46C45.95 -56.23 49.59 -49.57 53.86 -41.66L61.63 -27.27L62.81 -27.12C65.87 -26.75 68.78 -25.29 71.26 -22.89C73.23 -20.98 74.50 -19.01 75.30 -16.60C76.37 -13.37 76.19 -10.32 74.78 -7.73C74.20 -6.66 72.57 -5.03 71.50 -4.45C69.57 -3.40 67.24 -3.02 64.81 -3.37Z"/>
+   <path class="monochrome-1 multicolor-1:systemGreenColor hierarchical-1:secondary" d="M58.97 -53.45L52.00 -60.42L53.41 -61.82L54.81 -63.23L59.41 -58.64L64.00 -54.04L64.00 -62.64L64.00 -71.23L66.00 -71.23L68.00 -71.23L68.00 -62.64L68.00 -54.04L72.60 -58.64L77.19 -63.23L78.59 -61.82L80.00 -60.42L73.03 -53.45C69.20 -49.62 66.03 -46.48 66.00 -46.48C65.96 -46.48 62.80 -49.62 58.97 -53.45Z"/>
+  </g>
+ </g>
+</svg>

@@ -125,7 +125,7 @@ if [ "$widget" = cocoa ]; then
     "$project_root/skychart/macos/Settings.swift" "$project_root/skychart/macos/Symbols.swift" \
     "$project_root/skychart/macos/Toolbar.swift" "$project_root/tests/icons/ToolbarModelTests.swift" \
     "$project_root/skychart/macos/SymbolMap.swift" "$project_root/tests/icons/SymbolImagesTests.swift" \
-    "$project_root/tools/icons/render_symbols.swift"
+    "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
     "$project_root/tests/icons/SymbolImagesTests.swift" -o "$binary_root/symbol-images"
