@@ -18,14 +18,17 @@ from tools.icons.trace_symbols import (
     CAP_MIDDLE,
     CATALOG_CONTENTS,
     JSON_LICENSE,
+    SWIFT_PATH,
     Licence,
     accent_colour,
     contents,
     custom_rows,
+    layer_paths,
     layers,
     normalize_svg,
     opening,
     source_licence,
+    swift_symbols,
     symbol_name,
     template,
     trace,
@@ -185,3 +188,45 @@ def test_committed_catalog_covers_every_custom_icon() -> None:
         group = ET.fromstring(text).find(".//*[@id='Regular-M']")
         assert group is not None and len(group) >= 1
         assert group[0].get("class", "").endswith("hierarchical-0:primary")
+
+
+def test_layer_paths_read_template_colours_in_order() -> None:
+    text = template(
+        "celeste.x",
+        "x",
+        [("primary", "M0 0Z"), ("secondary", "M1 1Z"), ("systemBlueColor", "M2 2Z")],
+        Licence("2015 A", "MIT"),
+    )
+    assert layer_paths(text) == [
+        ("primary", "M0 0Z"),
+        ("secondary", "M1 1Z"),
+        ("systemBlueColor", "M2 2Z"),
+    ]
+
+
+def test_swift_symbols_are_generated_from_the_catalog() -> None:
+    rows = custom_rows()
+    source = swift_symbols(rows)
+    assert SWIFT_PATH.read_text() == source, (
+        "run: .venv/bin/python -m tools.icons.trace_symbols --write"
+    )
+    indexes = set(map(int, re.findall(r"^        (\d+): \[$", source, re.M)))
+    assert indexes == {row.index for row in rows}
+    header = source.split("\n", 1)[0]
+    assert header == "// SPDX-License-Identifier: GPL-3.0-or-later AND LGPL-3.0-or-later AND MIT"
+    for row in rows:
+        assert f"// {row.theme}.svg, {source_licence(row.theme).identifier}" in source
+    colours = set(re.findall(r'^            \("(\w+)", "M', source, re.M))
+    assert colours <= {
+        "primary",
+        "secondary",
+        "systemRedColor",
+        "systemOrangeColor",
+        "systemYellowColor",
+        "systemGreenColor",
+        "systemBlueColor",
+        "systemPurpleColor",
+    }
+    # Only the commands Symbols.swift parses.
+    for data in re.findall(r'"(M[^"]*)"', source):
+        assert set(re.sub(r"[-0-9. ]", "", data)) <= set("MLCZ")
