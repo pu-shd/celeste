@@ -155,3 +155,7 @@ On macOS the SwiftUI search box in the main toolbar is 340 points wide, twice it
 former width, so longer object names and catalogue numbers fit.
 `Tf_main.CreateSwiftToolbar` in `skychart/pu_main.pas` passes the width.
 The prior reviewed blob was `448d430ab3ec64b9dcbd8c7dd9239129ca12a1ab` for `pu_main.pas`.
+
+`cu_status_line` has its own `uses` line, so the line that names `cu_swift_toolbar`
+stays as it was.
+The prior reviewed blob was `57a5f5598134476a2427061850a720751f5fec0b` for `pu_main.pas`.

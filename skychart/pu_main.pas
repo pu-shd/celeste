@@ -32,7 +32,8 @@ interface
 
 uses
   cu_optionalstars, cu_starconfig, cu_freestars, cu_toolbar,
-  {$ifdef LCLCocoa}cu_swift_toolbar, cu_status_line,{$endif}
+  {$ifdef LCLCocoa}cu_swift_toolbar,{$endif}
+  {$ifdef LCLCocoa}cu_status_line,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,

@@ -46,4 +46,4 @@ def test_copy_and_server_commands_keep_both_lines() -> None:
 
 
 def test_status_line_unit_is_cocoa_only() -> None:
-    assert "{$ifdef LCLCocoa}cu_swift_toolbar, cu_status_line,{$endif}" in MAIN
+    assert "{$ifdef LCLCocoa}cu_status_line,{$endif}" in MAIN
