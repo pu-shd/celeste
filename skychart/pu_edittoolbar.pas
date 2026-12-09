@@ -33,7 +33,7 @@ interface
 uses
   u_constant, u_translation, u_help, IniFiles, UScaleDPI,
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, ComCtrls,
-  lazutf8, ActnList, ExtCtrls, StdCtrls, PairSplitter, Buttons;
+  lazutf8, ActnList, ExtCtrls, StdCtrls, PairSplitter, Buttons, cu_toolbar;
 
 type
 
@@ -670,7 +670,8 @@ begin
         // create button
         if n >= 0 then
         begin
-          b := TToolButton.Create(editbar[p]);
+          // Draws SF Symbol button states on macOS; a plain TToolButton elsewhere.
+          b := TCelesteToolButton.Create(editbar[p]);
           b.Name := 'ToolButton_' + editAction[m].Actions[n].Name;
           b.Parent := editbar[p];
           b.AutoSize := True;

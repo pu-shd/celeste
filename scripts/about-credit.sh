@@ -149,6 +149,14 @@ if [ "$widget" = cocoa ]; then
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/sf-symbols.pas
   "$binary_root/sf-symbols" |
     grep -Fx "PASS: mapped and custom icons become symbols at 1x and 2x; others keep PNG"
+  # Toolbar buttons keep the Lazarus states without Swift; with it, SwiftUI's states.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-states.pas
+  "$binary_root/toolbar-states" |
+    grep -Fx "PASS: without the Swift renderer toolbar buttons keep the Lazarus states"
+  "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
+    "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-states.pas
+  "$binary_root/toolbar-states" |
+    grep -Ex "PASS: [0-9]+ toolbar button state checks with SF Symbols"
   # Without Swift the Pascal toolbar controls stay; with it, SwiftUI controls replace them.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-toolbar.pas
   "$binary_root/swift-toolbar" |

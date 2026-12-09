@@ -61,6 +61,21 @@ Custom symbols at run time:
 - `skychart/cu_sf_symbols.pas` replaces those icons in each theme image list at 1x and
   2x, so toolbars stay sharp on Retina screens. `Tf_main.SetTheme` calls it on Cocoa
   after the PNG theme is in place.
+- Toolbar buttons (`TCelesteToolButton` in `skychart/cu_toolbar.pas`) draw their states
+  as SwiftUI draws toggle buttons in a macOS toolbar. The values were measured from a
+  SwiftUI reference toolbar on macOS 27:
+
+  | State | Key window | Other windows |
+  |---|---|---|
+  | Off | Symbol | Symbol at 30% opacity |
+  | On | White symbol on an accent-colour capsule | Symbol at 30% on a light grey capsule |
+  | Disabled | Symbol at 30% opacity | Symbol at 30% opacity |
+  | Disabled and on | White symbol on a grey capsule | White symbol on a grey capsule |
+  | Pointer over / pressed | Faint grey capsule | No change |
+
+  `cu_sf_symbols.pas` builds the white and faded image lists on first use.
+  `Symbols.swift` draws the capsules with AppKit colours, so they follow the user's
+  accent colour and the light or dark appearance.
 
 Every other icon keeps its PNG. Linux, Windows and macOS 11 and 12 use the PNG theme
 unchanged, and so do native tools that do not link the Swift object.
