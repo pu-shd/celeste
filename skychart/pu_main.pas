@@ -2922,8 +2922,9 @@ begin
           halt;
        end;
     end;
+    // The title is just "Celeste - Chart_1"; the Celeste and SkyChart
+    // versions are in About Celeste and the trace log.
     basecaption := Caption;
-    basecaption:=basecaption+blank+ProductBuildLabel(RevisionStr);
     step := 'Create config';
     if VerboseMsg then
       debugln(step);
