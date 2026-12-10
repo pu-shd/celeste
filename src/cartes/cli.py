@@ -134,14 +134,14 @@ def cmd_stage(args: argparse.Namespace) -> Any:
             return stages.build_stage(ctx, keep_vm=args.keep_vm)
         case "test":
             report = _required_report(args) if args.report else None
-            return stages.test_stage(ctx, report, ask=None if args.automated_only else input)
+            return stages.test_stage(ctx, report, gui=not args.launch_only)
         case "sign":
             return stages.sign_stage(ctx)
         case "notarize":
             return stages.notarize_stage(ctx, dry_run=args.dry_run)
         case "verify":
             report = _required_report(args) if args.report else None
-            return stages.verify_stage(ctx, report, ask=None if args.automated_only else input)
+            return stages.verify_stage(ctx, report, gui=not args.launch_only)
         case "publish":
             return stages.publish_stage(ctx, dry_run=args.dry_run)
         case "status":
@@ -283,9 +283,11 @@ def parser() -> argparse.ArgumentParser:
             sp.add_argument("--report", help="native test report from scripts/run.sh")
         if stage in ("test", "verify"):
             sp.add_argument(
+                "--launch-only",
                 "--automated-only",
+                dest="launch_only",
                 action="store_true",
-                help="vm backend: run only the automated checks (does not complete the stage)",
+                help="vm backend: skip the GUI checks (does not complete the stage)",
             )
         if stage in ("notarize", "publish"):
             sp.add_argument("--dry-run", action="store_true")

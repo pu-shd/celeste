@@ -33,11 +33,11 @@ import time
 import urllib.request
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any, Protocol
 
-from cartes import appbundle, archives, branding, fetch, gatekeeper
+from cartes import appbundle, archives, branding, fetch, gatekeeper, nativeui
 from cartes.boundary import Check
 from cartes.build import DIST_DIR_NAME, BuildPaths, build_lazarus, build_skychart, collect_link_maps
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
@@ -45,7 +45,6 @@ from cartes.executor import env_args, sha256
 from cartes.fsutil import atomic_write_json, load_json, sha256_file
 from cartes.linkmap import REQUIRED as REQUIRED_LINK_MAPS
 from cartes.locks import ToolchainArch, UpstreamLock, VMSpec
-from cartes.nativetest import MANUAL_PROMPTS
 from cartes.runner import Runner
 from cartes.toolchain import TOOL_PATH, Toolchain, check_supported, detect
 
@@ -413,11 +412,20 @@ class Tart:
         self._run("rename", _check_name(old), _check_name(new))
 
     def run_argv(
-        self, name: str, provisioning: str | None = None, *, graphics: bool = False
+        self,
+        name: str,
+        provisioning: str | None = None,
+        *,
+        graphics: bool = False,
+        vnc: bool = False,
     ) -> list[str]:
-        # Never --dir (no host shares) and never bridged networking.
+        # Never --dir (no host shares) and never bridged networking. With vnc the display
+        # is served by Virtualization.framework's VNC server on the host loopback instead
+        # of a window, so the automated GUI checks can read and drive it.
         argv = [str(self.binary), "run", "--no-audio"]
-        if not graphics:
+        if vnc:
+            argv += ["--no-graphics", "--vnc-experimental"]
+        elif not graphics:
             argv.append("--no-graphics")
         if provisioning is not None:
             argv.append(f"--provisioning-opts={provisioning}")
@@ -450,6 +458,7 @@ class Guest:
     host_key_alias: str
     name: str
     password_auth: bool = False
+    vnc_url: str | None = None
 
     def __post_init__(self) -> None:
         if not IPV4_RE.fullmatch(self.ip):
@@ -597,6 +606,25 @@ def _await_power_off(host: VMHost, name: str, proc: Process, timeout: float) -> 
         host.clock.sleep(5)
 
 
+VNC_ANNOUNCEMENT = re.compile(r"VNC server is running at (vnc://\S+)")
+
+
+def wait_for_vnc(log_path: Path, clock: Clock, timeout: float) -> str:
+    """Read the loopback VNC address that `tart run --vnc-experimental` prints."""
+    from cartes.vnc import parse_url
+
+    deadline = clock.monotonic() + timeout
+    while True:
+        text = log_path.read_text(errors="replace") if log_path.exists() else ""
+        match = VNC_ANNOUNCEMENT.search(text)
+        if match:
+            parse_url(match.group(1))
+            return match.group(1)
+        if clock.monotonic() >= deadline:
+            raise CartesError(f"tart did not announce its VNC server; see {log_path}")
+        clock.sleep(1)
+
+
 def _stop(host: VMHost, name: str, proc: Process) -> None:
     if proc.poll() is None:
         host.tart.stop(name)
@@ -618,13 +646,15 @@ def running(
     boot_timeout: float = 600,
     expect_power_off: bool = False,
     graphics: bool = False,
+    vnc: bool = False,
 ) -> Iterator[Guest]:
     """Boot a VM, wait for SSH, yield a Guest, and always shut the VM down.
 
     With expect_power_off the guest is expected to shut itself down at the end of the
-    block; the VM must stop on its own (no forced power-off) or the block fails.
+    block; the VM must stop on its own (no forced power-off) or the block fails. With
+    vnc the Guest carries the loopback VNC address tart announced in its log.
     """
-    argv = host.tart.run_argv(name, provisioning, graphics=graphics)
+    argv = host.tart.run_argv(name, provisioning, graphics=graphics, vnc=vnc)
     if any(a.startswith(("--dir", "--net-bridged")) for a in argv):
         raise IntegrityError("build VMs must not share host directories or bridge networks")
     proc = host.launcher.start(argv, host.tart.env, log_path)
@@ -635,6 +665,8 @@ def running(
         ip = host.tart.ip(name, wait=int(boot_timeout))
         guest = Guest(ip, host.paths, alias, name, password_auth=provisioning is not None)
         wait_for_ssh(host.runner, guest, host.clock, boot_timeout)
+        if vnc:
+            guest = replace(guest, vnc_url=wait_for_vnc(log_path, host.clock, boot_timeout))
         yield guest
         if expect_power_off:
             _await_power_off(host, name, proc, 600)
@@ -994,13 +1026,22 @@ def clone_name(version: str) -> str:
 
 @contextmanager
 def build_clone(
-    host: VMHost, golden: Golden, version: str, *, keep: bool = False, graphics: bool = False
+    host: VMHost,
+    golden: Golden,
+    version: str,
+    *,
+    keep: bool = False,
+    graphics: bool = False,
+    vnc: bool = False,
 ) -> Iterator[tuple[Guest, list[str]]]:
     name = clone_name(version)
     host.tart.clone(golden.name, name)
     try:
         host.tart.configure(
-            name, host.resources, random_mac=True, display="1600x1000" if graphics else None
+            name,
+            host.resources,
+            random_mac=True,
+            display="1600x1000" if graphics or vnc else None,
         )
         with running(
             host,
@@ -1008,8 +1049,9 @@ def build_clone(
             alias=golden.name,
             log_path=host.paths.logs / f"{name}.log",
             graphics=graphics,
+            vnc=vnc,
         ) as g:
-            yield g, host.tart.run_argv(name, graphics=graphics)
+            yield g, host.tart.run_argv(name, graphics=graphics, vnc=vnc)
     finally:
         if keep:
             log.warning("keeping VM %s for inspection; delete it with `cartes vm-clean`", name)
@@ -1172,6 +1214,7 @@ def build_in_vm(
 # --------------------------------------------------------------------------- candidate test
 
 GUEST_TEST = GUEST_HOME / "CandidateTest"
+SUPPORT = Path("Library/Application Support")
 DIAGNOSTIC_REPORTS = GUEST_HOME / "Library" / "Logs" / "DiagnosticReports"
 CRASH_PREFIXES = ("skychart", "varobs", "xplanet", "catgen")
 LAUNCH_SCRIPT = (
@@ -1258,15 +1301,67 @@ def _crash_check(
     return Check("no_crash_report", "fail" if crashes else "pass", ", ".join(crashes) or "none")
 
 
-def _manual_checks(ask: Callable[[str], str]) -> list[Check]:
-    checks = []
-    for name, question in MANUAL_PROMPTS.items():
-        answer = ""
-        while answer not in ("y", "n"):
-            answer = ask(f"{question} [y/n] ").strip().lower()
-        note = ask("  notes (optional): ").strip()
-        checks.append(Check(name, "pass" if answer == "y" else "fail", note))
-    return checks
+def _ui_target(app: Path, identity: branding.Identity | None) -> nativeui.Target:
+    if identity is None:
+        return nativeui.Target(app, "skychart", "varobs", GUEST_HOME / SUPPORT / "skychart")
+    return nativeui.Target(
+        app,
+        identity.applications[0].executable,
+        identity.applications[1].executable,
+        GUEST_HOME / SUPPORT / identity.data_directory,
+    )
+
+
+def _ui_driver(
+    host: VMHost, guest: Guest, target: nativeui.Target, evidence: Path
+) -> nativeui.Driver:
+    from cartes import screen_ocr
+    from cartes.vnc import parse_url
+
+    if guest.vnc_url is None:
+        raise IntegrityError("automated GUI checks need the VM's VNC display")
+    binary = screen_ocr.build(host.runner, host.paths.tools)
+    recognizer = screen_ocr.Recognizer(
+        host.runner, binary, host.paths.root / "tmp" / f"ocr-{secrets.token_hex(6)}.png"
+    )
+    return nativeui.Driver(
+        host.runner, guest, parse_url(guest.vnc_url), recognizer, evidence, target
+    )
+
+
+def _ui_checks(host: VMHost, guest: Guest, target: nativeui.Target, evidence: Path) -> list[Check]:
+    """Answer the former manual questions automatically (cartes.nativeui): the checks
+    read the VM display over VNC, drive it with clicks and keys, and keep screenshots
+    in `evidence`."""
+    try:
+        driver = _ui_driver(host, guest, target, evidence)
+    except CartesError as error:
+        return [
+            Check(n, "fail", f"cannot drive the VM display: {error}") for n in nativeui.CHECK_NAMES
+        ]
+    try:
+        return nativeui.run_checks(driver)
+    finally:
+        driver.close()
+        driver.recognizer.scratch.unlink(missing_ok=True)
+
+
+@contextmanager
+def _gatekeeper_approval(
+    host: VMHost, guest: Guest, target: nativeui.Target, evidence: Path
+) -> Iterator[list[str]]:
+    drivers: list[nativeui.Driver] = []
+
+    def make() -> nativeui.Driver:
+        drivers.append(_ui_driver(host, guest, target, evidence))
+        return drivers[-1]
+
+    try:
+        with nativeui.approving_gatekeeper(make) as clicks:
+            yield clicks
+    finally:
+        for driver in drivers:
+            driver.recognizer.scratch.unlink(missing_ok=True)
 
 
 def _report(
@@ -1283,7 +1378,7 @@ def _report(
         "checks": [
             {
                 "name": c.name,
-                "kind": "manual" if c.name in MANUAL_PROMPTS else "automated",
+                "kind": "automated",
                 "result": c.result,
                 "detail": c.detail,
             }
@@ -1313,16 +1408,17 @@ def candidate_test(
     version: str,
     candidate: Path,
     subject_sha256: str,
-    ask: Callable[[str], str] | None,
+    evidence: Path | None,
     *,
     notify: Callable[[str], None] = print,
     identity: branding.Identity | None = None,
 ) -> dict[str, Any]:
-    """Native candidate test in a throwaway clone with a visible window.
+    """Native candidate test in a throwaway clone.
 
-    The unsigned candidate never runs in the operator's session. Automated checks run over
-    SSH; manual checks are answered by the operator (ask) while using the VM window. With
-    ask=None only the automated checks run, and the report is incomplete by design.
+    The unsigned candidate never runs in the operator's session. Launch and crash checks
+    run over SSH; the GUI checks (cartes.nativeui) drive the clone's display over its
+    loopback VNC server and keep screenshots in `evidence`. With evidence=None only the
+    launch checks run, and the report is incomplete by design.
     """
     runner = host.runner
     main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
@@ -1331,7 +1427,7 @@ def candidate_test(
         tar = Path(tmp) / "candidate.tar"
         _tar_tree(candidate, tar, candidate.name)
         digest = sha256_file(tar)
-        with build_clone(host, golden, version, graphics=True) as (guest, argv):
+        with build_clone(host, golden, version, vnc=evidence is not None) as (guest, argv):
             _require_boundary(runner, guest, argv)
             guest_tar = GUEST_TEST / "candidate.tar"
             runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_TEST)]))
@@ -1351,12 +1447,10 @@ def candidate_test(
                 loaded = ", ".join(libs) or "none of its own libraries yet"
                 launch = Check(launch.name, launch.result, f"{launch.detail}; loaded: {loaded}")
             checks = [launch]
-            if ask is not None:
-                notify(
-                    f"{candidate.name} is running in the VM window ({guest.name}). "
-                    "Use it there to answer each question."
-                )
-                checks += _manual_checks(ask)
+            if evidence is not None and pid is not None:
+                notify(f"running the GUI checks on {candidate.name} in {guest.name}")
+                target = _ui_target(dist / main_bundle, identity)
+                checks += _ui_checks(host, guest, target, evidence)
             for process in (
                 *(
                     (app.executable for app in identity.applications)
@@ -1489,7 +1583,7 @@ def final_test(
     version: str,
     dmg: Path,
     subject_sha256: str,
-    ask: Callable[[str], str] | None,
+    evidence: Path | None,
     *,
     notify: Callable[[str], None] = print,
     identity: branding.Identity | None = None,
@@ -1497,8 +1591,10 @@ def final_test(
     """Final test as a customer would meet the release, in a clone of the clean image:
     the notarized DMG is quarantined like a browser download, Gatekeeper must accept it
     and the installed app, the app is installed from the mounted image to /Applications
-    and launched (first launch may ask for confirmation in the VM window), then the
-    manual questions. The report records whether developer tools are present."""
+    and launched (the first-launch Gatekeeper confirmation is clicked on the VM display),
+    then the GUI checks (cartes.nativeui) run with screenshots kept in `evidence`; with
+    evidence=None only the launch checks run. The report records whether developer tools
+    are present."""
     runner = host.runner
     folder = identity.name if identity else DIST_DIR_NAME
     main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
@@ -1508,7 +1604,7 @@ def final_test(
         if identity
         else ("skychart", "varobs", "xplanet")
     )
-    with build_clone(host, clean, version, graphics=True) as (guest, argv):
+    with build_clone(host, clean, version, vnc=evidence is not None) as (guest, argv):
         _require_boundary(runner, guest, argv)
         gdmg = GUEST_DOWNLOADS / dmg.name
         runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_DOWNLOADS), str(GUEST_MOUNT)]))
@@ -1559,14 +1655,15 @@ def final_test(
         )
         marker = GUEST_DOWNLOADS / ".started"
         runner.run(guest.command(["/usr/bin/touch", str(marker)]))
-        if ask is not None:
-            notify(
-                f"Opening {folder} in the VM window ({guest.name}). If macOS asks "
-                "whether to open an app downloaded from the internet, click Open there."
-            )
-        launch, pid = _launch(
-            runner, guest, app, main_executable, start_within=180 if ask is not None else 30
-        )
+        target = _ui_target(app, identity)
+        if evidence is not None:
+            with _gatekeeper_approval(host, guest, target, evidence) as clicks:
+                launch, pid = _launch(runner, guest, app, main_executable, start_within=180)
+            if clicks:
+                answered = f"; Gatekeeper prompt answered: {', '.join(clicks)}"
+                launch = Check(launch.name, launch.result, launch.detail + answered)
+        else:
+            launch, pid = _launch(runner, guest, app, main_executable)
         launch = Check("launch.skychart", launch.result, launch.detail)
         if pid is not None:
             libs = _bundle_libraries(runner, guest, pid, installed)
@@ -1582,9 +1679,9 @@ def final_test(
             else:
                 launch = Check(launch.name, "pass", f"{launch.detail}; embedded Xplanet starts")
         checks.append(launch)
-        if ask is not None:
-            notify(f"Use {folder} in the VM window to answer each question.")
-            checks += _manual_checks(ask)
+        if evidence is not None and launch.result == "pass":
+            notify(f"running the GUI checks on {folder} in {guest.name}")
+            checks += _ui_checks(host, guest, target, evidence)
         for process in processes:
             runner.run(guest.command(["/usr/bin/pkill", "-x", process]), check=False)
         checks.append(_crash_check(runner, guest, marker, processes))

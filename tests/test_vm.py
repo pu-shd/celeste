@@ -7,7 +7,8 @@ import io
 import json
 import shlex
 import tarfile
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
@@ -74,11 +75,36 @@ class FakeLauncher:
     def start(self, argv: Sequence[str], env: Mapping[str, str], log_path: Path) -> FakeProcess:
         assert env["TART_HOME"].endswith("/tart")
         self.started.append(list(argv))
+        if "--vnc-experimental" in argv:
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            log_path.write_text(f"VNC server is running at {VNC_URL}\n")
         if self.world is not None:
             self.world.powered_off = False
         proc = FakeProcess(alive=not self.exit_immediately, world=self.world)
         self.procs.append(proc)
         return proc
+
+
+VNC_URL = "vnc://:secret@127.0.0.1:59123"
+
+
+def _fake_ui(
+    calls: list[tuple[str, str]], result: str = "pass"
+) -> Callable[[Any, Any, Any, Path], list[Any]]:
+    """Stand-in for vm._ui_checks: records the driven bundle and answers every GUI check."""
+    from cartes import nativeui
+    from cartes.boundary import Check
+
+    def run(host: Any, guest: Any, target: Any, evidence: Path) -> list[Any]:
+        calls.append((str(target.bundle), str(guest.vnc_url)))
+        return [Check(name, result, "fake GUI check") for name in nativeui.CHECK_NAMES]
+
+    return run
+
+
+@contextmanager
+def _fake_gatekeeper(*_a: Any) -> Iterator[list[str]]:
+    yield ["Open"]
 
 
 @dataclass
@@ -1180,33 +1206,30 @@ def _candidate(tmp: Path) -> Path:
 
 
 def _vm_candidate_test(
-    tmp: Path, answers: str = "y", manual: bool = True, identity: Any = None, **world: Any
-) -> tuple[dict[str, Any], World, FakeLauncher, list[str]]:
+    tmp: Path, result: str = "pass", gui: bool = True, identity: Any = None, **world: Any
+) -> tuple[dict[str, Any], World, FakeLauncher, list[tuple[str, str]]]:
     w = World(tmp, vms={"cartes-golden-0123456789abcdef": {}}, **world)
     host, _, launcher, _ = _host(w, tmp)
-    asked: list[str] = []
-
-    def ask(q: str) -> str:
-        asked.append(q)
-        return "" if "notes" in q else answers
-
-    report = vm.candidate_test(
-        host,
-        _golden(),
-        "4.3-5054-c1",
-        _candidate(tmp),
-        "c" * 64,
-        ask if manual else None,
-        notify=lambda _m: None,
-    )
-    return report, w, launcher, asked
+    driven: list[tuple[str, str]] = []
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(vm, "_ui_checks", _fake_ui(driven, result))
+        report = vm.candidate_test(
+            host,
+            _golden(),
+            "4.3-5054-c1",
+            _candidate(tmp),
+            "c" * 64,
+            tmp / "ui" if gui else None,
+            notify=lambda _m: None,
+        )
+    return report, w, launcher, driven
 
 
 def test_vm_candidate_test_produces_complete_report(tmp_path: Path, repo_root: Path) -> None:
     from cartes import nativetest
     from cartes.schemas import validate
 
-    report, w, launcher, asked = _vm_candidate_test(tmp_path)
+    report, w, launcher, driven = _vm_candidate_test(tmp_path)
     validate("native-test", report, repo_root, label="vm report")
     assert report["kind"] == "candidate" and report["subject_sha256"] == "c" * 64
     assert (report["macos"], report["hardware_arch"]) == ("27.2", "arm64")
@@ -1216,20 +1239,24 @@ def test_vm_candidate_test_produces_complete_report(tmp_path: Path, repo_root: P
             assert results[name] == "pass", name
     launch = next(c for c in report["checks"] if c["name"] == "launch.skychart")
     assert "libcalceph.dylib" in launch["detail"] and "libSystem" not in launch["detail"]
-    assert len([q for q in asked if "notes" not in q]) == len(nativetest.MANUAL_PROMPTS)
-    # the test VM shows a window and is a throwaway clone
-    assert "--no-graphics" not in launcher.started[0]
+    # Every former manual question is answered by the GUI driver, over the clone's
+    # loopback VNC display rather than a window on the operator's screen.
+    assert {c["kind"] for c in report["checks"]} == {"automated"}
+    assert driven == [(f"{vm.GUEST_TEST}/Cartes du Ciel/skychart.app", VNC_URL)]
+    assert "--vnc-experimental" in launcher.started[0] and "--no-graphics" in launcher.started[0]
     assert not any(n.startswith(vm.BUILD_PREFIX) for n in w.vms)
     assert any(dst.endswith("/CandidateTest/candidate.tar") for _, dst in w.puts)
     joined = [" ".join(c) for c in w.remote]
     assert any(j.startswith("/usr/bin/pkill -x skychart") for j in joined)
 
 
-def test_vm_candidate_test_automated_only_is_incomplete(tmp_path: Path, repo_root: Path) -> None:
+def test_vm_candidate_test_launch_only_is_incomplete(tmp_path: Path, repo_root: Path) -> None:
+    """Without the GUI checks the report lacks required checks, so it can never pass the
+    gate; the clone then needs no display at all."""
     from cartes import nativetest
 
-    report, _, _, asked = _vm_candidate_test(tmp_path, manual=False)
-    assert asked == []
+    report, _, launcher, driven = _vm_candidate_test(tmp_path, gui=False)
+    assert driven == [] and "--vnc-experimental" not in launcher.started[0]
     path = tmp_path / "r.json"
     path.write_text(json.dumps(report))
     with pytest.raises(IntegrityError, match="incomplete or failing"):
@@ -1253,8 +1280,8 @@ def test_vm_candidate_test_failures(
     assert {c["name"]: c["result"] for c in report["checks"]}[failing] == "fail"
 
 
-def test_vm_candidate_test_manual_no_fails(tmp_path: Path) -> None:
-    report, *_ = _vm_candidate_test(tmp_path, answers="n")
+def test_vm_candidate_test_gui_failure_fails(tmp_path: Path) -> None:
+    report, *_ = _vm_candidate_test(tmp_path, result="fail")
     results = {c["name"]: c["result"] for c in report["checks"]}
     assert results["render.default_chart"] == "fail"
 
@@ -1338,10 +1365,10 @@ def test_test_stage_runs_vm_candidate_test(
     monkeypatch.setattr(vm, "find_golden", lambda *a: _golden())
     if crash:
         with pytest.raises(IntegrityError, match="no_crash_report"):
-            stages.test_stage(ctx, None, ask=None)
+            stages.test_stage(ctx, None, gui=False)
         return
-    partial = stages.test_stage(ctx, None, ask=None)
-    assert partial["automated_only"] is True
+    partial = stages.test_stage(ctx, None, gui=False)
+    assert partial["launch_only"] is True
     https_checks = [c for c in partial["checks"] if c["name"] == "network.https_pins"]
     assert len(https_checks) == 1 and https_checks[0]["result"] == "pass"
     star_checks = [c for c in partial["checks"] if c["name"] == "catalog.free_default"]
@@ -1350,8 +1377,14 @@ def test_test_stage_runs_vm_candidate_test(
     assert len(renders) == 1 and renders[0]["result"] == "pass"
     with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:
         assert not st.completed("tested")
-    data = stages.test_stage(ctx, None, ask=lambda q: "" if "notes" in q else "y")
-    assert data["native"]["failed"] == 0
+    driven: list[tuple[str, str]] = []
+    monkeypatch.setattr(vm, "_ui_checks", _fake_ui(driven))
+    (ctx.work() / "reports/native-candidate-ui").mkdir(parents=True, exist_ok=True)
+    (ctx.work() / "reports/native-candidate-ui/stale.png").write_bytes(b"old")
+    data = stages.test_stage(ctx, None)
+    assert data["native"]["failed"] == 0 and len(driven) == 1
+    # each run keeps only its own screenshots
+    assert not (ctx.work() / "reports/native-candidate-ui/stale.png").exists()
     with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:
         assert st.completed("tested")
     env.pop("CARTES_BUILD_BACKEND")
@@ -1378,23 +1411,27 @@ def test_clean_image_has_no_toolchain(
 
 
 def _vm_final_test(
-    tmp: Path, answers: str = "y", manual: bool = True, identity: Any = None, **world: Any
+    tmp: Path, result: str = "pass", gui: bool = True, identity: Any = None, **world: Any
 ) -> tuple[dict[str, Any], World, FakeLauncher, Path]:
     w = World(tmp, vms={"cartes-clean-0123456789abcdef": {}}, **world)
     host, _, launcher, _ = _host(w, tmp)
     dmg = tmp / "cartes-du-ciel-4.3-5054-c1-macos-arm64.dmg"
     dmg.write_bytes(b"dmg bytes")
     clean = vm.Golden("cartes-clean-0123456789abcdef", {}, "", "2026-11-08T00:00:00Z")
-    report = vm.final_test(
-        host,
-        clean,
-        "4.3-5054-c1",
-        dmg,
-        hashlib.sha256(b"dmg bytes").hexdigest(),
-        (lambda q: "" if "notes" in q else answers) if manual else None,
-        identity=identity,
-        notify=lambda _m: None,
-    )
+    driven: list[tuple[str, str]] = []
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(vm, "_ui_checks", _fake_ui(driven, result))
+        mp.setattr(vm, "_gatekeeper_approval", _fake_gatekeeper)
+        report = vm.final_test(
+            host,
+            clean,
+            "4.3-5054-c1",
+            dmg,
+            hashlib.sha256(b"dmg bytes").hexdigest(),
+            tmp / "ui" if gui else None,
+            identity=identity,
+            notify=lambda _m: None,
+        )
     return report, w, launcher, dmg
 
 
@@ -1420,7 +1457,10 @@ def test_vm_final_test_produces_importable_report(tmp_path: Path, repo_root: Pat
     assert any("/usr/bin/hdiutil attach" in j and "-readonly" in j for j in joined)
     assert any(j.startswith("/bin/cp -R") and j.endswith(" /Applications") for j in joined)
     assert any("/Applications/Cartes du Ciel/skychart.app" in r for r in w.raw)
-    assert "--no-graphics" not in launcher.started[0]
+    assert "--vnc-experimental" in launcher.started[0]
+    launch = next(c for c in report["checks"] if c["name"] == "launch.skychart")
+    assert "Gatekeeper prompt answered: Open" in launch["detail"]
+    assert {c["kind"] for c in report["checks"]} == {"automated"}
     assert not any(n.startswith(vm.BUILD_PREFIX) for n in w.vms)
     assert any(dst.endswith(f"/Downloads/{dmg.name}") for _, dst in w.puts)
 
@@ -1555,3 +1595,48 @@ def test_final_vm_uses_canonical_product_bundle_and_processes(tmp_path: Path) ->
     )
     assert any("/usr/bin/pkill -x observatory" in " ".join(row) for row in world.remote)
     assert not any("/Applications/Cartes du Ciel/" in row for row in world.raw)
+
+
+def test_vnc_clone_serves_its_display_on_loopback_only(tmp_path: Path) -> None:
+    """The GUI checks need the VM display without a window on the operator's screen:
+    --no-graphics stops tart opening Screen Sharing, and --vnc-experimental serves the
+    display on the host loopback."""
+    tart = vm.Tart(FakeRunner(), TART, vm.VMPaths(tmp_path))
+    argv = tart.run_argv("cartes-build-x", vnc=True)
+    assert argv[-3:] == ["--no-graphics", "--vnc-experimental", "cartes-build-x"]
+    assert not any(a.startswith(("--dir", "--net-bridged")) for a in argv)
+
+
+def test_wait_for_vnc_reads_the_announced_address(tmp_path: Path) -> None:
+    clock = FakeClock()
+    log = tmp_path / "run.log"
+    log.write_text(f"booting\nVNC server is running at {VNC_URL}\n")
+    assert vm.wait_for_vnc(log, vm.Clock(clock.sleep, clock.monotonic), 10) == VNC_URL
+
+
+@pytest.mark.parametrize("text", ["", "VNC server is running at vnc://:pw@192.168.64.3:5900\n"])
+def test_wait_for_vnc_rejects_missing_or_remote_servers(tmp_path: Path, text: str) -> None:
+    """A display reachable beyond the host loopback (or none at all) is refused."""
+    clock = FakeClock()
+    log = tmp_path / "run.log"
+    log.write_text(text)
+    with pytest.raises(CartesError):
+        vm.wait_for_vnc(log, vm.Clock(clock.sleep, clock.monotonic), 5)
+
+
+def test_vm_final_test_launch_only_skips_the_display(tmp_path: Path) -> None:
+    report, _, launcher, _ = _vm_final_test(tmp_path, gui=False)
+    names = {c["name"] for c in report["checks"]}
+    assert "render.default_chart" not in names and "launch.skychart" in names
+    assert "--vnc-experimental" not in launcher.started[0]
+
+
+@pytest.mark.parametrize("stage", ["test", "verify"])
+@pytest.mark.parametrize("flag", ["--launch-only", "--automated-only"])
+def test_launch_only_flag_keeps_its_old_name(stage: str, flag: str) -> None:
+    """Runbooks and recovery notes still say --automated-only; it must keep working as
+    an alias now that the GUI checks are automated too."""
+    from cartes import cli
+
+    args = cli.parser().parse_args([stage, "--version", "1.0.4", flag])
+    assert args.launch_only is True
