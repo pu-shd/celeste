@@ -189,16 +189,18 @@ GUI session. The VM backend opens a window for the interactive checks.
 ./scripts/test.sh --native --version 1.0.0-rc.9
 ```
 
-Run the command in Terminal and use the VM window to answer its prompts.
+Run the command in Terminal. It asks no questions: the GUI checks drive the
+VM display (see [native-gui-checks.md](native-gui-checks.md)).
 
 The tooling checks isolation and the transferred candidate's hash. It opens
 `Celeste.app` and checks that it runs for 20 seconds. It records loaded bundle
-libraries, crash reports, and your answers on rendering, catalogs, HTTPS, INDI,
-and VarObs. It imports `$CARTES_SIGN_ROOT/<version>/arm64/reports/native-candidate.json`
+libraries, crash reports, and the automated GUI checks of rendering, planets,
+catalogs, the Details pane, planet pictures, HTTPS, DSS, INDI, and VarObs, with
+screenshots in `reports/native-candidate-ui/`. It imports `$CARTES_SIGN_ROOT/<version>/arm64/reports/native-candidate.json`
 and deletes the VM clone.
 
-`--automated-only` produces a report for the automated checks. The
-`tested` stage requires the interactive checks too.
+`--launch-only` (old name `--automated-only`) skips the GUI checks. The
+`tested` stage requires them.
 
 With the user backend, run `scripts/run.sh report candidate …` from a separate clone of
 this repository in the build account's GUI session, then pass the report with

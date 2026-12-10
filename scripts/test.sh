@@ -28,7 +28,7 @@ case "$mode" in
     ;;
   --native)
     shift
-    [ "$#" -ge 2 ] || die "usage: $0 --native --version <v> [--report <report.json>] [--automated-only]"
+    [ "$#" -ge 2 ] || die "usage: $0 --native --version <v> [--report <report.json>] [--launch-only]"
     cartes test "$@"
     ;;
   -h|--help) sed -n '2,8p' "$0"; exit 0 ;;

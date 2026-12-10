@@ -58,13 +58,15 @@ of the test system.
 1. The tooling transfers the DMG, checks its hash, and applies quarantine.
 2. Gatekeeper assesses the DMG and the app copied into `/Applications`.
    From rc.10, the VM copies only `Celeste.app` from the mounted image.
-3. The tooling opens `Celeste.app`. If macOS shows a prompt, click **Open**
-   in the VM window within three minutes.
-4. Answer the prompts in Terminal. The tooling records loaded libraries and
-   crash reports, checks for developer tools, and assembles the release files.
+3. The tooling opens `Celeste.app` and clicks **Open** in the Gatekeeper
+   prompt on the VM display.
+4. The GUI checks run without questions (see
+   [native-gui-checks.md](native-gui-checks.md)). Screenshots go to
+   `reports/native-final-ui/`. The tooling records loaded libraries and crash
+   reports, checks for developer tools, and assembles the release files.
 
-Use `--automated-only` for Gatekeeper and launch checks on a tester build.
-The `verified` stage requires the interactive checks too.
+Use `--launch-only` (old name `--automated-only`) for Gatekeeper and launch
+checks on a tester build. The `verified` stage requires the GUI checks too.
 
 If you test without the VM backend, use a clean Mac or VM. Download the DMG in
 a browser or use AirDrop to apply quarantine. Run the following commands there.
@@ -76,7 +78,8 @@ open celeste-$V-macos-arm64.dmg      # drag Celeste.app to Applications
 ```
 
 `run.sh` requires quarantine. It records Gatekeeper and launch checks and asks
-about rendering, catalogs, HTTPS, and telescope setup. Copy `final.json` back
+about rendering, catalogs, HTTPS, and telescope setup. This is the only manual
+path left. Copy `final.json` back
 to the Mac that prepared the release.
 
 ```zsh
