@@ -17,7 +17,7 @@ procedure ShowSparkleSettings;
 implementation
 
 uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads,
-  cu_swift_settings, u_translation;
+  cu_swift_settings, cu_general_settings, u_translation;
 
 resourcestring
   rsAppearanceLight = 'Light';
@@ -50,6 +50,10 @@ type
     procedure setAutomaticChecksEnabled(Value: ObjCBOOL); message 'setAutomaticChecksEnabled:';
     function automaticDownloadsEnabled: ObjCBOOL; message 'automaticDownloadsEnabled';
     procedure setAutomaticDownloadsEnabled(Value: ObjCBOOL); message 'setAutomaticDownloadsEnabled:';
+    function promptsToSaveOnExit: ObjCBOOL; message 'promptsToSaveOnExit';
+    procedure setPromptsToSaveOnExit(Value: ObjCBOOL); message 'setPromptsToSaveOnExit:';
+    function nativeKeyboardShortcuts: ObjCBOOL; message 'nativeKeyboardShortcuts';
+    procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
     procedure checkForUpdates; message 'checkForUpdates';
     procedure appearanceChanged(Sender: NSPopUpButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
@@ -140,6 +144,26 @@ end;
 procedure TSparkleSettingsTarget.setAutomaticDownloadsEnabled(Value: ObjCBOOL);
 begin
   SetAutomaticUpdateDownloads(Value);
+end;
+
+function TSparkleSettingsTarget.promptsToSaveOnExit: ObjCBOOL;
+begin
+  Result := PromptSaveOnExit;
+end;
+
+procedure TSparkleSettingsTarget.setPromptsToSaveOnExit(Value: ObjCBOOL);
+begin
+  SetPromptSaveOnExit(Value);
+end;
+
+function TSparkleSettingsTarget.nativeKeyboardShortcuts: ObjCBOOL;
+begin
+  Result := cu_general_settings.NativeKeyboardShortcuts;
+end;
+
+procedure TSparkleSettingsTarget.setNativeKeyboardShortcuts(Value: ObjCBOOL);
+begin
+  cu_general_settings.SetNativeKeyboardShortcuts(Value);
 end;
 
 procedure TSparkleSettingsTarget.checkForUpdates;

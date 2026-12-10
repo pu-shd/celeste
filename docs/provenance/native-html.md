@@ -60,6 +60,29 @@ explicit JSON report and prints CATOASTRO_HTML_TEST into the VM build log;
 missing results or failed assertions fail the build. Tests and their binaries
 are not installed in the application.
 
+### Local images (issue #47)
+
+AppKit performs the HTML import in a sandboxed helper process. That helper reads
+a `file:` image under `~/Library` only when it sits inside the base URL folder.
+The app's base URL is its current directory, `Celeste.app/Contents/Resources`,
+while the Details thumbnails are written to `~/Library/Application
+Support/Celeste/tmp`. The import therefore produced the missing-image `?`
+placeholder for every Solar System body.
+
+`ExtractLocalImages` in `cu_htmlcontent.pas` replaces each `<img>` whose source
+is an absolute local path with a marker and records the path and declared size.
+After the import, `cu_htmlview.pas` replaces each marker with an attachment it
+loads from the file itself. Relative, remote, commented and scripted images are
+left to AppKit. Because the file is read on every render, a reused name such as
+`info.png` always shows the current picture.
+
+The content vectors cover marker extraction, paths with spaces, entity
+decoding, declared sizes and the cases left alone. `native_view.pas` now writes
+its fixture under `~/Library/Caches` and renders from a separate current
+directory, as the app does. It requires the attachment to hold the fixture's
+PNG bytes at its point size, not just an attachment, which the placeholder
+also satisfied. That check failed before the fix and passes after it.
+
 Packaging adds required manual questions for detail rendering/images/links and
 DSS HTML status/error display. The owner performs them during candidate manual
 testing. Native VM/launch evidence, final CI runs and the no-IPro link-map result

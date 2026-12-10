@@ -11,6 +11,8 @@ protocol SettingsActions: NSObjectProtocol {
     var updatesAvailable: Bool { get }
     var automaticChecksEnabled: Bool { get set }
     var automaticDownloadsEnabled: Bool { get set }
+    var promptsToSaveOnExit: Bool { get set }
+    var nativeKeyboardShortcuts: Bool { get set }
     func checkForUpdates()
 }
 
@@ -50,6 +52,22 @@ final class SettingsModel: NSObject, @preconcurrency ObservableObject {
         }
     }
 
+    @objc var promptsToSaveOnExit: Bool {
+        get { actions.promptsToSaveOnExit }
+        set {
+            objectWillChange.send()
+            actions.promptsToSaveOnExit = newValue
+        }
+    }
+
+    @objc var nativeKeyboardShortcuts: Bool {
+        get { actions.nativeKeyboardShortcuts }
+        set {
+            objectWillChange.send()
+            actions.nativeKeyboardShortcuts = newValue
+        }
+    }
+
     @objc func checkForUpdates() {
         actions.checkForUpdates()
     }
@@ -59,9 +77,79 @@ final class SettingsModel: NSObject, @preconcurrency ObservableObject {
     }
 }
 
-private struct SettingsView: View {
+/// One toggle with a short explanation underneath, as in the panes of
+/// System Settings and Safari's Settings.
+private struct DescribedToggle: View {
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
+    let identifier: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Toggle(title, isOn: $isOn)
+                .accessibilityIdentifier(identifier)
+            Text(detail)
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.leading, 20)
+        }
+    }
+}
+
+private struct GeneralSettingsView: View {
+    @ObservedObject var model: SettingsModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            DescribedToggle(
+                title: "Native Keyboard Shortcuts",
+                detail: """
+                    Menu shortcuts use Command (⌘), like other Mac apps. \
+                    Turn off to use Control (⌃) as on Linux and Windows.
+                    """,
+                identifier: "settings.general.nativeShortcuts",
+                isOn: $model.nativeKeyboardShortcuts)
+            DescribedToggle(
+                title: "Prompt for save on exit",
+                detail: """
+                    Ask before saving the current configuration when you quit. \
+                    When off, Celeste saves it and restores it at the next launch.
+                    """,
+                identifier: "settings.general.promptSave",
+                isOn: $model.promptsToSaveOnExit)
+        }
+        .padding(20)
+        .frame(width: SettingsPane.width, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+private struct AppearanceSettingsView: View {
     @ObservedObject var model: SettingsModel
     let appearanceLabel: String
+
+    var body: some View {
+        Form {
+            Picker(appearanceLabel, selection: $model.appearanceSelection) {
+                Text("Light").tag(0)
+                Text("Dark").tag(1)
+                Text("Auto").tag(2)
+            }
+            .pickerStyle(MenuPickerStyle())
+            .fixedSize()
+            .accessibilityLabel(Text(appearanceLabel))
+            .accessibilityIdentifier("settings.appearance")
+        }
+        .padding(20)
+        .frame(width: SettingsPane.width, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+private struct UpdatesSettingsView: View {
+    @ObservedObject var model: SettingsModel
     let checkForUpdatesLabel: String
 
     private var updateMessage: LocalizedStringKey {
@@ -75,38 +163,72 @@ private struct SettingsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Form {
-                Picker(appearanceLabel, selection: $model.appearanceSelection) {
-                    Text("Light").tag(0)
-                    Text("Dark").tag(1)
-                    Text("Auto").tag(2)
-                }
-                .pickerStyle(MenuPickerStyle())
-                .accessibilityLabel(Text(appearanceLabel))
-                .accessibilityIdentifier("settings.appearance")
-            }
-            GroupBox {
-                VStack(alignment: .leading, spacing: 8) {
-                    Toggle("Automatically check for updates", isOn: $model.automaticChecksEnabled)
-                        .disabled(!model.updatesAvailable)
-                    Toggle("Automatically download updates", isOn: $model.automaticDownloadsEnabled)
-                        .disabled(!model.automaticChecksEnabled)
-                    Text(updateMessage)
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
-                    Button(checkForUpdatesLabel, action: model.checkForUpdates)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            } label: {
-                Text("Software Updates")
-                    .font(.headline)
-                    .accessibilityAddTraits(.isHeader)
-            }
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Software Updates")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            Toggle("Automatically check for updates", isOn: $model.automaticChecksEnabled)
+                .disabled(!model.updatesAvailable)
+            Toggle("Automatically download updates", isOn: $model.automaticDownloadsEnabled)
+                .disabled(!model.automaticChecksEnabled)
+            Text(updateMessage)
+                .font(.footnote)
+                .foregroundColor(.secondary)
+            Button(checkForUpdatesLabel, action: model.checkForUpdates)
         }
         .padding(20)
-        .frame(width: 420)
+        .frame(width: SettingsPane.width, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// The panes along the top of the Settings window, like Safari's Settings.
+@MainActor
+enum SettingsPane: Int, CaseIterable {
+    case general, appearance, updates
+
+    static let width: CGFloat = 460
+
+    var title: String {
+        switch self {
+        case .general: return "General"
+        case .appearance: return "Appearance"
+        case .updates: return "Updates"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .general: return "gearshape"
+        case .appearance: return "paintpalette"
+        case .updates: return "arrow.triangle.2.circlepath"
+        }
+    }
+
+    var identifier: String { "settings.pane.\(title.lowercased())" }
+}
+
+/// Resizes the window to each pane, as Settings windows do.
+@MainActor
+private final class SettingsTabViewController: NSTabViewController {
+    override func tabView(_ tabView: NSTabView, didSelect tabViewItem: NSTabViewItem?) {
+        super.tabView(tabView, didSelect: tabViewItem)
+        fitWindow(animate: view.window?.isVisible ?? false)
+    }
+
+    func fitWindow(animate: Bool) {
+        guard tabViewItems.indices.contains(selectedTabViewItemIndex), let window = view.window
+        else { return }
+        let item = tabViewItems[selectedTabViewItemIndex]
+        guard let pane = item.viewController else { return }
+        let size = pane.view.fittingSize
+        let content = window.contentRect(forFrameRect: window.frame)
+        let target = window.frameRect(
+            forContentRect: NSRect(
+                x: content.minX, y: content.maxY - size.height,
+                width: size.width, height: size.height))
+        window.setFrame(target, display: true, animate: animate)
+        window.title = item.label
     }
 }
 
@@ -115,18 +237,45 @@ private struct SettingsView: View {
 final class SettingsWindow: NSWindow {
     @objc let settingsModel: SettingsModel
 
+    @objc let tabViewController: NSTabViewController
+
     private init(actions: SettingsActions, appearanceLabel: String, checkForUpdatesLabel: String) {
         settingsModel = SettingsModel(actions: actions)
+        let panes = SettingsTabViewController()
+        tabViewController = panes
         super.init(
             contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        title = "Settings"
         isReleasedWhenClosed = false
-        contentViewController = NSHostingController(
-            rootView: SettingsView(
-                model: settingsModel,
-                appearanceLabel: appearanceLabel,
-                checkForUpdatesLabel: checkForUpdatesLabel
-            ))
+        if #available(macOS 11, *) {
+            toolbarStyle = .preference
+        }
+        tabViewController.tabStyle = .toolbar
+        for pane in SettingsPane.allCases {
+            let controller: NSViewController
+            switch pane {
+            case .general:
+                controller = NSHostingController(
+                    rootView: GeneralSettingsView(model: settingsModel))
+            case .appearance:
+                controller = NSHostingController(
+                    rootView: AppearanceSettingsView(
+                        model: settingsModel, appearanceLabel: appearanceLabel))
+            case .updates:
+                controller = NSHostingController(
+                    rootView: UpdatesSettingsView(
+                        model: settingsModel, checkForUpdatesLabel: checkForUpdatesLabel))
+            }
+            controller.title = pane.title
+            let item = NSTabViewItem(viewController: controller)
+            item.label = pane.title
+            item.identifier = pane.identifier
+            item.image = NSImage(
+                systemSymbolName: pane.symbol, accessibilityDescription: pane.title)
+            tabViewController.addTabViewItem(item)
+        }
+        contentViewController = tabViewController
+        title = SettingsPane.general.title
+        panes.fitWindow(animate: false)
         center()
     }
 
@@ -145,6 +294,13 @@ final class SettingsWindow: NSWindow {
 
     @objc func showSettings() {
         settingsModel.refresh()
+        (tabViewController as? SettingsTabViewController)?.fitWindow(animate: false)
         makeKeyAndOrderFront(nil)
+    }
+
+    /// Selects a pane by its position in the toolbar; used by tests.
+    @objc func selectPane(_ index: Int) {
+        guard tabViewController.tabViewItems.indices.contains(index) else { return }
+        tabViewController.selectedTabViewItemIndex = index
     }
 }

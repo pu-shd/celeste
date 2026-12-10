@@ -51,9 +51,16 @@ def test_release_settings_window_hosts_a_swiftui_form() -> None:
 
 def test_settings_separate_software_updates_from_appearance() -> None:
     swift = (ROOT / "skychart/macos/Settings.swift").read_text()
-    assert "GroupBox {" in swift
-    assert 'Text("Software Updates")\n                    .font(.headline)' in swift
-    assert ".accessibilityAddTraits(.isHeader)" in swift
+    # Safari-style panes along the top: General, Appearance, then Updates.
+    assert "case general, appearance, updates" in swift
+    assert "tabViewController.tabStyle = .toolbar" in swift
+    assert "toolbarStyle = .preference" in swift
+    updates = swift[swift.index("private struct UpdatesSettingsView") :]
+    assert 'Text("Software Updates")\n                .font(.headline)' in updates
+    assert ".accessibilityAddTraits(.isHeader)" in updates
+    general = swift[swift.index("private struct GeneralSettingsView") :]
+    assert '"Native Keyboard Shortcuts"' in general
+    assert '"Prompt for save on exit"' in general
 
 
 def test_settings_button_and_download_use_the_sparkle_update_result() -> None:

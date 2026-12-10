@@ -16,6 +16,16 @@ function ResolveLink(const Token: string; Links: TStrings; out URL: string): Boo
 function HTMLPlainText(const HTML: string): string;
 function CSSFontFamily(const Name: string): string;
 
+type
+  TLocalImage = record
+    Path: string;
+    Width, Height: Integer;
+  end;
+  TLocalImages = array of TLocalImage;
+
+function LocalImageMarker(Index: Integer): string;
+function ExtractLocalImages(const HTML: string; out Images: TLocalImages): string;
+
 implementation
 
 uses SysUtils, StrUtils, HTMLDefs, LazUTF8;
@@ -177,6 +187,108 @@ begin
       if Quote <> #0 then Inc(Index);
     end;
     Output.Append(Copy(Tag, Cursor, MaxInt));
+    Result := Output.ToString;
+  finally
+    Output.Free;
+  end;
+end;
+
+function TagAttribute(const Tag, Wanted: string; out Value: string): Boolean;
+var Index, Start, ValueStart: SizeInt; Name: string; Quote: Char;
+begin
+  Result := False;
+  Value := '';
+  Index := 2 + Length(TagName(Tag));
+  while Index < Length(Tag) do begin
+    while (Index < Length(Tag)) and (Tag[Index] in [#9, #10, #13, ' ']) do Inc(Index);
+    if Tag[Index] in ['/', '>'] then Exit;
+    Start := Index;
+    while (Index < Length(Tag)) and not (Tag[Index] in [#9, #10, #13, ' ', '=', '/', '>']) do Inc(Index);
+    if Start = Index then Exit;
+    Name := LowerCase(Copy(Tag, Start, Index - Start));
+    while (Index < Length(Tag)) and (Tag[Index] in [#9, #10, #13, ' ']) do Inc(Index);
+    if Tag[Index] <> '=' then Continue;
+    Inc(Index);
+    while (Index < Length(Tag)) and (Tag[Index] in [#9, #10, #13, ' ']) do Inc(Index);
+    Quote := #0;
+    if Tag[Index] in [#39, '"'] then begin Quote := Tag[Index]; Inc(Index); end;
+    ValueStart := Index;
+    if Quote <> #0 then
+      while (Index < Length(Tag)) and (Tag[Index] <> Quote) do Inc(Index)
+    else
+      while (Index < Length(Tag)) and not (Tag[Index] in [#9, #10, #13, ' ', '>']) do Inc(Index);
+    if Name = Wanted then begin
+      Value := DecodeHTMLAttribute(Copy(Tag, ValueStart, Index - ValueStart));
+      Exit(True);
+    end;
+    if Quote <> #0 then Inc(Index);
+  end;
+end;
+
+function LocalImageMarker(Index: Integer): string;
+begin
+  Result := 'catoastro-image-' + IntToStr(Index) + ';';
+end;
+
+function ImageDimension(const Tag, Name: string): Integer;
+var Value: string;
+begin
+  if not TagAttribute(Tag, Name, Value) or not TryStrToInt(Trim(Value), Result) or
+    (Result <= 0) or (Result > 4096) then
+    Result := 0;
+end;
+
+// AppKit's HTML importer only reads ~/Library files that sit inside its base
+// URL, so the macOS view draws the Details thumbnails itself (issue #47).
+// Each <img> with an absolute local path becomes a marker that the view
+// replaces with an attachment loaded from the file.
+function ExtractLocalImages(const HTML: string; out Images: TLocalImages): string;
+var Index, Finish, Closing: SizeInt; Tag, Name, Path, LowerHTML: string;
+  Output: TStringBuilder;
+begin
+  Images := nil;
+  LowerHTML := LowerCase(HTML);
+  Output := TStringBuilder.Create;
+  try
+    Index := 1;
+    while Index <= Length(HTML) do begin
+      if Copy(HTML, Index, 4) = '<!--' then begin
+        Finish := PosEx('-->', HTML, Index + 4);
+        if Finish = 0 then Finish := Length(HTML) - 2;
+        Output.Append(Copy(HTML, Index, Finish + 3 - Index));
+        Index := Finish + 3;
+        Continue;
+      end;
+      if HTML[Index] = '<' then begin
+        Finish := EndOfTag(HTML, Index);
+        if Finish = 0 then begin Output.Append(Copy(HTML, Index, MaxInt)); Break; end;
+        Tag := Copy(HTML, Index, Finish - Index + 1);
+        Name := TagName(Tag);
+        Index := Finish + 1;
+        if (Name = 'img') and (Tag[2] <> '/') and TagAttribute(Tag, 'src', Path) and
+          (Copy(Path, 1, 1) = '/') and (Pos(#0, Path) = 0) then begin
+          SetLength(Images, Length(Images) + 1);
+          Images[High(Images)].Path := Path;
+          Images[High(Images)].Width := ImageDimension(Tag, 'width');
+          Images[High(Images)].Height := ImageDimension(Tag, 'height');
+          Output.Append(LocalImageMarker(High(Images)));
+          Continue;
+        end;
+        Output.Append(Tag);
+        if (Tag[2] <> '/') and ((Name = 'script') or (Name = 'style') or
+          (Name = 'textarea') or (Name = 'title')) then begin
+          Closing := PosEx('</' + Name, LowerHTML, Index);
+          if Closing = 0 then Closing := Length(HTML) + 1;
+          Output.Append(Copy(HTML, Index, Closing - Index));
+          Index := Closing;
+        end;
+      end else begin
+        Finish := PosEx('<', HTML, Index);
+        if Finish = 0 then Finish := Length(HTML) + 1;
+        Output.Append(Copy(HTML, Index, Finish - Index));
+        Index := Finish;
+      end;
+    end;
     Result := Output.ToString;
   finally
     Output.Free;

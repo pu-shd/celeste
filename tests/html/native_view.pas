@@ -43,6 +43,21 @@ begin
   Result := nil;
 end;
 
+function AttachmentHoldsImage(Attachment: NSTextAttachment; Expected: NSData;
+  Width, Height: Integer): Boolean;
+var Contents: NSData; Size: NSSize;
+begin
+  // The placeholder AppKit draws for an image it could not load has no file
+  // contents; a loaded image carries the source bytes and their point size.
+  Result := False;
+  if (Attachment.fileWrapper = nil) or not Attachment.fileWrapper.isRegularFile then Exit;
+  Contents := Attachment.fileWrapper.regularFileContents;
+  if (Contents = nil) or not Contents.isEqualToData(Expected) then Exit;
+  if Attachment.attachmentCell = nil then Exit;
+  Size := Attachment.attachmentCell.cellSize;
+  Result := (Round(Size.width) = Width) and (Round(Size.height) = Height);
+end;
+
 var
   Form: TForm;
   View: TCatoHTMLView;
@@ -53,7 +68,7 @@ var
   Attribute: id;
   Index: NSUInteger;
   Images, IndexValue: Integer;
-  Fixture, Report, Source, ImagePath, Extra: string;
+  Fixture, Report, Source, ImagePath, ImageRoot, Extra: string;
   Input, Output: TStringList;
   Stream: TStringStream;
   Expected: TJSONData;
@@ -76,11 +91,18 @@ begin
   Observer.Links := TStringList.Create;
   Form := TForm.CreateNew(nil);
   Expected := nil;
+  ImageRoot := '';
   Data := TJSONObject.Create;
   try
     Input.LoadFromFile(ParamStr(2));
     Expected := GetJSON(Input.Text);
-    ImagePath := ExtractFilePath(Report) + 'object.png';
+    // The app writes its thumbnails under ~/Library/Application Support, so
+    // the fixture path has a space like the real one (issue #47).
+    // AppKit's HTML import reads ~/Library files only inside the base URL,
+    // so the fixture lives there too.
+    ImageRoot := GetUserDir + 'Library/Caches/celeste-native-html-' + IntToStr(GetProcessID);
+    ImagePath := ImageRoot + PathDelim + 'Application Support' + PathDelim + 'object.png';
+    Require(ForceDirectories(ExtractFilePath(ImagePath)), 'image directory created');
     Image := NSImage.alloc.initWithSize(NSMakeSize(32, 32));
     try
       Image.lockFocus;
@@ -100,6 +122,10 @@ begin
     Extra := '';
     for IndexValue := 1 to 120 do Extra := Extra + '<p>Scroll row ' + IntToStr(IndexValue) + '</p>';
     Source := StringReplace(Source, '</body>', Extra + '</body>', []);
+    // The app renders with its bundle's Resources folder as the current
+    // directory, which does not contain the thumbnails (issue #47).
+    Require(ForceDirectories(ExtractFilePath(Report) + 'Resources'), 'resources directory created');
+    Require(SetCurrentDir(ExtractFilePath(Report) + 'Resources'), 'current directory outside the image folder');
     Form.SetBounds(0, 0, 640, 480);
     View := TCatoHTMLView.Create(Form);
     View.Parent := Form;
@@ -123,7 +149,14 @@ begin
     while Index < Storage.length do begin
       Attribute := Storage.attribute_atIndex_effectiveRange(NSAttachmentAttributeName, Index, @Range);
       Require(Range.length > 0, 'attachment attribute range parsed');
-      if Attribute <> nil then Inc(Images);
+      if Attribute <> nil then begin
+        Inc(Images);
+        // Issue #47: when AppKit cannot load an <img>, it still inserts an
+        // attachment, but one that draws the "?" placeholder. Count is not
+        // enough; the attachment must carry the PNG and its pixel size.
+        Require(AttachmentHoldsImage(NSTextAttachment(Attribute), PNG, 32, 32),
+          'local image attachment holds the PNG, not the missing-image placeholder');
+      end;
       Inc(Index, Range.length);
     end;
     Require(Images = 1, 'local image imported as attachment');
@@ -165,6 +198,11 @@ begin
     WriteLn('CATOASTRO_HTML_TEST ', Data.AsJSON);
     WriteLn('OK: native HTML checks=', Checks, ' failures=0');
   finally
+    if ImageRoot <> '' then begin
+      DeleteFile(ImagePath);
+      RemoveDir(ExtractFileDir(ImagePath));
+      RemoveDir(ImageRoot);
+    end;
     Form.Free;
     Observer.Links.Free;
     Observer.Free;

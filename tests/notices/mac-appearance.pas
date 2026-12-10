@@ -5,14 +5,19 @@ program MacAppearance;
 {$mode objfpc}{$H+}
 {$modeswitch objectivec1}
 
-uses Interfaces, Forms, CocoaAll, Cocoa_extra, cu_mac_appearance, cu_sparkle_updates,
-  cu_swift_settings, cu_update_downloads;
+uses Interfaces, Forms, SysUtils, CocoaAll, Cocoa_extra, cu_mac_appearance, cu_sparkle_updates,
+  cu_swift_settings, cu_update_downloads, cu_general_settings;
 
 type
   TAppearanceChanges = class
     Count: Integer;
     LastDark: Boolean;
     procedure AppearanceChanged(Sender: TObject);
+  end;
+
+  TGeneralChanges = class
+    Count: Integer;
+    procedure Changed;
   end;
 
 var
@@ -22,6 +27,32 @@ procedure TAppearanceChanges.AppearanceChanged(Sender: TObject);
 begin
   Inc(Count);
   LastDark := MacAppearanceIsDark;
+end;
+
+procedure TGeneralChanges.Changed;
+begin
+  Inc(Count);
+end;
+
+function PaneTitle(Window: TCelesteSettingsWindow; Index: Integer): String;
+begin
+  Result := StrPas(NSTabViewItem(Window.tabViewController.tabViewItems.objectAtIndex(Index))
+    .label_.UTF8String);
+end;
+
+function FitsSelectedPane(Window: TCelesteSettingsWindow): Boolean;
+var Pane: NSSize; Content: NSRect;
+begin
+  Pane := NSTabViewItem(Window.tabViewController.tabViewItems.objectAtIndex(
+    Window.tabViewController.selectedTabViewItemIndex)).viewController.view.fittingSize;
+  Content := Window.contentRectForFrameRect(Window.frame);
+  Result := (Abs(Content.size.height - Pane.height) < 1) and (Abs(Content.size.width - Pane.width) < 1);
+end;
+
+function PaneIdentifier(Window: TCelesteSettingsWindow; Index: Integer): String;
+begin
+  Result := StrPas(NSString(NSTabViewItem(Window.tabViewController.tabViewItems.objectAtIndex(Index))
+    .identifier).UTF8String);
 end;
 
 procedure Check(Condition: Boolean; const Description: String);
@@ -58,6 +89,8 @@ var
   SavedDownloads: Boolean;
   Changes: TAppearanceChanges;
   SystemIsDark: Boolean;
+  General: TGeneralChanges;
+  I: Integer;
 begin
   Application.Initialize;
   Defaults := NSUserDefaults.standardUserDefaults;
@@ -72,10 +105,51 @@ begin
   ShowSparkleSettings;
   Window := FindSettingsWindow;
   Check(Window <> nil, 'Settings has a Swift-hosted window');
-  Check(Pos('NSHostingController',
-    StrPas(NSStringFromClass(Window.contentViewController.classClass).UTF8String)) > 0,
-    'the window hosts a SwiftUI view');
+  Check(Window.contentViewController = Window.tabViewController,
+    'Settings is a tab view controller');
+  Check(Window.tabViewController.tabStyle = NSTabViewControllerTabStyleToolbar,
+    'Settings panes are toolbar items, as in Safari');
+  Check(Window.tabViewController.tabViewItems.count = 3, 'Settings has three panes');
+  Check((PaneTitle(Window, 0) = 'General') and (PaneTitle(Window, 1) = 'Appearance') and
+    (PaneTitle(Window, 2) = 'Updates'), 'the panes are General, Appearance and Updates');
+  Check((PaneIdentifier(Window, 0) = 'settings.pane.general') and
+    (PaneIdentifier(Window, 2) = 'settings.pane.updates'), 'the panes have stable identifiers');
+  for I := 0 to 2 do begin
+    Check(NSTabViewItem(Window.tabViewController.tabViewItems.objectAtIndex(I)).image <> nil,
+      'each pane has an SF Symbols icon');
+    Check(Pos('NSHostingController', StrPas(NSStringFromClass(NSTabViewItem(
+      Window.tabViewController.tabViewItems.objectAtIndex(I)).viewController.classClass)
+      .UTF8String)) > 0, 'each pane hosts a SwiftUI view');
+  end;
+  Application.ProcessMessages;
+  Check((Window.toolbar <> nil) and (Window.toolbar.items.count >= 3),
+    'the panes appear in the window toolbar');
+  Check(StrPas(Window.title.UTF8String) = 'General', 'Settings opens on General');
+  Check(FitsSelectedPane(Window), 'the window opens at the size of the General pane');
+  Window.selectPane(2);
+  Application.ProcessMessages;
+  Check(Window.tabViewController.selectedTabViewItemIndex = 2, 'choosing Updates shows it');
+  Check(StrPas(Window.title.UTF8String) = 'Updates', 'the title names the chosen pane');
+  Check(FitsSelectedPane(Window), 'the window resizes to the chosen pane');
+  Window.selectPane(0);
   Model := Window.settingsModel;
+  General := TGeneralChanges.Create;
+  OnGeneralSettingsChange := @General.Changed;
+  Check(Model.nativeKeyboardShortcuts and not Model.promptsToSaveOnExit,
+    'General defaults to native shortcuts and saving without a prompt');
+  Model.setNativeKeyboardShortcuts(False);
+  Check(not NativeKeyboardShortcuts and (General.Count = 1),
+    'turning off native shortcuts reaches Celeste once');
+  Model.setPromptsToSaveOnExit(True);
+  Check(PromptSaveOnExit and (General.Count = 2), 'turning on the save prompt reaches Celeste');
+  Model.setPromptsToSaveOnExit(True);
+  Check(General.Count = 2, 'setting the same value again does not notify');
+  Model.setNativeKeyboardShortcuts(True);
+  Model.setPromptsToSaveOnExit(False);
+  Check(NativeKeyboardShortcuts and not PromptSaveOnExit and (General.Count = 4),
+    'General choices can be turned back');
+  OnGeneralSettingsChange := nil;
+  General.Free;
   Check(Model.appearanceSelection = Ord(maAuto), 'Settings selects Auto by default');
   Check(not Model.updatesAvailable and not Model.automaticChecksEnabled,
     'Settings disables automatic checks when Sparkle is unavailable');

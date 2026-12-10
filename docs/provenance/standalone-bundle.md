@@ -159,3 +159,43 @@ The prior reviewed blob was `448d430ab3ec64b9dcbd8c7dd9239129ca12a1ab` for `pu_m
 `cu_status_line` has its own `uses` line, so the line that names `cu_swift_toolbar`
 stays as it was.
 The prior reviewed blob was `57a5f5598134476a2427061850a720751f5fec0b` for `pu_main.pas`.
+
+## No File > Exit on macOS
+
+On macOS, Quit in the app menu closes Celeste through the same `CloseQuery`
+path, so the main form hides File > Exit and the separator above it. Linux and
+Windows keep the item.
+The prior reviewed blob was `d9dfba01aca1bb06ee2c23e6e2ab6b2cf227f91d` for `pu_main.pas`.
+
+## Window title without version numbers
+
+The main window title is the product name and the chart name, for example
+"Celeste - Chart_1". The Celeste and SkyChart versions stay in About Celeste
+and the trace log.
+The prior reviewed blob was `b44d46672ba984c93c1d4d447df37fef975928c2` for `pu_main.pas`.
+
+## No Help buttons in macOS windows
+
+On macOS the Help menu reaches the manual, so `skychart/cu_dialog_buttons.pas`
+hides each window's Help button when the window becomes visible. The main form
+installs the handler and removes it when it is destroyed. A Help button owned by
+a frame, such as the inline Help on the SPICE settings page, stays. No upstream
+form file is edited.
+The prior reviewed blob was `13e1a3cc0878f879e1460552f0d29aa8d81ac162` for `pu_main.pas`.
+
+## Settings panes and the General pane
+
+On macOS, Settings has General, Appearance and Updates panes in a toolbar.
+General holds two options from `skychart/cu_general_settings.pas`:
+
+- Native Keyboard Shortcuts turns each menu command's Control shortcut into
+  the Command form when the main form reads its configuration or the option
+  changes. Control-M and Control-Tab stay, and Close Chart becomes Command-W.
+- Prompt for save on exit restores the upstream question at quit. When it is
+  off, which is the default, the main form saves the configuration at quit
+  without asking. Setup > Save configuration on exit is hidden.
+
+`ReadPrivateConfig` and `SavePrivateConfig` use the `PromptSaveOnExit` and
+`NativeKeyboardShortcuts` keys on macOS and ignore the older `SaveConfigOnExit`
+and `ConfirmSaveConfig` keys there. Linux and Windows are unchanged.
+The prior reviewed blob was `e39ca4ea54ba3c5c60ff147813ba43df3367778b` for `pu_main.pas`.

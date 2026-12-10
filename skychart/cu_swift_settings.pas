@@ -18,6 +18,10 @@ type
     procedure setAutomaticChecksEnabled(Value: ObjCBOOL); message 'setAutomaticChecksEnabled:';
     function automaticDownloadsEnabled: ObjCBOOL; message 'automaticDownloadsEnabled';
     procedure setAutomaticDownloadsEnabled(Value: ObjCBOOL); message 'setAutomaticDownloadsEnabled:';
+    function promptsToSaveOnExit: ObjCBOOL; message 'promptsToSaveOnExit';
+    procedure setPromptsToSaveOnExit(Value: ObjCBOOL); message 'setPromptsToSaveOnExit:';
+    function nativeKeyboardShortcuts: ObjCBOOL; message 'nativeKeyboardShortcuts';
+    procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
     procedure checkForUpdates; message 'checkForUpdates';
   end;
 
@@ -29,6 +33,10 @@ type
     procedure setAutomaticChecksEnabled(Value: ObjCBOOL); message 'setAutomaticChecksEnabled:';
     function automaticDownloadsEnabled: ObjCBOOL; message 'automaticDownloadsEnabled';
     procedure setAutomaticDownloadsEnabled(Value: ObjCBOOL); message 'setAutomaticDownloadsEnabled:';
+    function promptsToSaveOnExit: ObjCBOOL; message 'promptsToSaveOnExit';
+    procedure setPromptsToSaveOnExit(Value: ObjCBOOL); message 'setPromptsToSaveOnExit:';
+    function nativeKeyboardShortcuts: ObjCBOOL; message 'nativeKeyboardShortcuts';
+    procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
   end;
 
   TCelesteSettingsWindow = objcclass external name 'CDCSettingsWindow' (NSWindow)
@@ -37,6 +45,8 @@ type
       message 'makeWithActions:appearanceLabel:checkForUpdatesLabel:';
     function settingsModel: TCelesteSettingsModel; message 'settingsModel';
     procedure showSettings; message 'showSettings';
+    function tabViewController: NSTabViewController; message 'tabViewController';
+    procedure selectPane(Index: NSInteger); message 'selectPane:';
   end;
 
 implementation
