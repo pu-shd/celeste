@@ -228,12 +228,61 @@ begin
   if FHTML <> '' then Render;
 end;
 
+{$ifdef LCLCocoa}
+// Issue #47: replace each marker ExtractLocalImages left with an attachment
+// read from the file, so thumbnails outside the base URL load and a reused
+// file name (info.png) always shows the current picture.
+function LocalImageAttachment(const Image: TLocalImage): NSAttributedString;
+var Data: NSData; Wrapper: NSFileWrapper; Attachment: NSTextAttachment;
+  Picture: NSImage; Cell: NSTextAttachmentCell; Path: NSString;
+begin
+  Result := nil;
+  Path := NSString.stringWithUTF8String(PChar(Image.Path));
+  Data := NSData.dataWithContentsOfFile(Path);
+  if Data = nil then Exit;
+  Picture := NSImage.alloc.initWithData(Data);
+  if Picture = nil then Exit;
+  Wrapper := NSFileWrapper.alloc.initRegularFileWithContents(Data);
+  Attachment := NSTextAttachment.alloc.initWithFileWrapper(Wrapper);
+  Cell := nil;
+  try
+    Wrapper.setPreferredFilename(Path.lastPathComponent);
+    if (Image.Width > 0) and (Image.Height > 0) then
+      Picture.setSize(NSMakeSize(Image.Width, Image.Height));
+    Cell := NSTextAttachmentCell.alloc.initImageCell(Picture);
+    Attachment.setAttachmentCell(Cell);
+    Result := NSAttributedString.attributedStringWithAttachment(Attachment);
+  finally
+    Cell.release;
+    Attachment.release;
+    Wrapper.release;
+    Picture.release;
+  end;
+end;
+
+procedure InsertLocalImages(Document: NSMutableAttributedString; const Images: TLocalImages);
+var Index: Integer; Range: NSRange; Replacement: NSAttributedString;
+begin
+  for Index := High(Images) downto 0 do begin
+    Range := Document.string_.rangeOfString(
+      NSString.stringWithUTF8String(PChar(LocalImageMarker(Index))));
+    if Range.location = NSNotFound then Continue;
+    Replacement := LocalImageAttachment(Images[Index]);
+    if Replacement = nil then
+      Document.deleteCharactersInRange(Range)
+    else
+      Document.replaceCharactersInRange_withAttributedString(Range, Replacement);
+  end;
+end;
+{$endif}
+
 procedure TCatoHTMLView.Render;
 var Prepared: string;
   {$ifdef LCLCocoa}
   Bytes: NSData;
-  Document: NSAttributedString;
+  Document: NSMutableAttributedString;
   Options: NSDictionary;
+  Images: TLocalImages;
   {$else}
   Index: Integer;
   LinkLabel: TLabel;
@@ -243,15 +292,17 @@ begin
   Prepared := PrepareHTML(FHTML, FLinks);
   {$ifdef LCLCocoa}
   if FNativeText = nil then Exit;
+  Prepared := ExtractLocalImages(Prepared, Images);
   Prepared := '<meta charset="utf-8"><style>body {font-family: ' + CSSFontFamily(Font.Name) + '; font-size: ' +
     IntToStr(FFontSize) + 'pt}</style>' + Prepared;
   Bytes := NSData.dataWithBytes_length(PChar(Prepared), Length(Prepared));
   Options := NSDictionary.dictionaryWithObject_forKey(
     NSURL.fileURLWithPath(NSString.stringWithUTF8String(PChar(GetCurrentDir + PathDelim))),
     NSBaseURLDocumentOption);
-  Document := NSAttributedString.alloc.initWithHTML_options_documentAttributes(Bytes, Options, nil);
+  Document := NSMutableAttributedString.alloc.initWithHTML_options_documentAttributes(Bytes, Options, nil);
   if Document = nil then raise EConvertError.Create('Native HTML import failed');
   try
+    InsertLocalImages(Document, Images);
     NSTextView(FNativeText).textStorage.setAttributedString(Document);
     SetScrollPosition(FScrollPosition);
   finally

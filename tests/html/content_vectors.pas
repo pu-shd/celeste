@@ -9,7 +9,7 @@ begin
   if not Condition then begin WriteLn(StdErr, 'FAILED: ', Name); Halt(1); end;
   Inc(Checks);
 end;
-var Links: TStringList; Input: TStringList; Expected: TJSONData;
+var Links: TStringList; Input: TStringList; Expected: TJSONData; Images: TLocalImages;
   Rendered, URL, Original: string; Index: Integer;
 begin
   Links := TStringList.Create;
@@ -57,6 +57,21 @@ begin
     Require(Pos('Object details', HTMLPlainText('<h1>Object details</h1><p>RA &amp; DE</p>')) > 0, 'portable text content');
     Require(Pos('RA & DE', HTMLPlainText('<h1>Object details</h1><p>RA &amp; DE</p>')) > 0, 'portable entity decoding');
     Require(Pos('hidden', HTMLPlainText('<script>hidden</script><p>Visible</p>')) = 0, 'raw script omitted from portable text');
+    // Issue #47: absolute local <img> sources become markers the macOS view
+    // replaces with attachments it loads itself.
+    Rendered := ExtractLocalImages('<p>A</p><IMG alt="x" SRC="/Users/a b/Library/Application Support/Celeste/tmp/info.png" border="0" width="200" height=200><br>', Images);
+    Require(Length(Images) = 1, 'local image found');
+    Require(Images[0].Path = '/Users/a b/Library/Application Support/Celeste/tmp/info.png', 'local image path with spaces');
+    Require((Images[0].Width = 200) and (Images[0].Height = 200), 'local image declared size');
+    Require(Rendered = '<p>A</p>' + LocalImageMarker(0) + '<br>', 'local image tag replaced by marker');
+    Rendered := ExtractLocalImages('<img src="/a&amp;b.png"><img src="/c.jpg" width="0" height="x">', Images);
+    Require((Length(Images) = 2) and (Images[0].Path = '/a&b.png'), 'local image entity decoded');
+    Require((Images[1].Width = 0) and (Images[1].Height = 0), 'invalid image size ignored');
+    Require(Rendered = LocalImageMarker(0) + LocalImageMarker(1), 'consecutive images marked in order');
+    Require(LocalImageMarker(1) <> Copy(LocalImageMarker(10), 1, Length(LocalImageMarker(1))), 'markers are not prefixes of each other');
+    Original := '<img src="relative.png"><img src="https://example.invalid/x.png"><!-- <img src="/hidden.png"> --><script>"<img src=/s.png>"</script>';
+    Rendered := ExtractLocalImages(Original, Images);
+    Require((Length(Images) = 0) and (Rendered = Original), 'relative, remote, commented and scripted images left alone');
     WriteLn('OK: HTML content vectors checks=', Checks, ' failures=0');
   finally
     Expected.Free;
