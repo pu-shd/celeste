@@ -2807,6 +2807,10 @@ begin
     MacMenu.Add(MacItem);
     CocoaConfigMenu.appMenu.customMenus := MacMenu;
     MenuHelpAbout.Visible := False;
+    // Quit in the app menu (Command-Q) closes the app through the same
+    // CloseQuery path, so File > Exit and its separator are redundant.
+    MenuExit.Visible := False;
+    N1.Visible := False;
     {$endif}
 
     lclver := lcl_version;
