@@ -23,7 +23,7 @@ cartes = "cartes.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-cartes = ["py.typed"]
+cartes = ["py.typed", "screen_ocr.swift"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
