@@ -96,7 +96,10 @@ MANUAL_PROMPTS = {
     "render.default_chart": "Does the default sky chart render with stars, grid, and labels?",
     "ephemeris.planets": "Do planets appear and does Search > Planet find Jupiter?",
     "catalog.stars": "Does zooming in show additional catalog stars?",
-    "xplanet.planet_image": "Does right-click a planet > show image render a planet picture?",
+    "xplanet.planet_image": (
+        "Does View > Solar System Information > Jupiter show a rendered planet picture, "
+        "and does the object Details pane for Jupiter show its planet thumbnail?"
+    ),
     "network.https_download": (
         "Does Update > orbital elements (or a DSS image download) succeed over HTTPS?"
     ),
