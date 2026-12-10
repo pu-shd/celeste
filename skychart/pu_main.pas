@@ -34,6 +34,7 @@ uses
   cu_optionalstars, cu_starconfig, cu_freestars, cu_toolbar,
   {$ifdef LCLCocoa}cu_swift_toolbar,{$endif}
   {$ifdef LCLCocoa}cu_status_line,{$endif}
+  {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,
@@ -2811,6 +2812,8 @@ begin
     // CloseQuery path, so File > Exit and its separator are redundant.
     MenuExit.Visible := False;
     N1.Visible := False;
+    // The Help menu reaches the manual; windows drop their Help buttons.
+    InstallHelpButtonHider;
     {$endif}
 
     lclver := lcl_version;
@@ -3172,6 +3175,7 @@ begin
   {$ifdef LCLCocoa}
   SetMacAppearanceChangeHandler(nil);
   FreeAndNil(SwiftToolbar);
+  RemoveHelpButtonHider;
   {$endif}
   try
     if VerboseMsg then
