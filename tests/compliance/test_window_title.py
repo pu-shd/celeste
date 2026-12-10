@@ -20,7 +20,10 @@ def test_base_caption_is_the_product_name_only() -> None:
 
 def test_chart_titles_join_base_caption_and_chart_name() -> None:
     titles = re.findall(r"Caption := basecaption[^;]*;", MAIN)
-    assert titles and all("' - ' + MultiFrame1.ActiveChild.Caption" in t or t == "Caption := basecaption;" for t in titles)
+    assert titles and all(
+        "' - ' + MultiFrame1.ActiveChild.Caption" in t or t == "Caption := basecaption;"
+        for t in titles
+    )
     assert "ProductBuildLabel" not in "".join(titles)
 
 

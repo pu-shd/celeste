@@ -53,7 +53,7 @@ def test_first_launch_does_not_prompt_on_cocoa() -> None:
 def test_the_quit_prompt_checkbox_updates_the_general_setting() -> None:
     assert (
         "ConfirmSaveConfig := not c1.Checked;\n            {$ifdef LCLCocoa}\n"
-        "            // \"Always save\" here is the same choice as the General setting.\n"
+        '            // "Always save" here is the same choice as the General setting.\n'
         "            LoadGeneralSettings(ConfirmSaveConfig, NativeKeyboardShortcuts);"
     ) in MAIN
 
@@ -80,6 +80,8 @@ def test_a_general_change_is_applied_and_saved_at_once() -> None:
 def test_shortcuts_are_recomputed_from_each_commands_original() -> None:
     body = _body("ApplyKeyboardShortcuts")
     assert "if OriginalShortCuts = nil then" in body
-    assert body.count("KeyboardShortCut(StrToInt(OriginalShortCuts[i]), NativeKeyboardShortcuts)") == 2
+    assert (
+        body.count("KeyboardShortCut(StrToInt(OriginalShortCuts[i]), NativeKeyboardShortcuts)") == 2
+    )
     # Menu items bound to an action take the action's shortcut.
     assert "(TMenuItem(c).Action = nil)" in body
