@@ -157,6 +157,9 @@ if [ "$widget" = cocoa ]; then
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-states.pas
   "$binary_root/toolbar-states" |
     grep -Ex "PASS: [0-9]+ toolbar button state checks with SF Symbols"
+  # General settings: native shortcuts and the save prompt.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/general-settings.pas
+  "$binary_root/general-settings" | grep -Ex "PASS: [0-9]+ general settings checks"
   # Window Help buttons are hidden; the Help menu reaches the manual.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/help-buttons.pas
   "$binary_root/help-buttons" | grep -Ex "PASS: [0-9]+ help button checks"

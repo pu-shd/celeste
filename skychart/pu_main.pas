@@ -34,6 +34,7 @@ uses
   cu_optionalstars, cu_starconfig, cu_freestars, cu_toolbar,
   {$ifdef LCLCocoa}cu_swift_toolbar,{$endif}
   {$ifdef LCLCocoa}cu_status_line,{$endif}
+  {$ifdef LCLCocoa}cu_general_settings,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -512,6 +513,8 @@ type
     procedure MenuUpdSoftClick(Sender: TObject);
     {$ifdef LCLCocoa}
     procedure ShowMacSettings(Sender: TObject);
+    procedure ApplyKeyboardShortcuts;
+    procedure GeneralSettingsChange;
     {$endif}
     procedure MosaicExecute(Sender: TObject);
     procedure MouseModeExecute(Sender: TObject);
@@ -672,6 +675,9 @@ type
     { Private declarations }
     FittingToolbars: boolean;
     StatusText0, StatusText1: string;
+    {$ifdef LCLCocoa}
+    OriginalShortCuts: TStringList;
+    {$endif}
     {$ifdef LCLCocoa}
     SymbolsApplied: boolean;
     SwiftToolbar: TSwiftToolbarControls;
@@ -2812,6 +2818,10 @@ begin
     // CloseQuery path, so File > Exit and its separator are redundant.
     MenuExit.Visible := False;
     N1.Visible := False;
+    // Celeste always saves its configuration at quit on macOS; Settings >
+    // General > Prompt for save on exit brings back the question.
+    MenuSaveConfigurationOnExit.Visible := False;
+    OnGeneralSettingsChange := GeneralSettingsChange;
     // The Help menu reaches the manual; windows drop their Help buttons.
     InstallHelpButtonHider;
     {$endif}
@@ -2836,7 +2846,11 @@ begin
     NeedRestart := False;
     AllSkyMaximized:=true;
     showsplash := True;
+    {$ifdef LCLCocoa}
+    ConfirmSaveConfig := DefaultPromptSaveOnExit;
+    {$else}
     ConfirmSaveConfig := True;
+    {$endif}
     InitOK := False;
     ForceClose := False;
     Closing := False;
@@ -3175,6 +3189,8 @@ begin
   {$ifdef LCLCocoa}
   SetMacAppearanceChangeHandler(nil);
   FreeAndNil(SwiftToolbar);
+  OnGeneralSettingsChange := nil;
+  FreeAndNil(OriginalShortCuts);
   RemoveHelpButtonHider;
   {$endif}
   try
@@ -3309,6 +3325,10 @@ begin
             ScaleDPI(f1);
             mresult := f1.ShowModal;
             ConfirmSaveConfig := not c1.Checked;
+            {$ifdef LCLCocoa}
+            // "Always save" here is the same choice as the General setting.
+            LoadGeneralSettings(ConfirmSaveConfig, NativeKeyboardShortcuts);
+            {$endif}
             if (mresult = mrAbort) or (mresult = mrCancel) then
               Action := caNone;
             if mresult = mrYes then
@@ -8223,9 +8243,20 @@ begin
       section := 'main';
       try
         Config_Version := ReadString(section, 'version', cdcver);
+{$ifdef LCLCocoa}
+        // The older SaveConfigOnExit and ConfirmSaveConfig keys are ignored,
+        // so an upgrade does not bring back the question at quit.
+        SaveConfigOnExit.Checked := True;
+        LoadGeneralSettings(
+          ReadBool(section, PromptSaveOnExitKey, DefaultPromptSaveOnExit),
+          ReadBool(section, NativeKeyboardShortcutsKey, DefaultNativeKeyboardShortcuts));
+        ConfirmSaveConfig := PromptSaveOnExit;
+        ApplyKeyboardShortcuts;
+{$else}
         SaveConfigOnExit.Checked :=
           ReadBool(section, 'SaveConfigOnExit', SaveConfigOnExit.Checked);
         ConfirmSaveConfig := ReadBool(section, 'ConfirmSaveConfig', ConfirmSaveConfig);
+{$endif}
 {$if defined(linux) or defined(freebsd)}
         LinuxDesktop := ReadInteger(section, 'LinuxDesktop', LinuxDesktop);
         if LinuxDesktop > 1 then
@@ -9591,8 +9622,13 @@ begin
         WriteInteger(section, 'LinuxDesktop', LinuxDesktop);
         WriteString(section, 'OpenFileCMD', OpenFileCMD);
 {$endif}
+{$ifdef LCLCocoa}
+        WriteBool(section, PromptSaveOnExitKey, ConfirmSaveConfig);
+        WriteBool(section, NativeKeyboardShortcutsKey, NativeKeyboardShortcuts);
+{$else}
         WriteBool(section, 'SaveConfigOnExit', SaveConfigOnExit.Checked);
         WriteBool(section, 'ConfirmSaveConfig', ConfirmSaveConfig);
+{$endif}
         WriteBool(section, 'NightVision', NightVision);
         WriteString(section, 'language', cfgm.language);
         WriteInteger(section, 'BtnSize', cfgm.btnsize);
@@ -13122,6 +13158,58 @@ end;
 procedure Tf_main.ShowMacSettings(Sender: TObject);
 begin
   ShowSparkleSettings;
+end;
+
+procedure Tf_main.ApplyKeyboardShortcuts;
+var
+  i: integer;
+  c: TComponent;
+begin
+  // Remember each command's own Control shortcut once, so turning native
+  // shortcuts off always restores it exactly.
+  if OriginalShortCuts = nil then
+  begin
+    OriginalShortCuts := TStringList.Create;
+    for i := 0 to ComponentCount - 1 do
+    begin
+      c := Components[i];
+      if (c is TCustomAction) and (TCustomAction(c).ShortCut <> 0) then
+        OriginalShortCuts.AddObject(IntToStr(TCustomAction(c).ShortCut), c)
+      else if (c is TMenuItem) and (TMenuItem(c).Action = nil) and
+        (TMenuItem(c).ShortCut <> 0) then
+        OriginalShortCuts.AddObject(IntToStr(TMenuItem(c).ShortCut), c);
+    end;
+  end;
+  for i := 0 to OriginalShortCuts.Count - 1 do
+  begin
+    c := TComponent(OriginalShortCuts.Objects[i]);
+    if c is TCustomAction then
+      TCustomAction(c).ShortCut :=
+        KeyboardShortCut(StrToInt(OriginalShortCuts[i]), NativeKeyboardShortcuts)
+    else
+      TMenuItem(c).ShortCut :=
+        KeyboardShortCut(StrToInt(OriginalShortCuts[i]), NativeKeyboardShortcuts);
+  end;
+end;
+
+procedure Tf_main.GeneralSettingsChange;
+var
+  inif: TMemIniFile;
+begin
+  ConfirmSaveConfig := PromptSaveOnExit;
+  ApplyKeyboardShortcuts;
+  // Keep the choice even if Celeste is later quit without saving.
+  try
+    inif := TMemIniFile.Create(configfile);
+    try
+      inif.WriteBool('main', PromptSaveOnExitKey, ConfirmSaveConfig);
+      inif.WriteBool('main', NativeKeyboardShortcutsKey, NativeKeyboardShortcuts);
+      inif.UpdateFile;
+    finally
+      inif.Free;
+    end;
+  except
+  end;
 end;
 {$endif}
 
