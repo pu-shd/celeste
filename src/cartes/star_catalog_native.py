@@ -18,7 +18,7 @@ RELATIVE = "native-tests/stars/report.json"
 INPUT_SHA256 = "0268586003d40da722ff05b8ff10c50edaf768d751c5b4d0b51ed05d5be0f4a1"
 RECIPE_SHA256 = "1681874a79be100b514554bc3ec1ee505f9b75d6002002306c48d003476f8eef"
 APPLICATION = [
-    "PASS: 4 free-star configuration vectors",
+    "PASS: 5 free-star configuration vectors",
     "PASS: 2 complete reviewed constellation loaders; segments=1432 endpoints=2864 mixed=238",
     "PASS: actual named-HR application lookup",
 ]

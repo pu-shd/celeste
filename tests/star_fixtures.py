@@ -38,7 +38,7 @@ REPORT = {
     "recipe_sha256": "1681874a79be100b514554bc3ec1ee505f9b75d6002002306c48d003476f8eef",
 }
 APPLICATION = (
-    "PASS: 4 free-star configuration vectors\n"
+    "PASS: 5 free-star configuration vectors\n"
     "PASS: 2 complete reviewed constellation loaders; segments=1432 endpoints=2864 mixed=238\n"
     "PASS: actual named-HR application lookup\n"
 )

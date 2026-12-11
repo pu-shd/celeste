@@ -42,6 +42,7 @@ def test_free_star_evidence_requires_complete_native_records_and_application_vec
         "nan",
         "missing_vectors",
         "wrong_vectors",
+        "old_vector_count",
         "extra_vectors",
         "symlink",
     ],
@@ -75,6 +76,11 @@ def test_free_star_evidence_fails_closed(tmp_path: Path, mutation: str) -> None:
         (root / "application-vectors.txt").unlink()
     elif mutation == "wrong_vectors":
         (root / "application-vectors.txt").write_text(APPLICATION.replace("1432", "1431"))
+    elif mutation == "old_vector_count":
+        # Source without the shared-profile duplicate vector (skychart before 1.0.5).
+        (root / "application-vectors.txt").write_text(
+            APPLICATION.replace("PASS: 5 free-star", "PASS: 4 free-star")
+        )
     elif mutation == "extra_vectors":
         (root / "application-vectors.txt").write_text(APPLICATION + "skipped check\n")
     else:
