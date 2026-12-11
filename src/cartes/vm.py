@@ -1563,9 +1563,9 @@ def final_test(
     the notarized DMG is quarantined like a browser download, Gatekeeper must accept it
     and the installed app (spctl, recorded before anything runs), and the app is
     installed from the mounted image to /Applications. The in-guest checker then opens
-    the quarantined app once, records Gatekeeper's first-launch prompt and dismisses it
-    without opening the app, approves the download as clicking Open would, and answers
-    the former manual questions (cartes.native_gui). Then the launch, embedded Xplanet
+    marks the quarantine record user-approved, as clicking Open in the first-launch
+    prompt would, opens the app while watching for any prompt that still appears, and
+    answers the former manual questions (cartes.native_gui). Then the launch, embedded Xplanet
     and crash checks run. The report records whether developer tools are present.
     With gui=False the first launch meets the prompt nobody answers, so the launch check
     fails within its bound; that report is incomplete by design."""
