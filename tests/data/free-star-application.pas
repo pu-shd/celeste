@@ -72,13 +72,36 @@ begin
       Require(Catalog.cfgcat.StarCatPath[DefStar - BaseStar] = Custom, 'Existing custom primary preserved');
       Catalog.cfgcat.StarCatPath[DefStar - BaseStar] := Primary;
       ConfigureFreeStarCatalog(Catalog.cfgcat, Root);
+      // Regression: a profile shared by two copies of Celeste names this copy's
+      // bright stars twice, by absolute path and as the relative cat/bright-stars
+      // that the copy saves for itself. Startup failed with "Duplicate owned
+      // bright-star catalog entry"; it must keep the first entry and its on/off
+      // choice, drop the duplicate and leave the other copy's entry alone.
+      Require(SetCurrentDir(Root), 'Relative catalog paths resolve from the data root');
+      Catalog.cfgcat.GCatLst[BrightIndex].Actif := False;
+      Catalog.cfgcat.GCatNum := 3;
+      SetLength(Catalog.cfgcat.GCatLst, 3);
+      Catalog.cfgcat.GCatLst[1] := Catalog.cfgcat.GCatLst[0];
+      Catalog.cfgcat.GCatLst[1].path := 'cat' + PathDelim + FreeBrightStarDirectory;
+      Catalog.cfgcat.GCatLst[1].Actif := True;
+      Catalog.cfgcat.GCatLst[2] := Catalog.cfgcat.GCatLst[0];
+      Catalog.cfgcat.GCatLst[2].path := IncludeTrailingPathDelimiter(ParamStr(2)) +
+        'other-copy' + PathDelim + 'cat' + PathDelim + FreeBrightStarDirectory;
+      ConfigureFreeStarCatalog(Catalog.cfgcat, Root);
+      Require((Catalog.cfgcat.GCatNum = 2) and (Length(Catalog.cfgcat.GCatLst) = 2),
+        'Duplicate owned bright-star entry dropped');
+      Require(not Catalog.cfgcat.GCatLst[0].Actif and
+        (Catalog.cfgcat.GCatLst[1].path = IncludeTrailingPathDelimiter(ParamStr(2)) +
+        'other-copy' + PathDelim + 'cat' + PathDelim + FreeBrightStarDirectory),
+        'First entry and the other copy''s entry kept');
+      Catalog.cfgcat.GCatLst[0].Actif := True;
       Total := 0; Endpoints := 0; Mixed := 0;
       CheckConnections('IAU_ConstL.cln');
       CheckConnections('DefaultConstL.cln');
       Require((Total = 1432) and (Endpoints = 2864) and (Mixed = 238), 'All recorded segments and mixed-epoch connections checked');
       Catalog.FindDefaultStars('HR15', First.ra, First.dec, OK);
       Require(OK and Catalog.FindRecOK, 'Actual named-HR application lookup resolves');
-      WriteLn('PASS: 4 free-star configuration vectors');
+      WriteLn('PASS: 5 free-star configuration vectors');
       WriteLn('PASS: 2 complete reviewed constellation loaders; segments=', Total, ' endpoints=', Endpoints, ' mixed=', Mixed);
       WriteLn('PASS: actual named-HR application lookup');
     finally Fields.Free; Lines.Free; Catalog.Free; end;

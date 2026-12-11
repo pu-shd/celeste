@@ -87,7 +87,7 @@ if [ "$widget" = gtk2 ]; then
 else
   "$binary_root/free-star-application" "$project_root/tools" "$run_root" > "$test_root/application-vectors.txt"
 fi
-grep -Fxq 'PASS: 4 free-star configuration vectors' "$test_root/application-vectors.txt"
+grep -Fxq 'PASS: 5 free-star configuration vectors' "$test_root/application-vectors.txt"
 grep -Fxq 'PASS: 2 complete reviewed constellation loaders; segments=1432 endpoints=2864 mixed=238' "$test_root/application-vectors.txt"
 grep -Fxq 'PASS: actual named-HR application lookup' "$test_root/application-vectors.txt"
 [ "$(wc -l < "$test_root/application-vectors.txt" | tr -d ' ')" = 3 ] || {
