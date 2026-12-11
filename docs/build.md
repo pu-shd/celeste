@@ -183,22 +183,32 @@ in `toolchain.lock.json` in a reviewed PR.
 ## Native candidate test
 
 Run the unsigned candidate in a disposable VM or the separate build account's
-GUI session. The VM backend opens a window for the interactive checks.
+GUI session. The VM backend runs every check unattended.
 
 ```zsh
 ./scripts/test.sh --native --version 1.0.0-rc.9
 ```
 
-Run the command in Terminal and use the VM window to answer its prompts.
+The tooling checks isolation and the transferred candidate's hash. The
+in-guest GUI checker then checks rendering, catalogs, planets, the Details
+window, HTTPS, INDI and VarObs. See
+[Automated GUI checks](release.md#automated-gui-checks). The tooling then
+opens `Celeste.app` and checks that it runs for 20 seconds. It records loaded
+bundle libraries and crash reports. It imports
+`$CARTES_SIGN_ROOT/<version>/arm64/reports/native-candidate.json` and deletes
+the VM clone.
 
-The tooling checks isolation and the transferred candidate's hash. It opens
-`Celeste.app` and checks that it runs for 20 seconds. It records loaded bundle
-libraries, crash reports, and your answers on rendering, catalogs, HTTPS, INDI,
-and VarObs. It imports `$CARTES_SIGN_ROOT/<version>/arm64/reports/native-candidate.json`
-and deletes the VM clone.
+`--automated-only` skips the GUI checks. The `tested` stage requires them.
 
-`--automated-only` produces a report for the automated checks. The
-`tested` stage requires the interactive checks too.
+### Test VM gets another VM's address
+
+Each test clone gets a new random MAC address, and the vmnet DHCP server may
+give it an address that a running VM outside `CARTES_VM_ROOT`'s clones already
+uses. This can happen with a VM that has no lease in `/var/db/dhcpd_leases`.
+SSH to the clone then reaches the wrong VM, and strict host-key checking fails
+with `REMOTE HOST IDENTIFICATION HAS CHANGED` or `Connection reset`. The
+pipeline stops safely. Stop the other VM, or wait until it stops, and rerun
+the command. Do not relax host-key checking.
 
 With the user backend, run `scripts/run.sh report candidate …` from a separate clone of
 this repository in the build account's GUI session, then pass the report with
