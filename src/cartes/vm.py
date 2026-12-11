@@ -37,7 +37,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
-from cartes import appbundle, archives, branding, fetch, gatekeeper
+from cartes import appbundle, archives, branding, fetch, gatekeeper, native_gui
 from cartes.boundary import Check
 from cartes.build import DIST_DIR_NAME, BuildPaths, build_lazarus, build_skychart, collect_link_maps
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
@@ -45,8 +45,7 @@ from cartes.executor import env_args, sha256
 from cartes.fsutil import atomic_write_json, load_json, sha256_file
 from cartes.linkmap import REQUIRED as REQUIRED_LINK_MAPS
 from cartes.locks import ToolchainArch, UpstreamLock, VMSpec
-from cartes.nativetest import MANUAL_PROMPTS
-from cartes.runner import Runner
+from cartes.runner import Result, Runner
 from cartes.toolchain import TOOL_PATH, Toolchain, check_supported, detect
 
 log = logging.getLogger(__name__)
@@ -530,7 +529,7 @@ class Guest:
             remote,
         ]
 
-    def put(self, runner: Runner, local: Path, remote: Path) -> None:
+    def put(self, runner: Runner, local: Path, remote: Path, *, timeout: float = 3600) -> None:
         runner.run(
             [
                 *self._client_env(),
@@ -540,10 +539,10 @@ class Guest:
                 str(local),
                 f"{GUEST_USER}@{self.ip}:{remote}",
             ],
-            timeout=3600,
+            timeout=timeout,
         )
 
-    def get(self, runner: Runner, remote: Path, local: Path) -> None:
+    def get(self, runner: Runner, remote: Path, local: Path, *, timeout: float = 3600) -> None:
         local.parent.mkdir(parents=True, exist_ok=True)
         runner.run(
             [
@@ -554,7 +553,7 @@ class Guest:
                 f"{GUEST_USER}@{self.ip}:{remote}",
                 str(local),
             ],
-            timeout=3600,
+            timeout=timeout,
         )
 
     def with_key(self) -> Guest:
@@ -566,7 +565,11 @@ def wait_for_ssh(runner: Runner, guest: Guest, clock: Clock, timeout: float) -> 
     last = ""
     while True:
         try:
-            res = runner.run(guest.command(["/usr/bin/true"]), check=False, timeout=60)
+            res = runner.run(
+                guest.command(["/usr/bin/timeout", "-k", "5", "45", "/usr/bin/true"]),
+                check=False,
+                timeout=60,
+            )
             if res.returncode == 0:
                 return
             last = (res.stderr or "").strip()[-200:]
@@ -652,7 +655,9 @@ def guest_checks(
     checks: list[Check] = []
 
     def run(argv: list[str]) -> tuple[int, str, str]:
-        res = runner.run(guest.command(argv), check=False, timeout=120)
+        res = runner.run(
+            guest.command(["/usr/bin/timeout", "-k", "5", "105", *argv]), check=False, timeout=120
+        )
         return res.returncode, res.stdout.strip(), res.stderr.strip()
 
     shares = [a for a in run_argv if a.startswith(("--dir", "--net-bridged"))]
@@ -1184,6 +1189,34 @@ LAUNCH_SCRIPT = (
 )
 
 
+# Every SSH call of the native tests is bounded on both ends (native_gui.bounded): the
+# host kills ssh after `timeout` seconds and the guest command runs under
+# /usr/bin/timeout a little sooner, with stdin from /dev/null (ssh -n), so a hung guest
+# program can never hold a session open. A host-side timeout raises GuestTimeout, which
+# fails the stage after the clone is torn down.
+TEST_SSH_TIMEOUT = 120
+COPY_TIMEOUT = 300
+
+
+def _bounded(
+    runner: Runner,
+    guest: Guest,
+    argv: Sequence[str],
+    *,
+    check: bool = True,
+    timeout: float = TEST_SSH_TIMEOUT,
+) -> Result:
+    return native_gui.bounded(runner, guest, argv, check=check, timeout=timeout)
+
+
+def _guest_sha256(runner: Runner, guest: Guest, path: Path) -> str:
+    out = _bounded(runner, guest, ["/usr/bin/shasum", "-a", "256", str(path)]).stdout
+    match = re.match(r"^([0-9a-f]{64}) ", out)
+    if not match:
+        raise IntegrityError(f"cannot parse shasum output for {path}: {out[:80]!r}")
+    return match.group(1)
+
+
 def _tar_tree(tree: Path, dest: Path, arcname: str) -> None:
     def reset(info: tarfile.TarInfo) -> tarfile.TarInfo:
         info.uid = info.gid = 0
@@ -1205,8 +1238,10 @@ def _launch(
     """Open the app in the guest's GUI session; it must start within start_within seconds
     (first launch of a quarantined app waits for the user's confirmation) and then stay
     alive for `seconds`."""
-    res = runner.run(
-        guest.command(
+    try:
+        res = _bounded(
+            runner,
+            guest,
             [
                 "/bin/sh",
                 "-c",
@@ -1216,11 +1251,12 @@ def _launch(
                 process,
                 str(seconds),
                 str(start_within),
-            ]
-        ),
-        check=False,
-        timeout=seconds + start_within + 120,
-    )
+            ],
+            check=False,
+            timeout=seconds + start_within + 60,
+        )
+    except native_gui.GuestTimeout as error:
+        return Check(f"launch.{process}", "fail", str(error)), None
     out = res.stdout.strip()
     match = re.fullmatch(r"running ([0-9]+)", out)
     if res.returncode == 0 and match:
@@ -1230,7 +1266,7 @@ def _launch(
 
 
 def _bundle_libraries(runner: Runner, guest: Guest, pid: str, dist: Path) -> list[str]:
-    res = runner.run(guest.command(["/usr/sbin/lsof", "-p", pid, "-Fn"]), check=False)
+    res = _bounded(runner, guest, ["/usr/sbin/lsof", "-p", pid, "-Fn"], check=False)
     prefix = f"n{dist}/"
     return sorted(
         {
@@ -1244,10 +1280,10 @@ def _bundle_libraries(runner: Runner, guest: Guest, pid: str, dist: Path) -> lis
 def _crash_check(
     runner: Runner, guest: Guest, marker: Path, prefixes: tuple[str, ...] = CRASH_PREFIXES
 ) -> Check:
-    res = runner.run(
-        guest.command(
-            ["/usr/bin/find", str(DIAGNOSTIC_REPORTS), "-newer", str(marker), "-type", "f"]
-        ),
+    res = _bounded(
+        runner,
+        guest,
+        ["/usr/bin/find", str(DIAGNOSTIC_REPORTS), "-newer", str(marker), "-type", "f"],
         check=False,
     )
     if res.returncode != 0 and "No such file" not in res.stderr:
@@ -1258,15 +1294,37 @@ def _crash_check(
     return Check("no_crash_report", "fail" if crashes else "pass", ", ".join(crashes) or "none")
 
 
-def _manual_checks(ask: Callable[[str], str]) -> list[Check]:
-    checks = []
-    for name, question in MANUAL_PROMPTS.items():
-        answer = ""
-        while answer not in ("y", "n"):
-            answer = ask(f"{question} [y/n] ").strip().lower()
-        note = ask("  notes (optional): ").strip()
-        checks.append(Check(name, "pass" if answer == "y" else "fail", note))
-    return checks
+def _gui_target(
+    dist: Path,
+    app: Path,
+    identity: branding.Identity | None,
+    *,
+    helpers: bool,
+    quarantined: bool,
+) -> native_gui.Target:
+    """Guest paths of the app under test. In the standalone layout the VarObs app is a
+    helper inside the main bundle; otherwise it sits next to it in `dist`."""
+    main = identity.applications[0] if identity else None
+    varobs = identity.applications[1] if identity else None
+    return native_gui.Target(
+        app=app,
+        executable=main.executable if main else "skychart",
+        varobs=(app / "Contents/Helpers" if helpers else dist)
+        / (varobs.bundle_name if varobs else "varobs.app"),
+        varobs_executable=varobs.executable if varobs else "varobs",
+        profile=identity.data_directory if identity else "skychart",
+        quarantined=quarantined,
+    )
+
+
+def _gui_checks(
+    runner: Runner,
+    guest: Guest,
+    target: native_gui.Target,
+    evidence: Path,
+    notify: Callable[[str], None],
+) -> list[Check]:
+    return native_gui.run(runner, guest, target, GUEST_HOME / "NativeGUI", evidence, notify=notify)
 
 
 def _report(
@@ -1283,7 +1341,7 @@ def _report(
         "checks": [
             {
                 "name": c.name,
-                "kind": "manual" if c.name in MANUAL_PROMPTS else "automated",
+                "kind": "automated",
                 "result": c.result,
                 "detail": c.detail,
             }
@@ -1302,8 +1360,8 @@ def _require_boundary(runner: Runner, guest: Guest, argv: Sequence[str]) -> None
 
 
 def _environment(runner: Runner, guest: Guest) -> tuple[str, str]:
-    macos = runner.run(guest.command(["/usr/bin/sw_vers", "-productVersion"])).stdout
-    hardware = runner.run(guest.command(["/usr/bin/uname", "-m"])).stdout
+    macos = _bounded(runner, guest, ["/usr/bin/sw_vers", "-productVersion"]).stdout
+    hardware = _bounded(runner, guest, ["/usr/bin/uname", "-m"]).stdout
     return macos, hardware
 
 
@@ -1313,16 +1371,18 @@ def candidate_test(
     version: str,
     candidate: Path,
     subject_sha256: str,
-    ask: Callable[[str], str] | None,
     *,
+    gui: bool = True,
+    evidence: Path | None = None,
     notify: Callable[[str], None] = print,
     identity: branding.Identity | None = None,
 ) -> dict[str, Any]:
-    """Native candidate test in a throwaway clone with a visible window.
+    """Native candidate test in a throwaway clone with a graphical session.
 
-    The unsigned candidate never runs in the operator's session. Automated checks run over
-    SSH; manual checks are answered by the operator (ask) while using the VM window. With
-    ask=None only the automated checks run, and the report is incomplete by design.
+    The unsigned candidate never runs in the operator's session. Every check runs over
+    short, bounded SSH calls; the former manual questions are answered by the in-guest
+    checker (cartes.native_gui), whose evidence is copied to `evidence`. With gui=False
+    only the launch and crash checks run, and the report is incomplete by design.
     """
     runner = host.runner
     main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
@@ -1334,29 +1394,34 @@ def candidate_test(
         with build_clone(host, golden, version, graphics=True) as (guest, argv):
             _require_boundary(runner, guest, argv)
             guest_tar = GUEST_TEST / "candidate.tar"
-            runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_TEST)]))
-            guest.put(runner, tar, guest_tar)
-            if sha256(runner, guest, guest_tar) != digest:
+            _bounded(runner, guest, ["/bin/mkdir", "-p", str(GUEST_TEST)])
+            guest.put(runner, tar, guest_tar, timeout=COPY_TIMEOUT)
+            if _guest_sha256(runner, guest, guest_tar) != digest:
                 raise IntegrityError("candidate changed in transfer to the test VM")
-            runner.run(
-                guest.command(["/usr/bin/tar", "-xf", str(guest_tar), "-C", str(GUEST_TEST)])
+            _bounded(
+                runner,
+                guest,
+                ["/usr/bin/tar", "-xf", str(guest_tar), "-C", str(GUEST_TEST)],
+                timeout=COPY_TIMEOUT,
             )
             marker = GUEST_TEST / ".started"
-            runner.run(guest.command(["/usr/bin/touch", str(marker)]))
+            _bounded(runner, guest, ["/usr/bin/touch", str(marker)])
             dist = GUEST_TEST / candidate.name
+            gui_checks: list[Check] = []
+            if gui:
+                target = _gui_target(
+                    dist, dist / main_bundle, identity, helpers=False, quarantined=False
+                )
+                gui_checks = _gui_checks(
+                    runner, guest, target, evidence or Path(tmp) / "gui", notify
+                )
             launch, pid = _launch(runner, guest, dist / main_bundle, main_executable)
             launch = Check("launch.skychart", launch.result, launch.detail)
             if pid is not None:
                 libs = _bundle_libraries(runner, guest, pid, dist)
                 loaded = ", ".join(libs) or "none of its own libraries yet"
                 launch = Check(launch.name, launch.result, f"{launch.detail}; loaded: {loaded}")
-            checks = [launch]
-            if ask is not None:
-                notify(
-                    f"{candidate.name} is running in the VM window ({guest.name}). "
-                    "Use it there to answer each question."
-                )
-                checks += _manual_checks(ask)
+            checks = [launch, *gui_checks]
             for process in (
                 *(
                     (app.executable for app in identity.applications)
@@ -1365,7 +1430,7 @@ def candidate_test(
                 ),
                 "xplanet",
             ):
-                runner.run(guest.command(["/usr/bin/pkill", "-x", process]), check=False)
+                _bounded(runner, guest, ["/usr/bin/pkill", "-x", process], check=False)
             checks.append(
                 _crash_check(
                     runner,
@@ -1416,33 +1481,34 @@ def existing_profile_test(
             for label, archive in archives.items():
                 destination = GUEST_TEST / label
                 remote = destination / "candidate.tar"
-                runner.run(guest.command(["/bin/mkdir", "-p", str(destination)]))
-                guest.put(runner, archive, remote)
-                if sha256(runner, guest, remote) != sha256_file(archive):
+                _bounded(runner, guest, ["/bin/mkdir", "-p", str(destination)])
+                guest.put(runner, archive, remote, timeout=COPY_TIMEOUT)
+                if _guest_sha256(runner, guest, remote) != sha256_file(archive):
                     raise IntegrityError("profile-test input changed in transfer")
-                runner.run(
-                    guest.command(["/usr/bin/tar", "-xf", str(remote), "-C", str(destination)])
+                _bounded(
+                    runner,
+                    guest,
+                    ["/usr/bin/tar", "-xf", str(remote), "-C", str(destination)],
+                    timeout=COPY_TIMEOUT,
                 )
             try:
                 old_app = GUEST_TEST / "upstream" / baseline.name / "skychart.app"
                 launched, _ = _launch(runner, guest, old_app, "skychart")
                 if launched.result != "pass":
                     return Check(name, "fail", "upstream baseline: " + launched.detail)
-                runner.run(
-                    guest.command(["/usr/bin/pkill", "-KILL", "-x", "skychart"]), check=False
-                )
+                _bounded(runner, guest, ["/usr/bin/pkill", "-KILL", "-x", "skychart"], check=False)
                 database = profile / "database/cdc.db"
-                exists = runner.run(guest.command(["/bin/test", "-s", str(database)]), check=False)
+                exists = _bounded(runner, guest, ["/bin/test", "-s", str(database)], check=False)
                 if exists.returncode != 0:
                     return Check(name, "fail", "upstream did not create a nonempty database")
                 # Match the reported upgrade case: a real upstream database, without an INI.
-                runner.run(guest.command(["/bin/rm", "-f", str(profile / "skychart.ini")]))
+                _bounded(runner, guest, ["/bin/rm", "-f", str(profile / "skychart.ini")])
                 app = GUEST_TEST / "candidate" / candidate.name / main_bundle
                 launched, _ = _launch(runner, guest, app, main_executable)
                 if launched.result != "pass":
                     return Check(name, "fail", "upstream database, no INI; " + launched.detail)
-                trace = runner.run(
-                    guest.command(["/bin/cat", str(profile / "cdc_trace.txt")]), check=False
+                trace = _bounded(
+                    runner, guest, ["/bin/cat", str(profile / "cdc_trace.txt")], check=False
                 )
                 revision = re.search(
                     r"Program version\s*:\s*" + re.escape(version) + r" g([0-9a-f]{12})(?:\s|$)",
@@ -1461,9 +1527,7 @@ def existing_profile_test(
                     + revision.group(1),
                 )
             finally:
-                runner.run(
-                    guest.command(["/usr/bin/pkill", "-KILL", "-x", "skychart"]), check=False
-                )
+                _bounded(runner, guest, ["/usr/bin/pkill", "-KILL", "-x", "skychart"], check=False)
 
 
 QUARANTINE = "com.apple.quarantine"
@@ -1478,7 +1542,7 @@ TOOLCHAIN_PROBE = (
 
 
 def _quarantine(runner: Runner, guest: Guest, path: Path) -> tuple[bool, str]:
-    res = runner.run(guest.command(["/usr/bin/xattr", "-p", QUARANTINE, str(path)]), check=False)
+    res = _bounded(runner, guest, ["/usr/bin/xattr", "-p", QUARANTINE, str(path)], check=False)
     value = res.stdout.strip()
     return res.returncode == 0 and bool(value), value
 
@@ -1489,16 +1553,22 @@ def final_test(
     version: str,
     dmg: Path,
     subject_sha256: str,
-    ask: Callable[[str], str] | None,
     *,
+    gui: bool = True,
+    evidence: Path | None = None,
     notify: Callable[[str], None] = print,
     identity: branding.Identity | None = None,
 ) -> dict[str, Any]:
     """Final test as a customer would meet the release, in a clone of the clean image:
     the notarized DMG is quarantined like a browser download, Gatekeeper must accept it
-    and the installed app, the app is installed from the mounted image to /Applications
-    and launched (first launch may ask for confirmation in the VM window), then the
-    manual questions. The report records whether developer tools are present."""
+    and the installed app (spctl, recorded before anything runs), and the app is
+    installed from the mounted image to /Applications. The in-guest checker then opens
+    marks the quarantine record user-approved, as clicking Open in the first-launch
+    prompt would, opens the app while watching for any prompt that still appears, and
+    answers the former manual questions (cartes.native_gui). Then the launch, embedded Xplanet
+    and crash checks run. The report records whether developer tools are present.
+    With gui=False the first launch meets the prompt nobody answers, so the launch check
+    fails within its bound; that report is incomplete by design."""
     runner = host.runner
     folder = identity.name if identity else DIST_DIR_NAME
     main_bundle = identity.applications[0].bundle_name if identity else "skychart.app"
@@ -1511,62 +1581,61 @@ def final_test(
     with build_clone(host, clean, version, graphics=True) as (guest, argv):
         _require_boundary(runner, guest, argv)
         gdmg = GUEST_DOWNLOADS / dmg.name
-        runner.run(guest.command(["/bin/mkdir", "-p", str(GUEST_DOWNLOADS), str(GUEST_MOUNT)]))
-        guest.put(runner, dmg, gdmg)
-        if sha256(runner, guest, gdmg) != subject_sha256:
+        _bounded(runner, guest, ["/bin/mkdir", "-p", str(GUEST_DOWNLOADS), str(GUEST_MOUNT)])
+        guest.put(runner, dmg, gdmg, timeout=COPY_TIMEOUT)
+        if _guest_sha256(runner, guest, gdmg) != subject_sha256:
             raise IntegrityError("DMG changed in transfer to the test VM")
         stamp = f"0083;{int(time.time()):08x};Safari;"
-        runner.run(guest.command(["/usr/bin/xattr", "-w", QUARANTINE, stamp, str(gdmg)]))
+        _bounded(runner, guest, ["/usr/bin/xattr", "-w", QUARANTINE, stamp, str(gdmg)])
         ok, value = _quarantine(runner, guest, gdmg)
         checks = [Check("quarantine.present", "pass" if ok else "fail", value or "missing")]
-        res = runner.run(guest.command([*gatekeeper.spctl_args("open"), str(gdmg)]), check=False)
+        res = _bounded(runner, guest, [*gatekeeper.spctl_args("open"), str(gdmg)], check=False)
         checks.append(
             gatekeeper.interpret("gatekeeper.assess_dmg", res.returncode, res.stdout + res.stderr)
         )
-        runner.run(
-            guest.command(
-                [
-                    "/usr/bin/hdiutil",
-                    "attach",
-                    "-nobrowse",
-                    "-readonly",
-                    "-noautoopen",
-                    "-mountpoint",
-                    str(GUEST_MOUNT),
-                    str(gdmg),
-                ]
-            )
+        _bounded(
+            runner,
+            guest,
+            [
+                "/usr/bin/hdiutil",
+                "attach",
+                "-nobrowse",
+                "-readonly",
+                "-noautoopen",
+                "-mountpoint",
+                str(GUEST_MOUNT),
+                str(gdmg),
+            ],
         )
         standalone = appbundle.enabled(version)
         item = main_bundle if standalone else folder
-        runner.run(guest.command(["/bin/cp", "-R", str(GUEST_MOUNT / item), str(INSTALL_DIR)]))
-        runner.run(guest.command(["/usr/bin/hdiutil", "detach", str(GUEST_MOUNT)]), check=False)
+        _bounded(runner, guest, ["/bin/cp", "-R", str(GUEST_MOUNT / item), str(INSTALL_DIR)])
+        _bounded(runner, guest, ["/usr/bin/hdiutil", "detach", str(GUEST_MOUNT)], check=False)
         installed = INSTALL_DIR / item
         app = installed if standalone else installed / main_bundle
         inherited, _ = _quarantine(runner, guest, app)
         if not inherited:
             # Finder propagates quarantine from a quarantined image; cp may not.
-            runner.run(guest.command(["/usr/bin/xattr", "-w", QUARANTINE, stamp, str(app)]))
+            _bounded(runner, guest, ["/usr/bin/xattr", "-w", QUARANTINE, stamp, str(app)])
         checks[0] = Check(
             "quarantine.present",
             checks[0].result,
             f"{checks[0].detail}; installed app "
             + ("inherited it" if inherited else "quarantined as Finder would"),
         )
-        res = runner.run(guest.command([*gatekeeper.spctl_args("execute"), str(app)]), check=False)
+        res = _bounded(runner, guest, [*gatekeeper.spctl_args("execute"), str(app)], check=False)
         checks.append(
             gatekeeper.interpret("gatekeeper.assess_app", res.returncode, res.stdout + res.stderr)
         )
         marker = GUEST_DOWNLOADS / ".started"
-        runner.run(guest.command(["/usr/bin/touch", str(marker)]))
-        if ask is not None:
-            notify(
-                f"Opening {folder} in the VM window ({guest.name}). If macOS asks "
-                "whether to open an app downloaded from the internet, click Open there."
+        _bounded(runner, guest, ["/usr/bin/touch", str(marker)])
+        gui_checks: list[Check] = []
+        if gui:
+            target = _gui_target(installed, app, identity, helpers=standalone, quarantined=True)
+            gui_checks = _gui_checks(
+                runner, guest, target, evidence or Path(tempfile.mkdtemp()) / "gui", notify
             )
-        launch, pid = _launch(
-            runner, guest, app, main_executable, start_within=180 if ask is not None else 30
-        )
+        launch, pid = _launch(runner, guest, app, main_executable)
         launch = Check("launch.skychart", launch.result, launch.detail)
         if pid is not None:
             libs = _bundle_libraries(runner, guest, pid, installed)
@@ -1574,21 +1643,23 @@ def final_test(
             launch = Check(launch.name, launch.result, f"{launch.detail}; loaded: {loaded}")
         if standalone and launch.result == "pass":
             renderer = app / "Contents/Helpers/xplanet"
-            probe = runner.run(guest.command([str(renderer), "--version"]), check=False)
-            if probe.returncode != 0 or not probe.stdout.startswith("Xplanet "):
-                launch = Check(
-                    launch.name, "fail", f"embedded Xplanet did not start: {probe.stderr}"
+            try:
+                probe = _bounded(
+                    runner, guest, [str(renderer), "--version"], check=False, timeout=60
                 )
+                started = probe.returncode == 0 and probe.stdout.startswith("Xplanet ")
+                why = probe.stderr.strip()[-200:] or f"exit {probe.returncode}"
+            except native_gui.GuestTimeout as error:
+                started, why = False, str(error)
+            if not started:
+                launch = Check(launch.name, "fail", f"embedded Xplanet did not start: {why}")
             else:
                 launch = Check(launch.name, "pass", f"{launch.detail}; embedded Xplanet starts")
-        checks.append(launch)
-        if ask is not None:
-            notify(f"Use {folder} in the VM window to answer each question.")
-            checks += _manual_checks(ask)
+        checks += [launch, *gui_checks]
         for process in processes:
-            runner.run(guest.command(["/usr/bin/pkill", "-x", process]), check=False)
+            _bounded(runner, guest, ["/usr/bin/pkill", "-x", process], check=False)
         checks.append(_crash_check(runner, guest, marker, processes))
-        probe = runner.run(guest.command(["/bin/sh", "-c", TOOLCHAIN_PROBE]), check=False)
+        probe = _bounded(runner, guest, ["/bin/sh", "-c", TOOLCHAIN_PROBE], check=False)
         macos, hardware = _environment(runner, guest)
     return _report("final", subject_sha256, macos, hardware, probe.returncode == 0, checks)
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -514,14 +514,12 @@ def _check_tree(
 # --------------------------------------------------------------------------- test
 
 
-def test_stage(
-    ctx: Context, report: Path | None, *, ask: Callable[[str], str] | None = input
-) -> dict[str, Any]:
+def test_stage(ctx: Context, report: Path | None, *, gui: bool = True) -> dict[str, Any]:
     """Structural checks plus a native candidate report.
 
-    Without --report (vm backend) the native test runs in a throwaway clone of the golden
-    image with a visible window; ask=None runs only its automated part, which never
-    completes the stage.
+    Without --report (vm backend) the native test runs unattended in a throwaway clone of
+    the golden image; gui=False skips the in-guest GUI checks, which never completes the
+    stage.
     """
     if report is None and ctx.env.get("CARTES_BUILD_BACKEND") != "vm":
         raise ConfigError("test requires --report unless CARTES_BUILD_BACKEND=vm")
@@ -588,7 +586,7 @@ def test_stage(
                 ctx,
                 cand,
                 sha256_file(manifest),
-                ask,
+                gui,
                 st.output("built", "profile_import_driver"),
                 optional_driver,
             )
@@ -619,7 +617,7 @@ def test_stage(
             report = ctx.work() / "reports/native-candidate.json"
             report.parent.mkdir(parents=True, exist_ok=True)
             atomic_write_json(report, document)
-        if generated and ask is None:
+        if generated and not gui:
             doc = load_json(report)
             return {
                 "automated_only": True,
@@ -628,7 +626,7 @@ def test_stage(
                     {"name": c["name"], "result": c["result"], "detail": c.get("detail", "")}
                     for c in doc["checks"]
                 ],
-                "note": "manual checks not run; the tested stage is not complete",
+                "note": "GUI checks not run; the tested stage is not complete",
             }
         summary = nativetest.import_report(
             report,
@@ -671,7 +669,7 @@ def _vm_candidate_report(
     ctx: Context,
     cand: Path,
     subject: str,
-    ask: Callable[[str], str] | None,
+    gui: bool,
     import_driver: Path,
     optional_driver: Path,
 ) -> Path:
@@ -682,7 +680,16 @@ def _vm_candidate_report(
         raise IntegrityError("existing-profile check requires the provisioned clean test image")
     golden = vm.ensure_golden(host, spec, tc_lock, ctx.repo_root)
     identity = branding.read_distribution_identity(cand)
-    doc = vm.candidate_test(host, golden, ctx.version, cand, subject, ask, identity=identity)
+    doc = vm.candidate_test(
+        host,
+        golden,
+        ctx.version,
+        cand,
+        subject,
+        gui=gui,
+        evidence=ctx.work() / "reports/native-candidate-gui",
+        identity=identity,
+    )
     profile = vm.existing_profile_test(
         host, clean, ctx.version, cand, baseline, identity=identity, import_driver=import_driver
     )
@@ -870,14 +877,12 @@ def _resumable(st: ReleaseState) -> bool:
 # --------------------------------------------------------------------------- verify
 
 
-def verify_stage(
-    ctx: Context, report: Path | None, *, ask: Callable[[str], str] | None = input
-) -> dict[str, Any]:
+def verify_stage(ctx: Context, report: Path | None, *, gui: bool = True) -> dict[str, Any]:
     """Host-side Gatekeeper/staple/content checks plus the final native report.
 
-    Without --report (vm backend) the final test runs in a clone of the clean test image
-    (no developer tools) with a visible window; ask=None runs only its automated part,
-    which never completes the stage.
+    Without --report (vm backend) the final test runs unattended in a clone of the clean
+    test image (no developer tools); gui=False skips the in-guest GUI checks, which never
+    completes the stage.
     """
     if report is None and ctx.env.get("CARTES_BUILD_BACKEND") != "vm":
         raise ConfigError("verify requires --report unless CARTES_BUILD_BACKEND=vm")
@@ -923,8 +928,8 @@ def verify_stage(
                 "verification failed: " + "; ".join(f"{c.name}: {c.detail}" for c in failed)
             )
         if report is None:
-            report = _vm_final_report(ctx, dmg, ask, identity=identity)
-            if ask is None:
+            report = _vm_final_report(ctx, dmg, gui, identity=identity)
+            if not gui:
                 doc = load_json(report)
                 return {
                     "automated_only": True,
@@ -935,7 +940,7 @@ def verify_stage(
                         for c in doc["checks"]
                     ],
                     "operator_toolchain_present": doc["operator_toolchain_present"],
-                    "note": "manual checks not run; the verified stage is not complete",
+                    "note": "GUI checks not run; the verified stage is not complete",
                 }
         final = nativetest.import_report(
             report, ctx.repo_root, kind="final", subject_sha256=sha256_file(dmg), arch=ctx.arch
@@ -1002,13 +1007,22 @@ def verify_stage(
 def _vm_final_report(
     ctx: Context,
     dmg: Path,
-    ask: Callable[[str], str] | None,
+    gui: bool,
     *,
     identity: branding.Identity | None = None,
 ) -> Path:
     host, spec, _ = _vm_host(ctx)
     clean = vm.ensure_clean(host, spec, ctx.repo_root)
-    doc = vm.final_test(host, clean, ctx.version, dmg, sha256_file(dmg), ask, identity=identity)
+    doc = vm.final_test(
+        host,
+        clean,
+        ctx.version,
+        dmg,
+        sha256_file(dmg),
+        gui=gui,
+        evidence=ctx.work() / "reports/native-final-gui",
+        identity=identity,
+    )
     validate("native-test", doc, ctx.repo_root, label="VM final report")
     out = ctx.work() / "reports" / "native-final.json"
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -5,7 +5,7 @@
 #   ./scripts/test.sh --native --version <v> [--report <candidate-report.json>]
 #                                     native release gate (stage: tested). Without
 #                                     --report (vm backend) the candidate runs in a
-#                                     throwaway VM window and you answer the manual checks.
+#                                     throwaway VM and the in-guest checker runs every check.
 source "$(dirname "$0")/lib.sh"
 
 mode="${1:---container}"

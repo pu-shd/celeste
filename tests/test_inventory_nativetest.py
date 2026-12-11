@@ -272,3 +272,14 @@ def test_structural_checks_reject_removed_plan404(tmp_path: Path, relative: str)
     }
     assert results["excluded_content_absent"].result == "fail"
     assert relative in results["excluded_content_absent"].detail
+
+
+def test_planet_picture_prompt_names_a_real_menu_route() -> None:
+    """The 1.0.3 release asked testers to use "right-click a planet > show image", a
+    menu item that does not exist; testers had to guess where the picture lives. The
+    question must name the real routes: View > Solar System Information, and the
+    planet thumbnail in the object Details pane."""
+    question = nativetest.MANUAL_PROMPTS["xplanet.planet_image"]
+    assert "show image" not in question.casefold()
+    assert "Solar System Information" in question
+    assert "Details" in question

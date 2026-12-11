@@ -24,9 +24,12 @@ def test_existing_upstream_profile_check_uses_guest_only_and_fails_closed(
 
     class Guest:
         def command(self, argv: list[str]) -> list[str]:
-            return ["guest", *argv]
+            # every guest command runs under the guest's /usr/bin/timeout
+            assert argv[:3] == ["/usr/bin/timeout", "-k", "5"], argv
+            return ["guest", *argv[4:]]
 
-        def put(self, runner: Any, source: Path, destination: Path) -> None:
+        def put(self, runner: Any, source: Path, destination: Path, *, timeout: float) -> None:
+            assert timeout <= 300
             transferred[destination] = source
 
     guest = Guest()
@@ -71,7 +74,9 @@ def test_existing_upstream_profile_check_uses_guest_only_and_fails_closed(
     monkeypatch.setattr(
         vm, "_tar_tree", lambda tree, destination, name: destination.write_bytes(str(tree).encode())
     )
-    monkeypatch.setattr(vm, "sha256", lambda runner, guest, path: sha256_file(transferred[path]))
+    monkeypatch.setattr(
+        vm, "_guest_sha256", lambda runner, guest, path: sha256_file(transferred[path])
+    )
     baseline, candidate = tmp_path / "upstream", tmp_path / "candidate"
     result = vm.existing_profile_test(
         cast(vm.VMHost, host),

@@ -35,7 +35,7 @@ exact packaging commit. See the [build guide](build.md) and
 V=1.0.1
 ./scripts/release.sh prepare  --version $V
 ./scripts/release.sh build    --version $V
-./scripts/test.sh --native   --version $V     # VM window; answer the questions (docs/build.md)
+./scripts/test.sh --native   --version $V     # unattended VM test (docs/build.md)
 ./scripts/release.sh sign     --version $V
 ./scripts/release.sh notarize --version $V --dry-run
 ./scripts/release.sh notarize --version $V
@@ -58,13 +58,84 @@ of the test system.
 1. The tooling transfers the DMG, checks its hash, and applies quarantine.
 2. Gatekeeper assesses the DMG and the app copied into `/Applications`.
    From rc.10, the VM copies only `Celeste.app` from the mounted image.
-3. The tooling opens `Celeste.app`. If macOS shows a prompt, click **Open**
-   in the VM window within three minutes.
-4. Answer the prompts in Terminal. The tooling records loaded libraries and
-   crash reports, checks for developer tools, and assembles the release files.
+3. The in-guest GUI checker runs the checks in
+   [Automated GUI checks](#automated-gui-checks). It records Gatekeeper's
+   first launch of the quarantined app as `gatekeeper.first_launch`.
+4. The tooling opens `Celeste.app`, checks the embedded Xplanet, records
+   loaded libraries and crash reports, checks for developer tools, and
+   assembles the release files.
 
-Use `--automated-only` for Gatekeeper and launch checks on a tester build.
-The `verified` stage requires the interactive checks too.
+Nobody needs to watch the VM. Use `--automated-only` to skip the GUI checks
+on a tester build. The `verified` stage requires the GUI checks.
+
+### Automated GUI checks
+
+`test.sh --native` and `verify.sh` answer the former manual questions without
+an operator. One checker, `src/cartes/guest/native_gui.zsh` with helpers in
+`native_gui.js`, runs once inside the disposable VM and writes `report.json`.
+It drives Celeste through Celeste's own command server on `127.0.0.1:3292`,
+which only the throwaway test profile enables. The checker analyses the
+pictures that Celeste writes with `osascript` in the guest. It counts windows
+with `CGWindowListCopyWindowInfo`.
+
+The host does not read the VM screen, send input, or forward ports. It copies
+the checker in, starts it detached with `nohup`, polls for a `done` marker, and
+copies back `report.json`, `evidence.tar`, and `run.log`. The tooling bounds
+every SSH and SCP call to five minutes or less. Each guest command runs under
+`/usr/bin/timeout` with stdin from `/dev/null`. The guest run stops after 900
+seconds, and the host stops waiting 120 seconds later. A timeout fails the
+affected checks. The evidence is in
+`$CARTES_SIGN_ROOT/<version>/arm64/reports/native-{candidate,final}-gui/`.
+
+| Check | How it is decided |
+| --- | --- |
+| `render.default_chart` | Saves the default chart as BMP, then redraws with stars, grid or labels turned off. It needs at least 200 point sources. Turning stars or grid off must change at least 1000 pixels, and labels at least 300. |
+| `ephemeris.planets` | `FIND` positions for Mercury to Neptune must be within 0.3° of Keplerian positions at a fixed date. `SEARCH Jupiter` must agree with `FIND` within 0.01°. Jupiter must be the bright source near the centre of a 2° chart. |
+| `catalog.stars` | Zooming from 30° to 3° on the Pleiades must raise the limiting magnitude, at least triple the star density, and show at least 50 sources. |
+| `details.html` | `IDCENTER` on Jupiter opens the Details window, and the selection must be Jupiter. The pane image `tmp/info.png` must be fresh and not blank. The unified log must show that AppKit imported the pane's HTML. No AppKit HTML helper may touch `info.png`, by a load attempt or a sandbox `deny`. Something must read `info.png` after Xplanet writes it: the file's access time must pass its modification time. A fixed app loads the thumbnail itself. In the 1.0.3 candidate, AppKit's sandboxed importer is refused the file (issue #47), so this check fails there. |
+| `xplanet.planet_image` | `PLANETINFO 6` (View › Solar System Information › Jupiter) must open a window. Its Xplanet picture must show a lit disc of at least 9 pixels at the centre. The Details pane thumbnail must also load, so this check also fails on 1.0.3. |
+| `network.https_download` | A DSS request for M42 must download a FITS file over HTTPS from SkyView. The file must start with `SIMPLE` and its centre must be within 0.2° of M42. |
+| `telescope.indi_or_ascom_dialog` | `CONNECTTELESCOPE` must open the telescope settings window, and Celeste must keep answering. |
+| `dss.html_dialog` | With an unreachable DSS server, Celeste must write an HTML status page and show a dialog. Celeste must keep answering and must not write a crash report. |
+| `launch.varobs` | The VarObs app (Tools › Variable star observation) must start and show a window for 10 seconds. |
+| `gatekeeper.first_launch` | Final test only, see the next section. |
+
+In the final test of 1.0.3, the approved quarantined copy showed no sandbox
+denial, and the thumbnail was read, so `details.html` passed there. The
+candidate test, which runs the app without quarantine, shows the denials. The
+check fails closed in both cases. It needs positive evidence that the pane
+read the picture.
+
+Some parts are still not checked. The checker does not click links, select or
+copy text, or scroll in the Details window, because it sends no input events.
+It cannot read window titles or dialog text, because the test image does not
+grant Screen Recording. It counts windows and uses the files that Celeste
+writes instead.
+
+#### Prompts in the VM
+
+Nobody can answer a dialog in the VM. While the checker waits for Celeste, and
+before each check, it looks for windows from the agents that show blocking
+prompts: `CoreServicesUIAgent` (Gatekeeper), `UserNotificationCenter`,
+`universalAccessAuthWarn`, `SecurityAgent` and `coreautha`. If it finds one, it
+fails every remaining check at once. The failure names the window owner and
+size and the matching `syspolicyd` log lines, for example `Prompt shown (5, 0),
+waiting for response`. The checker does not use System Events, because asking
+it for window text raises an Automation consent prompt.
+
+The checker quits Celeste with the command server's `SHUTDOWN`, the same path
+as File › Quit. Celeste 1.0.3 can crash when it gets `SIGTERM`. That crash
+report would fail `no_crash_report` and show a "quit unexpectedly" prompt.
+
+The final test installs a quarantined copy of the app, so Gatekeeper's
+first-launch prompt is expected. The host records `spctl` verdicts for the
+quarantined DMG and app before anything runs. The checker then sets the
+user-approved flag in the quarantine record, the same flag that clicking
+**Open** sets, and opens the app once. If the app opens, `gatekeeper.first_launch`
+passes. If the prompt still appears, the checker records it and ends the held
+app process. This withdraws the prompt without an answer. The checker then
+removes the quarantine attribute for the GUI checks, and the check detail says
+so. If the prompt stays on screen, every check fails.
 
 If you test without the VM backend, use a clean Mac or VM. Download the DMG in
 a browser or use AirDrop to apply quarantine. Run the following commands there.
@@ -75,8 +146,9 @@ open celeste-$V-macos-arm64.dmg      # drag Celeste.app to Applications
 ./scripts/run.sh report final "/Applications/Celeste.app" celeste-$V-macos-arm64.dmg final.json
 ```
 
-`run.sh` requires quarantine. It records Gatekeeper and launch checks and asks
-about rendering, catalogs, HTTPS, and telescope setup. Copy `final.json` back
+`run.sh` requires quarantine. It records Gatekeeper and launch checks. Without
+the VM, it still asks the questions about rendering, catalogs, HTTPS, and
+telescope setup. Copy `final.json` back
 to the Mac that prepared the release.
 
 ```zsh

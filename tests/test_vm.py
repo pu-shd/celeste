@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 import pytest
 
-from cartes import config, fetch, linkmap, locks, vm
+from cartes import config, fetch, linkmap, locks, native_gui, vm
 from cartes.errors import CartesError, CommandError, ConfigError, IntegrityError
 from cartes.toolchain import Toolchain
 from tests.fakes import FakeRunner
@@ -23,6 +23,12 @@ from tests.fakes import FakeRunner
 TART = Path("/vmroot/tools/tart-2.41.1/tart.app/Contents/MacOS/tart")
 IP = "192.168.64.7"
 FPC = "/usr/local/bin/fpc"
+
+
+@pytest.fixture(autouse=True)
+def instant_gui_polls(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The in-guest checker's done marker is polled without real sleeping in tests."""
+    monkeypatch.setattr(native_gui, "POLL_SECONDS", 0.0)
 
 
 @pytest.fixture(autouse=True)
@@ -110,6 +116,11 @@ class World:
     fail_on: str | None = None
     ssh_failures: int = 0
     powered_off: bool = False
+    # in-guest GUI checker: its report (None: every check passes) and done marker
+    gui_report: dict[str, Any] | None = None
+    gui_done: bool = True
+    gui_starts: list[list[str]] = field(default_factory=list)
+    unbounded: list[list[str]] = field(default_factory=list)
 
     def tart(self, argv: list[str]) -> tuple[int, str, str]:
         args = argv[1:]
@@ -140,7 +151,16 @@ class World:
         while i < len(remote) and "=" in remote[i] and not remote[i].startswith("/"):
             i += 1
         cmd = remote[i:]
+        if cmd[:3] == ["/usr/bin/timeout", "-k", "5"]:
+            cmd = cmd[4:]  # native_gui.bounded: the guest-side bound
+        elif not (cmd[:2] == ["/bin/sh", "-c"] and cmd[2] == native_gui.START_SCRIPT):
+            self.unbounded.append(cmd)
         self.remote.append(cmd)
+        if cmd[:2] == ["/bin/sh", "-c"] and cmd[2] == native_gui.START_SCRIPT:
+            self.gui_starts.append(cmd[4:])
+            return 0, "started\n", ""
+        if cmd[:2] == ["/bin/test", "-f"] and cmd[2].endswith("/NativeGUI/done"):
+            return (0 if self.gui_done else 1), "", ""
         joined = " ".join(cmd)
         if self.fail_on and self.fail_on in joined:
             return 2, "", "Fatal: Compilation aborted"
@@ -265,7 +285,15 @@ class World:
 
     def scp(self, argv: list[str]) -> tuple[int, str, str]:
         src, dst = argv[-2], argv[-1]
-        if src.startswith("cartes@"):
+        if src.startswith("cartes@") and "/NativeGUI/" in src:
+            names = [*native_gui.CHECK_NAMES, native_gui.FIRST_LAUNCH]
+            report = self.gui_report or {
+                "schema_version": 1,
+                "checks": [{"name": n, "result": "pass", "detail": "ok"} for n in names],
+            }
+            body = json.dumps(report) if src.endswith("/report.json") else ""
+            Path(dst).write_text(body)
+        elif src.startswith("cartes@"):
             Path(dst).write_bytes(self.candidate_tar)
         else:
             self.puts.append((src, dst))
@@ -1180,33 +1208,29 @@ def _candidate(tmp: Path) -> Path:
 
 
 def _vm_candidate_test(
-    tmp: Path, answers: str = "y", manual: bool = True, identity: Any = None, **world: Any
-) -> tuple[dict[str, Any], World, FakeLauncher, list[str]]:
+    tmp: Path, gui: bool = True, identity: Any = None, **world: Any
+) -> tuple[dict[str, Any], World, FakeLauncher, FakeRunner]:
     w = World(tmp, vms={"cartes-golden-0123456789abcdef": {}}, **world)
     host, _, launcher, _ = _host(w, tmp)
-    asked: list[str] = []
-
-    def ask(q: str) -> str:
-        asked.append(q)
-        return "" if "notes" in q else answers
-
     report = vm.candidate_test(
         host,
         _golden(),
         "4.3-5054-c1",
         _candidate(tmp),
         "c" * 64,
-        ask if manual else None,
+        gui=gui,
+        evidence=tmp / "gui-evidence",
         notify=lambda _m: None,
     )
-    return report, w, launcher, asked
+    assert isinstance(host.runner, FakeRunner)
+    return report, w, launcher, host.runner
 
 
 def test_vm_candidate_test_produces_complete_report(tmp_path: Path, repo_root: Path) -> None:
     from cartes import nativetest
     from cartes.schemas import validate
 
-    report, w, launcher, asked = _vm_candidate_test(tmp_path)
+    report, w, launcher, _ = _vm_candidate_test(tmp_path)
     validate("native-test", report, repo_root, label="vm report")
     assert report["kind"] == "candidate" and report["subject_sha256"] == "c" * 64
     assert (report["macos"], report["hardware_arch"]) == ("27.2", "arm64")
@@ -1216,7 +1240,11 @@ def test_vm_candidate_test_produces_complete_report(tmp_path: Path, repo_root: P
             assert results[name] == "pass", name
     launch = next(c for c in report["checks"] if c["name"] == "launch.skychart")
     assert "libcalceph.dylib" in launch["detail"] and "libSystem" not in launch["detail"]
-    assert len([q for q in asked if "notes" not in q]) == len(nativetest.MANUAL_PROMPTS)
+    # the former manual questions are answered by the in-guest checker, not a person
+    kinds = {c["name"]: c["kind"] for c in report["checks"]}
+    assert all(kinds[name] == "automated" for name in nativetest.MANUAL_PROMPTS)
+    assert w.gui_starts and w.gui_starts[0][-1] == "plain"
+    assert (tmp_path / "gui-evidence/report.json").is_file()
     # the test VM shows a window and is a throwaway clone
     assert "--no-graphics" not in launcher.started[0]
     assert not any(n.startswith(vm.BUILD_PREFIX) for n in w.vms)
@@ -1228,8 +1256,8 @@ def test_vm_candidate_test_produces_complete_report(tmp_path: Path, repo_root: P
 def test_vm_candidate_test_automated_only_is_incomplete(tmp_path: Path, repo_root: Path) -> None:
     from cartes import nativetest
 
-    report, _, _, asked = _vm_candidate_test(tmp_path, manual=False)
-    assert asked == []
+    report, w, _, _ = _vm_candidate_test(tmp_path, gui=False)
+    assert w.gui_starts == []
     path = tmp_path / "r.json"
     path.write_text(json.dumps(report))
     with pytest.raises(IntegrityError, match="incomplete or failing"):
@@ -1253,10 +1281,76 @@ def test_vm_candidate_test_failures(
     assert {c["name"]: c["result"] for c in report["checks"]}[failing] == "fail"
 
 
-def test_vm_candidate_test_manual_no_fails(tmp_path: Path) -> None:
-    report, *_ = _vm_candidate_test(tmp_path, answers="n")
+def test_vm_candidate_test_gui_failure_fails_the_check(tmp_path: Path) -> None:
+    """A failing in-guest check, and a check the guest left out, both fail the report."""
+    report, *_ = _vm_candidate_test(
+        tmp_path,
+        gui_report={
+            "schema_version": 1,
+            "checks": [{"name": "render.default_chart", "result": "fail", "detail": "blank"}],
+        },
+    )
     results = {c["name"]: c["result"] for c in report["checks"]}
     assert results["render.default_chart"] == "fail"
+    assert results["details.html"] == "fail"
+
+
+def test_native_test_ssh_calls_are_bounded(tmp_path: Path) -> None:
+    """Regression: an unbounded guest command (xplanet --version) once held an SSH
+    session for 53 minutes. Every native-test SSH/SCP call now has a host timeout of
+    at most five minutes, and every guest command runs under the guest's timeout
+    except the start command, which detaches at once."""
+    for run in (_vm_candidate_test, _vm_final_test):
+        sub = tmp_path / run.__name__
+        sub.mkdir()
+        *_, runner = run(sub)
+        assert runner.timeouts and all(
+            t is not None and t <= 300
+            for argv, t in zip(runner.calls, runner.timeouts, strict=True)
+            if vm.SSH in argv or vm.SCP in argv
+        )
+    world = World(tmp_path / "w")
+    assert world.unbounded == []
+    for run in (_vm_candidate_test, _vm_final_test):
+        sub = tmp_path / ("u" + run.__name__)
+        sub.mkdir()
+        _, w, *_ = run(sub)
+        assert w.unbounded == [], w.unbounded
+
+
+def test_hung_gui_checker_fails_within_its_bound(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A guest checker that never finishes (a dialog nobody answers, a hung app) fails
+    every GUI check once the host deadline passes; the host never waits unbounded."""
+    now = [0.0]
+    polls: list[float] = []
+
+    def sleep(seconds: float) -> None:
+        polls.append(seconds)
+        now[0] += 60
+
+    monkeypatch.setattr(
+        vm,
+        "_gui_checks",
+        lambda runner, guest, target, evidence, notify: native_gui.run(
+            runner,
+            guest,
+            target,
+            vm.GUEST_HOME / "NativeGUI",
+            evidence,
+            sleep=sleep,
+            clock=lambda: now[0],
+            notify=notify,
+        ),
+    )
+    report, *_ = _vm_candidate_test(tmp_path, gui_done=False)
+    results = {c["name"]: c for c in report["checks"]}
+    for name in native_gui.CHECK_NAMES:
+        assert results[name]["result"] == "fail"
+        assert "did not finish" in results[name]["detail"]
+    limit = native_gui.GUEST_BUDGET + native_gui.HOST_GRACE
+    assert len(polls) <= limit // 60 + 1
 
 
 def test_vm_candidate_test_requires_guest_boundary(tmp_path: Path) -> None:
@@ -1338,9 +1432,9 @@ def test_test_stage_runs_vm_candidate_test(
     monkeypatch.setattr(vm, "find_golden", lambda *a: _golden())
     if crash:
         with pytest.raises(IntegrityError, match="no_crash_report"):
-            stages.test_stage(ctx, None, ask=None)
+            stages.test_stage(ctx, None, gui=False)
         return
-    partial = stages.test_stage(ctx, None, ask=None)
+    partial = stages.test_stage(ctx, None, gui=False)
     assert partial["automated_only"] is True
     https_checks = [c for c in partial["checks"] if c["name"] == "network.https_pins"]
     assert len(https_checks) == 1 and https_checks[0]["result"] == "pass"
@@ -1350,7 +1444,7 @@ def test_test_stage_runs_vm_candidate_test(
     assert len(renders) == 1 and renders[0]["result"] == "pass"
     with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:
         assert not st.completed("tested")
-    data = stages.test_stage(ctx, None, ask=lambda q: "" if "notes" in q else "y")
+    data = stages.test_stage(ctx, None)
     assert data["native"]["failed"] == 0
     with StateStore(ctx.state_root, ctx.version, "arm64").open() as st:
         assert st.completed("tested")
@@ -1378,8 +1472,8 @@ def test_clean_image_has_no_toolchain(
 
 
 def _vm_final_test(
-    tmp: Path, answers: str = "y", manual: bool = True, identity: Any = None, **world: Any
-) -> tuple[dict[str, Any], World, FakeLauncher, Path]:
+    tmp: Path, gui: bool = True, identity: Any = None, **world: Any
+) -> tuple[dict[str, Any], World, FakeLauncher, FakeRunner]:
     w = World(tmp, vms={"cartes-clean-0123456789abcdef": {}}, **world)
     host, _, launcher, _ = _host(w, tmp)
     dmg = tmp / "cartes-du-ciel-4.3-5054-c1-macos-arm64.dmg"
@@ -1391,18 +1485,21 @@ def _vm_final_test(
         "4.3-5054-c1",
         dmg,
         hashlib.sha256(b"dmg bytes").hexdigest(),
-        (lambda q: "" if "notes" in q else answers) if manual else None,
+        gui=gui,
+        evidence=tmp / "gui-evidence",
         identity=identity,
         notify=lambda _m: None,
     )
-    return report, w, launcher, dmg
+    assert isinstance(host.runner, FakeRunner)
+    return report, w, launcher, host.runner
 
 
 def test_vm_final_test_produces_importable_report(tmp_path: Path, repo_root: Path) -> None:
     from cartes import nativetest
     from cartes.schemas import validate
 
-    report, w, launcher, dmg = _vm_final_test(tmp_path)
+    report, w, launcher, _ = _vm_final_test(tmp_path)
+    dmg = tmp_path / "cartes-du-ciel-4.3-5054-c1-macos-arm64.dmg"
     validate("native-test", report, repo_root, label="final")
     assert report["kind"] == "final" and report["operator_toolchain_present"] is False
     results = {c["name"]: c["result"] for c in report["checks"]}
@@ -1423,6 +1520,22 @@ def test_vm_final_test_produces_importable_report(tmp_path: Path, repo_root: Pat
     assert "--no-graphics" not in launcher.started[0]
     assert not any(n.startswith(vm.BUILD_PREFIX) for n in w.vms)
     assert any(dst.endswith(f"/Downloads/{dmg.name}") for _, dst in w.puts)
+    # the GUI checker meets the quarantined download and reports its first launch
+    assert results[native_gui.FIRST_LAUNCH] == "pass"
+    app = "/Applications/Cartes du Ciel/skychart.app"
+    assert w.gui_starts[0][1:] == [
+        str(native_gui.GUEST_BUDGET),
+        app,
+        "skychart",
+        "/Applications/Cartes du Ciel/varobs.app",
+        "varobs",
+        "skychart",
+        "quarantined",
+    ]
+    # Gatekeeper's verdict on the quarantined app is recorded before anything opens it
+    spctl = next(i for i, c in enumerate(w.remote) if c[0] == "/usr/sbin/spctl" and app in c)
+    start = next(i for i, c in enumerate(w.remote) if c[2:3] == [native_gui.START_SCRIPT])
+    assert spctl < start
 
 
 @pytest.mark.parametrize(
@@ -1522,7 +1635,7 @@ def test_branded_candidate_launch_paths_and_crash_detection(tmp_path: Path, cras
     )
     host, *_ = _host(world, tmp_path)
     report = vm.candidate_test(
-        host, _golden(), "4.3-5054-c1", candidate, "c" * 64, None, identity=identity
+        host, _golden(), "4.3-5054-c1", candidate, "c" * 64, gui=False, identity=identity
     )
     results = {check["name"]: check["result"] for check in report["checks"]}
     assert results["launch.skychart"] == "pass"
