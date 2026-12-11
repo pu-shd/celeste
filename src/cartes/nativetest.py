@@ -4,9 +4,11 @@ Two kinds of evidence are required for every published architecture:
 
 * Structural checks the operator runs without executing candidate code (architectures,
   linked libraries, required files).
-* A native test report produced by `scripts/run.sh` on a Mac session that can show the
-  GUI: automated launch checks plus explicit manual confirmations (chart rendering,
-  catalogs, telescope interface). A required check that is missing counts as a failure.
+* A native test report: with the VM backend, produced unattended in a disposable VM
+  (cartes.vm with the in-guest checker in cartes.native_gui, which answers the
+  MANUAL_PROMPTS questions as automated checks); otherwise by `scripts/run.sh` on a Mac
+  session that can show the GUI, where an operator answers MANUAL_PROMPTS. A required
+  check that is missing counts as a failure.
 """
 
 from __future__ import annotations

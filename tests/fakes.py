@@ -18,6 +18,7 @@ class FakeRunner:
     calls: list[list[str]] = field(default_factory=list)
     envs: list[Mapping[str, str] | None] = field(default_factory=list)
     stdins: list[Path | None] = field(default_factory=list)
+    timeouts: list[float | None] = field(default_factory=list)
 
     def on(
         self, *prefix: str, rc: int = 0, out: str = "", err: str = "", fn: Handler | None = None
@@ -41,6 +42,7 @@ class FakeRunner:
         self.calls.append(argv)
         self.envs.append(env)
         self.stdins.append(stdin_path)
+        self.timeouts.append(timeout)
         for prefix, handler in self.rules:
             if tuple(argv[: len(prefix)]) == prefix or _contains(argv, prefix):
                 rc, out, err = handler(argv)
