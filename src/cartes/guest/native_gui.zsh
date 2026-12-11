@@ -512,33 +512,65 @@ check_planet_image() {
 }
 
 # ------------------------------------------------------------------------- network.https_download
-check_https() {
-  # SkyView sometimes answers "Too Many Processes"; that is the server, not the app,
-  # so a refused request is retried twice before the check fails.
-  local fit="$P/pictures/\$temp.fit" attempt i why="" refusals=()
+# Celeste's own "DSS 1" server (ESO's DSS archive) over HTTPS. Used only when SkyView,
+# the default server, answers with an error, so a SkyView outage does not hide whether
+# the app downloads over HTTPS. The report names the server that answered.
+DSS_MIRROR='https://archive.eso.org/dss/dss/image?ra=$RAH+$RAM+$RAS&dec=+$DED+$DEM+$DES&equinox=J2000&x=$XSZ&y=$YSZ&Sky-Survey=DSS1&mime-type=display/gz-fits'
+
+fits_ok() { [[ -s $1 && $(t 5 /usr/bin/head -c 6 "$1") == SIMPLE ]]; }
+
+# Asks the running app for the DSS image of M 42 up to three times. Sets REFUSALS to
+# the server's error answers and WHY to the last one; returns 0 once a FITS arrives.
+pdss_m42() {
+  local fit="$P/pictures/\$temp.fit" attempt i
+  REFUSALS=() WHY=""
   for attempt in 1 2 3; do
     rm -f "$fit" "$fit.gz" "$fit.txt"
     SRV_WAIT=4 srv "SETPROJ EQUAT" "SEARCH M42" "SETFOV 0.25" REDRAW PDSS > "$T/pdss.txt"
     for i in {1..120}; do
-      [[ -s $fit && $(t 5 /usr/bin/head -c 6 "$fit") == SIMPLE ]] && break
+      fits_ok "$fit" && break
       [[ -f "$fit.txt" ]] && break
       sleep 1
     done
     sleep 2
-    [[ -s $fit && $(t 5 /usr/bin/head -c 6 "$fit") == SIMPLE ]] && break
-    why=$( [[ -f "$fit.txt" ]] && t 5 /usr/bin/head -c 400 "$fit.txt" | /usr/bin/tr '\n' ' ' )
-    [[ -n $why ]] || break  # no answer at all within 120s: do not wait again
-    refusals+=("attempt $attempt: ${why[1,160]}")
+    fits_ok "$fit" && return 0
+    WHY=$( [[ -f "$fit.txt" ]] && t 5 /usr/bin/head -c 400 "$fit.txt" | /usr/bin/tr '\n' ' ' )
+    [[ -n $WHY ]] || return 1  # no answer at all within 120s: do not wait again
+    REFUSALS+=("attempt $attempt: ${WHY[1,160]}")
     (( attempt < 3 )) && sleep 15
   done
-  if [[ -s $fit && $(t 5 /usr/bin/head -c 6 "$fit") == SIMPLE ]]; then
+  return 1
+}
+
+check_https() {
+  # SkyView sometimes answers "Too Many Processes" or "500 Internal Server Error";
+  # that is the server, not the app, so a refused request is retried twice and then
+  # the same download is made from the ESO mirror before the check fails.
+  local fit="$P/pictures/\$temp.fit" server="SkyView DSS over HTTPS (the default server)"
+  local skyview=() rc=0
+  if ! pdss_m42 && (( ${#REFUSALS} > 0 )); then
+    skyview=("${REFUSALS[@]}")
+    log "SkyView refused every attempt; retrying from the ESO DSS mirror"
+    stop_app
+    seed_profile "$DSS_MIRROR"
+    start_app || rc=$?
+    (( rc == 2 )) && blocked "$DIALOG" "$(/bin/date '+%Y-%m-%d %H:%M:%S')"
+    if (( rc != 0 )); then
+      record network.https_download fail "SkyView refused (${(j:; :)skyview}) and the app did not restart with the ESO mirror configured$(server_note)"
+      return
+    fi
+    PID=$(app_pid)
+    server="the ESO DSS mirror over HTTPS (SkyView refused: ${(j:; :)skyview})"
+    pdss_m42 || true
+  fi
+  if fits_ok "$fit"; then
     js fits "$fit" 83.8221 -5.3911 > "$T/fits.json" || true
     local sep=$(get "$T/fits.json" offset_degrees 99)
-    local detail="SkyView DSS over HTTPS (the default server): $(get "$T/fits.json" bytes 0) byte FITS, $(get "$T/fits.json" NAXIS1 ?)x$(get "$T/fits.json" NAXIS2 ?) px centred ${sep}° from M 42${refusals:+ (after the server refused: ${(j:; :)refusals})}"
+    local detail="$server: $(get "$T/fits.json" bytes 0) byte FITS, $(get "$T/fits.json" NAXIS1 ?)x$(get "$T/fits.json" NAXIS2 ?) px centred ${sep}° from M 42${REFUSALS:+ (after the server refused: ${(j:; :)REFUSALS})}"
     if (( sep <= 0.2 )); then record network.https_download pass "$detail"
     else record network.https_download fail "$detail (expected the M 42 field)"; fi
   else
-    record network.https_download fail "no DSS FITS image arrived${refusals:+; the server refused: ${(j:; :)refusals}}${why:+; last answer: $why}"
+    record network.https_download fail "no DSS FITS image arrived${skyview:+; SkyView refused: ${(j:; :)skyview}}${REFUSALS:+; the server refused: ${(j:; :)REFUSALS}}${WHY:+; last answer: $WHY}"
   fi
 }
 
