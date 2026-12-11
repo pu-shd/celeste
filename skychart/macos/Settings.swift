@@ -131,16 +131,23 @@ private struct AppearanceSettingsView: View {
     let appearanceLabel: String
 
     var body: some View {
-        Form {
+        // An explicit row keeps the label on one line and on the popup's
+        // text baseline; Form squeezed the label column when the popup was
+        // sized to fit, so "Appearance" wrapped onto two lines.
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(appearanceLabel)
+                .fixedSize()
             Picker(appearanceLabel, selection: $model.appearanceSelection) {
                 Text("Light").tag(0)
                 Text("Dark").tag(1)
                 Text("Auto").tag(2)
             }
+            .labelsHidden()
             .pickerStyle(MenuPickerStyle())
             .fixedSize()
             .accessibilityLabel(Text(appearanceLabel))
             .accessibilityIdentifier("settings.appearance")
+            Spacer(minLength: 0)
         }
         .padding(20)
         .frame(width: SettingsPane.width, alignment: .leading)
