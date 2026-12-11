@@ -170,7 +170,7 @@ def test_guest_script_waits_for_the_port_before_relaunching() -> None:
     wait = SCRIPT[SCRIPT.index("wait_port_free() {") :]
     wait = wait[: wait.index("\n}\n")]
     assert "for i in {1..60}" in wait and "/usr/sbin/netstat" in wait
-    assert SCRIPT.count("$(server_note)") == 2
+    assert SCRIPT.count("$(server_note)") == 3  # first start, DSS dialog, ESO mirror
 
 
 def test_guest_script_bounds_every_wait_and_command() -> None:
@@ -196,6 +196,23 @@ def test_guest_script_quits_the_app_through_its_command_server() -> None:
     assert stop.index("srv SHUTDOWN") < stop.index("/usr/bin/pkill -x")
     finish = SCRIPT[SCRIPT.index("finish() {") :]
     assert finish.index("stop_app") < finish.index("\n}\n")
+
+
+def test_https_check_falls_back_to_the_eso_mirror_only_after_skyview_refuses() -> None:
+    """Regression: the 1.0.5 candidate failed network.https_download because SkyView
+    answered "500 Internal Server Error" to every request; the app was fine. After
+    SkyView itself refuses, the same download is made from Celeste's own DSS 1 server
+    (ESO) over HTTPS, with the same M 42 pass rule, and the report names the server."""
+    mirror = re.search(r"^DSS_MIRROR='([^']+)'$", SCRIPT, flags=re.M)
+    assert mirror is not None
+    assert mirror.group(1).startswith("https://archive.eso.org/dss/dss/image?")
+    check = SCRIPT[SCRIPT.index("check_https() {") :]
+    check = check[: check.index("\n}\n")]
+    # only a server refusal (an answer) switches servers; silence does not
+    assert "if ! pdss_m42 && (( ${#REFUSALS} > 0 )); then" in check
+    assert check.index("stop_app") < check.index('seed_profile "$DSS_MIRROR"')
+    assert "the ESO DSS mirror over HTTPS (SkyView refused:" in check
+    assert "(( sep <= 0.2 ))" in check
 
 
 def test_guest_script_fails_fast_on_blocking_prompts() -> None:
