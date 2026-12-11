@@ -29,13 +29,25 @@ begin
   if not FileExists(IncludeTrailingPathDelimiter(Current) + 'star.hdr') then
     Config.StarCatPath[DefStar - BaseStar] := Primary;
   FreePrimary := ExpandFileName(Config.StarCatPath[DefStar - BaseStar]) = ExpandFileName(Primary);
+  // Every copy of Celeste that saves a shared profile keeps an entry for its own
+  // bright-star catalog: its own as the relative path cat/bright-stars, the other
+  // copies' as absolute paths. Two entries can then name this copy's catalog, and
+  // refusing to start left the profile unusable, so the first entry is kept (with
+  // the user's on/off choice) and later duplicates are dropped.
   Found := -1;
-  for I := 0 to Config.GCatNum - 1 do
+  I := 0;
+  while I < Config.GCatNum do
     if (LowerCase(Trim(Config.GCatLst[I].shortname)) = 'brgt') and
        (ExpandFileName(Config.GCatLst[I].path) = ExpandFileName(Bright)) then begin
-      if Found >= 0 then raise Exception.Create('Duplicate owned bright-star catalog entry');
-      Found := I;
-    end;
+      if Found < 0 then begin
+        Found := I;
+        Inc(I);
+      end else begin
+        Delete(Config.GCatLst, I, 1);
+        Dec(Config.GCatNum);
+      end;
+    end else
+      Inc(I);
   if (Found < 0) and FreePrimary then begin
     Found := Config.GCatNum;
     Inc(Config.GCatNum);
