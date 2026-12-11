@@ -167,7 +167,7 @@ conflicting existing file stops publication. Merge the evidence PR so
 Use the reviewed Markdown as the GitHub release body. For an existing release,
 set the body with `gh release edit "v$V" --repo pu-shd/celeste --notes-file "$NOTES"`,
 where `NOTES` points to the approved file. Publishing or editing the release
-refreshes the Sparkle appcast. [Celeste 1.0.3 release notes](release-notes/1.0.3.md)
+refreshes the Sparkle appcast. [Celeste 1.0.4 release notes](release-notes/1.0.4.md)
 
 ## What a release contains
 
