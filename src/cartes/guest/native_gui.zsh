@@ -153,7 +153,7 @@ seed_profile() {  # seed_profile <dss url or empty>
 # Quit through the command server's SHUTDOWN (the File > Quit path): Celeste can
 # crash when it is ended with SIGTERM, and that crash report would fail the run's
 # crash check and put up a "quit unexpectedly" prompt. Signals are the fallback.
-stop_app() {
+quit_app() {
   local i
   [[ -z $(app_pid) ]] && return 0
   if app_up; then
@@ -164,6 +164,37 @@ stop_app() {
   for i in {1..20}; do [[ -z $(app_pid) ]] && return 0; sleep 1; done
   t 20 /usr/bin/pkill -KILL -x "$EXE" || true
   sleep 2
+}
+
+# Celeste's command server binds its port without SO_REUSEADDR. After SHUTDOWN the
+# server's side of the last connection stays in TIME_WAIT on $PORT for about 30s, and
+# an app opened in that time logs "Address already in use" and listens on a random
+# port the checker cannot find. Each quit therefore waits until no local socket uses
+# $PORT before the next launch.
+port_held() {  # port_held <netstat -an output>; true while a local address uses $PORT
+  print -r -- "$1" | /usr/bin/awk -v p="$PORT" '$4 ~ ("[.]" p "$") { held = 1 } END { exit !held }'
+}
+wait_port_free() {
+  local i
+  for i in {1..60}; do
+    port_held "$(t 10 /usr/sbin/netstat -an -p tcp 2>/dev/null || true)" || return 0
+    sleep 1
+  done
+  log "port $PORT still in use 60s after the app quit"
+  return 1
+}
+stop_app() {
+  quit_app
+  wait_port_free || true
+}
+
+# Why the command server did not answer, from Celeste's own trace: names the port the
+# app fell back to when $PORT was busy. Prints nothing when the trace says nothing.
+server_note() {
+  local line
+  line=$(/usr/bin/grep -h -m1 -E 'different than the configured port' "$P/cdc_trace.txt" 2>/dev/null || true)
+  [[ -n $line ]] && print -r -- "; Celeste's trace: ${line#*  }"
+  return 0
 }
 
 # Opens the app and waits up to 90s for its command server. Returns 2 with DIALOG set
@@ -268,7 +299,7 @@ start_app || {
   rc=$?
   (( rc == 2 )) && blocked "$DIALOG" "$since"
   for c in $all_checks; do
-    record "$c" fail "the app did not answer on its command server within 90s and no system prompt was on screen"
+    record "$c" fail "the app did not answer on its command server within 90s and no system prompt was on screen$(server_note)"
   done
   exit 0
 }
@@ -534,7 +565,7 @@ check_dss_dialog() {
   start_app || rc=$?
   (( rc == 2 )) && blocked "$DIALOG" "$since"
   if (( rc != 0 )); then
-    record dss.html_dialog fail "the app did not restart with the unreachable DSS server configured"
+    record dss.html_dialog fail "the app did not restart with the unreachable DSS server configured$(server_note)"
     return
   fi
   PID=$(app_pid)
