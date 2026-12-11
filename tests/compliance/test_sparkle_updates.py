@@ -43,10 +43,20 @@ def test_release_settings_window_hosts_a_swiftui_form() -> None:
     assert settings.is_file()
     swift = settings.read_text()
     assert "NSHostingController" in swift
-    assert "Form {" in swift
     assert "MenuPickerStyle()" in swift
     makefile = (ROOT / "skychart/Makefile.in").read_text()
     assert "swift-settings.sh" in makefile
+
+
+def test_appearance_label_stays_on_one_line_beside_its_popup() -> None:
+    """A Form squeezed the label once the popup was sized to fit, wrapping it."""
+    swift = (ROOT / "skychart/macos/Settings.swift").read_text()
+    pane = swift[swift.index("private struct AppearanceSettingsView") :]
+    pane = pane[: pane.index("\n}\n")]
+    assert "Form {" not in pane
+    assert "HStack(alignment: .firstTextBaseline" in pane
+    assert "Text(appearanceLabel)\n                .fixedSize()" in pane
+    assert ".labelsHidden()" in pane
 
 
 def test_settings_separate_software_updates_from_appearance() -> None:
