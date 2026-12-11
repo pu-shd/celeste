@@ -129,6 +129,49 @@ if shutil.which("zsh") is not None:
         )
         assert (result.returncode == 0) is read
 
+    NETSTAT_SERVER_TIME_WAIT = (
+        "tcp4       0      0  127.0.0.1.49281        127.0.0.1.3292         TIME_WAIT\n"
+        "tcp4       0      0  127.0.0.1.3292         127.0.0.1.49282        TIME_WAIT\n"
+    )
+
+    @pytest.mark.parametrize(
+        "netstat,held",
+        [
+            (NETSTAT_SERVER_TIME_WAIT, True),
+            ("tcp4       0      0  127.0.0.1.3292         *.*                    LISTEN\n", True),
+            # Only the client side is left: it does not stop the app binding the port.
+            (NETSTAT_SERVER_TIME_WAIT.splitlines(keepends=True)[0], False),
+            ("tcp4       0      0  127.0.0.1.32920        *.*                    LISTEN\n", False),
+            ("", False),
+        ],
+    )
+    def test_port_held_reads_local_addresses(netstat: str, held: bool) -> None:
+        """Regression: the 1.0.4 candidate failed dss.html_dialog because Celeste was
+        reopened while the server's side of the SHUTDOWN connection was still in
+        TIME_WAIT on 3292 (netstat output above, measured in the VM for 29s). The app
+        then listened on a random port. port_held must see exactly that state."""
+        function = re.search(r"^port_held\(\) \{.*?\n\}\n", SCRIPT, flags=re.M | re.S)
+        assert function is not None
+        result = subprocess.run(
+            ["zsh", "-c", "PORT=3292\n" + function.group(0) + 'port_held "$1"', "zsh", netstat],
+            stdin=subprocess.DEVNULL,
+            timeout=30,
+            check=False,
+        )
+        assert (result.returncode == 0) is held
+
+
+def test_guest_script_waits_for_the_port_before_relaunching() -> None:
+    """Every quit waits (bounded) until the command server port is free, so the next
+    launch can bind it; a failed relaunch names the fallback port from the trace."""
+    stop = SCRIPT[SCRIPT.index("stop_app() {") :]
+    stop = stop[: stop.index("\n}\n")]
+    assert stop.index("quit_app") < stop.index("wait_port_free")
+    wait = SCRIPT[SCRIPT.index("wait_port_free() {") :]
+    wait = wait[: wait.index("\n}\n")]
+    assert "for i in {1..60}" in wait and "/usr/sbin/netstat" in wait
+    assert SCRIPT.count("$(server_note)") == 2
+
 
 def test_guest_script_bounds_every_wait_and_command() -> None:
     """Every loop that waits has a fixed iteration count or a SECONDS deadline, and
@@ -148,7 +191,7 @@ def test_guest_script_quits_the_app_through_its_command_server() -> None:
     """Regression: ending Celeste with SIGTERM left a crash report, which fails the
     run's crash check and raises a "quit unexpectedly" prompt. The checker quits with
     the command server's SHUTDOWN first and keeps signals as the fallback."""
-    stop = SCRIPT[SCRIPT.index("stop_app() {") :]
+    stop = SCRIPT[SCRIPT.index("quit_app() {") :]
     stop = stop[: stop.index("\n}\n")]
     assert stop.index("srv SHUTDOWN") < stop.index("/usr/bin/pkill -x")
     finish = SCRIPT[SCRIPT.index("finish() {") :]
