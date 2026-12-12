@@ -90,7 +90,7 @@ all: outdir component_all library_all cdc$(EXEEXT) cdcicon$(EXEEXT) catgen$(EXEE
 ifeq ($(OS_TARGET)-$(CPU_TARGET)-$(LCL_PLATFORM),darwin-aarch64-cocoa)
 swift_settings_object=units/$(CPU_TARGET)-$(OS_TARGET)-$(LCL_PLATFORM)/celeste_settings.o
 
-$(swift_settings_object): macos/Settings.swift macos/Toolbar.swift macos/Symbols.swift macos/SymbolMap.swift macos/CustomSymbols.swift ../scripts/swift-settings.sh
+$(swift_settings_object): macos/Settings.swift macos/Toolbar.swift macos/Symbols.swift macos/SymbolMap.swift macos/CustomSymbols.swift macos/ChartTabs.swift ../scripts/swift-settings.sh
 	../scripts/swift-settings.sh build "$@"
 
 cdc$(EXEEXT): cdc.lpr cu_sparkle_updates.pas cu_swift_settings.pas cu_swift_toolbar.pas cu_sf_symbols.pas $(swift_settings_object)

@@ -35,6 +35,7 @@ uses
   {$ifdef LCLCocoa}cu_swift_toolbar,{$endif}
   {$ifdef LCLCocoa}cu_status_line,{$endif}
   {$ifdef LCLCocoa}cu_general_settings,{$endif}
+  {$ifdef LCLCocoa}cu_chart_tabs, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -515,6 +516,18 @@ type
     procedure ShowMacSettings(Sender: TObject);
     procedure ApplyKeyboardShortcuts;
     procedure GeneralSettingsChange;
+    procedure EnableChartTabs(Data: PtrInt);
+    procedure HostChartInTab(cp: TChildFrame);
+    function ChartTabForm(cp: TChildFrame): TCustomForm;
+    function ChartFrameOf(Form: TCustomForm): TChildFrame;
+    procedure ChartTabActivate(Sender: TObject);
+    procedure ChartTabCloseQuery(Sender: TObject; var CanClose: boolean);
+    procedure MoveChromeTo(Host: TWinControl);
+    procedure ReattachChrome(Data: PtrInt);
+    procedure NewChartTab;
+    procedure SyncChartTabTitles;
+    procedure SyncMainBounds;
+    procedure DisbandChartTabs;
     {$endif}
     procedure MosaicExecute(Sender: TObject);
     procedure MouseModeExecute(Sender: TObject);
@@ -677,6 +690,9 @@ type
     StatusText0, StatusText1: string;
     {$ifdef LCLCocoa}
     OriginalShortCuts: TStringList;
+    // Charts are macOS window tabs once the main window has been replaced
+    // by the first chart window (EnableChartTabs).
+    ChartTabsOn: boolean;
     {$endif}
     {$ifdef LCLCocoa}
     SymbolsApplied: boolean;
@@ -1182,15 +1198,11 @@ procedure Tf_main.FileNew1Execute(Sender: TObject);
 var
   cname: string;
 begin
-  cname:='';
-  if InputQuery(rsNewChart,rsChartName+':',cname) then begin
-    if cname='' then
-      cname := GetUniqueName(rsChart_, True)
-    else
-      cname := GetUniqueName(cname, false);
-    CreateChild(cname, True, def_cfgsc, def_cfgplot);
+  // A new chart opens at once with the next free name (Chart_2, Chart_3...)
+  // and becomes the current chart; Rename Chart changes the name later.
+  cname := GetUniqueName(rsChart_, True);
+  if CreateChild(cname, True, def_cfgsc, def_cfgplot) then
     SelectChart(cname);
-  end;
 end;
 
 function Tf_main.SaveChart(fn: string): string;
@@ -1799,6 +1811,11 @@ begin
       // Process chart commands after startup has created the chart.
       InitTimer.Enabled := True;
     end;
+    {$ifdef LCLCocoa}
+    // Once the main window is up, the charts move into macOS window tabs.
+    if Application.ShowMainForm and ChartTabsAvailable then
+      Application.QueueAsyncCall(EnableChartTabs, 0);
+    {$endif}
   except
     on E: Exception do
     begin
@@ -2185,8 +2202,16 @@ end;
 procedure Tf_main.MultiFrame1CreateChild(Sender: TObject);
 var ntab: TTabSheet;
 begin
+  // The (hidden) tab pages also list the charts that are saved at exit.
   ntab:=TabControl1.AddTabSheet;
   ntab.Caption:=TChildFrame(Sender).Caption;
+  {$ifdef LCLCocoa}
+  if ChartTabsOn then
+  begin
+    HostChartInTab(TChildFrame(Sender));
+    exit;
+  end;
+  {$endif}
   if TabControl1.Visible <> (MultiFrame1.Maximized) and (MultiFrame1.ChildCount > 1) then
   begin
     TabControl1.Visible := (MultiFrame1.Maximized) and (MultiFrame1.ChildCount > 1);
@@ -2197,6 +2222,9 @@ end;
 procedure Tf_main.MultiFrame1DeleteChild(Sender: TObject);
 var
   i: integer;
+  {$ifdef LCLCocoa}
+  form: TCustomForm;
+  {$endif}
 begin
   if (f_planetinfo <> nil) and (f_planetinfo.LinkedChartData = Tf_chart(
     TChildFrame(Sender).DockedObject).sc.cfgsc) then
@@ -2212,6 +2240,30 @@ begin
       break;
     end;
   end;
+  {$ifdef LCLCocoa}
+  if ChartTabsOn then
+  begin
+    form := ChartTabForm(TChildFrame(Sender));
+    if form <> nil then
+    begin
+      // Keep the shared toolbars and the chart frame out of the window
+      // that goes away; the frame is freed by the multiframe later.
+      if PanelTop.Parent = form then
+        MoveChromeTo(Self);
+      TChildFrame(Sender).Visible := False;
+      TChildFrame(Sender).Parent := MultiFrame1;
+      DetachChartWindow(form);
+      form.Release;
+      // The multiframe then selects its last chart; closing a background
+      // tab keeps the current tab, as macOS tabs do.
+      if MultiFrame1.ActiveChild <> Sender then
+        Application.QueueAsyncCall(ReattachChrome, PtrInt(MultiFrame1.ActiveChild))
+      else
+        Application.QueueAsyncCall(ReattachChrome, 0);
+    end;
+    exit;
+  end;
+  {$endif}
   // test for two childs because the currently deleting child is still counted
   if TabControl1.Visible <> (MultiFrame1.Maximized) and (MultiFrame1.ChildCount > 2) then
   begin
@@ -2233,6 +2285,10 @@ begin
       if InputQuery(rsRenameChart,rsChartName+':',cname) then begin
          if (cname<>'')and(cname<>oldname) then begin
            RenameChart(cname);
+           {$ifdef LCLCocoa}
+           if ChartTabsOn then
+             SyncChartTabTitles;
+           {$endif}
          end;
       end;
     end;
@@ -2822,6 +2878,12 @@ begin
     // General > Prompt for save on exit brings back the question.
     MenuSaveConfigurationOnExit.Visible := False;
     OnGeneralSettingsChange := GeneralSettingsChange;
+    // Charts are macOS window tabs and always fill their window, so the
+    // floating-chart arrangements and their toggle do not apply.
+    Cascade1.Visible := False;
+    TileHorizontal1.Visible := False;
+    TileVertical1.Visible := False;
+    Maximize.Visible := False;
     // The Help menu reaches the manual; windows drop their Help buttons.
     InstallHelpButtonHider;
     {$endif}
@@ -3355,6 +3417,9 @@ begin
       end;
       if Action <> caNone then
       begin
+        {$ifdef LCLCocoa}
+        DisbandChartTabs;
+        {$endif}
         SAMPstop;
         StopServer;
         writetrace(rsExiting);
@@ -9143,6 +9208,9 @@ begin
           Clear;
         section := 'main';
         WriteString(section,'ChartName',csc.chartname);
+        {$ifdef LCLCocoa}
+        SyncMainBounds;
+        {$endif}
         WriteInteger(section, 'WinTop', f_main.Top);
         WriteInteger(section, 'WinLeft', f_main.Left);
         WriteInteger(section, 'WinWidth', f_main.Width);
@@ -12521,6 +12589,16 @@ begin
     Tf_chart(MultiFrame1.ActiveObject).ChartActivate;
     for i := 0 to numscript - 1 do
       Fscript[i].Activechart := Tf_chart(MultiFrame1.ActiveObject);
+    {$ifdef LCLCocoa}
+    if ChartTabsOn then
+    begin
+      SyncChartTabTitles;
+      // The toolbars follow the chart even when its window does not
+      // activate, for example while Celeste is in the background.
+      MoveChromeTo(ChartTabForm(MultiFrame1.ActiveChild));
+      SelectChartWindow(ChartTabForm(MultiFrame1.ActiveChild));
+    end;
+    {$endif}
   end
   else
     Caption := basecaption;
@@ -12529,6 +12607,22 @@ end;
 procedure Tf_main.MultiFrame1Maximize(Sender: TObject);
 
 begin
+  {$ifdef LCLCocoa}
+  // Charts always fill their window on macOS; tabs replace the corner
+  // close and restore buttons and the Lazarus tab strip.
+  if not MultiFrame1.Maximized then
+  begin
+    MultiFrame1.Maximized := True;
+    exit;
+  end;
+  ChildControl.Visible := False;
+  if TabControl1.Visible then
+  begin
+    TabControl1.Visible := False;
+    ViewTopPanel;
+  end;
+  exit;
+  {$endif}
   ChildControl.Visible := MultiFrame1.Maximized;
   if TabControl1.Visible <> (MultiFrame1.Maximized) and (MultiFrame1.ChildCount > 1) then
   begin
@@ -13210,6 +13304,224 @@ begin
     end;
   except
   end;
+end;
+
+// macOS window tabs for charts. Each chart frame moves into its own window
+// and the windows share one system tab group (cu_chart_tabs). The toolbars,
+// side panels and status bar are shared: they follow the active tab, and the
+// main window, which only holds them between tabs, stays hidden.
+
+function Tf_main.ChartTabForm(cp: TChildFrame): TCustomForm;
+begin
+  Result := nil;
+  if (cp <> nil) and (cp.Parent is TCustomForm) and (cp.Parent <> Self) then
+    Result := TCustomForm(cp.Parent);
+end;
+
+function Tf_main.ChartFrameOf(Form: TCustomForm): TChildFrame;
+var
+  i: integer;
+begin
+  Result := nil;
+  if Form = nil then
+    exit;
+  for i := 0 to Form.ControlCount - 1 do
+    if Form.Controls[i] is TChildFrame then
+    begin
+      Result := TChildFrame(Form.Controls[i]);
+      exit;
+    end;
+end;
+
+procedure Tf_main.MoveChromeTo(Host: TWinControl);
+begin
+  if (Host = nil) or (PanelTop.Parent = Host) then
+    exit;
+  Host.DisableAlign;
+  try
+    PanelTop.Parent := Host;
+    PanelBottom.Parent := Host;
+    PanelLeft.Parent := Host;
+    PanelRight.Parent := Host;
+    ScriptPanel.Parent := Host;
+    Splitter1.Parent := Host;
+    Splitter1.Left := ScriptPanel.Left + ScriptPanel.Width;
+  finally
+    Host.EnableAlign;
+  end;
+end;
+
+procedure Tf_main.HostChartInTab(cp: TChildFrame);
+var
+  form: TForm;
+  beside: TCustomForm;
+  i: integer;
+begin
+  beside := nil;
+  if (Screen.ActiveCustomForm <> nil) and (ChartFrameOf(Screen.ActiveCustomForm) <> nil) then
+    beside := Screen.ActiveCustomForm;
+  i := 0;
+  while (beside = nil) and (i < MultiFrame1.ChildCount) do
+  begin
+    if MultiFrame1.Childs[i] <> cp then
+      beside := ChartTabForm(MultiFrame1.Childs[i]);
+    Inc(i);
+  end;
+  form := TForm.CreateNew(Self);
+  form.Caption := cp.Caption;
+  if beside <> nil then
+    form.BoundsRect := beside.BoundsRect
+  else
+    form.BoundsRect := BoundsRect;
+  form.OnActivate := ChartTabActivate;
+  form.OnCloseQuery := ChartTabCloseQuery;
+  cp.Parent := form;
+  cp.Align := alClient;
+  cp.Visible := True;
+  form.Show;
+  if beside = nil then
+    MatchWindowFrame(form, Self);
+  AdoptChartWindow(form, beside);
+  // The multiframe makes a new chart active before it creates it, so no
+  // change of active chart follows to bring the toolbars to its tab.
+  if cp = MultiFrame1.ActiveChild then
+  begin
+    MoveChromeTo(form);
+    SyncChartTabTitles;
+  end;
+end;
+
+procedure Tf_main.EnableChartTabs(Data: PtrInt);
+var
+  i: integer;
+  active: TChildFrame;
+begin
+  if ChartTabsOn or (MultiFrame1.ChildCount = 0) then
+    exit;
+  ChartTabsOn := True;
+  SetChartTabRequest(NewChartTab);
+  MultiFrame1.Maximized := True;
+  active := MultiFrame1.ActiveChild;
+  for i := 0 to MultiFrame1.ChildCount - 1 do
+    HostChartInTab(MultiFrame1.Childs[i]);
+  SyncChartTabTitles;
+  MoveChromeTo(ChartTabForm(active));
+  SelectChartWindow(ChartTabForm(active));
+  Hide;
+end;
+
+procedure Tf_main.ChartTabActivate(Sender: TObject);
+var
+  cp: TChildFrame;
+begin
+  cp := ChartFrameOf(TCustomForm(Sender));
+  if cp = nil then
+    exit;
+  // A form without its own menu clears the menu bar when it activates.
+  if MainMenu1.HandleAllocated then
+    CocoaWidgetSetMenuService.SetMainMenu(MainMenu1.Handle, MainMenu1);
+  MoveChromeTo(TCustomForm(Sender));
+  if MultiFrame1.ActiveChild <> cp then
+    MultiFrame1.SetActiveChild(cp.Tag);
+end;
+
+procedure Tf_main.ChartTabCloseQuery(Sender: TObject; var CanClose: boolean);
+var
+  cp: TChildFrame;
+begin
+  cp := ChartFrameOf(TCustomForm(Sender));
+  if cp = nil then
+    exit;
+  // The chart closes through the multiframe, which releases this window.
+  CanClose := False;
+  if MultiFrame1.ChildCount <= 1 then
+    Close // the last chart: quit as the main window would
+  else
+    cp.Close;
+end;
+
+procedure Tf_main.ReattachChrome(Data: PtrInt);
+var
+  form: TCustomForm;
+  i: integer;
+begin
+  for i := 0 to MultiFrame1.ChildCount - 1 do
+    if (PtrInt(MultiFrame1.Childs[i]) = Data) and (MultiFrame1.ActiveChild <> MultiFrame1.Childs[i]) then
+    begin
+      MultiFrame1.SetActiveChild(i);
+      break;
+    end;
+  form := ChartTabForm(MultiFrame1.ActiveChild);
+  if form = nil then
+    exit;
+  MoveChromeTo(form);
+  SelectChartWindow(form);
+end;
+
+procedure Tf_main.NewChartTab;
+begin
+  FileNew1Execute(nil);
+end;
+
+procedure Tf_main.SyncChartTabTitles;
+var
+  i: integer;
+  form: TCustomForm;
+  title: string;
+begin
+  for i := 0 to MultiFrame1.ChildCount - 1 do
+  begin
+    form := ChartTabForm(MultiFrame1.Childs[i]);
+    if form = nil then
+      continue;
+    title := MultiFrame1.Childs[i].Caption;
+    if cfgm.ShowTitlePos and (MultiFrame1.Childs[i] = MultiFrame1.ActiveChild) and
+      (MultiFrame1.ActiveObject is Tf_chart) then
+      title := title + blank + blank + Tf_chart(MultiFrame1.ActiveObject).sc.GetChartPos;
+    if form.Caption <> title then
+      form.Caption := title;
+  end;
+end;
+
+procedure Tf_main.DisbandChartTabs;
+var
+  i: integer;
+  form: TCustomForm;
+begin
+  // At quit the toolbars and charts go back to the main window before it is
+  // destroyed: they belong to it, and a tab window must not free them.
+  // Release, not Free: the last tab's close handler is still running.
+  if not ChartTabsOn then
+    exit;
+  ChartTabsOn := False;
+  SetChartTabRequest(nil);
+  MoveChromeTo(Self);
+  for i := 0 to MultiFrame1.ChildCount - 1 do
+  begin
+    form := ChartTabForm(MultiFrame1.Childs[i]);
+    MultiFrame1.Childs[i].Parent := MultiFrame1;
+    if form <> nil then
+    begin
+      form.OnActivate := nil;
+      form.OnCloseQuery := nil;
+      DetachChartWindow(form);
+      form.Hide;
+      form.Release;
+    end;
+  end;
+end;
+
+procedure Tf_main.SyncMainBounds;
+var
+  form: TCustomForm;
+begin
+  // The hidden main window keeps the active tab's frame, so saved window
+  // positions and dialogs centred on the main window follow the tabs.
+  if not ChartTabsOn then
+    exit;
+  form := ChartTabForm(MultiFrame1.ActiveChild);
+  if form <> nil then
+    MatchWindowFrame(Self, form);
 end;
 {$endif}
 

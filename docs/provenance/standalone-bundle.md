@@ -199,3 +199,29 @@ General holds two options from `skychart/cu_general_settings.pas`:
 `NativeKeyboardShortcuts` keys on macOS and ignore the older `SaveConfigOnExit`
 and `ConfirmSaveConfig` keys there. Linux and Windows are unchanged.
 The prior reviewed blob was `e39ca4ea54ba3c5c60ff147813ba43df3367778b` for `pu_main.pas`.
+
+## Charts in macOS window tabs
+
+New Chart opens the next free `Chart_N` at once, without asking for a name, on
+every platform. On macOS each chart is a window in one system tab group, from
+`skychart/cu_chart_tabs.pas` and `skychart/macos/ChartTabs.swift`:
+
+- The tab bar's close button closes the chart. Closing the last tab quits, as
+  closing the main window did. The + button and Window > New Tab open a chart.
+- The toolbars, the left and right bars, the status bar and the script panel
+  move to the selected tab, so each tab shows the full set.
+- The main window stays hidden and keeps the selected tab's whole frame, so
+  the saved window size includes the tab bar.
+- The hidden Lazarus tab pages still list the charts that are saved at quit.
+- A chart window leaves its tab group before Lazarus frees it. Lazarus clears
+  the content view while it destroys a form, and in a tab group that resizes
+  the form's scroll view after its scroll bars are freed.
+- The tab bar replaces the Lazarus tab strip, the corner close button and the
+  double arrow that restored a maximized chart. Window > Cascade, Tile
+  Horizontally, Tile Vertically and Maximize are hidden.
+
+Linux and Windows keep the Lazarus tabs and the floating chart windows.
+`skychart/Makefile.in` lists `ChartTabs.swift` with the other sources of the
+Swift object, so a change to it rebuilds that object.
+The prior reviewed blobs were `9551fed0d34a2d3be9a3a5edc9aa2178e3df6b49` for
+`pu_main.pas` and `89b6fdccba9bec641df0fb4a2a4edc2c28bc527c` for `Makefile.in`.
