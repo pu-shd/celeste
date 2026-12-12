@@ -130,6 +130,12 @@ final class ToolbarModel: NSObject, ObservableObject {
         actions.timeUnitChanged(index)
     }
 
+    /// Whether `event` is the Return or Enter key that submits a search.
+    @objc static func isReturnKey(_ event: NSEvent?) -> Bool {
+        guard let event = event, event.type == .keyDown else { return false }
+        return event.keyCode == 36 || event.keyCode == 76
+    }
+
     private static func valid(_ value: Int) -> Int {
         // The Pascal handler treats zero as one.
         value == 0 ? 1 : min(max(value, -stepLimit), stepLimit)
@@ -142,7 +148,12 @@ private struct SearchBox: View {
     var body: some View {
         HStack(spacing: 4) {
             TextField(model.searchPrompt, text: $model.searchText) {
-                model.submit(model.searchText)
+                // onCommit also runs when the field stops editing, for example
+                // when the toolbar moves to another chart tab; only Return
+                // searches, or that tab's chart would jump to the last search.
+                if ToolbarModel.isReturnKey(NSApp.currentEvent) {
+                    model.submit(model.searchText)
+                }
             }
             .textFieldStyle(RoundedBorderTextFieldStyle())
             Menu {

@@ -5,7 +5,8 @@ program swift_toolbar;
 { Checks cu_swift_toolbar with and without the Swift object linked in. Without it,
   Celeste must keep its Pascal toolbar controls. With it, each SwiftUI control must
   stay attached to its host panel across reparenting, and user edits must reach the
-  Pascal events. }
+  Pascal events. Only Return searches: moving the toolbar to another chart tab ends
+  editing in the search box, and that once searched again in the new chart. }
 
 {$mode objfpc}{$H+}
 {$modeswitch objectivec1}
@@ -55,13 +56,42 @@ begin
   Halt(Code);
 end;
 
+function FindTextField(View: NSView): NSTextField;
+var
+  I: Integer;
+begin
+  Result := nil;
+  if View = nil then
+    Exit;
+  if View.isKindOfClass(NSTextField) and NSTextField(View).isEditable then
+    Exit(NSTextField(View));
+  for I := 0 to View.subviews.count - 1 do
+  begin
+    Result := FindTextField(NSView(View.subviews.objectAtIndex(I)));
+    if Result <> nil then
+      Exit;
+  end;
+end;
+
+procedure Settle;
+var
+  I: Integer;
+begin
+  for I := 1 to 20 do
+  begin
+    Application.ProcessMessages;
+    Sleep(10);
+  end;
+end;
+
 function Attached(Host: TSwiftHostPanel): Boolean;
 begin
   Result := (Host.Content <> nil) and (Host.Content.superview <> nil);
 end;
 
 var
-  Form: TForm;
+  Form, OtherForm: TForm;
+  Field: NSTextField;
   Hidden, Bar: TPanel;
   Swift: TSwiftToolbarControls;
   Recorder: TRecorder;
@@ -150,6 +180,52 @@ begin
 
       Swift.SetHistory(Items);
       Swift.EndStepEditing;
+
+      // Typing in the search box, then switching chart tabs, moves the box to the
+      // other tab's window. That ends editing without Return and must not search.
+      Form.SetBounds(100, 100, 600, 200);
+      Form.Show;
+      Swift.SearchHost.Parent := Form;
+      Swift.SearchHost.HandleNeeded;
+      Settle;
+      Field := FindTextField(Swift.SearchHost.Content);
+      if Field = nil then
+        Fail(13, 'the search box has an editable text field');
+      Field.window.makeFirstResponder(Field);
+      // Typed text, so the SwiftUI binding sees it.
+      Field.currentEditor.selectAll(nil);
+      NSTextView(Field.currentEditor).insertText(NSStr('Jupiter'));
+      Settle;
+      Recorder.Searches.Clear;
+      OtherForm := TForm.CreateNew(Form);
+      OtherForm.SetBounds(140, 140, 600, 200);
+      OtherForm.Show;
+      Swift.SearchHost.Parent := OtherForm;
+      Swift.SearchHost.HandleNeeded;
+      Settle;
+      Field.window.makeFirstResponder(nil);
+      Settle;
+      if Recorder.Searches.Count <> 0 then
+        Fail(14, 'leaving the search box without Return searched: ' +
+          Recorder.Searches.CommaText);
+
+      // Return still searches. The event goes through the application's queue,
+      // as a key press does, so the search box sees it as the current event.
+      NSApp.activateIgnoringOtherApps(True);
+      OtherForm.BringToFront;
+      Settle;
+      Field.window.makeKeyAndOrderFront(nil);
+      Field.window.makeFirstResponder(Field);
+      // Typed text, so the SwiftUI binding sees it.
+      Field.currentEditor.selectAll(nil);
+      NSTextView(Field.currentEditor).insertText(NSStr('Saturn'));
+      Settle;
+      NSApp.postEvent_atStart(NSEvent.keyEventWithType_location_modifierFlags_timestamp_windowNumber_context_characters_charactersIgnoringModifiers_isARepeat_keyCode(
+        NSKeyDown, NSMakePoint(0, 0), 0, 0, Field.window.windowNumber, nil,
+        NSStr(#13), NSStr(#13), False, 36), False);
+      Settle;
+      if Recorder.Searches.CommaText <> 'Saturn' then
+        Fail(15, 'Return in the search box searches: ' + Recorder.Searches.CommaText);
     finally
       Swift.Free;
     end;
