@@ -34,7 +34,7 @@ uses
   cu_optionalstars, cu_starconfig, cu_freestars, cu_toolbar,
   {$ifdef LCLCocoa}cu_swift_toolbar,{$endif}
   {$ifdef LCLCocoa}cu_status_line,{$endif}
-  {$ifdef LCLCocoa}cu_general_settings,{$endif}
+  {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
@@ -516,6 +516,14 @@ type
     procedure ShowMacSettings(Sender: TObject);
     procedure ApplyKeyboardShortcuts;
     procedure GeneralSettingsChange;
+    function AdvancedDatabaseFile: string;
+    procedure AdvancedUseDatabaseFile(const Path: string);
+    function AdvancedCheckDatabase: string;
+    function AdvancedPersonalDataFolder: string;
+    procedure AdvancedUsePersonalDataFolder(const Path: string);
+    function AdvancedScreenScaling: boolean;
+    procedure AdvancedSetScreenScaling(Value: boolean);
+    procedure SaveConfigAndRestart;
     procedure EnableChartTabs(Data: PtrInt);
     procedure HostChartInTab(cp: TChildFrame);
     function ChartTabForm(cp: TChildFrame): TCustomForm;
@@ -2882,6 +2890,15 @@ begin
     // General > Prompt for save on exit brings back the question.
     MenuSaveConfigurationOnExit.Visible := False;
     OnGeneralSettingsChange := GeneralSettingsChange;
+    // Settings > Advanced and Appearance replace the database, personal data
+    // and screen resolution boxes of Setup > General.
+    AdvancedSettings.DatabaseFile := AdvancedDatabaseFile;
+    AdvancedSettings.UseDatabaseFile := AdvancedUseDatabaseFile;
+    AdvancedSettings.CheckDatabase := AdvancedCheckDatabase;
+    AdvancedSettings.PersonalDataFolder := AdvancedPersonalDataFolder;
+    AdvancedSettings.UsePersonalDataFolder := AdvancedUsePersonalDataFolder;
+    AdvancedSettings.ScreenScaling := AdvancedScreenScaling;
+    AdvancedSettings.SetScreenScaling := AdvancedSetScreenScaling;
     // Charts are macOS window tabs and always fill their window, so the
     // floating-chart arrangements and their toggle do not apply.
     Cascade1.Visible := False;
@@ -3260,6 +3277,7 @@ begin
   SetMacAppearanceChangeHandler(nil);
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
+  ClearAdvancedSettings;
   FreeAndNil(OriginalShortCuts);
   RemoveHelpButtonHider;
   {$endif}
@@ -13320,6 +13338,71 @@ begin
   // Show Next Tab has Control-Tab while charts are tabs.
   if ChartTabsOn then
     MenuNextChild.ShortCut := 0;
+end;
+
+function Tf_main.AdvancedDatabaseFile: string;
+begin
+  Result := SysToUTF8(cfgm.db);
+end;
+
+procedure Tf_main.AdvancedUseDatabaseFile(const Path: string);
+var
+  inif: TMemIniFile;
+begin
+  // As applying Setup with a new database: reconnect and redraw the charts.
+  cfgm.db := UTF8ToSys(Path);
+  ConnectDB;
+  RefreshAllChild(False);
+  // Keep the choice even if Celeste is later quit without saving.
+  try
+    inif := TMemIniFile.Create(configfile);
+    try
+      inif.WriteString('main', 'db', cfgm.db);
+      inif.UpdateFile;
+    finally
+      inif.Free;
+    end;
+  except
+  end;
+end;
+
+function Tf_main.AdvancedCheckDatabase: string;
+begin
+  Result := cdcdb.checkDBConfig(cfgm);
+end;
+
+function Tf_main.AdvancedPersonalDataFolder: string;
+begin
+  Result := SysToUTF8(cfgm.persdir);
+end;
+
+procedure Tf_main.AdvancedUsePersonalDataFolder(const Path: string);
+begin
+  // Every data path derives from this folder at launch, so restart as
+  // Setup > General did.
+  cfgm.persdir := UTF8ToSys(Path);
+  privatedir := cfgm.persdir;
+  SaveConfigAndRestart;
+end;
+
+function Tf_main.AdvancedScreenScaling: boolean;
+begin
+  Result := cfgm.ScreenScaling;
+end;
+
+procedure Tf_main.AdvancedSetScreenScaling(Value: boolean);
+begin
+  // Scaling is applied while the forms are created, so restart as
+  // Setup > General did.
+  cfgm.ScreenScaling := Value;
+  SaveConfigAndRestart;
+end;
+
+procedure Tf_main.SaveConfigAndRestart;
+begin
+  SavePrivateConfig(configfile);
+  NeedRestart := True;
+  Close;
 end;
 
 procedure Tf_main.GeneralSettingsChange;
