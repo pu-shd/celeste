@@ -55,9 +55,10 @@ var
   Text: TStringList;
 begin
   Root := IncludeTrailingPathDelimiter(ParamStr(1));
+  // A shell would run the touch in the current folder, so start from Root.
   SideEffect := Root + 'must-not-exist';
-  Folder := Root + 'Celeste Test.app' + PathDelim + 'it''s $(touch ' +
-    SideEffect + ') ; here' + PathDelim;
+  Folder := Root + 'Celeste Test.app' + PathDelim +
+    'it''s $(touch must-not-exist) ; here' + PathDelim;
   Check(ForceDirectories(Folder), 'test folder with spaces created');
   Child := Folder + 'celeste';
   CopyFile(ParamStr(2), Child);
@@ -65,6 +66,7 @@ begin
   Record_ := Folder + 'restarted.txt';
   DeleteFile(Record_);
 
+  Check(SetCurrentDir(Root), 'test started from its scratch folder');
   Pid := RestartProcess(Child);
   if Pid > 0 then
     fpWaitPid(Pid, @Status, 0);
