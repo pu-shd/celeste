@@ -13,7 +13,7 @@ unit cu_chart_tabs;
 
 interface
 
-uses Classes, Types, Controls, Forms, CocoaAll;
+uses Classes, Types, Controls, Forms, Menus, CocoaAll;
 
 type
   TChartTabsActionsProtocol = objcprotocol external name 'CDCChartTabsActions' (NSObjectProtocol)
@@ -53,6 +53,12 @@ procedure WireChartKeys(Form: TCustomForm; OnKey: TKeyEvent);
 { Whether text is being edited in Form's window, so keys belong to the text
   field and not to the chart. }
 function ChartWindowEditingText(Form: TCustomForm): Boolean;
+{ Makes Item's submenu the macOS Window menu, laid out as Safari's
+  (ChartTabs.swift). Safe to call again. }
+procedure InstallChartWindowMenu(Item: TMenuItem);
+{ Window > Arrange Tabs By, for Form's tab group. }
+procedure ArrangeChartTabsByName(Form: TCustomForm);
+procedure ArrangeChartTabsByOpeningOrder(Form: TCustomForm);
 
 implementation
 
@@ -67,6 +73,7 @@ var
   // metaclass next to the Pascal objcclass below.
   TabsClass: NSObject = nil;
   TabsLookedUp: Boolean = False;
+  MenuClass: NSObject = nil;
   Actions: TChartTabActions = nil;
   NewTabRequest: TChartTabRequest = nil;
 
@@ -81,6 +88,7 @@ begin
   if not TabsLookedUp then
   begin
     TabsClass := NSObject(NSClassFromString(NSSTR('CDCChartTabs')));
+    MenuClass := NSObject(NSClassFromString(NSSTR('CDCWindowMenu')));
     TabsLookedUp := True;
   end;
   Result := TabsClass;
@@ -218,6 +226,31 @@ begin
   Window := FormWindow(Form);
   Result := (Window <> nil) and (Window.firstResponder <> nil) and
     Window.firstResponder.isKindOfClass(NSText);
+end;
+
+procedure InstallChartWindowMenu(Item: TMenuItem);
+var
+  Menu: NSMenu;
+begin
+  if (Tabs = nil) or (MenuClass = nil) or (Item = nil) or not Item.HandleAllocated then
+    Exit;
+  Menu := NSMenuItem(Item.Handle).submenu;
+  if Menu <> nil then
+    MenuClass.performSelector_withObject(objcselector('installInMenu:'), Menu);
+end;
+
+procedure ArrangeChartTabsByName(Form: TCustomForm);
+begin
+  if (Tabs <> nil) and (MenuClass <> nil) and (FormWindow(Form) <> nil) then
+    MenuClass.performSelector_withObject(objcselector('arrangeTabsByNameOfWindow:'),
+      FormWindow(Form));
+end;
+
+procedure ArrangeChartTabsByOpeningOrder(Form: TCustomForm);
+begin
+  if (Tabs <> nil) and (MenuClass <> nil) and (FormWindow(Form) <> nil) then
+    MenuClass.performSelector_withObject(objcselector('arrangeTabsByOpeningOrderOfWindow:'),
+      FormWindow(Form));
 end;
 
 end.
