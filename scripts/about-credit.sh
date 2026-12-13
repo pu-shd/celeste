@@ -77,6 +77,17 @@ else
 fi
 echo "OK: companion executable paths and arguments preserve spaces without a shell"
 
+# Celeste starts itself again after a restart-only setting from any install path.
+rm -rf -- "$test_root/restart-run"
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/restart-child.pas
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/restart.pas
+if [ "$widget" = gtk2 ]; then
+  timeout --kill-after=10s 60s xvfb-run -a "$binary_root/restart" "$test_root/restart-run" "$binary_root/restart-child"
+else
+  "$binary_root/restart" "$test_root/restart-run" "$binary_root/restart-child"
+fi | grep -Ex "PASS: [0-9]+ restart checks"
+echo "OK: Celeste restarts from a path with spaces without a shell"
+
 rm -rf -- "$test_root/network-help"
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/network.pas
 if [ "$widget" = gtk2 ]; then
