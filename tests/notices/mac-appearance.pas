@@ -6,7 +6,7 @@ program MacAppearance;
 {$modeswitch objectivec1}
 
 uses Interfaces, Forms, SysUtils, CocoaAll, Cocoa_extra, cu_mac_appearance, cu_sparkle_updates,
-  cu_swift_settings, cu_update_downloads, cu_general_settings;
+  cu_swift_settings, cu_update_downloads, cu_general_settings, cu_advanced_settings, Classes;
 
 type
   TAppearanceChanges = class
@@ -18,6 +18,20 @@ type
   TGeneralChanges = class
     Count: Integer;
     procedure Changed;
+  end;
+
+  { Stands in for the main form behind Settings > Advanced. }
+  TAdvancedMain = class
+    Database, Folder, UsedDatabase, UsedFolder: string;
+    Scaling: Boolean;
+    ScalingChanges: Integer;
+    function GetDatabase: string;
+    procedure UseDatabase(const Path: string);
+    function Check: string;
+    function GetFolder: string;
+    procedure UseFolder(const Path: string);
+    function GetScaling: Boolean;
+    procedure SetScaling(Value: Boolean);
   end;
 
 var
@@ -32,6 +46,60 @@ end;
 procedure TGeneralChanges.Changed;
 begin
   Inc(Count);
+end;
+
+function TAdvancedMain.GetDatabase: string;
+begin
+  Result := Database;
+end;
+
+procedure TAdvancedMain.UseDatabase(const Path: string);
+begin
+  UsedDatabase := Path;
+  Database := Path;
+end;
+
+function TAdvancedMain.Check: string;
+begin
+  Result := 'All tables exist in ' + Database;
+end;
+
+function TAdvancedMain.GetFolder: string;
+begin
+  Result := Folder;
+end;
+
+procedure TAdvancedMain.UseFolder(const Path: string);
+begin
+  UsedFolder := Path;
+end;
+
+function TAdvancedMain.GetScaling: Boolean;
+begin
+  Result := Scaling;
+end;
+
+procedure TAdvancedMain.SetScaling(Value: Boolean);
+begin
+  Scaling := Value;
+  Inc(ScalingChanges);
+end;
+
+procedure WriteFile(const Path, Contents: string);
+var
+  Stream: TFileStream;
+begin
+  Stream := TFileStream.Create(Path, fmCreate);
+  try
+    if Contents <> '' then Stream.WriteBuffer(Contents[1], Length(Contents));
+  finally
+    Stream.Free;
+  end;
+end;
+
+function Str(Value: NSString): string;
+begin
+  if Value = nil then Result := '' else Result := StrPas(Value.UTF8String);
 end;
 
 function PaneTitle(Window: TCelesteSettingsWindow; Index: Integer): String;
@@ -90,6 +158,8 @@ var
   Changes: TAppearanceChanges;
   SystemIsDark: Boolean;
   General: TGeneralChanges;
+  Advanced: TAdvancedMain;
+  Scratch, SQLiteFile, OtherFile: string;
   I: Integer;
 begin
   Application.Initialize;
@@ -109,12 +179,14 @@ begin
     'Settings is a tab view controller');
   Check(Window.tabViewController.tabStyle = NSTabViewControllerTabStyleToolbar,
     'Settings panes are toolbar items, as in Safari');
-  Check(Window.tabViewController.tabViewItems.count = 3, 'Settings has three panes');
+  Check(Window.tabViewController.tabViewItems.count = 4, 'Settings has four panes');
   Check((PaneTitle(Window, 0) = 'General') and (PaneTitle(Window, 1) = 'Appearance') and
-    (PaneTitle(Window, 2) = 'Updates'), 'the panes are General, Appearance and Updates');
+    (PaneTitle(Window, 2) = 'Updates') and (PaneTitle(Window, 3) = 'Advanced'),
+    'the panes are General, Appearance, Updates and Advanced');
   Check((PaneIdentifier(Window, 0) = 'settings.pane.general') and
-    (PaneIdentifier(Window, 2) = 'settings.pane.updates'), 'the panes have stable identifiers');
-  for I := 0 to 2 do begin
+    (PaneIdentifier(Window, 2) = 'settings.pane.updates') and
+    (PaneIdentifier(Window, 3) = 'settings.pane.advanced'), 'the panes have stable identifiers');
+  for I := 0 to 3 do begin
     Check(NSTabViewItem(Window.tabViewController.tabViewItems.objectAtIndex(I)).image <> nil,
       'each pane has an SF Symbols icon');
     Check(Pos('NSHostingController', StrPas(NSStringFromClass(NSTabViewItem(
@@ -131,6 +203,10 @@ begin
   Check(Window.tabViewController.selectedTabViewItemIndex = 2, 'choosing Updates shows it');
   Check(StrPas(Window.title.UTF8String) = 'Updates', 'the title names the chosen pane');
   Check(FitsSelectedPane(Window), 'the window resizes to the chosen pane');
+  Window.selectPane(3);
+  Application.ProcessMessages;
+  Check(StrPas(Window.title.UTF8String) = 'Advanced', 'choosing Advanced shows it');
+  Check(FitsSelectedPane(Window), 'the window resizes to the Advanced pane');
   Window.selectPane(0);
   Model := Window.settingsModel;
   General := TGeneralChanges.Create;
@@ -150,6 +226,63 @@ begin
     'General choices can be turned back');
   OnGeneralSettingsChange := nil;
   General.Free;
+
+  // Settings > Advanced and the screen resolution on Appearance reach the
+  // main form only with a usable file or folder.
+  Model := Window.settingsModel;
+  Check((Str(Model.databaseFile) = '') and not Model.screenScaling,
+    'without the main form Advanced shows nothing');
+  Scratch := IncludeTrailingPathDelimiter(GetTempDir(False)) + 'celeste-advanced-' +
+    IntToStr(GetProcessID);
+  ForceDirectories(Scratch + '/data');
+  SQLiteFile := Scratch + '/other.db';
+  OtherFile := Scratch + '/notes.txt';
+  WriteFile(SQLiteFile, 'SQLite format 3'#0'rest of the header');
+  WriteFile(OtherFile, 'not a database');
+  Advanced := TAdvancedMain.Create;
+  Advanced.Database := Scratch + '/cdc.db';
+  Advanced.Folder := Scratch;
+  AdvancedSettings.DatabaseFile := @Advanced.GetDatabase;
+  AdvancedSettings.UseDatabaseFile := @Advanced.UseDatabase;
+  AdvancedSettings.CheckDatabase := @Advanced.Check;
+  AdvancedSettings.PersonalDataFolder := @Advanced.GetFolder;
+  AdvancedSettings.UsePersonalDataFolder := @Advanced.UseFolder;
+  AdvancedSettings.ScreenScaling := @Advanced.GetScaling;
+  AdvancedSettings.SetScreenScaling := @Advanced.SetScaling;
+  try
+    Check(Str(Model.databaseFile) = Scratch + '/cdc.db', 'Advanced shows the database file');
+    Check(Str(Model.personalDataFolder) = Scratch, 'Advanced shows the personal data folder');
+    Check(Str(Model.useDatabaseFile(NSString.stringWithUTF8String(PChar(OtherFile)))) =
+      rsNotSQLiteDatabase, 'a file that is not SQLite is refused with the reason');
+    Check(Advanced.UsedDatabase = '', 'a refused file does not reach Celeste');
+    Check(Str(Model.useDatabaseFile(NSString.stringWithUTF8String(PChar(Scratch + '/none.db')))) =
+      rsDatabaseFileMissing, 'a missing file is refused');
+    Check(Str(Model.useDatabaseFile(NSString.stringWithUTF8String(PChar(SQLiteFile)))) = '',
+      'an SQLite file is accepted');
+    Check((Advanced.UsedDatabase = SQLiteFile) and (Str(Model.databaseFile) = SQLiteFile),
+      'the chosen database reaches Celeste and is shown');
+    Check(Str(Model.checkDatabase) = 'All tables exist in ' + SQLiteFile,
+      'Check Database reports Celeste''s check of the current database');
+    Check(Str(Model.usePersonalDataFolder(NSString.stringWithUTF8String(
+      PChar(Scratch + '/missing')))) = rsFolderMissing, 'a missing folder is refused');
+    Check(Advanced.UsedFolder = '', 'a refused folder does not reach Celeste');
+    Check(Str(Model.usePersonalDataFolder(NSString.stringWithUTF8String(
+      PChar(Scratch + '/data/')))) = '', 'a writable folder is accepted');
+    Check(Advanced.UsedFolder = Scratch + '/data',
+      'the chosen folder reaches Celeste without a trailing slash');
+    Model.setScreenScaling(True);
+    Check(Model.screenScaling and (Advanced.ScalingChanges = 1),
+      'the screen resolution choice reaches Celeste');
+    Model.setScreenScaling(True);
+    Check(Advanced.ScalingChanges = 1, 'the same choice does not restart Celeste again');
+  finally
+    ClearAdvancedSettings;
+    Advanced.Free;
+    DeleteFile(SQLiteFile);
+    DeleteFile(OtherFile);
+    RemoveDir(Scratch + '/data');
+    RemoveDir(Scratch);
+  end;
   Check(Model.appearanceSelection = Ord(maAuto), 'Settings selects Auto by default');
   Check(not Model.updatesAvailable and not Model.automaticChecksEnabled,
     'Settings disables automatic checks when Sparkle is unavailable');

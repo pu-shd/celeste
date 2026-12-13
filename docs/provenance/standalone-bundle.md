@@ -263,3 +263,26 @@ command stays in the View menu. macOS shows its own items in English, as the
 bundle has no localizations; Celeste's added items match them.
 
 The prior reviewed blob was `b6a97340a0786b1c6ce46462f029bf7fbbc82af0` for `pu_main.pas`.
+
+### Settings > Advanced on macOS
+
+Settings gains an Advanced pane (`skychart/macos/Settings.swift`,
+`skychart/cu_advanced_settings.pas`). It shows the SQLite database and the
+personal data folder, each with a native open panel, and a Check Database
+button that reports the same check as Setup did. Screen resolution moves to
+the Appearance pane.
+
+- A chosen database must be an SQLite 3 file. Celeste reconnects to it and
+  redraws the charts, as applying Setup with a new database did, and keeps
+  the choice in `skychart.ini` at once.
+- A chosen personal data folder must exist and be writable. Celeste saves its
+  configuration and restarts, as Setup did; files are not moved.
+- The screen resolution choice asks first, then saves and restarts, as Setup
+  did.
+
+On macOS, Setup > General hides the SQLite database, Check, Personal data and
+Screen resolution boxes (`skychart/fu_config_system.pas`, `Init`); other
+systems keep them.
+
+The prior reviewed blobs were `b29fd702f89bb5345d9958b1d1b849dca17c24b6` for `pu_main.pas` and
+`09f98d661702c4bd7a791a2e333934cdf1ee191b` for `fu_config_system.pas`.

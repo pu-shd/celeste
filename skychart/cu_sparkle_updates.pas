@@ -17,7 +17,7 @@ procedure ShowSparkleSettings;
 implementation
 
 uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads,
-  cu_swift_settings, cu_general_settings, u_translation;
+  cu_swift_settings, cu_general_settings, cu_advanced_settings, u_translation;
 
 resourcestring
   rsAppearanceLight = 'Light';
@@ -55,6 +55,13 @@ type
     function nativeKeyboardShortcuts: ObjCBOOL; message 'nativeKeyboardShortcuts';
     procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
     procedure checkForUpdates; message 'checkForUpdates';
+    function databaseFile: NSString; message 'databaseFile';
+    function useDatabaseFile(Path: NSString): NSString; message 'useDatabaseFile:';
+    function checkDatabase: NSString; message 'checkDatabase';
+    function personalDataFolder: NSString; message 'personalDataFolder';
+    function usePersonalDataFolder(Path: NSString): NSString; message 'usePersonalDataFolder:';
+    function screenScaling: ObjCBOOL; message 'screenScaling';
+    procedure setScreenScaling(Value: ObjCBOOL); message 'setScreenScaling:';
     procedure appearanceChanged(Sender: NSPopUpButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
     procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
@@ -170,6 +177,53 @@ procedure TSparkleSettingsTarget.checkForUpdates;
 begin
   if not CheckForSparkleUpdates then
     NSWorkspace.sharedWorkspace.openURL(NSURL.URLWithString(NSStr(ProductReleasesURL)));
+end;
+
+{ Text handed to Swift, which keeps its own copy. }
+function Text(const Value: string): NSString;
+begin
+  Result := NSString.stringWithUTF8String(PChar(Value));
+  if Result = nil then Result := NSStr('');
+end;
+
+function Path(Value: NSString): string;
+begin
+  if Value = nil then Result := '' else Result := StrPas(Value.UTF8String);
+end;
+
+function TSparkleSettingsTarget.databaseFile: NSString;
+begin
+  Result := Text(cu_advanced_settings.DatabaseFile);
+end;
+
+function TSparkleSettingsTarget.useDatabaseFile(Path: NSString): NSString;
+begin
+  Result := Text(cu_advanced_settings.UseDatabaseFile(cu_sparkle_updates.Path(Path)));
+end;
+
+function TSparkleSettingsTarget.checkDatabase: NSString;
+begin
+  Result := Text(cu_advanced_settings.CheckDatabase);
+end;
+
+function TSparkleSettingsTarget.personalDataFolder: NSString;
+begin
+  Result := Text(cu_advanced_settings.PersonalDataFolder);
+end;
+
+function TSparkleSettingsTarget.usePersonalDataFolder(Path: NSString): NSString;
+begin
+  Result := Text(cu_advanced_settings.UsePersonalDataFolder(cu_sparkle_updates.Path(Path)));
+end;
+
+function TSparkleSettingsTarget.screenScaling: ObjCBOOL;
+begin
+  Result := cu_advanced_settings.ScreenScaling;
+end;
+
+procedure TSparkleSettingsTarget.setScreenScaling(Value: ObjCBOOL);
+begin
+  cu_advanced_settings.SetScreenScaling(Value);
 end;
 
 procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSPopUpButton);

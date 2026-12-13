@@ -14,6 +14,15 @@ protocol SettingsActions: NSObjectProtocol {
     var promptsToSaveOnExit: Bool { get set }
     var nativeKeyboardShortcuts: Bool { get set }
     func checkForUpdates()
+    var databaseFile: String { get }
+    /// Returns an empty string, or why the file was refused.
+    func useDatabaseFile(_ path: String) -> String
+    func checkDatabase() -> String
+    var personalDataFolder: String { get }
+    /// Saves the folder and restarts Celeste; returns why it was refused otherwise.
+    func usePersonalDataFolder(_ path: String) -> String
+    /// Changing it saves the configuration and restarts Celeste.
+    var screenScaling: Bool { get set }
 }
 
 @MainActor
@@ -72,6 +81,32 @@ final class SettingsModel: NSObject, @preconcurrency ObservableObject {
         actions.checkForUpdates()
     }
 
+    @objc var databaseFile: String { actions.databaseFile }
+
+    @objc func useDatabaseFile(_ path: String) -> String {
+        objectWillChange.send()
+        return actions.useDatabaseFile(path)
+    }
+
+    @objc func checkDatabase() -> String {
+        actions.checkDatabase()
+    }
+
+    @objc var personalDataFolder: String { actions.personalDataFolder }
+
+    @objc func usePersonalDataFolder(_ path: String) -> String {
+        objectWillChange.send()
+        return actions.usePersonalDataFolder(path)
+    }
+
+    @objc var screenScaling: Bool {
+        get { actions.screenScaling }
+        set {
+            objectWillChange.send()
+            actions.screenScaling = newValue
+        }
+    }
+
     func refresh() {
         objectWillChange.send()
     }
@@ -126,11 +161,98 @@ private struct GeneralSettingsView: View {
     }
 }
 
+/// Sheets and alerts for the Settings window's panes.
+@MainActor
+private enum SettingsSheet {
+    static var window: NSWindow? {
+        NSApp.windows.first { $0 is SettingsWindow && $0.isVisible } ?? NSApp.keyWindow
+    }
+
+    static func open(
+        folders: Bool, message: String, startingAt path: String,
+        then use: @escaping (String) -> Void
+    ) {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = !folders
+        panel.canChooseDirectories = folders
+        panel.canCreateDirectories = folders
+        panel.allowsMultipleSelection = false
+        panel.message = message
+        if !path.isEmpty {
+            let url = URL(fileURLWithPath: path)
+            panel.directoryURL = folders ? url : url.deletingLastPathComponent()
+        }
+        let done: (NSApplication.ModalResponse) -> Void = { response in
+            if response == .OK, let url = panel.url { use(url.path) }
+        }
+        if let window = window {
+            panel.beginSheetModal(for: window, completionHandler: done)
+        } else {
+            done(panel.runModal())
+        }
+    }
+
+    static func alert(
+        _ message: String, detail: String, confirm: String? = nil,
+        then confirmed: @escaping () -> Void = {}
+    ) {
+        let alert = NSAlert()
+        alert.messageText = message
+        alert.informativeText = detail
+        if let confirm = confirm {
+            alert.addButton(withTitle: confirm)
+            alert.addButton(withTitle: "Cancel")
+        }
+        let done: (NSApplication.ModalResponse) -> Void = { response in
+            if confirm == nil || response == .alertFirstButtonReturn { confirmed() }
+        }
+        if let window = window {
+            alert.beginSheetModal(for: window, completionHandler: done)
+        } else {
+            done(alert.runModal())
+        }
+    }
+}
+
 private struct AppearanceSettingsView: View {
     @ObservedObject var model: SettingsModel
     let appearanceLabel: String
 
+    /// Asks before the restart that a new scaling choice needs.
+    private var screenScaling: Binding<Bool> {
+        Binding(
+            get: { model.screenScaling },
+            set: { value in
+                SettingsSheet.alert(
+                    "Restart Celeste to change the window size?",
+                    detail: "Celeste saves its configuration and restarts now.",
+                    confirm: "Restart"
+                ) {
+                    model.screenScaling = value
+                }
+            })
+    }
+
     var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            appearanceRow
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Screen Resolution")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                DescribedToggle(
+                    title: "Adjust the window size to the screen DPI",
+                    detail: "Changing this restarts Celeste.",
+                    identifier: "settings.appearance.screenScaling",
+                    isOn: screenScaling)
+            }
+        }
+        .padding(20)
+        .frame(width: SettingsPane.width, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var appearanceRow: some View {
         // An explicit row keeps the label on one line and on the popup's
         // text baseline; Form squeezed the label column when the popup was
         // sized to fit, so "Appearance" wrapped onto two lines.
@@ -149,9 +271,104 @@ private struct AppearanceSettingsView: View {
             .accessibilityIdentifier("settings.appearance")
             Spacer(minLength: 0)
         }
+    }
+}
+
+/// One file or folder, shown by its full path, with the buttons that act on it.
+private struct PathSection<Buttons: View>: View {
+    let title: LocalizedStringKey
+    let path: String
+    let detail: LocalizedStringKey
+    let identifier: String
+    @ViewBuilder let buttons: () -> Buttons
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            Text(path.isEmpty ? "—" : path)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .help(path)
+                .accessibilityIdentifier(identifier)
+            HStack(spacing: 8) { buttons() }
+            Text(detail)
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+private struct AdvancedSettingsView: View {
+    @ObservedObject var model: SettingsModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            PathSection(
+                title: "SQLite Database",
+                path: model.databaseFile,
+                detail: "Comet and asteroid elements, image lists and observing locations.",
+                identifier: "settings.advanced.database"
+            ) {
+                Button("Choose…", action: chooseDatabase)
+                    .accessibilityIdentifier("settings.advanced.chooseDatabase")
+                Button("Check Database", action: checkDatabase)
+                    .accessibilityIdentifier("settings.advanced.checkDatabase")
+            }
+            PathSection(
+                title: "Personal Data",
+                path: model.personalDataFolder,
+                detail: """
+                    Celeste keeps its catalogs, pictures and downloads here. \
+                    Choosing another folder restarts Celeste; files are not moved.
+                    """,
+                identifier: "settings.advanced.personalData"
+            ) {
+                Button("Choose…", action: choosePersonalData)
+                    .accessibilityIdentifier("settings.advanced.choosePersonalData")
+            }
+        }
         .padding(20)
         .frame(width: SettingsPane.width, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func chooseDatabase() {
+        SettingsSheet.open(
+            folders: false, message: "Choose the SQLite database Celeste uses.",
+            startingAt: model.databaseFile
+        ) { path in
+            let problem = model.useDatabaseFile(path)
+            if !problem.isEmpty {
+                SettingsSheet.alert("Celeste cannot use this database.", detail: problem)
+            }
+        }
+    }
+
+    private func checkDatabase() {
+        SettingsSheet.alert(
+            "Database Check",
+            detail: model.checkDatabase().trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    private func choosePersonalData() {
+        SettingsSheet.open(
+            folders: true, message: "Choose the folder for Celeste's personal data.",
+            startingAt: model.personalDataFolder
+        ) { path in
+            SettingsSheet.alert(
+                "Restart Celeste to use this folder?",
+                detail: "Celeste saves its configuration and restarts now.",
+                confirm: "Restart"
+            ) {
+                let problem = model.usePersonalDataFolder(path)
+                if !problem.isEmpty {
+                    SettingsSheet.alert("Celeste cannot use this folder.", detail: problem)
+                }
+            }
+        }
     }
 }
 
@@ -192,7 +409,7 @@ private struct UpdatesSettingsView: View {
 /// The panes along the top of the Settings window, like Safari's Settings.
 @MainActor
 enum SettingsPane: Int, CaseIterable {
-    case general, appearance, updates
+    case general, appearance, updates, advanced
 
     static let width: CGFloat = 460
 
@@ -201,6 +418,7 @@ enum SettingsPane: Int, CaseIterable {
         case .general: return "General"
         case .appearance: return "Appearance"
         case .updates: return "Updates"
+        case .advanced: return "Advanced"
         }
     }
 
@@ -209,6 +427,7 @@ enum SettingsPane: Int, CaseIterable {
         case .general: return "gearshape"
         case .appearance: return "paintpalette"
         case .updates: return "arrow.triangle.2.circlepath"
+        case .advanced: return "gearshape.2"
         }
     }
 
@@ -271,6 +490,9 @@ final class SettingsWindow: NSWindow {
                 controller = NSHostingController(
                     rootView: UpdatesSettingsView(
                         model: settingsModel, checkForUpdatesLabel: checkForUpdatesLabel))
+            case .advanced:
+                controller = NSHostingController(
+                    rootView: AdvancedSettingsView(model: settingsModel))
             }
             controller.title = pane.title
             let item = NSTabViewItem(viewController: controller)

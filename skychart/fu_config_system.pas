@@ -305,6 +305,14 @@ begin
 {$if defined(mswindows) or defined(darwin)}
   GroupBoxLinux.Visible := False;
 {$endif}
+{$ifdef darwin}
+  // Settings > Advanced chooses and checks the database and the personal
+  // data folder, and Settings > Appearance holds the screen resolution.
+  SqliteBox.Visible := False;
+  GroupBox1.Visible := False;
+  GroupBoxDir.Visible := False;
+  GroupBox2.Visible := False;
+{$endif}
   ShowLanguage;
   ShowSYS;
   ShowServer;
