@@ -179,10 +179,14 @@ public final class WindowMenu: NSObject, NSMenuItemValidation {
         // on; with them here it adds none. Each acts on the key window.
         menu.addItem(separator())
         for (title, action, key, modifiers) in [
-            ("Show Previous Tab", #selector(NSWindow.selectPreviousTab(_:)), "\t",
-                NSEvent.ModifierFlags([.control, .shift])),
-            ("Show Next Tab", #selector(NSWindow.selectNextTab(_:)), "\t",
-                NSEvent.ModifierFlags.control),
+            (
+                "Show Previous Tab", #selector(NSWindow.selectPreviousTab(_:)), "\t",
+                NSEvent.ModifierFlags([.control, .shift])
+            ),
+            (
+                "Show Next Tab", #selector(NSWindow.selectNextTab(_:)), "\t",
+                NSEvent.ModifierFlags.control
+            ),
             ("Move Tab to New Window", #selector(NSWindow.moveTabToNewWindow(_:)), "", []),
             ("Merge All Windows", #selector(NSWindow.mergeAllWindows(_:)), "", []),
         ] as [(String, Selector, String, NSEvent.ModifierFlags)] {
