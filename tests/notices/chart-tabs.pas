@@ -18,13 +18,17 @@ program ChartTabsTest;
   - keys typed in a chart window reach the chart, as the main window's key
     preview did, unless a text field is being edited;
   - a chart window knows where its tab stands, so charts save in tab order;
+  - the Window menu is laid out as Safari's: Minimize and Zoom first, then
+    what AppKit adds (Fill, Center, Move & Resize, Full Screen Tile), the tab
+    commands, Arrange Tabs By, Bring All to Front, no doubled separators; Arrange Tabs By orders tabs by name or by opening order and
+    keeps the selected tab;
   - without the Swift object every call does nothing. }
 
 {$mode objfpc}{$H+}
 {$modeswitch objectivec1}
 
-uses Interfaces, Classes, Controls, Forms, ExtCtrls, StdCtrls, LCLType, SysUtils, CocoaAll,
-  cu_chart_tabs;
+uses Interfaces, Classes, Controls, Forms, ExtCtrls, StdCtrls, Menus, LCLType, SysUtils,
+  CocoaAll, cu_chart_tabs;
 
 type
   TRequests = class
@@ -36,8 +40,17 @@ type
     procedure Resized(Sender: TObject);
   end;
 
+type
+  TMenuProbe = objcclass(NSObject)
+    procedure probe(Timer: NSTimer); message 'probe:';
+  end;
+
 var
   Checks: Integer = 0;
+  Probed: NSMenu = nil;
+  OpenedTitles: string = '';
+  MergeThenArrange: Boolean = False;
+  DoubledSeparator: Boolean = False;
   Requests: TRequests;
   First, Second, Third, Other: TForm;
 
@@ -103,6 +116,143 @@ begin
   Group := NSObject(Window.performSelector(objcselector('tabGroup')));
   if Group <> nil then
     Result := NSObject(Group.performSelector(objcselector('selectedWindow')));
+end;
+
+function ActionName(Item: NSMenuItem): string;
+begin
+  Result := '';
+  if Item.action <> nil then
+    Result := NSStringFromSelector(Item.action).UTF8String;
+end;
+
+function NoDoubledSeparator(Menu: NSMenu): Boolean;
+var
+  i: Integer;
+  AfterSeparator: Boolean;
+  Item: NSMenuItem;
+begin
+  Result := True;
+  AfterSeparator := True;
+  for i := 0 to Menu.numberOfItems - 1 do
+  begin
+    Item := Menu.itemAtIndex(i);
+    if Item.isHidden then
+      Continue;
+    if Item.isSeparatorItem and AfterSeparator then
+      Exit(False);
+    AfterSeparator := Item.isSeparatorItem;
+  end;
+end;
+
+procedure TMenuProbe.probe(Timer: NSTimer);
+var
+  i: Integer;
+begin
+  // Runs while the menu is open, after AppKit has added its items.
+  for i := 0 to Probed.numberOfItems - 1 do
+  begin
+    OpenedTitles := OpenedTitles + '|' + Probed.itemAtIndex(i).title.UTF8String;
+    if (ActionName(Probed.itemAtIndex(i)) = 'mergeAllWindows:') and
+      (i + 1 < Probed.numberOfItems) then
+      MergeThenArrange := Probed.itemAtIndex(i + 1).title.isEqualToString(NSSTR('Arrange Tabs By'));
+  end;
+  OpenedTitles := OpenedTitles + '|';
+  DoubledSeparator := not NoDoubledSeparator(Probed);
+  Probed.cancelTracking;
+end;
+
+function CountTitled(Menu: NSMenu; const Title: string): Integer;
+var
+  i: Integer;
+begin
+  Result := 0;
+  for i := 0 to Menu.numberOfItems - 1 do
+    if Menu.itemAtIndex(i).title.UTF8String = Title then
+      Inc(Result);
+end;
+
+procedure CheckWindowMenu;
+var
+  Menu: TMainMenu;
+  WindowItem, Item: TMenuItem;
+  Sub: NSMenu;
+  Count: Integer;
+  Arrange: NSMenuItem;
+  Probe: TMenuProbe;
+  Timer: NSTimer;
+  Version: NSOperatingSystemVersion;
+
+  procedure AddItem(const Caption: string; Visible: Boolean = True);
+  begin
+    Item := TMenuItem.Create(Menu);
+    Item.Caption := Caption;
+    Item.Visible := Visible;
+    WindowItem.Add(Item);
+  end;
+
+begin
+  Menu := TMainMenu.Create(Other);
+  WindowItem := TMenuItem.Create(Menu);
+  WindowItem.Caption := 'Window';
+  Menu.Items.Add(WindowItem);
+  // As in Celeste: its own items, then a separator, hidden items and another.
+  AddItem('Sync chart');
+  AddItem('Lock chart');
+  AddItem('-');
+  AddItem('Cascade', False);
+  AddItem('-');
+  Other.Menu := Menu;
+  Settle;
+  NSApp.setMainMenu(NSMenu(Menu.Handle));
+  Check(WindowItem.HandleAllocated, 'the Window menu has a handle');
+  InstallChartWindowMenu(WindowItem);
+  Sub := NSMenuItem(WindowItem.Handle).submenu;
+  Check(NSApp.windowsMenu = Sub, 'Celeste''s Window menu is the application''s Window menu');
+  Check((ActionName(Sub.itemAtIndex(0)) = 'performMiniaturize:') and
+    Sub.itemAtIndex(0).keyEquivalent.isEqualToString(NSSTR('m')), 'Minimize (Command-M) comes first');
+  Check(ActionName(Sub.itemAtIndex(1)) = 'performZoom:', 'Zoom follows Minimize');
+  Check(CountTitled(Sub, 'Bring All to Front') = 1, 'the menu has Bring All to Front');
+  Check(ActionName(Sub.itemAtIndex(Sub.numberOfItems - 1)) = 'arrangeInFront:',
+    'Bring All to Front comes last before the window list');
+  Arrange := Sub.itemWithTitle(NSSTR('Arrange Tabs By'));
+  Check((Arrange <> nil) and (Arrange.submenu <> nil) and (Arrange.submenu.numberOfItems = 2),
+    'Arrange Tabs By offers Name and Opening Order');
+  Check(NoDoubledSeparator(Sub), 'hidden items leave no doubled separator');
+  Check((ActionName(Sub.itemWithTitle(NSSTR('Show Next Tab'))) = 'selectNextTab:') and
+    (Sub.itemWithTitle(NSSTR('Show Next Tab')).keyEquivalentModifierMask = NSControlKeyMask),
+    'Show Next Tab is Control-Tab');
+  Count := Sub.numberOfItems;
+  InstallChartWindowMenu(WindowItem);
+  Check(Sub.numberOfItems = Count, 'installing the menu again adds nothing');
+  Check(not NSUserDefaults.standardUserDefaults.boolForKey(NSSTR('NSFullScreenMenuItemEverywhere')),
+    'full screen stays in the View menu');
+
+  // AppKit adds its items while the menu opens.
+  NSApp.activateIgnoringOtherApps(True);
+  SelectChartWindow(First);
+  Settle;
+  Probed := Sub;
+  Probe := TMenuProbe.alloc.init;
+  Timer := NSTimer.timerWithTimeInterval_target_selector_userInfo_repeats(1.0, Probe,
+    objcselector('probe:'), nil, False);
+  NSRunLoop.currentRunLoop.addTimer_forMode(Timer, NSRunLoopCommonModes);
+  Sub.popUpMenuPositioningItem_atLocation_inView(nil, NSMakePoint(100, 100),
+    FormWindow(First).contentView);
+  Settle;
+  WriteLn('Window menu: ', OpenedTitles);
+  Check((Pos('|Show Previous Tab|Show Next Tab|Move Tab to New Window|Merge All Windows|Arrange Tabs By|',
+    OpenedTitles) > 0) and (CountTitled(Sub, 'Show Next Tab') = 1), 'the tab commands come once, then Arrange Tabs By');
+  Check(MergeThenArrange, 'Arrange Tabs By follows Merge All Windows');
+  Check(not DoubledSeparator, 'the open menu has no doubled separator');
+  Check(Pos('|Enter Full Screen|', OpenedTitles) = 0, 'the Window menu has no full-screen command');
+  Version.majorVersion := 15;
+  Version.minorVersion := 0;
+  Version.patchVersion := 0;
+  if NSProcessInfo.processInfo.isOperatingSystemAtLeastVersion(Version) then
+    Check((Pos('|Fill|', OpenedTitles) > 0) and (Pos('|Center|', OpenedTitles) > 0) and
+      (Pos('|Move & Resize|', OpenedTitles) > 0) and (Pos('|Full Screen Tile|', OpenedTitles) > 0),
+      'AppKit adds Fill, Center, Move & Resize and Full Screen Tile');
+  Probe.release;
 end;
 
 function ChartIn(Form: TForm): TPanel;
@@ -272,6 +422,21 @@ begin
     (ChartTabPosition(Third) = 2), 'each chart window knows where its tab stands');
   Check(NSArray(FormWindow(First).performSelector(objcselector('tabbedWindows'))).lastObject =
     FormWindow(Third), 'a new chart window is the last tab');
+  First.Caption := 'Chart_9';
+  SelectChartWindow(Second);
+  Settle;
+  ArrangeChartTabsByName(First);
+  Settle;
+  Check((ChartTabPosition(Second) = 0) and (ChartTabPosition(Third) = 1) and
+    (ChartTabPosition(First) = 2), 'Arrange Tabs By Name orders the tabs by name');
+  Check(SelectedWindow(FormWindow(First)) = FormWindow(Second), 'arranging keeps the selected tab');
+  ArrangeChartTabsByOpeningOrder(Third);
+  Settle;
+  Check((ChartTabPosition(First) = 0) and (ChartTabPosition(Second) = 1) and
+    (ChartTabPosition(Third) = 2), 'Arrange Tabs By Opening Order restores the opening order');
+  Check(SelectedWindow(FormWindow(First)) = FormWindow(Second), 'the selected tab stays selected');
+  First.Caption := 'Chart_1';
+  CheckWindowMenu;
   if GetEnvironmentVariable('CHART_TABS_FREE_TABBED') = '' then
   begin
     DetachChartWindow(Third);

@@ -191,3 +191,44 @@ def test_toolbars_refit_when_a_chart_window_resizes() -> None:
     body = procedure("ChartTabResize")
     assert "PanelTop.Parent = Sender" in body
     assert "FormResize(" in body
+
+
+def test_window_menu_follows_safari_on_macos() -> None:
+    """Charts in tabs get Safari's Window menu (ChartTabs.swift, checked
+    natively): Minimize, Zoom, AppKit's Fill, Center, Move & Resize and Full
+    Screen Tile, the tab commands, Arrange Tabs By and Bring All to Front."""
+    enable = procedure("EnableChartTabs")
+    assert "InstallChartWindowMenu(SubWindow);" in enable
+    assert enable.index("InstallChartWindowMenu(SubWindow);") < enable.index("HostChartInTab(")
+    # Lazarus may set the main menu again when a chart window activates.
+    activate = procedure("ChartTabActivate")
+    assert activate.index("SetMainMenu(") < activate.index("InstallChartWindowMenu(SubWindow);")
+    for owner, selector in (
+        ("NSWindow", "performMiniaturize"),
+        ("NSWindow", "performZoom"),
+        ("NSWindow", "selectPreviousTab"),
+        ("NSWindow", "selectNextTab"),
+        ("NSWindow", "moveTabToNewWindow"),
+        ("NSWindow", "mergeAllWindows"),
+        ("NSApplication", "arrangeInFront"),
+    ):
+        assert f"#selector({owner}.{selector}(_:))" in SWIFT
+    assert '"Arrange Tabs By"' in SWIFT and '"Opening Order"' in SWIFT
+
+
+def test_show_next_tab_replaces_next_chart() -> None:
+    """Next chart cycled charts in opening order with Control-Tab; Show Next Tab
+    follows the tab bar and takes Control-Tab, and macOS lists the chart
+    windows, so the Lazarus chart list stays out of the Window menu."""
+    enable = procedure("EnableChartTabs")
+    assert "MenuNextChild.ShortCut := 0;" in enable
+    assert "MenuNextChild.Visible := False;" in enable
+    shortcuts = procedure("ApplyKeyboardShortcuts")
+    assert shortcuts.index("OriginalShortCuts.Count - 1") < shortcuts.index(
+        "MenuNextChild.ShortCut := 0;"
+    )
+    assert re.search(
+        r"if not ChartTabsAvailable then\s*\{\$endif\}\s*"
+        r"MultiFrame1\.WindowList := SubWindow;",
+        MAIN,
+    )
