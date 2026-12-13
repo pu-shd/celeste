@@ -528,7 +528,11 @@ type
     procedure SyncChartTabTitles;
     procedure SyncMainBounds;
     procedure DisbandChartTabs;
+    procedure ChartTabKeyDown(Sender: TObject; var Key: word; Shift: TShiftState);
+    procedure ChartTabResize(Sender: TObject);
+    procedure OrderPagesByTabs;
     {$endif}
+    procedure HandleChartKey(var Key: word; Shift: TShiftState; TextFocused: boolean);
     procedure MosaicExecute(Sender: TObject);
     procedure MouseModeExecute(Sender: TObject);
     procedure MultiFrame1CreateChild(Sender: TObject);
@@ -6755,6 +6759,11 @@ begin
       Caption := basecaption + ' - ' + MultiFrame1.ActiveChild.Caption;
     for i := 0 to numscript - 1 do
       Fscript[i].ChartRefreshEvent(MultiFrame1.ActiveChild.Caption, txt);
+    {$ifdef LCLCocoa}
+    // The visible title is the tab's; the main window is hidden.
+    if ChartTabsOn then
+      SyncChartTabTitles;
+    {$endif}
   end;
 end;
 
@@ -9162,6 +9171,10 @@ begin
   try
     SavePrivateConfig(configfile);
     SaveQuickSearch(configfile);
+    {$ifdef LCLCocoa}
+    if ChartTabsOn then
+      OrderPagesByTabs;
+    {$endif}
     for i:=0 to TabControl1.PageCount-1 do begin
       cname:=TabControl1.Pages[i].Caption;
       for j:=0 to MultiFrame1.ChildCount - 1 do begin
@@ -12659,6 +12672,13 @@ end;
 
 procedure Tf_main.FormKeyDown(Sender: TObject; var Key: word; Shift: TShiftState);
 begin
+  HandleChartKey(Key, Shift, (Activecontrol <> nil) and ((Activecontrol.Name <> '') and
+    (Activecontrol.Name <> 'MultiFrame1') and (Activecontrol.Name <> 'PanelTop') and
+    (Activecontrol.Name <> 'PanelLeft') and (Activecontrol.Name <> 'PanelRight')));
+end;
+
+procedure Tf_main.HandleChartKey(var Key: word; Shift: TShiftState; TextFocused: boolean);
+begin
   if key=VK_MENU then exit;
   if cfgm.KioskMode then
   begin
@@ -12682,10 +12702,7 @@ begin
       end;
     end;
   end;
-  if cfgm.KioskMode or ((Activecontrol <> nil) and ((Activecontrol.Name <> '') and
-    (Activecontrol.Name <> 'MultiFrame1') and (Activecontrol.Name <> 'PanelTop') and
-    (Activecontrol.Name <> 'PanelLeft') and (Activecontrol.Name <> 'PanelRight')))
-  then
+  if cfgm.KioskMode or TextFocused or not (MultiFrame1.ActiveObject is Tf_chart) then
     exit
   else
     (MultiFrame1.ActiveObject as Tf_chart).CKeyDown(Key, Shift);
@@ -12810,6 +12827,18 @@ begin
   else
     WindowState := wsNormal;
 {$else}
+  {$ifdef LCLCocoa}
+  // While charts are tabs the main window is hidden; the chart window shown
+  // takes the main window's place.
+  if ChartTabsOn and (ChartTabForm(MultiFrame1.ActiveChild) <> nil) then
+  begin
+    if MenuFullScreen.Checked then
+      ChartTabForm(MultiFrame1.ActiveChild).WindowState := wsMaximized
+    else
+      ChartTabForm(MultiFrame1.ActiveChild).WindowState := wsNormal;
+    exit;
+  end;
+  {$endif}
   if MenuFullScreen.Checked then
     WindowState := wsMaximized
   else
@@ -13334,17 +13363,22 @@ begin
 end;
 
 procedure Tf_main.MoveChromeTo(Host: TWinControl);
+var
+  Leaving, Arriving: TChildFrame;
 begin
   if (Host = nil) or (PanelTop.Parent = Host) then
     exit;
+  Leaving := nil;
+  if PanelTop.Parent is TCustomForm then
+    Leaving := ChartFrameOf(TCustomForm(PanelTop.Parent));
+  Arriving := nil;
+  if Host is TCustomForm then
+    Arriving := ChartFrameOf(TCustomForm(Host));
   Host.DisableAlign;
   try
-    PanelTop.Parent := Host;
-    PanelBottom.Parent := Host;
-    PanelLeft.Parent := Host;
-    PanelRight.Parent := Host;
-    ScriptPanel.Parent := Host;
-    Splitter1.Parent := Host;
+    // The chart left behind keeps its size, so a tab switch redraws nothing.
+    MoveChartChrome([PanelTop, PanelBottom, PanelLeft, PanelRight, ScriptPanel,
+      Splitter1], Host, Leaving, Arriving);
     Splitter1.Left := ScriptPanel.Left + ScriptPanel.Width;
   finally
     Host.EnableAlign;
@@ -13375,6 +13409,9 @@ begin
     form.BoundsRect := BoundsRect;
   form.OnActivate := ChartTabActivate;
   form.OnCloseQuery := ChartTabCloseQuery;
+  form.OnResize := ChartTabResize;
+  // Chart keys went through the main window's key preview.
+  WireChartKeys(form, ChartTabKeyDown);
   cp.Parent := form;
   cp.Align := alClient;
   cp.Visible := True;
@@ -13422,7 +13459,65 @@ begin
     CocoaWidgetSetMenuService.SetMainMenu(MainMenu1.Handle, MainMenu1);
   MoveChromeTo(TCustomForm(Sender));
   if MultiFrame1.ActiveChild <> cp then
+  begin
     MultiFrame1.SetActiveChild(cp.Tag);
+    // Selecting a chart focuses it, as SelectChart does; a window that only
+    // comes back to the front keeps its focus, such as a search being typed.
+    if cp.CanFocus then
+      cp.SetFocus;
+  end;
+end;
+
+procedure Tf_main.ChartTabKeyDown(Sender: TObject; var Key: word; Shift: TShiftState);
+var
+  ac: TWinControl;
+  cp: TChildFrame;
+begin
+  // As in the main window: keys stay with a text being edited and with a
+  // named toolbar or script control that has the focus.
+  ac := TCustomForm(Sender).ActiveControl;
+  cp := ChartFrameOf(TCustomForm(Sender));
+  HandleChartKey(Key, Shift, ChartWindowEditingText(TCustomForm(Sender)) or
+    ((ac <> nil) and (ac.Name <> '') and (ac <> PanelTop) and (ac <> PanelLeft) and
+    (ac <> PanelRight) and not ((cp <> nil) and ((ac = cp) or cp.IsParentOf(ac)))));
+end;
+
+procedure Tf_main.ChartTabResize(Sender: TObject);
+begin
+  // Only the window that has the toolbars fits them to its width.
+  if PanelTop.Parent = Sender then
+    FormResize(Sender);
+end;
+
+procedure Tf_main.OrderPagesByTabs;
+var
+  i, j: integer;
+  pos: array of integer;
+  t: integer;
+begin
+  // The hidden tab pages give the order charts are saved in; follow the tab
+  // bar, where tabs can be dragged into another order. Ties (charts moved to
+  // other windows) keep their order.
+  SetLength(pos, TabControl1.PageCount);
+  for i := 0 to TabControl1.PageCount - 1 do
+  begin
+    pos[i] := MaxInt;
+    for j := 0 to MultiFrame1.ChildCount - 1 do
+      if MultiFrame1.Childs[j].Caption = TabControl1.Pages[i].Caption then
+        pos[i] := ChartTabPosition(ChartTabForm(MultiFrame1.Childs[j]));
+  end;
+  for i := 1 to TabControl1.PageCount - 1 do
+  begin
+    j := i;
+    while (j > 0) and (pos[j - 1] > pos[j]) do
+    begin
+      TabControl1.Pages[j].PageIndex := j - 1;
+      t := pos[j];
+      pos[j] := pos[j - 1];
+      pos[j - 1] := t;
+      Dec(j);
+    end;
+  end;
 end;
 
 procedure Tf_main.ChartTabCloseQuery(Sender: TObject; var CanClose: boolean);
@@ -13504,6 +13599,8 @@ begin
     begin
       form.OnActivate := nil;
       form.OnCloseQuery := nil;
+      form.OnResize := nil;
+      form.OnKeyDown := nil;
       DetachChartWindow(form);
       form.Hide;
       form.Release;

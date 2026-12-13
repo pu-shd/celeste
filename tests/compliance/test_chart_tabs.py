@@ -114,3 +114,80 @@ def test_a_new_chart_tab_gets_the_toolbars() -> None:
     body = procedure("HostChartInTab")
     assert body.index("AdoptChartWindow(form, beside)") < body.index("MoveChromeTo(form)")
     assert "cp = MultiFrame1.ActiveChild" in body
+
+
+def cocoa_block(body: str) -> str:
+    start = body.index("{$ifdef LCLCocoa}")
+    return body[start : body.index("{$endif}", start)]
+
+
+def test_switching_tabs_keeps_each_chart_size() -> None:
+    """Regression: the toolbars left one chart window for another on every tab
+    switch, so both charts resized and redrew. Each redraw added an undo step,
+    and the hidden chart could write its object to the status bar. The chart
+    left behind now keeps its size (MoveChartChrome, checked natively)."""
+    body = procedure("MoveChromeTo")
+    assert "MoveChartChrome([PanelTop, PanelBottom, PanelLeft, PanelRight, ScriptPanel," in body
+    assert "ChartFrameOf(TCustomForm(PanelTop.Parent))" in body
+    assert ".Parent := Host" not in body
+
+
+def test_tab_title_follows_the_chart_position() -> None:
+    """Regression: with the position shown in the title, only the hidden main
+    window's title followed the chart; the tab kept the position it had when
+    it was selected."""
+    body = procedure("SetTitleMessage")
+    assert "SyncChartTabTitles;" in cocoa_block(body)
+
+
+def test_keys_typed_in_a_chart_tab_reach_the_chart() -> None:
+    """Regression: chart keys (arrows, Page Up and Down, the FOV numbers) went
+    through the main window's key preview, and the main window is hidden in tab
+    mode, so they no longer moved the chart."""
+    host = procedure("HostChartInTab")
+    assert "WireChartKeys(form, ChartTabKeyDown);" in host
+    keys = procedure("ChartTabKeyDown")
+    assert "ChartWindowEditingText(TCustomForm(Sender))" in keys
+    assert "HandleChartKey(" in keys
+    assert "HandleChartKey(" in procedure("FormKeyDown")
+    assert "CKeyDown(Key, Shift)" in procedure("HandleChartKey")
+
+
+def test_selecting_a_tab_focuses_its_chart() -> None:
+    """Regression: selecting a chart tab left keyboard focus where it was;
+    selecting a chart has always focused it (SelectChart)."""
+    body = procedure("ChartTabActivate")
+    focus = body.index("cp.SetFocus")
+    assert body.index("SetActiveChild(cp.Tag)") < focus
+
+
+def test_charts_save_in_tab_order() -> None:
+    """Regression: charts were saved in the order they were opened, so tabs
+    dragged into another order came back in the old order at the next launch."""
+    body = procedure("SaveDefault")
+    assert "OrderPagesByTabs;" in cocoa_block(body)
+    assert "ChartTabPosition(" in procedure("OrderPagesByTabs")
+
+
+def test_full_screen_uses_the_visible_chart_window() -> None:
+    """Regression: View > Full Screen maximized the main window, which is
+    hidden while charts are tabs."""
+    match = re.search(
+        r"\{\$else\}\s*\{\$ifdef LCLCocoa\}(.*?)\{\$endif\}", procedure_unix_fullscreen(), re.S
+    )
+    assert match
+    assert "ChartTabForm(MultiFrame1.ActiveChild)" in match.group(1)
+
+
+def procedure_unix_fullscreen() -> str:
+    start = MAIN.index("{$ifdef unix}\nprocedure Tf_main.ViewFullScreenExecute")
+    return MAIN[start : MAIN.index("\nend;", start)]
+
+
+def test_toolbars_refit_when_a_chart_window_resizes() -> None:
+    """Regression: toolbars wrapped their buttons only when the main window
+    resized, and the main window is hidden while charts are tabs."""
+    assert "form.OnResize := ChartTabResize;" in procedure("HostChartInTab")
+    body = procedure("ChartTabResize")
+    assert "PanelTop.Parent = Sender" in body
+    assert "FormResize(" in body
