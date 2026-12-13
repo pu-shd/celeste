@@ -3052,6 +3052,10 @@ begin
     if VerboseMsg then
       WriteTrace(step);
     TabControl1.Visible := False;
+    {$ifdef LCLCocoa}
+    // With chart tabs, macOS lists the chart windows in the Window menu.
+    if not ChartTabsAvailable then
+    {$endif}
     MultiFrame1.WindowList := SubWindow;
     MultiFrame1.KeepLastChild := True;
     ChildControl.Visible := False;
@@ -13313,6 +13317,9 @@ begin
       TMenuItem(c).ShortCut :=
         KeyboardShortCut(StrToInt(OriginalShortCuts[i]), NativeKeyboardShortcuts);
   end;
+  // Show Next Tab has Control-Tab while charts are tabs.
+  if ChartTabsOn then
+    MenuNextChild.ShortCut := 0;
 end;
 
 procedure Tf_main.GeneralSettingsChange;
@@ -13437,6 +13444,11 @@ begin
     exit;
   ChartTabsOn := True;
   SetChartTabRequest(NewChartTab);
+  // Window > Show Next Tab and Show Previous Tab (Control-Tab) follow the tab
+  // bar and replace Next chart.
+  MenuNextChild.ShortCut := 0;
+  MenuNextChild.Visible := False;
+  InstallChartWindowMenu(SubWindow);
   MultiFrame1.Maximized := True;
   active := MultiFrame1.ActiveChild;
   for i := 0 to MultiFrame1.ChildCount - 1 do
@@ -13457,6 +13469,7 @@ begin
   // A form without its own menu clears the menu bar when it activates.
   if MainMenu1.HandleAllocated then
     CocoaWidgetSetMenuService.SetMainMenu(MainMenu1.Handle, MainMenu1);
+  InstallChartWindowMenu(SubWindow);
   MoveChromeTo(TCustomForm(Sender));
   if MultiFrame1.ActiveChild <> cp then
   begin
