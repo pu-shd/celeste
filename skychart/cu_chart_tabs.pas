@@ -13,7 +13,7 @@ unit cu_chart_tabs;
 
 interface
 
-uses Classes, Forms, CocoaAll;
+uses Classes, Types, Controls, Forms, CocoaAll;
 
 type
   TChartTabsActionsProtocol = objcprotocol external name 'CDCChartTabsActions' (NSObjectProtocol)
@@ -39,6 +39,20 @@ function ChartTabCount(Form: TCustomForm): Integer;
 procedure MatchWindowFrame(Target, Source: TCustomForm);
 { Called for the tab bar's + button and Window > New Tab. }
 procedure SetChartTabRequest(Request: TChartTabRequest);
+{ Where Form's tab stands in its tab group, from 0 at the left. }
+function ChartTabPosition(Form: TCustomForm): Integer;
+{ Moves the shared toolbars (Chrome) into Host. Leaving is the chart of the
+  window the toolbars leave and Arriving the chart in Host; either may be nil.
+  The chart left behind keeps its size and Arriving fills what the toolbars
+  leave free, so switching tabs neither resizes nor redraws a chart. }
+procedure MoveChartChrome(const Chrome: array of TControl; Host: TWinControl;
+  Leaving, Arriving: TControl);
+{ Sends the keys typed in a chart window to OnKey first, as the main
+  window's key preview did when charts shared it. }
+procedure WireChartKeys(Form: TCustomForm; OnKey: TKeyEvent);
+{ Whether text is being edited in Form's window, so keys belong to the text
+  field and not to the chart. }
+function ChartWindowEditingText(Form: TCustomForm): Boolean;
 
 implementation
 
@@ -146,6 +160,64 @@ begin
   if Actions = nil then
     Actions := TChartTabActions.alloc.init;
   Tabs.performSelector_withObject(objcselector('setActions:'), Actions);
+end;
+
+function ChartTabPosition(Form: TCustomForm): Integer;
+var
+  Window: NSWindow;
+  Tabbed: NSArray;
+begin
+  Result := 0;
+  Window := FormWindow(Form);
+  if (Tabs = nil) or (Window = nil) then
+    Exit;
+  Tabbed := NSArray(Window.performSelector(objcselector('tabbedWindows')));
+  if (Tabbed <> nil) and (Tabbed.indexOfObject(Window) <> NSNotFound) then
+    Result := Tabbed.indexOfObject(Window);
+end;
+
+procedure MoveChartChrome(const Chrome: array of TControl; Host: TWinControl;
+  Leaving, Arriving: TControl);
+var
+  i: Integer;
+  Kept: TRect;
+begin
+  // A chart that follows its window's layout grows when the toolbars leave
+  // and shrinks when they come back; each resize redraws it.
+  if Leaving <> nil then
+  begin
+    // Lazarus puts a control back at its base bounds when its alignment
+    // ends; make the current bounds the base so the chart does not move.
+    Kept := Leaving.BoundsRect;
+    Leaving.UpdateBaseBounds(True, True, False);
+    Leaving.Align := alNone;
+    Leaving.BoundsRect := Kept;
+  end;
+  Host.DisableAlign;
+  try
+    for i := 0 to High(Chrome) do
+      Chrome[i].Parent := Host;
+    if Arriving <> nil then
+      Arriving.Align := alClient;
+  finally
+    Host.EnableAlign;
+  end;
+end;
+
+procedure WireChartKeys(Form: TCustomForm; OnKey: TKeyEvent);
+begin
+  Form.KeyPreview := True;
+  Form.OnKeyDown := OnKey;
+end;
+
+function ChartWindowEditingText(Form: TCustomForm): Boolean;
+var
+  Window: NSWindow;
+begin
+  // Text fields edit through the window's field editor, an NSText.
+  Window := FormWindow(Form);
+  Result := (Window <> nil) and (Window.firstResponder <> nil) and
+    Window.firstResponder.isKindOfClass(NSText);
 end;
 
 end.

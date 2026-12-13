@@ -225,3 +225,21 @@ Linux and Windows keep the Lazarus tabs and the floating chart windows.
 Swift object, so a change to it rebuilds that object.
 The prior reviewed blobs were `9551fed0d34a2d3be9a3a5edc9aa2178e3df6b49` for
 `pu_main.pas` and `89b6fdccba9bec641df0fb4a2a4edc2c28bc527c` for `Makefile.in`.
+
+### Chart tabs keep each chart's own behavior
+
+Tab mode keeps what a chart did when charts shared the main window:
+
+- Switching tabs resizes no chart. The chart left in a background tab keeps
+  its size, so a switch does not redraw it. A redraw adds an undo step, and a
+  hidden chart could write its object to the status bar.
+- The tab title follows the chart position when Display the chart position in
+  the title is on.
+- Chart keys typed in a chart tab reach the chart, except while a text field
+  is edited or a named toolbar or script control has the focus.
+- Selecting a tab focuses its chart.
+- Charts save in tab order, so tabs dragged into another order keep it.
+- View > Full Screen maximizes the chart window that is shown.
+- The toolbars fit their buttons again when a chart window is resized.
+
+The prior reviewed blob was `cdb9b273324bdac8cf501a738c54238ca4e7acb9` for `pu_main.pas`.
