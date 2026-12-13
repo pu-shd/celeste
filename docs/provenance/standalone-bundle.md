@@ -286,3 +286,15 @@ systems keep them.
 
 The prior reviewed blobs were `b29fd702f89bb5345d9958b1d1b849dca17c24b6` for `pu_main.pas` and
 `09f98d661702c4bd7a791a2e333934cdf1ee191b` for `fu_config_system.pas`.
+
+### Restarting from any install path
+
+After a change that needs a restart, the main form used to run its own path
+through the shell (`ExecNoWait(ParamStr(0))`), unquoted. A path with a space
+in it, such as a bundle named "Celeste Test.app" or a folder named "My Apps",
+was split by the shell, and Celeste quit without opening again. On Unix it
+now starts its executable directly with `RestartProcess`
+(`skychart/cu_restart.pas`), which passes the path as one argument and runs
+no shell; other systems keep the previous launcher.
+
+The prior reviewed blob was `6520b126c040468a3e192f6adbab8dffe76b4f73` for `pu_main.pas`.

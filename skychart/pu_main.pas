@@ -953,7 +953,7 @@ implementation
 
 {$R *.lfm}
 
-uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation,
+uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation, cu_restart,
   {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
@@ -3310,7 +3310,7 @@ begin
     CloseCalcephSat;
     CloseCalcephBody;
     if NeedRestart then
-      ExecNoWait(ParamStr(0));
+      RestartProcess(ParamStr(0));
     if VerboseMsg then
       WriteTrace('Destroy Cursor');
     if CursorImage1 <> nil then
