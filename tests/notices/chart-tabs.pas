@@ -12,17 +12,28 @@ program ChartTabsTest;
   - a chart window leaves its tab group before Lazarus frees it, because
     freeing a tabbed form resizes its scroll view after its scroll bars
     are gone (an access violation when Celeste quit after closing a chart);
+  - the shared toolbars move between chart windows without resizing either
+    chart: a resize redraws the chart, adds an undo step and lets a hidden
+    chart write the status bar, all on a plain tab switch;
+  - keys typed in a chart window reach the chart, as the main window's key
+    preview did, unless a text field is being edited;
+  - a chart window knows where its tab stands, so charts save in tab order;
   - without the Swift object every call does nothing. }
 
 {$mode objfpc}{$H+}
 {$modeswitch objectivec1}
 
-uses Interfaces, Classes, Forms, SysUtils, CocoaAll, cu_chart_tabs;
+uses Interfaces, Classes, Controls, Forms, ExtCtrls, StdCtrls, LCLType, SysUtils, CocoaAll,
+  cu_chart_tabs;
 
 type
   TRequests = class
     Count: Integer;
+    LastKey: Word;
+    Resizes: Integer;
     procedure NewTab;
+    procedure KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure Resized(Sender: TObject);
   end;
 
 var
@@ -33,6 +44,19 @@ var
 procedure TRequests.NewTab;
 begin
   Inc(Count);
+end;
+
+procedure TRequests.KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+begin
+  LastKey := Key;
+end;
+
+procedure TRequests.Resized(Sender: TObject);
+begin
+  if GetEnvironmentVariable('CHART_TABS_DEBUG') <> '' then
+    WriteLn(TControl(Sender).Parent.Caption, ' ', TControl(Sender).Left, ',', TControl(Sender).Top, ' ',
+      TControl(Sender).Width, 'x', TControl(Sender).Height);
+  Inc(Resizes);
 end;
 
 procedure Check(Condition: Boolean; const Description: string);
@@ -81,9 +105,119 @@ begin
     Result := NSObject(Group.performSelector(objcselector('selectedWindow')));
 end;
 
+function ChartIn(Form: TForm): TPanel;
+begin
+  Result := TPanel.Create(Form);
+  Result.Parent := Form;
+  Result.Align := alClient;
+end;
+
+procedure CheckChrome;
+var
+  A, B: TForm;
+  ChartA, ChartB: TPanel;
+  Top, Left: TPanel;
+  Chrome: array[0..1] of TControl;
+  i: Integer;
+begin
+  A := MakeForm('Chart_A');
+  B := MakeForm('Chart_B');
+  ChartA := ChartIn(A);
+  ChartB := ChartIn(B);
+  Top := TPanel.Create(nil);
+  Top.Height := 40;
+  Top.Align := alTop;
+  Left := TPanel.Create(nil);
+  Left.Width := 30;
+  Left.Align := alLeft;
+  Chrome[0] := Top;
+  Chrome[1] := Left;
+  MoveChartChrome(Chrome, A, nil, ChartA);
+  Settle;
+  Check((ChartA.Width = A.ClientWidth - 30) and (ChartA.Height = A.ClientHeight - 40),
+    'the chart fills what the toolbars leave free');
+  MoveChartChrome(Chrome, B, ChartA, ChartB);
+  Settle;
+  Check((ChartB.Width = B.ClientWidth - 30) and (ChartB.Height = B.ClientHeight - 40),
+    'the chart of the new tab makes room for the toolbars');
+  ChartA.OnResize := @Requests.Resized;
+  ChartB.OnResize := @Requests.Resized;
+  for i := 1 to 3 do
+  begin
+    MoveChartChrome(Chrome, A, ChartB, ChartA);
+    Settle;
+    MoveChartChrome(Chrome, B, ChartA, ChartB);
+    Settle;
+  end;
+  Check(Requests.Resizes = 0, 'switching tabs resizes no chart (' + IntToStr(Requests.Resizes) + ')');
+  Check(ChartA.Width = A.ClientWidth - 30, 'the chart left behind keeps its size');
+  // A window resize still reaches the chart that has the toolbars.
+  B.Width := B.Width + 50;
+  Settle;
+  Check((Requests.Resizes = 1) and (ChartB.Width = B.ClientWidth - 30),
+    'resizing the window resizes its chart');
+  B.Width := B.Width - 50;
+  Settle;
+  Requests.Resizes := 0;
+  MoveChartChrome(Chrome, A, ChartB, ChartA);
+  Settle;
+  Check(Requests.Resizes = 0, 'the chart left in a background tab keeps its size');
+  Check(Top.Parent = A, 'the toolbars moved into the window');
+  ChartA.OnResize := nil;
+  ChartB.OnResize := nil;
+  Top.Parent := nil;
+  Left.Parent := nil;
+  Top.Free;
+  Left.Free;
+  A.Free;
+  B.Free;
+end;
+
+procedure PostKey(Window: NSWindow; Code: Word; const Chars: string);
+var
+  Event: NSEvent;
+  Text: NSString;
+begin
+  Text := NSString.stringWithUTF8String(PChar(Chars));
+  Event := NSEvent.keyEventWithType_location_modifierFlags_timestamp_windowNumber_context_characters_charactersIgnoringModifiers_isARepeat_keyCode(
+    NSKeyDown, NSZeroPoint, 0, 0, Window.windowNumber, nil, Text, Text, False, Code);
+  NSApp.postEvent_atStart(Event, False);
+  Settle;
+end;
+
+procedure CheckKeys;
+var
+  K: TForm;
+  Edit: TEdit;
+  Window: NSWindow;
+begin
+  K := MakeForm('Chart_K');
+  ChartIn(K);
+  Edit := TEdit.Create(K);
+  Edit.Parent := K;
+  Edit.Align := alTop;
+  WireChartKeys(K, @Requests.KeyDown);
+  Window := FormWindow(K);
+  NSApp.activateIgnoringOtherApps(True);
+  Window.makeKeyAndOrderFront(nil);
+  Window.makeFirstResponder(nil);
+  Settle;
+  Check(not ChartWindowEditingText(K), 'no text is edited in a chart window at first');
+  Requests.LastKey := 0;
+  PostKey(Window, 123, #$EF#$9C#$82); // left arrow
+  Check(Requests.LastKey = VK_LEFT, 'an arrow key typed in a chart window reaches the chart (' +
+    IntToStr(Requests.LastKey) + ')');
+  Edit.SetFocus;
+  Settle;
+  Check(ChartWindowEditingText(K), 'a text field being edited keeps its keys');
+  K.Free;
+end;
+
 begin
   Application.Initialize;
   Requests := TRequests.Create;
+  CheckChrome;
+  CheckKeys;
   SetChartTabRequest(@Requests.NewTab);
   First := MakeForm('Chart_1');
   Second := MakeForm('Chart_2');
@@ -96,6 +230,7 @@ begin
     SelectChartWindow(First);
     Check(ChartTabCount(First) = 1, 'without Swift a chart window stays alone');
     Check(Requests.Count = 0, 'without Swift nothing asks for a tab');
+    Check(ChartTabPosition(Second) = 0, 'without Swift every chart window stands first');
     WriteLn('PASS: without the Swift object chart windows stay untabbed');
     Halt(0);
   end;
@@ -133,6 +268,8 @@ begin
   AdoptChartWindow(Third, First);
   Settle;
   Check(ChartTabCount(First) = 3, 'a third chart window joins the group');
+  Check((ChartTabPosition(First) = 0) and (ChartTabPosition(Second) = 1) and
+    (ChartTabPosition(Third) = 2), 'each chart window knows where its tab stands');
   Check(NSArray(FormWindow(First).performSelector(objcselector('tabbedWindows'))).lastObject =
     FormWindow(Third), 'a new chart window is the last tab');
   if GetEnvironmentVariable('CHART_TABS_FREE_TABBED') = '' then
