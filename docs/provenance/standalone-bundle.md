@@ -243,3 +243,23 @@ Tab mode keeps what a chart did when charts shared the main window:
 - The toolbars fit their buttons again when a chart window is resized.
 
 The prior reviewed blob was `cdb9b273324bdac8cf501a738c54238ca4e7acb9` for `pu_main.pas`.
+
+### The macOS Window menu while charts are tabs
+
+The Window menu becomes the application's Window menu, laid out as Safari's
+(`skychart/macos/ChartTabs.swift`):
+
+- Minimize (Command-M) and Zoom, then the items macOS adds itself: Fill,
+  Center, Move & Resize, Full Screen Tile and moving to another display.
+- Celeste's Sync chart, Track and Lock chart.
+- Show Previous Tab and Show Next Tab (Control-Shift-Tab and Control-Tab),
+  Move Tab to New Window, Merge All Windows and Arrange Tabs By (Name or
+  Opening Order). The selected tab stays selected when tabs are arranged.
+- Bring All to Front, then the list of windows macOS keeps.
+
+Show Next Tab follows the tab bar, so Next chart is hidden and gives up
+Control-Tab, and the Lazarus chart list leaves the menu. The full-screen
+command stays in the View menu. macOS shows its own items in English, as the
+bundle has no localizations; Celeste's added items match them.
+
+The prior reviewed blob was `b6a97340a0786b1c6ce46462f029bf7fbbc82af0` for `pu_main.pas`.
