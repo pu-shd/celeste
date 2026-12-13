@@ -22,6 +22,10 @@ program ChartTabsTest;
     what AppKit adds (Fill, Center, Move & Resize, Full Screen Tile), the tab
     commands, Arrange Tabs By, Bring All to Front, no doubled separators; Arrange Tabs By orders tabs by name or by opening order and
     keeps the selected tab;
+  - AppKit's window commands appear once however often a tab is selected:
+    selecting a tab installs the menu again, and making the same menu the
+    Window menu again had AppKit add Fill, Center, Move & Resize, Full Screen
+    Tile and Bring All to Front's alternates once more, a copy per tab;
   - without the Swift object every call does nothing. }
 
 {$mode objfpc}{$H+}
@@ -161,6 +165,19 @@ begin
   Probed.cancelTracking;
 end;
 
+function Occurrences(const Part, Text: string): Integer;
+var
+  At: Integer;
+begin
+  Result := 0;
+  At := Pos(Part, Text);
+  while At > 0 do
+  begin
+    Inc(Result);
+    At := Pos(Part, Text, At + 1);
+  end;
+end;
+
 function CountTitled(Menu: NSMenu; const Title: string): Integer;
 var
   i: Integer;
@@ -181,6 +198,19 @@ var
   Probe: TMenuProbe;
   Timer: NSTimer;
   Version: NSOperatingSystemVersion;
+  Tab: TForm;
+  Tabs: array[0..2] of TForm;
+
+  procedure OpenMenu;
+  begin
+    OpenedTitles := '';
+    Timer := NSTimer.timerWithTimeInterval_target_selector_userInfo_repeats(1.0, Probe,
+      objcselector('probe:'), nil, False);
+    NSRunLoop.currentRunLoop.addTimer_forMode(Timer, NSRunLoopCommonModes);
+    Sub.popUpMenuPositioningItem_atLocation_inView(nil, NSMakePoint(100, 100),
+      FormWindow(First).contentView);
+    Settle;
+  end;
 
   procedure AddItem(const Caption: string; Visible: Boolean = True);
   begin
@@ -233,12 +263,7 @@ begin
   Settle;
   Probed := Sub;
   Probe := TMenuProbe.alloc.init;
-  Timer := NSTimer.timerWithTimeInterval_target_selector_userInfo_repeats(1.0, Probe,
-    objcselector('probe:'), nil, False);
-  NSRunLoop.currentRunLoop.addTimer_forMode(Timer, NSRunLoopCommonModes);
-  Sub.popUpMenuPositioningItem_atLocation_inView(nil, NSMakePoint(100, 100),
-    FormWindow(First).contentView);
-  Settle;
+  OpenMenu;
   WriteLn('Window menu: ', OpenedTitles);
   Check((Pos('|Show Previous Tab|Show Next Tab|Move Tab to New Window|Merge All Windows|Arrange Tabs By|',
     OpenedTitles) > 0) and (CountTitled(Sub, 'Show Next Tab') = 1), 'the tab commands come once, then Arrange Tabs By');
@@ -252,6 +277,28 @@ begin
     Check((Pos('|Fill|', OpenedTitles) > 0) and (Pos('|Center|', OpenedTitles) > 0) and
       (Pos('|Move & Resize|', OpenedTitles) > 0) and (Pos('|Full Screen Tile|', OpenedTitles) > 0),
       'AppKit adds Fill, Center, Move & Resize and Full Screen Tile');
+
+  // Selecting each tab sets the main menu and installs the Window menu again.
+  Tabs[0] := Second;
+  Tabs[1] := First;
+  Tabs[2] := Third;
+  for Tab in Tabs do
+  begin
+    SelectChartWindow(Tab);
+    Settle;
+    NSApp.setMainMenu(NSMenu(Menu.Handle));
+    InstallChartWindowMenu(WindowItem);
+  end;
+  SelectChartWindow(First);
+  Settle;
+  OpenMenu;
+  WriteLn('Window menu after tab switches: ', OpenedTitles);
+  Check((Occurrences('|Fill|', OpenedTitles) <= 1) and (Occurrences('|Center|', OpenedTitles) <= 1) and
+    (Occurrences('|Move & Resize|', OpenedTitles) <= 1) and
+    (Occurrences('|Full Screen Tile|', OpenedTitles) <= 1) and
+    (Occurrences('|Arrange in Front|', OpenedTitles) <= 1) and
+    (Occurrences('|Bring All to Front|', OpenedTitles) = 1),
+    'after tab switches the window commands still appear once');
   Probe.release;
 end;
 

@@ -232,3 +232,12 @@ def test_show_next_tab_replaces_next_chart() -> None:
         r"MultiFrame1\.WindowList := SubWindow;",
         MAIN,
     )
+
+
+def test_window_commands_appear_once_however_often_tabs_switch() -> None:
+    """Every tab switch installs the Window menu again. Making the same menu
+    NSApp.windowsMenu again had AppKit add Fill, Center, Move & Resize, Full
+    Screen Tile and Arrange in Front once more, a copy per tab, so the menu is
+    only assigned when it is not already the Window menu."""
+    assert "if NSApp.windowsMenu !== menu {" in SWIFT
+    assert SWIFT.count("NSApp.windowsMenu = menu") == 1

@@ -115,7 +115,7 @@ public final class WindowMenu: NSObject, NSMenuItemValidation {
     private var tidying = false
 
     /// Adds Celeste's items to `menu` once and makes it the Window menu. Lazarus may set the
-    /// main menu again, so calling it again only makes `menu` the Window menu.
+    /// main menu again, so calling it again only makes sure `menu` is the Window menu.
     @objc(installInMenu:)
     public static func install(in menu: NSMenu) {
         shared.install(menu)
@@ -158,7 +158,12 @@ public final class WindowMenu: NSObject, NSMenuItemValidation {
         if self.menu !== menu || !menu.items.contains(where: { isOurs($0) }) {
             add(to: menu)
         }
-        NSApp.windowsMenu = menu
+        // Making the same menu the Window menu again has AppKit add its window commands
+        // (Fill, Center, Move & Resize, Full Screen Tile, Arrange in Front) once more the
+        // next time it opens, and Celeste installs the menu on every tab switch.
+        if NSApp.windowsMenu !== menu {
+            NSApp.windowsMenu = menu
+        }
         tidy()
     }
 
