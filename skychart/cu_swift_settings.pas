@@ -23,6 +23,13 @@ type
     function nativeKeyboardShortcuts: ObjCBOOL; message 'nativeKeyboardShortcuts';
     procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
     procedure checkForUpdates; message 'checkForUpdates';
+    function databaseFile: NSString; message 'databaseFile';
+    function useDatabaseFile(Path: NSString): NSString; message 'useDatabaseFile:';
+    function checkDatabase: NSString; message 'checkDatabase';
+    function personalDataFolder: NSString; message 'personalDataFolder';
+    function usePersonalDataFolder(Path: NSString): NSString; message 'usePersonalDataFolder:';
+    function screenScaling: ObjCBOOL; message 'screenScaling';
+    procedure setScreenScaling(Value: ObjCBOOL); message 'setScreenScaling:';
   end;
 
   TCelesteSettingsModel = objcclass external name 'CDCSettingsModel' (NSObject)
@@ -37,6 +44,13 @@ type
     procedure setPromptsToSaveOnExit(Value: ObjCBOOL); message 'setPromptsToSaveOnExit:';
     function nativeKeyboardShortcuts: ObjCBOOL; message 'nativeKeyboardShortcuts';
     procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
+    function databaseFile: NSString; message 'databaseFile';
+    function useDatabaseFile(Path: NSString): NSString; message 'useDatabaseFile:';
+    function checkDatabase: NSString; message 'checkDatabase';
+    function personalDataFolder: NSString; message 'personalDataFolder';
+    function usePersonalDataFolder(Path: NSString): NSString; message 'usePersonalDataFolder:';
+    function screenScaling: ObjCBOOL; message 'screenScaling';
+    procedure setScreenScaling(Value: ObjCBOOL); message 'setScreenScaling:';
   end;
 
   TCelesteSettingsWindow = objcclass external name 'CDCSettingsWindow' (NSWindow)
