@@ -412,8 +412,11 @@ a right-click on those bars opens, shows a native sheet
 of Customize Toolbar. It offers what the Toolbar Editor offers, keeps the
 editor's rule that an item is in one bar only, and on Done sends the bars back as
 Toolbar Editor lines, which Celeste lays out and saves as the editor's OK does.
-The same right-click menu offers Customize Toolbar… on the native toolbar's
-buttons, and the Toolbar Editor where neither applies. View > Customize >
+The same right-click menu, whether opened on a button (`ToolButtonMouseUp`, the
+FOV and magnitude handlers) or between buttons (`MDEditToolBar`), offers
+Customize Toolbar… on the native toolbar's buttons, and the Toolbar Editor where
+neither applies. The sheet's tabs follow the bars around the chart: Left, Top,
+Right. View > Customize >
 Toolbar… replaces View > Tool Bar > Customize Toolbar….
 
 The macOS default toolbar leaves out new chart, open, save and print, which the

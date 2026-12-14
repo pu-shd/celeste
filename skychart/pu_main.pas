@@ -556,8 +556,6 @@ type
     procedure MenuCustomizeExtraToolsClick(Sender: TObject);
     procedure PopupCustomizeClick(Sender: TObject);
     procedure SetPopupCustomize(Control: TControl);
-    procedure ExtraBarMouseUp(Sender: TObject; Button: TMouseButton;
-      Shift: TShiftState; X, Y: integer);
     procedure SetMacBarNames;
     procedure ChartTabActivate(Sender: TObject);
     procedure ChartTabCloseQuery(Sender: TObject; var CanClose: boolean);
@@ -2940,11 +2938,8 @@ begin
     MenuCustomizeExtraTools.Caption := 'Extra Tools' + Ellipsis;
     MenuCustomizeExtraTools.OnClick := MenuCustomizeExtraToolsClick;
     MenuCustomize.Add(MenuCustomizeExtraTools);
-    // A right-click on any bar offers its customization.
+    // A right-click on any bar offers its customization (SetPopupCustomize).
     PopupToolbar1.OnClick := PopupCustomizeClick;
-    ToolBarObj.OnMouseUp := ExtraBarMouseUp;
-    ToolBarLeft.OnMouseUp := ExtraBarMouseUp;
-    ToolBarRight.OnMouseUp := ExtraBarMouseUp;
     CocoaConfigMenu.appMenu.customMenus := MacMenu;
     MenuHelpAbout.Visible := False;
     // Quit in the app menu (Command-Q) closes the app through the same
@@ -13832,7 +13827,7 @@ end;
 
 procedure Tf_main.MenuCustomizeExtraToolsClick(Sender: TObject);
 begin
-  OpenExtraTools(0);
+  OpenExtraTools(1);
 end;
 
 procedure Tf_main.SetPopupCustomize(Control: TControl);
@@ -13864,21 +13859,6 @@ begin
     else
       MenuEditToolbarClick(Sender);
   end;
-end;
-
-procedure Tf_main.ExtraBarMouseUp(Sender: TObject; Button: TMouseButton;
-  Shift: TShiftState; X, Y: integer);
-var
-  sp: TPoint;
-begin
-  // A right-click between the buttons of an Extra Tools bar.
-  if Button <> mbRight then
-    exit;
-  PopupToolbar1.Visible := True;
-  PopupToolbar2.Visible := False;
-  SetPopupCustomize(TControl(Sender));
-  sp := TControl(Sender).ClientToScreen(point(x, y));
-  PopupToolbar.PopUp(sp.x, sp.y);
 end;
 
 function Tf_main.ChartFrameOf(Form: TCustomForm): TChildFrame;
@@ -14315,6 +14295,9 @@ begin
       PopupToolbar1.Visible := True;
       PopupToolbar2.Visible := False;
       sp := TToolButton(Sender).ClientToScreen(point(x, y));
+      {$ifdef LCLCocoa}
+      SetPopupCustomize(TControl(Sender));
+      {$endif}
       PopupToolbar.PopUp(sp.x, sp.y);
     end;
   end;

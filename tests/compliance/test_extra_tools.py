@@ -39,7 +39,6 @@ def test_macos_names_and_menus_are_cocoa_only() -> None:
         "ExtraTools: TExtraToolsCustomizer;",
         "MenuCustomize := TMenuItem.Create(Self);",
         "PopupToolbar1.OnClick := PopupCustomizeClick;",
-        "ToolBarLeft.OnMouseUp := ExtraBarMouseUp;",
         "SetMacBarNames;\n  {$endif}\n  // Menu accelerator",
         "SetPopupCustomize(TControl(Sender));",
         "ThinMacMainBar(configmainbar);",
@@ -118,3 +117,27 @@ def test_swift_source_is_built_linted_and_tested() -> None:
         "extra_tools.saved",
     ):
         assert f'@"{check}"' in DRIVER, check
+
+
+def test_every_bar_right_click_offers_its_customization() -> None:
+    """A right-click between a bar's buttons goes through MDEditToolBar on mouse
+    down, not the buttons' mouse-up handler. QA found the left bar offering the
+    Toolbar editor because only the button handlers chose the macOS item."""
+    body = MAIN[MAIN.index("\nimplementation") :]
+    routines = re.findall(r"\nprocedure (Tf_main\.\w+)\(.*?\nend;\n", body, re.S)
+    popups = [name for name in routines if "PopupToolbar.PopUp(" in _routine(MAIN, name)]
+    assert "Tf_main.MDEditToolBar" in popups and "Tf_main.ToolButtonMouseUp" in popups
+    for name in popups:
+        routine = _routine(MAIN, name)
+        at = routine.index("PopupToolbar.PopUp(")
+        assert "SetPopupCustomize(TControl(Sender));" in routine[:at], name
+
+
+def test_sheet_names_extra_tools_bars_in_their_place_order() -> None:
+    """QA: the sheet says "Extra Tools top bar" and its tabs follow the bars
+    around the chart: left, top, right."""
+    assert "static let tabOrder = [1, 0, 2]" in SWIFT
+    assert "ForEach(Self.tabOrder, id: \\.self)" in SWIFT
+    assert '"Extra Tools \\(model.titles[model.selectedBar].lowercased()) bar"' in SWIFT
+    assert 'Text("Drag your favorite items into the \\(barName)…")' in SWIFT
+    assert "OpenExtraTools(1);" in _routine(MAIN, "Tf_main.MenuCustomizeExtraToolsClick")

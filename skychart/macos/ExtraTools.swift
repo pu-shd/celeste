@@ -284,6 +284,14 @@ struct ExtraToolsView: View {
 
     private var barIsVertical: Bool { model.selectedBar != 0 }
 
+    /// The bars as they sit around the chart: left, top, right.
+    static let tabOrder = [1, 0, 2]
+
+    /// "Extra Tools top bar", for the chosen bar.
+    private var barName: String {
+        "Extra Tools \(model.titles[model.selectedBar].lowercased()) bar"
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -293,7 +301,7 @@ struct ExtraToolsView: View {
                     selection: Binding(
                         get: { model.selectedBar }, set: { model.selectBar($0) })
                 ) {
-                    ForEach(0..<3, id: \.self) { index in
+                    ForEach(Self.tabOrder, id: \.self) { index in
                         Text(model.titles[index]).tag(index)
                     }
                 }
@@ -302,14 +310,12 @@ struct ExtraToolsView: View {
                 .frame(width: 360)
                 Spacer()
             }
-            Text("Drag your favorite items into the \(model.titles[model.selectedBar]) bar…")
+            Text("Drag your favorite items into the \(barName)…")
             palette
-            Text("… or drag the default set into the bar.")
+            Text("… or drag the default set into the \(barName).")
             defaultSet
             Text(
-                barIsVertical
-                    ? "\(model.titles[model.selectedBar]) bar, from top to bottom:"
-                    : "\(model.titles[model.selectedBar]) bar:"
+                barIsVertical ? "\(barName), from top to bottom:" : "\(barName):"
             )
             .font(.headline)
             bar
