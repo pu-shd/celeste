@@ -547,6 +547,9 @@ type
     function ChartFrameOf(Form: TCustomForm): TChildFrame;
     function IsChartForm(Form: TCustomForm): boolean;
     procedure SyncNativeToolbar;
+    procedure SetNativeToolbarCatalog;
+    procedure NativeToolbarCustomized(Lines: TStrings);
+    procedure MenuCustomizeToolbarClick(Sender: TObject);
     procedure ChartTabActivate(Sender: TObject);
     procedure ChartTabCloseQuery(Sender: TObject; var CanClose: boolean);
     procedure MoveChromeTo(Host: TWinControl);
@@ -729,6 +732,9 @@ type
     SymbolsApplied: boolean;
     SwiftToolbar: TSwiftToolbarControls;
     NativeToolbar: TNativeMainToolbar;
+    // Customize Toolbar offers the current language's labels.
+    NativeCatalogSet: boolean;
+    MenuCustomizeToolbar: TMenuItem;
     {$endif}
     ConfigTime: Tf_configtime;
     ConfigObservatory: Tf_configobservatory;
@@ -2900,6 +2906,12 @@ begin
     MacItem.ShortCut := Menus.ShortCut(VK_OEM_COMMA, [ssMeta]);
     MacItem.OnClick := ShowMacSettings;
     MacMenu.Add(MacItem);
+    // The main bar is a native toolbar; customize it as in other Mac apps.
+    MenuCustomizeToolbar := TMenuItem.Create(Self);
+    MenuCustomizeToolbar.Caption := 'Customize Toolbar' + Ellipsis;
+    MenuCustomizeToolbar.OnClick := MenuCustomizeToolbarClick;
+    MenuCustomizeToolbar.Enabled := False;
+    SubToolBar.Insert(MenuEditToolbar2.MenuIndex + 1, MenuCustomizeToolbar);
     CocoaConfigMenu.appMenu.customMenus := MacMenu;
     MenuHelpAbout.Visible := False;
     // Quit in the app menu (Command-Q) closes the app through the same
@@ -10156,6 +10168,9 @@ begin
     f_printsetup.SetLang;
     f_print.SetLang;
     f_edittoolbar.SetLang;
+    {$ifdef LCLCocoa}
+    NativeCatalogSet := False;
+    {$endif}
     f_mosaic.SetLang;
     f_prepoint.SetLang;
     for i := 0 to MultiFrame1.ChildCount - 1 do
@@ -13626,9 +13641,57 @@ begin
     NativeToolbar.ImageIcons.Values[ButtonLessStar.Name] := '53';
     NativeToolbar.ImageIcons.Values[ButtonMoreNeb.Name] := '54';
     NativeToolbar.ImageIcons.Values[ButtonLessNeb.Name] := '55';
+    NativeToolbar.OnCustomized := NativeToolbarCustomized;
   end;
   if NativeToolbar <> nil then
+  begin
+    if not NativeCatalogSet then
+      SetNativeToolbarCatalog;
     NativeToolbar.Sync(PanelToolBarMain.Visible, ToolBarMain.ShowCaptions);
+  end;
+  if MenuCustomizeToolbar <> nil then
+    MenuCustomizeToolbar.Enabled := (NativeToolbar <> nil) and NativeToolbar.CanCustomize;
+end;
+
+procedure Tf_main.SetNativeToolbarCatalog;
+var
+  Defaults: TStringList;
+  i: integer;
+begin
+  NativeToolbar.PanelLabels.Values[MagPanel.Name] := rsStarAndNebul;
+  Defaults := TStringList.Create;
+  try
+    for i := 1 to numdefaultmainbar do
+      Defaults.Add(defaultmainbar[i]);
+    // What the Toolbar Editor offers for the main bar, with the same icons.
+    NativeToolbar.SetCatalog([ActionListFile, ActionListEdit, ActionListSetup, ActionListView,
+      ActionListChart, ActionListTelescope, ActionListWindow],
+      [SwiftToolbar.SearchHost, SwiftToolbar.TimeStepHost, SwiftToolbar.TimeUnitHost,
+      MagPanel], [102, 103, 104, 99], Defaults);
+  finally
+    Defaults.Free;
+  end;
+  NativeCatalogSet := True;
+end;
+
+procedure Tf_main.NativeToolbarCustomized(Lines: TStrings);
+begin
+  // As the Toolbar Editor's OK: lay out every bar again and keep the main bar's
+  // lines, which Celeste saves with its configuration.
+  configmainbar.Assign(Lines);
+  nummainbar := configmainbar.Count;
+  f_edittoolbar.LoadToolbar(0, configmainbar);
+  f_edittoolbar.LoadToolbar(1, configobjectbar);
+  f_edittoolbar.LoadToolbar(2, configleftbar);
+  f_edittoolbar.LoadToolbar(3, configrightbar);
+  f_edittoolbar.ActivateToolbar;
+  ViewTopPanel;
+end;
+
+procedure Tf_main.MenuCustomizeToolbarClick(Sender: TObject);
+begin
+  if NativeToolbar <> nil then
+    NativeToolbar.Customize;
 end;
 
 function Tf_main.ChartFrameOf(Form: TCustomForm): TChildFrame;

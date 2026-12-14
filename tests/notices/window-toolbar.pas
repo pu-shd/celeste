@@ -12,6 +12,10 @@ program WindowToolbarTest;
     with the modifier keys; a right-click opens the button's menu;
   - the main bar waits in the hidden container while the native toolbar shows it,
     and comes back when the toolbar goes, keeping its shown or hidden state;
+  - a panel of clickable images is one group item whose segments run the images;
+  - Customize Toolbar offers the actions the Toolbar Editor offers and the
+    controls, with Celeste's default bar as the default set, and a customized
+    toolbar comes back as Toolbar Editor lines, in every chart window;
   - without the Swift object, the main bar stays a Lazarus bar. }
 
 {$mode objfpc}{$H+}
@@ -30,13 +34,20 @@ type
       message 'shownState:in:';
     function isShownIn(Window: NSWindow): ObjCBOOL; message 'isShownIn:';
     function showsLabelsIn(Window: NSWindow): ObjCBOOL; message 'showsLabelsIn:';
+    function allowedNamesIn(Window: NSWindow): NSArray; message 'allowedNamesIn:';
+    function defaultSetNames: NSArray; message 'defaultSetNames';
+    function isCustomizableIn(Window: NSWindow): ObjCBOOL; message 'isCustomizableIn:';
+    procedure insert_at_in(Identifier: NSString; Index: NSInteger; Window: NSWindow);
+      message 'insert:at:in:';
+    procedure removeAt_in(Index: NSInteger; Window: NSWindow); message 'removeAt:in:';
   end;
 
   TRecorder = class
-    Runs, Downs, Ups: string;
+    Runs, Downs, Ups, Lines: string;
     Charts: TList;
     function IsChart(Form: TCustomForm): Boolean;
     procedure Execute(Sender: TObject);
+    procedure Customized(List: TStrings);
     procedure MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
       X, Y: Integer);
     procedure MouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
@@ -69,6 +80,13 @@ end;
 procedure TRecorder.Execute(Sender: TObject);
 begin
   Runs := Runs + TComponent(Sender).Name + ';';
+end;
+
+procedure TRecorder.Customized(List: TStrings);
+begin
+  List.Delimiter := ',';
+  List.StrictDelimiter := True;
+  Lines := List.DelimitedText;
 end;
 
 procedure TRecorder.MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
@@ -116,6 +134,19 @@ begin
   Result := Trim(Result);
 end;
 
+function Joined(List: NSArray): string;
+var
+  i: Integer;
+begin
+  Result := '';
+  for i := 0 to Integer(List.count) - 1 do
+  begin
+    if Result <> '' then
+      Result := Result + ' ';
+    Result := Result + NSString(List.objectAtIndex(i)).UTF8String;
+  end;
+end;
+
 function Shown(Toolbar: NSObject; Form: TCustomForm; const Name: string): Integer;
 begin
   Result := TCelesteWindowToolbarTesting(Toolbar).shownState_in(NSStr(Name), FormWindow(Form));
@@ -128,7 +159,9 @@ var
   Icons: TStringList;
   Bar: TToolBar;
   Actions: TActionList;
-  Calendar, ShowMark, Slew, Zoom: TAction;
+  Calendar, ShowMark, Slew, Zoom, Sun, Internal, Track: TAction;
+  Defaults: TStringList;
+  Item: TNativeItem;
   Divider, ZoomButton: TToolButton;
   Swift: TSwiftToolbarControls;
   Native: TNativeMainToolbar;
@@ -187,8 +220,21 @@ begin
   ShowMark := AddAction('ShowMark', 'Show mark', 'Finder rectangle', 69);
   Slew := AddAction('Slew', 'Slew', 'Slew the telescope', 50);
   Zoom := AddAction('zoomplus', 'Zoom in', 'Zoom in', 6);
+  // Not on the bar: offered by Customize Toolbar, or, without a hint, not at all.
+  Sun := AddAction('Sun', 'Sun', 'Show the Sun', 12);
+  Internal := AddAction('SetFOV1', 'FOV 1', '', 3);
+  Track := AddAction('Track', 'Track', '', 9);
   ShowMark.Checked := True;
   Slew.Enabled := False;
+  Check(not ReadNativeAction(Internal, Item), 'actions without a hint are for internal use');
+  Check(ReadNativeAction(Track, Item) and (Item.Hint = 'Track'),
+    'Track is offered without a hint, as in the Toolbar Editor');
+  Icons := TStringList.Create;
+  Icons.Values['Calendar'] := '75';
+  Check(NativeConfigLine('Calendar', Icons) = '75;Calendar', 'an item becomes an editor line');
+  Check(NativeConfigLine('Divider', Icons) = '100;Divider', 'a space becomes a divider line');
+  Check(NativeConfigLine('Unknown', Icons) = '', 'an unknown item gives no line');
+  Icons.Free;
 
   Top := TPanel.Create(Main);
   Top.Parent := Main;
@@ -270,6 +316,8 @@ begin
     (Items[High(Items) - 1].ImageIndex = 52), 'an image keeps its name, label and icon');
   Check((Items[High(Items)].Name = 'LessStar') and (Items[High(Items)].ImageIndex = -1),
     'an image without an icon index has none');
+  Check((Items[High(Items)].Group = 'StarPanel') and
+    (Items[High(Items)].GroupLabel = 'StarPanel'), 'images keep their panel as their group');
   LessStar.OnClick := nil;
   Check(not IsImagePanel(Stars), 'an image that cannot be clicked is Lazarus-only');
   LessStar.OnClick := @Recorder.Execute;
@@ -363,8 +411,7 @@ begin
   Settle;
   // The image panel was added to the bar before the zoom button.
   Check(Names(Native.Toolbar, Main) = 'action.Calendar control.search control.timeStep ' +
-    'control.timeUnit action.ShowMark action.Slew action.MoreStar action.LessStar ' +
-    'action.zoomplus',
+    'control.timeUnit action.ShowMark action.Slew group.StarPanel action.zoomplus',
     'images in a panel become toolbar buttons: ' + Names(Native.Toolbar, Main));
   Check(Shown(Native.Toolbar, Main, 'MoreStar') = 1, 'an image button shows enabled');
   Recorder.Runs := '';
@@ -380,6 +427,57 @@ begin
   Stars.Visible := False;
   Native.Sync(True, False);
   Settle;
+
+  Check(not TCelesteWindowToolbarTesting(Native.Toolbar).isCustomizableIn(FormWindow(Main)),
+    'without a catalog the toolbar cannot be customized');
+  Native.OnCustomized := @Recorder.Customized;
+  Native.PanelLabels.Values['StarPanel'] := 'Stars and nebulae';
+  Defaults := TStringList.Create;
+  Defaults.Add('75;Calendar');
+  Defaults.Add('100;Divider');
+  Defaults.Add('6;zoomplus');
+  Defaults.Add('1;Missing');
+  Native.SetCatalog([Actions], [Swift.SearchHost, Swift.TimeStepHost, Swift.TimeUnitHost,
+    Stars], [102, 103, 104, 99], Defaults);
+  Defaults.Free;
+  Settle;
+  Check(TCelesteWindowToolbarTesting(Native.Toolbar).isCustomizableIn(FormWindow(Main)),
+    'with a catalog the toolbar can be customized');
+  Check(Native.CanCustomize, 'the Customize Toolbar menu item is available');
+  Check(Joined(TCelesteWindowToolbarTesting(Native.Toolbar).allowedNamesIn(FormWindow(Main))) =
+    'action.Calendar action.ShowMark action.Slew action.zoomplus action.Sun action.Track ' +
+    'control.search control.timeStep control.timeUnit group.StarPanel NSToolbarSpaceItem',
+    'Customize Toolbar offers the editor''s actions and the controls: ' +
+    Joined(TCelesteWindowToolbarTesting(Native.Toolbar).allowedNamesIn(FormWindow(Main))));
+  Check(Joined(TCelesteWindowToolbarTesting(Native.Toolbar).defaultSetNames) =
+    'action.Calendar NSToolbarSpaceItem action.zoomplus',
+    'the default set is Celeste''s default bar: ' +
+    Joined(TCelesteWindowToolbarTesting(Native.Toolbar).defaultSetNames));
+  Check(Names(Native.Toolbar, Main) = Expected, 'a catalog leaves the toolbar as it is');
+
+  TCelesteWindowToolbarTesting(Native.Toolbar).insert_at_in(NSStr('action.Sun'), 1,
+    FormWindow(Main));
+  Settle;
+  Check(Recorder.Lines = '75;Calendar,12;Sun,102;quicksearch,103;TimeValPanel,104;TimeU,' +
+    '69;ShowMark,50;Slew,6;zoomplus', 'an added item comes back as editor lines: ' +
+    Recorder.Lines);
+  Check(Shown(Native.Toolbar, Main, 'Sun') = 1,
+    'an added action shows its state before Celeste lays out the bar');
+  Check(Names(Native.Toolbar, Second) = Names(Native.Toolbar, Main),
+    'a customization reaches every chart window: ' + Names(Native.Toolbar, Second));
+  TCelesteWindowToolbarTesting(Native.Toolbar).insert_at_in(NSStr('group.StarPanel'), 0,
+    FormWindow(Second));
+  TCelesteWindowToolbarTesting(Native.Toolbar).removeAt_in(2, FormWindow(Second));
+  Settle;
+  Check(Recorder.Lines = '99;StarPanel,75;Calendar,102;quicksearch,103;TimeValPanel,' +
+    '104;TimeU,69;ShowMark,50;Slew,6;zoomplus',
+    'a group and a removal come back from any window: ' + Recorder.Lines);
+  Recorder.Lines := '';
+  Native.Sync(True, False);
+  Settle;
+  Check(Names(Native.Toolbar, Main) = Expected,
+    'the Lazarus bar stays the source of the toolbar: ' + Names(Native.Toolbar, Main));
+  Check(Recorder.Lines = '', 'laying out the bar again is not a customization');
 
   Mag.Visible := True;
   Native.Sync(True, False);

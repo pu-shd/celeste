@@ -12,6 +12,11 @@ unit cu_window_toolbar;
   they are and its shown or hidden state is still saved. A bar with a control the
   native toolbar cannot show yet stays a Lazarus bar.
 
+  Customize Toolbar offers the actions and controls of the Toolbar Editor that the
+  native toolbar can show, with Celeste's default main bar as the default set. A
+  customized toolbar comes back as Toolbar Editor lines (icon;name), which
+  Celeste lays out and saves as the main bar.
+
   Each native button reads its action's Enabled and Checked when AppKit validates
   the toolbar, and runs the action through the Lazarus button's mouse handlers, so
   modifier keys and right-click menus work as on the Lazarus bar. }
@@ -31,26 +36,46 @@ type
 
   TNativeItem = record
     Kind: TNativeItemKind;
-    { Action name for nikAction. }
+    { Action or image name for nikAction, control name for the controls. }
     Name: string;
     Caption: string;
     Hint: string;
     ImageIndex: Integer;
     Width: Integer;
+    { For an image of a panel of clickable images: the panel's name and label. }
+    Group: string;
+    GroupLabel: string;
   end;
   TNativeItems = array of TNativeItem;
+
+  { Lines (icon;name) of a customized main bar. }
+  TNativeCustomizedEvent = procedure(Lines: TStrings) of object;
 
 { Read Bar's visible controls in the bar's order as native items. The Toolbar
   Editor rebuilds the bar in its configured order, so the order of Bar.Controls
   is that order; positions are not used, as a bar in the hidden container is not
   laid out. A panel of clickable images, such as the magnitude panel, gives one
   action item per image, named after the image, with its icon index from
-  ImageIcons (name=index), if given. Buttons with
+  ImageIcons (name=index), if given, and the panel's name and label from
+  PanelLabels (name=label) as its group. Buttons with
   an action become actions, dividers and separators spaces, and the controls
   named SearchName, StepName and UnitName the SwiftUI controls. Returns False,
   and the items before it, at the first control the native toolbar cannot show. }
 function ReadNativeItems(Bar: TToolBar; const SearchName, StepName, UnitName: string;
-  out Items: TNativeItems; ImageIcons: TStrings = nil): Boolean;
+  out Items: TNativeItems; ImageIcons: TStrings = nil; PanelLabels: TStrings = nil): Boolean;
+
+{ Add Control's native items to Items, wherever the control is; False if the
+  native toolbar cannot show it. }
+function ReadNativeControl(C: TControl; const SearchName, StepName, UnitName: string;
+  var Items: TNativeItems; ImageIcons: TStrings = nil; PanelLabels: TStrings = nil): Boolean;
+
+{ An action as a native item, as the Toolbar Editor offers it; False for actions
+  the editor leaves out (no hint), which are for Celeste's own use. }
+function ReadNativeAction(Action: TCustomAction; out Item: TNativeItem): Boolean;
+
+{ The Toolbar Editor line (icon;name) for Name, a native item's name or Divider,
+  from Icons (name=icon); '' if Icons does not have it. }
+function NativeConfigLine(const Name: string; Icons: TStrings): string;
 
 { Whether Control is a panel of clickable images, and nothing else. }
 function IsImagePanel(Control: TControl): Boolean;
@@ -81,12 +106,30 @@ type
     FActive: Boolean;
     FSignature: string;
     FImageIcons: TStringList;
+    FPanelLabels: TStringList;
+    { Toolbar Editor icons of every item Customize Toolbar offers (name=icon). }
+    FConfigIcons: TStringList;
+    { Actions Customize Toolbar offers, to show their state there. }
+    FCatalogActions: TList;
+    FOnCustomized: TNativeCustomizedEvent;
     function ImageNamed(const Name: string): TImage;
+    function CatalogAction(const Name: string): TCustomAction;
+    procedure AddPushItem(const Item: TNativeItem);
     procedure Park;
     procedure Unpark;
     procedure Push(const Items: TNativeItems);
   public
     destructor Destroy; override;
+    { What Customize Toolbar offers: the actions of Lists the Toolbar Editor offers,
+      and Controls, with their Toolbar Editor icons in Icons, that the native
+      toolbar can show. Defaults are the default set, as Toolbar Editor lines. }
+    procedure SetCatalog(const Lists: array of TActionList; const Controls: array of TControl;
+      const Icons: array of Integer; Defaults: TStrings);
+    { Open Customize Toolbar for the front chart window. }
+    procedure Customize;
+    function CanCustomize: Boolean;
+    { The user customized the toolbar; Names come from WindowToolbar. }
+    procedure Customized(Names: TStrings);
     { Follow the Lazarus bar: take or give back the main bar, send changed items,
       give every chart window the toolbar, and show or hide it. }
     procedure Sync(Shown, ShowsLabels: Boolean);
@@ -102,6 +145,10 @@ type
     property Toolbar: NSObject read FToolbar;
     { Icon indexes of images in panels of clickable images, as name=index. }
     property ImageIcons: TStringList read FImageIcons;
+    { Labels of panels of clickable images, as name=label. }
+    property PanelLabels: TStringList read FPanelLabels;
+    { Called with the main bar's new Toolbar Editor lines after a customization. }
+    property OnCustomized: TNativeCustomizedEvent read FOnCustomized write FOnCustomized;
   end;
 
 { The native main bar for Bar, which sits in Panel. Panel waits in Parking while
@@ -183,20 +230,94 @@ begin
   Result := Images > 0;
 end;
 
-function ReadNativeItems(Bar: TToolBar; const SearchName, StepName, UnitName: string;
-  out Items: TNativeItems; ImageIcons: TStrings): Boolean;
+function ReadNativeAction(Action: TCustomAction; out Item: TNativeItem): Boolean;
+begin
+  Item := Default(TNativeItem);
+  Item.ImageIndex := -1;
+  // The Toolbar Editor's rule: actions without a hint are for internal use, but
+  // Track has none and is offered.
+  Result := (Action <> nil) and ((Action.Hint <> '') or (Action.Name = 'Track'));
+  if Action = nil then
+    Exit;
+  Item.Kind := nikAction;
+  Item.Name := Action.Name;
+  Item.Caption := NativeLabel(Action.Caption);
+  Item.Hint := GetShortHint(Action.Hint);
+  if Item.Hint = '' then
+    Item.Hint := Item.Caption;
+  Item.ImageIndex := Action.ImageIndex;
+end;
+
+procedure AddItem(var Items: TNativeItems; const Item: TNativeItem);
+begin
+  SetLength(Items, Length(Items) + 1);
+  Items[High(Items)] := Item;
+end;
+
+function ReadNativeControl(C: TControl; const SearchName, StepName, UnitName: string;
+  var Items: TNativeItems; ImageIcons: TStrings; PanelLabels: TStrings): Boolean;
 var
-  i, j: Integer;
-  C, Child: TControl;
+  j: Integer;
+  Child: TControl;
   Item: TNativeItem;
-  Action: TCustomAction;
-
-  procedure Add;
+  GroupLabel: string;
+begin
+  Result := True;
+  Item := Default(TNativeItem);
+  Item.ImageIndex := -1;
+  if (C is TToolButton) and (TToolButton(C).Style in [tbsDivider, tbsSeparator]) then
+    Item.Kind := nikSpace
+  else if (C is TToolButton) and (TToolButton(C).Action is TCustomAction) then
+    ReadNativeAction(TCustomAction(TToolButton(C).Action), Item)
+  else if (SearchName <> '') and (C.Name = SearchName) then
+    Item.Kind := nikSearch
+  else if (StepName <> '') and (C.Name = StepName) then
+    Item.Kind := nikTimeStep
+  else if (UnitName <> '') and (C.Name = UnitName) then
+    Item.Kind := nikTimeUnit
+  else if IsImagePanel(C) then
   begin
-    SetLength(Items, Length(Items) + 1);
-    Items[High(Items)] := Item;
+    GroupLabel := '';
+    if PanelLabels <> nil then
+      GroupLabel := PanelLabels.Values[C.Name];
+    if GroupLabel = '' then
+      GroupLabel := GetShortHint(C.Hint);
+    if GroupLabel = '' then
+      GroupLabel := C.Name;
+    for j := 0 to TWinControl(C).ControlCount - 1 do
+    begin
+      Child := TWinControl(C).Controls[j];
+      if not Child.Visible then
+        Continue;
+      Item := Default(TNativeItem);
+      Item.Kind := nikAction;
+      Item.Name := Child.Name;
+      Item.Caption := GetShortHint(Child.Hint);
+      Item.Hint := Item.Caption;
+      Item.ImageIndex := -1;
+      if ImageIcons <> nil then
+        Item.ImageIndex := StrToIntDef(ImageIcons.Values[Child.Name], -1);
+      Item.Group := C.Name;
+      Item.GroupLabel := GroupLabel;
+      AddItem(Items, Item);
+    end;
+    Exit;
+  end
+  else
+    Exit(False);
+  if Item.Kind in [nikSearch, nikTimeStep, nikTimeUnit] then
+  begin
+    Item.Name := C.Name;
+    Item.Width := C.Width;
   end;
+  AddItem(Items, Item);
+end;
 
+function ReadNativeItems(Bar: TToolBar; const SearchName, StepName, UnitName: string;
+  out Items: TNativeItems; ImageIcons: TStrings; PanelLabels: TStrings): Boolean;
+var
+  i: Integer;
+  C: TControl;
 begin
   Items := nil;
   Result := True;
@@ -206,52 +327,19 @@ begin
     // The editor's end marker keeps the bar's last divider in place.
     if (not C.Visible) or (C.Name = 'Divider_ToolBarMain_end') then
       Continue;
-    Item := Default(TNativeItem);
-    Item.ImageIndex := -1;
-    if (C is TToolButton) and (TToolButton(C).Style in [tbsDivider, tbsSeparator]) then
-      Item.Kind := nikSpace
-    else if (C is TToolButton) and (TToolButton(C).Action is TCustomAction) then
-    begin
-      Action := TCustomAction(TToolButton(C).Action);
-      Item.Kind := nikAction;
-      Item.Name := Action.Name;
-      Item.Caption := NativeLabel(Action.Caption);
-      Item.Hint := GetShortHint(Action.Hint);
-      if Item.Hint = '' then
-        Item.Hint := Item.Caption;
-      Item.ImageIndex := Action.ImageIndex;
-    end
-    else if (SearchName <> '') and (C.Name = SearchName) then
-      Item.Kind := nikSearch
-    else if (StepName <> '') and (C.Name = StepName) then
-      Item.Kind := nikTimeStep
-    else if (UnitName <> '') and (C.Name = UnitName) then
-      Item.Kind := nikTimeUnit
-    else if IsImagePanel(C) then
-    begin
-      for j := 0 to TWinControl(C).ControlCount - 1 do
-      begin
-        Child := TWinControl(C).Controls[j];
-        if not Child.Visible then
-          Continue;
-        Item := Default(TNativeItem);
-        Item.Kind := nikAction;
-        Item.Name := Child.Name;
-        Item.Caption := GetShortHint(Child.Hint);
-        Item.Hint := Item.Caption;
-        Item.ImageIndex := -1;
-        if ImageIcons <> nil then
-          Item.ImageIndex := StrToIntDef(ImageIcons.Values[Child.Name], -1);
-        Add;
-      end;
-      Continue;
-    end
-    else
+    if not ReadNativeControl(C, SearchName, StepName, UnitName, Items, ImageIcons,
+      PanelLabels) then
       Exit(False);
-    if Item.Kind in [nikSearch, nikTimeStep, nikTimeUnit] then
-      Item.Width := C.Width;
-    Add;
   end;
+end;
+
+function NativeConfigLine(const Name: string; Icons: TStrings): string;
+begin
+  Result := '';
+  if Name = 'Divider' then
+    Result := '100;Divider'
+  else if (Name <> '') and (Icons <> nil) and (Icons.IndexOfName(Name) >= 0) then
+    Result := Icons.Values[Name] + ';' + Name;
 end;
 
 function NativeItemsSignature(const Items: TNativeItems): string;
@@ -262,7 +350,7 @@ begin
   for i := 0 to High(Items) do
     with Items[i] do
       Result := Result + IntToStr(Ord(Kind)) + #1 + Name + #1 + Caption + #1 + Hint + #1 +
-        IntToStr(ImageIndex) + #1 + IntToStr(Width) + #2;
+        IntToStr(ImageIndex) + #1 + IntToStr(Width) + #1 + Group + #1 + GroupLabel + #2;
 end;
 
 {$ifdef LCLCocoa}
@@ -273,6 +361,7 @@ type
       message 'perform:modifiers:';
     procedure showMenu(Name: NSString); message 'showMenu:';
     function state(Name: NSString): NSInteger; message 'state:';
+    procedure customized(Names: NSArray); message 'customized:';
   end;
 
   TCelesteWindowToolbar = objcclass external name 'CDCWindowToolbar' (NSObject)
@@ -282,9 +371,17 @@ type
     procedure addAction_label_help_icon_png(Name, ALabel, Help: NSString;
       Icon: NSInteger; Png: NSData); message 'addAction:label:help:icon:png:';
     procedure addSpace; message 'addSpace';
-    procedure addControl_label_help_width(Kind: NSInteger; ALabel, Help: NSString;
-      Width: Double); message 'addControl:label:help:width:';
+    procedure addGroupedAction_label_help_icon_png_group_groupLabel(Name, ALabel,
+      Help: NSString; Icon: NSInteger; Png: NSData; Group, GroupLabel: NSString);
+      message 'addGroupedAction:label:help:icon:png:group:groupLabel:';
+    procedure addControl_name_label_help_width(Kind: NSInteger; Name, ALabel, Help: NSString;
+      Width: Double); message 'addControl:name:label:help:width:';
     procedure commitItems; message 'commitItems';
+    procedure beginCatalog; message 'beginCatalog';
+    procedure commitCatalog; message 'commitCatalog';
+    procedure setDefaultNames(Names: NSArray); message 'setDefaultNames:';
+    procedure customize; message 'customize';
+    function canCustomize: ObjCBOOL; message 'canCustomize';
     procedure attach(Window: NSWindow); message 'attach:';
     procedure detachAll; message 'detachAll';
     procedure setShown(AValue: ObjCBOOL); message 'setShown:';
@@ -299,6 +396,7 @@ type
       message 'perform:modifiers:';
     procedure showMenu(Name: NSString); message 'showMenu:';
     function state(Name: NSString): NSInteger; message 'state:';
+    procedure customized(Names: NSArray); message 'customized:';
   end;
 
 function Str(const S: string): NSString;
@@ -323,6 +421,23 @@ begin
   Result := 0;
   if Owner <> nil then
     Result := Owner.State(Name.UTF8String);
+end;
+
+procedure TWindowToolbarTarget.customized(Names: NSArray);
+var
+  List: TStringList;
+  i: Integer;
+begin
+  if Owner = nil then
+    Exit;
+  List := TStringList.Create;
+  try
+    for i := 0 to Integer(Names.count) - 1 do
+      List.Add(NSString(Names.objectAtIndex(i)).UTF8String);
+    Owner.Customized(List);
+  finally
+    List.Free;
+  end;
 end;
 
 { The bar's image as PNG, at twice the bar's size for Retina screens, or nil. }
@@ -365,6 +480,9 @@ begin
     Exit;
   Result := TNativeMainToolbar.Create;
   Result.FImageIcons := TStringList.Create;
+  Result.FPanelLabels := TStringList.Create;
+  Result.FConfigIcons := TStringList.Create;
+  Result.FCatalogActions := TList.Create;
   Result.FBar := Bar;
   Result.FPanel := Panel;
   Result.FHome := Panel.Parent;
@@ -397,6 +515,9 @@ begin
   if FTarget <> nil then
     FTarget.release;
   FImageIcons.Free;
+  FPanelLabels.Free;
+  FConfigIcons.Free;
+  FCatalogActions.Free;
   inherited Destroy;
 end;
 
@@ -424,34 +545,129 @@ begin
   FPanel.Align := FHomeAlign;
 end;
 
-procedure TNativeMainToolbar.Push(const Items: TNativeItems);
+procedure TNativeMainToolbar.AddPushItem(const Item: TNativeItem);
 var
   Native: TCelesteWindowToolbar;
-  i: Integer;
-  Images: TCustomImageList;
+  Png: NSData;
 begin
   Native := TCelesteWindowToolbar(FToolbar);
-  Images := FBar.Images;
-  Native.beginItems;
+  with Item do
+    case Kind of
+      nikAction:
+        begin
+          Png := IconPNG(FBar.Images, ImageIndex);
+          if Group <> '' then
+            Native.addGroupedAction_label_help_icon_png_group_groupLabel(Str(Name),
+              Str(Caption), Str(Hint), ImageIndex, Png, Str(Group), Str(GroupLabel))
+          else
+            Native.addAction_label_help_icon_png(Str(Name), Str(Caption), Str(Hint),
+              ImageIndex, Png);
+        end;
+      nikSpace:
+        Native.addSpace;
+      nikSearch:
+        Native.addControl_name_label_help_width(Ord(Kind), Str(Name), Str(FSearchLabel),
+          Str(FSearchLabel), Min(Max(Width, 90), SearchMaxWidth));
+      nikTimeStep:
+        Native.addControl_name_label_help_width(Ord(Kind), Str(Name), Str(FStepLabel),
+          Str(FStepLabel), Width);
+      nikTimeUnit:
+        Native.addControl_name_label_help_width(Ord(Kind), Str(Name), Str(FUnitLabel),
+          Str(FUnitLabel), Width);
+    end;
+end;
+
+procedure TNativeMainToolbar.Push(const Items: TNativeItems);
+var
+  i: Integer;
+begin
+  TCelesteWindowToolbar(FToolbar).beginItems;
   for i := 0 to High(Items) do
-    with Items[i] do
-      case Kind of
-        nikAction:
-          Native.addAction_label_help_icon_png(Str(Name), Str(Caption), Str(Hint),
-            ImageIndex, IconPNG(Images, ImageIndex));
-        nikSpace:
-          Native.addSpace;
-        nikSearch:
-          Native.addControl_label_help_width(Ord(Kind), Str(FSearchLabel),
-            Str(FSearchLabel), Min(Width, SearchMaxWidth));
-        nikTimeStep:
-          Native.addControl_label_help_width(Ord(Kind), Str(FStepLabel),
-            Str(FStepLabel), Width);
-        nikTimeUnit:
-          Native.addControl_label_help_width(Ord(Kind), Str(FUnitLabel),
-            Str(FUnitLabel), Width);
-      end;
-  Native.commitItems;
+    AddPushItem(Items[i]);
+  TCelesteWindowToolbar(FToolbar).commitItems;
+end;
+
+procedure TNativeMainToolbar.SetCatalog(const Lists: array of TActionList;
+  const Controls: array of TControl; const Icons: array of Integer; Defaults: TStrings);
+var
+  Native: TCelesteWindowToolbar;
+  Items: TNativeItems;
+  Item: TNativeItem;
+  Names: NSMutableArray;
+  i, j, p: Integer;
+  Line: string;
+begin
+  Native := TCelesteWindowToolbar(FToolbar);
+  FConfigIcons.Clear;
+  FCatalogActions.Clear;
+  Native.beginCatalog;
+  for i := 0 to High(Lists) do
+    if Lists[i] <> nil then
+      for j := 0 to Lists[i].ActionCount - 1 do
+        if (Lists[i].Actions[j] is TCustomAction) and
+          ReadNativeAction(TCustomAction(Lists[i].Actions[j]), Item) and
+          (FConfigIcons.IndexOfName(Item.Name) < 0) then
+        begin
+          FConfigIcons.Values[Item.Name] := IntToStr(Item.ImageIndex);
+          FCatalogActions.Add(Lists[i].Actions[j]);
+          AddPushItem(Item);
+        end;
+  for i := 0 to High(Controls) do
+  begin
+    Items := nil;
+    if (Controls[i] = nil) or not ReadNativeControl(Controls[i], FSearchName, FStepName,
+      FUnitName, Items, FImageIcons, FPanelLabels) then
+      Continue;
+    if i <= High(Icons) then
+      FConfigIcons.Values[Controls[i].Name] := IntToStr(Icons[i]);
+    for j := 0 to High(Items) do
+      AddPushItem(Items[j]);
+  end;
+  Native.commitCatalog;
+  Names := NSMutableArray.array_;
+  if Defaults <> nil then
+    for i := 0 to Defaults.Count - 1 do
+    begin
+      Line := Defaults[i];
+      p := Pos(';', Line);
+      if p > 0 then
+        Names.addObject(Str(Copy(Line, p + 1, MaxInt)));
+    end;
+  Native.setDefaultNames(Names);
+end;
+
+procedure TNativeMainToolbar.Customize;
+begin
+  TCelesteWindowToolbar(FToolbar).customize;
+end;
+
+function TNativeMainToolbar.CanCustomize: Boolean;
+begin
+  Result := FActive and TCelesteWindowToolbar(FToolbar).canCustomize;
+end;
+
+procedure TNativeMainToolbar.Customized(Names: TStrings);
+var
+  Lines: TStringList;
+  i: Integer;
+  Line: string;
+begin
+  // The next Sync sends the Lazarus bar again, even if it did not change, so the
+  // toolbars show what Celeste laid out from the lines.
+  FSignature := '';
+  Lines := TStringList.Create;
+  try
+    for i := 0 to Names.Count - 1 do
+    begin
+      Line := NativeConfigLine(Names[i], FConfigIcons);
+      if Line <> '' then
+        Lines.Add(Line);
+    end;
+    if Assigned(FOnCustomized) then
+      FOnCustomized(Lines);
+  finally
+    Lines.Free;
+  end;
 end;
 
 procedure TNativeMainToolbar.Sync(Shown, ShowsLabels: Boolean);
@@ -461,7 +677,8 @@ var
   Window: NSWindow;
   i: Integer;
 begin
-  if not ReadNativeItems(FBar, FSearchName, FStepName, FUnitName, Items, FImageIcons) then
+  if not ReadNativeItems(FBar, FSearchName, FStepName, FUnitName, Items, FImageIcons,
+    FPanelLabels) then
   begin
     if FActive then
       Unpark;
@@ -494,6 +711,16 @@ begin
   for i := 0 to FBar.ButtonCount - 1 do
     if (FBar.Buttons[i].Action <> nil) and (FBar.Buttons[i].Action.Name = Name) then
       Exit(FBar.Buttons[i]);
+end;
+
+function TNativeMainToolbar.CatalogAction(const Name: string): TCustomAction;
+var
+  i: Integer;
+begin
+  Result := nil;
+  for i := 0 to FCatalogActions.Count - 1 do
+    if TCustomAction(FCatalogActions[i]).Name = Name then
+      Exit(TCustomAction(FCatalogActions[i]));
 end;
 
 function TNativeMainToolbar.ImageNamed(const Name: string): TImage;
@@ -561,12 +788,16 @@ begin
   if Button = nil then
   begin
     if (ImageNamed(Name) <> nil) and ImageNamed(Name).Enabled then
-      Result := 1;
+      Exit(1);
+    // An item just added in Customize Toolbar, before Celeste lays out the bar.
+    Action := CatalogAction(Name);
+  end
+  else if Button.Action is TCustomAction then
+    Action := TCustomAction(Button.Action)
+  else
+    Action := nil;
+  if Action = nil then
     Exit;
-  end;
-  if not (Button.Action is TCustomAction) then
-    Exit;
-  Action := TCustomAction(Button.Action);
   if Action.Enabled then
     Result := Result or 1;
   if Action.Checked then
