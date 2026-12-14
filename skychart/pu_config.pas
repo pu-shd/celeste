@@ -37,7 +37,7 @@ uses
   cu_fits, cu_catalog, cu_database,
   fu_config_chart, fu_config_observatory, fu_config_time, fu_config_catalog,
   fu_config_system, fu_config_pictures, fu_config_display, fu_config_solsys,
-  fu_config_internet, fu_config_calendar,
+  fu_config_internet, fu_config_calendar, cu_setup_pages,
   LResources, PairSplitter, LazHelpHTML_fix;
 
 type
@@ -209,6 +209,10 @@ begin
   TreeView1.items[i].Text :=  '4- ' + rsProxy;  inc(i);
   TreeView1.items[i].Text :='10- ' + rsCalendar;  inc(i);
   TreeView1.items[i].Text :=  '1- ' + rsGraphs;  inc(i);
+  {$ifdef darwin}
+  // Settings > General and Settings > Network hold these pages on macOS.
+  HideMovedSetupPages(TreeView1);
+  {$endif}
 
   Applyall.Caption := rsApplyChangeT;
   Apply.Caption := rsApply;
@@ -301,7 +305,7 @@ begin
   f_config_calendar1.Init;
   TreeView1.FullCollapse;
   Treeview1.selected := Treeview1.items[0];
-  Treeview1.selected := Treeview1.items[cmain.configpage];
+  Treeview1.selected := ShownSetupNode(Treeview1.items[cmain.configpage], True);
   lastSelectedNode := Treeview1.selected;
 end;
 
@@ -319,7 +323,7 @@ begin
   try
     if node.level = 0 then
     begin
-      Treeview1.selected := Treeview1.items[(Treeview1.selected.absoluteindex + 1)];
+      Treeview1.selected := ShownSetupNode(node, True);
       TreeView1Change(Sender, Treeview1.selected);
     end
     else
@@ -462,7 +466,9 @@ begin
   if (Treeview1.selected <> nil) and (Treeview1.selected.absoluteindex <
     Treeview1.items.Count - 1) then
   begin
-    Treeview1.selected := Treeview1.selected.GetNext;
+    if ShownSetupNode(Treeview1.selected.GetNext, True) = nil then
+      exit;
+    Treeview1.selected := ShownSetupNode(Treeview1.selected.GetNext, True);
     treeview1.topitem := Treeview1.selected;
     TreeView1Change(Sender, Treeview1.selected);
   end;
@@ -474,10 +480,10 @@ var
 begin
   if (Treeview1.selected <> nil) and (Treeview1.selected.absoluteindex > 1) then
   begin
+    if ShownSetupNode(Treeview1.selected.GetPrev, False) = nil then
+      exit;
     locktree := True;
-    Treeview1.selected := Treeview1.selected.GetPrev;
-    if Treeview1.selected.level = 0 then
-      Treeview1.selected := Treeview1.selected.GetPrev;
+    Treeview1.selected := ShownSetupNode(Treeview1.selected.GetPrev, False);
     i := Treeview1.selected.absoluteindex;
     locktree := False;
     Treeview1.selected := Treeview1.items[i];

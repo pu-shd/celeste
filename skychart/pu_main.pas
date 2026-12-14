@@ -34,7 +34,8 @@ uses
   cu_optionalstars, cu_starconfig, cu_freestars, cu_toolbar,
   {$ifdef LCLCocoa}cu_swift_toolbar,{$endif}
   {$ifdef LCLCocoa}cu_status_line,{$endif}
-  {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings,{$endif}
+  {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
+  cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
@@ -524,6 +525,22 @@ type
     function AdvancedScreenScaling: boolean;
     procedure AdvancedSetScreenScaling(Value: boolean);
     procedure SaveConfigAndRestart;
+    procedure SaveMainSetting(const Key, Value: string);
+    function LanguageFolder: string;
+    function LanguageSystem: string;
+    function LanguageCurrent: string;
+    procedure LanguageUse(const Code: string);
+    function NetworkMirrorNames: string;
+    function NetworkMirror: integer;
+    procedure NetworkSetMirror(Value: integer);
+    function NetworkServerEnabled: boolean;
+    procedure NetworkSetServerEnabled(Value: boolean);
+    function NetworkServerAddress: string;
+    procedure NetworkSetServerAddress(const Value: string);
+    function NetworkServerPort: string;
+    procedure NetworkSetServerPort(const Value: string);
+    function NetworkServerCoordinates: integer;
+    procedure NetworkSetServerCoordinates(Value: integer);
     procedure EnableChartTabs(Data: PtrInt);
     procedure HostChartInTab(cp: TChildFrame);
     function ChartTabForm(cp: TChildFrame): TCustomForm;
@@ -2899,6 +2916,23 @@ begin
     AdvancedSettings.UsePersonalDataFolder := AdvancedUsePersonalDataFolder;
     AdvancedSettings.ScreenScaling := AdvancedScreenScaling;
     AdvancedSettings.SetScreenScaling := AdvancedSetScreenScaling;
+    // Settings > General chooses the language, and Settings > Network holds
+    // the Simbad & Vizier mirror and the TCP/IP server.
+    LanguageSettings.Folder := LanguageFolder;
+    LanguageSettings.SystemLanguage := LanguageSystem;
+    LanguageSettings.Language := LanguageCurrent;
+    LanguageSettings.UseLanguage := LanguageUse;
+    NetworkSettings.MirrorNames := NetworkMirrorNames;
+    NetworkSettings.Mirror := NetworkMirror;
+    NetworkSettings.SetMirror := NetworkSetMirror;
+    NetworkSettings.ServerEnabled := NetworkServerEnabled;
+    NetworkSettings.SetServerEnabled := NetworkSetServerEnabled;
+    NetworkSettings.ServerAddress := NetworkServerAddress;
+    NetworkSettings.SetServerAddress := NetworkSetServerAddress;
+    NetworkSettings.ServerPort := NetworkServerPort;
+    NetworkSettings.SetServerPort := NetworkSetServerPort;
+    NetworkSettings.ServerCoordinates := NetworkServerCoordinates;
+    NetworkSettings.SetServerCoordinates := NetworkSetServerCoordinates;
     // Charts are macOS window tabs and always fill their window, so the
     // floating-chart arrangements and their toggle do not apply.
     Cascade1.Visible := False;
@@ -3278,6 +3312,8 @@ begin
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
   ClearAdvancedSettings;
+  ClearLanguageSettings;
+  ClearNetworkSettings;
   FreeAndNil(OriginalShortCuts);
   RemoveHelpButtonHider;
   {$endif}
@@ -13403,6 +13439,122 @@ begin
   SavePrivateConfig(configfile);
   NeedRestart := True;
   Close;
+end;
+
+procedure Tf_main.SaveMainSetting(const Key, Value: string);
+var
+  inif: TMemIniFile;
+begin
+  // Keep a Settings choice even if Celeste is later quit without saving.
+  try
+    inif := TMemIniFile.Create(configfile);
+    try
+      inif.WriteString('main', Key, Value);
+      inif.UpdateFile;
+    finally
+      inif.Free;
+    end;
+  except
+  end;
+end;
+
+function Tf_main.LanguageFolder: string;
+begin
+  Result := slash(appdir) + slash('data') + 'language';
+end;
+
+function Tf_main.LanguageSystem: string;
+var
+  buf1, buf2: string;
+begin
+  buf1 := '';
+  buf2 := '';
+  GetDefaultLanguage(buf1, buf2);
+  Result := buf1;
+end;
+
+function Tf_main.LanguageCurrent: string;
+begin
+  Result := cfgm.language;
+end;
+
+procedure Tf_main.LanguageUse(const Code: string);
+begin
+  // As applying Setup with a new language: translate the open windows now.
+  ChangeLanguage(Code);
+end;
+
+function Tf_main.NetworkMirrorNames: string;
+var
+  i: integer;
+begin
+  // The names Setup lists, in its order, so SesameUrlNum means the same.
+  Result := '';
+  for i := 1 to sesame_maxurl do
+    if sesame_url[i, 2] <> '' then
+    begin
+      if Result <> '' then
+        Result := Result + #10;
+      Result := Result + sesame_url[i, 2];
+    end;
+end;
+
+function Tf_main.NetworkMirror: integer;
+begin
+  Result := SesameUrlNum;
+end;
+
+procedure Tf_main.NetworkSetMirror(Value: integer);
+begin
+  SesameUrlNum := Value;
+  SaveMainSetting('SesameUrlNum', IntToStr(Value));
+end;
+
+function Tf_main.NetworkServerEnabled: boolean;
+begin
+  Result := cfgm.AutostartServer;
+end;
+
+procedure Tf_main.NetworkSetServerEnabled(Value: boolean);
+begin
+  // As from Setup, the server starts or stops at the next launch.
+  cfgm.AutostartServer := Value;
+  SaveMainSetting('AutostartServerOptIn', BoolToStr(Value, '1', '0'));
+end;
+
+function Tf_main.NetworkServerAddress: string;
+begin
+  Result := cfgm.ServerIPaddr;
+end;
+
+procedure Tf_main.NetworkSetServerAddress(const Value: string);
+begin
+  cfgm.ServerIPaddr := Value;
+  SaveMainSetting('ServerIPaddr', Value);
+end;
+
+function Tf_main.NetworkServerPort: string;
+begin
+  Result := cfgm.ServerIPport;
+end;
+
+procedure Tf_main.NetworkSetServerPort(const Value: string);
+begin
+  cfgm.ServerIPport := Value;
+  SaveMainSetting('ServerIPport', Value);
+end;
+
+function Tf_main.NetworkServerCoordinates: integer;
+begin
+  Result := cfgm.ServerCoordSys;
+end;
+
+procedure Tf_main.NetworkSetServerCoordinates(Value: integer);
+begin
+  // Applies to the next reply, as applying Setup did.
+  cfgm.ServerCoordSys := Value;
+  ServerCoordSystem := TServerCoordSys(cfgm.ServerCoordSys);
+  SaveMainSetting('ServerCoordSys', IntToStr(Value));
 end;
 
 procedure Tf_main.GeneralSettingsChange;

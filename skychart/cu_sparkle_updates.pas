@@ -17,7 +17,8 @@ procedure ShowSparkleSettings;
 implementation
 
 uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads,
-  cu_swift_settings, cu_general_settings, cu_advanced_settings, u_translation;
+  cu_swift_settings, cu_general_settings, cu_advanced_settings, cu_language_settings,
+  cu_network_settings, u_translation;
 
 resourcestring
   rsAppearanceLight = 'Light';
@@ -62,6 +63,20 @@ type
     function usePersonalDataFolder(Path: NSString): NSString; message 'usePersonalDataFolder:';
     function screenScaling: ObjCBOOL; message 'screenScaling';
     procedure setScreenScaling(Value: ObjCBOOL); message 'setScreenScaling:';
+    function languageNames: NSString; message 'languageNames';
+    function languageSelection: NSInteger; message 'languageSelection';
+    procedure setLanguageSelection(Value: NSInteger); message 'setLanguageSelection:';
+    function mirrorNames: NSString; message 'mirrorNames';
+    function mirrorSelection: NSInteger; message 'mirrorSelection';
+    procedure setMirrorSelection(Value: NSInteger); message 'setMirrorSelection:';
+    function serverEnabled: ObjCBOOL; message 'serverEnabled';
+    procedure setServerEnabled(Value: ObjCBOOL); message 'setServerEnabled:';
+    function serverAddress: NSString; message 'serverAddress';
+    function useServerAddress(Value: NSString): NSString; message 'useServerAddress:';
+    function serverPort: NSString; message 'serverPort';
+    function useServerPort(Value: NSString): NSString; message 'useServerPort:';
+    function serverCoordinates: NSInteger; message 'serverCoordinates';
+    procedure setServerCoordinates(Value: NSInteger); message 'setServerCoordinates:';
     procedure appearanceChanged(Sender: NSPopUpButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
     procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
@@ -224,6 +239,76 @@ end;
 procedure TSparkleSettingsTarget.setScreenScaling(Value: ObjCBOOL);
 begin
   cu_advanced_settings.SetScreenScaling(Value);
+end;
+
+function TSparkleSettingsTarget.languageNames: NSString;
+begin
+  Result := Text(cu_language_settings.LanguageNames);
+end;
+
+function TSparkleSettingsTarget.languageSelection: NSInteger;
+begin
+  Result := cu_language_settings.LanguageSelection;
+end;
+
+procedure TSparkleSettingsTarget.setLanguageSelection(Value: NSInteger);
+begin
+  cu_language_settings.SetLanguageSelection(Value);
+end;
+
+function TSparkleSettingsTarget.mirrorNames: NSString;
+begin
+  Result := Text(cu_network_settings.MirrorNames);
+end;
+
+function TSparkleSettingsTarget.mirrorSelection: NSInteger;
+begin
+  Result := cu_network_settings.MirrorSelection;
+end;
+
+procedure TSparkleSettingsTarget.setMirrorSelection(Value: NSInteger);
+begin
+  cu_network_settings.SetMirrorSelection(Value);
+end;
+
+function TSparkleSettingsTarget.serverEnabled: ObjCBOOL;
+begin
+  Result := cu_network_settings.ServerEnabled;
+end;
+
+procedure TSparkleSettingsTarget.setServerEnabled(Value: ObjCBOOL);
+begin
+  cu_network_settings.SetServerEnabled(Value);
+end;
+
+function TSparkleSettingsTarget.serverAddress: NSString;
+begin
+  Result := Text(cu_network_settings.ServerAddress);
+end;
+
+function TSparkleSettingsTarget.useServerAddress(Value: NSString): NSString;
+begin
+  Result := Text(cu_network_settings.UseServerAddress(Path(Value)));
+end;
+
+function TSparkleSettingsTarget.serverPort: NSString;
+begin
+  Result := Text(cu_network_settings.ServerPort);
+end;
+
+function TSparkleSettingsTarget.useServerPort(Value: NSString): NSString;
+begin
+  Result := Text(cu_network_settings.UseServerPort(Path(Value)));
+end;
+
+function TSparkleSettingsTarget.serverCoordinates: NSInteger;
+begin
+  Result := cu_network_settings.ServerCoordinates;
+end;
+
+procedure TSparkleSettingsTarget.setServerCoordinates(Value: NSInteger);
+begin
+  cu_network_settings.SetServerCoordinates(Value);
 end;
 
 procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSPopUpButton);

@@ -312,6 +312,13 @@ begin
   GroupBox1.Visible := False;
   GroupBoxDir.Visible := False;
   GroupBox2.Visible := False;
+  // Settings > General chooses the language, and Settings > Network holds
+  // the Simbad & Vizier mirror and the TCP/IP server.
+  Page1.TabVisible := False;
+  Page4.TabVisible := False;
+  GroupBox4.Visible := False;
+  if (PageControl1.ActivePage = Page1) or (PageControl1.ActivePage = Page4) then
+    PageControl1.ActivePage := Page3;
 {$endif}
   ShowLanguage;
   ShowSYS;
