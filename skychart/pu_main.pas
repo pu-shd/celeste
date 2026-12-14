@@ -2907,6 +2907,9 @@ begin
     // Celeste always saves its configuration at quit on macOS; Settings >
     // General > Prompt for save on exit brings back the question.
     MenuSaveConfigurationOnExit.Visible := False;
+    // Setup > General has only Telescope, an empty General page and SAMP on
+    // macOS; Telescope > Telescope settings and SAMP setup open those pages.
+    MenuGeneralConfig.Visible := False;
     OnGeneralSettingsChange := GeneralSettingsChange;
     // Settings > Advanced and Appearance replace the database, personal data
     // and screen resolution boxes of Setup > General.

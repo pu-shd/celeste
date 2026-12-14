@@ -341,3 +341,14 @@ no close button. With a chart in front, Close Chart behaves as upstream.
 
 The prior reviewed blob of `pu_main.pas` was
 `5aa0a2609fa54dad24a13fb9d97a3751a4de257e`.
+
+### Setup > General hidden from the Setup menu
+
+On macOS, Setup > General shows only Telescope, an empty General page and
+SAMP, since Settings took over the rest. Telescope > Telescope settings and
+SAMP setup open those pages, so the Setup menu hides its General item
+(`MenuGeneralConfig`, under `{$ifdef LCLCocoa}` in `skychart/pu_main.pas`).
+The item, its `SetupSystem` action and the window stay, so other systems
+keep them and the toolbar editor still offers the action.
+
+The prior reviewed blob of `pu_main.pas` was `ce53de9f9c532f1905e9f3ea7e94ecf5147adb5f`.
