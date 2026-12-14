@@ -23,6 +23,21 @@ protocol SettingsActions: NSObjectProtocol {
     func usePersonalDataFolder(_ path: String) -> String
     /// Changing it saves the configuration and restarts Celeste.
     var screenScaling: Bool { get set }
+    /// The language choices, one per line; the system default comes first.
+    var languageNames: String { get }
+    var languageSelection: Int { get set }
+    /// The Simbad and Vizier mirrors, one per line.
+    var mirrorNames: String { get }
+    var mirrorSelection: Int { get set }
+    var serverEnabled: Bool { get set }
+    var serverAddress: String { get }
+    /// Returns an empty string, or why the address was refused.
+    func useServerAddress(_ value: String) -> String
+    var serverPort: String { get }
+    /// Returns an empty string, or why the port was refused.
+    func useServerPort(_ value: String) -> String
+    /// 0 forces J2000; 1 uses the chart's coordinate system.
+    var serverCoordinates: Int { get set }
 }
 
 @MainActor
@@ -107,8 +122,101 @@ final class SettingsModel: NSObject, @preconcurrency ObservableObject {
         }
     }
 
+    @objc var languageNames: String { actions.languageNames }
+
+    @objc var languageSelection: Int {
+        get { actions.languageSelection }
+        set {
+            objectWillChange.send()
+            actions.languageSelection = newValue
+        }
+    }
+
+    @objc var mirrorNames: String { actions.mirrorNames }
+
+    @objc var mirrorSelection: Int {
+        get { actions.mirrorSelection }
+        set {
+            objectWillChange.send()
+            actions.mirrorSelection = newValue
+        }
+    }
+
+    @objc var serverEnabled: Bool {
+        get { actions.serverEnabled }
+        set {
+            objectWillChange.send()
+            actions.serverEnabled = newValue
+        }
+    }
+
+    @objc var serverAddress: String { actions.serverAddress }
+
+    @objc func useServerAddress(_ value: String) -> String {
+        objectWillChange.send()
+        return actions.useServerAddress(value)
+    }
+
+    @objc var serverPort: String { actions.serverPort }
+
+    @objc func useServerPort(_ value: String) -> String {
+        objectWillChange.send()
+        return actions.useServerPort(value)
+    }
+
+    @objc var serverCoordinates: Int {
+        get { actions.serverCoordinates }
+        set {
+            objectWillChange.send()
+            actions.serverCoordinates = newValue
+        }
+    }
+
+    /// Text being typed into a field and not yet handed over, by field. Kept
+    /// here rather than in view state, which the build VM's toolchain cannot
+    /// compile.
+    private var drafts: [String: String] = [:]
+
+    func draft(_ field: String) -> String? { drafts[field] }
+
+    func setDraft(_ field: String, _ value: String?) {
+        objectWillChange.send()
+        drafts[field] = value
+    }
+
     func refresh() {
         objectWillChange.send()
+    }
+}
+
+/// Splits a list handed over from Pascal, one choice per line.
+private func choices(_ lines: String) -> [String] {
+    lines.isEmpty ? [] : lines.components(separatedBy: "\n")
+}
+
+/// A label and a popup menu on one line, as in Safari's General settings.
+private struct MenuRow: View {
+    let title: String
+    let choices: [String]
+    let identifier: String
+    @Binding var selection: Int
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(title)
+                .fixedSize()
+            Picker(title, selection: $selection) {
+                ForEach(choices.indices, id: \.self) { index in
+                    Text(choices[index]).tag(index)
+                }
+            }
+            .labelsHidden()
+            .pickerStyle(MenuPickerStyle())
+            .fixedSize()
+            .accessibilityLabel(Text(title))
+            .accessibilityIdentifier(identifier)
+            Spacer(minLength: 0)
+        }
     }
 }
 
@@ -138,6 +246,17 @@ private struct GeneralSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                MenuRow(
+                    title: "Language",
+                    choices: choices(model.languageNames),
+                    identifier: "settings.general.language",
+                    selection: $model.languageSelection)
+                Text("Celeste's menus, windows and charts use this language.")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             DescribedToggle(
                 title: "Native Keyboard Shortcuts",
                 detail: """
@@ -372,6 +491,113 @@ private struct AdvancedSettingsView: View {
     }
 }
 
+/// A text field that hands its value over when editing ends, and puts back
+/// the saved value, with the reason, when it is refused.
+private struct CommittedField: View {
+    @ObservedObject var model: SettingsModel
+    let title: String
+    let saved: String
+    let identifier: String
+    let use: (String) -> String
+
+    private var draft: String? { model.draft(identifier) }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(title)
+                .fixedSize()
+            TextField(
+                title,
+                text: Binding(
+                    get: { draft ?? saved }, set: { model.setDraft(identifier, $0) }),
+                onEditingChanged: { editing in
+                    if !editing { commit() }
+                },
+                onCommit: commit
+            )
+            .labelsHidden()
+            .frame(width: 140)
+            .accessibilityLabel(Text(title))
+            .accessibilityIdentifier(identifier)
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func commit() {
+        guard let value = draft, value != saved else {
+            model.setDraft(identifier, nil)
+            return
+        }
+        let problem = use(value)
+        model.setDraft(identifier, nil)
+        if !problem.isEmpty {
+            SettingsSheet.alert("Celeste cannot use “\(value)”.", detail: problem)
+        }
+    }
+}
+
+private struct NetworkSettingsView: View {
+    @ObservedObject var model: SettingsModel
+
+    private let serverDetail: LocalizedStringKey = """
+        Other programs can control Celeste through this server. \
+        127.0.0.1 accepts them from this Mac only; 0.0.0.0 accepts \
+        them from any computer on the network. Client Coordinates \
+        sets the coordinates the server sends and applies at once; \
+        the other server settings apply the next time Celeste opens.
+        """
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Simbad & Vizier Mirror")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                MenuRow(
+                    title: "Mirror",
+                    choices: choices(model.mirrorNames),
+                    identifier: "settings.network.mirror",
+                    selection: $model.mirrorSelection)
+                Text("Celeste looks up object names and catalog data on this server.")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                Text("TCP/IP Server")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                Toggle("Use TCP/IP Server", isOn: $model.serverEnabled)
+                    .accessibilityIdentifier("settings.network.server")
+                CommittedField(
+                    model: model,
+                    title: "Server IP Interface",
+                    saved: model.serverAddress,
+                    identifier: "settings.network.address",
+                    use: model.useServerAddress)
+                CommittedField(
+                    model: model,
+                    title: "Server IP Port",
+                    saved: model.serverPort,
+                    identifier: "settings.network.port",
+                    use: model.useServerPort)
+                MenuRow(
+                    title: "Client Coordinates",
+                    choices: ["Always J2000", "Same as the Chart"],
+                    identifier: "settings.network.coordinates",
+                    selection: $model.serverCoordinates)
+                Text(serverDetail)
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(20)
+        .frame(width: SettingsPane.width, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
 private struct UpdatesSettingsView: View {
     @ObservedObject var model: SettingsModel
     let checkForUpdatesLabel: String
@@ -409,7 +635,7 @@ private struct UpdatesSettingsView: View {
 /// The panes along the top of the Settings window, like Safari's Settings.
 @MainActor
 enum SettingsPane: Int, CaseIterable {
-    case general, appearance, updates, advanced
+    case general, appearance, network, updates, advanced
 
     static let width: CGFloat = 460
 
@@ -417,6 +643,7 @@ enum SettingsPane: Int, CaseIterable {
         switch self {
         case .general: return "General"
         case .appearance: return "Appearance"
+        case .network: return "Network"
         case .updates: return "Updates"
         case .advanced: return "Advanced"
         }
@@ -426,6 +653,7 @@ enum SettingsPane: Int, CaseIterable {
         switch self {
         case .general: return "gearshape"
         case .appearance: return "paintpalette"
+        case .network: return "network"
         case .updates: return "arrow.triangle.2.circlepath"
         case .advanced: return "gearshape.2"
         }
@@ -486,6 +714,9 @@ final class SettingsWindow: NSWindow {
                 controller = NSHostingController(
                     rootView: AppearanceSettingsView(
                         model: settingsModel, appearanceLabel: appearanceLabel))
+            case .network:
+                controller = NSHostingController(
+                    rootView: NetworkSettingsView(model: settingsModel))
             case .updates:
                 controller = NSHostingController(
                     rootView: UpdatesSettingsView(

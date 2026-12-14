@@ -35,7 +35,8 @@ def test_setup_general_hides_the_moved_boxes_on_macos() -> None:
 
 
 def test_settings_has_an_advanced_pane_with_native_pickers() -> None:
-    assert "case general, appearance, updates, advanced" in SWIFT
+    # Advanced stays last, as in Safari.
+    assert "case general, appearance, network, updates, advanced" in SWIFT
     assert 'case .advanced: return "Advanced"' in SWIFT
     view = SWIFT[SWIFT.index("private struct AdvancedSettingsView") :]
     assert "NSOpenPanel" in SWIFT and "SettingsSheet.open(" in view

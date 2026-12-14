@@ -298,3 +298,33 @@ now starts its executable directly with `RestartProcess`
 no shell; other systems keep the previous launcher.
 
 The prior reviewed blob was `6520b126c040468a3e192f6adbab8dffe76b4f73` for `pu_main.pas`.
+
+### Language and Network in macOS Settings
+
+Settings gains a language menu on its General pane
+(`skychart/cu_language_settings.pas`) and a Network pane
+(`skychart/cu_network_settings.pas`) with the Simbad & Vizier mirror and the
+TCP/IP server: its use, interface, port and the coordinate system sent to
+clients. They are the choices Setup offers, saved under the keys Setup and
+startup already use (`language`, `SesameUrlNum`, `AutostartServerOptIn`,
+`ServerIPaddr`, `ServerIPport`, `ServerCoordSys`). A server interface must be
+an IPv4 address and a port must be from 1 to 65535. As from Setup, server
+changes take effect at the next launch; the coordinate system applies at once.
+
+On macOS only, Setup hides what Settings took over, so upstream changes still
+merge and other systems keep every page:
+
+- Setup > General hides its Language and Server tabs and the Simbad, Vizier
+  mirror box, and opens on its General tab instead of a hidden one
+  (`skychart/fu_config_system.pas`, `Init`).
+- All configuration hides the Language and Server nodes and numbers the
+  remaining General pages again (`skychart/pu_config.pas`, `SetLang`, through
+  `skychart/cu_setup_pages.pas`). Its section headings, Next, Previous and the
+  remembered page now skip hidden pages; with nothing hidden they land where
+  they did before.
+
+The main form assigns the Settings handlers (`skychart/pu_main.pas`).
+
+The prior reviewed blobs were `d18109a1be6bf906b6b4d52b4bbef585a1d9f63d` for `pu_main.pas`,
+`6331ec22de14a001a8dfe6bd729dffe348c4e7fe` for `fu_config_system.pas` and
+`097ad35b076e043ef235c5647750ec275327b1b0` for `pu_config.pas` (its first fork edit).

@@ -30,6 +30,20 @@ type
     function usePersonalDataFolder(Path: NSString): NSString; message 'usePersonalDataFolder:';
     function screenScaling: ObjCBOOL; message 'screenScaling';
     procedure setScreenScaling(Value: ObjCBOOL); message 'setScreenScaling:';
+    function languageNames: NSString; message 'languageNames';
+    function languageSelection: NSInteger; message 'languageSelection';
+    procedure setLanguageSelection(Value: NSInteger); message 'setLanguageSelection:';
+    function mirrorNames: NSString; message 'mirrorNames';
+    function mirrorSelection: NSInteger; message 'mirrorSelection';
+    procedure setMirrorSelection(Value: NSInteger); message 'setMirrorSelection:';
+    function serverEnabled: ObjCBOOL; message 'serverEnabled';
+    procedure setServerEnabled(Value: ObjCBOOL); message 'setServerEnabled:';
+    function serverAddress: NSString; message 'serverAddress';
+    function useServerAddress(Value: NSString): NSString; message 'useServerAddress:';
+    function serverPort: NSString; message 'serverPort';
+    function useServerPort(Value: NSString): NSString; message 'useServerPort:';
+    function serverCoordinates: NSInteger; message 'serverCoordinates';
+    procedure setServerCoordinates(Value: NSInteger); message 'setServerCoordinates:';
   end;
 
   TCelesteSettingsModel = objcclass external name 'CDCSettingsModel' (NSObject)
@@ -51,6 +65,20 @@ type
     function usePersonalDataFolder(Path: NSString): NSString; message 'usePersonalDataFolder:';
     function screenScaling: ObjCBOOL; message 'screenScaling';
     procedure setScreenScaling(Value: ObjCBOOL); message 'setScreenScaling:';
+    function languageNames: NSString; message 'languageNames';
+    function languageSelection: NSInteger; message 'languageSelection';
+    procedure setLanguageSelection(Value: NSInteger); message 'setLanguageSelection:';
+    function mirrorNames: NSString; message 'mirrorNames';
+    function mirrorSelection: NSInteger; message 'mirrorSelection';
+    procedure setMirrorSelection(Value: NSInteger); message 'setMirrorSelection:';
+    function serverEnabled: ObjCBOOL; message 'serverEnabled';
+    procedure setServerEnabled(Value: ObjCBOOL); message 'setServerEnabled:';
+    function serverAddress: NSString; message 'serverAddress';
+    function useServerAddress(Value: NSString): NSString; message 'useServerAddress:';
+    function serverPort: NSString; message 'serverPort';
+    function useServerPort(Value: NSString): NSString; message 'useServerPort:';
+    function serverCoordinates: NSInteger; message 'serverCoordinates';
+    procedure setServerCoordinates(Value: NSInteger); message 'setServerCoordinates:';
   end;
 
   TCelesteSettingsWindow = objcclass external name 'CDCSettingsWindow' (NSWindow)
