@@ -136,3 +136,7 @@ else
   record restart.reopened fail "Celeste did not open again within 180 s"
   exit 1
 fi
+
+# Phase 2 runs the Command-W checks next and then quits by itself.
+wait_for 120 gone "$second" \
+  || record close_key.finished fail "Celeste was still open 120 s after it reopened"

@@ -20,11 +20,14 @@
 //   - turning "Adjust the window size to the screen DPI" on or off and
 //     choosing Restart in the confirmation quits Celeste.
 // Phase 2 (the copy Celeste started again): reports its process and the saved
-//   choice, then leaves; the harness checks the rest.
+//   choice; checks that Command-W with Settings in front closes Settings and
+//   leaves the charts, and with a chart in front closes that chart; then
+//   leaves. The harness checks the rest.
 //
 // Results are "name<TAB>ok|fail<TAB>detail" lines in $CELESTE_E2E_DIR/phaseN.tsv.
 
 #import <AppKit/AppKit.h>
+#import <objc/runtime.h>
 #include <unistd.h>
 
 // The Settings window's own pane selector (CDCSettingsWindow.selectPane:).
@@ -345,6 +348,97 @@ static void RestartThroughSettings(void) {
     });
 }
 
+/// Visible chart windows: every ordinary window but Settings.
+static NSArray *ChartWindows(void) {
+    NSMutableArray *charts = [NSMutableArray array];
+    for (NSWindow *window in NSApp.windows)
+        if (window.isVisible && !window.sheet && ![window isKindOfClass:[NSPanel class]] &&
+            window != SettingsWindow())
+            [charts addObject:window];
+    return charts;
+}
+
+/// The menu item Command-W chooses, as "Menu > Item", or nil.
+static NSString *CommandWItem(void) {
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray)
+        for (NSMenuItem *item in top.submenu.itemArray)
+            if ([item.keyEquivalent isEqualToString:@"w"] &&
+                (item.keyEquivalentModifierMask & NSEventModifierFlagDeviceIndependentFlagsMask) ==
+                    NSEventModifierFlagCommand)
+                return [NSString stringWithFormat:@"%@ > %@", Plain(top.title), Plain(item.title)];
+    return nil;
+}
+
+// Celeste is never the active app in the VM (loginwindow stays in front and
+// refuses to yield), so AppKit reports no key window. While Front is set,
+// -[NSApplication keyWindow] reports it, as AppKit would after a click on it.
+static NSWindow *Front;
+static IMP KeyWindowImp;
+
+static NSWindow *FrontKeyWindow(id self, SEL _cmd) {
+    if (Front) return Front;
+    return ((NSWindow * (*)(id, SEL))KeyWindowImp)(self, _cmd);
+}
+
+static void PutInFront(NSWindow *window) {
+    if (!KeyWindowImp) {
+        Method method = class_getInstanceMethod([NSApplication class], @selector(keyWindow));
+        KeyWindowImp = method_setImplementation(method, (IMP)FrontKeyWindow);
+    }
+    [window orderFront:nil];
+    Front = window;
+}
+
+/// Command-W, delivered in-process as AppKit delivers a key press.
+static void PressCommandW(void) {
+    NSWindow *key = NSApp.keyWindow;
+    NSEvent *event = [NSEvent keyEventWithType:NSEventTypeKeyDown location:NSZeroPoint
+        modifierFlags:NSEventModifierFlagCommand timestamp:[[NSProcessInfo processInfo] systemUptime]
+        windowNumber:key.windowNumber context:nil characters:@"w" charactersIgnoringModifiers:@"w"
+        isARepeat:NO keyCode:13];
+    Log(@"Command-W with \"%@\" in front", key.title);
+    [NSApp sendEvent:event];
+}
+
+/// Command-W closes the chart only when a chart window is in front.
+static void CheckCloseKey(void (^next)(void)) {
+    NSString *item = CommandWItem();
+    Record(@"close_key.shortcut", item != nil, item ?: @"no Command-W menu item");
+    if (!OpenMenuItem(nil, @"New chart")) Log(@"no New chart menu item");
+    After(3, ^{
+        NSUInteger charts = ChartWindows().count;
+        Record(@"close_key.two_charts", charts >= 2,
+            [NSString stringWithFormat:@"%lu chart windows", (unsigned long)charts]);
+        NSWindow *settings = SettingsWindow();
+        PutInFront(settings);
+        After(1, ^{
+            Record(@"close_key.settings_in_front", NSApp.keyWindow == settings && settings != nil,
+                NSApp.keyWindow.title ?: @"no key window");
+            PressCommandW();
+            After(2, ^{
+                NSUInteger left = ChartWindows().count;
+                Record(@"close_key.settings_closed", !settings.isVisible, WindowList());
+                Record(@"close_key.charts_kept", left == charts,
+                    [NSString stringWithFormat:@"%lu of %lu chart windows", (unsigned long)left,
+                        (unsigned long)charts]);
+                NSWindow *chart = ChartWindows().firstObject;
+                PutInFront(chart);
+                After(1, ^{
+                    PressCommandW();
+                    After(2, ^{
+                        NSUInteger remaining = ChartWindows().count;
+                        Record(@"close_key.chart_closed", remaining + 1 == left,
+                            [NSString stringWithFormat:@"%lu of %lu chart windows",
+                                (unsigned long)remaining, (unsigned long)left]);
+                        Front = nil;
+                        next();
+                    });
+                });
+            });
+        });
+    });
+}
+
 static void ReportRestarted(void) {
     NSString *settingsShown = OpenMenuItem(nil, @"Settings") ? @"yes" : @"no";
     After(2, ^{
@@ -365,9 +459,11 @@ static void ReportRestarted(void) {
                 Record(@"restart.reopened", YES, [NSString stringWithFormat:@"pid %d", getpid()]);
                 Record(@"settings.network.mirror_kept", mirror.indexOfSelectedItem == 2,
                     mirror.titleOfSelectedItem ?: @"no mirror menu");
-                Finish();
-                // Quit as Command-Q does, so Celeste closes normally.
-                After(1, ^{ [NSApp terminate:nil]; });
+                CheckCloseKey(^{
+                    Finish();
+                    // Quit as Command-Q does, so Celeste closes normally.
+                    After(1, ^{ [NSApp terminate:nil]; });
+                });
             });
         });
     });
