@@ -22,7 +22,8 @@
 //   - turning "Adjust the window size to the screen DPI" on or off and
 //     choosing Restart in the confirmation quits Celeste.
 // Phase 2 (the copy Celeste started again): reports its process and the saved
-//   choice; checks that Command-W with Settings in front closes Settings and
+//   choice; checks that the main bar is a native window toolbar whose buttons
+//   run their actions and show their state; checks that Command-W with Settings in front closes Settings and
 //   leaves the charts, and with a chart in front closes that chart; then
 //   leaves. The harness checks the rest.
 //
@@ -416,6 +417,49 @@ static void PressCommandW(void) {
     [NSApp sendEvent:event];
 }
 
+/// The toolbar item `identifier` of the chart window's native toolbar, or nil.
+static NSToolbarItem *ToolbarItem(NSWindow *window, NSString *identifier) {
+    for (NSToolbarItem *item in window.toolbar.items)
+        if ([item.itemIdentifier isEqualToString:identifier]) return item;
+    return nil;
+}
+
+/// The main bar is a native window toolbar with the default items, and its
+/// buttons run their actions and show their state.
+static void CheckNativeToolbar(void (^next)(void)) {
+    NSWindow *chart = ChartWindows().firstObject;
+    NSToolbar *toolbar = chart.toolbar;
+    NSMutableArray *names = [NSMutableArray array];
+    for (NSToolbarItem *item in toolbar.items) [names addObject:item.itemIdentifier];
+    NSString *list = [names componentsJoinedByString:@" "];
+    Record(@"toolbar.native", [toolbar.identifier hasPrefix:@"CelesteMainBar"] && toolbar.isVisible,
+        toolbar ? toolbar.identifier : @"no toolbar");
+    BOOL defaults = YES;
+    for (NSString *name in @[ @"action.Calendar", @"action.Search1", @"control.search",
+             @"control.timeStep", @"control.timeUnit", @"action.zoomplus", @"action.ShowMark",
+             @"action.TelescopeConnect" ])
+        if (![names containsObject:name]) defaults = NO;
+    Record(@"toolbar.default_items", defaults && names.count >= 20, list);
+    NSToolbarItem *mark = ToolbarItem(chart, @"action.ShowMark");
+    NSButton *button = [mark.view isKindOfClass:[NSButton class]] ? (NSButton *)mark.view : nil;
+    [mark validate];
+    NSInteger before = button.state;
+    [button performClick:nil];
+    After(1, ^{
+        [mark validate];
+        NSInteger after = button.state;
+        Record(@"toolbar.click_toggles", button != nil && after != before,
+            [NSString stringWithFormat:@"state %ld then %ld", (long)before, (long)after]);
+        [button performClick:nil];
+        After(1, ^{
+            [mark validate];
+            Record(@"toolbar.click_restores", button.state == before,
+                [NSString stringWithFormat:@"state %ld", (long)button.state]);
+            next();
+        });
+    });
+}
+
 /// Command-W closes the chart only when a chart window is in front.
 static void CheckCloseKey(void (^next)(void)) {
     NSString *item = CommandWItem();
@@ -475,11 +519,11 @@ static void ReportRestarted(void) {
                 Record(@"restart.reopened", YES, [NSString stringWithFormat:@"pid %d", getpid()]);
                 Record(@"settings.network.mirror_kept", mirror.indexOfSelectedItem == 2,
                     mirror.titleOfSelectedItem ?: @"no mirror menu");
-                CheckCloseKey(^{
+                CheckNativeToolbar(^{ CheckCloseKey(^{
                     Finish();
                     // Quit as Command-Q does, so Celeste closes normally.
                     After(1, ^{ [NSApp terminate:nil]; });
-                });
+                }); });
             });
         });
     });

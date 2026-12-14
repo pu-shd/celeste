@@ -63,6 +63,9 @@ type
     property SearchHost: TSwiftHostPanel read FSearchHost;
     property TimeStepHost: TSwiftHostPanel read FTimeStepHost;
     property TimeUnitHost: TSwiftHostPanel read FTimeUnitHost;
+    { The Swift model (CDCToolbarModel) behind the controls. A window's native
+      toolbar makes its own views of the same controls from it. }
+    property Model: NSObject read FModel;
   end;
 
 { Create the three SwiftUI controls in hidden host panels parented to AParent.

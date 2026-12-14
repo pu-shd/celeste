@@ -352,3 +352,32 @@ The item, its `SetupSystem` action and the window stay, so other systems
 keep them and the toolbar editor still offers the action.
 
 The prior reviewed blob of `pu_main.pas` was `ce53de9f9c532f1905e9f3ea7e94ecf5147adb5f`.
+
+### The main bar as a native window toolbar
+
+On macOS the main bar is a native `NSToolbar` in every chart window
+(`skychart/cu_window_toolbar.pas`, `skychart/macos/WindowToolbar.swift`). The
+Toolbar Editor still chooses its items and Celeste still lays them out in the
+Lazarus bar; the native toolbar reads that bar in order. Its buttons show
+their action's enabled and on state and run the action through the Lazarus
+button's mouse handlers, so modifier keys and right-click menus behave as
+before. The SwiftUI search box, time step and time unit appear in each window
+from one shared model. Customizing the toolbar is not offered yet.
+
+While the native toolbar shows the main bar, the Lazarus bar waits in the
+hidden container instead of being hidden, so the saved `ViewMainBar` setting
+keeps the user's choice. Each image of the magnitude panel becomes a native
+button that runs the image's click handler; `pu_main.pas` supplies the image
+list indexes (52 to 55) it already uses for those images. A bar holding any
+other control the native toolbar cannot show yet stays a Lazarus bar.
+
+`skychart/pu_main.pas` creates and frees the toolbar, syncs it at the start of
+`ViewTopPanel`, leaves the parked bar out of the top panel's height there, and
+syncs it after a chart window joins the tab group, all under
+`{$ifdef LCLCocoa}`.
+
+`skychart/Makefile.in` lists `WindowToolbar.swift` with the other sources of the
+Swift object, so a change to it rebuilds that object.
+
+The prior reviewed blobs were `64068b04398b8029be591eb554a2251bb309c14c` for
+`pu_main.pas` and `08d909d1844dba64f20e9dc20ef7b5cd4d87ddb9` for `Makefile.in`.

@@ -145,7 +145,7 @@ if [ "$widget" = cocoa ]; then
     "$project_root/skychart/macos/Settings.swift" "$project_root/skychart/macos/Symbols.swift" \
     "$project_root/skychart/macos/Toolbar.swift" "$project_root/tests/icons/ToolbarModelTests.swift" \
     "$project_root/skychart/macos/SymbolMap.swift" "$project_root/tests/icons/SymbolImagesTests.swift" \
-    "$project_root/skychart/macos/ChartTabs.swift" \
+    "$project_root/skychart/macos/ChartTabs.swift" "$project_root/skychart/macos/WindowToolbar.swift" \
     "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
@@ -198,6 +198,13 @@ if [ "$widget" = cocoa ]; then
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/swift-toolbar.pas
   "$binary_root/swift-toolbar" |
     grep -Fx "PASS: SwiftUI toolbar controls stay attached and reach Pascal"
+  # The main bar becomes a native window toolbar; without Swift it stays a Lazarus bar.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/window-toolbar.pas
+  "$binary_root/window-toolbar" |
+    grep -Fx "PASS: without the Swift object the main bar stays a Lazarus bar"
+  "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
+    "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/window-toolbar.pas
+  "$binary_root/window-toolbar" | grep -Ex "PASS: [0-9]+ window toolbar checks"
   # Charts use macOS window tabs; without Swift the chart windows stay untabbed.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/chart-tabs.pas
   "$binary_root/chart-tabs" | grep -Fx "PASS: without the Swift object chart windows stay untabbed"

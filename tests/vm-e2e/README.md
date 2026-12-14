@@ -14,6 +14,8 @@ inside it:
 - turning "Adjust the window size to the screen DPI" on or off and choosing
   Restart quits Celeste and opens it again from the same path, with the new
   choice.
+- the main bar is a native window toolbar with the default items, and clicking
+  its finder rectangle button turns the rectangle on and off;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it closes that chart. The driver opens a second chart
   first, because Celeste never closes its last chart.

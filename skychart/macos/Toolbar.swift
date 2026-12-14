@@ -63,6 +63,26 @@ final class ToolbarModel: NSObject, ObservableObject {
             stepHelp: stepHelp, unitHelp: unitHelp)
     }
 
+    /// Views of the same controls for a window's native toolbar. Each window needs
+    /// its own views; they all show and edit this model.
+    @objc func makeSearchView() -> NSView { Self.toolbarHost(SearchBox(model: self)) }
+
+    @objc func makeTimeStepView() -> NSView {
+        let view = Self.toolbarHost(TimeStepField(model: self))
+        stepViews.add(view)
+        return view
+    }
+
+    @objc func makeTimeUnitView() -> NSView { Self.toolbarHost(TimeUnitPicker(model: self)) }
+
+    private let stepViews = NSHashTable<NSView>.weakObjects()
+
+    private static func toolbarHost<Content: View>(_ content: Content) -> NSView {
+        let view = NSHostingView(rootView: content)
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }
+
     private static func host<Content: View>(_ content: Content) -> NSView {
         // Fill the Pascal host panel and centre the control in the toolbar row.
         let view = NSHostingView(
@@ -92,11 +112,13 @@ final class ToolbarModel: NSObject, ObservableObject {
     /// End typing in the time step field, as clicking the chart does for Pascal controls.
     /// The search box keeps focus, so typing a search is never interrupted.
     @objc func endStepEditing() {
-        guard let window = timeStepView.window,
-            let responder = window.firstResponder as? NSView,
-            responder.isDescendant(of: timeStepView)
-        else { return }
-        window.makeFirstResponder(nil)
+        for view in [timeStepView] + stepViews.allObjects {
+            guard let window = view.window,
+                let responder = window.firstResponder as? NSView,
+                responder.isDescendant(of: view)
+            else { continue }
+            window.makeFirstResponder(nil)
+        }
     }
 
     // MARK: User edits

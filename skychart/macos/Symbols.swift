@@ -74,6 +74,52 @@ final class SymbolImages: NSObject {
         }
     }
 
+    /// The icon for `index` in a window's native toolbar, `points` high, or nil when
+    /// the index has no symbol. Single-colour icons are templates, so the toolbar
+    /// tints them for its state; icons with colour layers, and the red off-state
+    /// icons, keep their colours.
+    static func toolbarImage(index: Int, points: CGFloat) -> NSImage? {
+        guard available else { return nil }
+        if let name = SymbolMap.names[index] {
+            let configuration = NSImage.SymbolConfiguration(pointSize: points, weight: .regular)
+            guard
+                let symbol = NSImage(systemSymbolName: name, accessibilityDescription: nil)?
+                    .withSymbolConfiguration(configuration)
+            else { return nil }
+            if !SymbolMap.offState.contains(index) {
+                symbol.isTemplate = true
+                return symbol
+            }
+            let tinted = NSImage(size: symbol.size, flipped: false) { rect in
+                symbol.draw(in: rect)
+                NSColor.systemRed.set()
+                rect.fill(using: .sourceAtop)
+                return true
+            }
+            tinted.isTemplate = false
+            return tinted
+        }
+        guard let layers = CustomSymbols.layers[index] else { return nil }
+        let side = points * 1.25
+        let plain = layers.allSatisfy { $0.colour == "primary" || $0.colour == "secondary" }
+        let image = NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
+            // Drawn when shown, so label colours follow the window's appearance.
+            let scale = rect.width / CGFloat(CustomSymbols.box)
+            let transform = AffineTransform(
+                m11: scale, m12: 0, m21: 0, m22: -scale, tX: 0,
+                tY: rect.height + CGFloat(CustomSymbols.top) * scale)
+            for layer in layers {
+                guard let path = bezierPath(layer.path) else { return false }
+                path.transform(using: transform)
+                layerColour(layer.colour, tint: plain ? .black : .labelColor).setFill()
+                path.fill()
+            }
+            return true
+        }
+        image.isTemplate = plain
+        return image
+    }
+
     /// Backgrounds drawn behind a toolbar icon. Pascal passes the raw values.
     enum Background: Int {
         /// A button that is on: a light neutral fill under the accent-coloured icon.
