@@ -5,7 +5,9 @@
 `settings-e2e.zsh` opens a test copy of the real Celeste app and checks, from
 inside it:
 
-- Setup > General no longer shows the Language and Server tabs on macOS;
+- the Setup menu no longer shows General on macOS, and the window it opened,
+  still reached through Telescope > Telescope settings, no longer shows the
+  Language and Server tabs;
 - Settings has the General, Appearance, Network, Updates and Advanced panes,
   the language menu, and the Network pane's controls;
 - a Simbad & Vizier mirror chosen in Settings is kept after a restart;

@@ -14,7 +14,9 @@
 // Accessibility or Screen Recording permission.
 //
 // Phase 1 (first launch):
-//   - Setup > General no longer shows the Language and Server tabs;
+//   - the Setup menu no longer shows General; the window it opened, reached
+//     through Telescope > Telescope settings, no longer shows the Language and
+//     Server tabs;
 //   - Settings has the Network pane, the language menu and the network
 //     controls, and a mirror chosen there is kept after the restart;
 //   - turning "Adjust the window size to the screen DPI" on or off and
@@ -226,9 +228,19 @@ static void WhenReady(int tries, void (^next)(void)) {
     }
 }
 
+/// Setup > General, shown or hidden, or nil.
+static NSMenuItem *SetupGeneralItem(void) {
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray)
+        if ([Plain(top.title) isEqualToString:@"Setup"])
+            for (NSMenuItem *item in top.submenu.itemArray)
+                if ([Plain(item.title) isEqualToString:@"General"]) return item;
+    return nil;
+}
+
 static void CheckSetupGeneral(void (^next)(void)) {
-    // The modal Setup window runs its own loop; inspect it from a timer, then
-    // cancel it, which returns from the menu action below.
+    // Setup > General is hidden on macOS; Telescope > Telescope settings opens
+    // the same window. The modal window runs its own loop; inspect it from a
+    // timer, then cancel it, which returns from the menu action below.
     After(4, ^{
         // Setup > General is titled General and holds the page tabs.
         NSWindow *setup = nil;
@@ -256,7 +268,11 @@ static void CheckSetupGeneral(void (^next)(void)) {
         if (cancel) [cancel performClick:nil]; else [NSApp abortModal];
     });
     After(0.5, ^{
-        if (!OpenMenuItem(@"Setup", @"General")) Record(@"setup.general.menu", NO, @"not found");
+        NSMenuItem *general = SetupGeneralItem();
+        Record(@"setup.general.menu_hidden", general == nil || general.hidden,
+            general ? (general.hidden ? @"hidden" : @"shown") : @"absent");
+        if (!OpenMenuItem(nil, @"Telescope settings"))
+            Record(@"setup.general.telescope_menu", NO, @"not found");
         After(2, next);
     });
 }
