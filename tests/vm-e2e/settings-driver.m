@@ -1,0 +1,397 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Celeste contributors
+//
+// End-to-end check of the Settings window in the real Celeste app, run only in
+// the disposable build VM by tests/vm-e2e/settings-e2e.zsh, which loads this
+// library into a test copy of the app with DYLD_INSERT_LIBRARIES. Nothing
+// here ships in Celeste.
+//
+// It works from inside the app: it opens menus with
+// -[NSMenu performActionForItemAtIndex:], chooses popup items through their
+// menu items, clicks the alert's button with -[NSButton performClick:], and
+// delivers a click to the Settings window for the toggle (see Click). Nothing
+// goes through the window server and no screen is captured, so it needs no
+// Accessibility or Screen Recording permission.
+//
+// Phase 1 (first launch):
+//   - Setup > General no longer shows the Language and Server tabs;
+//   - Settings has the Network pane, the language menu and the network
+//     controls, and a mirror chosen there is kept after the restart;
+//   - turning "Adjust the window size to the screen DPI" on or off and
+//     choosing Restart in the confirmation quits Celeste.
+// Phase 2 (the copy Celeste started again): reports its process and the saved
+//   choice, then leaves; the harness checks the rest.
+//
+// Results are "name<TAB>ok|fail<TAB>detail" lines in $CELESTE_E2E_DIR/phaseN.tsv.
+
+#import <AppKit/AppKit.h>
+#include <unistd.h>
+
+// The Settings window's own pane selector (CDCSettingsWindow.selectPane:).
+@protocol CelesteSettingsPanes
+- (void)selectPane:(NSInteger)index;
+@end
+
+static NSString *WorkDir;
+static NSString *Phase;
+static NSMutableString *Results;
+static NSTimeInterval Started;
+
+static void Log(NSString *format, ...) {
+    va_list args;
+    va_start(args, format);
+    NSString *line = [[NSString alloc] initWithFormat:format arguments:args];
+    va_end(args);
+    NSString *path = [WorkDir stringByAppendingPathComponent:@"driver.log"];
+    NSFileHandle *log = [NSFileHandle fileHandleForWritingAtPath:path];
+    if (!log) {
+        [[NSFileManager defaultManager] createFileAtPath:path contents:nil attributes:nil];
+        log = [NSFileHandle fileHandleForWritingAtPath:path];
+    }
+    [log seekToEndOfFile];
+    NSString *stamped = [NSString stringWithFormat:@"%6.1f %@ %@\n",
+        [NSDate timeIntervalSinceReferenceDate] - Started, Phase, line];
+    [log writeData:[stamped dataUsingEncoding:NSUTF8StringEncoding]];
+    [log closeFile];
+}
+
+static void Record(NSString *name, BOOL ok, NSString *detail) {
+    [Results appendFormat:@"%@\t%@\t%@\n", name, ok ? @"ok" : @"fail",
+        [detail stringByReplacingOccurrencesOfString:@"\n" withString:@" "]];
+    Log(@"%@ %@ %@", ok ? @"PASS" : @"FAIL", name, detail);
+}
+
+static void Finish(void) {
+    NSString *path = [WorkDir stringByAppendingPathComponent:
+        [NSString stringWithFormat:@"%@.tsv", Phase]];
+    [Results writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:nil];
+}
+
+static void After(NSTimeInterval seconds, void (^block)(void)) {
+    // Common modes, so steps still run while a modal dialog is open.
+    NSTimer *timer = [NSTimer timerWithTimeInterval:seconds repeats:NO block:^(NSTimer *t) {
+        (void)t;
+        block();
+    }];
+    [[NSRunLoop mainRunLoop] addTimer:timer forMode:NSRunLoopCommonModes];
+}
+
+static NSString *Plain(NSString *title) {
+    NSString *text = [title stringByReplacingOccurrencesOfString:@"&" withString:@""];
+    text = [text stringByReplacingOccurrencesOfString:@"…" withString:@""];
+    text = [text stringByReplacingOccurrencesOfString:@"..." withString:@""];
+    return [text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+}
+
+/// The menu item titled Title in the top-level menu titled Menu (any, if nil).
+static BOOL OpenMenuItem(NSString *menuTitle, NSString *title) {
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        NSMenu *menu = top.submenu;
+        if (!menu) continue;
+        if (menuTitle && ![Plain(top.title) isEqualToString:menuTitle] &&
+            ![Plain(menu.title) isEqualToString:menuTitle])
+            continue;
+        [menu update];
+        for (NSInteger i = 0; i < menu.numberOfItems; i++) {
+            NSMenuItem *item = [menu itemAtIndex:i];
+            if ([Plain(item.title) isEqualToString:title]) {
+                Log(@"open menu %@ > %@", Plain(top.title), Plain(item.title));
+                [menu performActionForItemAtIndex:i];
+                return YES;
+            }
+        }
+    }
+    return NO;
+}
+
+static void Views(NSView *view, NSMutableArray *found, Class kind) {
+    if ([view isKindOfClass:kind]) [found addObject:view];
+    for (NSView *child in view.subviews) Views(child, found, kind);
+}
+
+static NSArray *ViewsOf(NSWindow *window, Class kind) {
+    NSMutableArray *found = [NSMutableArray array];
+    if (window.contentView) Views(window.contentView.superview ?: window.contentView, found, kind);
+    return found;
+}
+
+/// Writes the view tree under view to driver.log, for diagnosis.
+static void DumpViews(NSView *view, int depth) {
+    if (depth > 30) return;
+    NSString *text = @"";
+    if ([view isKindOfClass:[NSPopUpButton class]])
+        text = [[(NSPopUpButton *)view itemTitles] componentsJoinedByString:@"|"];
+    else if ([view isKindOfClass:[NSButton class]]) text = [(NSButton *)view title];
+    else if ([view isKindOfClass:[NSTextField class]]) text = [(NSTextField *)view stringValue];
+    Log(@"%*s%@ \"%@\"", depth * 2, "", NSStringFromClass(view.class), text);
+    for (NSView *child in view.subviews) DumpViews(child, depth + 1);
+}
+
+// SwiftUI on macOS draws Picker, Toggle and TextField with AppKit controls
+// (NSPopUpButton, NSButton checkboxes, NSTextField). Its accessibility tree
+// is built only for an assistive app, so the driver finds the controls by
+// their content instead of their accessibility identifiers.
+
+/// The popup button whose menu has an item titled item.
+static NSPopUpButton *Popup(NSWindow *window, NSString *item) {
+    for (NSPopUpButton *popup in ViewsOf(window, [NSPopUpButton class]))
+        if ([popup indexOfItemWithTitle:item] >= 0) return popup;
+    return nil;
+}
+
+static NSArray *Checkboxes(NSWindow *window) {
+    NSMutableArray *found = [NSMutableArray array];
+    for (NSButton *button in ViewsOf(window, [NSButton class]))
+        // SwiftUI's Toggle checkbox; plain buttons are NSButton itself.
+        if ([NSStringFromClass(button.class) containsString:@"FocusRingNSButton"])
+            [found addObject:button];
+    return found;
+}
+
+static NSTextField *Field(NSWindow *window, NSString *value) {
+    for (NSTextField *field in ViewsOf(window, [NSTextField class]))
+        if (field.isEditable && [field.stringValue isEqualToString:value]) return field;
+    return nil;
+}
+
+/// Clicks view as the mouse would, in-process only: the events go to the
+/// window's own -sendEvent: and Celeste's event queue, never to the window
+/// server. SwiftUI's Toggle checkbox has no target or action, and neither
+/// -performClick: nor -accessibilityPerformPress reaches its binding; a click
+/// dispatched through the window does.
+static void Click(NSWindow *window, NSView *view) {
+    NSPoint centre = [view convertPoint:NSMakePoint(NSMidX(view.bounds), NSMidY(view.bounds))
+                                 toView:nil];
+    NSEvent * (^mouse)(NSEventType) = ^(NSEventType type) {
+        return [NSEvent mouseEventWithType:type location:centre modifierFlags:0
+                                 timestamp:NSProcessInfo.processInfo.systemUptime
+                              windowNumber:window.windowNumber context:nil eventNumber:0
+                                clickCount:1 pressure:type == NSEventTypeLeftMouseDown ? 1 : 0];
+    };
+    // The button tracks the press until the up event, so queue that first.
+    [NSApp postEvent:mouse(NSEventTypeLeftMouseUp) atStart:NO];
+    [window sendEvent:mouse(NSEventTypeLeftMouseDown)];
+}
+
+/// Chooses item in popup as a click on that menu item would; SwiftUI puts
+/// its action on each menu item, not on the popup button.
+static void Choose(NSPopUpButton *popup, NSInteger index) {
+    [popup selectItemAtIndex:index];
+    [popup.menu performActionForItemAtIndex:index];
+}
+
+static NSWindow *SettingsWindow(void) {
+    for (NSWindow *window in NSApp.windows)
+        if ([NSStringFromClass(window.class) containsString:@"SettingsWindow"]) return window;
+    return nil;
+}
+
+static NSButton *Button(NSWindow *window, NSString *title) {
+    for (NSButton *button in ViewsOf(window, [NSButton class]))
+        if ([Plain(button.title) isEqualToString:title]) return button;
+    return nil;
+}
+
+/// The confirmation's window: a sheet on Settings, or else any alert window.
+static NSWindow *Confirmation(NSWindow *settings) {
+    if (settings.attachedSheet) return settings.attachedSheet;
+    for (NSWindow *window in NSApp.windows)
+        if (window.isVisible && window != settings && Button(window, @"Restart")) return window;
+    return nil;
+}
+
+static NSString *WindowList(void) {
+    NSMutableArray *names = [NSMutableArray array];
+    for (NSWindow *window in NSApp.windows)
+        if (window.isVisible)
+            [names addObject:[NSString stringWithFormat:@"%@ \"%@\"",
+                NSStringFromClass(window.class), window.title]];
+    return [names componentsJoinedByString:@", "];
+}
+
+static void WhenReady(int tries, void (^next)(void)) {
+    // Celeste is ready once its menus exist and a chart window shows.
+    BOOL menus = NSApp.mainMenu.numberOfItems > 3;
+    BOOL window = NO;
+    for (NSWindow *w in NSApp.windows)
+        if (w.isVisible && !w.sheet && ![w isKindOfClass:[NSPanel class]]) window = YES;
+    if ((menus && window) || tries <= 0) {
+        Log(@"ready=%d windows: %@", menus && window, WindowList());
+        After(3, next);
+    } else {
+        After(1, ^{ WhenReady(tries - 1, next); });
+    }
+}
+
+static void CheckSetupGeneral(void (^next)(void)) {
+    // The modal Setup window runs its own loop; inspect it from a timer, then
+    // cancel it, which returns from the menu action below.
+    After(4, ^{
+        // Setup > General is titled General and holds the page tabs.
+        NSWindow *setup = nil;
+        for (NSWindow *window in NSApp.windows)
+            if (window.isVisible && [Plain(window.title) isEqualToString:@"General"] &&
+                [ViewsOf(window, [NSTabView class]) count] > 0)
+                setup = window;
+        if (!setup) {
+            Record(@"setup.general.opens", NO, WindowList());
+            [NSApp abortModal];
+            return;
+        }
+        NSMutableArray *labels = [NSMutableArray array];
+        NSTabView *tabs = ViewsOf(setup, [NSTabView class]).firstObject;
+        for (NSTabViewItem *item in tabs.tabViewItems) [labels addObject:Plain(item.label)];
+        NSString *shown = [labels componentsJoinedByString:@", "];
+        Record(@"setup.general.opens", YES, setup.title);
+        Record(@"setup.general.language_hidden", ![labels containsObject:@"Language"], shown);
+        Record(@"setup.general.server_hidden", ![labels containsObject:@"Server"], shown);
+        Record(@"setup.general.others_kept",
+            [labels containsObject:@"Telescope"] && [labels containsObject:@"General"] &&
+                [labels containsObject:@"SAMP"],
+            shown);
+        NSButton *cancel = Button(setup, @"Cancel");
+        if (cancel) [cancel performClick:nil]; else [NSApp abortModal];
+    });
+    After(0.5, ^{
+        if (!OpenMenuItem(@"Setup", @"General")) Record(@"setup.general.menu", NO, @"not found");
+        After(2, next);
+    });
+}
+
+static void CheckSettingsPanes(void (^next)(void)) {
+    if (!OpenMenuItem(nil, @"Settings")) {
+        Record(@"settings.opens", NO, @"no Settings menu item");
+        next();
+        return;
+    }
+    After(2, ^{
+        NSWindow *settings = SettingsWindow();
+        Record(@"settings.opens", settings.isVisible, WindowList());
+        if (!settings) { next(); return; }
+        NSMutableArray *panes = [NSMutableArray array];
+        for (NSToolbarItem *item in settings.toolbar.items) [panes addObject:item.label];
+        NSString *names = [panes componentsJoinedByString:@", "];
+        Record(@"settings.panes",
+            [names isEqualToString:@"General, Appearance, Network, Updates, Advanced"], names);
+        [(id<CelesteSettingsPanes>)settings selectPane:0];
+        After(1, ^{
+            NSPopUpButton *language = Popup(settings, @"System Default (en_US)") ?: Popup(settings, @"System Default");
+            if (!language) DumpViews(settings.contentView, 0);
+            Record(@"settings.general.language", language != nil && language.numberOfItems > 1,
+                language ? [language.itemTitles componentsJoinedByString:@", "] : @"no language menu");
+            [(id<CelesteSettingsPanes>)settings selectPane:2];
+            After(1, ^{
+                NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
+                NSPopUpButton *coordinates = Popup(settings, @"Always J2000");
+                NSTextField *address = Field(settings, @"127.0.0.1");
+                NSTextField *port = Field(settings, @"3292");
+                NSUInteger boxes = Checkboxes(settings).count;
+                if (!(mirror && coordinates && address && port && boxes == 1))
+                    DumpViews(settings.contentView, 0);
+                Record(@"settings.network.controls",
+                    mirror && coordinates && address && port && boxes == 1,
+                    [NSString stringWithFormat:@"mirror=%d coordinates=%d address=%d port=%d "
+                        @"checkboxes=%lu", mirror != nil, coordinates != nil, address != nil,
+                        port != nil, (unsigned long)boxes]);
+                Record(@"settings.network.title", [settings.title isEqualToString:@"Network"],
+                    settings.title);
+                Record(@"settings.network.mirrors", mirror.numberOfItems == 3,
+                    [mirror.itemTitles componentsJoinedByString:@", "]);
+                // Choose the last mirror; phase 2 checks it was kept.
+                if (mirror) Choose(mirror, 2);
+                After(1, ^{
+                    Record(@"settings.network.mirror_chosen", mirror.indexOfSelectedItem == 2,
+                        mirror.titleOfSelectedItem ?: @"none");
+                    next();
+                });
+            });
+        });
+    });
+}
+
+static void RestartThroughSettings(void) {
+    NSWindow *settings = SettingsWindow();
+    [(id<CelesteSettingsPanes>)settings selectPane:1];
+    After(1, ^{
+        NSArray *boxes = Checkboxes(settings);
+        NSButton *toggle = boxes.count == 1 ? boxes.firstObject : nil;
+        if (!toggle) {
+            DumpViews(settings.contentView, 0);
+            Record(@"restart.toggle", NO,
+                [NSString stringWithFormat:@"%lu checkboxes on Appearance", (unsigned long)boxes.count]);
+            Finish();
+            return;
+        }
+        NSInteger before = toggle.state;
+        Record(@"restart.toggle", YES, [NSString stringWithFormat:@"state before %ld", (long)before]);
+        Click(settings, toggle);
+        After(1.5, ^{
+            NSWindow *sheet = Confirmation(settings);
+            NSButton *restart = sheet ? Button(sheet, @"Restart") : nil;
+            Record(@"restart.confirmation", restart != nil,
+                sheet ? [NSString stringWithFormat:@"sheet \"%@\"",
+                    [(NSTextField *)ViewsOf(sheet, [NSTextField class]).firstObject stringValue]]
+                      : @"no sheet");
+            NSString *state = [NSString stringWithFormat:@"pid=%d\nscaling_before=%ld\n",
+                getpid(), (long)before];
+            [state writeToFile:[WorkDir stringByAppendingPathComponent:@"phase1-state"]
+                    atomically:YES encoding:NSUTF8StringEncoding error:nil];
+            Finish();
+            if (restart) {
+                Log(@"choosing Restart");
+                [restart performClick:nil];
+            }
+        });
+    });
+}
+
+static void ReportRestarted(void) {
+    NSString *settingsShown = OpenMenuItem(nil, @"Settings") ? @"yes" : @"no";
+    After(2, ^{
+        NSWindow *settings = SettingsWindow();
+        [(id<CelesteSettingsPanes>)settings selectPane:1];
+        After(1, ^{
+            NSArray *boxes = Checkboxes(settings);
+            NSInteger after = boxes.count == 1 ? [boxes.firstObject state] : -1;
+            [(id<CelesteSettingsPanes>)settings selectPane:2];
+            After(1, ^{
+                NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
+                NSString *state = [NSString stringWithFormat:
+                    @"pid=%d\nexecutable=%@\nscaling_after=%ld\nmirror_after=%ld\nsettings=%@\n",
+                    getpid(), [NSProcessInfo processInfo].arguments.firstObject, (long)after,
+                    mirror ? (long)mirror.indexOfSelectedItem : -1L, settingsShown];
+                [state writeToFile:[WorkDir stringByAppendingPathComponent:@"phase2-state"]
+                        atomically:YES encoding:NSUTF8StringEncoding error:nil];
+                Record(@"restart.reopened", YES, [NSString stringWithFormat:@"pid %d", getpid()]);
+                Record(@"settings.network.mirror_kept", mirror.indexOfSelectedItem == 2,
+                    mirror.titleOfSelectedItem ?: @"no mirror menu");
+                Finish();
+                // Quit as Command-Q does, so Celeste closes normally.
+                After(1, ^{ [NSApp terminate:nil]; });
+            });
+        });
+    });
+}
+
+__attribute__((constructor)) static void Start(void) {
+    NSString *dir = [NSProcessInfo processInfo].environment[@"CELESTE_E2E_DIR"];
+    if (dir.length == 0) return;
+    WorkDir = dir;
+    Started = [NSDate timeIntervalSinceReferenceDate];
+    Results = [NSMutableString string];
+    BOOL restarted = [[NSFileManager defaultManager]
+        fileExistsAtPath:[dir stringByAppendingPathComponent:@"phase1.tsv"]];
+    Phase = restarted ? @"phase2" : @"phase1";
+    Log(@"loaded in pid %d", getpid());
+    dispatch_async(dispatch_get_main_queue(), ^{
+        WhenReady(120, ^{
+            if (restarted) {
+                ReportRestarted();
+            } else {
+                CheckSetupGeneral(^{
+                    CheckSettingsPanes(^{ RestartThroughSettings(); });
+                });
+            }
+        });
+    });
+}

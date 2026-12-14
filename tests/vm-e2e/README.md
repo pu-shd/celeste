@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileCopyrightText: 2026 Celeste contributors -->
+# Settings end-to-end check (build VM only)
+
+`settings-e2e.zsh` opens a test copy of the real Celeste app and checks, from
+inside it:
+
+- Setup > General no longer shows the Language and Server tabs on macOS;
+- Settings has the General, Appearance, Network, Updates and Advanced panes,
+  the language menu, and the Network pane's controls;
+- a Simbad & Vizier mirror chosen in Settings is kept after a restart;
+- turning "Adjust the window size to the screen DPI" on or off and choosing
+  Restart quits Celeste and opens it again from the same path, with the new
+  choice.
+
+Run it only in the disposable build VM, never on a workstation. It loads
+`settings-driver.m`, built at run time, into the app with
+`DYLD_INSERT_LIBRARIES`. The driver works the app's own menus and controls
+in-process. It sends nothing through the window server and captures no
+screen, so the VM needs no Accessibility or Screen Recording permission.
+
+## Run
+
+1. Build Celeste in the VM and put the binary in an ad-hoc signed test bundle
+   whose name has a space, such as `Celeste Test.app`. The restart once failed
+   on such paths.
+2. Copy this folder to the VM and start the check detached:
+
+   ```zsh
+   CELESTE_SOURCE=~/build/sf/src nohup /bin/zsh tests/vm-e2e/settings-e2e.zsh \
+     ~/e2e/run ~/e2e/app/"Celeste Test.app" > ~/e2e/harness.log 2>&1 < /dev/null &
+   ```
+
+   `CELESTE_SOURCE` is the source tree; the check reads the config version from
+   it, so the test profile skips first-time setup and release notes.
+3. Poll for `~/e2e/run/done` with short SSH calls. Then read
+   `~/e2e/run/summary`, `report.tsv` (one check per line) and `driver.log`.
+
+The run is bounded by `CELESTE_E2E_BUDGET` seconds (600 by default). It uses a
+fresh profile under the work folder, with a made-up observing location.
+
+## Pitfalls
+
+- Start the app directly, not through `nohup`, `timeout` or another system
+  binary. dyld drops `DYLD_*` variables when it starts a protected binary, so
+  the app would run without the driver.
+- SwiftUI builds its accessibility tree only for an assistive app, so the
+  driver finds the controls by their AppKit views. A SwiftUI `Toggle` reacts
+  only to a click sent through its window; `performClick:` changes the
+  checkbox but not the setting.
