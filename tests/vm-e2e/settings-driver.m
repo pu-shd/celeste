@@ -19,11 +19,14 @@
 //     Server tabs;
 //   - Settings has the Network pane, the language menu and the network
 //     controls, and a mirror chosen there is kept after the restart;
+//   - View > Tool Bar > Customize Toolbar opens the native sheet, which offers
+//     the Toolbar Editor's items with Celeste's default bar as the default set;
+//     removing a toolbar item changes the main bar;
 //   - turning "Adjust the window size to the screen DPI" on or off and
 //     choosing Restart in the confirmation quits Celeste.
 // Phase 2 (the copy Celeste started again): reports its process and the saved
 //   choice; checks that the main bar is a native window toolbar whose buttons
-//   run their actions and show their state; checks that Command-W with Settings in front closes Settings and
+//   run their actions and show their state, without the item removed in phase 1; checks that Command-W with Settings in front closes Settings and
 //   leaves the charts, and with a chart in front closes that chart; then
 //   leaves. The harness checks the rest.
 //
@@ -424,6 +427,84 @@ static NSToolbarItem *ToolbarItem(NSWindow *window, NSString *identifier) {
     return nil;
 }
 
+/// The menu item titled `title` anywhere in `menu`, with the menu holding it.
+static NSMenuItem *FindMenuItem(NSMenu *menu, NSString *title, NSMenu **holder) {
+    [menu update];
+    for (NSMenuItem *item in menu.itemArray) {
+        if ([Plain(item.title) isEqualToString:title]) {
+            if (holder) *holder = menu;
+            return item;
+        }
+        if (item.submenu) {
+            NSMenuItem *found = FindMenuItem(item.submenu, title, holder);
+            if (found) return found;
+        }
+    }
+    return nil;
+}
+
+/// The item Customize Toolbar removes in phase 1; phase 2 checks it stayed out.
+static NSString *const RemovedItem = @"action.rotate180";
+
+static NSArray *Identifiers(NSArray *items) {
+    NSMutableArray *names = [NSMutableArray array];
+    for (id item in items)
+        [names addObject:[item isKindOfClass:[NSToolbarItem class]]
+                ? [(NSToolbarItem *)item itemIdentifier] : item];
+    return names;
+}
+
+/// Customize Toolbar opens the native sheet with the Toolbar Editor's items, and a
+/// change to the toolbar becomes the main bar.
+static void CheckCustomizeToolbar(void (^next)(void)) {
+    NSWindow *chart = ChartWindows().firstObject;
+    NSToolbar *toolbar = chart.toolbar;
+    NSMenu *holder = nil;
+    NSMenuItem *menuItem = FindMenuItem(NSApp.mainMenu, @"Customize Toolbar", &holder);
+    Record(@"toolbar.customize_menu", menuItem.isEnabled && toolbar.allowsUserCustomization,
+        menuItem ? [NSString stringWithFormat:@"enabled %d, customizable %d",
+            menuItem.isEnabled, toolbar.allowsUserCustomization] : @"no menu item");
+    if (!menuItem || !toolbar) { next(); return; }
+    [holder performActionForItemAtIndex:[holder indexOfItem:menuItem]];
+    After(2, ^{
+        NSWindow *sheet = chart.attachedSheet;
+        NSArray *allowed = Identifiers([toolbar.delegate toolbarAllowedItemIdentifiers:toolbar]);
+        NSArray *defaults = Identifiers([toolbar.delegate toolbarDefaultItemIdentifiers:toolbar]);
+        Record(@"toolbar.palette_opens", toolbar.customizationPaletteIsRunning && sheet != nil,
+            sheet ? sheet.className : @"no sheet");
+        Record(@"toolbar.palette_items",
+            allowed.count > 100 && [allowed containsObject:@"group.MagPanel"] &&
+                [allowed containsObject:@"control.search"] &&
+                [allowed containsObject:@"action.TelescopeConnect"],
+            [NSString stringWithFormat:@"%lu items", (unsigned long)allowed.count]);
+        Record(@"toolbar.palette_default_set",
+            defaults.count == 22 && [defaults.firstObject isEqual:@"action.Calendar"] &&
+                [defaults containsObject:RemovedItem],
+            [defaults componentsJoinedByString:@" "]);
+        NSButton *done = sheet ? Button(sheet, @"Done") : nil;
+        if (done) [done performClick:nil];
+        else if (sheet) [chart endSheet:sheet];
+        After(2, ^{
+            Record(@"toolbar.palette_closes", !toolbar.customizationPaletteIsRunning &&
+                chart.attachedSheet == nil, done ? @"Done" : @"endSheet");
+            NSArray *before = Identifiers(toolbar.items);
+            NSUInteger index = [before indexOfObject:RemovedItem];
+            if (index != NSNotFound) [toolbar removeItemAtIndex:(NSInteger)index];
+            After(2, ^{
+                NSToolbar *now = chart.toolbar;
+                NSArray *after = Identifiers(now.items);
+                Record(@"toolbar.customized",
+                    index != NSNotFound && ![after containsObject:RemovedItem] &&
+                        after.count + 1 == before.count &&
+                        [now.identifier isEqualToString:toolbar.identifier],
+                    [NSString stringWithFormat:@"%lu then %lu items, %@", (unsigned long)before.count,
+                        (unsigned long)after.count, now.identifier]);
+                next();
+            });
+        });
+    });
+}
+
 /// The main bar is a native window toolbar with the default items, and its
 /// buttons run their actions and show their state.
 static void CheckNativeToolbar(void (^next)(void)) {
@@ -440,6 +521,9 @@ static void CheckNativeToolbar(void (^next)(void)) {
              @"action.TelescopeConnect" ])
         if (![names containsObject:name]) defaults = NO;
     Record(@"toolbar.default_items", defaults && names.count >= 20, list);
+    Record(@"toolbar.customize_saved", names.count > 0 && ![names containsObject:RemovedItem],
+        [NSString stringWithFormat:@"%@ %@", RemovedItem,
+            [names containsObject:RemovedItem] ? @"came back" : @"stayed out"]);
     NSToolbarItem *mark = ToolbarItem(chart, @"action.ShowMark");
     NSButton *button = [mark.view isKindOfClass:[NSButton class]] ? (NSButton *)mark.view : nil;
     [mark validate];
@@ -544,9 +628,9 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckSetupGeneral(^{
+                CheckCustomizeToolbar(^{ CheckSetupGeneral(^{
                     CheckSettingsPanes(^{ RestartThroughSettings(); });
-                });
+                }); });
             }
         });
     });
