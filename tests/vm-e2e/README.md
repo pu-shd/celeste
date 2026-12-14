@@ -12,6 +12,9 @@ inside it:
 - turning "Adjust the window size to the screen DPI" on or off and choosing
   Restart quits Celeste and opens it again from the same path, with the new
   choice.
+- Command-W with Settings in front closes Settings and leaves every chart;
+  with a chart in front it closes that chart. The driver opens a second chart
+  first, because Celeste never closes its last chart.
 
 Run it only in the disposable build VM, never on a workstation. It loads
 `settings-driver.m`, built at run time, into the app with
@@ -44,6 +47,11 @@ fresh profile under the work folder, with a made-up observing location.
 - Start the app directly, not through `nohup`, `timeout` or another system
   binary. dyld drops `DYLD_*` variables when it starts a protected binary, so
   the app would run without the driver.
+- Celeste is never the active app in the VM: loginwindow stays in front, so
+  AppKit reports no key window and activation requests are refused. For the
+  Command-W check the driver makes `-[NSApplication keyWindow]` report the
+  window it puts in front; the key itself still goes through
+  `-[NSApplication sendEvent:]` and the main menu.
 - SwiftUI builds its accessibility tree only for an assistive app, so the
   driver finds the controls by their AppKit views. A SwiftUI `Toggle` reacts
   only to a click sent through its window; `performClick:` changes the
