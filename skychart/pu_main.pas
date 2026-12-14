@@ -36,7 +36,7 @@ uses
   {$ifdef LCLCocoa}cu_status_line,{$endif}
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
-  {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cocoawsservice,{$endif}
+  {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -546,6 +546,7 @@ type
     function ChartTabForm(cp: TChildFrame): TCustomForm;
     function ChartFrameOf(Form: TCustomForm): TChildFrame;
     function IsChartForm(Form: TCustomForm): boolean;
+    procedure SyncNativeToolbar;
     procedure ChartTabActivate(Sender: TObject);
     procedure ChartTabCloseQuery(Sender: TObject; var CanClose: boolean);
     procedure MoveChromeTo(Host: TWinControl);
@@ -727,6 +728,7 @@ type
     {$ifdef LCLCocoa}
     SymbolsApplied: boolean;
     SwiftToolbar: TSwiftToolbarControls;
+    NativeToolbar: TNativeMainToolbar;
     {$endif}
     ConfigTime: Tf_configtime;
     ConfigObservatory: Tf_configobservatory;
@@ -3313,6 +3315,7 @@ procedure Tf_main.FormDestroy(Sender: TObject);
 begin
   {$ifdef LCLCocoa}
   SetMacAppearanceChangeHandler(nil);
+  FreeAndNil(NativeToolbar);
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
   ClearAdvancedSettings;
@@ -6426,8 +6429,13 @@ procedure Tf_main.ViewTopPanel;
 var
   i: integer;
 begin
+  {$ifdef LCLCocoa}
+  // The main bar may move to or from the window toolbar (cu_window_toolbar).
+  SyncNativeToolbar;
+  {$endif}
   i := 0;
-  if PanelToolBarMain.Visible then
+  if PanelToolBarMain.Visible {$ifdef LCLCocoa}and not ((NativeToolbar <> nil) and
+    NativeToolbar.Active){$endif} then
     i := i + PanelToolBarMain.Height;
   if ToolBarObj.Visible then
     i := i + ToolBarObj.Height;
@@ -13603,6 +13611,26 @@ begin
   Result := (Form = Self) or (ChartFrameOf(Form) <> nil);
 end;
 
+// The main bar is a native toolbar in every chart window (cu_window_toolbar).
+// It follows the Lazarus bar, so it waits until the SwiftUI controls exist.
+procedure Tf_main.SyncNativeToolbar;
+begin
+  if (NativeToolbar = nil) and (SwiftToolbar <> nil) then
+    NativeToolbar := CreateNativeMainToolbar(ToolBarMain, PanelToolBarMain,
+      ContainerPanel, SwiftToolbar.Model, quicksearch.Name, TimeValPanel.Name,
+      TimeU.Name, rsSearch, rsTime, rsTimeUnits, IsChartForm);
+  if (NativeToolbar <> nil) and (NativeToolbar.ImageIcons.Count = 0) then
+  begin
+    // The magnitude panel's images, as SetButtonImage fills them.
+    NativeToolbar.ImageIcons.Values[ButtonMoreStar.Name] := '52';
+    NativeToolbar.ImageIcons.Values[ButtonLessStar.Name] := '53';
+    NativeToolbar.ImageIcons.Values[ButtonMoreNeb.Name] := '54';
+    NativeToolbar.ImageIcons.Values[ButtonLessNeb.Name] := '55';
+  end;
+  if NativeToolbar <> nil then
+    NativeToolbar.Sync(PanelToolBarMain.Visible, ToolBarMain.ShowCaptions);
+end;
+
 function Tf_main.ChartFrameOf(Form: TCustomForm): TChildFrame;
 var
   i: integer;
@@ -13675,6 +13703,7 @@ begin
   if beside = nil then
     MatchWindowFrame(form, Self);
   AdoptChartWindow(form, beside);
+  SyncNativeToolbar;
   // The multiframe makes a new chart active before it creates it, so no
   // change of active chart follows to bring the toolbars to its tab.
   if cp = MultiFrame1.ActiveChild then
