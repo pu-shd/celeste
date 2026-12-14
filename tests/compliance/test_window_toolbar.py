@@ -82,7 +82,7 @@ def test_customize_toolbar_saves_through_the_toolbar_editor() -> None:
     for index, bar in enumerate(bars):
         assert f"f_edittoolbar.LoadToolbar({index}, {bar});" in customized, bar
     catalog = _routine(MAIN, "Tf_main.SetNativeToolbarCatalog")
-    assert "defaultmainbar[i]" in catalog
+    assert "standardmainbar[i]" in catalog
     # The same action lists and control icons as the Toolbar Editor (InitToolBar).
     assert "[102, 103, 104, 99]" in catalog
     for needle in (

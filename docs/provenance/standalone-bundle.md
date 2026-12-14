@@ -401,3 +401,28 @@ customization through `f_edittoolbar`, rebuilds the catalog after a language
 change, and adds the menu item, all under `{$ifdef LCLCocoa}`.
 
 The prior reviewed blob of `pu_main.pas` was `ac5290d8681876b5cda3fccdbe2f46219f3f1e7d`.
+
+### Extra Tools and a thinner macOS default toolbar
+
+On macOS the object bar and the left and right bars are called Extra Tools
+(Extra Tools: Top, Left and Right in View > Tool Bar), and the main bar is the
+Toolbar. View > Customize > Extra Tools…, or Customize Extra Tools… in the menu
+a right-click on those bars opens, shows a native sheet
+(`skychart/cu_extra_tools.pas`, `skychart/macos/ExtraTools.swift`) in the style
+of Customize Toolbar. It offers what the Toolbar Editor offers, keeps the
+editor's rule that an item is in one bar only, and on Done sends the bars back as
+Toolbar Editor lines, which Celeste lays out and saves as the editor's OK does.
+The same right-click menu offers Customize Toolbar… on the native toolbar's
+buttons, and the Toolbar Editor where neither applies. View > Customize >
+Toolbar… replaces View > Tool Bar > Customize Toolbar….
+
+The macOS default toolbar leaves out new chart, open, save and print, which the
+File menu and their shortcuts cover: the standard layout chosen at first launch
+and Customize Toolbar's default set drop them. Existing layouts, the Toolbar
+Editor's presets and other systems keep them.
+
+`skychart/pu_main.pas` adds the menus, names and sheet under `{$ifdef LCLCocoa}`,
+and `skychart/Makefile.in` lists `ExtraTools.swift` with the other Swift sources.
+
+The prior reviewed blobs were `1d753faf830f3419ea492521c76b14d1f2d72324` for
+`pu_main.pas` and `11db8474db178a93cb31413dd441586b78e4e765` for `Makefile.in`.

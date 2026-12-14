@@ -146,6 +146,7 @@ if [ "$widget" = cocoa ]; then
     "$project_root/skychart/macos/Toolbar.swift" "$project_root/tests/icons/ToolbarModelTests.swift" \
     "$project_root/skychart/macos/SymbolMap.swift" "$project_root/tests/icons/SymbolImagesTests.swift" \
     "$project_root/skychart/macos/ChartTabs.swift" "$project_root/skychart/macos/WindowToolbar.swift" \
+    "$project_root/skychart/macos/ExtraTools.swift" \
     "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
@@ -205,6 +206,13 @@ if [ "$widget" = cocoa ]; then
   "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/window-toolbar.pas
   "$binary_root/window-toolbar" | grep -Ex "PASS: [0-9]+ window toolbar checks"
+  # Extra Tools (the object, left and right bars) get a native customization sheet.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/extra-tools.pas
+  "$binary_root/extra-tools" |
+    grep -Fx "PASS: without the Swift object the Toolbar Editor edits Extra Tools"
+  "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
+    "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/extra-tools.pas
+  "$binary_root/extra-tools" | grep -Ex "PASS: [0-9]+ extra tools checks"
   # Charts use macOS window tabs; without Swift the chart windows stay untabbed.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/chart-tabs.pas
   "$binary_root/chart-tabs" | grep -Fx "PASS: without the Swift object chart windows stay untabbed"

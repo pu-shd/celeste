@@ -36,7 +36,8 @@ uses
   {$ifdef LCLCocoa}cu_status_line,{$endif}
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
-  {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cocoawsservice,{$endif}
+  {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
+  cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -550,6 +551,14 @@ type
     procedure SetNativeToolbarCatalog;
     procedure NativeToolbarCustomized(Lines: TStrings);
     procedure MenuCustomizeToolbarClick(Sender: TObject);
+    procedure OpenExtraTools(Bar: integer);
+    procedure ExtraToolsApply(Top, Left, Right: TStrings);
+    procedure MenuCustomizeExtraToolsClick(Sender: TObject);
+    procedure PopupCustomizeClick(Sender: TObject);
+    procedure SetPopupCustomize(Control: TControl);
+    procedure ExtraBarMouseUp(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: integer);
+    procedure SetMacBarNames;
     procedure ChartTabActivate(Sender: TObject);
     procedure ChartTabCloseQuery(Sender: TObject; var CanClose: boolean);
     procedure MoveChromeTo(Host: TWinControl);
@@ -734,7 +743,13 @@ type
     NativeToolbar: TNativeMainToolbar;
     // Customize Toolbar offers the current language's labels.
     NativeCatalogSet: boolean;
-    MenuCustomizeToolbar: TMenuItem;
+    MenuCustomize, MenuCustomizeToolbar, MenuCustomizeExtraTools: TMenuItem;
+    // The object, left and right bars, called Extra Tools on macOS.
+    ExtraTools: TExtraToolsCustomizer;
+    ExtraToolsCatalogSet: boolean;
+    // What the toolbar menu's customize item opens: -1 the native toolbar,
+    // 0 to 2 an Extra Tools bar, -2 the Toolbar Editor.
+    PopupCustomizeBar: integer;
     {$endif}
     ConfigTime: Tf_configtime;
     ConfigObservatory: Tf_configobservatory;
@@ -1924,6 +1939,11 @@ begin
     configrightbar.Clear;
     for i := 1 to nummainbar do
       configmainbar.Add(standardmainbar[i]);
+    {$ifdef LCLCocoa}
+    // The File menu covers new, open, save and print on macOS.
+    ThinMacMainBar(configmainbar);
+    nummainbar := configmainbar.Count;
+    {$endif}
     for i := 1 to numobjectbar do
       configobjectbar.Add(standardobjectbar[i]);
     for i := 1 to numleftbar do
@@ -2906,12 +2926,25 @@ begin
     MacItem.ShortCut := Menus.ShortCut(VK_OEM_COMMA, [ssMeta]);
     MacItem.OnClick := ShowMacSettings;
     MacMenu.Add(MacItem);
-    // The main bar is a native toolbar; customize it as in other Mac apps.
+    // View > Customize: the main bar is a native toolbar, customized as in other
+    // Mac apps; the other bars are Extra Tools, customized in a similar sheet.
+    MenuCustomize := TMenuItem.Create(Self);
+    MenuCustomize.Caption := 'Customize';
+    SubView.Insert(SubToolBar.MenuIndex + 1, MenuCustomize);
     MenuCustomizeToolbar := TMenuItem.Create(Self);
-    MenuCustomizeToolbar.Caption := 'Customize Toolbar' + Ellipsis;
+    MenuCustomizeToolbar.Caption := 'Toolbar' + Ellipsis;
     MenuCustomizeToolbar.OnClick := MenuCustomizeToolbarClick;
     MenuCustomizeToolbar.Enabled := False;
-    SubToolBar.Insert(MenuEditToolbar2.MenuIndex + 1, MenuCustomizeToolbar);
+    MenuCustomize.Add(MenuCustomizeToolbar);
+    MenuCustomizeExtraTools := TMenuItem.Create(Self);
+    MenuCustomizeExtraTools.Caption := 'Extra Tools' + Ellipsis;
+    MenuCustomizeExtraTools.OnClick := MenuCustomizeExtraToolsClick;
+    MenuCustomize.Add(MenuCustomizeExtraTools);
+    // A right-click on any bar offers its customization.
+    PopupToolbar1.OnClick := PopupCustomizeClick;
+    ToolBarObj.OnMouseUp := ExtraBarMouseUp;
+    ToolBarLeft.OnMouseUp := ExtraBarMouseUp;
+    ToolBarRight.OnMouseUp := ExtraBarMouseUp;
     CocoaConfigMenu.appMenu.customMenus := MacMenu;
     MenuHelpAbout.Visible := False;
     // Quit in the app menu (Command-Q) closes the app through the same
@@ -3328,6 +3361,7 @@ begin
   {$ifdef LCLCocoa}
   SetMacAppearanceChangeHandler(nil);
   FreeAndNil(NativeToolbar);
+  FreeAndNil(ExtraTools);
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
   ClearAdvancedSettings;
@@ -10170,6 +10204,7 @@ begin
     f_edittoolbar.SetLang;
     {$ifdef LCLCocoa}
     NativeCatalogSet := False;
+    ExtraToolsCatalogSet := False;
     {$endif}
     f_mosaic.SetLang;
     f_prepoint.SetLang;
@@ -10784,6 +10819,9 @@ begin
   MonthName[11] := rsNovember;
   MonthName[12] := rsDecember;
 
+  {$ifdef LCLCocoa}
+  SetMacBarNames;
+  {$endif}
   // Menu accelerator
   for i := 0 to MaxMenulevel do
     AccelList[i] := '';
@@ -13661,8 +13699,11 @@ begin
   NativeToolbar.PanelLabels.Values[MagPanel.Name] := rsStarAndNebul;
   Defaults := TStringList.Create;
   try
-    for i := 1 to numdefaultmainbar do
-      Defaults.Add(defaultmainbar[i]);
+    // The standard main bar without new, open, save and print, as a new Mac
+    // installation sets it up.
+    for i := 1 to numstandardmainbar do
+      Defaults.Add(standardmainbar[i]);
+    ThinMacMainBar(Defaults);
     // What the Toolbar Editor offers for the main bar, with the same icons.
     NativeToolbar.SetCatalog([ActionListFile, ActionListEdit, ActionListSetup, ActionListView,
       ActionListChart, ActionListTelescope, ActionListWindow],
@@ -13692,6 +13733,152 @@ procedure Tf_main.MenuCustomizeToolbarClick(Sender: TObject);
 begin
   if NativeToolbar <> nil then
     NativeToolbar.Customize;
+end;
+
+procedure Tf_main.SetMacBarNames;
+begin
+  // On macOS the main bar is the toolbar and the other bars are Extra Tools.
+  MenuViewMainBar.Caption := 'Toolbar';
+  ToolBarObj.Caption := 'Extra Tools: Top';
+  ToolBarLeft.Caption := 'Extra Tools: Left';
+  ToolBarRight.Caption := 'Extra Tools: Right';
+  MenuViewObjectBar.Caption := ToolBarObj.Caption;
+  MenuViewLeftBar.Caption := ToolBarLeft.Caption;
+  MenuViewRightBar.Caption := ToolBarRight.Caption;
+end;
+
+procedure Tf_main.OpenExtraTools(Bar: integer);
+var
+  Std: array[0..2] of TStringList;
+  i: integer;
+  Host: TCustomForm;
+  Search, Step, TimeUnit: TControl;
+begin
+  if ExtraTools = nil then
+  begin
+    ExtraTools := CreateExtraToolsCustomizer;
+    if ExtraTools = nil then
+    begin
+      // Without the Swift object, the Toolbar Editor edits every bar.
+      EditToolBar(Bar + 1);
+      exit;
+    end;
+    ExtraTools.OnApply := ExtraToolsApply;
+  end;
+  if not ExtraToolsCatalogSet then
+  begin
+    Search := quicksearch;
+    Step := TimeValPanel;
+    TimeUnit := TimeU;
+    if SwiftToolbar <> nil then
+    begin
+      Search := SwiftToolbar.SearchHost;
+      Step := SwiftToolbar.TimeStepHost;
+      TimeUnit := SwiftToolbar.TimeUnitHost;
+    end;
+    // What the Toolbar Editor offers (InitToolBar), with its labels and icons.
+    ExtraTools.SetCatalog([ActionListFile, ActionListEdit, ActionListSetup, ActionListView,
+      ActionListChart, ActionListTelescope, ActionListWindow],
+      [MagPanel, Search, Step, TimeUnit, ToolBarFOV],
+      [rsStarAndNebul, rsSearchBox, rsEditTimeIncr, rsSelectTimeUn, rsFOVBar],
+      [99, 102, 103, 104, 32], rsDivider, ToolBarMain.Images);
+    ExtraToolsCatalogSet := True;
+  end;
+  Host := GetParentForm(PanelTop);
+  if Host = nil then
+    exit;
+  for i := 0 to 2 do
+    Std[i] := TStringList.Create;
+  try
+    for i := 1 to numstandardobjectbar do
+      Std[0].Add(standardobjectbar[i]);
+    for i := 1 to numstandardleftbar do
+      Std[1].Add(standardleftbar[i]);
+    for i := 1 to numstandardrightbar do
+      Std[2].Add(standardrightbar[i]);
+    ExtraTools.Open(FormWindow(Host), Bar, ['Top', 'Left', 'Right'],
+      [configobjectbar, configleftbar, configrightbar], [Std[0], Std[1], Std[2]],
+      configmainbar);
+  finally
+    for i := 0 to 2 do
+      Std[i].Free;
+  end;
+end;
+
+procedure Tf_main.ExtraToolsApply(Top, Left, Right: TStrings);
+var
+  ObjShown, LeftShown, RightShown: boolean;
+begin
+  // A bar that gets items it did not have shows, as after the Toolbar Editor.
+  ObjShown := MenuViewObjectBar.Checked or (Top.Count > configobjectbar.Count);
+  LeftShown := MenuViewLeftBar.Checked or (Left.Count > configleftbar.Count);
+  RightShown := MenuViewRightBar.Checked or (Right.Count > configrightbar.Count);
+  configobjectbar.Assign(Top);
+  configleftbar.Assign(Left);
+  configrightbar.Assign(Right);
+  numobjectbar := configobjectbar.Count;
+  numleftbar := configleftbar.Count;
+  numrightbar := configrightbar.Count;
+  f_edittoolbar.LoadToolbar(0, configmainbar);
+  f_edittoolbar.LoadToolbar(1, configobjectbar);
+  f_edittoolbar.LoadToolbar(2, configleftbar);
+  f_edittoolbar.LoadToolbar(3, configrightbar);
+  f_edittoolbar.ActivateToolbar;
+  MenuViewObjectBar.Checked := ObjShown;
+  MenuViewLeftBar.Checked := LeftShown;
+  MenuViewRightBar.Checked := RightShown;
+  ViewToolsBar(False);
+end;
+
+procedure Tf_main.MenuCustomizeExtraToolsClick(Sender: TObject);
+begin
+  OpenExtraTools(0);
+end;
+
+procedure Tf_main.SetPopupCustomize(Control: TControl);
+begin
+  // The bar holding the clicked control.
+  while (Control <> nil) and not ((Control = ToolBarMain) or (Control = ToolBarObj) or
+    (Control = ToolBarLeft) or (Control = ToolBarRight)) do
+    Control := Control.Parent;
+  PopupCustomizeBar := -2;
+  if (Control = ToolBarMain) and (NativeToolbar <> nil) and NativeToolbar.Active then
+    PopupCustomizeBar := -1
+  else if Control = ToolBarObj then
+    PopupCustomizeBar := 0
+  else if Control = ToolBarLeft then
+    PopupCustomizeBar := 1
+  else if Control = ToolBarRight then
+    PopupCustomizeBar := 2;
+  case PopupCustomizeBar of
+    -1: PopupToolbar1.Caption := 'Customize Toolbar' + Ellipsis;
+    0..2: PopupToolbar1.Caption := 'Customize Extra Tools' + Ellipsis;
+  end;
+end;
+
+procedure Tf_main.PopupCustomizeClick(Sender: TObject);
+begin
+  case PopupCustomizeBar of
+    -1: MenuCustomizeToolbarClick(Sender);
+    0..2: OpenExtraTools(PopupCustomizeBar);
+    else
+      MenuEditToolbarClick(Sender);
+  end;
+end;
+
+procedure Tf_main.ExtraBarMouseUp(Sender: TObject; Button: TMouseButton;
+  Shift: TShiftState; X, Y: integer);
+var
+  sp: TPoint;
+begin
+  // A right-click between the buttons of an Extra Tools bar.
+  if Button <> mbRight then
+    exit;
+  PopupToolbar1.Visible := True;
+  PopupToolbar2.Visible := False;
+  SetPopupCustomize(TControl(Sender));
+  sp := TControl(Sender).ClientToScreen(point(x, y));
+  PopupToolbar.PopUp(sp.x, sp.y);
 end;
 
 function Tf_main.ChartFrameOf(Form: TCustomForm): TChildFrame;
@@ -14147,6 +14334,9 @@ begin
     PopupToolbar2.Tag := 0;
     PopupToolbar2.Visible := True;
     sp := TControl(Sender).ClientToScreen(point(x, y));
+    {$ifdef LCLCocoa}
+    SetPopupCustomize(TControl(Sender));
+    {$endif}
     PopupToolbar.PopUp(sp.x, sp.y);
   end;
 end;
@@ -14265,6 +14455,9 @@ begin
       else if act = 'Print1' then
         SetMenu2(rsFile + ' / ' + rsPrinterSetup + Ellipsis, 44);
       sp := TToolButton(Sender).ClientToScreen(point(x, y));
+      {$ifdef LCLCocoa}
+      SetPopupCustomize(TControl(Sender));
+      {$endif}
       PopupToolbar.PopUp(sp.x, sp.y);
     end;
   end;
@@ -14284,6 +14477,9 @@ begin
     PopupToolbar2.Tag := 45;
     PopupToolbar2.Visible := True;
     sp := TControl(Sender).ClientToScreen(point(x, y));
+    {$ifdef LCLCocoa}
+    SetPopupCustomize(TControl(Sender));
+    {$endif}
     PopupToolbar.PopUp(sp.x, sp.y);
   end;
 end;
