@@ -18,6 +18,9 @@ case "$mode" in
     trap 'rm -rf -- "$temporary"' EXIT
     # One whole-module object holds Settings, the toolbar controls, the SF Symbols renderer
     # and the chart window tabs.
+    # The build VM's toolchain has no SwiftUI macro plugins, so macro-based attributes
+    # such as @State fail there even though Xcode builds them; keep view state on the
+    # settings model (tests/compliance/test_swift_toolchain.py checks this).
     xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 \
       -module-name CelesteSettings -parse-as-library -O -wmo -emit-object \
       "$project_root/skychart/macos/Settings.swift" \
