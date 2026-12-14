@@ -88,6 +88,15 @@ else
 fi | grep -Ex "PASS: [0-9]+ restart checks"
 echo "OK: Celeste restarts from a path with spaces without a shell"
 
+# Setup pages that macOS Settings took over are hidden, not removed.
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/setup-pages.pas
+if [ "$widget" = gtk2 ]; then
+  timeout --kill-after=10s 60s xvfb-run -a "$binary_root/setup-pages"
+else
+  "$binary_root/setup-pages"
+fi | grep -Ex "PASS: [0-9]+ setup page checks"
+echo "OK: hidden Setup pages keep the tree's navigation on shown pages"
+
 rm -rf -- "$test_root/network-help"
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/network.pas
 if [ "$widget" = gtk2 ]; then
