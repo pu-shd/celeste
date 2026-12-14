@@ -66,8 +66,32 @@ def test_buttons_go_through_the_lazarus_button() -> None:
     assert "mbRight" in _routine(UNIT, "TNativeMainToolbar.ShowMenu")
 
 
-def test_customizing_stays_off_in_this_step() -> None:
-    assert "allowsUserCustomization = false" in SWIFT
+def test_customize_toolbar_saves_through_the_toolbar_editor() -> None:
+    """Customize Toolbar edits the main bar's Toolbar Editor lines, so the
+    customization is saved in skychart.ini with the rest of the configuration and
+    the Linux editor and layouts keep working. Saving it in the app's defaults
+    instead would let the two disagree."""
+    assert "toolbar.allowsUserCustomization = !catalog.isEmpty" in SWIFT
+    assert "toolbar.autosavesConfiguration = false" in SWIFT
+    assert "allowsDisplayModeCustomization = false" in SWIFT
+    customized = _routine(MAIN, "Tf_main.NativeToolbarCustomized")
+    assert customized.index("configmainbar.Assign(Lines);") < customized.index(
+        "f_edittoolbar.ActivateToolbar;"
+    )
+    bars = ("configmainbar", "configobjectbar", "configleftbar", "configrightbar")
+    for index, bar in enumerate(bars):
+        assert f"f_edittoolbar.LoadToolbar({index}, {bar});" in customized, bar
+    catalog = _routine(MAIN, "Tf_main.SetNativeToolbarCatalog")
+    assert "defaultmainbar[i]" in catalog
+    # The same action lists and control icons as the Toolbar Editor (InitToolBar).
+    assert "[102, 103, 104, 99]" in catalog
+    for needle in (
+        "MenuCustomizeToolbar := TMenuItem.Create(Self);",
+        "NativeCatalogSet := False;",
+    ):
+        _cocoa_only(MAIN, needle)
+    # A customization always sends the Lazarus bar back, so both agree.
+    assert "FSignature := '';" in _routine(UNIT, "TNativeMainToolbar.Customized")
 
 
 def test_swift_source_is_built_linted_and_tested() -> None:
@@ -77,7 +101,16 @@ def test_swift_source_is_built_linted_and_tested() -> None:
     assert "tests/notices/window-toolbar.pas" in SUITE
     assert 'grep -Ex "PASS: [0-9]+ window toolbar checks"' in SUITE
     assert 'grep -Fx "PASS: without the Swift object the main bar stays a Lazarus bar"' in SUITE
-    for check in ("toolbar.native", "toolbar.default_items", "toolbar.click_toggles"):
+    for check in (
+        "toolbar.native",
+        "toolbar.default_items",
+        "toolbar.click_toggles",
+        "toolbar.customize_menu",
+        "toolbar.palette_opens",
+        "toolbar.palette_default_set",
+        "toolbar.customized",
+        "toolbar.customize_saved",
+    ):
         assert f'@"{check}"' in DRIVER, check
 
 

@@ -362,7 +362,7 @@ Lazarus bar; the native toolbar reads that bar in order. Its buttons show
 their action's enabled and on state and run the action through the Lazarus
 button's mouse handlers, so modifier keys and right-click menus behave as
 before. The SwiftUI search box, time step and time unit appear in each window
-from one shared model. Customizing the toolbar is not offered yet.
+from one shared model.
 
 While the native toolbar shows the main bar, the Lazarus bar waits in the
 hidden container instead of being hidden, so the saved `ViewMainBar` setting
@@ -381,3 +381,23 @@ Swift object, so a change to it rebuilds that object.
 
 The prior reviewed blobs were `64068b04398b8029be591eb554a2251bb309c14c` for
 `pu_main.pas` and `08d909d1844dba64f20e9dc20ef7b5cd4d87ddb9` for `Makefile.in`.
+
+### Customize Toolbar for the native main bar
+
+On macOS, View > Tool Bar > Customize Toolbar…, or the toolbar's own context
+menu, opens the native Customize Toolbar sheet for the main bar. It offers the
+actions and controls the Toolbar Editor offers for the main bar and the
+magnitude panel, except the FOV bar, which the native toolbar cannot show. Its
+default set is Celeste's default main bar (`defaultmainbar`). A change, in the
+sheet or by Command-dragging, comes back as Toolbar Editor lines. Celeste lays
+out every bar from them as the editor's OK does and saves them as `mainbar` lines
+in `skychart.ini` with the rest of the configuration. `NSToolbar` autosaving and
+display mode customization stay off, so the settings file and Show captions remain
+the only sources. The Toolbar Editor and its layouts are unchanged and still edit
+every bar.
+
+`skychart/pu_main.pas` gives the toolbar its catalog and default set, applies a
+customization through `f_edittoolbar`, rebuilds the catalog after a language
+change, and adds the menu item, all under `{$ifdef LCLCocoa}`.
+
+The prior reviewed blob of `pu_main.pas` was `ac5290d8681876b5cda3fccdbe2f46219f3f1e7d`.
