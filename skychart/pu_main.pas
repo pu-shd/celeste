@@ -36,7 +36,7 @@ uses
   {$ifdef LCLCocoa}cu_status_line,{$endif}
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
-  {$ifdef LCLCocoa}cu_chart_tabs, cocoawsservice,{$endif}
+  {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -545,6 +545,7 @@ type
     procedure HostChartInTab(cp: TChildFrame);
     function ChartTabForm(cp: TChildFrame): TCustomForm;
     function ChartFrameOf(Form: TCustomForm): TChildFrame;
+    function IsChartForm(Form: TCustomForm): boolean;
     procedure ChartTabActivate(Sender: TObject);
     procedure ChartTabCloseQuery(Sender: TObject; var CanClose: boolean);
     procedure MoveChromeTo(Host: TWinControl);
@@ -12709,6 +12710,11 @@ end;
 
 procedure Tf_main.BtnCloseChildClick(Sender: TObject);
 begin
+  {$ifdef LCLCocoa}
+  // Command-W closes the front window when it is not a chart (cu_close_key).
+  if CloseFrontWindowInstead(IsChartForm) then
+    exit;
+  {$endif}
   if (MultiFrame1.ActiveObject is Tf_chart) and (MultiFrame1.ChildCount > 1) then
     MultiFrame1.ActiveChild.Close;
 end;
@@ -13587,6 +13593,11 @@ begin
   Result := nil;
   if (cp <> nil) and (cp.Parent is TCustomForm) and (cp.Parent <> Self) then
     Result := TCustomForm(cp.Parent);
+end;
+
+function Tf_main.IsChartForm(Form: TCustomForm): boolean;
+begin
+  Result := (Form = Self) or (ChartFrameOf(Form) <> nil);
 end;
 
 function Tf_main.ChartFrameOf(Form: TCustomForm): TChildFrame;

@@ -328,3 +328,16 @@ The main form assigns the Settings handlers (`skychart/pu_main.pas`).
 The prior reviewed blobs were `d18109a1be6bf906b6b4d52b4bbef585a1d9f63d` for `pu_main.pas`,
 `6331ec22de14a001a8dfe6bd729dffe348c4e7fe` for `fu_config_system.pas` and
 `097ad35b076e043ef235c5647750ec275327b1b0` for `pu_config.pas` (its first fork edit).
+
+### Command-W with another window in front
+
+On macOS, Command-W is the shortcut of Close Chart, and the main menu takes it
+from whichever window is in front. With Settings in front, it closed the
+current chart. Close Chart now asks `skychart/cu_close_key.pas` first, under
+`{$ifdef LCLCocoa}` in `Tf_main.BtnCloseChildClick`. When the front window is
+not the main window or a chart tab (`Tf_main.IsChartForm`), it closes that
+window, as Command-W does in other Mac apps, or does nothing if the window has
+no close button. With a chart in front, Close Chart behaves as upstream.
+
+The prior reviewed blob of `pu_main.pas` was
+`5aa0a2609fa54dad24a13fb9d97a3751a4de257e`.
