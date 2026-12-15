@@ -145,5 +145,17 @@ def test_sheet_names_extra_tools_bars_in_their_place_order() -> None:
     assert "static let tabOrder = [1, 0, 2]" in SWIFT
     assert "ForEach(Self.tabOrder, id: \\.self)" in SWIFT
     assert '"Extra Tools \\(model.titles[model.selectedBar].lowercased()) bar"' in SWIFT
-    assert 'Text("Drag your favorite items into the \\(barName)…")' in SWIFT
+    assert 'Text("Drag your favorite items into the \\(barName) drop zone below…")' in SWIFT
     assert "OpenExtraTools(1);" in _routine(MAIN, "Tf_main.MenuCustomizeExtraToolsClick")
+
+
+def test_sheet_builds_the_bar_in_its_drop_zone_without_cancel() -> None:
+    """QA: unlike Customize Toolbar, Extra Tools are built in the sheet, not on
+    the bars around the chart, so the sheet says so and marks its drop zone.
+    Done is the only way out; the sheet has no Cancel button."""
+    assert 'Text("Build the \\(barName) in this window")' in SWIFT
+    assert "not onto the bars around the chart." in SWIFT
+    assert 'Text("Drop items here")' in SWIFT
+    assert "isTargeted: $model.dropTargeted" in SWIFT
+    assert 'Button("Cancel")' not in SWIFT
+    assert 'Button("Done") { model.done() }' in SWIFT

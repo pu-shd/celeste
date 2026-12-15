@@ -51,6 +51,11 @@ final class ExtraTools: NSObject, @preconcurrency ObservableObject {
     private var elsewhere = Set<String>()
     private(set) var bars: [[String]] = [[], [], []]
     @objc private(set) var selectedBar = 0
+    /// An item is being dragged over the drop zone, which then lights up.
+    /// It lives here: the build VM's toolchain cannot compile @State.
+    var dropTargeted = false {
+        willSet { if newValue != dropTargeted { objectWillChange.send() } }
+    }
     private var sheet: NSWindow?
     private weak var parent: NSWindow?
     private var images: [String: NSImage] = [:]
@@ -106,7 +111,7 @@ final class ExtraTools: NSObject, @preconcurrency ObservableObject {
         let controller = NSHostingController(rootView: ExtraToolsView(model: self))
         let panel = NSWindow(contentViewController: controller)
         panel.title = "Customize Extra Tools"
-        panel.setContentSize(NSSize(width: 820, height: 600))
+        panel.setContentSize(NSSize(width: 820, height: 640))
         sheet = panel
         parent = window
         Self.current = self
@@ -310,28 +315,43 @@ struct ExtraToolsView: View {
                 .frame(width: 360)
                 Spacer()
             }
-            Text("Drag your favorite items into the \(barName)…")
+            // Unlike Customize Toolbar, the bar is built here and not on the
+            // bars around the chart.
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Build the \(barName) in this window")
+                    .font(.headline)
+                Text(
+                    """
+                    Drag items into the drop zone at the bottom of this window, \
+                    not onto the bars around the chart. Click Done to update the bar.
+                    """
+                )
+                .font(.callout)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            Text("Drag your favorite items into the \(barName) drop zone below…")
             palette
-            Text("… or drag the default set into the \(barName).")
+            Text("… or drag the default set into the drop zone.")
             defaultSet
             Text(
-                barIsVertical ? "\(barName), from top to bottom:" : "\(barName):"
+                barIsVertical
+                    ? "\(barName) drop zone, from top to bottom:"
+                    : "\(barName) drop zone:"
             )
             .font(.headline)
             bar
             HStack {
-                Text("Drag items out of the bar, or Control-click them, to remove them.")
+                Text("Drag items out of the drop zone, or Control-click them, to remove them.")
                     .font(.caption)
                     .foregroundColor(.secondary)
                 Spacer()
-                Button("Cancel") { model.cancel() }
-                    .keyboardShortcut(.cancelAction)
                 Button("Done") { model.done() }
                     .keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)
-        .frame(minWidth: 760, minHeight: 560)
+        .frame(minWidth: 760, minHeight: 600)
     }
 
     private var palette: some View {
@@ -353,7 +373,7 @@ struct ExtraToolsView: View {
             }
             .padding(8)
         }
-        .frame(minHeight: 240)
+        .frame(minHeight: 200)
         .background(Color(NSColor.controlBackgroundColor))
         .cornerRadius(8)
         // Dropping a bar item back on the palette removes it.
@@ -406,19 +426,33 @@ struct ExtraToolsView: View {
                         }
                 }
                 // The end of the bar.
-                Color.clear
-                    .frame(minWidth: 60, maxWidth: .infinity, minHeight: 60)
-                    .contentShape(Rectangle())
-                    .onDrop(of: [UTType.plainText], isTargeted: nil) { providers in
-                        drop(providers, before: -1)
+                ZStack {
+                    Color.clear
+                    if model.bars[model.selectedBar].isEmpty {
+                        Text("Drop items here")
+                            .foregroundColor(.secondary)
                     }
+                }
+                .frame(minWidth: 60, maxWidth: .infinity, minHeight: 60)
+                .contentShape(Rectangle())
+                .onDrop(of: [UTType.plainText], isTargeted: $model.dropTargeted) { providers in
+                    drop(providers, before: -1)
+                }
             }
             .padding(6)
         }
         .frame(height: 84)
-        .background(Color(NSColor.controlBackgroundColor))
-        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.accentColor.opacity(0.5)))
-        .onDrop(of: [UTType.plainText], isTargeted: nil) { providers in
+        .background(
+            model.dropTargeted
+                ? Color.accentColor.opacity(0.12) : Color(NSColor.controlBackgroundColor)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .stroke(
+                    Color.accentColor.opacity(model.dropTargeted ? 1 : 0.6),
+                    style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
+        )
+        .onDrop(of: [UTType.plainText], isTargeted: $model.dropTargeted) { providers in
             drop(providers, before: -1)
         }
     }
