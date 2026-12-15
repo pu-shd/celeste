@@ -420,7 +420,9 @@ Right. View > Customize >
 Toolbar… replaces View > Tool Bar > Customize Toolbar….
 
 The macOS default toolbar leaves out new chart, open, save and print, which the
-File menu and their shortcuts cover: the standard layout chosen at first launch
+File menu and their shortcuts cover, and advanced search and Now (the animation
+group's reset to the current time), which the Edit and Chart menus cover: the
+standard layout chosen at first launch
 and Customize Toolbar's default set drop them. Existing layouts, the Toolbar
 Editor's presets and other systems keep them.
 

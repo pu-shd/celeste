@@ -5,7 +5,7 @@ program ExtraToolsTest;
 { Customize Extra Tools (cu_extra_tools, ExtraTools.swift), the native sheet for
   the object, left and right bars on macOS:
   - Toolbar Editor lines keep their icons, and the macOS main bar default leaves
-    out new chart, open, save and print;
+    out new chart, open, save, print, advanced search and Now;
   - the sheet offers the editor's actions (not those without a hint), the
     registered controls and a divider, and opens on the bar asked for;
   - an item goes in one bar only, and not if the main toolbar has it; dividers
@@ -149,10 +149,12 @@ begin
   Icons.Free;
   Top.Free;
   Thin := Lines(['0;FileNew1', '1;FileOpen1', '2;FileSaveAs1', '3;Print1', '100;Divider',
-    '82;ViewNightVision', '6;zoomplus']);
+    '82;ViewNightVision', '76;Search1', '6;zoomplus', '43;TimeDec', '84;TimeReset',
+    '44;TimeInc']);
   ThinMacMainBar(Thin);
-  Check(Joined(Thin) = '82;ViewNightVision,6;zoomplus',
-    'the macOS default leaves out new, open, save and print: ' + Joined(Thin));
+  Check(Joined(Thin) = '82;ViewNightVision,6;zoomplus,43;TimeDec,44;TimeInc',
+    'the macOS default leaves out new, open, save, print, advanced search and Now: ' +
+    Joined(Thin));
   Thin.Free;
 
   Application.Initialize;

@@ -1938,7 +1938,7 @@ begin
     for i := 1 to nummainbar do
       configmainbar.Add(standardmainbar[i]);
     {$ifdef LCLCocoa}
-    // The File menu covers new, open, save and print on macOS.
+    // The menus cover new, open, save, print, advanced search and Now on macOS.
     ThinMacMainBar(configmainbar);
     nummainbar := configmainbar.Count;
     {$endif}
@@ -13694,8 +13694,8 @@ begin
   NativeToolbar.PanelLabels.Values[MagPanel.Name] := rsStarAndNebul;
   Defaults := TStringList.Create;
   try
-    // The standard main bar without new, open, save and print, as a new Mac
-    // installation sets it up.
+    // The standard main bar without new, open, save, print, advanced search
+    // and Now, as a new Mac installation sets it up.
     for i := 1 to numstandardmainbar do
       Defaults.Add(standardmainbar[i]);
     ThinMacMainBar(Defaults);

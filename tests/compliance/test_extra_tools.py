@@ -96,9 +96,10 @@ def test_items_follow_the_toolbar_editor_rules() -> None:
 
 
 def test_macos_default_toolbar_leaves_out_file_commands() -> None:
-    """The File menu and its shortcuts cover new chart, open, save and print, so
-    the macOS default toolbar leaves them out; existing layouts keep them."""
-    assert "('FileNew1', 'FileOpen1', 'FileSaveAs1', 'Print1')" in UNIT
+    """The File menu and its shortcuts cover new chart, open, save and print, and
+    the Edit and Chart menus advanced search and Now, so the macOS default toolbar
+    leaves them out; existing layouts keep them."""
+    assert "('FileNew1', 'FileOpen1', 'FileSaveAs1', 'Print1',\n    'Search1', 'TimeReset')" in UNIT
     catalog = _routine(MAIN, "Tf_main.SetNativeToolbarCatalog")
     assert "standardmainbar[i]" in catalog and "ThinMacMainBar(Defaults);" in catalog
     assert "ThinMacMainBar(configmainbar);" in _routine(MAIN, "Tf_main.SelectLayout")

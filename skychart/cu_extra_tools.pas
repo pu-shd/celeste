@@ -33,7 +33,8 @@ function ExtraToolsLineName(const Line: string): string;
 function ExtraToolsLine(const Name: string; Lines, Icons: TStrings): string;
 
 { Main bar lines without the items the macOS toolbar leaves out of its default:
-  new chart, open, save and print, which the File menu and their shortcuts cover. }
+  new chart, open, save and print, which the File menu and their shortcuts cover,
+  and advanced search and Now, which the Edit and Chart menus cover. }
 procedure ThinMacMainBar(Lines: TStrings);
 
 {$ifdef LCLCocoa}
@@ -77,7 +78,8 @@ uses
 const
   DividerName = 'Divider';
   DividerIcon = 100;
-  MacOmittedMainItems: array[0..3] of string = ('FileNew1', 'FileOpen1', 'FileSaveAs1', 'Print1');
+  MacOmittedMainItems: array[0..5] of string = ('FileNew1', 'FileOpen1', 'FileSaveAs1', 'Print1',
+    'Search1', 'TimeReset');
 
 function ExtraToolsLineName(const Line: string): string;
 var

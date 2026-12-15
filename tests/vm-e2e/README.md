@@ -17,7 +17,8 @@ inside it:
 - the main bar is a native window toolbar with the default items, and clicking
   its finder rectangle button turns the rectangle on and off;
 - View > Customize > Toolbar opens the native sheet with the Toolbar Editor's
-  items and the macOS default bar (without new, open, save and print) as the
+  items and the macOS default bar (without new, open, save, print, advanced
+  search and Now) as the
   default set; an item removed from the toolbar stays removed after the restart;
 - View > Customize > Extra Tools opens the Extra Tools sheet with the editor's
   items; an item added to the left bar is kept after the restart;
