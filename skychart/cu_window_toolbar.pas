@@ -28,7 +28,7 @@ interface
 
 uses
   Classes, SysUtils, Controls, ComCtrls, ExtCtrls, Forms, ActnList
-  {$ifdef LCLCocoa}, CocoaAll, cu_close_key{$endif};
+  {$ifdef LCLCocoa}, CocoaAll, ImgList, cu_close_key{$endif};
 
 type
   { Item kinds, as WindowToolbar.Kind numbers them. }
@@ -151,6 +151,12 @@ type
     property OnCustomized: TNativeCustomizedEvent read FOnCustomized write FOnCustomized;
   end;
 
+{ Images' image Index as PNG, at twice the list's size for Retina screens, or nil. }
+function NativeIconPNG(Images: TCustomImageList; Index: Integer): NSData;
+
+{ NSString for S. }
+function NativeStr(const S: string): NSString;
+
 { The native main bar for Bar, which sits in Panel. Panel waits in Parking while
   the native toolbar is active. The SwiftUI controls are the hosts named
   SearchName, StepName and UnitName on the bar, and Controls is their model
@@ -164,7 +170,7 @@ function CreateNativeMainToolbar(Bar: TToolBar; Panel: TControl; Parking: TWinCo
 implementation
 
 uses
-  LCLType, Math {$ifdef LCLCocoa}, Graphics, ImgList, cu_chart_tabs{$endif};
+  LCLType, Math {$ifdef LCLCocoa}, Graphics, cu_chart_tabs{$endif};
 
 const
   { Widest the SwiftUI controls get in the native toolbar, in points. }
@@ -464,6 +470,16 @@ begin
     Png.Free;
     Bitmap.Free;
   end;
+end;
+
+function NativeStr(const S: string): NSString;
+begin
+  Result := Str(S);
+end;
+
+function NativeIconPNG(Images: TCustomImageList; Index: Integer): NSData;
+begin
+  Result := IconPNG(Images, Index);
 end;
 
 function CreateNativeMainToolbar(Bar: TToolBar; Panel: TControl; Parking: TWinControl;

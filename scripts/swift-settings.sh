@@ -29,7 +29,9 @@ case "$mode" in
       "$project_root/skychart/macos/SymbolMap.swift" \
       "$project_root/skychart/macos/CustomSymbols.swift" \
       "$project_root/skychart/macos/ChartTabs.swift" \
-      "$project_root/skychart/macos/WindowToolbar.swift" -o "$temporary/settings.o"
+      "$project_root/skychart/macos/WindowToolbar.swift" \
+      "$project_root/skychart/macos/ExtraTools.swift" \
+      "$project_root/skychart/macos/ToolbarPalette.swift" -o "$temporary/settings.o"
     mv -- "$temporary/settings.o" "$object"
     ;;
   link)

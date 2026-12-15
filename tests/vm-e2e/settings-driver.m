@@ -19,14 +19,18 @@
 //     Server tabs;
 //   - Settings has the Network pane, the language menu and the network
 //     controls, and a mirror chosen there is kept after the restart;
-//   - View > Tool Bar > Customize Toolbar opens the native sheet, which offers
-//     the Toolbar Editor's items with Celeste's default bar as the default set;
+//   - View > Customize > Toolbar opens the native sheet, which offers the
+//     Toolbar Editor's items with Celeste's macOS default bar as the default set;
 //     removing a toolbar item changes the main bar;
+//   - View > Customize > Extra Tools opens the Extra Tools sheet, which offers
+//     the editor's items; an item added to the left bar is there when the sheet
+//     opens again;
 //   - turning "Adjust the window size to the screen DPI" on or off and
 //     choosing Restart in the confirmation quits Celeste.
 // Phase 2 (the copy Celeste started again): reports its process and the saved
 //   choice; checks that the main bar is a native window toolbar whose buttons
-//   run their actions and show their state, without the item removed in phase 1; checks that Command-W with Settings in front closes Settings and
+//   run their actions and show their state, without the item removed in phase 1,
+//   and that the left bar kept the item added in phase 1; checks that Command-W with Settings in front closes Settings and
 //   leaves the charts, and with a chart in front closes that chart; then
 //   leaves. The harness checks the rest.
 //
@@ -201,6 +205,26 @@ static NSButton *Button(NSWindow *window, NSString *title) {
     return nil;
 }
 
+/// Clicks a button the way the mouse does: a mouse down and a mouse up queued on
+/// the app, so they pass through its event loop. performClick: would skip the
+/// path that kept the Customize Toolbar sheet's Done button from responding.
+static void MouseClick(NSButton *button) {
+    NSWindow *window = button.window;
+    NSPoint point = [button convertPoint:NSMakePoint(NSMidX(button.bounds), NSMidY(button.bounds))
+                                  toView:nil];
+    for (NSNumber *type in @[ @(NSEventTypeLeftMouseDown), @(NSEventTypeLeftMouseUp) ])
+        [NSApp postEvent:[NSEvent mouseEventWithType:(NSEventType)type.integerValue
+                                            location:point
+                                       modifierFlags:0
+                                           timestamp:NSProcessInfo.processInfo.systemUptime
+                                        windowNumber:window.windowNumber
+                                             context:nil
+                                         eventNumber:0
+                                          clickCount:1
+                                            pressure:1]
+                 atStart:NO];
+}
+
 /// The confirmation's window: a sheet on Settings, or else any alert window.
 static NSWindow *Confirmation(NSWindow *settings) {
     if (settings.attachedSheet) return settings.attachedSheet;
@@ -302,6 +326,14 @@ static void CheckSettingsPanes(void (^next)(void)) {
             if (!language) DumpViews(settings.contentView, 0);
             Record(@"settings.general.language", language != nil && language.numberOfItems > 1,
                 language ? [language.itemTitles componentsJoinedByString:@", "] : @"no language menu");
+            // Native shortcuts, prompt on exit, then prompt on chart close (on by default).
+            NSArray *general = Checkboxes(settings);
+            NSMutableArray *states = [NSMutableArray array];
+            for (NSButton *box in general) [states addObject:@(box.state)];
+            Record(@"settings.general.chart_close_prompt",
+                general.count == 3 && [general.lastObject state] == NSControlStateValueOn,
+                [NSString stringWithFormat:@"checkbox states %@",
+                    [states componentsJoinedByString:@","]]);
             [(id<CelesteSettingsPanes>)settings selectPane:2];
             After(1, ^{
                 NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
@@ -443,6 +475,92 @@ static NSMenuItem *FindMenuItem(NSMenu *menu, NSString *title, NSMenu **holder) 
     return nil;
 }
 
+/// The item `title` of View > Customize, with the menu holding it.
+static NSMenuItem *CustomizeItem(NSString *title, NSMenu **holder) {
+    NSMenuItem *parent = FindMenuItem(NSApp.mainMenu, @"Customize", NULL);
+    if (!parent.submenu) return nil;
+    return FindMenuItem(parent.submenu, title, holder);
+}
+
+/// The Extra Tools sheet's model (CDCExtraTools), as Celeste shows it.
+@protocol CelesteExtraTools
+- (BOOL)isShown;
+- (NSInteger)selectedBar;
+- (NSArray<NSString *> *)paletteNames;
+- (NSArray<NSString *> *)barNames:(NSInteger)index;
+- (BOOL)isAvailable:(NSString *)name;
+- (void)selectBar:(NSInteger)index;
+- (void)insert:(NSString *)name at:(NSInteger)index;
+- (void)done;
+- (void)cancel;
+@end
+
+static id<CelesteExtraTools> ExtraToolsSheet(void) {
+    return [NSClassFromString(@"CDCExtraTools") valueForKey:@"current"];
+}
+
+/// The item phase 1 adds to the left Extra Tools bar; phase 2 checks it is kept.
+static NSString *const AddedExtraTool = @"Grid";
+
+/// View > Customize > Extra Tools opens the sheet; `then` runs with it shown.
+static void OpenExtraTools(NSString *check, void (^then)(id<CelesteExtraTools> tools)) {
+    NSMenu *holder = nil;
+    NSMenuItem *item = CustomizeItem(@"Extra Tools", &holder);
+    if (!item) {
+        Record(check, NO, @"no View > Customize > Extra Tools menu item");
+        then(nil);
+        return;
+    }
+    [holder performActionForItemAtIndex:[holder indexOfItem:item]];
+    After(2, ^{
+        id<CelesteExtraTools> tools = ExtraToolsSheet();
+        NSWindow *chart = ChartWindows().firstObject;
+        BOOL shown = tools.isShown && [chart.attachedSheet.title isEqualToString:@"Customize Extra Tools"];
+        Record(check, shown, chart.attachedSheet.title ?: @"no sheet");
+        then(shown ? tools : nil);
+    });
+}
+
+/// Customize Extra Tools adds an item to the left bar, kept when it opens again.
+static void CheckExtraTools(void (^next)(void)) {
+    OpenExtraTools(@"extra_tools.opens", ^(id<CelesteExtraTools> tools) {
+        if (!tools) { next(); return; }
+        NSArray *palette = tools.paletteNames;
+        Record(@"extra_tools.palette",
+            palette.count > 100 && [palette containsObject:@"ToolBarFOV"] &&
+                [palette containsObject:@"Divider"] && [palette containsObject:AddedExtraTool],
+            [NSString stringWithFormat:@"%lu items", (unsigned long)palette.count]);
+        Record(@"extra_tools.main_items_used", ![tools isAvailable:@"Calendar"],
+            @"Calendar is in the toolbar");
+        [tools selectBar:1];
+        [tools insert:AddedExtraTool at:-1];
+        BOOL added = [[tools barNames:1] containsObject:AddedExtraTool];
+        [tools done];
+        After(2, ^{
+            Record(@"extra_tools.done_closes", !tools.isShown &&
+                ((NSWindow *)ChartWindows().firstObject).attachedSheet == nil, @"");
+            OpenExtraTools(@"extra_tools.reopens", ^(id<CelesteExtraTools> again) {
+                NSArray *left = [again barNames:1];
+                Record(@"extra_tools.applied", added && [left containsObject:AddedExtraTool],
+                    [left componentsJoinedByString:@" "]);
+                [again cancel];
+                After(1, next);
+            });
+        });
+    });
+}
+
+/// The left bar kept the item phase 1 added, after the restart.
+static void CheckExtraToolsKept(void (^next)(void)) {
+    OpenExtraTools(@"extra_tools.opens_after_restart", ^(id<CelesteExtraTools> tools) {
+        NSArray *left = [tools barNames:1];
+        Record(@"extra_tools.saved", [left containsObject:AddedExtraTool],
+            [left componentsJoinedByString:@" "]);
+        [tools cancel];
+        After(1, next);
+    });
+}
+
 /// The item Customize Toolbar removes in phase 1; phase 2 checks it stayed out.
 static NSString *const RemovedItem = @"action.rotate180";
 
@@ -460,7 +578,7 @@ static void CheckCustomizeToolbar(void (^next)(void)) {
     NSWindow *chart = ChartWindows().firstObject;
     NSToolbar *toolbar = chart.toolbar;
     NSMenu *holder = nil;
-    NSMenuItem *menuItem = FindMenuItem(NSApp.mainMenu, @"Customize Toolbar", &holder);
+    NSMenuItem *menuItem = CustomizeItem(@"Toolbar", &holder);
     Record(@"toolbar.customize_menu", menuItem.isEnabled && toolbar.allowsUserCustomization,
         menuItem ? [NSString stringWithFormat:@"enabled %d, customizable %d",
             menuItem.isEnabled, toolbar.allowsUserCustomization] : @"no menu item");
@@ -477,16 +595,29 @@ static void CheckCustomizeToolbar(void (^next)(void)) {
                 [allowed containsObject:@"control.search"] &&
                 [allowed containsObject:@"action.TelescopeConnect"],
             [NSString stringWithFormat:@"%lu items", (unsigned long)allowed.count]);
+        // The standard main bar without new, open, save, print, Cascade, Tile
+        // Vertically, Redo, advanced search and Now, with a space before search.
+        BOOL thinned = YES;
+        for (NSString *name in @[ @"action.FileNew1", @"action.FileOpen1", @"action.FileSaveAs1",
+                 @"action.Print1", @"action.Search1", @"action.TimeReset", @"action.Redo",
+                 @"action.Cascade1", @"action.TileVertical1" ])
+            if ([defaults containsObject:name]) thinned = NO;
+        NSUInteger search = [defaults indexOfObject:@"control.search"];
+        BOOL spaced = search != NSNotFound && search >= 2 &&
+            [defaults[search - 1] isEqual:NSToolbarSpaceItemIdentifier] &&
+            [defaults[search - 2] isEqual:@"action.LockMagnitude"];
         Record(@"toolbar.palette_default_set",
-            defaults.count == 22 && [defaults.firstObject isEqual:@"action.Calendar"] &&
-                [defaults containsObject:RemovedItem],
+            thinned && spaced && [defaults.firstObject isEqual:@"action.ViewNightVision"] &&
+                [defaults[1] isEqual:NSToolbarSpaceItemIdentifier] &&
+                [defaults[2] isEqual:@"action.Undo"] &&
+                [defaults containsObject:@"group.MagPanel"],
             [defaults componentsJoinedByString:@" "]);
         NSButton *done = sheet ? Button(sheet, @"Done") : nil;
-        if (done) [done performClick:nil];
-        else if (sheet) [chart endSheet:sheet];
+        if (done) MouseClick(done);
         After(2, ^{
-            Record(@"toolbar.palette_closes", !toolbar.customizationPaletteIsRunning &&
-                chart.attachedSheet == nil, done ? @"Done" : @"endSheet");
+            Record(@"toolbar.palette_closes", done && !toolbar.customizationPaletteIsRunning &&
+                chart.attachedSheet == nil, done ? @"mouse click on Done" : @"no Done button");
+            if (chart.attachedSheet) [chart endSheet:chart.attachedSheet];
             NSArray *before = Identifiers(toolbar.items);
             NSUInteger index = [before indexOfObject:RemovedItem];
             if (index != NSNotFound) [toolbar removeItemAtIndex:(NSInteger)index];
@@ -544,6 +675,72 @@ static void CheckNativeToolbar(void (^next)(void)) {
     });
 }
 
+/// Menu commands that other commands cover on macOS are hidden.
+static void CheckHiddenMenus(void (^next)(void)) {
+    NSArray *gone = @[ @"full screen", @"edit label", @"toolbar editor", @"reset language" ];
+    NSMutableArray *shown = [NSMutableArray array];
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray)
+        for (NSMenuItem *item in top.submenu.itemArray) {
+            NSString *title = [Plain(item.title) lowercaseString];
+            if (!item.isHidden && [gone containsObject:title])
+                [shown addObject:[NSString stringWithFormat:@"%@ > %@", top.title, item.title]];
+        }
+    Record(@"menus.hidden", shown.count == 0,
+        shown.count ? [shown componentsJoinedByString:@", "] : @"none shown");
+    next();
+}
+
+/// Runs block with the app's modal window once one is shown, or with nil after
+/// timeout seconds.
+static void WhenModal(NSTimeInterval timeout, void (^block)(NSWindow *)) {
+    if (NSApp.modalWindow || timeout <= 0) {
+        block(NSApp.modalWindow);
+        return;
+    }
+    After(0.25, ^{ WhenModal(timeout - 0.25, block); });
+}
+
+/// Closing a chart asks to save it first (on by default): Cancel keeps the
+/// chart and Don't Save closes it. The alert runs inside the key press, so
+/// each answer is queued before Command-W is pressed.
+static void CheckClosePrompt(NSWindow *chart, NSUInteger left, void (^next)(void)) {
+    After(0.5, ^{
+        WhenModal(10, ^(NSWindow *alert) {
+            NSButton *cancel = alert ? Button(alert, @"Cancel") : nil;
+            Record(@"close_prompt.asks",
+                alert && Button(alert, @"Save") && cancel && Button(alert, @"Don't Save"),
+                alert ? WindowList() : @"no alert");
+            [cancel performClick:nil];
+        });
+    });
+    PressCommandW();
+    After(2, ^{
+        Record(@"close_prompt.cancel_keeps_chart",
+            NSApp.modalWindow == nil && ChartWindows().count == left,
+            [NSString stringWithFormat:@"%lu of %lu chart windows",
+                (unsigned long)ChartWindows().count, (unsigned long)left]);
+        PutInFront(chart);
+        After(1, ^{
+            __block BOOL asked = NO;
+            After(0.5, ^{
+                WhenModal(10, ^(NSWindow *again) {
+                    asked = again != nil;
+                    [(again ? Button(again, @"Don't Save") : nil) performClick:nil];
+                });
+            });
+            PressCommandW();
+            After(2, ^{
+                NSUInteger remaining = ChartWindows().count;
+                Record(@"close_key.chart_closed", asked && remaining + 1 == left,
+                    [NSString stringWithFormat:@"%lu of %lu chart windows",
+                        (unsigned long)remaining, (unsigned long)left]);
+                Front = nil;
+                next();
+            });
+        });
+    });
+}
+
 /// Command-W closes the chart only when a chart window is in front.
 static void CheckCloseKey(void (^next)(void)) {
     NSString *item = CommandWItem();
@@ -567,17 +764,7 @@ static void CheckCloseKey(void (^next)(void)) {
                         (unsigned long)charts]);
                 NSWindow *chart = ChartWindows().firstObject;
                 PutInFront(chart);
-                After(1, ^{
-                    PressCommandW();
-                    After(2, ^{
-                        NSUInteger remaining = ChartWindows().count;
-                        Record(@"close_key.chart_closed", remaining + 1 == left,
-                            [NSString stringWithFormat:@"%lu of %lu chart windows",
-                                (unsigned long)remaining, (unsigned long)left]);
-                        Front = nil;
-                        next();
-                    });
-                });
+                After(1, ^{ CheckClosePrompt(chart, left, next); });
             });
         });
     });
@@ -603,11 +790,11 @@ static void ReportRestarted(void) {
                 Record(@"restart.reopened", YES, [NSString stringWithFormat:@"pid %d", getpid()]);
                 Record(@"settings.network.mirror_kept", mirror.indexOfSelectedItem == 2,
                     mirror.titleOfSelectedItem ?: @"no mirror menu");
-                CheckNativeToolbar(^{ CheckCloseKey(^{
+                CheckNativeToolbar(^{ CheckExtraToolsKept(^{ CheckCloseKey(^{
                     Finish();
                     // Quit as Command-Q does, so Celeste closes normally.
                     After(1, ^{ [NSApp terminate:nil]; });
-                }); });
+                }); }); });
             });
         });
     });
@@ -628,9 +815,9 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckCustomizeToolbar(^{ CheckSetupGeneral(^{
-                    CheckSettingsPanes(^{ RestartThroughSettings(); });
-                }); });
+                CheckHiddenMenus(^{ CheckCustomizeToolbar(^{ CheckExtraTools(^{
+                    CheckSetupGeneral(^{ CheckSettingsPanes(^{ RestartThroughSettings(); }); });
+                }); }); });
             }
         });
     });

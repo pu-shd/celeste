@@ -348,6 +348,13 @@ begin
   Model.setPromptsToSaveOnExit(False);
   Check(NativeKeyboardShortcuts and not PromptSaveOnExit and (General.Count = 4),
     'General choices can be turned back');
+  Check(Model.promptsToSaveOnChartClose and PromptSaveOnChartClose,
+    'General asks to save a closing chart by default');
+  Model.setPromptsToSaveOnChartClose(False);
+  Check(not PromptSaveOnChartClose and (General.Count = 5),
+    'turning off the chart close prompt reaches Celeste');
+  Model.setPromptsToSaveOnChartClose(True);
+  Check(PromptSaveOnChartClose and (General.Count = 6), 'the chart close prompt can be turned back on');
   OnGeneralSettingsChange := nil;
   General.Free;
 

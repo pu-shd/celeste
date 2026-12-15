@@ -401,3 +401,74 @@ customization through `f_edittoolbar`, rebuilds the catalog after a language
 change, and adds the menu item, all under `{$ifdef LCLCocoa}`.
 
 The prior reviewed blob of `pu_main.pas` was `ac5290d8681876b5cda3fccdbe2f46219f3f1e7d`.
+
+### Extra Tools and a thinner macOS default toolbar
+
+On macOS the object bar and the left and right bars are called Extra Tools
+(Extra Tools: Top, Left and Right in View > Tool Bar), and the main bar is the
+Toolbar. View > Customize > Extra Tools…, or Customize Extra Tools… in the menu
+a right-click on those bars opens, shows a native sheet
+(`skychart/cu_extra_tools.pas`, `skychart/macos/ExtraTools.swift`) in the style
+of Customize Toolbar. It offers what the Toolbar Editor offers, keeps the
+editor's rule that an item is in one bar only, and on Done sends the bars back as
+Toolbar Editor lines, which Celeste lays out and saves as the editor's OK does.
+The same right-click menu, whether opened on a button (`ToolButtonMouseUp`, the
+FOV and magnitude handlers) or between buttons (`MDEditToolBar`), offers
+Customize Toolbar… on the native toolbar's buttons, and the Toolbar Editor where
+neither applies. The sheet's tabs follow the bars around the chart: Left, Top,
+Right. View > Customize >
+Toolbar… replaces View > Tool Bar > Customize Toolbar….
+
+The macOS default toolbar leaves out new chart, open, save and print, which the
+File menu and their shortcuts cover; advanced search, Now (the animation group's
+reset to the current time) and Redo, which the Edit and Chart menus cover; and
+Cascade and Tile Vertically, which window tabs replace. A space sets the search
+field apart, and no two spaces meet. The standard layout chosen at first launch
+and Customize Toolbar's default set follow this (`ThinMacMainBar`). Existing
+layouts, the Toolbar Editor's presets and other systems keep the upstream bar.
+
+Customize Toolbar's sheet cannot grow taller than its window below the toolbar,
+and with over a hundred items AppKit squeezed the row with Done to no height, so
+a click on Done missed it. `skychart/macos/ToolbarPalette.swift` puts the sheet's
+item palette in a scroll view when the sheet opens, and leaves the sheet alone if
+its views are not laid out as expected.
+
+A chart window's proxy icon stands for the chart's file. Lazarus made the app
+bundle every window's proxy icon; `skychart/cu_chart_tabs.pas` sets the Cocoa
+widgetset's `useIcon` switch, which turns that off without changing the
+widgetset, and gives each chart window the file it was opened from or saved to.
+
+`skychart/pu_main.pas` adds the menus, names, sheet and chart files under
+`{$ifdef LCLCocoa}`, and `skychart/Makefile.in` lists `ExtraTools.swift` and
+`ToolbarPalette.swift` with the other Swift sources.
+
+The prior reviewed blobs were `1d753faf830f3419ea492521c76b14d1f2d72324` for
+`pu_main.pas` and `11db8474db178a93cb31413dd441586b78e4e765` for `Makefile.in`.
+
+### Hidden menus and the chart close prompt
+
+On macOS other commands cover four menu items, so `skychart/pu_main.pas`
+hides them under `{$ifdef LCLCocoa}`:
+- View > Full screen (F11): the window's full-screen button and View > Enter
+  Full Screen replace it;
+- Edit > Edit label: the Edit label toolbar button switches label editing;
+- Setup > Toolbar editor: View > Customize replaces it;
+- Setup > Reset language: Settings > General chooses the language.
+
+The items stay in the form and their actions stay, so other systems keep them
+and the toolbars can still offer the actions.
+
+Closing one chart while others stay open used to discard it. Settings > General >
+Prompt for save on chart close, on by default (`skychart/cu_general_settings.pas`,
+key `PromptSaveOnChartClose` in the `[main]` section of skychart.ini), now asks
+first: Save, Cancel or Don't Save (`SaveChartAlert` in
+`skychart/cu_chart_tabs.pas`). The tab and window close buttons and Command-W
+reach it through `ChartTabCloseQuery` and `BtnCloseChildClick`. Closing the
+last chart quits, which saves the charts with the configuration as before.
+
+The Customize Extra Tools sheet drops its Cancel button, and Done is the way
+out. It says the bar is built in the sheet, and it marks the bar as a drop
+zone, because unlike Customize Toolbar the items do not go onto the bars
+around the chart.
+
+The prior reviewed blob of `pu_main.pas` was `a08a4570135eb14c471b117c73bf0cfe3ba0ecb1`.

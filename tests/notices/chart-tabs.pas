@@ -26,6 +26,12 @@ program ChartTabsTest;
     selecting a tab installs the menu again, and making the same menu the
     Window menu again had AppKit add Fill, Center, Move & Resize, Full Screen
     Tile and Bring All to Front's alternates once more, a copy per tab;
+  - a window's proxy icon stands for its chart's file, and a window with no
+    file has none: Lazarus gave every window the app bundle as its proxy, so
+    dragging the title icon moved Celeste itself and Command-clicking it
+    showed the app's folders;
+  - closing a chart asks first, as Mac apps ask before closing an unsaved
+    document: Save (Return), Cancel (Escape) and Don't Save (Command-D);
   - without the Swift object every call does nothing. }
 
 {$mode objfpc}{$H+}
@@ -84,6 +90,58 @@ begin
     Halt(1);
   end;
   Inc(Checks);
+end;
+
+procedure CheckProxy;
+var
+  Path: string;
+  Url: NSURL;
+begin
+  Check(FormWindow(Other).representedURL = nil,
+    'a window stands for no file, not the app bundle');
+  Path := GetTempDir + 'chart-tabs-proxy.cdc3';
+  with TStringList.Create do
+  try
+    Add('[chart]');
+    SaveToFile(Path);
+  finally
+    Free;
+  end;
+  SetChartWindowFile(First, Path);
+  Url := FormWindow(First).representedURL;
+  Check((Url <> nil) and (ExpandFileName(Url.path.UTF8String) = ExpandFileName(Path)),
+    'a chart window''s proxy icon stands for its file');
+  Check(FormWindow(Second).representedURL = nil, 'another chart keeps no proxy');
+  SetChartWindowFile(First, Path + '.missing');
+  Check(FormWindow(First).representedURL = nil, 'a missing file leaves no proxy');
+  SetChartWindowFile(First, Path);
+  SetChartWindowFile(First, '');
+  Check(FormWindow(First).representedURL = nil, 'an unsaved chart has no proxy');
+  DeleteFile(Path);
+end;
+
+procedure CheckSaveAlert;
+var
+  Alert: NSAlert;
+  Buttons: NSArray;
+  function Title(i: Integer): string;
+  begin
+    Result := NSButton(Buttons.objectAtIndex(i)).title.UTF8String;
+  end;
+  function Key(i: Integer): string;
+  begin
+    Result := NSButton(Buttons.objectAtIndex(i)).keyEquivalent.UTF8String;
+  end;
+begin
+  Alert := SaveChartAlert('Chart_2');
+  Buttons := Alert.buttons;
+  Check(Pos('"Chart_2"', string(Alert.messageText.UTF8String)) > 0,
+    'the save alert names the chart');
+  Check((Buttons.count = 3) and (Title(0) = 'Save') and (Title(1) = 'Cancel') and
+    (Title(2) = 'Don''t Save'), 'the save alert offers Save, Cancel and Don''t Save');
+  Check((Key(0) = #13) and (Key(1) = #27), 'Return saves and Escape cancels');
+  Check((Key(2) = 'd') and (NSButton(Buttons.objectAtIndex(2)).keyEquivalentModifierMask and
+    NSCommandKeyMask <> 0), 'Command-D answers Don''t Save');
 end;
 
 function MakeForm(const Title: string): TForm;
@@ -420,6 +478,8 @@ begin
   Second := MakeForm('Chart_2');
   Other := MakeForm('Settings');
   Check(FormWindow(First) <> nil, 'a shown form has a window');
+  CheckProxy;
+  CheckSaveAlert;
   if not ChartTabsAvailable then
   begin
     AdoptChartWindow(First, nil);

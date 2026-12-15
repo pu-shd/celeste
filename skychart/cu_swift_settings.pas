@@ -22,6 +22,8 @@ type
     procedure setPromptsToSaveOnExit(Value: ObjCBOOL); message 'setPromptsToSaveOnExit:';
     function nativeKeyboardShortcuts: ObjCBOOL; message 'nativeKeyboardShortcuts';
     procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
+    function promptsToSaveOnChartClose: ObjCBOOL; message 'promptsToSaveOnChartClose';
+    procedure setPromptsToSaveOnChartClose(Value: ObjCBOOL); message 'setPromptsToSaveOnChartClose:';
     procedure checkForUpdates; message 'checkForUpdates';
     function databaseFile: NSString; message 'databaseFile';
     function useDatabaseFile(Path: NSString): NSString; message 'useDatabaseFile:';
@@ -58,6 +60,8 @@ type
     procedure setPromptsToSaveOnExit(Value: ObjCBOOL); message 'setPromptsToSaveOnExit:';
     function nativeKeyboardShortcuts: ObjCBOOL; message 'nativeKeyboardShortcuts';
     procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
+    function promptsToSaveOnChartClose: ObjCBOOL; message 'promptsToSaveOnChartClose';
+    procedure setPromptsToSaveOnChartClose(Value: ObjCBOOL); message 'setPromptsToSaveOnChartClose:';
     function databaseFile: NSString; message 'databaseFile';
     function useDatabaseFile(Path: NSString): NSString; message 'useDatabaseFile:';
     function checkDatabase: NSString; message 'checkDatabase';

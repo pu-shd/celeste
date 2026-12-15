@@ -16,12 +16,20 @@ inside it:
   choice.
 - the main bar is a native window toolbar with the default items, and clicking
   its finder rectangle button turns the rectangle on and off;
-- View > Tool Bar > Customize Toolbar opens the native sheet with the Toolbar
-  Editor's items and Celeste's default bar as the default set; an item removed
-  from the toolbar stays removed after the restart;
+- View > Customize > Toolbar opens the native sheet with the Toolbar Editor's
+  items and the macOS default bar (without new, open, save, print, Cascade,
+  Tile Vertically, Redo, advanced search and Now, and with a space before the
+  search field) as the default set; a mouse click on Done closes it; an item
+  removed from the toolbar stays removed after the restart;
+- View > Customize > Extra Tools opens the Extra Tools sheet with the editor's
+  items; an item added to the left bar is kept after the restart;
+- View > Full screen, Edit > Edit label, Setup > Toolbar editor and Setup >
+  Reset language are hidden;
+- Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
-  with a chart in front it closes that chart. The driver opens a second chart
-  first, because Celeste never closes its last chart.
+  with a chart in front it asks to save that chart: Cancel keeps it and
+  Don't Save closes it. The driver opens a second chart first, because
+  Celeste never closes its last chart.
 
 Run it only in the disposable build VM, never on a workstation. It loads
 `settings-driver.m`, built at run time, into the app with

@@ -36,7 +36,8 @@ uses
   {$ifdef LCLCocoa}cu_status_line,{$endif}
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
-  {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cocoawsservice,{$endif}
+  {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
+  cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -550,12 +551,21 @@ type
     procedure SetNativeToolbarCatalog;
     procedure NativeToolbarCustomized(Lines: TStrings);
     procedure MenuCustomizeToolbarClick(Sender: TObject);
+    procedure OpenExtraTools(Bar: integer);
+    procedure ExtraToolsApply(Top, Left, Right: TStrings);
+    procedure MenuCustomizeExtraToolsClick(Sender: TObject);
+    procedure PopupCustomizeClick(Sender: TObject);
+    procedure SetPopupCustomize(Control: TControl);
+    procedure SetMacBarNames;
     procedure ChartTabActivate(Sender: TObject);
     procedure ChartTabCloseQuery(Sender: TObject; var CanClose: boolean);
     procedure MoveChromeTo(Host: TWinControl);
     procedure ReattachChrome(Data: PtrInt);
     procedure NewChartTab;
     procedure SyncChartTabTitles;
+    procedure RememberChartFile(cp: TChildFrame; const fn: string);
+    function ConfirmChartClose(cp: TChildFrame): boolean;
+    function ChartFile(cp: TChildFrame): string;
     procedure SyncMainBounds;
     procedure DisbandChartTabs;
     procedure ChartTabKeyDown(Sender: TObject; var Key: word; Shift: TShiftState);
@@ -727,6 +737,9 @@ type
     // Charts are macOS window tabs once the main window has been replaced
     // by the first chart window (EnableChartTabs).
     ChartTabsOn: boolean;
+    // The file each chart was opened from or saved to, for its window's proxy
+    // icon: Strings are paths, Objects the chart frames.
+    ChartFiles: TStringList;
     {$endif}
     {$ifdef LCLCocoa}
     SymbolsApplied: boolean;
@@ -734,7 +747,13 @@ type
     NativeToolbar: TNativeMainToolbar;
     // Customize Toolbar offers the current language's labels.
     NativeCatalogSet: boolean;
-    MenuCustomizeToolbar: TMenuItem;
+    MenuCustomize, MenuCustomizeToolbar, MenuCustomizeExtraTools: TMenuItem;
+    // The object, left and right bars, called Extra Tools on macOS.
+    ExtraTools: TExtraToolsCustomizer;
+    ExtraToolsCatalogSet: boolean;
+    // What the toolbar menu's customize item opens: -1 the native toolbar,
+    // 0 to 2 an Extra Tools bar, -2 the Toolbar Editor.
+    PopupCustomizeBar: integer;
     {$endif}
     ConfigTime: Tf_configtime;
     ConfigObservatory: Tf_configobservatory;
@@ -1248,6 +1267,9 @@ begin
   if (fn <> '') and (MultiFrame1.ActiveObject is Tf_chart) then
   begin
     SaveChartConfig(SafeUTF8ToSys(fn), MultiFrame1.ActiveChild, True);
+    {$ifdef LCLCocoa}
+    RememberChartFile(MultiFrame1.ActiveChild, fn);
+    {$endif}
     Result := msgOK;
   end
   else
@@ -1283,6 +1305,9 @@ begin
       nam := copy(nam, 1, p - 1);
     MultiFrame1.Maximized := cfgm.maximized;
     CreateChild(GetUniqueName(nam, False), False, cfgs, cfgp);
+    {$ifdef LCLCocoa}
+    RememberChartFile(MultiFrame1.ActiveChild, fn);
+    {$endif}
     Result := msgOK;
   end
   else
@@ -1924,6 +1949,11 @@ begin
     configrightbar.Clear;
     for i := 1 to nummainbar do
       configmainbar.Add(standardmainbar[i]);
+    {$ifdef LCLCocoa}
+    // The macOS default bar leaves out what the menus and window tabs cover.
+    ThinMacMainBar(configmainbar);
+    nummainbar := configmainbar.Count;
+    {$endif}
     for i := 1 to numobjectbar do
       configobjectbar.Add(standardobjectbar[i]);
     for i := 1 to numleftbar do
@@ -2264,6 +2294,9 @@ var
   form: TCustomForm;
   {$endif}
 begin
+  {$ifdef LCLCocoa}
+  RememberChartFile(TChildFrame(Sender), '');
+  {$endif}
   if (f_planetinfo <> nil) and (f_planetinfo.LinkedChartData = Tf_chart(
     TChildFrame(Sender).DockedObject).sc.cfgsc) then
   begin
@@ -2906,12 +2939,22 @@ begin
     MacItem.ShortCut := Menus.ShortCut(VK_OEM_COMMA, [ssMeta]);
     MacItem.OnClick := ShowMacSettings;
     MacMenu.Add(MacItem);
-    // The main bar is a native toolbar; customize it as in other Mac apps.
+    // View > Customize: the main bar is a native toolbar, customized as in other
+    // Mac apps; the other bars are Extra Tools, customized in a similar sheet.
+    MenuCustomize := TMenuItem.Create(Self);
+    MenuCustomize.Caption := 'Customize';
+    SubView.Insert(SubToolBar.MenuIndex + 1, MenuCustomize);
     MenuCustomizeToolbar := TMenuItem.Create(Self);
-    MenuCustomizeToolbar.Caption := 'Customize Toolbar' + Ellipsis;
+    MenuCustomizeToolbar.Caption := 'Toolbar' + Ellipsis;
     MenuCustomizeToolbar.OnClick := MenuCustomizeToolbarClick;
     MenuCustomizeToolbar.Enabled := False;
-    SubToolBar.Insert(MenuEditToolbar2.MenuIndex + 1, MenuCustomizeToolbar);
+    MenuCustomize.Add(MenuCustomizeToolbar);
+    MenuCustomizeExtraTools := TMenuItem.Create(Self);
+    MenuCustomizeExtraTools.Caption := 'Extra Tools' + Ellipsis;
+    MenuCustomizeExtraTools.OnClick := MenuCustomizeExtraToolsClick;
+    MenuCustomize.Add(MenuCustomizeExtraTools);
+    // A right-click on any bar offers its customization (SetPopupCustomize).
+    PopupToolbar1.OnClick := PopupCustomizeClick;
     CocoaConfigMenu.appMenu.customMenus := MacMenu;
     MenuHelpAbout.Visible := False;
     // Quit in the app menu (Command-Q) closes the app through the same
@@ -2924,6 +2967,15 @@ begin
     // Setup > General has only Telescope, an empty General page and SAMP on
     // macOS; Telescope > Telescope settings and SAMP setup open those pages.
     MenuGeneralConfig.Visible := False;
+    // Menus other commands cover on macOS: the window's full-screen button
+    // and View > Enter Full Screen replace View > Full Screen (F11); View >
+    // Customize replaces Setup > Edit tool bar; Settings > General chooses
+    // the language. Edit > Edit label goes too: its action stays, so the
+    // Edit label toolbar button still switches label editing.
+    MenuFullScreen.Visible := False;
+    MenuEditLabels.Visible := False;
+    MenuEditToolbar.Visible := False;
+    MenuResetLanguage.Visible := False;
     OnGeneralSettingsChange := GeneralSettingsChange;
     // Settings > Advanced and Appearance replace the database, personal data
     // and screen resolution boxes of Setup > General.
@@ -3328,6 +3380,8 @@ begin
   {$ifdef LCLCocoa}
   SetMacAppearanceChangeHandler(nil);
   FreeAndNil(NativeToolbar);
+  FreeAndNil(ExtraTools);
+  FreeAndNil(ChartFiles);
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
   ClearAdvancedSettings;
@@ -8407,6 +8461,8 @@ begin
           ReadBool(section, PromptSaveOnExitKey, DefaultPromptSaveOnExit),
           ReadBool(section, NativeKeyboardShortcutsKey, DefaultNativeKeyboardShortcuts));
         ConfirmSaveConfig := PromptSaveOnExit;
+        LoadPromptSaveOnChartClose(
+          ReadBool(section, PromptSaveOnChartCloseKey, DefaultPromptSaveOnChartClose));
         ApplyKeyboardShortcuts;
 {$else}
         SaveConfigOnExit.Checked :=
@@ -9788,6 +9844,7 @@ begin
 {$ifdef LCLCocoa}
         WriteBool(section, PromptSaveOnExitKey, ConfirmSaveConfig);
         WriteBool(section, NativeKeyboardShortcutsKey, NativeKeyboardShortcuts);
+        WriteBool(section, PromptSaveOnChartCloseKey, PromptSaveOnChartClose);
 {$else}
         WriteBool(section, 'SaveConfigOnExit', SaveConfigOnExit.Checked);
         WriteBool(section, 'ConfirmSaveConfig', ConfirmSaveConfig);
@@ -10170,6 +10227,7 @@ begin
     f_edittoolbar.SetLang;
     {$ifdef LCLCocoa}
     NativeCatalogSet := False;
+    ExtraToolsCatalogSet := False;
     {$endif}
     f_mosaic.SetLang;
     f_prepoint.SetLang;
@@ -10784,6 +10842,9 @@ begin
   MonthName[11] := rsNovember;
   MonthName[12] := rsDecember;
 
+  {$ifdef LCLCocoa}
+  SetMacBarNames;
+  {$endif}
   // Menu accelerator
   for i := 0 to MaxMenulevel do
     AccelList[i] := '';
@@ -12742,7 +12803,13 @@ begin
     exit;
   {$endif}
   if (MultiFrame1.ActiveObject is Tf_chart) and (MultiFrame1.ChildCount > 1) then
+  begin
+    {$ifdef LCLCocoa}
+    if not ConfirmChartClose(MultiFrame1.ActiveChild) then
+      exit;
+    {$endif}
     MultiFrame1.ActiveChild.Close;
+  end;
 end;
 
 procedure Tf_main.WindowCascade1Execute(Sender: TObject);
@@ -13601,6 +13668,7 @@ begin
     try
       inif.WriteBool('main', PromptSaveOnExitKey, ConfirmSaveConfig);
       inif.WriteBool('main', NativeKeyboardShortcutsKey, NativeKeyboardShortcuts);
+      inif.WriteBool('main', PromptSaveOnChartCloseKey, PromptSaveOnChartClose);
       inif.UpdateFile;
     finally
       inif.Free;
@@ -13661,8 +13729,11 @@ begin
   NativeToolbar.PanelLabels.Values[MagPanel.Name] := rsStarAndNebul;
   Defaults := TStringList.Create;
   try
-    for i := 1 to numdefaultmainbar do
-      Defaults.Add(defaultmainbar[i]);
+    // The standard main bar as a new Mac installation sets it up: without what
+    // the menus and window tabs cover (ThinMacMainBar).
+    for i := 1 to numstandardmainbar do
+      Defaults.Add(standardmainbar[i]);
+    ThinMacMainBar(Defaults);
     // What the Toolbar Editor offers for the main bar, with the same icons.
     NativeToolbar.SetCatalog([ActionListFile, ActionListEdit, ActionListSetup, ActionListView,
       ActionListChart, ActionListTelescope, ActionListWindow],
@@ -13692,6 +13763,137 @@ procedure Tf_main.MenuCustomizeToolbarClick(Sender: TObject);
 begin
   if NativeToolbar <> nil then
     NativeToolbar.Customize;
+end;
+
+procedure Tf_main.SetMacBarNames;
+begin
+  // On macOS the main bar is the toolbar and the other bars are Extra Tools.
+  MenuViewMainBar.Caption := 'Toolbar';
+  ToolBarObj.Caption := 'Extra Tools: Top';
+  ToolBarLeft.Caption := 'Extra Tools: Left';
+  ToolBarRight.Caption := 'Extra Tools: Right';
+  MenuViewObjectBar.Caption := ToolBarObj.Caption;
+  MenuViewLeftBar.Caption := ToolBarLeft.Caption;
+  MenuViewRightBar.Caption := ToolBarRight.Caption;
+end;
+
+procedure Tf_main.OpenExtraTools(Bar: integer);
+var
+  Std: array[0..2] of TStringList;
+  i: integer;
+  Host: TCustomForm;
+  Search, Step, TimeUnit: TControl;
+begin
+  if ExtraTools = nil then
+  begin
+    ExtraTools := CreateExtraToolsCustomizer;
+    if ExtraTools = nil then
+    begin
+      // Without the Swift object, the Toolbar Editor edits every bar.
+      EditToolBar(Bar + 1);
+      exit;
+    end;
+    ExtraTools.OnApply := ExtraToolsApply;
+  end;
+  if not ExtraToolsCatalogSet then
+  begin
+    Search := quicksearch;
+    Step := TimeValPanel;
+    TimeUnit := TimeU;
+    if SwiftToolbar <> nil then
+    begin
+      Search := SwiftToolbar.SearchHost;
+      Step := SwiftToolbar.TimeStepHost;
+      TimeUnit := SwiftToolbar.TimeUnitHost;
+    end;
+    // What the Toolbar Editor offers (InitToolBar), with its labels and icons.
+    ExtraTools.SetCatalog([ActionListFile, ActionListEdit, ActionListSetup, ActionListView,
+      ActionListChart, ActionListTelescope, ActionListWindow],
+      [MagPanel, Search, Step, TimeUnit, ToolBarFOV],
+      [rsStarAndNebul, rsSearchBox, rsEditTimeIncr, rsSelectTimeUn, rsFOVBar],
+      [99, 102, 103, 104, 32], rsDivider, ToolBarMain.Images);
+    ExtraToolsCatalogSet := True;
+  end;
+  Host := GetParentForm(PanelTop);
+  if Host = nil then
+    exit;
+  for i := 0 to 2 do
+    Std[i] := TStringList.Create;
+  try
+    for i := 1 to numstandardobjectbar do
+      Std[0].Add(standardobjectbar[i]);
+    for i := 1 to numstandardleftbar do
+      Std[1].Add(standardleftbar[i]);
+    for i := 1 to numstandardrightbar do
+      Std[2].Add(standardrightbar[i]);
+    ExtraTools.Open(FormWindow(Host), Bar, ['Top', 'Left', 'Right'],
+      [configobjectbar, configleftbar, configrightbar], [Std[0], Std[1], Std[2]],
+      configmainbar);
+  finally
+    for i := 0 to 2 do
+      Std[i].Free;
+  end;
+end;
+
+procedure Tf_main.ExtraToolsApply(Top, Left, Right: TStrings);
+var
+  ObjShown, LeftShown, RightShown: boolean;
+begin
+  // A bar that gets items it did not have shows, as after the Toolbar Editor.
+  ObjShown := MenuViewObjectBar.Checked or (Top.Count > configobjectbar.Count);
+  LeftShown := MenuViewLeftBar.Checked or (Left.Count > configleftbar.Count);
+  RightShown := MenuViewRightBar.Checked or (Right.Count > configrightbar.Count);
+  configobjectbar.Assign(Top);
+  configleftbar.Assign(Left);
+  configrightbar.Assign(Right);
+  numobjectbar := configobjectbar.Count;
+  numleftbar := configleftbar.Count;
+  numrightbar := configrightbar.Count;
+  f_edittoolbar.LoadToolbar(0, configmainbar);
+  f_edittoolbar.LoadToolbar(1, configobjectbar);
+  f_edittoolbar.LoadToolbar(2, configleftbar);
+  f_edittoolbar.LoadToolbar(3, configrightbar);
+  f_edittoolbar.ActivateToolbar;
+  MenuViewObjectBar.Checked := ObjShown;
+  MenuViewLeftBar.Checked := LeftShown;
+  MenuViewRightBar.Checked := RightShown;
+  ViewToolsBar(False);
+end;
+
+procedure Tf_main.MenuCustomizeExtraToolsClick(Sender: TObject);
+begin
+  OpenExtraTools(1);
+end;
+
+procedure Tf_main.SetPopupCustomize(Control: TControl);
+begin
+  // The bar holding the clicked control.
+  while (Control <> nil) and not ((Control = ToolBarMain) or (Control = ToolBarObj) or
+    (Control = ToolBarLeft) or (Control = ToolBarRight)) do
+    Control := Control.Parent;
+  PopupCustomizeBar := -2;
+  if (Control = ToolBarMain) and (NativeToolbar <> nil) and NativeToolbar.Active then
+    PopupCustomizeBar := -1
+  else if Control = ToolBarObj then
+    PopupCustomizeBar := 0
+  else if Control = ToolBarLeft then
+    PopupCustomizeBar := 1
+  else if Control = ToolBarRight then
+    PopupCustomizeBar := 2;
+  case PopupCustomizeBar of
+    -1: PopupToolbar1.Caption := 'Customize Toolbar' + Ellipsis;
+    0..2: PopupToolbar1.Caption := 'Customize Extra Tools' + Ellipsis;
+  end;
+end;
+
+procedure Tf_main.PopupCustomizeClick(Sender: TObject);
+begin
+  case PopupCustomizeBar of
+    -1: MenuCustomizeToolbarClick(Sender);
+    0..2: OpenExtraTools(PopupCustomizeBar);
+    else
+      MenuEditToolbarClick(Sender);
+  end;
 end;
 
 function Tf_main.ChartFrameOf(Form: TCustomForm): TChildFrame;
@@ -13885,8 +14087,42 @@ begin
   CanClose := False;
   if MultiFrame1.ChildCount <= 1 then
     Close // the last chart: quit as the main window would
-  else
+  else if ConfirmChartClose(cp) then
     cp.Close;
+end;
+
+// Closing one chart while others stay open loses it, so Celeste asks first
+// (Settings > General > Prompt for save on chart close). Closing the last
+// chart quits, which saves the charts with the configuration.
+function Tf_main.ConfirmChartClose(cp: TChildFrame): boolean;
+var
+  fn: string;
+begin
+  Result := True;
+  if (cp = nil) or not PromptSaveOnChartClose or (MultiFrame1.ChildCount <= 1) then
+    exit;
+  case AskToSaveChart(cp.Caption) of
+    csaCancel:
+      Result := False;
+    csaSave:
+    begin
+      fn := ChartFile(cp);
+      if fn = '' then
+      begin
+        Savedialog.DefaultExt := 'cdc3';
+        if Savedialog.InitialDir = '' then
+          Savedialog.InitialDir := HomeDir;
+        Savedialog.FileName := trim(cp.Caption) + '.cdc3';
+        Savedialog.Filter := ProductName + ' chart|*.cdc3|All Files|*.*';
+        Savedialog.Title := rsSaveTheCurre;
+        // Cancelling the save keeps the chart open.
+        if not Savedialog.Execute then
+          exit(False);
+        fn := Savedialog.FileName;
+      end;
+      SaveChartConfig(SafeUTF8ToSys(fn), cp, True);
+    end;
+  end;
 end;
 
 procedure Tf_main.ReattachChrome(Data: PtrInt);
@@ -13929,7 +14165,40 @@ begin
       title := title + blank + blank + Tf_chart(MultiFrame1.ActiveObject).sc.GetChartPos;
     if form.Caption <> title then
       form.Caption := title;
+    // The proxy icon stands for the chart's file, not the app.
+    SetChartWindowFile(form, ChartFile(MultiFrame1.Childs[i]));
   end;
+end;
+
+procedure Tf_main.RememberChartFile(cp: TChildFrame; const fn: string);
+var
+  i: integer;
+begin
+  if cp = nil then
+    exit;
+  if ChartFiles = nil then
+    ChartFiles := TStringList.Create;
+  i := ChartFiles.IndexOfObject(cp);
+  if i >= 0 then
+    ChartFiles.Delete(i);
+  // A chart that is going away has no window to update.
+  if fn <> '' then
+  begin
+    ChartFiles.AddObject(ExpandFileName(fn), cp);
+    SyncChartTabTitles;
+  end;
+end;
+
+function Tf_main.ChartFile(cp: TChildFrame): string;
+var
+  i: integer;
+begin
+  Result := '';
+  if ChartFiles = nil then
+    exit;
+  i := ChartFiles.IndexOfObject(cp);
+  if i >= 0 then
+    Result := ChartFiles[i];
 end;
 
 procedure Tf_main.DisbandChartTabs;
@@ -14128,6 +14397,9 @@ begin
       PopupToolbar1.Visible := True;
       PopupToolbar2.Visible := False;
       sp := TToolButton(Sender).ClientToScreen(point(x, y));
+      {$ifdef LCLCocoa}
+      SetPopupCustomize(TControl(Sender));
+      {$endif}
       PopupToolbar.PopUp(sp.x, sp.y);
     end;
   end;
@@ -14147,6 +14419,9 @@ begin
     PopupToolbar2.Tag := 0;
     PopupToolbar2.Visible := True;
     sp := TControl(Sender).ClientToScreen(point(x, y));
+    {$ifdef LCLCocoa}
+    SetPopupCustomize(TControl(Sender));
+    {$endif}
     PopupToolbar.PopUp(sp.x, sp.y);
   end;
 end;
@@ -14265,6 +14540,9 @@ begin
       else if act = 'Print1' then
         SetMenu2(rsFile + ' / ' + rsPrinterSetup + Ellipsis, 44);
       sp := TToolButton(Sender).ClientToScreen(point(x, y));
+      {$ifdef LCLCocoa}
+      SetPopupCustomize(TControl(Sender));
+      {$endif}
       PopupToolbar.PopUp(sp.x, sp.y);
     end;
   end;
@@ -14284,6 +14562,9 @@ begin
     PopupToolbar2.Tag := 45;
     PopupToolbar2.Visible := True;
     sp := TControl(Sender).ClientToScreen(point(x, y));
+    {$ifdef LCLCocoa}
+    SetPopupCustomize(TControl(Sender));
+    {$endif}
     PopupToolbar.PopUp(sp.x, sp.y);
   end;
 end;

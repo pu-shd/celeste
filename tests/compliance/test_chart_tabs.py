@@ -241,3 +241,47 @@ def test_window_commands_appear_once_however_often_tabs_switch() -> None:
     only assigned when it is not already the Window menu."""
     assert "if NSApp.windowsMenu !== menu {" in SWIFT
     assert SWIFT.count("NSApp.windowsMenu = menu") == 1
+
+
+def test_proxy_icon_stands_for_the_chart_file() -> None:
+    """Regression: Lazarus made the app bundle every window's proxy icon, so
+    dragging a chart's title icon moved Celeste itself. A chart window's proxy
+    now stands for the file the chart was opened from or saved to, and other
+    windows have none (cu_chart_tabs, checked natively)."""
+    unit = (ROOT / "skychart/cu_chart_tabs.pas").read_text(encoding="utf-8")
+    assert "CocoaConfigGlobal.useIcon := True;" in unit
+    assert "SetChartWindowFile(form, ChartFile(MultiFrame1.Childs[i]));" in procedure(
+        "SyncChartTabTitles"
+    )
+    assert "RememberChartFile(MultiFrame1.ActiveChild, fn);" in cocoa_block(procedure("SaveChart"))
+    assert "RememberChartFile(MultiFrame1.ActiveChild, fn);" in cocoa_block(procedure("OpenChart"))
+    deleting = procedure("MultiFrame1DeleteChild")
+    assert "{$ifdef LCLCocoa}\n  RememberChartFile(TChildFrame(Sender), '');" in deleting
+
+
+def test_closing_a_chart_asks_to_save_it() -> None:
+    """QA: closing a chart tab, by its close button, its window or Command-W,
+    lost the chart. ConfirmChartClose asks first, unless Settings turns the
+    prompt off; closing the last chart quits and saves as before."""
+    assert "else if ConfirmChartClose(cp) then\n    cp.Close;" in procedure("ChartTabCloseQuery")
+    close = procedure("BtnCloseChildClick")
+    assert (
+        "{$ifdef LCLCocoa}\n    if not ConfirmChartClose(MultiFrame1.ActiveChild) then\n"
+        "      exit;\n    {$endif}\n    MultiFrame1.ActiveChild.Close;"
+    ) in close
+    confirm = procedure("ConfirmChartClose")
+    assert "not PromptSaveOnChartClose or (MultiFrame1.ChildCount <= 1)" in confirm
+    assert "case AskToSaveChart(cp.Caption) of" in confirm
+    assert "if not Savedialog.Execute then\n          exit(False);" in confirm
+    assert "SaveChartConfig(SafeUTF8ToSys(fn), cp, True);" in confirm
+
+
+def test_macos_hides_menus_other_commands_cover() -> None:
+    """QA: View > Full Screen (F11), Edit > Edit label, Setup > Edit tool bar and
+    Setup > Reset language repeat commands macOS Celeste offers elsewhere. They
+    are hidden, not removed, so Linux keeps them and the actions remain."""
+    block = MAIN[MAIN.index("MenuGeneralConfig.Visible := False;") :]
+    block = block[: block.index("{$endif}")]
+    for item in ("MenuFullScreen", "MenuEditLabels", "MenuEditToolbar", "MenuResetLanguage"):
+        assert f"{item}.Visible := False;" in block
+    assert not re.search(r"\b(ViewFullScreen|EditLabels)\.Visible", MAIN)
