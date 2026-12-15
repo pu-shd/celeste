@@ -22,6 +22,9 @@ type
 
   TChartTabRequest = procedure of object;
 
+  { The answer to "save this chart before closing it?". }
+  TChartSaveAnswer = (csaSave, csaDontSave, csaCancel);
+
 function ChartTabsAvailable: Boolean;
 { The window of a shown form, or nil. }
 function FormWindow(Form: TCustomForm): NSWindow;
@@ -63,6 +66,12 @@ procedure ArrangeChartTabsByOpeningOrder(Form: TCustomForm);
   file, or shows none when FileName is '' or missing. Lazarus would show the
   app bundle there; this unit turns that off for every window. }
 procedure SetChartWindowFile(Form: TCustomForm; const FileName: string);
+{ The alert that asks whether to save the chart ChartName before it closes:
+  Save (Return), Cancel (Escape) and Don't Save (Command-D), as in other Mac
+  apps. }
+function SaveChartAlert(const ChartName: string): NSAlert;
+{ Shows SaveChartAlert and returns the answer. }
+function AskToSaveChart(const ChartName: string): TChartSaveAnswer;
 
 implementation
 
@@ -277,6 +286,32 @@ begin
   end
   else if (Window.representedURL = nil) or not Url.isEqual(Window.representedURL) then
     Window.setRepresentedURL(Url);
+end;
+
+function SaveChartAlert(const ChartName: string): NSAlert;
+var
+  DontSave: NSButton;
+begin
+  Result := NSAlert.alloc.init.autorelease;
+  Result.setAlertStyle(NSWarningAlertStyle);
+  Result.setMessageText(NSStringUtf8('Do you want to save the chart "' + ChartName +
+    '" before closing it?'));
+  Result.setInformativeText(NSStringUtf8('If you don''t save it, the chart is lost.'));
+  Result.addButtonWithTitle(NSStringUtf8('Save'));
+  Result.addButtonWithTitle(NSStringUtf8('Cancel'));
+  DontSave := Result.addButtonWithTitle(NSStringUtf8('Don''t Save'));
+  DontSave.setKeyEquivalent(NSStringUtf8('d'));
+  DontSave.setKeyEquivalentModifierMask(NSCommandKeyMask);
+end;
+
+function AskToSaveChart(const ChartName: string): TChartSaveAnswer;
+begin
+  case SaveChartAlert(ChartName).runModal of
+    NSAlertFirstButtonReturn: Result := csaSave;
+    NSAlertThirdButtonReturn: Result := csaDontSave;
+  else
+    Result := csaCancel;
+  end;
 end;
 
 initialization

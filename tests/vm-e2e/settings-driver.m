@@ -326,6 +326,14 @@ static void CheckSettingsPanes(void (^next)(void)) {
             if (!language) DumpViews(settings.contentView, 0);
             Record(@"settings.general.language", language != nil && language.numberOfItems > 1,
                 language ? [language.itemTitles componentsJoinedByString:@", "] : @"no language menu");
+            // Native shortcuts, prompt on exit, then prompt on chart close (on by default).
+            NSArray *general = Checkboxes(settings);
+            NSMutableArray *states = [NSMutableArray array];
+            for (NSButton *box in general) [states addObject:@(box.state)];
+            Record(@"settings.general.chart_close_prompt",
+                general.count == 3 && [general.lastObject state] == NSControlStateValueOn,
+                [NSString stringWithFormat:@"checkbox states %@",
+                    [states componentsJoinedByString:@","]]);
             [(id<CelesteSettingsPanes>)settings selectPane:2];
             After(1, ^{
                 NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
@@ -682,6 +690,57 @@ static void CheckHiddenMenus(void (^next)(void)) {
     next();
 }
 
+/// Runs block with the app's modal window once one is shown, or with nil after
+/// timeout seconds.
+static void WhenModal(NSTimeInterval timeout, void (^block)(NSWindow *)) {
+    if (NSApp.modalWindow || timeout <= 0) {
+        block(NSApp.modalWindow);
+        return;
+    }
+    After(0.25, ^{ WhenModal(timeout - 0.25, block); });
+}
+
+/// Closing a chart asks to save it first (on by default): Cancel keeps the
+/// chart and Don't Save closes it. The alert runs inside the key press, so
+/// each answer is queued before Command-W is pressed.
+static void CheckClosePrompt(NSWindow *chart, NSUInteger left, void (^next)(void)) {
+    After(0.5, ^{
+        WhenModal(10, ^(NSWindow *alert) {
+            NSButton *cancel = alert ? Button(alert, @"Cancel") : nil;
+            Record(@"close_prompt.asks",
+                alert && Button(alert, @"Save") && cancel && Button(alert, @"Don't Save"),
+                alert ? WindowList() : @"no alert");
+            [cancel performClick:nil];
+        });
+    });
+    PressCommandW();
+    After(2, ^{
+        Record(@"close_prompt.cancel_keeps_chart",
+            NSApp.modalWindow == nil && ChartWindows().count == left,
+            [NSString stringWithFormat:@"%lu of %lu chart windows",
+                (unsigned long)ChartWindows().count, (unsigned long)left]);
+        PutInFront(chart);
+        After(1, ^{
+            __block BOOL asked = NO;
+            After(0.5, ^{
+                WhenModal(10, ^(NSWindow *again) {
+                    asked = again != nil;
+                    [(again ? Button(again, @"Don't Save") : nil) performClick:nil];
+                });
+            });
+            PressCommandW();
+            After(2, ^{
+                NSUInteger remaining = ChartWindows().count;
+                Record(@"close_key.chart_closed", asked && remaining + 1 == left,
+                    [NSString stringWithFormat:@"%lu of %lu chart windows",
+                        (unsigned long)remaining, (unsigned long)left]);
+                Front = nil;
+                next();
+            });
+        });
+    });
+}
+
 /// Command-W closes the chart only when a chart window is in front.
 static void CheckCloseKey(void (^next)(void)) {
     NSString *item = CommandWItem();
@@ -705,17 +764,7 @@ static void CheckCloseKey(void (^next)(void)) {
                         (unsigned long)charts]);
                 NSWindow *chart = ChartWindows().firstObject;
                 PutInFront(chart);
-                After(1, ^{
-                    PressCommandW();
-                    After(2, ^{
-                        NSUInteger remaining = ChartWindows().count;
-                        Record(@"close_key.chart_closed", remaining + 1 == left,
-                            [NSString stringWithFormat:@"%lu of %lu chart windows",
-                                (unsigned long)remaining, (unsigned long)left]);
-                        Front = nil;
-                        next();
-                    });
-                });
+                After(1, ^{ CheckClosePrompt(chart, left, next); });
             });
         });
     });

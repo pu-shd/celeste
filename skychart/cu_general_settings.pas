@@ -17,6 +17,9 @@ const
   NativeKeyboardShortcutsKey = 'NativeKeyboardShortcuts';
   DefaultPromptSaveOnExit = False;
   DefaultNativeKeyboardShortcuts = True;
+  PromptSaveOnChartCloseKey = 'PromptSaveOnChartClose';
+  { On by default: closing a chart tab otherwise loses the chart. }
+  DefaultPromptSaveOnChartClose = True;
 
 type
   TGeneralSettingsChange = procedure of object;
@@ -30,6 +33,11 @@ function NativeKeyboardShortcuts: Boolean;
 procedure SetNativeKeyboardShortcuts(Value: Boolean);
 { Load values read from skychart.ini without notifying the main form. }
 procedure LoadGeneralSettings(PromptSave, NativeShortcuts: Boolean);
+{ Whether closing one chart, while others stay open, asks to save it first. }
+function PromptSaveOnChartClose: Boolean;
+procedure SetPromptSaveOnChartClose(Value: Boolean);
+{ Load the value read from skychart.ini without notifying the main form. }
+procedure LoadPromptSaveOnChartClose(Value: Boolean);
 
 { The shortcut a menu command uses when native shortcuts are on. Control
   becomes Command, except where macOS reserves the Command form:
@@ -44,6 +52,7 @@ implementation
 var
   FPromptSaveOnExit: Boolean = DefaultPromptSaveOnExit;
   FNativeKeyboardShortcuts: Boolean = DefaultNativeKeyboardShortcuts;
+  FPromptSaveOnChartClose: Boolean = DefaultPromptSaveOnChartClose;
 
 procedure Changed;
 begin
@@ -78,6 +87,23 @@ procedure LoadGeneralSettings(PromptSave, NativeShortcuts: Boolean);
 begin
   FPromptSaveOnExit := PromptSave;
   FNativeKeyboardShortcuts := NativeShortcuts;
+end;
+
+function PromptSaveOnChartClose: Boolean;
+begin
+  Result := FPromptSaveOnChartClose;
+end;
+
+procedure SetPromptSaveOnChartClose(Value: Boolean);
+begin
+  if Value = FPromptSaveOnChartClose then Exit;
+  FPromptSaveOnChartClose := Value;
+  Changed;
+end;
+
+procedure LoadPromptSaveOnChartClose(Value: Boolean);
+begin
+  FPromptSaveOnChartClose := Value;
 end;
 
 function NativeShortCut(Value: TShortCut): TShortCut;

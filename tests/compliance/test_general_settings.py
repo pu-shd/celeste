@@ -85,3 +85,23 @@ def test_shortcuts_are_recomputed_from_each_commands_original() -> None:
     )
     # Menu items bound to an action take the action's shortcut.
     assert "(TMenuItem(c).Action = nil)" in body
+
+
+def test_chart_close_prompt_is_read_saved_and_on_by_default() -> None:
+    """QA: closing a chart tab lost the chart without a word. Settings > General >
+    Prompt for save on chart close, on by default, is kept in skychart.ini."""
+    unit = (ROOT / "skychart/cu_general_settings.pas").read_text(encoding="utf-8")
+    assert "PromptSaveOnChartCloseKey = 'PromptSaveOnChartClose';" in unit
+    assert "DefaultPromptSaveOnChartClose = True;" in unit
+    cocoa, _ = _cocoa_split(_body("ReadPrivateConfig"), "LoadGeneralSettings(")
+    assert (
+        "LoadPromptSaveOnChartClose(\n"
+        "          ReadBool(section, PromptSaveOnChartCloseKey, DefaultPromptSaveOnChartClose));"
+    ) in cocoa
+    cocoa, _ = _cocoa_split(_body("SavePrivateConfig"), "PromptSaveOnExitKey")
+    assert "WriteBool(section, PromptSaveOnChartCloseKey, PromptSaveOnChartClose);" in cocoa
+    body = _body("GeneralSettingsChange")
+    assert "inif.WriteBool('main', PromptSaveOnChartCloseKey, PromptSaveOnChartClose);" in body
+    swift = (ROOT / "skychart/macos/Settings.swift").read_text(encoding="utf-8")
+    assert 'title: "Prompt for save on chart close"' in swift
+    assert "isOn: $model.promptsToSaveOnChartClose)" in swift

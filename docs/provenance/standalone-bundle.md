@@ -444,3 +444,31 @@ widgetset, and gives each chart window the file it was opened from or saved to.
 
 The prior reviewed blobs were `1d753faf830f3419ea492521c76b14d1f2d72324` for
 `pu_main.pas` and `11db8474db178a93cb31413dd441586b78e4e765` for `Makefile.in`.
+
+### Hidden menus and the chart close prompt
+
+On macOS other commands cover four menu items, so `skychart/pu_main.pas`
+hides them under `{$ifdef LCLCocoa}`:
+- View > Full screen (F11): the window's full-screen button and View > Enter
+  Full Screen replace it;
+- Edit > Edit label: the Edit label toolbar button switches label editing;
+- Setup > Toolbar editor: View > Customize replaces it;
+- Setup > Reset language: Settings > General chooses the language.
+
+The items stay in the form and their actions stay, so other systems keep them
+and the toolbars can still offer the actions.
+
+Closing one chart while others stay open used to discard it. Settings > General >
+Prompt for save on chart close, on by default (`skychart/cu_general_settings.pas`,
+key `PromptSaveOnChartClose` in the `[main]` section of skychart.ini), now asks
+first: Save, Cancel or Don't Save (`SaveChartAlert` in
+`skychart/cu_chart_tabs.pas`). The tab and window close buttons and Command-W
+reach it through `ChartTabCloseQuery` and `BtnCloseChildClick`. Closing the
+last chart quits, which saves the charts with the configuration as before.
+
+The Customize Extra Tools sheet drops its Cancel button, and Done is the way
+out. It says the bar is built in the sheet, and it marks the bar as a drop
+zone, because unlike Customize Toolbar the items do not go onto the bars
+around the chart.
+
+The prior reviewed blob of `pu_main.pas` was `a08a4570135eb14c471b117c73bf0cfe3ba0ecb1`.

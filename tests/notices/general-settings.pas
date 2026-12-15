@@ -81,6 +81,18 @@ begin
   Check(Changes.Count = 1, 'an unchanged value does not notify');
   SetPromptSaveOnExit(False);
   Check(not PromptSaveOnExit and (Changes.Count = 2), 'the save prompt can be turned off');
+  // Closing a chart tab loses the chart, so Celeste asks by default.
+  Check(PromptSaveOnChartClose and DefaultPromptSaveOnChartClose,
+    'Celeste asks to save a closing chart by default');
+  LoadGeneralSettings(False, True);
+  Check(PromptSaveOnChartClose, 'loading the other General values keeps the chart close prompt');
+  LoadPromptSaveOnChartClose(False);
+  Check(not PromptSaveOnChartClose and (Changes.Count = 2),
+    'loading the chart close prompt does not notify');
+  SetPromptSaveOnChartClose(True);
+  Check(PromptSaveOnChartClose and (Changes.Count = 3), 'the chart close prompt can be turned on');
+  SetPromptSaveOnChartClose(True);
+  Check(Changes.Count = 3, 'an unchanged chart close prompt does not notify');
   OnGeneralSettingsChange := nil;
   Changes.Free;
 

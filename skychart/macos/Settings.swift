@@ -12,6 +12,7 @@ protocol SettingsActions: NSObjectProtocol {
     var automaticChecksEnabled: Bool { get set }
     var automaticDownloadsEnabled: Bool { get set }
     var promptsToSaveOnExit: Bool { get set }
+    var promptsToSaveOnChartClose: Bool { get set }
     var nativeKeyboardShortcuts: Bool { get set }
     func checkForUpdates()
     var databaseFile: String { get }
@@ -81,6 +82,14 @@ final class SettingsModel: NSObject, @preconcurrency ObservableObject {
         set {
             objectWillChange.send()
             actions.promptsToSaveOnExit = newValue
+        }
+    }
+
+    @objc var promptsToSaveOnChartClose: Bool {
+        get { actions.promptsToSaveOnChartClose }
+        set {
+            objectWillChange.send()
+            actions.promptsToSaveOnChartClose = newValue
         }
     }
 
@@ -273,6 +282,14 @@ private struct GeneralSettingsView: View {
                     """,
                 identifier: "settings.general.promptSave",
                 isOn: $model.promptsToSaveOnExit)
+            DescribedToggle(
+                title: "Prompt for save on chart close",
+                detail: """
+                    Ask to save a chart before closing its tab or window. \
+                    When off, closing a chart discards it.
+                    """,
+                identifier: "settings.general.promptSaveChart",
+                isOn: $model.promptsToSaveOnChartClose)
         }
         .padding(20)
         .frame(width: SettingsPane.width, alignment: .leading)

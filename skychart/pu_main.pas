@@ -564,6 +564,7 @@ type
     procedure NewChartTab;
     procedure SyncChartTabTitles;
     procedure RememberChartFile(cp: TChildFrame; const fn: string);
+    function ConfirmChartClose(cp: TChildFrame): boolean;
     function ChartFile(cp: TChildFrame): string;
     procedure SyncMainBounds;
     procedure DisbandChartTabs;
@@ -8460,6 +8461,8 @@ begin
           ReadBool(section, PromptSaveOnExitKey, DefaultPromptSaveOnExit),
           ReadBool(section, NativeKeyboardShortcutsKey, DefaultNativeKeyboardShortcuts));
         ConfirmSaveConfig := PromptSaveOnExit;
+        LoadPromptSaveOnChartClose(
+          ReadBool(section, PromptSaveOnChartCloseKey, DefaultPromptSaveOnChartClose));
         ApplyKeyboardShortcuts;
 {$else}
         SaveConfigOnExit.Checked :=
@@ -9841,6 +9844,7 @@ begin
 {$ifdef LCLCocoa}
         WriteBool(section, PromptSaveOnExitKey, ConfirmSaveConfig);
         WriteBool(section, NativeKeyboardShortcutsKey, NativeKeyboardShortcuts);
+        WriteBool(section, PromptSaveOnChartCloseKey, PromptSaveOnChartClose);
 {$else}
         WriteBool(section, 'SaveConfigOnExit', SaveConfigOnExit.Checked);
         WriteBool(section, 'ConfirmSaveConfig', ConfirmSaveConfig);
@@ -12799,7 +12803,13 @@ begin
     exit;
   {$endif}
   if (MultiFrame1.ActiveObject is Tf_chart) and (MultiFrame1.ChildCount > 1) then
+  begin
+    {$ifdef LCLCocoa}
+    if not ConfirmChartClose(MultiFrame1.ActiveChild) then
+      exit;
+    {$endif}
     MultiFrame1.ActiveChild.Close;
+  end;
 end;
 
 procedure Tf_main.WindowCascade1Execute(Sender: TObject);
@@ -13658,6 +13668,7 @@ begin
     try
       inif.WriteBool('main', PromptSaveOnExitKey, ConfirmSaveConfig);
       inif.WriteBool('main', NativeKeyboardShortcutsKey, NativeKeyboardShortcuts);
+      inif.WriteBool('main', PromptSaveOnChartCloseKey, PromptSaveOnChartClose);
       inif.UpdateFile;
     finally
       inif.Free;
@@ -14076,8 +14087,42 @@ begin
   CanClose := False;
   if MultiFrame1.ChildCount <= 1 then
     Close // the last chart: quit as the main window would
-  else
+  else if ConfirmChartClose(cp) then
     cp.Close;
+end;
+
+// Closing one chart while others stay open loses it, so Celeste asks first
+// (Settings > General > Prompt for save on chart close). Closing the last
+// chart quits, which saves the charts with the configuration.
+function Tf_main.ConfirmChartClose(cp: TChildFrame): boolean;
+var
+  fn: string;
+begin
+  Result := True;
+  if (cp = nil) or not PromptSaveOnChartClose or (MultiFrame1.ChildCount <= 1) then
+    exit;
+  case AskToSaveChart(cp.Caption) of
+    csaCancel:
+      Result := False;
+    csaSave:
+    begin
+      fn := ChartFile(cp);
+      if fn = '' then
+      begin
+        Savedialog.DefaultExt := 'cdc3';
+        if Savedialog.InitialDir = '' then
+          Savedialog.InitialDir := HomeDir;
+        Savedialog.FileName := trim(cp.Caption) + '.cdc3';
+        Savedialog.Filter := ProductName + ' chart|*.cdc3|All Files|*.*';
+        Savedialog.Title := rsSaveTheCurre;
+        // Cancelling the save keeps the chart open.
+        if not Savedialog.Execute then
+          exit(False);
+        fn := Savedialog.FileName;
+      end;
+      SaveChartConfig(SafeUTF8ToSys(fn), cp, True);
+    end;
+  end;
 end;
 
 procedure Tf_main.ReattachChrome(Data: PtrInt);

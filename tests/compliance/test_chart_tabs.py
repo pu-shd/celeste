@@ -259,6 +259,23 @@ def test_proxy_icon_stands_for_the_chart_file() -> None:
     assert "{$ifdef LCLCocoa}\n  RememberChartFile(TChildFrame(Sender), '');" in deleting
 
 
+def test_closing_a_chart_asks_to_save_it() -> None:
+    """QA: closing a chart tab, by its close button, its window or Command-W,
+    lost the chart. ConfirmChartClose asks first, unless Settings turns the
+    prompt off; closing the last chart quits and saves as before."""
+    assert "else if ConfirmChartClose(cp) then\n    cp.Close;" in procedure("ChartTabCloseQuery")
+    close = procedure("BtnCloseChildClick")
+    assert (
+        "{$ifdef LCLCocoa}\n    if not ConfirmChartClose(MultiFrame1.ActiveChild) then\n"
+        "      exit;\n    {$endif}\n    MultiFrame1.ActiveChild.Close;"
+    ) in close
+    confirm = procedure("ConfirmChartClose")
+    assert "not PromptSaveOnChartClose or (MultiFrame1.ChildCount <= 1)" in confirm
+    assert "case AskToSaveChart(cp.Caption) of" in confirm
+    assert "if not Savedialog.Execute then\n          exit(False);" in confirm
+    assert "SaveChartConfig(SafeUTF8ToSys(fn), cp, True);" in confirm
+
+
 def test_macos_hides_menus_other_commands_cover() -> None:
     """QA: View > Full Screen (F11), Edit > Edit label, Setup > Edit tool bar and
     Setup > Reset language repeat commands macOS Celeste offers elsewhere. They

@@ -55,6 +55,8 @@ type
     procedure setPromptsToSaveOnExit(Value: ObjCBOOL); message 'setPromptsToSaveOnExit:';
     function nativeKeyboardShortcuts: ObjCBOOL; message 'nativeKeyboardShortcuts';
     procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
+    function promptsToSaveOnChartClose: ObjCBOOL; message 'promptsToSaveOnChartClose';
+    procedure setPromptsToSaveOnChartClose(Value: ObjCBOOL); message 'setPromptsToSaveOnChartClose:';
     procedure checkForUpdates; message 'checkForUpdates';
     function databaseFile: NSString; message 'databaseFile';
     function useDatabaseFile(Path: NSString): NSString; message 'useDatabaseFile:';
@@ -186,6 +188,16 @@ end;
 procedure TSparkleSettingsTarget.setNativeKeyboardShortcuts(Value: ObjCBOOL);
 begin
   cu_general_settings.SetNativeKeyboardShortcuts(Value);
+end;
+
+function TSparkleSettingsTarget.promptsToSaveOnChartClose: ObjCBOOL;
+begin
+  Result := PromptSaveOnChartClose;
+end;
+
+procedure TSparkleSettingsTarget.setPromptsToSaveOnChartClose(Value: ObjCBOOL);
+begin
+  SetPromptSaveOnChartClose(Value);
 end;
 
 procedure TSparkleSettingsTarget.checkForUpdates;
