@@ -567,13 +567,21 @@ static void CheckCustomizeToolbar(void (^next)(void)) {
                 [allowed containsObject:@"control.search"] &&
                 [allowed containsObject:@"action.TelescopeConnect"],
             [NSString stringWithFormat:@"%lu items", (unsigned long)allowed.count]);
-        // The standard main bar without new, open, save, print, advanced search and Now.
+        // The standard main bar without new, open, save, print, Cascade, Tile
+        // Vertically, Redo, advanced search and Now, with a space before search.
         BOOL thinned = YES;
         for (NSString *name in @[ @"action.FileNew1", @"action.FileOpen1", @"action.FileSaveAs1",
-                 @"action.Print1", @"action.Search1", @"action.TimeReset" ])
+                 @"action.Print1", @"action.Search1", @"action.TimeReset", @"action.Redo",
+                 @"action.Cascade1", @"action.TileVertical1" ])
             if ([defaults containsObject:name]) thinned = NO;
+        NSUInteger search = [defaults indexOfObject:@"control.search"];
+        BOOL spaced = search != NSNotFound && search >= 2 &&
+            [defaults[search - 1] isEqual:NSToolbarSpaceItemIdentifier] &&
+            [defaults[search - 2] isEqual:@"action.LockMagnitude"];
         Record(@"toolbar.palette_default_set",
-            thinned && [defaults.firstObject isEqual:@"action.ViewNightVision"] &&
+            thinned && spaced && [defaults.firstObject isEqual:@"action.ViewNightVision"] &&
+                [defaults[1] isEqual:NSToolbarSpaceItemIdentifier] &&
+                [defaults[2] isEqual:@"action.Undo"] &&
                 [defaults containsObject:@"group.MagPanel"],
             [defaults componentsJoinedByString:@" "]);
         NSButton *done = sheet ? Button(sheet, @"Done") : nil;

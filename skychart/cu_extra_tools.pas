@@ -32,9 +32,11 @@ function ExtraToolsLineName(const Line: string): string;
   icon, else one from Icons (name=icon); '' if neither knows it. }
 function ExtraToolsLine(const Name: string; Lines, Icons: TStrings): string;
 
-{ Main bar lines without the items the macOS toolbar leaves out of its default:
-  new chart, open, save and print, which the File menu and their shortcuts cover,
-  and advanced search and Now, which the Edit and Chart menus cover. }
+{ Main bar lines as the macOS toolbar's default lays them out. It leaves out new
+  chart, open, save and print, which the File menu and their shortcuts cover;
+  advanced search, Now and Redo, which the Edit and Chart menus cover; and
+  Cascade and Tile Vertically, which window tabs replace. A space sets the
+  search field apart, and no two spaces meet or start or end the bar. }
 procedure ThinMacMainBar(Lines: TStrings);
 
 {$ifdef LCLCocoa}
@@ -78,8 +80,10 @@ uses
 const
   DividerName = 'Divider';
   DividerIcon = 100;
-  MacOmittedMainItems: array[0..5] of string = ('FileNew1', 'FileOpen1', 'FileSaveAs1', 'Print1',
-    'Search1', 'TimeReset');
+  MacOmittedMainItems: array[0..8] of string = ('FileNew1', 'FileOpen1', 'FileSaveAs1', 'Print1',
+    'Search1', 'TimeReset', 'Redo', 'Cascade1', 'TileVertical1');
+  { A space goes before this item in the macOS default bar. }
+  MacSpacedMainItem = 'quicksearch';
 
 function ExtraToolsLineName(const Line: string): string;
 var
@@ -124,9 +128,19 @@ begin
         Break;
       end;
   end;
-  // No divider left first.
+  for i := Lines.Count - 1 downto 1 do
+    if (ExtraToolsLineName(Lines[i]) = MacSpacedMainItem) and
+      (ExtraToolsLineName(Lines[i - 1]) <> DividerName) then
+      Lines.Insert(i, IntToStr(DividerIcon) + ';' + DividerName);
+  // One space between groups, and none first or last.
+  for i := Lines.Count - 1 downto 1 do
+    if (ExtraToolsLineName(Lines[i]) = DividerName) and
+      (ExtraToolsLineName(Lines[i - 1]) = DividerName) then
+      Lines.Delete(i);
   while (Lines.Count > 0) and (ExtraToolsLineName(Lines[0]) = DividerName) do
     Lines.Delete(0);
+  while (Lines.Count > 0) and (ExtraToolsLineName(Lines[Lines.Count - 1]) = DividerName) do
+    Lines.Delete(Lines.Count - 1);
 end;
 
 {$ifdef LCLCocoa}

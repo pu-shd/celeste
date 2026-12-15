@@ -5,7 +5,8 @@ program ExtraToolsTest;
 { Customize Extra Tools (cu_extra_tools, ExtraTools.swift), the native sheet for
   the object, left and right bars on macOS:
   - Toolbar Editor lines keep their icons, and the macOS main bar default leaves
-    out new chart, open, save, print, advanced search and Now;
+    out new chart, open, save, print, Cascade, Tile Vertically, Redo, advanced
+    search and Now, with a space before the search field;
   - the sheet offers the editor's actions (not those without a hint), the
     registered controls and a divider, and opens on the bar asked for;
   - an item goes in one bar only, and not if the main toolbar has it; dividers
@@ -148,12 +149,30 @@ begin
   Check(ExtraToolsLine('Unknown', Top, Icons) = '', 'an unknown item gives no line');
   Icons.Free;
   Top.Free;
-  Thin := Lines(['0;FileNew1', '1;FileOpen1', '2;FileSaveAs1', '3;Print1', '100;Divider',
-    '82;ViewNightVision', '76;Search1', '6;zoomplus', '43;TimeDec', '84;TimeReset',
-    '44;TimeInc']);
+  // The standard main bar (u_constant) becomes the macOS default.
+  Thin := Lines(['0;FileNew1', '1;FileOpen1', '2;FileSaveAs1', '3;Print1',
+    '82;ViewNightVision', '100;Divider', '4;Cascade1', '14;TileVertical1', '100;Divider',
+    '19;Undo', '20;Redo', '6;zoomplus', '7;zoomminus', '8;ZoomBar', '99;MagPanel',
+    '121;LockMagnitude', '102;quicksearch', '100;Divider', '76;Search1', '78;Position',
+    '46;listobj', '98;Obslist', '75;Calendar', '94;PlanetInfo', '100;Divider', '43;TimeDec',
+    '84;TimeReset', '44;TimeInc', '88;Animation', '103;TimeValPanel', '104;TimeU',
+    '100;Divider', '48;TelescopeConnect', '51;TelescopeSync', '50;TelescopeSlew',
+    '95;TelescopeAbortSlew']);
   ThinMacMainBar(Thin);
-  Check(Joined(Thin) = '82;ViewNightVision,6;zoomplus,43;TimeDec,44;TimeInc',
-    'the macOS default leaves out new, open, save, print, advanced search and Now: ' +
+  Check(Joined(Thin) = '82;ViewNightVision,100;Divider,19;Undo,6;zoomplus,7;zoomminus,' +
+    '8;ZoomBar,99;MagPanel,121;LockMagnitude,100;Divider,102;quicksearch,100;Divider,' +
+    '78;Position,46;listobj,98;Obslist,75;Calendar,94;PlanetInfo,100;Divider,43;TimeDec,' +
+    '44;TimeInc,88;Animation,103;TimeValPanel,104;TimeU,100;Divider,48;TelescopeConnect,' +
+    '51;TelescopeSync,50;TelescopeSlew,95;TelescopeAbortSlew',
+    'the macOS default leaves out new, open, save, print, Cascade, Tile Vertically, ' +
+    'Redo, advanced search and Now, and spaces the search field apart: ' + Joined(Thin));
+  Thin.Free;
+  // Spaces never meet, start or end the bar, and none goes before a first search field.
+  Thin := Lines(['102;quicksearch', '100;Divider', '4;Cascade1', '100;Divider',
+    '6;zoomplus', '3;Print1', '100;Divider']);
+  ThinMacMainBar(Thin);
+  Check(Joined(Thin) = '102;quicksearch,100;Divider,6;zoomplus',
+    'the macOS default keeps one space between groups and none at the ends: ' +
     Joined(Thin));
   Thin.Free;
 

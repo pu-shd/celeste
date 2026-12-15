@@ -420,11 +420,12 @@ Right. View > Customize >
 Toolbar… replaces View > Tool Bar > Customize Toolbar….
 
 The macOS default toolbar leaves out new chart, open, save and print, which the
-File menu and their shortcuts cover, and advanced search and Now (the animation
-group's reset to the current time), which the Edit and Chart menus cover: the
-standard layout chosen at first launch
-and Customize Toolbar's default set drop them. Existing layouts, the Toolbar
-Editor's presets and other systems keep them.
+File menu and their shortcuts cover; advanced search, Now (the animation group's
+reset to the current time) and Redo, which the Edit and Chart menus cover; and
+Cascade and Tile Vertically, which window tabs replace. A space sets the search
+field apart, and no two spaces meet. The standard layout chosen at first launch
+and Customize Toolbar's default set follow this (`ThinMacMainBar`). Existing
+layouts, the Toolbar Editor's presets and other systems keep the upstream bar.
 
 `skychart/pu_main.pas` adds the menus, names and sheet under `{$ifdef LCLCocoa}`,
 and `skychart/Makefile.in` lists `ExtraTools.swift` with the other Swift sources.
