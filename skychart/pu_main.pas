@@ -563,6 +563,8 @@ type
     procedure ReattachChrome(Data: PtrInt);
     procedure NewChartTab;
     procedure SyncChartTabTitles;
+    procedure RememberChartFile(cp: TChildFrame; const fn: string);
+    function ChartFile(cp: TChildFrame): string;
     procedure SyncMainBounds;
     procedure DisbandChartTabs;
     procedure ChartTabKeyDown(Sender: TObject; var Key: word; Shift: TShiftState);
@@ -734,6 +736,9 @@ type
     // Charts are macOS window tabs once the main window has been replaced
     // by the first chart window (EnableChartTabs).
     ChartTabsOn: boolean;
+    // The file each chart was opened from or saved to, for its window's proxy
+    // icon: Strings are paths, Objects the chart frames.
+    ChartFiles: TStringList;
     {$endif}
     {$ifdef LCLCocoa}
     SymbolsApplied: boolean;
@@ -1261,6 +1266,9 @@ begin
   if (fn <> '') and (MultiFrame1.ActiveObject is Tf_chart) then
   begin
     SaveChartConfig(SafeUTF8ToSys(fn), MultiFrame1.ActiveChild, True);
+    {$ifdef LCLCocoa}
+    RememberChartFile(MultiFrame1.ActiveChild, fn);
+    {$endif}
     Result := msgOK;
   end
   else
@@ -1296,6 +1304,9 @@ begin
       nam := copy(nam, 1, p - 1);
     MultiFrame1.Maximized := cfgm.maximized;
     CreateChild(GetUniqueName(nam, False), False, cfgs, cfgp);
+    {$ifdef LCLCocoa}
+    RememberChartFile(MultiFrame1.ActiveChild, fn);
+    {$endif}
     Result := msgOK;
   end
   else
@@ -2282,6 +2293,9 @@ var
   form: TCustomForm;
   {$endif}
 begin
+  {$ifdef LCLCocoa}
+  RememberChartFile(TChildFrame(Sender), '');
+  {$endif}
   if (f_planetinfo <> nil) and (f_planetinfo.LinkedChartData = Tf_chart(
     TChildFrame(Sender).DockedObject).sc.cfgsc) then
   begin
@@ -3357,6 +3371,7 @@ begin
   SetMacAppearanceChangeHandler(nil);
   FreeAndNil(NativeToolbar);
   FreeAndNil(ExtraTools);
+  FreeAndNil(ChartFiles);
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
   ClearAdvancedSettings;
@@ -14096,7 +14111,40 @@ begin
       title := title + blank + blank + Tf_chart(MultiFrame1.ActiveObject).sc.GetChartPos;
     if form.Caption <> title then
       form.Caption := title;
+    // The proxy icon stands for the chart's file, not the app.
+    SetChartWindowFile(form, ChartFile(MultiFrame1.Childs[i]));
   end;
+end;
+
+procedure Tf_main.RememberChartFile(cp: TChildFrame; const fn: string);
+var
+  i: integer;
+begin
+  if cp = nil then
+    exit;
+  if ChartFiles = nil then
+    ChartFiles := TStringList.Create;
+  i := ChartFiles.IndexOfObject(cp);
+  if i >= 0 then
+    ChartFiles.Delete(i);
+  // A chart that is going away has no window to update.
+  if fn <> '' then
+  begin
+    ChartFiles.AddObject(ExpandFileName(fn), cp);
+    SyncChartTabTitles;
+  end;
+end;
+
+function Tf_main.ChartFile(cp: TChildFrame): string;
+var
+  i: integer;
+begin
+  Result := '';
+  if ChartFiles = nil then
+    exit;
+  i := ChartFiles.IndexOfObject(cp);
+  if i >= 0 then
+    Result := ChartFiles[i];
 end;
 
 procedure Tf_main.DisbandChartTabs;

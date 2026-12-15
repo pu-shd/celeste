@@ -26,6 +26,10 @@ program ChartTabsTest;
     selecting a tab installs the menu again, and making the same menu the
     Window menu again had AppKit add Fill, Center, Move & Resize, Full Screen
     Tile and Bring All to Front's alternates once more, a copy per tab;
+  - a window's proxy icon stands for its chart's file, and a window with no
+    file has none: Lazarus gave every window the app bundle as its proxy, so
+    dragging the title icon moved Celeste itself and Command-clicking it
+    showed the app's folders;
   - without the Swift object every call does nothing. }
 
 {$mode objfpc}{$H+}
@@ -84,6 +88,34 @@ begin
     Halt(1);
   end;
   Inc(Checks);
+end;
+
+procedure CheckProxy;
+var
+  Path: string;
+  Url: NSURL;
+begin
+  Check(FormWindow(Other).representedURL = nil,
+    'a window stands for no file, not the app bundle');
+  Path := GetTempDir + 'chart-tabs-proxy.cdc3';
+  with TStringList.Create do
+  try
+    Add('[chart]');
+    SaveToFile(Path);
+  finally
+    Free;
+  end;
+  SetChartWindowFile(First, Path);
+  Url := FormWindow(First).representedURL;
+  Check((Url <> nil) and (ExpandFileName(Url.path.UTF8String) = ExpandFileName(Path)),
+    'a chart window''s proxy icon stands for its file');
+  Check(FormWindow(Second).representedURL = nil, 'another chart keeps no proxy');
+  SetChartWindowFile(First, Path + '.missing');
+  Check(FormWindow(First).representedURL = nil, 'a missing file leaves no proxy');
+  SetChartWindowFile(First, Path);
+  SetChartWindowFile(First, '');
+  Check(FormWindow(First).representedURL = nil, 'an unsaved chart has no proxy');
+  DeleteFile(Path);
 end;
 
 function MakeForm(const Title: string): TForm;
@@ -420,6 +452,7 @@ begin
   Second := MakeForm('Chart_2');
   Other := MakeForm('Settings');
   Check(FormWindow(First) <> nil, 'a shown form has a window');
+  CheckProxy;
   if not ChartTabsAvailable then
   begin
     AdoptChartWindow(First, nil);

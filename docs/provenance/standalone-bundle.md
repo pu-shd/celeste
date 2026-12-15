@@ -433,9 +433,14 @@ a click on Done missed it. `skychart/macos/ToolbarPalette.swift` puts the sheet'
 item palette in a scroll view when the sheet opens, and leaves the sheet alone if
 its views are not laid out as expected.
 
-`skychart/pu_main.pas` adds the menus, names and sheet under `{$ifdef LCLCocoa}`,
-and `skychart/Makefile.in` lists `ExtraTools.swift` and `ToolbarPalette.swift`
-with the other Swift sources.
+A chart window's proxy icon stands for the chart's file. Lazarus made the app
+bundle every window's proxy icon; `skychart/cu_chart_tabs.pas` sets the Cocoa
+widgetset's `useIcon` switch, which turns that off without changing the
+widgetset, and gives each chart window the file it was opened from or saved to.
+
+`skychart/pu_main.pas` adds the menus, names, sheet and chart files under
+`{$ifdef LCLCocoa}`, and `skychart/Makefile.in` lists `ExtraTools.swift` and
+`ToolbarPalette.swift` with the other Swift sources.
 
 The prior reviewed blobs were `1d753faf830f3419ea492521c76b14d1f2d72324` for
 `pu_main.pas` and `11db8474db178a93cb31413dd441586b78e4e765` for `Makefile.in`.

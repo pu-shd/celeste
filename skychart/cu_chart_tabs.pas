@@ -59,8 +59,14 @@ procedure InstallChartWindowMenu(Item: TMenuItem);
 { Window > Arrange Tabs By, for Form's tab group. }
 procedure ArrangeChartTabsByName(Form: TCustomForm);
 procedure ArrangeChartTabsByOpeningOrder(Form: TCustomForm);
+{ Makes the proxy icon in Form's title bar stand for FileName, the chart's
+  file, or shows none when FileName is '' or missing. Lazarus would show the
+  app bundle there; this unit turns that off for every window. }
+procedure SetChartWindowFile(Form: TCustomForm; const FileName: string);
 
 implementation
+
+uses SysUtils, CocoaConfig, CocoaUtils;
 
 type
   TChartTabActions = objcclass(NSObject, TChartTabsActionsProtocol)
@@ -253,4 +259,28 @@ begin
       FormWindow(Form));
 end;
 
+procedure SetChartWindowFile(Form: TCustomForm; const FileName: string);
+var
+  Window: NSWindow;
+  Url: NSURL;
+begin
+  Window := FormWindow(Form);
+  if Window = nil then
+    Exit;
+  Url := nil;
+  if (FileName <> '') and FileExists(FileName) then
+    Url := NSURL.fileURLWithPath(NSStringUtf8(FileName));
+  if Url = nil then
+  begin
+    if Window.representedURL <> nil then
+      Window.setRepresentedURL(nil);
+  end
+  else if (Window.representedURL = nil) or not Url.isEqual(Window.representedURL) then
+    Window.setRepresentedURL(Url);
+end;
+
+initialization
+  // Lazarus makes the app bundle every window's proxy icon unless told the
+  // app sets icons itself. Charts set their file (SetChartWindowFile).
+  CocoaConfigGlobal.useIcon := True;
 end.

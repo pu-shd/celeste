@@ -835,7 +835,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "7c93e877ab850091940b99103648472f3268735b"
+        "git_blob_sha1": "a08a4570135eb14c471b117c73bf0cfe3ba0ecb1"
       }
     },
     "skychart/pu_observatory_db.pas": {
