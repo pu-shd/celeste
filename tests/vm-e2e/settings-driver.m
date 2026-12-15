@@ -667,6 +667,21 @@ static void CheckNativeToolbar(void (^next)(void)) {
     });
 }
 
+/// Menu commands that other commands cover on macOS are hidden.
+static void CheckHiddenMenus(void (^next)(void)) {
+    NSArray *gone = @[ @"full screen", @"edit label", @"toolbar editor", @"reset language" ];
+    NSMutableArray *shown = [NSMutableArray array];
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray)
+        for (NSMenuItem *item in top.submenu.itemArray) {
+            NSString *title = [Plain(item.title) lowercaseString];
+            if (!item.isHidden && [gone containsObject:title])
+                [shown addObject:[NSString stringWithFormat:@"%@ > %@", top.title, item.title]];
+        }
+    Record(@"menus.hidden", shown.count == 0,
+        shown.count ? [shown componentsJoinedByString:@", "] : @"none shown");
+    next();
+}
+
 /// Command-W closes the chart only when a chart window is in front.
 static void CheckCloseKey(void (^next)(void)) {
     NSString *item = CommandWItem();
@@ -751,8 +766,8 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckCustomizeToolbar(^{ CheckExtraTools(^{ CheckSetupGeneral(^{
-                    CheckSettingsPanes(^{ RestartThroughSettings(); });
+                CheckHiddenMenus(^{ CheckCustomizeToolbar(^{ CheckExtraTools(^{
+                    CheckSetupGeneral(^{ CheckSettingsPanes(^{ RestartThroughSettings(); }); });
                 }); }); });
             }
         });

@@ -257,3 +257,14 @@ def test_proxy_icon_stands_for_the_chart_file() -> None:
     assert "RememberChartFile(MultiFrame1.ActiveChild, fn);" in cocoa_block(procedure("OpenChart"))
     deleting = procedure("MultiFrame1DeleteChild")
     assert "{$ifdef LCLCocoa}\n  RememberChartFile(TChildFrame(Sender), '');" in deleting
+
+
+def test_macos_hides_menus_other_commands_cover() -> None:
+    """QA: View > Full Screen (F11), Edit > Edit label, Setup > Edit tool bar and
+    Setup > Reset language repeat commands macOS Celeste offers elsewhere. They
+    are hidden, not removed, so Linux keeps them and the actions remain."""
+    block = MAIN[MAIN.index("MenuGeneralConfig.Visible := False;") :]
+    block = block[: block.index("{$endif}")]
+    for item in ("MenuFullScreen", "MenuEditLabels", "MenuEditToolbar", "MenuResetLanguage"):
+        assert f"{item}.Visible := False;" in block
+    assert not re.search(r"\b(ViewFullScreen|EditLabels)\.Visible", MAIN)

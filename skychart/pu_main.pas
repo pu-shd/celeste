@@ -2966,6 +2966,15 @@ begin
     // Setup > General has only Telescope, an empty General page and SAMP on
     // macOS; Telescope > Telescope settings and SAMP setup open those pages.
     MenuGeneralConfig.Visible := False;
+    // Menus other commands cover on macOS: the window's full-screen button
+    // and View > Enter Full Screen replace View > Full Screen (F11); View >
+    // Customize replaces Setup > Edit tool bar; Settings > General chooses
+    // the language. Edit > Edit label goes too: its action stays, so the
+    // Edit label toolbar button still switches label editing.
+    MenuFullScreen.Visible := False;
+    MenuEditLabels.Visible := False;
+    MenuEditToolbar.Visible := False;
+    MenuResetLanguage.Visible := False;
     OnGeneralSettingsChange := GeneralSettingsChange;
     // Settings > Advanced and Appearance replace the database, personal data
     // and screen resolution boxes of Setup > General.
