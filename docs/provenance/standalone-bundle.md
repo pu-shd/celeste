@@ -427,8 +427,15 @@ field apart, and no two spaces meet. The standard layout chosen at first launch
 and Customize Toolbar's default set follow this (`ThinMacMainBar`). Existing
 layouts, the Toolbar Editor's presets and other systems keep the upstream bar.
 
+Customize Toolbar's sheet cannot grow taller than its window below the toolbar,
+and with over a hundred items AppKit squeezed the row with Done to no height, so
+a click on Done missed it. `skychart/macos/ToolbarPalette.swift` puts the sheet's
+item palette in a scroll view when the sheet opens, and leaves the sheet alone if
+its views are not laid out as expected.
+
 `skychart/pu_main.pas` adds the menus, names and sheet under `{$ifdef LCLCocoa}`,
-and `skychart/Makefile.in` lists `ExtraTools.swift` with the other Swift sources.
+and `skychart/Makefile.in` lists `ExtraTools.swift` and `ToolbarPalette.swift`
+with the other Swift sources.
 
 The prior reviewed blobs were `1d753faf830f3419ea492521c76b14d1f2d72324` for
 `pu_main.pas` and `11db8474db178a93cb31413dd441586b78e4e765` for `Makefile.in`.

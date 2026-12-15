@@ -205,6 +205,26 @@ static NSButton *Button(NSWindow *window, NSString *title) {
     return nil;
 }
 
+/// Clicks a button the way the mouse does: a mouse down and a mouse up queued on
+/// the app, so they pass through its event loop. performClick: would skip the
+/// path that kept the Customize Toolbar sheet's Done button from responding.
+static void MouseClick(NSButton *button) {
+    NSWindow *window = button.window;
+    NSPoint point = [button convertPoint:NSMakePoint(NSMidX(button.bounds), NSMidY(button.bounds))
+                                  toView:nil];
+    for (NSNumber *type in @[ @(NSEventTypeLeftMouseDown), @(NSEventTypeLeftMouseUp) ])
+        [NSApp postEvent:[NSEvent mouseEventWithType:(NSEventType)type.integerValue
+                                            location:point
+                                       modifierFlags:0
+                                           timestamp:NSProcessInfo.processInfo.systemUptime
+                                        windowNumber:window.windowNumber
+                                             context:nil
+                                         eventNumber:0
+                                          clickCount:1
+                                            pressure:1]
+                 atStart:NO];
+}
+
 /// The confirmation's window: a sheet on Settings, or else any alert window.
 static NSWindow *Confirmation(NSWindow *settings) {
     if (settings.attachedSheet) return settings.attachedSheet;
@@ -585,11 +605,11 @@ static void CheckCustomizeToolbar(void (^next)(void)) {
                 [defaults containsObject:@"group.MagPanel"],
             [defaults componentsJoinedByString:@" "]);
         NSButton *done = sheet ? Button(sheet, @"Done") : nil;
-        if (done) [done performClick:nil];
-        else if (sheet) [chart endSheet:sheet];
+        if (done) MouseClick(done);
         After(2, ^{
-            Record(@"toolbar.palette_closes", !toolbar.customizationPaletteIsRunning &&
-                chart.attachedSheet == nil, done ? @"Done" : @"endSheet");
+            Record(@"toolbar.palette_closes", done && !toolbar.customizationPaletteIsRunning &&
+                chart.attachedSheet == nil, done ? @"mouse click on Done" : @"no Done button");
+            if (chart.attachedSheet) [chart endSheet:chart.attachedSheet];
             NSArray *before = Identifiers(toolbar.items);
             NSUInteger index = [before indexOfObject:RemovedItem];
             if (index != NSNotFound) [toolbar removeItemAtIndex:(NSInteger)index];

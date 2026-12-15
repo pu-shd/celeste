@@ -128,3 +128,18 @@ def test_magnitude_images_get_their_bar_icons() -> None:
         assert f"Ilist.GetBitmap({index}, btn);\n    {name}.Picture.Assign(btn);" in MAIN
         assert f"ImageIcons.Values[{name}.Name] := '{index}';" in sync
     assert "Image.OnClick(Image);" in _routine(UNIT, "TNativeMainToolbar.Perform")
+
+
+def test_customize_toolbar_done_stays_clickable() -> None:
+    """Regression: with over a hundred items, Customize Toolbar's sheet ran out of
+    height and AppKit squeezed the Done row to nothing, so clicking Done missed
+    it. Each chart window's sheet now scrolls its item palette instead
+    (ToolbarPalette.swift; the VM end-to-end run clicks Done with the mouse)."""
+    palette = (ROOT / "skychart/macos/ToolbarPalette.swift").read_text(encoding="utf-8")
+    assert "NSWindow.willBeginSheetNotification" in SWIFT
+    assert "ToolbarPalette.fit(sheet)" in SWIFT
+    assert "scroll.documentView = palette" in palette
+    assert "row.setContentCompressionResistancePriority(.required, for: .vertical)" in palette
+    assert "skychart/macos/ToolbarPalette.swift" in BUILD
+    assert "macos/ToolbarPalette.swift" in MAKEFILE
+    assert "skychart/macos/ToolbarPalette.swift" in SUITE

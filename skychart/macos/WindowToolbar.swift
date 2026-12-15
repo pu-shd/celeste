@@ -111,6 +111,24 @@ final class WindowToolbar: NSObject, NSToolbarDelegate {
         self.actions = actions
         self.controls = controls
         super.init()
+        // Customize Toolbar opens from the View menu or the toolbar's own menu.
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(sheetWillBegin(_:)),
+            name: NSWindow.willBeginSheetNotification, object: nil)
+    }
+
+    /// Keep Done reachable in Customize Toolbar (ToolbarPalette), once AppKit
+    /// has attached and laid out the sheet.
+    @objc private func sheetWillBegin(_ note: Notification) {
+        guard let window = note.object as? NSWindow,
+            toolbars.contains(where: { $0.window === window })
+        else { return }
+        DispatchQueue.main.async {
+            guard let toolbar = window.toolbar, toolbar.customizationPaletteIsRunning,
+                let sheet = window.attachedSheet
+            else { return }
+            ToolbarPalette.fit(sheet)
+        }
     }
 
     @objc static func make(actions: WindowToolbarActions, controls: ToolbarModel?)

@@ -19,8 +19,8 @@ inside it:
 - View > Customize > Toolbar opens the native sheet with the Toolbar Editor's
   items and the macOS default bar (without new, open, save, print, Cascade,
   Tile Vertically, Redo, advanced search and Now, and with a space before the
-  search field) as the
-  default set; an item removed from the toolbar stays removed after the restart;
+  search field) as the default set; a mouse click on Done closes it; an item
+  removed from the toolbar stays removed after the restart;
 - View > Customize > Extra Tools opens the Extra Tools sheet with the editor's
   items; an item added to the left bar is kept after the restart;
 - Command-W with Settings in front closes Settings and leaves every chart;
