@@ -147,6 +147,7 @@ if [ "$widget" = cocoa ]; then
     "$project_root/skychart/macos/SymbolMap.swift" "$project_root/tests/icons/SymbolImagesTests.swift" \
     "$project_root/skychart/macos/ChartTabs.swift" "$project_root/skychart/macos/WindowToolbar.swift" \
     "$project_root/skychart/macos/ExtraTools.swift" "$project_root/skychart/macos/ToolbarPalette.swift" \
+    "$project_root/skychart/macos/ChartPrint.swift" \
     "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
@@ -219,6 +220,12 @@ if [ "$widget" = cocoa ]; then
   "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/chart-tabs.pas
   "$binary_root/chart-tabs" | grep -Ex "PASS: [0-9]+ chart tab checks"
+  # File > Print uses the macOS print panel; without Swift, Celeste's own Print window stays.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/chart-print.pas
+  "$binary_root/chart-print" | grep -Fx "PASS: without the Swift object Celeste keeps its Print window"
+  "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
+    "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/chart-print.pas
+  "$binary_root/chart-print" | grep -Ex "PASS: [0-9]+ chart print checks"
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/bundle-icons.pas
   if "$binary_root/bundle-icons" --without-restore >"$test_root/icon-without-restore.log" 2>&1; then
     echo "FAILED: missing bundle icon restoration must fail" >&2

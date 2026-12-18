@@ -16,8 +16,8 @@ case "$mode" in
     mkdir -p "$(dirname "$object")"
     temporary="$(mktemp -d "$(dirname "$object")/.swift-settings.XXXXXXXX")"
     trap 'rm -rf -- "$temporary"' EXIT
-    # One whole-module object holds Settings, the toolbar controls, the SF Symbols renderer
-    # and the chart window tabs.
+    # One whole-module object holds Settings, the toolbar controls, the SF Symbols renderer,
+    # the chart window tabs and chart printing.
     # The build VM's toolchain has no SwiftUI macro plugins, so macro-based attributes
     # such as @State fail there even though Xcode builds them; keep view state on the
     # settings model (tests/compliance/test_swift_toolchain.py checks this).
@@ -31,7 +31,8 @@ case "$mode" in
       "$project_root/skychart/macos/ChartTabs.swift" \
       "$project_root/skychart/macos/WindowToolbar.swift" \
       "$project_root/skychart/macos/ExtraTools.swift" \
-      "$project_root/skychart/macos/ToolbarPalette.swift" -o "$temporary/settings.o"
+      "$project_root/skychart/macos/ToolbarPalette.swift" \
+      "$project_root/skychart/macos/ChartPrint.swift" -o "$temporary/settings.o"
     mv -- "$temporary/settings.o" "$object"
     ;;
   link)
