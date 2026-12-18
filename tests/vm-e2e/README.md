@@ -20,6 +20,10 @@ inside it:
   with a Celeste section and a preview Celeste draws, and Cancel closes it;
   the chart written to a PDF (kept as `print.pdf`) has the chart on it; File >
   Print Preview and File > Printer setup are hidden, with no Page Setup;
+- Edit > Advanced search opens a floating Find panel instead of a modal
+  window; Jupiter, chosen in the planets' filtered list, is found with the
+  panel left open; a catalog number that does not exist is said in the panel,
+  with no alert; the panel closes;
 - View > Customize > Toolbar opens the native sheet with the Toolbar Editor's
   items and the macOS default bar (without new, open, save, print, Cascade,
   Tile Vertically, Redo, advanced search and Now, and with a space before the

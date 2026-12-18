@@ -23,6 +23,10 @@
 //     and a preview Celeste draws, and Cancel closes it; the chart written to a
 //     PDF has the chart on it; Print Preview, Page Setup and Printer setup are
 //     hidden;
+//   - Edit > Advanced search opens a floating Find panel, not a modal window;
+//     a planet chosen from its filtered list is found and the panel stays
+//     open; a catalog number that does not exist is said in the panel, with
+//     no alert; the panel closes;
 //   - View > Customize > Toolbar opens the native sheet, which offers the
 //     Toolbar Editor's items with Celeste's macOS default bar as the default set;
 //     removing a toolbar item changes the main bar;
@@ -781,6 +785,78 @@ static void CheckPrintPanel(void (^next)(void)) {
     opened = OpenMenuItem(@"File", @"Print");
 }
 
+// The Advanced Search panel (CDCAdvancedSearch).
+@protocol CelesteAdvancedSearch <NSObject>
+@property(readonly) NSWindow *panel;
+@property(readonly) BOOL isShown;
+@property(readonly) NSInteger kind;
+@property(readonly) NSString *message;
+@property(readonly) NSInteger searchCount;
+@property(readonly) NSArray<NSString *> *shownNames;
+@property(readonly) NSSearchField *filterField;
+@property(readonly) NSTextField *idField;
+- (void)selectKind:(NSInteger)kind;
+- (void)filterChanged:(id)sender;
+- (void)find:(id)sender;
+- (void)closePanel;
+@end
+
+/// Edit > Advanced search opens the floating Find panel. Jupiter, chosen in the
+/// planets' filtered list, is found and the panel stays open; a catalog number
+/// that does not exist is said in the panel, with no alert. Celeste's own
+/// search window is modal and would run inside the menu command, so the check
+/// is queued before the menu is opened.
+static void CheckSearchPanel(void (^next)(void)) {
+    __block BOOL opened = NO;
+    After(1, ^{
+        id<CelesteAdvancedSearch> search =
+            [NSClassFromString(@"CDCAdvancedSearch") valueForKey:@"current"];
+        NSWindow *panel = search.panel;
+        BOOL floating = [panel isKindOfClass:[NSPanel class]] && ((NSPanel *)panel).isFloatingPanel;
+        Record(@"search.panel", opened && search.isShown && floating && !NSApp.modalWindow,
+            [NSString stringWithFormat:@"menu %d, panel %@, floating %d, modal %@", opened,
+                search ? (search.isShown ? @"shown" : @"hidden") : @"none", floating,
+                NSApp.modalWindow.title ?: @"none"]);
+        if (!search.isShown) {
+            // Close Celeste's own search window, if that is what opened.
+            NSWindow *modal = NSApp.modalWindow;
+            [(modal ? Button(modal, @"Cancel") : nil) performClick:nil];
+            for (NSString *name in @[ @"search.find_planet", @"search.miss_in_panel", @"search.close" ])
+                Record(name, NO, @"no search panel");
+            After(1, next);
+            return;
+        }
+        // Planets (the search window's kind 8), filtered by the panel.
+        [search selectKind:8];
+        search.filterField.stringValue = @"Jup";
+        [search filterChanged:nil];
+        NSArray *names = search.shownNames;
+        NSInteger before = search.searchCount;
+        [search find:nil];
+        Record(@"search.find_planet",
+            search.kind == 8 && [names isEqualToArray:@[ @"Jupiter" ]] &&
+                search.searchCount == before + 1 && search.message.length == 0 && search.isShown,
+            [NSString stringWithFormat:@"kind %ld, names %@, message '%@', shown %d", (long)search.kind,
+                [names componentsJoinedByString:@","], search.message, search.isShown]);
+        // Nebulae (kind 0): a number no catalog has.
+        [search selectKind:0];
+        search.idField.stringValue = @"NGC 99999";
+        [search find:nil];
+        After(0.5, ^{
+            Record(@"search.miss_in_panel",
+                search.message.length > 0 && search.isShown && !NSApp.modalWindow,
+                [NSString stringWithFormat:@"message '%@', shown %d, modal %@", search.message,
+                    search.isShown, NSApp.modalWindow.title ?: @"none"]);
+            [search closePanel];
+            After(0.5, ^{
+                Record(@"search.close", !search.isShown, search.isShown ? @"still shown" : @"closed");
+                next();
+            });
+        });
+    });
+    opened = OpenMenuItem(@"Edit", @"Advanced search");
+}
+
 /// Runs block with the app's modal window once one is shown, or with nil after
 /// timeout seconds.
 static void WhenModal(NSTimeInterval timeout, void (^block)(NSWindow *)) {
@@ -906,8 +982,10 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckCustomizeToolbar(^{ CheckExtraTools(^{
-                    CheckSetupGeneral(^{ CheckSettingsPanes(^{ RestartThroughSettings(); }); });
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckCustomizeToolbar(^{
+                    CheckExtraTools(^{ CheckSetupGeneral(^{ CheckSettingsPanes(^{
+                        RestartThroughSettings();
+                    }); }); });
                 }); }); }); });
             }
         });
