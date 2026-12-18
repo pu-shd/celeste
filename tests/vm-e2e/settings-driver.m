@@ -25,8 +25,10 @@
 //     hidden;
 //   - Edit > Advanced search opens a floating Find panel, not a modal window;
 //     a planet chosen from its filtered list is found and the panel stays
-//     open; a catalog number that does not exist is said in the panel, with
-//     no alert; the panel closes;
+//     open; Object Info opens Object Details, with Center on Object and View
+//     Neighbor and no Close button, and is unavailable with no number typed;
+//     a catalog number that does not exist is said in the panel, with no
+//     alert; the panel closes;
 //   - View > Customize > Toolbar opens the native sheet, which offers the
 //     Toolbar Editor's items with Celeste's macOS default bar as the default set;
 //     removing a toolbar item changes the main bar;
@@ -795,7 +797,9 @@ static void CheckPrintPanel(void (^next)(void)) {
 @property(readonly) NSArray<NSString *> *shownNames;
 @property(readonly) NSSearchField *filterField;
 @property(readonly) NSTextField *idField;
+@property(readonly) NSButton *infoButton;
 - (void)selectKind:(NSInteger)kind;
+- (void)findInfo:(id)sender;
 - (void)filterChanged:(id)sender;
 - (void)find:(id)sender;
 - (void)closePanel;
@@ -821,7 +825,8 @@ static void CheckSearchPanel(void (^next)(void)) {
             // Close Celeste's own search window, if that is what opened.
             NSWindow *modal = NSApp.modalWindow;
             [(modal ? Button(modal, @"Cancel") : nil) performClick:nil];
-            for (NSString *name in @[ @"search.find_planet", @"search.miss_in_panel", @"search.close" ])
+            for (NSString *name in @[ @"search.find_planet", @"search.object_details",
+                     @"search.info_needs_object", @"search.miss_in_panel", @"search.close" ])
                 Record(name, NO, @"no search panel");
             After(1, next);
             return;
@@ -838,19 +843,42 @@ static void CheckSearchPanel(void (^next)(void)) {
                 search.searchCount == before + 1 && search.message.length == 0 && search.isShown,
             [NSString stringWithFormat:@"kind %ld, names %@, message '%@', shown %d", (long)search.kind,
                 [names componentsJoinedByString:@","], search.message, search.isShown]);
-        // Nebulae (kind 0): a number no catalog has.
-        [search selectKind:0];
-        search.idField.stringValue = @"NGC 99999";
-        [search find:nil];
-        After(0.5, ^{
-            Record(@"search.miss_in_panel",
-                search.message.length > 0 && search.isShown && !NSApp.modalWindow,
-                [NSString stringWithFormat:@"message '%@', shown %d, modal %@", search.message,
-                    search.isShown, NSApp.modalWindow.title ?: @"none"]);
-            [search closePanel];
+        // Object Info for Jupiter opens Object Details beside the panel.
+        BOOL infoAvailable = search.infoButton.isEnabled;
+        [search findInfo:nil];
+        After(1, ^{
+            NSWindow *details = nil;
+            for (NSWindow *window in NSApp.windows)
+                if (window.isVisible && [window.title isEqualToString:@"Object Details"])
+                    details = window;
+            // LCL keeps a hidden button's view, hidden.
+            NSButton *close = details ? Button(details, @"Close") : nil;
+            Record(@"search.object_details",
+                infoAvailable && [search.infoButton.title isEqualToString:@"Object Info"] &&
+                    details && Button(details, @"Center on Object") &&
+                    Button(details, @"View Neighbor") &&
+                    (!close || close.isHiddenOrHasHiddenAncestor) &&
+                    !Button(details, @"Center Object"),
+                [NSString stringWithFormat:@"available %d, title %@, windows %@", infoAvailable,
+                    search.infoButton.title, WindowList()]);
+            [details performClose:nil];
+            // Nebulae (kind 0): Object Info waits for a number; then a number no
+            // catalog has.
+            [search selectKind:0];
+            Record(@"search.info_needs_object", !search.infoButton.isEnabled,
+                search.infoButton.isEnabled ? @"available with no number" : @"unavailable");
+            search.idField.stringValue = @"NGC 99999";
+            [search find:nil];
             After(0.5, ^{
-                Record(@"search.close", !search.isShown, search.isShown ? @"still shown" : @"closed");
-                next();
+                Record(@"search.miss_in_panel",
+                    search.message.length > 0 && search.isShown && !NSApp.modalWindow,
+                    [NSString stringWithFormat:@"message '%@', shown %d, modal %@", search.message,
+                        search.isShown, NSApp.modalWindow.title ?: @"none"]);
+                [search closePanel];
+                After(0.5, ^{
+                    Record(@"search.close", !search.isShown, search.isShown ? @"still shown" : @"closed");
+                    next();
+                });
             });
         });
     });

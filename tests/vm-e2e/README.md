@@ -22,8 +22,10 @@ inside it:
   Print Preview and File > Printer setup are hidden, with no Page Setup;
 - Edit > Advanced search opens a floating Find panel instead of a modal
   window; Jupiter, chosen in the planets' filtered list, is found with the
-  panel left open; a catalog number that does not exist is said in the panel,
-  with no alert; the panel closes;
+  panel left open; Object Info opens Object Details, with Center on Object and
+  View Neighbor and no Close button, and is unavailable with no number typed;
+  a catalog number that does not exist is said in the panel, with no alert;
+  the panel closes;
 - View > Customize > Toolbar opens the native sheet with the Toolbar Editor's
   items and the macOS default bar (without new, open, save, print, Cascade,
   Tile Vertically, Redo, advanced search and Now, and with a space before the
