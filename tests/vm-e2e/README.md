@@ -26,6 +26,10 @@ inside it:
   View Neighbor and no Close button, and is unavailable with no number typed;
   a catalog number that does not exist is said in the panel, with no alert;
   the panel closes;
+- Object Details has its buttons in a bar along the bottom, and View Neighbor
+  opens Neighbor Information without a Close button;
+- Edit > Find has Command-F and puts the cursor in the chart window's search
+  field; Edit > Advanced search has Shift-Command-F;
 - View > Customize > Toolbar opens the native sheet with the Toolbar Editor's
   items and the macOS default bar (without new, open, save, print, Cascade,
   Tile Vertically, Redo, advanced search and Now, and with a space before the

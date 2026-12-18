@@ -29,6 +29,10 @@
 //     Neighbor and no Close button, and is unavailable with no number typed;
 //     a catalog number that does not exist is said in the panel, with no
 //     alert; the panel closes;
+//   - Object Details has its buttons in a bar along the bottom, and View
+//     Neighbor opens Neighbor Information without a Close button;
+//   - Edit > Find has Command-F and puts the cursor in the chart window's
+//     search field; Advanced search has Shift-Command-F;
 //   - View > Customize > Toolbar opens the native sheet, which offers the
 //     Toolbar Editor's items with Celeste's macOS default bar as the default set;
 //     removing a toolbar item changes the main bar;
@@ -885,6 +889,105 @@ static void CheckSearchPanel(void (^next)(void)) {
     opened = OpenMenuItem(@"Edit", @"Advanced search");
 }
 
+/// The visible window titled title, or nil.
+static NSWindow *WindowTitled(NSString *title) {
+    for (NSWindow *window in NSApp.windows)
+        if (window.isVisible && [window.title isEqualToString:title]) return window;
+    return nil;
+}
+
+/// Saves window's content, drawn in-process, as name in the work folder for a
+/// look; no screen capture.
+static void SaveWindowImage(NSWindow *window, NSString *name) {
+    NSView *view = window.contentView;
+    if (!view) return;
+    NSBitmapImageRep *rep = [view bitmapImageRepForCachingDisplayInRect:view.bounds];
+    [view cacheDisplayInRect:view.bounds toBitmapImageRep:rep];
+    [[rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}]
+        writeToFile:[WorkDir stringByAppendingPathComponent:name] atomically:YES];
+}
+
+/// Object Info for Jupiter opens Object Details, whose buttons sit in a bar
+/// along the bottom; View Neighbor opens Neighbor Information, which shows no
+/// Close button. Both windows are kept as details.png and neighbor.png.
+static void CheckNeighborWindow(void (^next)(void)) {
+    OpenMenuItem(@"Edit", @"Advanced search");
+    id<CelesteAdvancedSearch> search =
+        [NSClassFromString(@"CDCAdvancedSearch") valueForKey:@"current"];
+    [search selectKind:8];
+    search.filterField.stringValue = @"Jup";
+    [search filterChanged:nil];
+    [search findInfo:nil];
+    After(1, ^{
+        NSWindow *details = WindowTitled(@"Object Details");
+        NSButton *center = details ? Button(details, @"Center on Object") : nil;
+        NSButton *neighbor = details ? Button(details, @"View Neighbor") : nil;
+        CGFloat height = details.contentView.bounds.size.height;
+        CGFloat y = [center convertRect:center.bounds toView:nil].origin.y;
+        SaveWindowImage(details, @"details.png");
+        Record(@"details.bottom_bar", center && neighbor && y < height / 4,
+            [NSString stringWithFormat:@"button at %.0f of %.0f, windows %@", y, height,
+                WindowList()]);
+        [neighbor performClick:nil];
+        After(1.5, ^{
+            NSWindow *list = WindowTitled(@"Neighbor Information");
+            NSButton *close = list ? Button(list, @"Close") : nil;
+            SaveWindowImage(list, @"neighbor.png");
+            Record(@"neighbor.window",
+                list && (!close || close.isHiddenOrHasHiddenAncestor) &&
+                    !WindowTitled(@"Information"),
+                [NSString stringWithFormat:@"close %@, windows %@",
+                    close ? (close.isHiddenOrHasHiddenAncestor ? @"hidden" : @"shown") : @"none",
+                    WindowList()]);
+            // Close the list under either title, so a failure leaves no window
+            // in front of the charts for the next checks.
+            [(list ?: WindowTitled(@"Information")) performClose:nil];
+            [details performClose:nil];
+            [search closePanel];
+            After(0.5, next);
+        });
+    });
+}
+
+/// Edit > Find (Command-F) puts the cursor in the front chart window's search
+/// field; Edit > Advanced search has Shift-Command-F.
+static void CheckFindKeys(void (^next)(void)) {
+    NSMenuItem *find = FindMenuItem(NSApp.mainMenu, @"Find", NULL);
+    NSMenuItem *advanced = FindMenuItem(NSApp.mainMenu, @"Advanced search", NULL);
+    NSEventModifierFlags mask = NSEventModifierFlagCommand | NSEventModifierFlagShift |
+        NSEventModifierFlagOption | NSEventModifierFlagControl;
+    BOOL findKey = [find.keyEquivalent.lowercaseString isEqualToString:@"f"] &&
+        (find.keyEquivalentModifierMask & mask) == NSEventModifierFlagCommand &&
+        ![find.keyEquivalent isEqualToString:@"F"];
+    BOOL advancedKey = [advanced.keyEquivalent.lowercaseString isEqualToString:@"f"] &&
+        ((advanced.keyEquivalentModifierMask & mask) ==
+                (NSEventModifierFlagCommand | NSEventModifierFlagShift) ||
+            ([advanced.keyEquivalent isEqualToString:@"F"] &&
+                (advanced.keyEquivalentModifierMask & mask) == NSEventModifierFlagCommand));
+    Record(@"keys.find_menu", find && advanced && findKey && advancedKey,
+        [NSString stringWithFormat:@"find '%@' %lu, advanced '%@' %lu", find.keyEquivalent,
+            (unsigned long)(find.keyEquivalentModifierMask & mask), advanced.keyEquivalent,
+            (unsigned long)(advanced.keyEquivalentModifierMask & mask)]);
+    NSWindow *chart = ChartWindows().firstObject;
+    PutInFront(chart);
+    [chart makeFirstResponder:nil];
+    BOOL opened = OpenMenuItem(@"Edit", @"Find");
+    After(0.5, ^{
+        NSResponder *responder = chart.firstResponder;
+        NSTextField *field = nil;
+        if ([responder isKindOfClass:[NSTextView class]] &&
+            [((NSTextView *)responder).delegate isKindOfClass:[NSTextField class]])
+            field = (NSTextField *)((NSTextView *)responder).delegate;
+        NSToolbarItem *item = ToolbarItem(chart, @"control.search");
+        Record(@"keys.find_focuses_search",
+            opened && field && item.view && [field isDescendantOf:item.view],
+            [NSString stringWithFormat:@"menu %d, responder %@, search item %@", opened,
+                responder.className ?: @"none", item ? @"present" : @"none"]);
+        [chart makeFirstResponder:nil];
+        next();
+    });
+}
+
 /// Runs block with the app's modal window once one is shown, or with nil after
 /// timeout seconds.
 static void WhenModal(NSTimeInterval timeout, void (^block)(NSWindow *)) {
@@ -1010,11 +1113,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckCustomizeToolbar(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckCustomizeToolbar(^{
                     CheckExtraTools(^{ CheckSetupGeneral(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); });
-                }); }); }); });
+                }); }); }); }); }); });
             }
         });
     });
