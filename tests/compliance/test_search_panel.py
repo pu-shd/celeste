@@ -62,7 +62,7 @@ def test_a_miss_is_said_in_the_panel() -> None:
     find = _routine(MAIN, "Tf_main.NativeSearchFind")
     assert "ShowError" not in find
     assert "Result := Format(rsNotFoundMayb, [f_search.Num, ' ']);" in find
-    # Find Info opens the details beside the panel, as FindInfo does.
+    # Object Info opens the details beside the panel, as FindInfo does.
     assert "identlabelClick(nil);" in find
     assert "r := SearchPanel.Bounds;" in find
     source = _routine(SOURCE, "TFormSearchSource.Find")
@@ -100,7 +100,8 @@ def test_the_search_window_stays_and_does_the_work() -> None:
 def test_swift_find_panel() -> None:
     """A floating panel with a kind pop-up, a catalog pop-up in place of the
     keypad, a filtered list, and an online server and source; Find and Find
-    Info, and no Help button (macOS windows hide theirs)."""
+    Info on the left, unavailable with no object, and no Help button (macOS
+    windows hide theirs)."""
     for needle in (
         "panel.isFloatingPanel = true",
         "panel.hidesOnDeactivate = true",
@@ -108,7 +109,9 @@ def test_swift_find_panel() -> None:
         "NSSearchField()",
         "NSSegmentedControl()",
         'findButton.keyEquivalent = "\\r"',
-        'NSButton(title: "Find Info"',
+        'NSButton(title: "Object Info"',
+        "infoButton.isEnabled = chosen != nil",
+        "infoButton.leadingAnchor.constraint(equalTo: content.leadingAnchor",
         "spinner.usesThreadedAnimation = true",
         'setFrameAutosaveName("CelesteAdvancedSearch")',
     ):
@@ -147,3 +150,20 @@ def test_built_linted_and_tested() -> None:
     assert 'grep -Ex "PASS: [0-9]+ search panel checks"' in SUITE
     assert "PASS: without the Swift object Celeste keeps its search window" in SUITE
     assert "CheckSearchPanel" in DRIVER
+
+
+def test_object_details_window_on_macos() -> None:
+    """The details window Object Info opens is Object Details on macOS, with
+    buttons that say what they do and no Close button (the title bar closes
+    it). Linux and upstream keep Details, Center Object, Neighbor and Close."""
+    detail = (ROOT / "skychart/pu_detail.pas").read_text(encoding="latin-1")
+    lang = _routine(detail, "Tf_detail.SetLang")
+    for needle in (
+        "Caption := 'Object Details';",
+        "Button1.Visible := False;",
+        "Button2.Caption := 'Center on Object';",
+        "Button3.Caption := 'View Neighbor';",
+    ):
+        _cocoa_only(lang, needle)
+    assert lang.index("Caption := rsDetails;") < lang.index("'Object Details'")
+    assert "Button1.Caption := rsClose;" in lang

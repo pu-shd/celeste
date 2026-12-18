@@ -5519,6 +5519,19 @@
         "mode": "100644",
         "git_blob_sha1": "90191c722be54ec1c9eb4d38b692153f5db1560e"
       }
+    },
+    "skychart/pu_detail.pas": {
+      "after_tag": "upstream/4.3-5065",
+      "issue": 3,
+      "evidence": "docs/provenance/standalone-bundle.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "b5453a06df8eff9993a045cdfc3900264080d5e9"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "32791c9b64cf30a09f79666f7cf4ca136b39c014"
+      }
     }
   }
 }

@@ -7,8 +7,8 @@ unit cu_search_panel;
   The panel floats over the charts and stays open. A pop-up menu picks the
   kind of object and the panel shows that kind's fields: a catalog number with
   a catalog pop-up, a list of names with a filter, or a name looked up online
-  with its server and source. Find centers the chart on the object; Find Info
-  shows its details too. When the object is not found the panel says why.
+  with its server and source. Find centers the chart on the object; Object
+  Info, available once an object is typed or chosen, shows its details too. When the object is not found the panel says why.
 
   A TSearchPanelSource gives the panel Celeste's kinds and lists and runs the
   search; cu_search_source.pas is the one built on the Lazarus search window.

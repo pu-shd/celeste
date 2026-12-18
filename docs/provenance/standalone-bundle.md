@@ -525,8 +525,9 @@ panel shows only that kind's fields:
 - the online kind has the name, the server pop-up and the source as a
   segmented control, with a spinner while Celeste waits for the server.
 
-Find centers the chart on the object and Find Info opens its details beside the
-panel, as the window's buttons do. When the object is not found, the panel says
+Find centers the chart on the object, and Object Info, at the left, opens its
+details beside the panel, as the window's Find and Find info buttons do. Object
+Info is unavailable until an object is typed or chosen. When the object is not found, the panel says
 why under the fields. There is no Help button, as on Celeste's other macOS
 windows.
 
@@ -543,6 +544,13 @@ alert. Without the Swift object, and on other systems, the search window stays
 as it is. `skychart/Makefile.in` lists `AdvancedSearch.swift` with the other
 Swift sources.
 
+The details window is called Object Details on macOS, and its buttons Center on
+Object and View Neighbor. Its Close button is hidden, since the title bar's
+close button and Command-W close it. `skychart/pu_detail.pas` sets these in
+`SetLang` under `{$ifdef LCLCocoa}`, after the translated captions, which Linux
+and upstream keep (Details, Center Object, Neighbor, Close).
+
 The prior reviewed blobs were `bdcea7ec99da107bf76884662feeb996d84613ea` for
-`pu_main.pas`, `bb2ef34606950c4f3a18863b640b990739291ee9` for `pu_search.pas`
-and `c866a7fe8b4b0853bab34e08dc20a2feea5d7c36` for `Makefile.in`.
+`pu_main.pas`, `bb2ef34606950c4f3a18863b640b990739291ee9` for `pu_search.pas`,
+`c866a7fe8b4b0853bab34e08dc20a2feea5d7c36` for `Makefile.in` and
+`b5453a06df8eff9993a045cdfc3900264080d5e9` for `pu_detail.pas`.

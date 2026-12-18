@@ -73,7 +73,9 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
     @objc public let sourceControl = NSSegmentedControl()
     @objc public let messageLabel = NSTextField(wrappingLabelWithString: "")
     @objc public let findButton = NSButton(title: "Find", target: nil, action: nil)
-    @objc public let infoButton = NSButton(title: "Find Info", target: nil, action: nil)
+    /// Find, then show the object's details; available once an object is
+    /// typed or chosen.
+    @objc public let infoButton = NSButton(title: "Object Info", target: nil, action: nil)
     /// The kind shown.
     @objc public private(set) var kind = 0
     /// What the last search said; "" when the object was found.
@@ -164,6 +166,7 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
 
         idField.placeholderString = "Catalog and number"
         idField.setAccessibilityIdentifier("search.id")
+        idField.delegate = self
         catalogPopUp.target = self
         catalogPopUp.action = #selector(catalogChosen(_:))
         catalogPopUp.setAccessibilityIdentifier("search.catalog")
@@ -196,6 +199,7 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
 
         onlineField.placeholderString = "Object name, for example M 31"
         onlineField.setAccessibilityIdentifier("search.online")
+        onlineField.delegate = self
         serverPopUp.setAccessibilityIdentifier("search.server")
         sourceControl.segmentStyle = .rounded
         sourceControl.trackingMode = .selectOne
@@ -238,11 +242,8 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
         infoButton.target = self
         infoButton.action = #selector(findInfo(_:))
         infoButton.setAccessibilityIdentifier("search.info")
-        let buttons = NSStackView(views: [infoButton, findButton])
-        buttons.spacing = 12
-
         let content = NSView()
-        for view in [grid, buttons] {
+        for view in [grid, infoButton, findButton] {
             view.translatesAutoresizingMaskIntoConstraints = false
             content.addSubview(view)
         }
@@ -250,9 +251,14 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
             grid.topAnchor.constraint(equalTo: content.topAnchor, constant: 20),
             grid.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 20),
             grid.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -20),
-            buttons.topAnchor.constraint(equalTo: grid.bottomAnchor, constant: 16),
-            buttons.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -20),
-            buttons.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -20),
+            // Object Info on the left, Find (the default button) on the right.
+            findButton.topAnchor.constraint(equalTo: grid.bottomAnchor, constant: 16),
+            findButton.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -20),
+            findButton.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -20),
+            infoButton.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 20),
+            infoButton.firstBaselineAnchor.constraint(equalTo: findButton.firstBaselineAnchor),
+            infoButton.trailingAnchor.constraint(
+                lessThanOrEqualTo: findButton.leadingAnchor, constant: -12),
         ])
         panel.contentView = content
     }
@@ -328,6 +334,7 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
         names = []
         if style == .list || style == .filtered { loadNames() }
         setMessage("")
+        updateButtons()
         fitToContent()
         focus()
     }
@@ -377,6 +384,7 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
         window?.makeFirstResponder(idField)
         idField.currentEditor()?.selectedRange = NSRange(
             location: (idField.stringValue as NSString).length, length: 0)
+        updateButtons()
     }
 
     private func loadNames() {
@@ -397,6 +405,7 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
             nameTable.selectRowIndexes(IndexSet(integer: 0), byExtendingSelection: false)
             nameTable.scrollRowToVisible(0)
         }
+        updateButtons()
     }
 
     @objc(filterChanged:)
@@ -416,6 +425,18 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
     }
 
     public func numberOfRows(in tableView: NSTableView) -> Int { rows.count }
+
+    public func tableViewSelectionDidChange(_ notification: Notification) {
+        updateButtons()
+    }
+
+    public func controlTextDidChange(_ notification: Notification) {
+        if notification.object as? NSTextField === idField
+            || notification.object as? NSTextField === onlineField
+        {
+            updateButtons()
+        }
+    }
 
     public func tableView(
         _ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int
@@ -467,20 +488,36 @@ public final class AdvancedSearch: NSWindowController, NSWindowDelegate, NSSearc
     @objc(findInfo:)
     public func findInfo(_ sender: Any?) { search(info: true) }
 
-    private func search(info: Bool) {
-        var text = ""
-        var index = -1
+    /// The object typed or chosen for the kind shown, with its place in the
+    /// kind's names (-1 for a typed one); nil when there is none.
+    private var chosen: (text: String, index: Int)? {
         switch style {
-        case .catalog:
-            text = idField.stringValue
+        case .catalog, .online:
+            let text = (style == .catalog ? idField : onlineField).stringValue
+            return text.trimmingCharacters(in: .whitespaces).isEmpty ? nil : (text, -1)
         case .list, .filtered:
             let row = nameTable.selectedRow
-            if row >= 0, row < rows.count {
-                index = rows[row]
-                text = names[index]
-            }
-        case .online:
-            text = onlineField.stringValue
+            guard row >= 0, row < rows.count else { return nil }
+            return (names[rows[row]], rows[row])
+        }
+    }
+
+    /// Object Info is available only with an object to show, as the text and
+    /// list change; for tests after setting a field.
+    @objc public func updateButtons() {
+        infoButton.isEnabled = chosen != nil
+    }
+
+    private func search(info: Bool) {
+        let object = chosen
+        // Object Info is unavailable without an object; Find says what is missing.
+        if info && object == nil {
+            updateButtons()
+            return
+        }
+        let text = object?.text ?? ""
+        let index = object?.index ?? -1
+        if style == .online {
             setMessage("Searching…")
             messageLabel.textColor = .secondaryLabelColor
             spinner.startAnimation(nil)

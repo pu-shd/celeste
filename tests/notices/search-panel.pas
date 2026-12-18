@@ -12,7 +12,8 @@ program SearchPanelTest;
     chosen name by its place in Celeste's list;
   - comets are filtered by Celeste, starting from its filter;
   - an online kind shows the servers and sources, and passes the choice;
-  - a miss is said in the panel; a find clears it; Find Info asks for details;
+  - a miss is said in the panel; a find clears it; Object Info, on the left,
+    asks for details, and is unavailable while no object is typed or chosen;
   - without the Swift object there is no panel, and Celeste keeps its own
     search window. }
 
@@ -41,6 +42,9 @@ type
     procedure selectNameAt(Row: NSInteger); message 'selectNameAt:';
     procedure find(Sender: id); message 'find:';
     procedure findInfo(Sender: id); message 'findInfo:';
+    function infoButton: NSButton; message 'infoButton';
+    function findButton: NSButton; message 'findButton';
+    procedure updateButtons; message 'updateButtons';
   end;
 
   { Kinds: 0 Nebula (catalog), 1 Star name (list), 2 Comet (filtered),
@@ -211,6 +215,7 @@ var
   Window: NSWindow;
   Menu: NSMenu;
   Bounds: TRect;
+  Before: Integer;
 begin
   Application.Initialize;
   Source := TFakeSource.Create;
@@ -251,6 +256,11 @@ begin
   Check(Window.firstResponder.isKindOfClass(NSTextView) and
     (Pointer(NSTextView(Window.firstResponder).delegate) = Pointer(Panel.filterField)),
     'typing goes to the filter');
+  Check(Panel.infoButton.isEnabled, 'Object Info is available with a name chosen');
+  Panel.filterField.setStringValue(NSStr('zzz'));
+  Panel.filterChanged(nil);
+  Check((Panel.shownNames.count = 0) and not Panel.infoButton.isEnabled,
+    'Object Info is unavailable when the filter leaves no name');
   Panel.filterField.setStringValue(NSStr('vega'));
   Panel.filterChanged(nil);
   Check(Joined(Panel.shownNames) = 'Vega,Véga Minor',
@@ -268,6 +278,18 @@ begin
   // A catalog kind: number field and catalog pop-up.
   Panel.selectKind(0);
   Check(Panel.kind = 0, 'choosing a kind shows it');
+  // Object Info: on the left, unavailable without an object.
+  Check(S(Panel.infoButton.title) = 'Object Info', 'the details button is Object Info');
+  Check(Panel.infoButton.frame.origin.x < Panel.findButton.frame.origin.x - 50,
+    'Object Info sits on the left, apart from Find');
+  Check(not Panel.infoButton.isEnabled, 'Object Info is unavailable with no number typed');
+  Before := Source.Finds;
+  Panel.findInfo(nil);
+  Check((Source.Finds = Before) and (S(Panel.message_) = ''),
+    'with no object Object Info neither searches nor shows a message');
+  Panel.idField.setStringValue(NSStr('  '));
+  Panel.updateButtons;
+  Check(not Panel.infoButton.isEnabled, 'spaces are no object');
   Check(Panel.catalogPopUp.numberOfItems = 4, 'the catalog pop-up lists the catalogs');
   Check(not Panel.catalogPopUp.isHidden and not Panel.idField.isHiddenOrHasHiddenAncestor,
     'the catalog fields are shown');
@@ -275,6 +297,7 @@ begin
   Panel.idField.setStringValue(NSStr('31'));
   Panel.insertCatalog(NSStr('M'));
   Check(S(Panel.idField.stringValue) = 'M31', 'a catalog goes in front of the number');
+  Check(Panel.infoButton.isEnabled, 'Object Info is available once a number is typed');
   Panel.insertCatalog(NSStr('NGC'));
   Check(S(Panel.idField.stringValue) = 'NGC31', 'a catalog replaces the catalog typed');
   Panel.idField.setStringValue(NSStr('NGC 7000'));
@@ -287,7 +310,7 @@ begin
   Check(not Panel.messageLabel.isHiddenOrHasHiddenAncestor, 'the miss is visible');
   Source.Answer := '';
   Panel.findInfo(nil);
-  Check(Source.Info, 'Find Info asks for the details');
+  Check(Source.Info and (Source.Text = 'NGC 7000'), 'Object Info asks for the details');
   Check(Panel.messageLabel.isHiddenOrHasHiddenAncestor, 'a find clears the miss');
 
   // Comets: Celeste filters, starting from its filter.
@@ -305,6 +328,7 @@ begin
 
   // Online: server and source.
   Panel.selectKind(3);
+  Check(not Panel.infoButton.isEnabled, 'Object Info is unavailable with no name to look up');
   Check((Panel.serverPopUp.numberOfItems = 2) and (Panel.serverPopUp.indexOfSelectedItem = 1),
     'the servers are listed with Celeste''s choice');
   Check((Panel.sourceControl.segmentCount = 4) and (Panel.sourceControl.selectedSegment = 2),
