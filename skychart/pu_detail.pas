@@ -257,6 +257,10 @@ begin
   FTextOnly := False;
   PageControl1.ActivePageIndex:=1;
   LockText := False;
+  {$ifdef LCLCocoa}
+  // On macOS the buttons sit in a bar along the bottom of the window.
+  Panel1.Align := alBottom;
+  {$endif}
   SetLang;
 end;
 

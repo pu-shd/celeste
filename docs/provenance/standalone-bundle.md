@@ -548,9 +548,28 @@ The details window is called Object Details on macOS, and its buttons Center on
 Object and View Neighbor. Its Close button is hidden, since the title bar's
 close button and Command-W close it. `skychart/pu_detail.pas` sets these in
 `SetLang` under `{$ifdef LCLCocoa}`, after the translated captions, which Linux
-and upstream keep (Details, Center Object, Neighbor, Close).
+and upstream keep (Details, Center Object, Neighbor, Close). Its buttons sit in a bar
+along the bottom of the window: `FormCreate` aligns their panel to the bottom
+under `{$ifdef LCLCocoa}`.
+
+View Neighbor lists the objects around the one shown in the information window
+(`skychart/pu_info.pas`). On macOS that window is titled Neighbor Information
+and hides its bottom bar, whose Close button the title bar replaces and whose
+Help button is hidden on macOS. `Tf_main.NeighborObj` marks the listing and
+`Tf_main.ListInfo` renames the window. `Tf_info.setpage` restores the
+Information title and the bar for every other page and list, even while the
+window stays open.
+
+Edit > Find (Command-F) puts the cursor in the front chart window's search
+field, through `focusSearchIn:` of the native toolbar
+(`skychart/macos/WindowToolbar.swift`, `skychart/cu_window_toolbar.pas`).
+Without that field it uses the Lazarus bar's search box, or else opens
+Advanced search. Advanced search gets Shift-Command-F. Both are Command keys
+whatever the keyboard shortcuts setting, since Control-F changes a chart's
+saturation.
 
 The prior reviewed blobs were `bdcea7ec99da107bf76884662feeb996d84613ea` for
 `pu_main.pas`, `bb2ef34606950c4f3a18863b640b990739291ee9` for `pu_search.pas`,
-`c866a7fe8b4b0853bab34e08dc20a2feea5d7c36` for `Makefile.in` and
-`b5453a06df8eff9993a045cdfc3900264080d5e9` for `pu_detail.pas`.
+`c866a7fe8b4b0853bab34e08dc20a2feea5d7c36` for `Makefile.in`,
+`b5453a06df8eff9993a045cdfc3900264080d5e9` for `pu_detail.pas` and
+`2cf9e12e277a84ea1f09546d5b348229dc069c1d` for `pu_info.pas`.

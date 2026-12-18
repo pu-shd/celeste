@@ -572,6 +572,7 @@ type
     procedure NativePrintDone(Printed: boolean; const Options: TChartPrintOptions);
     function ShowNativeSearch: boolean;
     function NativeSearchFind(Info: boolean): string;
+    procedure FindSearchClick(Sender: TObject);
     function ChartFile(cp: TChildFrame): string;
     procedure SyncMainBounds;
     procedure DisbandChartTabs;
@@ -766,6 +767,10 @@ type
     // the hidden search window f_search.
     SearchPanel: TSearchPanel;
     SearchSource: TFormSearchSource;
+    // Edit > Find (Command-F) puts the cursor in the toolbar's search field.
+    MenuFindSearch: TMenuItem;
+    // True while View Neighbor lists the objects around one (NeighborObj).
+    ListingNeighbors: boolean;
     // What the toolbar menu's customize item opens: -1 the native toolbar,
     // 0 to 2 an Extra Tools bar, -2 the Toolbar Editor.
     PopupCustomizeBar: integer;
@@ -2991,6 +2996,16 @@ begin
     MenuEditLabels.Visible := False;
     MenuEditToolbar.Visible := False;
     MenuResetLanguage.Visible := False;
+    // Command-F puts the cursor in the search field and Shift-Command-F opens
+    // Advanced search, as Find and its options do in Mac apps. They are
+    // Command keys whatever the shortcuts setting, since Control-F changes a
+    // chart's saturation.
+    MenuFindSearch := TMenuItem.Create(Self);
+    MenuFindSearch.Caption := 'Find';
+    MenuFindSearch.ShortCut := Menus.ShortCut(VK_F, [ssMeta]);
+    MenuFindSearch.OnClick := FindSearchClick;
+    SubEdit.Insert(MenuSearch.MenuIndex, MenuFindSearch);
+    Search1.ShortCut := Menus.ShortCut(VK_F, [ssMeta, ssShift]);
     // File > Print shows the macOS print panel, whose preview replaces File >
     // Print preview and whose paper and orientation controls replace File >
     // Printer setup.
@@ -3914,6 +3929,15 @@ begin
   f_info.StringGrid2.Font.Size := def_cfgplot.FontSize[5];
   f_info.setgrid(blank + wordspace(buf));
   f_info.Show;
+  {$ifdef LCLCocoa}
+  // View Neighbor's list is Neighbor Information, without the bottom bar:
+  // the title bar closes it, and Help buttons are hidden on macOS.
+  if ListingNeighbors then
+  begin
+    f_info.Caption := 'Neighbor Information';
+    f_info.Panel1.Visible := False;
+  end;
+  {$endif}
   f_info.BringToFront;
 end;
 
@@ -12373,7 +12397,16 @@ begin
           ra:=f_detail.ra;
           de:=f_detail.de;
           Precession(jd2000,sc.cfgsc.JDChart,ra,de);
+          {$ifdef LCLCocoa}
+          ListingNeighbors := True;
+          try
+            ListRaDec(ra, de, 0.5*deg2rad, false, 10,100);
+          finally
+            ListingNeighbors := False;
+          end;
+          {$else}
           ListRaDec(ra, de, 0.5*deg2rad, false, 10,100);
+          {$endif}
           f_info.SortRadius(ra,de);
           break;
         end;
@@ -14147,6 +14180,23 @@ begin
   Result.TopMargin := cfgm.PrtTopMargin;
   Result.BottomMargin := cfgm.PrtBottomMargin;
   Result.Landscape := cfgm.PrintLandscape;
+end;
+
+procedure Tf_main.FindSearchClick(Sender: TObject);
+begin
+  // The front chart window's search field; without one (the toolbar hidden or
+  // customized without it), the Lazarus bar's box, else Advanced search.
+  if (NativeToolbar <> nil) and NativeToolbar.Active and
+    (MultiFrame1.ActiveObject is Tf_chart) and
+    NativeToolbar.FocusSearch(FormWindow(GetParentForm(Tf_chart(MultiFrame1.ActiveObject)))) then
+    exit;
+  if quicksearch.IsVisible and quicksearch.CanFocus then
+  begin
+    quicksearch.SetFocus;
+    quicksearch.SelectAll;
+    exit;
+  end;
+  Search1.Execute;
 end;
 
 function Tf_main.ShowNativeSearch: boolean;

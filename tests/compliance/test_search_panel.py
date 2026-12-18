@@ -21,6 +21,10 @@ BUILD = (ROOT / "scripts/swift-settings.sh").read_text(encoding="utf-8")
 MAKEFILE = (ROOT / "skychart/Makefile.in").read_text(encoding="utf-8")
 SUITE = (ROOT / "scripts/about-credit.sh").read_text(encoding="utf-8")
 DRIVER = (ROOT / "tests/vm-e2e/settings-driver.m").read_text(encoding="utf-8")
+DETAIL = (ROOT / "skychart/pu_detail.pas").read_text(encoding="latin-1")
+INFO = (ROOT / "skychart/pu_info.pas").read_text(encoding="latin-1")
+TOOLBAR_SWIFT = (ROOT / "skychart/macos/WindowToolbar.swift").read_text(encoding="utf-8")
+TOOLBAR = (ROOT / "skychart/cu_window_toolbar.pas").read_text(encoding="utf-8")
 
 
 def _routine(text: str, name: str) -> str:
@@ -158,6 +162,8 @@ def test_object_details_window_on_macos() -> None:
     it). Linux and upstream keep Details, Center Object, Neighbor and Close."""
     detail = (ROOT / "skychart/pu_detail.pas").read_text(encoding="latin-1")
     lang = _routine(detail, "Tf_detail.SetLang")
+    # Its buttons sit in a bar along the bottom.
+    _cocoa_only(_routine(detail, "Tf_detail.FormCreate"), "Panel1.Align := alBottom;")
     for needle in (
         "Caption := 'Object Details';",
         "Button1.Visible := False;",
@@ -167,3 +173,48 @@ def test_object_details_window_on_macos() -> None:
         _cocoa_only(lang, needle)
     assert lang.index("Caption := rsDetails;") < lang.index("'Object Details'")
     assert "Button1.Caption := rsClose;" in lang
+
+
+def test_neighbor_information_on_macos() -> None:
+    """View Neighbor lists the objects around one in the information window:
+    on macOS it is titled Neighbor Information, without its bottom bar (Close;
+    Help buttons are hidden on macOS). Other lists and pages keep Information
+    and their bar, even when the window is still open."""
+    neighbor = _routine(MAIN, "Tf_main.NeighborObj")
+    assert neighbor.index("ListingNeighbors := True;") < neighbor.index("ListRaDec(")
+    assert "finally\n            ListingNeighbors := False;" in neighbor
+    listing = _routine(MAIN, "Tf_main.ListInfo")
+    for needle in (
+        "if ListingNeighbors then",
+        "f_info.Caption := 'Neighbor Information';",
+        "f_info.Panel1.Visible := False;",
+    ):
+        _cocoa_only(listing, needle)
+    # After Show, whose FormShow shows the bar again.
+    assert listing.index("f_info.Show;") < listing.index("f_info.Panel1.Visible := False;")
+    page = _routine(INFO, "Tf_info.setpage")
+    _cocoa_only(page, "Caption := rsInfo;")
+    _cocoa_only(page, "Panel1.Visible := n <> 2;")
+
+
+def test_find_keys_on_macos() -> None:
+    """Command-F (Edit > Find) puts the cursor in the toolbar's search field,
+    and Shift-Command-F opens Advanced search. They are Command keys whatever
+    the shortcuts setting: Control-F changes a chart's saturation."""
+    for needle in (
+        "MenuFindSearch.ShortCut := Menus.ShortCut(VK_F, [ssMeta]);",
+        "Search1.ShortCut := Menus.ShortCut(VK_F, [ssMeta, ssShift]);",
+        "SubEdit.Insert(MenuSearch.MenuIndex, MenuFindSearch);",
+    ):
+        _cocoa_only(MAIN, needle)
+    lfm = (ROOT / "skychart/pu_main.lfm").read_text(encoding="latin-1")
+    search = lfm[lfm.index("object Search1: TAction") :]
+    assert "ShortCut" not in search[: search.index("end")]
+    find = _routine(MAIN, "Tf_main.FindSearchClick")
+    assert find.index("NativeToolbar.FocusSearch(") < find.index("quicksearch.SetFocus;")
+    assert find.index("quicksearch.SetFocus;") < find.index("Search1.Execute;")
+    assert "@objc(focusSearchIn:)" in TOOLBAR_SWIFT
+    assert 'NSToolbarItem.Identifier("control.search")' in TOOLBAR_SWIFT
+    assert "message 'focusSearchIn:'" in TOOLBAR
+    assert "CheckFindKeys" in DRIVER
+    assert "CheckNeighborWindow" in DRIVER

@@ -402,6 +402,29 @@ final class WindowToolbar: NSObject, NSToolbarDelegate {
 
     @objc func isShown(in window: NSWindow) -> Bool { window.toolbar?.isVisible ?? false }
 
+    /// Put the cursor in `window`'s search field, its text selected, as
+    /// Command-F does; false when the window's toolbar shows no search field.
+    @objc(focusSearchIn:)
+    func focusSearch(in window: NSWindow) -> Bool {
+        guard let toolbar = window.toolbar, toolbar.isVisible,
+            let item = toolbar.items.first(where: {
+                $0.itemIdentifier == NSToolbarItem.Identifier("control.search")
+            }),
+            let field = Self.textField(in: item.view), field.window === window
+        else { return false }
+        return window.makeFirstResponder(field)
+    }
+
+    /// The search box's text field, the first editable one in `view`.
+    private static func textField(in view: NSView?) -> NSTextField? {
+        guard let view = view else { return nil }
+        if let field = view as? NSTextField, field.isEditable { return field }
+        for child in view.subviews {
+            if let field = textField(in: child) { return field }
+        }
+        return nil
+    }
+
     @objc func showsLabels(in window: NSWindow) -> Bool {
         window.toolbar?.displayMode == .iconAndLabel
     }

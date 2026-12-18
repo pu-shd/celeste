@@ -139,6 +139,8 @@ type
     procedure ShowMenu(const Name: string);
     { WindowToolbar.enabledState and onState bits of the action. }
     function State(const Name: string): Integer;
+    { Put the cursor in Window's search field; False when it shows none. }
+    function FocusSearch(Window: NSWindow): Boolean;
     { Whether the native toolbar holds the main bar. }
     property Active: Boolean read FActive;
     { The CDCWindowToolbar, for tests. }
@@ -392,6 +394,7 @@ type
     procedure detachAll; message 'detachAll';
     procedure setShown(AValue: ObjCBOOL); message 'setShown:';
     procedure setShowsLabels(AValue: ObjCBOOL); message 'setShowsLabels:';
+    function focusSearchIn(Window: NSWindow): ObjCBOOL; message 'focusSearchIn:';
   end;
   TCelesteWindowToolbarClass = class of TCelesteWindowToolbar;
 
@@ -792,6 +795,11 @@ begin
   Origin := Button.ClientToScreen(Point(0, 0));
   Button.OnMouseUp(Button, mbRight, [], Mouse.CursorPos.X - Origin.X,
     Mouse.CursorPos.Y - Origin.Y);
+end;
+
+function TNativeMainToolbar.FocusSearch(Window: NSWindow): Boolean;
+begin
+  Result := (Window <> nil) and TCelesteWindowToolbar(FToolbar).focusSearchIn(Window);
 end;
 
 function TNativeMainToolbar.State(const Name: string): Integer;

@@ -435,6 +435,12 @@ begin
 
   if n <> 3 then
     Button1.Caption := rsClose;
+  {$ifdef LCLCocoa}
+  // View Neighbor's list renames the window and hides its bottom bar
+  // (Tf_main.ListInfo); every page starts from the usual title and bar.
+  Caption := rsInfo;
+  Panel1.Visible := n <> 2;
+  {$endif}
 
   ActivePage := n;
   PageControl1.ActivePageIndex := ActivePage;
