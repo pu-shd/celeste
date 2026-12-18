@@ -183,7 +183,7 @@ does not allow us to redistribute. The script renders them on the local Mac with
 | 44 | `animation-step-forward` | Step forward | Increment Time | `forward.frame` | 11.0 | Exact |  |
 | 45 | `set-date-time` | Set date and time | Set date and time / Date / time… | `calendar.badge.clock` | 11.0 | Exact |  |
 | 46 | `view-object-list` | Object list | Object List | `list.bullet` | 10.15 | Exact |  |
-| 47 | `document-print-settings` | Print settings | Printer setup | `doc.badge.gearshape` | 11.0 | Close |  |
+| 47 | `document-print-settings` | Print settings | Page Setup / Printer setup | `doc.badge.gearshape` | 11.0 | Close |  |
 | 48 | `telescope-connect-off` | Telescope disconnected | Connect telescope | — | — | Custom |  |
 | 49 | `telescope-connect-on` | Telescope connected | Connect telescope | — | — | Custom |  |
 | 50 | `telescope-move` | Slew telescope | Slew | — | — | Custom |  |

@@ -19,6 +19,10 @@
 //     Server tabs;
 //   - Settings has the Network pane, the language menu and the network
 //     controls, and a mirror chosen there is kept after the restart;
+//   - File > Print opens the macOS print panel as a sheet with a Celeste section
+//     and a preview Celeste draws, and Cancel closes it; the chart written to a
+//     PDF has the chart on it; Print Preview is hidden and Page Setup replaces
+//     Printer setup;
 //   - View > Customize > Toolbar opens the native sheet, which offers the
 //     Toolbar Editor's items with Celeste's macOS default bar as the default set;
 //     removing a toolbar item changes the main bar;
@@ -690,6 +694,91 @@ static void CheckHiddenMenus(void (^next)(void)) {
     next();
 }
 
+/// The chart print job (CDCChartPrint) while its sheet is shown.
+@protocol CelesteChartPrint
+- (BOOL)isRunning;
+- (NSInteger)drawCount;
+- (NSWindow *)sheetParent;
+- (NSViewController *)accessory;
+- (BOOL)writePDFTo:(NSString *)path jobTitle:(NSString *)title;
+@end
+
+/// Runs block with the first chart window's sheet once one is shown, or with
+/// nil after timeout seconds.
+static void WhenSheet(NSWindow *window, NSTimeInterval timeout, void (^block)(NSWindow *)) {
+    if (window.attachedSheet || timeout <= 0) {
+        block(window.attachedSheet);
+        return;
+    }
+    After(0.25, ^{ WhenSheet(window, timeout - 0.25, block); });
+}
+
+/// Runs block once the print job has drawn the page, or after timeout seconds.
+static void WhenDrawn(id<CelesteChartPrint> job, NSTimeInterval timeout, void (^block)(void)) {
+    if (job.drawCount > 0 || timeout <= 0) {
+        block();
+        return;
+    }
+    After(0.25, ^{ WhenDrawn(job, timeout - 0.25, block); });
+}
+
+/// File > Print shows the macOS print panel as a sheet on the chart window,
+/// with a Celeste section and a preview Celeste draws; Cancel closes it. The
+/// chart written to a PDF is kept as print.pdf for a look. File > Print Preview
+/// is hidden and Printer setup is Page Setup.
+static void CheckPrintPanel(void (^next)(void)) {
+    NSMenuItem *preview = FindMenuItem(NSApp.mainMenu, @"Print Preview", NULL);
+    NSMenuItem *setup = FindMenuItem(NSApp.mainMenu, @"Page Setup", NULL);
+    NSMenuItem *printer = FindMenuItem(NSApp.mainMenu, @"Printer setup", NULL);
+    Record(@"print.menus", (!preview || preview.isHidden) && setup && !setup.isHidden && !printer,
+        [NSString stringWithFormat:@"preview %@, page setup %@, printer setup %@",
+            preview ? (preview.isHidden ? @"hidden" : @"shown") : @"none",
+            setup ? (setup.isHidden ? @"hidden" : @"shown") : @"none", printer ? @"shown" : @"none"]);
+    NSWindow *chart = ChartWindows().firstObject;
+    PutInFront(chart);
+    // Celeste's own Print window is modal and would run inside the menu
+    // command, so the wait is queued before the menu is opened.
+    __block BOOL opened = NO;
+    After(0.5, ^{ WhenSheet(chart, 15, ^(NSWindow *sheet) {
+        id<CelesteChartPrint> job = [NSClassFromString(@"CDCChartPrint") valueForKey:@"current"];
+        Record(@"print.sheet", opened && sheet && job.isRunning && job.sheetParent == chart,
+            [NSString stringWithFormat:@"menu %d, sheet %@, job %@, modal %@", opened,
+                sheet.className ?: @"none", job ? @"running" : @"none",
+                NSApp.modalWindow.title ?: @"none"]);
+        if (!sheet || !job) {
+            // Close Celeste's own Print window, if that is what opened.
+            NSWindow *modal = NSApp.modalWindow;
+            [(modal ? Button(modal, @"Cancel") : nil) performClick:nil];
+            for (NSString *name in @[ @"print.celeste_section", @"print.preview_draws_chart",
+                     @"print.cancel", @"print.pdf" ])
+                Record(name, NO, @"no print sheet");
+            After(1, next);
+            return;
+        }
+        Record(@"print.celeste_section", [job.accessory.title isEqualToString:@"Celeste"],
+            job.accessory.title ?: @"no section");
+        WhenDrawn(job, 15, ^{
+            Record(@"print.preview_draws_chart", job.drawCount > 0,
+                [NSString stringWithFormat:@"%ld draws", (long)job.drawCount]);
+            NSButton *cancel = Button(sheet, @"Cancel");
+            if (cancel) MouseClick(cancel);
+            After(2, ^{
+                Record(@"print.cancel", cancel && !chart.attachedSheet && !job.isRunning,
+                    cancel ? WindowList() : @"no Cancel button");
+                NSString *pdf = [WorkDir stringByAppendingPathComponent:@"print.pdf"];
+                BOOL written = [job writePDFTo:pdf jobTitle:@"Chart"];
+                unsigned long long size = [[[NSFileManager defaultManager]
+                    attributesOfItemAtPath:pdf error:NULL] fileSize];
+                // A chart of lines and labels, not an empty page (about 1 KB).
+                Record(@"print.pdf", written && size > 20000,
+                    [NSString stringWithFormat:@"written %d, %llu bytes", written, size]);
+                next();
+            });
+        });
+    }); });
+    opened = OpenMenuItem(@"File", @"Print");
+}
+
 /// Runs block with the app's modal window once one is shown, or with nil after
 /// timeout seconds.
 static void WhenModal(NSTimeInterval timeout, void (^block)(NSWindow *)) {
@@ -815,9 +904,9 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckCustomizeToolbar(^{ CheckExtraTools(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckCustomizeToolbar(^{ CheckExtraTools(^{
                     CheckSetupGeneral(^{ CheckSettingsPanes(^{ RestartThroughSettings(); }); });
-                }); }); });
+                }); }); }); });
             }
         });
     });

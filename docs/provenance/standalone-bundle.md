@@ -472,3 +472,34 @@ zone, because unlike Customize Toolbar the items do not go onto the bars
 around the chart.
 
 The prior reviewed blob of `pu_main.pas` was `a08a4570135eb14c471b117c73bf0cfe3ba0ecb1`.
+
+### Printing with the macOS print panel
+
+On macOS, File > Print used to open Celeste's own Print window, which sent the
+chart straight to the default printer without the system print panel, and
+File > Printer setup opened Celeste's own printer window. Now File > Print opens the
+system print panel as a sheet on the chart window (`skychart/macos/ChartPrint.swift`,
+`skychart/cu_chart_print.pas`). The panel has the system's printer, presets,
+copies, paper size, orientation, preview and PDF menu, plus a Celeste section
+with the chart's own options: colors (color, black and white, as on screen),
+the header and its text, the footer, and the margins. The preview is drawn by
+Celeste each time the panel needs the page, so it follows the paper, the
+orientation and the Celeste options. `skychart/cu_chart_page.pas` draws the page
+as `Tf_chart.PrintChart` draws it for a printer, with the chart's printing copy,
+the printable colors, the margins, header and footer, and fonts in points at
+300 dots per inch. The Celeste options and the orientation are kept in
+skychart.ini when a chart is printed or saved as PDF, not when the panel is
+cancelled.
+
+File > Printer setup becomes File > Page Setup, the system sheet. File > Print
+Preview is hidden, since the panel previews the page. PostScript and bitmap
+printing are not offered on macOS: the panel's PDF menu saves or opens the page,
+and File > Save image saves a picture.
+
+`skychart/pu_main.pas` makes these changes under `{$ifdef LCLCocoa}`, and only when
+the Swift object is linked. Without it, and on other systems, the Lazarus Print,
+Printer setup and Print preview windows stay. `skychart/Makefile.in` lists
+`ChartPrint.swift` with the other Swift sources.
+
+The prior reviewed blobs were `7dbad6f1f08a305efe4dcdcb2587674ce9002301` for
+`pu_main.pas` and `f410e6d16e5b370f1acc3269ffdc45682e0f791e` for `Makefile.in`.

@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -565,6 +565,13 @@ type
     procedure SyncChartTabTitles;
     procedure RememberChartFile(cp: TChildFrame; const fn: string);
     function ConfirmChartClose(cp: TChildFrame): boolean;
+    function ShowNativePrint(Chart: Tf_chart): boolean;
+    function ShowNativePageSetup: boolean;
+    function NativePrintOptions: TChartPrintOptions;
+    procedure DrawNativePrintPage(Canvas: TCanvas; Width, Height, Resolution: integer;
+      const Options: TChartPrintOptions);
+    procedure NativePrintDone(Printed: boolean; const Options: TChartPrintOptions);
+    procedure NativePageSetupDone(Accepted: boolean; const Options: TChartPrintOptions);
     function ChartFile(cp: TChildFrame): string;
     procedure SyncMainBounds;
     procedure DisbandChartTabs;
@@ -751,6 +758,10 @@ type
     // The object, left and right bars, called Extra Tools on macOS.
     ExtraTools: TExtraToolsCustomizer;
     ExtraToolsCatalogSet: boolean;
+    // File > Print and Page Setup use the macOS print panel (cu_chart_print);
+    // PrintingChart is the chart its sheet prints.
+    ChartPrinter: TChartPrinter;
+    PrintingChart: Tf_chart;
     // What the toolbar menu's customize item opens: -1 the native toolbar,
     // 0 to 2 an Extra Tools bar, -2 the Toolbar Editor.
     PopupCustomizeBar: integer;
@@ -2976,6 +2987,18 @@ begin
     MenuEditLabels.Visible := False;
     MenuEditToolbar.Visible := False;
     MenuResetLanguage.Visible := False;
+    // File > Print shows the macOS print panel, whose preview replaces File >
+    // Print preview; Printer setup becomes the system Page Setup.
+    ChartPrinter := CreateChartPrinter;
+    if ChartPrinter <> nil then
+    begin
+      ChartPrinter.OnDraw := DrawNativePrintPage;
+      ChartPrinter.OnPrinted := NativePrintDone;
+      ChartPrinter.OnPageSetup := NativePageSetupDone;
+      MenuPrintPreview.Visible := False;
+      FilePrintSetup1.Caption := 'Page Setup' + Ellipsis;
+      FilePrintSetup1.Hint := 'Page Setup';
+    end;
     OnGeneralSettingsChange := GeneralSettingsChange;
     // Settings > Advanced and Appearance replace the database, personal data
     // and screen resolution boxes of Setup > General.
@@ -3381,6 +3404,7 @@ begin
   SetMacAppearanceChangeHandler(nil);
   FreeAndNil(NativeToolbar);
   FreeAndNil(ExtraTools);
+  FreeAndNil(ChartPrinter);
   FreeAndNil(ChartFiles);
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
@@ -3630,6 +3654,10 @@ begin
     if Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc.FindName > '' then
       buf := buf + ', ' + Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc.FindName;
     cfgm.PrintDesc := buf;
+    {$ifdef LCLCocoa}
+    if ShowNativePrint(Tf_chart(MultiFrame1.ActiveObject)) then
+      exit;
+    {$endif}
     f_print.CheckBox1.Checked := cfgm.PrintHeader;
     f_print.CheckBox2.Checked := cfgm.PrintFooter;
     formpos(f_print, mouse.cursorpos.x, mouse.cursorpos.y);
@@ -3643,7 +3671,7 @@ begin
         cfgm.PrintCmd1, cfgm.PrintCmd2, cfgm.PrintTmpPath, cfgm,
         (f_print.ModalResult = mrYes));
     end;
-    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0);
+    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0){$ifdef LCLCocoa} and (ChartPrinter = nil){$endif};
   end;
 end;
 
@@ -10366,6 +10394,13 @@ begin
   FilePrintSetup1.Caption := accel + rsPrinterSetup + Ellipsis;
   FilePrintSetup1.Hint := rsPrinterSetup;
   FilePrintSetup1.Category := CatPrint;
+  {$ifdef LCLCocoa}
+  if ChartPrinter <> nil then
+  begin
+    FilePrintSetup1.Caption := 'Page Setup' + Ellipsis;
+    FilePrintSetup1.Hint := 'Page Setup';
+  end;
+  {$endif}
   FileExit1.Caption := accel + rsExit;
   FileExit1.Hint := rsExit;
   FileExit1.Category := CatFile;
@@ -11207,7 +11242,7 @@ begin
       telescopeConnect.Checked := False;
     end;
     ViewClock.Checked := (f_clock <> nil) and (f_clock.Visible);
-    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0);
+    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0){$ifdef LCLCocoa} and (ChartPrinter = nil){$endif};
     cname := MultiFrame1.ActiveChild.Caption;
     for i := 0 to TabControl1.PageCount - 1 do
     begin
@@ -12474,6 +12509,10 @@ procedure Tf_main.FilePrintSetup1Execute(Sender: TObject);
 var
   savecfgm: Tconf_main;
 begin
+  {$ifdef LCLCocoa}
+  if ShowNativePageSetup then
+    exit;
+  {$endif}
   savecfgm := Tconf_main.Create;
   try
     savecfgm.Assign(cfgm);
@@ -12487,7 +12526,7 @@ begin
     begin
       cfgm.Assign(savecfgm);
     end;
-    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0);
+    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0){$ifdef LCLCocoa} and (ChartPrinter = nil){$endif};
   finally
     savecfgm.Free;
   end;
@@ -14094,6 +14133,79 @@ end;
 // Closing one chart while others stay open loses it, so Celeste asks first
 // (Settings > General > Prompt for save on chart close). Closing the last
 // chart quits, which saves the charts with the configuration.
+function Tf_main.NativePrintOptions: TChartPrintOptions;
+begin
+  Result.ColorMode := cfgm.PrintColor;
+  Result.Header := cfgm.PrintHeader;
+  Result.Footer := cfgm.PrintFooter;
+  Result.HeaderText := cfgm.PrintDesc;
+  Result.LeftMargin := cfgm.PrtLeftMargin;
+  Result.RightMargin := cfgm.PrtRightMargin;
+  Result.TopMargin := cfgm.PrtTopMargin;
+  Result.BottomMargin := cfgm.PrtBottomMargin;
+  Result.Landscape := cfgm.PrintLandscape;
+end;
+
+function Tf_main.ShowNativePrint(Chart: Tf_chart): boolean;
+begin
+  // Without the Swift object Celeste keeps its own Print window.
+  Result := ChartPrinter <> nil;
+  if (not Result) or ChartPrinter.Running or (Chart = nil) then
+    exit;
+  ChartPrinter.Options := NativePrintOptions;
+  PrintingChart := Chart;
+  ChartPrinter.Print(FormWindow(GetParentForm(Chart)), Chart.Caption);
+end;
+
+function Tf_main.ShowNativePageSetup: boolean;
+begin
+  Result := ChartPrinter <> nil;
+  if (not Result) or ChartPrinter.Running then
+    exit;
+  ChartPrinter.Options := NativePrintOptions;
+  // A sheet on the chart's window, else on the main window.
+  if MultiFrame1.ActiveObject is Tf_chart then
+    ChartPrinter.PageSetup(FormWindow(GetParentForm(Tf_chart(MultiFrame1.ActiveObject))))
+  else
+    ChartPrinter.PageSetup(FormWindow(Self));
+end;
+
+procedure Tf_main.DrawNativePrintPage(Canvas: TCanvas; Width, Height, Resolution: integer;
+  const Options: TChartPrintOptions);
+var
+  Chart: Tf_chart;
+begin
+  Chart := PrintingChart;
+  // Without a print sheet (a PDF written directly) the page is the active chart.
+  if (Chart = nil) and (MultiFrame1.ActiveObject is Tf_chart) then
+    Chart := Tf_chart(MultiFrame1.ActiveObject);
+  if Chart <> nil then
+    DrawChartPage(Chart, Canvas, Width, Height, Resolution, Options);
+end;
+
+procedure Tf_main.NativePrintDone(Printed: boolean; const Options: TChartPrintOptions);
+begin
+  PrintingChart := nil;
+  // Like the system's own settings, the Celeste options are kept when the
+  // chart is printed or saved as PDF, not when the panel is cancelled.
+  if not Printed then
+    exit;
+  cfgm.PrintColor := Options.ColorMode;
+  cfgm.PrintHeader := Options.Header;
+  cfgm.PrintFooter := Options.Footer;
+  cfgm.PrtLeftMargin := Options.LeftMargin;
+  cfgm.PrtRightMargin := Options.RightMargin;
+  cfgm.PrtTopMargin := Options.TopMargin;
+  cfgm.PrtBottomMargin := Options.BottomMargin;
+  cfgm.PrintLandscape := Options.Landscape;
+end;
+
+procedure Tf_main.NativePageSetupDone(Accepted: boolean; const Options: TChartPrintOptions);
+begin
+  if Accepted then
+    cfgm.PrintLandscape := Options.Landscape;
+end;
+
 function Tf_main.ConfirmChartClose(cp: TChildFrame): boolean;
 var
   fn: string;
