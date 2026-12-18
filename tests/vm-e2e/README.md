@@ -19,7 +19,7 @@ inside it:
 - File > Print opens the macOS print panel as a sheet on the chart window,
   with a Celeste section and a preview Celeste draws, and Cancel closes it;
   the chart written to a PDF (kept as `print.pdf`) has the chart on it; File >
-  Print Preview is hidden and File > Page Setup replaces Printer setup;
+  Print Preview and File > Printer setup are hidden, with no Page Setup;
 - View > Customize > Toolbar opens the native sheet with the Toolbar Editor's
   items and the macOS default bar (without new, open, save, print, Cascade,
   Tile Vertically, Redo, advanced search and Now, and with a space before the

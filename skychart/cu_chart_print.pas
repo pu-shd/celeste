@@ -9,8 +9,8 @@ unit cu_chart_print;
   PDF menu, and a Celeste section for the chart's own options: colors, header,
   footer and margins. Each time the panel needs the page, the Swift page view
   asks Celeste to draw the chart on a canvas over the current graphics context,
-  so the preview follows the paper, the orientation and the options.
-  File > Page Setup shows the system Page Setup sheet.
+  so the preview follows the paper, the orientation and the options. The
+  panel's paper and orientation controls replace Page Setup.
 
   Without the Swift object (native tools that reuse these units) there is no
   printer here, and Celeste keeps its own Print window. }
@@ -38,7 +38,7 @@ type
     Resolution dots per inch, with its origin at the area's top left. }
   TChartPrintDrawEvent = procedure(Canvas: TCanvas; Width, Height, Resolution: Integer;
     const Options: TChartPrintOptions) of object;
-  { A print or Page Setup sheet ended; Done is false when it was cancelled. }
+  { The print sheet ended; Done is false when it was cancelled. }
   TChartPrintDoneEvent = procedure(Done: Boolean; const Options: TChartPrintOptions) of object;
 
 {$ifdef LCLCocoa}
@@ -49,7 +49,6 @@ type
     FTarget: NSObject;
     FOnDraw: TChartPrintDrawEvent;
     FOnPrinted: TChartPrintDoneEvent;
-    FOnPageSetup: TChartPrintDoneEvent;
     function GetOptions: TChartPrintOptions;
     procedure SetOptions(const Value: TChartPrintOptions);
     function GetRunning: Boolean;
@@ -57,15 +56,12 @@ type
     destructor Destroy; override;
     { Show the print panel as a sheet on Window (modal without one). }
     procedure Print(Window: NSWindow; const JobTitle: string);
-    { Show Page Setup as a sheet on Window (modal without one). }
-    procedure PageSetup(Window: NSWindow);
     { Write the page to a PDF file without a panel. }
     function WritePDF(const Path, JobTitle: string): Boolean;
     property Options: TChartPrintOptions read GetOptions write SetOptions;
     property Running: Boolean read GetRunning;
     property OnDraw: TChartPrintDrawEvent read FOnDraw write FOnDraw;
     property OnPrinted: TChartPrintDoneEvent read FOnPrinted write FOnPrinted;
-    property OnPageSetup: TChartPrintDoneEvent read FOnPageSetup write FOnPageSetup;
     { The CDCChartPrint, for tests. }
     property Job: NSObject read FJob;
   end;
@@ -88,7 +84,6 @@ type
       Title: NSString; ALeft, ARight, ATop, ABottom: NSInteger);
       message 'drawChartWidth:height:resolution:colorMode:header:footer:title:left:right:top:bottom:';
     procedure printFinished(Printed: ObjCBOOL); message 'printFinished:';
-    procedure pageSetupFinished(Accepted: ObjCBOOL); message 'pageSetupFinished:';
   end;
 
   TCelesteChartPrint = objcclass external name 'CDCChartPrint' (NSObject)
@@ -115,7 +110,6 @@ type
     function isRunning: ObjCBOOL; message 'isRunning';
     procedure runIn_jobTitle(Window: NSWindow; Title: NSString); message 'runIn:jobTitle:';
     function writePDFTo_jobTitle(Path, Title: NSString): ObjCBOOL; message 'writePDFTo:jobTitle:';
-    procedure pageSetupIn(Window: NSWindow); message 'pageSetupIn:';
   end;
   TCelesteChartPrintClass = class of TCelesteChartPrint;
 
@@ -126,7 +120,6 @@ type
       Width, Height, Resolution, ColorMode: NSInteger; Header, Footer: ObjCBOOL;
       Title: NSString; ALeft, ARight, ATop, ABottom: NSInteger);
     procedure printFinished(Printed: ObjCBOOL);
-    procedure pageSetupFinished(Accepted: ObjCBOOL);
   end;
 
 function UTF8Of(S: NSString): string;
@@ -181,12 +174,6 @@ procedure TChartPrintTarget.printFinished(Printed: ObjCBOOL);
 begin
   if (Owner <> nil) and Assigned(Owner.OnPrinted) then
     Owner.OnPrinted(Printed, Owner.Options);
-end;
-
-procedure TChartPrintTarget.pageSetupFinished(Accepted: ObjCBOOL);
-begin
-  if (Owner <> nil) and Assigned(Owner.OnPageSetup) then
-    Owner.OnPageSetup(Accepted, Owner.Options);
 end;
 
 function CreateChartPrinter: TChartPrinter;
@@ -262,11 +249,6 @@ end;
 procedure TChartPrinter.Print(Window: NSWindow; const JobTitle: string);
 begin
   TCelesteChartPrint(FJob).runIn_jobTitle(Window, NativeStr(JobTitle));
-end;
-
-procedure TChartPrinter.PageSetup(Window: NSWindow);
-begin
-  TCelesteChartPrint(FJob).pageSetupIn(Window);
 end;
 
 function TChartPrinter.WritePDF(const Path, JobTitle: string): Boolean;

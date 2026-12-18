@@ -491,8 +491,10 @@ the printable colors, the margins, header and footer, and fonts in points at
 skychart.ini when a chart is printed or saved as PDF, not when the panel is
 cancelled.
 
-File > Printer setup becomes File > Page Setup, the system sheet. File > Print
-Preview is hidden, since the panel previews the page. PostScript and bitmap
+File > Printer setup is hidden, and so is its entry in the Print toolbar
+button's menu: the panel chooses the paper and orientation, so macOS needs no
+Page Setup either. File > Print Preview is hidden, since the panel previews the
+page. PostScript and bitmap
 printing are not offered on macOS: the panel's PDF menu saves or opens the page,
 and File > Save image saves a picture.
 

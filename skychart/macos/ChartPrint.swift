@@ -9,7 +9,7 @@
 
 import AppKit
 
-/// Celeste draws the chart and hears when a print or Page Setup sheet ends.
+/// Celeste draws the chart and hears when the print sheet ends.
 @objc(CDCChartPrintSource)
 public protocol ChartPrintSource: NSObjectProtocol {
     /// Draw the chart into the current graphics context, which is flipped and
@@ -24,10 +24,6 @@ public protocol ChartPrintSource: NSObjectProtocol {
     /// The print sheet ended; `printed` is false when it was cancelled.
     @objc(printFinished:)
     func printFinished(_ printed: Bool)
-
-    /// The Page Setup sheet ended; `accepted` is false when it was cancelled.
-    @objc(pageSetupFinished:)
-    func pageSetupFinished(_ accepted: Bool)
 }
 
 /// One chart's print job and its options. Celeste sets the options from its
@@ -159,39 +155,6 @@ public final class ChartPrint: NSObject {
         operation.showsPrintPanel = false
         operation.showsProgressPanel = false
         return operation.run() && FileManager.default.fileExists(atPath: path)
-    }
-
-    /// Show Page Setup as a sheet on `window` (or modal without one), then
-    /// `pageSetupFinished:`. Its paper and orientation are the next print's.
-    @objc(pageSetupIn:)
-    public func pageSetup(in window: NSWindow?) {
-        let info = makePrintInfo()
-        let layout = NSPageLayout()
-        if let window = window {
-            layout.beginSheet(
-                with: info, modalFor: window, delegate: self,
-                didEnd: #selector(pageLayoutDidEnd(_:returnCode:contextInfo:)),
-                contextInfo: Unmanaged.passRetained(info).toOpaque())
-        } else {
-            let accepted = layout.runModal(with: info) == NSApplication.ModalResponse.OK.rawValue
-            finishPageSetup(info, accepted: accepted)
-        }
-    }
-
-    @objc private func pageLayoutDidEnd(
-        _ layout: NSPageLayout, returnCode: Int, contextInfo: UnsafeMutableRawPointer?
-    ) {
-        guard let contextInfo = contextInfo else { return }
-        let info = Unmanaged<NSPrintInfo>.fromOpaque(contextInfo).takeRetainedValue()
-        finishPageSetup(info, accepted: returnCode == NSApplication.ModalResponse.OK.rawValue)
-    }
-
-    private func finishPageSetup(_ info: NSPrintInfo, accepted: Bool) {
-        if accepted {
-            NSPrintInfo.shared = info
-            landscape = info.orientation == .landscape
-        }
-        source.pageSetupFinished(accepted)
     }
 
     /// Draw the page's chart in `area` (flipped page coordinates, points).

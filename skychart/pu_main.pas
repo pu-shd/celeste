@@ -566,12 +566,10 @@ type
     procedure RememberChartFile(cp: TChildFrame; const fn: string);
     function ConfirmChartClose(cp: TChildFrame): boolean;
     function ShowNativePrint(Chart: Tf_chart): boolean;
-    function ShowNativePageSetup: boolean;
     function NativePrintOptions: TChartPrintOptions;
     procedure DrawNativePrintPage(Canvas: TCanvas; Width, Height, Resolution: integer;
       const Options: TChartPrintOptions);
     procedure NativePrintDone(Printed: boolean; const Options: TChartPrintOptions);
-    procedure NativePageSetupDone(Accepted: boolean; const Options: TChartPrintOptions);
     function ChartFile(cp: TChildFrame): string;
     procedure SyncMainBounds;
     procedure DisbandChartTabs;
@@ -758,7 +756,7 @@ type
     // The object, left and right bars, called Extra Tools on macOS.
     ExtraTools: TExtraToolsCustomizer;
     ExtraToolsCatalogSet: boolean;
-    // File > Print and Page Setup use the macOS print panel (cu_chart_print);
+    // File > Print uses the macOS print panel (cu_chart_print);
     // PrintingChart is the chart its sheet prints.
     ChartPrinter: TChartPrinter;
     PrintingChart: Tf_chart;
@@ -2988,16 +2986,15 @@ begin
     MenuEditToolbar.Visible := False;
     MenuResetLanguage.Visible := False;
     // File > Print shows the macOS print panel, whose preview replaces File >
-    // Print preview; Printer setup becomes the system Page Setup.
+    // Print preview and whose paper and orientation controls replace File >
+    // Printer setup.
     ChartPrinter := CreateChartPrinter;
     if ChartPrinter <> nil then
     begin
       ChartPrinter.OnDraw := DrawNativePrintPage;
       ChartPrinter.OnPrinted := NativePrintDone;
-      ChartPrinter.OnPageSetup := NativePageSetupDone;
       MenuPrintPreview.Visible := False;
-      FilePrintSetup1.Caption := 'Page Setup' + Ellipsis;
-      FilePrintSetup1.Hint := 'Page Setup';
+      FilePrintSetup1.Visible := False;
     end;
     OnGeneralSettingsChange := GeneralSettingsChange;
     // Settings > Advanced and Appearance replace the database, personal data
@@ -10394,13 +10391,6 @@ begin
   FilePrintSetup1.Caption := accel + rsPrinterSetup + Ellipsis;
   FilePrintSetup1.Hint := rsPrinterSetup;
   FilePrintSetup1.Category := CatPrint;
-  {$ifdef LCLCocoa}
-  if ChartPrinter <> nil then
-  begin
-    FilePrintSetup1.Caption := 'Page Setup' + Ellipsis;
-    FilePrintSetup1.Hint := 'Page Setup';
-  end;
-  {$endif}
   FileExit1.Caption := accel + rsExit;
   FileExit1.Hint := rsExit;
   FileExit1.Category := CatFile;
@@ -12510,7 +12500,8 @@ var
   savecfgm: Tconf_main;
 begin
   {$ifdef LCLCocoa}
-  if ShowNativePageSetup then
+  // The print panel sets the paper and orientation; the action is hidden.
+  if ChartPrinter <> nil then
     exit;
   {$endif}
   savecfgm := Tconf_main.Create;
@@ -14157,19 +14148,6 @@ begin
   ChartPrinter.Print(FormWindow(GetParentForm(Chart)), Chart.Caption);
 end;
 
-function Tf_main.ShowNativePageSetup: boolean;
-begin
-  Result := ChartPrinter <> nil;
-  if (not Result) or ChartPrinter.Running then
-    exit;
-  ChartPrinter.Options := NativePrintOptions;
-  // A sheet on the chart's window, else on the main window.
-  if MultiFrame1.ActiveObject is Tf_chart then
-    ChartPrinter.PageSetup(FormWindow(GetParentForm(Tf_chart(MultiFrame1.ActiveObject))))
-  else
-    ChartPrinter.PageSetup(FormWindow(Self));
-end;
-
 procedure Tf_main.DrawNativePrintPage(Canvas: TCanvas; Width, Height, Resolution: integer;
   const Options: TChartPrintOptions);
 var
@@ -14198,12 +14176,6 @@ begin
   cfgm.PrtTopMargin := Options.TopMargin;
   cfgm.PrtBottomMargin := Options.BottomMargin;
   cfgm.PrintLandscape := Options.Landscape;
-end;
-
-procedure Tf_main.NativePageSetupDone(Accepted: boolean; const Options: TChartPrintOptions);
-begin
-  if Accepted then
-    cfgm.PrintLandscape := Options.Landscape;
 end;
 
 function Tf_main.ConfirmChartClose(cp: TChildFrame): boolean;
@@ -14649,7 +14621,7 @@ begin
           Ellipsis, 42)
       else if act = 'ViewNightVision' then
         SetMenu2(rsSetup + ' / ' + rsDisplay + ' / ' + rsColor + Ellipsis, 43)
-      else if act = 'Print1' then
+      else if (act = 'Print1'){$ifdef LCLCocoa} and (ChartPrinter = nil){$endif} then
         SetMenu2(rsFile + ' / ' + rsPrinterSetup + Ellipsis, 44);
       sp := TToolButton(Sender).ClientToScreen(point(x, y));
       {$ifdef LCLCocoa}

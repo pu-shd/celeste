@@ -21,8 +21,8 @@
 //     controls, and a mirror chosen there is kept after the restart;
 //   - File > Print opens the macOS print panel as a sheet with a Celeste section
 //     and a preview Celeste draws, and Cancel closes it; the chart written to a
-//     PDF has the chart on it; Print Preview is hidden and Page Setup replaces
-//     Printer setup;
+//     PDF has the chart on it; Print Preview, Page Setup and Printer setup are
+//     hidden;
 //   - View > Customize > Toolbar opens the native sheet, which offers the
 //     Toolbar Editor's items with Celeste's macOS default bar as the default set;
 //     removing a toolbar item changes the main bar;
@@ -725,15 +725,17 @@ static void WhenDrawn(id<CelesteChartPrint> job, NSTimeInterval timeout, void (^
 /// File > Print shows the macOS print panel as a sheet on the chart window,
 /// with a Celeste section and a preview Celeste draws; Cancel closes it. The
 /// chart written to a PDF is kept as print.pdf for a look. File > Print Preview
-/// is hidden and Printer setup is Page Setup.
+/// and Printer setup are hidden, with no Page Setup in their place.
 static void CheckPrintPanel(void (^next)(void)) {
     NSMenuItem *preview = FindMenuItem(NSApp.mainMenu, @"Print Preview", NULL);
     NSMenuItem *setup = FindMenuItem(NSApp.mainMenu, @"Page Setup", NULL);
     NSMenuItem *printer = FindMenuItem(NSApp.mainMenu, @"Printer setup", NULL);
-    Record(@"print.menus", (!preview || preview.isHidden) && setup && !setup.isHidden && !printer,
+    Record(@"print.menus", (!preview || preview.isHidden) && (!setup || setup.isHidden)
+            && (!printer || printer.isHidden),
         [NSString stringWithFormat:@"preview %@, page setup %@, printer setup %@",
             preview ? (preview.isHidden ? @"hidden" : @"shown") : @"none",
-            setup ? (setup.isHidden ? @"hidden" : @"shown") : @"none", printer ? @"shown" : @"none"]);
+            setup ? (setup.isHidden ? @"hidden" : @"shown") : @"none",
+            printer ? (printer.isHidden ? @"hidden" : @"shown") : @"none"]);
     NSWindow *chart = ChartWindows().firstObject;
     PutInFront(chart);
     // Celeste's own Print window is modal and would run inside the menu

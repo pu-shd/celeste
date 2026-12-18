@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Celeste contributors
 """On macOS, File > Print shows the system print panel (cu_chart_print,
-cu_chart_page, ChartPrint.swift) instead of Celeste's own Print window, and
-Printer setup becomes the system Page Setup. The Lazarus Print, Printer setup
-and Print preview windows stay for Linux and upstream, and on macOS they are
-the fallback without the Swift object."""
+cu_chart_page, ChartPrint.swift) instead of Celeste's own Print window. Its
+paper and orientation controls replace Printer setup, which is hidden. The
+Lazarus Print, Printer setup and Print preview windows stay for Linux and
+upstream, and on macOS they are the fallback without the Swift object."""
 
 from __future__ import annotations
 
@@ -35,22 +35,19 @@ def _cocoa_only(text: str, needle: str) -> None:
     assert "{$endif}" not in text[block:at], needle
 
 
-def test_print_and_page_setup_use_the_system_panels_on_macos() -> None:
+def test_print_uses_the_system_panel_on_macos() -> None:
     for needle in (
         "cu_chart_print, cu_chart_page,",
         "ChartPrinter: TChartPrinter;",
         "ChartPrinter := CreateChartPrinter;",
         "if ShowNativePrint(Tf_chart(MultiFrame1.ActiveObject)) then",
-        "if ShowNativePageSetup then",
         "FreeAndNil(ChartPrinter);",
-        "FilePrintSetup1.Caption := 'Page Setup' + Ellipsis;",
+        "FilePrintSetup1.Visible := False;",
     ):
         _cocoa_only(MAIN, needle)
     # The native panel comes before Celeste's own Print window.
     printing = _routine(MAIN, "Tf_main.Print1Execute")
     assert printing.index("ShowNativePrint(") < printing.index("f_print.showmodal")
-    setup = _routine(MAIN, "Tf_main.FilePrintSetup1Execute")
-    assert setup.index("ShowNativePageSetup") < setup.index("f_printsetup.showmodal")
     # The panel's preview replaces File > Print preview.
     assert (
         MAIN.count(
@@ -60,6 +57,25 @@ def test_print_and_page_setup_use_the_system_panels_on_macos() -> None:
         == 3
     )
     assert "MenuPrintPreview.Visible := (cfgm.PrintMethod = 0);" not in MAIN
+
+
+def test_printer_setup_is_hidden_on_macos() -> None:
+    """The print panel already chooses the paper and orientation, so macOS
+    shows no Page Setup or Printer setup: not in the File menu, not in the
+    Print button's menu, and the action does nothing if something runs it.
+    Linux keeps Printer setup."""
+    _cocoa_only(MAIN, "FilePrintSetup1.Visible := False;")
+    setup = _routine(MAIN, "Tf_main.FilePrintSetup1Execute")
+    assert setup.index("if ChartPrinter <> nil then\n    exit;") < setup.index(
+        "f_printsetup.showmodal"
+    )
+    assert "else if (act = 'Print1'){$ifdef LCLCocoa} and (ChartPrinter = nil){$endif} then" in MAIN
+    # The system Page Setup sheet is gone with it.
+    for text in (MAIN, UNIT, SWIFT):
+        assert "Page Setup'" not in text
+        assert "PageSetup" not in text
+        assert "pageSetup" not in text
+    assert "NSPageLayout" not in SWIFT
 
 
 def test_the_lazarus_print_windows_stay() -> None:
@@ -101,7 +117,6 @@ def test_options_are_kept_only_when_printed() -> None:
     done = _routine(MAIN, "Tf_main.NativePrintDone")
     assert done.index("if not Printed then\n    exit;") < done.index("cfgm.PrintColor :=")
     assert "cfgm.PrintLandscape := Options.Landscape;" in done
-    assert "if Accepted then" in _routine(MAIN, "Tf_main.NativePageSetupDone")
 
 
 def test_page_is_drawn_as_printchart_draws_it() -> None:
@@ -157,17 +172,14 @@ def test_swift_print_panel() -> None:
     # A sheet on the chart window; Pascal drawing is not thread safe.
     assert "operation.runModal(" in SWIFT
     assert "operation.canSpawnSeparateThread = false" in SWIFT
-    assert "NSPageLayout()" in SWIFT
     # No private AppKit keys.
     assert 'forKey: "_' not in SWIFT
     for selector in (
         "drawChartWidth:height:resolution:colorMode:header:footer:title:left:right:top:bottom:",
         "printFinished:",
-        "pageSetupFinished:",
         "makeWithSource:",
         "runIn:jobTitle:",
         "writePDFTo:jobTitle:",
-        "pageSetupIn:",
     ):
         assert selector in UNIT, selector
 
