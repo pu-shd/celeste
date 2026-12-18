@@ -505,3 +505,44 @@ Printer setup and Print preview windows stay. `skychart/Makefile.in` lists
 
 The prior reviewed blobs were `7dbad6f1f08a305efe4dcdcb2587674ce9002301` for
 `pu_main.pas` and `f410e6d16e5b370f1acc3269ffdc45682e0f791e` for `Makefile.in`.
+
+### Advanced search as a native Find panel
+
+On macOS, Edit > Advanced search used to open Celeste's modal search window:
+two columns of radio buttons for the kind of object, an on-screen keypad with
+catalog buttons, a Filter button for comets and asteroids, and an alert, after
+which the window opened again, when the object was not found. Now it opens a
+floating Find panel (`skychart/macos/AdvancedSearch.swift`,
+`skychart/cu_search_panel.pas`) that stays open. A pop-up menu picks the kind,
+in groups (deep sky, stars, Solar System, constellations, online), and the
+panel shows only that kind's fields:
+
+- a catalog kind has a number field and a catalog pop-up whose prefix (M, NGC,
+  HD, ...) replaces the catalog typed; the keypad is gone;
+- a name kind has a filter and a list; the panel filters names as you type, and
+  Celeste filters comets and asteroids from the database when the typing
+  pauses, starting from the window's own filter;
+- the online kind has the name, the server pop-up and the source as a
+  segmented control, with a spinner while Celeste waits for the server.
+
+Find centers the chart on the object and Find Info opens its details beside the
+panel, as the window's buttons do. When the object is not found, the panel says
+why under the fields. There is no Help button, as on Celeste's other macOS
+windows.
+
+The search window still does the work, hidden (`skychart/cu_search_source.pas`):
+its radio group names the kinds, its boxes hold the names, its filters query
+the database, and its `GetSearchText` turns the choice into the object to find,
+looking it up online when asked. `skychart/pu_search.pas` changes in one way:
+`GetSearchText` moves from private to public so the panel can call it.
+`skychart/pu_main.pas` opens the panel from `Search1Execute`, after setting up
+the proxies and lists as for the window, under `{$ifdef LCLCocoa}` and only
+when the Swift object is linked; its `NativeSearchFind` runs the search as
+`Search1Execute` and `FindInfo` do, returning the message instead of showing an
+alert. Without the Swift object, and on other systems, the search window stays
+as it is. `skychart/Makefile.in` lists `AdvancedSearch.swift` with the other
+Swift sources.
+
+The prior reviewed blobs were `bdcea7ec99da107bf76884662feeb996d84613ea` for
+`pu_main.pas`, `bb2ef34606950c4f3a18863b640b990739291ee9` for `pu_search.pas`
+and `c866a7fe8b4b0853bab34e08dc20a2feea5d7c36` for `Makefile.in`.

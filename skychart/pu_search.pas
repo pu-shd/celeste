@@ -188,7 +188,6 @@ type
     numNebName : integer;
     Fnightvision:boolean;
     pagespk: integer;
-    procedure GetSearchText;
   protected
     Fproxy,Fproxyport,Fproxyuser,Fproxypass : string;
     FSocksproxy,FSockstype : string;
@@ -207,6 +206,8 @@ type
     cfgshr: Tconf_shared;
     showpluto: boolean;
     procedure SetLang;
+    // Public for the macOS search panel (cu_search_source).
+    procedure GetSearchText;
     function SearchNebNameExact(Num:string; var ar1,de1: double): boolean;
     function SearchNebNameGeneric(Num:string; var ar1,de1: double): boolean;
     procedure SetServerList;

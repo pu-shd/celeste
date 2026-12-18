@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cu_chart_print, cu_chart_page, cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -570,6 +570,8 @@ type
     procedure DrawNativePrintPage(Canvas: TCanvas; Width, Height, Resolution: integer;
       const Options: TChartPrintOptions);
     procedure NativePrintDone(Printed: boolean; const Options: TChartPrintOptions);
+    function ShowNativeSearch: boolean;
+    function NativeSearchFind(Info: boolean): string;
     function ChartFile(cp: TChildFrame): string;
     procedure SyncMainBounds;
     procedure DisbandChartTabs;
@@ -760,6 +762,10 @@ type
     // PrintingChart is the chart its sheet prints.
     ChartPrinter: TChartPrinter;
     PrintingChart: Tf_chart;
+    // Edit > Advanced search is a floating Find panel (cu_search_panel) over
+    // the hidden search window f_search.
+    SearchPanel: TSearchPanel;
+    SearchSource: TFormSearchSource;
     // What the toolbar menu's customize item opens: -1 the native toolbar,
     // 0 to 2 an Extra Tools bar, -2 the Toolbar Editor.
     PopupCustomizeBar: integer;
@@ -3402,6 +3408,8 @@ begin
   FreeAndNil(NativeToolbar);
   FreeAndNil(ExtraTools);
   FreeAndNil(ChartPrinter);
+  FreeAndNil(SearchPanel);
+  FreeAndNil(SearchSource);
   FreeAndNil(ChartFiles);
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
@@ -5019,6 +5027,10 @@ begin
   ok := '';
   f_search.csc:=chart.sc.cfgsc;
   f_search.InitBody;
+  {$ifdef LCLCocoa}
+  if ShowNativeSearch then
+    exit;
+  {$endif}
   repeat
     f_search.showmodal;
     if f_search.modalresult = mrOk then
@@ -14135,6 +14147,58 @@ begin
   Result.TopMargin := cfgm.PrtTopMargin;
   Result.BottomMargin := cfgm.PrtBottomMargin;
   Result.Landscape := cfgm.PrintLandscape;
+end;
+
+function Tf_main.ShowNativeSearch: boolean;
+begin
+  // Without the Swift object Celeste keeps its own search window.
+  if SearchPanel = nil then
+  begin
+    SearchSource := TFormSearchSource.Create(f_search, NativeSearchFind);
+    SearchPanel := CreateSearchPanel(SearchSource);
+    if SearchPanel = nil then
+      FreeAndNil(SearchSource);
+  end;
+  Result := SearchPanel <> nil;
+  if Result then
+    SearchPanel.Show(rsAdvancedSear);
+end;
+
+function Tf_main.NativeSearchFind(Info: boolean): string;
+var
+  savechartlock: boolean;
+  ok: string;
+  r: TRect;
+begin
+  // Search1Execute and FindInfo, with the message returned to the panel
+  // instead of shown in an alert.
+  Result := '';
+  if not (Info and (MultiFrame1.ActiveObject is Tf_chart)) then
+    ok := Find(f_search.SearchKind, f_search.Num, f_search.ra, f_search.de)
+  else
+    with Tf_chart(MultiFrame1.ActiveObject) do
+    begin
+      savechartlock := sc.cfgsc.ChartLock;
+      sc.cfgsc.ChartLock := True;
+      sc.cfgsc.FindDesc := '';
+      sc.cfgsc.FindDesc2 := '';
+      sc.cfgsc.FindDesc2000 := '';
+      ok := Find(f_search.SearchKind, f_search.Num, f_search.ra, f_search.de);
+      if ok = msgOK then
+      begin
+        // The details open beside the panel.
+        if not f_detail.Visible then
+        begin
+          r := SearchPanel.Bounds;
+          formpos(f_detail, r.Right, r.Top);
+        end;
+        f_detail.Hide;
+        identlabelClick(nil);
+      end;
+      sc.cfgsc.ChartLock := savechartlock;
+    end;
+  if ok <> msgOK then
+    Result := Format(rsNotFoundMayb, [f_search.Num, ' ']);
 end;
 
 function Tf_main.ShowNativePrint(Chart: Tf_chart): boolean;
