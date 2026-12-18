@@ -118,6 +118,14 @@ begin
   Button3.Caption := rsNeighbor;
   SelectAll1.Caption := rsSelectAll;
   Copy1.Caption := rsCopy;
+  {$ifdef LCLCocoa}
+  // On macOS the window is Object Details, its buttons say what they do, and
+  // the title bar's close button (or Command-W) replaces Close.
+  Caption := 'Object Details';
+  Button1.Visible := False;
+  Button2.Caption := 'Center on Object';
+  Button3.Caption := 'View Neighbor';
+  {$endif}
   SetHelp(self, hlpInfo);
 end;
 
@@ -249,6 +257,10 @@ begin
   FTextOnly := False;
   PageControl1.ActivePageIndex:=1;
   LockText := False;
+  {$ifdef LCLCocoa}
+  // On macOS the buttons sit in a bar along the bottom of the window.
+  Panel1.Align := alBottom;
+  {$endif}
   SetLang;
 end;
 

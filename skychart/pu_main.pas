@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -565,6 +565,14 @@ type
     procedure SyncChartTabTitles;
     procedure RememberChartFile(cp: TChildFrame; const fn: string);
     function ConfirmChartClose(cp: TChildFrame): boolean;
+    function ShowNativePrint(Chart: Tf_chart): boolean;
+    function NativePrintOptions: TChartPrintOptions;
+    procedure DrawNativePrintPage(Canvas: TCanvas; Width, Height, Resolution: integer;
+      const Options: TChartPrintOptions);
+    procedure NativePrintDone(Printed: boolean; const Options: TChartPrintOptions);
+    function ShowNativeSearch: boolean;
+    function NativeSearchFind(Info: boolean): string;
+    procedure FindSearchClick(Sender: TObject);
     function ChartFile(cp: TChildFrame): string;
     procedure SyncMainBounds;
     procedure DisbandChartTabs;
@@ -751,6 +759,18 @@ type
     // The object, left and right bars, called Extra Tools on macOS.
     ExtraTools: TExtraToolsCustomizer;
     ExtraToolsCatalogSet: boolean;
+    // File > Print uses the macOS print panel (cu_chart_print);
+    // PrintingChart is the chart its sheet prints.
+    ChartPrinter: TChartPrinter;
+    PrintingChart: Tf_chart;
+    // Edit > Advanced search is a floating Find panel (cu_search_panel) over
+    // the hidden search window f_search.
+    SearchPanel: TSearchPanel;
+    SearchSource: TFormSearchSource;
+    // Edit > Find (Command-F) puts the cursor in the toolbar's search field.
+    MenuFindSearch: TMenuItem;
+    // True while View Neighbor lists the objects around one (NeighborObj).
+    ListingNeighbors: boolean;
     // What the toolbar menu's customize item opens: -1 the native toolbar,
     // 0 to 2 an Extra Tools bar, -2 the Toolbar Editor.
     PopupCustomizeBar: integer;
@@ -2976,6 +2996,27 @@ begin
     MenuEditLabels.Visible := False;
     MenuEditToolbar.Visible := False;
     MenuResetLanguage.Visible := False;
+    // Command-F puts the cursor in the search field and Shift-Command-F opens
+    // Advanced search, as Find and its options do in Mac apps. They are
+    // Command keys whatever the shortcuts setting, since Control-F changes a
+    // chart's saturation.
+    MenuFindSearch := TMenuItem.Create(Self);
+    MenuFindSearch.Caption := 'Find';
+    MenuFindSearch.ShortCut := Menus.ShortCut(VK_F, [ssMeta]);
+    MenuFindSearch.OnClick := FindSearchClick;
+    SubEdit.Insert(MenuSearch.MenuIndex, MenuFindSearch);
+    Search1.ShortCut := Menus.ShortCut(VK_F, [ssMeta, ssShift]);
+    // File > Print shows the macOS print panel, whose preview replaces File >
+    // Print preview and whose paper and orientation controls replace File >
+    // Printer setup.
+    ChartPrinter := CreateChartPrinter;
+    if ChartPrinter <> nil then
+    begin
+      ChartPrinter.OnDraw := DrawNativePrintPage;
+      ChartPrinter.OnPrinted := NativePrintDone;
+      MenuPrintPreview.Visible := False;
+      FilePrintSetup1.Visible := False;
+    end;
     OnGeneralSettingsChange := GeneralSettingsChange;
     // Settings > Advanced and Appearance replace the database, personal data
     // and screen resolution boxes of Setup > General.
@@ -3381,6 +3422,9 @@ begin
   SetMacAppearanceChangeHandler(nil);
   FreeAndNil(NativeToolbar);
   FreeAndNil(ExtraTools);
+  FreeAndNil(ChartPrinter);
+  FreeAndNil(SearchPanel);
+  FreeAndNil(SearchSource);
   FreeAndNil(ChartFiles);
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
@@ -3630,6 +3674,10 @@ begin
     if Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc.FindName > '' then
       buf := buf + ', ' + Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc.FindName;
     cfgm.PrintDesc := buf;
+    {$ifdef LCLCocoa}
+    if ShowNativePrint(Tf_chart(MultiFrame1.ActiveObject)) then
+      exit;
+    {$endif}
     f_print.CheckBox1.Checked := cfgm.PrintHeader;
     f_print.CheckBox2.Checked := cfgm.PrintFooter;
     formpos(f_print, mouse.cursorpos.x, mouse.cursorpos.y);
@@ -3643,7 +3691,7 @@ begin
         cfgm.PrintCmd1, cfgm.PrintCmd2, cfgm.PrintTmpPath, cfgm,
         (f_print.ModalResult = mrYes));
     end;
-    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0);
+    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0){$ifdef LCLCocoa} and (ChartPrinter = nil){$endif};
   end;
 end;
 
@@ -3881,6 +3929,15 @@ begin
   f_info.StringGrid2.Font.Size := def_cfgplot.FontSize[5];
   f_info.setgrid(blank + wordspace(buf));
   f_info.Show;
+  {$ifdef LCLCocoa}
+  // View Neighbor's list is Neighbor Information, without the bottom bar:
+  // the title bar closes it, and Help buttons are hidden on macOS.
+  if ListingNeighbors then
+  begin
+    f_info.Caption := 'Neighbor Information';
+    f_info.Panel1.Visible := False;
+  end;
+  {$endif}
   f_info.BringToFront;
 end;
 
@@ -4994,6 +5051,10 @@ begin
   ok := '';
   f_search.csc:=chart.sc.cfgsc;
   f_search.InitBody;
+  {$ifdef LCLCocoa}
+  if ShowNativeSearch then
+    exit;
+  {$endif}
   repeat
     f_search.showmodal;
     if f_search.modalresult = mrOk then
@@ -11207,7 +11268,7 @@ begin
       telescopeConnect.Checked := False;
     end;
     ViewClock.Checked := (f_clock <> nil) and (f_clock.Visible);
-    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0);
+    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0){$ifdef LCLCocoa} and (ChartPrinter = nil){$endif};
     cname := MultiFrame1.ActiveChild.Caption;
     for i := 0 to TabControl1.PageCount - 1 do
     begin
@@ -12336,7 +12397,16 @@ begin
           ra:=f_detail.ra;
           de:=f_detail.de;
           Precession(jd2000,sc.cfgsc.JDChart,ra,de);
+          {$ifdef LCLCocoa}
+          ListingNeighbors := True;
+          try
+            ListRaDec(ra, de, 0.5*deg2rad, false, 10,100);
+          finally
+            ListingNeighbors := False;
+          end;
+          {$else}
           ListRaDec(ra, de, 0.5*deg2rad, false, 10,100);
+          {$endif}
           f_info.SortRadius(ra,de);
           break;
         end;
@@ -12474,6 +12544,11 @@ procedure Tf_main.FilePrintSetup1Execute(Sender: TObject);
 var
   savecfgm: Tconf_main;
 begin
+  {$ifdef LCLCocoa}
+  // The print panel sets the paper and orientation; the action is hidden.
+  if ChartPrinter <> nil then
+    exit;
+  {$endif}
   savecfgm := Tconf_main.Create;
   try
     savecfgm.Assign(cfgm);
@@ -12487,7 +12562,7 @@ begin
     begin
       cfgm.Assign(savecfgm);
     end;
-    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0);
+    MenuPrintPreview.Visible := (cfgm.PrintMethod = 0){$ifdef LCLCocoa} and (ChartPrinter = nil){$endif};
   finally
     savecfgm.Free;
   end;
@@ -14094,6 +14169,129 @@ end;
 // Closing one chart while others stay open loses it, so Celeste asks first
 // (Settings > General > Prompt for save on chart close). Closing the last
 // chart quits, which saves the charts with the configuration.
+function Tf_main.NativePrintOptions: TChartPrintOptions;
+begin
+  Result.ColorMode := cfgm.PrintColor;
+  Result.Header := cfgm.PrintHeader;
+  Result.Footer := cfgm.PrintFooter;
+  Result.HeaderText := cfgm.PrintDesc;
+  Result.LeftMargin := cfgm.PrtLeftMargin;
+  Result.RightMargin := cfgm.PrtRightMargin;
+  Result.TopMargin := cfgm.PrtTopMargin;
+  Result.BottomMargin := cfgm.PrtBottomMargin;
+  Result.Landscape := cfgm.PrintLandscape;
+end;
+
+procedure Tf_main.FindSearchClick(Sender: TObject);
+begin
+  // The front chart window's search field; without one (the toolbar hidden or
+  // customized without it), the Lazarus bar's box, else Advanced search.
+  if (NativeToolbar <> nil) and NativeToolbar.Active and
+    (MultiFrame1.ActiveObject is Tf_chart) and
+    NativeToolbar.FocusSearch(FormWindow(GetParentForm(Tf_chart(MultiFrame1.ActiveObject)))) then
+    exit;
+  if quicksearch.IsVisible and quicksearch.CanFocus then
+  begin
+    quicksearch.SetFocus;
+    quicksearch.SelectAll;
+    exit;
+  end;
+  Search1.Execute;
+end;
+
+function Tf_main.ShowNativeSearch: boolean;
+begin
+  // Without the Swift object Celeste keeps its own search window.
+  if SearchPanel = nil then
+  begin
+    SearchSource := TFormSearchSource.Create(f_search, NativeSearchFind);
+    SearchPanel := CreateSearchPanel(SearchSource);
+    if SearchPanel = nil then
+      FreeAndNil(SearchSource);
+  end;
+  Result := SearchPanel <> nil;
+  if Result then
+    SearchPanel.Show(rsAdvancedSear);
+end;
+
+function Tf_main.NativeSearchFind(Info: boolean): string;
+var
+  savechartlock: boolean;
+  ok: string;
+  r: TRect;
+begin
+  // Search1Execute and FindInfo, with the message returned to the panel
+  // instead of shown in an alert.
+  Result := '';
+  if not (Info and (MultiFrame1.ActiveObject is Tf_chart)) then
+    ok := Find(f_search.SearchKind, f_search.Num, f_search.ra, f_search.de)
+  else
+    with Tf_chart(MultiFrame1.ActiveObject) do
+    begin
+      savechartlock := sc.cfgsc.ChartLock;
+      sc.cfgsc.ChartLock := True;
+      sc.cfgsc.FindDesc := '';
+      sc.cfgsc.FindDesc2 := '';
+      sc.cfgsc.FindDesc2000 := '';
+      ok := Find(f_search.SearchKind, f_search.Num, f_search.ra, f_search.de);
+      if ok = msgOK then
+      begin
+        // The details open beside the panel.
+        if not f_detail.Visible then
+        begin
+          r := SearchPanel.Bounds;
+          formpos(f_detail, r.Right, r.Top);
+        end;
+        f_detail.Hide;
+        identlabelClick(nil);
+      end;
+      sc.cfgsc.ChartLock := savechartlock;
+    end;
+  if ok <> msgOK then
+    Result := Format(rsNotFoundMayb, [f_search.Num, ' ']);
+end;
+
+function Tf_main.ShowNativePrint(Chart: Tf_chart): boolean;
+begin
+  // Without the Swift object Celeste keeps its own Print window.
+  Result := ChartPrinter <> nil;
+  if (not Result) or ChartPrinter.Running or (Chart = nil) then
+    exit;
+  ChartPrinter.Options := NativePrintOptions;
+  PrintingChart := Chart;
+  ChartPrinter.Print(FormWindow(GetParentForm(Chart)), Chart.Caption);
+end;
+
+procedure Tf_main.DrawNativePrintPage(Canvas: TCanvas; Width, Height, Resolution: integer;
+  const Options: TChartPrintOptions);
+var
+  Chart: Tf_chart;
+begin
+  Chart := PrintingChart;
+  // Without a print sheet (a PDF written directly) the page is the active chart.
+  if (Chart = nil) and (MultiFrame1.ActiveObject is Tf_chart) then
+    Chart := Tf_chart(MultiFrame1.ActiveObject);
+  if Chart <> nil then
+    DrawChartPage(Chart, Canvas, Width, Height, Resolution, Options);
+end;
+
+procedure Tf_main.NativePrintDone(Printed: boolean; const Options: TChartPrintOptions);
+begin
+  PrintingChart := nil;
+  // Like the system's own settings, the Celeste options are kept when the
+  // chart is printed or saved as PDF, not when the panel is cancelled.
+  if not Printed then
+    exit;
+  cfgm.PrintColor := Options.ColorMode;
+  cfgm.PrintHeader := Options.Header;
+  cfgm.PrintFooter := Options.Footer;
+  cfgm.PrtLeftMargin := Options.LeftMargin;
+  cfgm.PrtRightMargin := Options.RightMargin;
+  cfgm.PrtTopMargin := Options.TopMargin;
+  cfgm.PrtBottomMargin := Options.BottomMargin;
+  cfgm.PrintLandscape := Options.Landscape;
+end;
+
 function Tf_main.ConfirmChartClose(cp: TChildFrame): boolean;
 var
   fn: string;
@@ -14537,7 +14735,7 @@ begin
           Ellipsis, 42)
       else if act = 'ViewNightVision' then
         SetMenu2(rsSetup + ' / ' + rsDisplay + ' / ' + rsColor + Ellipsis, 43)
-      else if act = 'Print1' then
+      else if (act = 'Print1'){$ifdef LCLCocoa} and (ChartPrinter = nil){$endif} then
         SetMenu2(rsFile + ' / ' + rsPrinterSetup + Ellipsis, 44);
       sp := TToolButton(Sender).ClientToScreen(point(x, y));
       {$ifdef LCLCocoa}

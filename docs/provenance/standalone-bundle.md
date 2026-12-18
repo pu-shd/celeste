@@ -472,3 +472,104 @@ zone, because unlike Customize Toolbar the items do not go onto the bars
 around the chart.
 
 The prior reviewed blob of `pu_main.pas` was `a08a4570135eb14c471b117c73bf0cfe3ba0ecb1`.
+
+### Printing with the macOS print panel
+
+On macOS, File > Print used to open Celeste's own Print window, which sent the
+chart straight to the default printer without the system print panel, and
+File > Printer setup opened Celeste's own printer window. Now File > Print opens the
+system print panel as a sheet on the chart window (`skychart/macos/ChartPrint.swift`,
+`skychart/cu_chart_print.pas`). The panel has the system's printer, presets,
+copies, paper size, orientation, preview and PDF menu, plus a Celeste section
+with the chart's own options: colors (color, black and white, as on screen),
+the header and its text, the footer, and the margins. The preview is drawn by
+Celeste each time the panel needs the page, so it follows the paper, the
+orientation and the Celeste options. `skychart/cu_chart_page.pas` draws the page
+as `Tf_chart.PrintChart` draws it for a printer, with the chart's printing copy,
+the printable colors, the margins, header and footer, and fonts in points at
+300 dots per inch. The Celeste options and the orientation are kept in
+skychart.ini when a chart is printed or saved as PDF, not when the panel is
+cancelled.
+
+File > Printer setup is hidden, and so is its entry in the Print toolbar
+button's menu: the panel chooses the paper and orientation, so macOS needs no
+Page Setup either. File > Print Preview is hidden, since the panel previews the
+page. PostScript and bitmap
+printing are not offered on macOS: the panel's PDF menu saves or opens the page,
+and File > Save image saves a picture.
+
+`skychart/pu_main.pas` makes these changes under `{$ifdef LCLCocoa}`, and only when
+the Swift object is linked. Without it, and on other systems, the Lazarus Print,
+Printer setup and Print preview windows stay. `skychart/Makefile.in` lists
+`ChartPrint.swift` with the other Swift sources.
+
+The prior reviewed blobs were `7dbad6f1f08a305efe4dcdcb2587674ce9002301` for
+`pu_main.pas` and `f410e6d16e5b370f1acc3269ffdc45682e0f791e` for `Makefile.in`.
+
+### Advanced search as a native Find panel
+
+On macOS, Edit > Advanced search used to open Celeste's modal search window:
+two columns of radio buttons for the kind of object, an on-screen keypad with
+catalog buttons, a Filter button for comets and asteroids, and an alert, after
+which the window opened again, when the object was not found. Now it opens a
+floating Find panel (`skychart/macos/AdvancedSearch.swift`,
+`skychart/cu_search_panel.pas`) that stays open. A pop-up menu picks the kind,
+in groups (deep sky, stars, Solar System, constellations, online), and the
+panel shows only that kind's fields:
+
+- a catalog kind has a number field and a catalog pop-up whose prefix (M, NGC,
+  HD, ...) replaces the catalog typed; the keypad is gone;
+- a name kind has a filter and a list; the panel filters names as you type, and
+  Celeste filters comets and asteroids from the database when the typing
+  pauses, starting from the window's own filter;
+- the online kind has the name, the server pop-up and the source as a
+  segmented control, with a spinner while Celeste waits for the server.
+
+Find centers the chart on the object, and Object Info, at the left, opens its
+details beside the panel, as the window's Find and Find info buttons do. Object
+Info is unavailable until an object is typed or chosen. When the object is not found, the panel says
+why under the fields. There is no Help button, as on Celeste's other macOS
+windows.
+
+The search window still does the work, hidden (`skychart/cu_search_source.pas`):
+its radio group names the kinds, its boxes hold the names, its filters query
+the database, and its `GetSearchText` turns the choice into the object to find,
+looking it up online when asked. `skychart/pu_search.pas` changes in one way:
+`GetSearchText` moves from private to public so the panel can call it.
+`skychart/pu_main.pas` opens the panel from `Search1Execute`, after setting up
+the proxies and lists as for the window, under `{$ifdef LCLCocoa}` and only
+when the Swift object is linked; its `NativeSearchFind` runs the search as
+`Search1Execute` and `FindInfo` do, returning the message instead of showing an
+alert. Without the Swift object, and on other systems, the search window stays
+as it is. `skychart/Makefile.in` lists `AdvancedSearch.swift` with the other
+Swift sources.
+
+The details window is called Object Details on macOS, and its buttons Center on
+Object and View Neighbor. Its Close button is hidden, since the title bar's
+close button and Command-W close it. `skychart/pu_detail.pas` sets these in
+`SetLang` under `{$ifdef LCLCocoa}`, after the translated captions, which Linux
+and upstream keep (Details, Center Object, Neighbor, Close). Its buttons sit in a bar
+along the bottom of the window: `FormCreate` aligns their panel to the bottom
+under `{$ifdef LCLCocoa}`.
+
+View Neighbor lists the objects around the one shown in the information window
+(`skychart/pu_info.pas`). On macOS that window is titled Neighbor Information
+and hides its bottom bar, whose Close button the title bar replaces and whose
+Help button is hidden on macOS. `Tf_main.NeighborObj` marks the listing and
+`Tf_main.ListInfo` renames the window. `Tf_info.setpage` restores the
+Information title and the bar for every other page and list, even while the
+window stays open.
+
+Edit > Find (Command-F) puts the cursor in the front chart window's search
+field, through `focusSearchIn:` of the native toolbar
+(`skychart/macos/WindowToolbar.swift`, `skychart/cu_window_toolbar.pas`).
+Without that field it uses the Lazarus bar's search box, or else opens
+Advanced search. Advanced search gets Shift-Command-F. Both are Command keys
+whatever the keyboard shortcuts setting, since Control-F changes a chart's
+saturation.
+
+The prior reviewed blobs were `bdcea7ec99da107bf76884662feeb996d84613ea` for
+`pu_main.pas`, `bb2ef34606950c4f3a18863b640b990739291ee9` for `pu_search.pas`,
+`c866a7fe8b4b0853bab34e08dc20a2feea5d7c36` for `Makefile.in`,
+`b5453a06df8eff9993a045cdfc3900264080d5e9` for `pu_detail.pas` and
+`2cf9e12e277a84ea1f09546d5b348229dc069c1d` for `pu_info.pas`.

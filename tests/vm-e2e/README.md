@@ -16,6 +16,20 @@ inside it:
   choice.
 - the main bar is a native window toolbar with the default items, and clicking
   its finder rectangle button turns the rectangle on and off;
+- File > Print opens the macOS print panel as a sheet on the chart window,
+  with a Celeste section and a preview Celeste draws, and Cancel closes it;
+  the chart written to a PDF (kept as `print.pdf`) has the chart on it; File >
+  Print Preview and File > Printer setup are hidden, with no Page Setup;
+- Edit > Advanced search opens a floating Find panel instead of a modal
+  window; Jupiter, chosen in the planets' filtered list, is found with the
+  panel left open; Object Info opens Object Details, with Center on Object and
+  View Neighbor and no Close button, and is unavailable with no number typed;
+  a catalog number that does not exist is said in the panel, with no alert;
+  the panel closes;
+- Object Details has its buttons in a bar along the bottom, and View Neighbor
+  opens Neighbor Information without a Close button;
+- Edit > Find has Command-F and puts the cursor in the chart window's search
+  field; Edit > Advanced search has Shift-Command-F;
 - View > Customize > Toolbar opens the native sheet with the Toolbar Editor's
   items and the macOS default bar (without new, open, save, print, Cascade,
   Tile Vertically, Redo, advanced search and Now, and with a space before the

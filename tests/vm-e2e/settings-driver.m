@@ -19,6 +19,20 @@
 //     Server tabs;
 //   - Settings has the Network pane, the language menu and the network
 //     controls, and a mirror chosen there is kept after the restart;
+//   - File > Print opens the macOS print panel as a sheet with a Celeste section
+//     and a preview Celeste draws, and Cancel closes it; the chart written to a
+//     PDF has the chart on it; Print Preview, Page Setup and Printer setup are
+//     hidden;
+//   - Edit > Advanced search opens a floating Find panel, not a modal window;
+//     a planet chosen from its filtered list is found and the panel stays
+//     open; Object Info opens Object Details, with Center on Object and View
+//     Neighbor and no Close button, and is unavailable with no number typed;
+//     a catalog number that does not exist is said in the panel, with no
+//     alert; the panel closes;
+//   - Object Details has its buttons in a bar along the bottom, and View
+//     Neighbor opens Neighbor Information without a Close button;
+//   - Edit > Find has Command-F and puts the cursor in the chart window's
+//     search field; Advanced search has Shift-Command-F;
 //   - View > Customize > Toolbar opens the native sheet, which offers the
 //     Toolbar Editor's items with Celeste's macOS default bar as the default set;
 //     removing a toolbar item changes the main bar;
@@ -690,6 +704,290 @@ static void CheckHiddenMenus(void (^next)(void)) {
     next();
 }
 
+/// The chart print job (CDCChartPrint) while its sheet is shown.
+@protocol CelesteChartPrint
+- (BOOL)isRunning;
+- (NSInteger)drawCount;
+- (NSWindow *)sheetParent;
+- (NSViewController *)accessory;
+- (BOOL)writePDFTo:(NSString *)path jobTitle:(NSString *)title;
+@end
+
+/// Runs block with the first chart window's sheet once one is shown, or with
+/// nil after timeout seconds.
+static void WhenSheet(NSWindow *window, NSTimeInterval timeout, void (^block)(NSWindow *)) {
+    if (window.attachedSheet || timeout <= 0) {
+        block(window.attachedSheet);
+        return;
+    }
+    After(0.25, ^{ WhenSheet(window, timeout - 0.25, block); });
+}
+
+/// Runs block once the print job has drawn the page, or after timeout seconds.
+static void WhenDrawn(id<CelesteChartPrint> job, NSTimeInterval timeout, void (^block)(void)) {
+    if (job.drawCount > 0 || timeout <= 0) {
+        block();
+        return;
+    }
+    After(0.25, ^{ WhenDrawn(job, timeout - 0.25, block); });
+}
+
+/// File > Print shows the macOS print panel as a sheet on the chart window,
+/// with a Celeste section and a preview Celeste draws; Cancel closes it. The
+/// chart written to a PDF is kept as print.pdf for a look. File > Print Preview
+/// and Printer setup are hidden, with no Page Setup in their place.
+static void CheckPrintPanel(void (^next)(void)) {
+    NSMenuItem *preview = FindMenuItem(NSApp.mainMenu, @"Print Preview", NULL);
+    NSMenuItem *setup = FindMenuItem(NSApp.mainMenu, @"Page Setup", NULL);
+    NSMenuItem *printer = FindMenuItem(NSApp.mainMenu, @"Printer setup", NULL);
+    Record(@"print.menus", (!preview || preview.isHidden) && (!setup || setup.isHidden)
+            && (!printer || printer.isHidden),
+        [NSString stringWithFormat:@"preview %@, page setup %@, printer setup %@",
+            preview ? (preview.isHidden ? @"hidden" : @"shown") : @"none",
+            setup ? (setup.isHidden ? @"hidden" : @"shown") : @"none",
+            printer ? (printer.isHidden ? @"hidden" : @"shown") : @"none"]);
+    NSWindow *chart = ChartWindows().firstObject;
+    PutInFront(chart);
+    // Celeste's own Print window is modal and would run inside the menu
+    // command, so the wait is queued before the menu is opened.
+    __block BOOL opened = NO;
+    After(0.5, ^{ WhenSheet(chart, 15, ^(NSWindow *sheet) {
+        id<CelesteChartPrint> job = [NSClassFromString(@"CDCChartPrint") valueForKey:@"current"];
+        Record(@"print.sheet", opened && sheet && job.isRunning && job.sheetParent == chart,
+            [NSString stringWithFormat:@"menu %d, sheet %@, job %@, modal %@", opened,
+                sheet.className ?: @"none", job ? @"running" : @"none",
+                NSApp.modalWindow.title ?: @"none"]);
+        if (!sheet || !job) {
+            // Close Celeste's own Print window, if that is what opened.
+            NSWindow *modal = NSApp.modalWindow;
+            [(modal ? Button(modal, @"Cancel") : nil) performClick:nil];
+            for (NSString *name in @[ @"print.celeste_section", @"print.preview_draws_chart",
+                     @"print.cancel", @"print.pdf" ])
+                Record(name, NO, @"no print sheet");
+            After(1, next);
+            return;
+        }
+        Record(@"print.celeste_section", [job.accessory.title isEqualToString:@"Celeste"],
+            job.accessory.title ?: @"no section");
+        WhenDrawn(job, 15, ^{
+            Record(@"print.preview_draws_chart", job.drawCount > 0,
+                [NSString stringWithFormat:@"%ld draws", (long)job.drawCount]);
+            NSButton *cancel = Button(sheet, @"Cancel");
+            if (cancel) MouseClick(cancel);
+            After(2, ^{
+                Record(@"print.cancel", cancel && !chart.attachedSheet && !job.isRunning,
+                    cancel ? WindowList() : @"no Cancel button");
+                NSString *pdf = [WorkDir stringByAppendingPathComponent:@"print.pdf"];
+                BOOL written = [job writePDFTo:pdf jobTitle:@"Chart"];
+                unsigned long long size = [[[NSFileManager defaultManager]
+                    attributesOfItemAtPath:pdf error:NULL] fileSize];
+                // A chart of lines and labels, not an empty page (about 1 KB).
+                Record(@"print.pdf", written && size > 20000,
+                    [NSString stringWithFormat:@"written %d, %llu bytes", written, size]);
+                next();
+            });
+        });
+    }); });
+    opened = OpenMenuItem(@"File", @"Print");
+}
+
+// The Advanced Search panel (CDCAdvancedSearch).
+@protocol CelesteAdvancedSearch <NSObject>
+@property(readonly) NSWindow *panel;
+@property(readonly) BOOL isShown;
+@property(readonly) NSInteger kind;
+@property(readonly) NSString *message;
+@property(readonly) NSInteger searchCount;
+@property(readonly) NSArray<NSString *> *shownNames;
+@property(readonly) NSSearchField *filterField;
+@property(readonly) NSTextField *idField;
+@property(readonly) NSButton *infoButton;
+- (void)selectKind:(NSInteger)kind;
+- (void)findInfo:(id)sender;
+- (void)filterChanged:(id)sender;
+- (void)find:(id)sender;
+- (void)closePanel;
+@end
+
+/// Edit > Advanced search opens the floating Find panel. Jupiter, chosen in the
+/// planets' filtered list, is found and the panel stays open; a catalog number
+/// that does not exist is said in the panel, with no alert. Celeste's own
+/// search window is modal and would run inside the menu command, so the check
+/// is queued before the menu is opened.
+static void CheckSearchPanel(void (^next)(void)) {
+    __block BOOL opened = NO;
+    After(1, ^{
+        id<CelesteAdvancedSearch> search =
+            [NSClassFromString(@"CDCAdvancedSearch") valueForKey:@"current"];
+        NSWindow *panel = search.panel;
+        BOOL floating = [panel isKindOfClass:[NSPanel class]] && ((NSPanel *)panel).isFloatingPanel;
+        Record(@"search.panel", opened && search.isShown && floating && !NSApp.modalWindow,
+            [NSString stringWithFormat:@"menu %d, panel %@, floating %d, modal %@", opened,
+                search ? (search.isShown ? @"shown" : @"hidden") : @"none", floating,
+                NSApp.modalWindow.title ?: @"none"]);
+        if (!search.isShown) {
+            // Close Celeste's own search window, if that is what opened.
+            NSWindow *modal = NSApp.modalWindow;
+            [(modal ? Button(modal, @"Cancel") : nil) performClick:nil];
+            for (NSString *name in @[ @"search.find_planet", @"search.object_details",
+                     @"search.info_needs_object", @"search.miss_in_panel", @"search.close" ])
+                Record(name, NO, @"no search panel");
+            After(1, next);
+            return;
+        }
+        // Planets (the search window's kind 8), filtered by the panel.
+        [search selectKind:8];
+        search.filterField.stringValue = @"Jup";
+        [search filterChanged:nil];
+        NSArray *names = search.shownNames;
+        NSInteger before = search.searchCount;
+        [search find:nil];
+        Record(@"search.find_planet",
+            search.kind == 8 && [names isEqualToArray:@[ @"Jupiter" ]] &&
+                search.searchCount == before + 1 && search.message.length == 0 && search.isShown,
+            [NSString stringWithFormat:@"kind %ld, names %@, message '%@', shown %d", (long)search.kind,
+                [names componentsJoinedByString:@","], search.message, search.isShown]);
+        // Object Info for Jupiter opens Object Details beside the panel.
+        BOOL infoAvailable = search.infoButton.isEnabled;
+        [search findInfo:nil];
+        After(1, ^{
+            NSWindow *details = nil;
+            for (NSWindow *window in NSApp.windows)
+                if (window.isVisible && [window.title isEqualToString:@"Object Details"])
+                    details = window;
+            // LCL keeps a hidden button's view, hidden.
+            NSButton *close = details ? Button(details, @"Close") : nil;
+            Record(@"search.object_details",
+                infoAvailable && [search.infoButton.title isEqualToString:@"Object Info"] &&
+                    details && Button(details, @"Center on Object") &&
+                    Button(details, @"View Neighbor") &&
+                    (!close || close.isHiddenOrHasHiddenAncestor) &&
+                    !Button(details, @"Center Object"),
+                [NSString stringWithFormat:@"available %d, title %@, windows %@", infoAvailable,
+                    search.infoButton.title, WindowList()]);
+            [details performClose:nil];
+            // Nebulae (kind 0): Object Info waits for a number; then a number no
+            // catalog has.
+            [search selectKind:0];
+            Record(@"search.info_needs_object", !search.infoButton.isEnabled,
+                search.infoButton.isEnabled ? @"available with no number" : @"unavailable");
+            search.idField.stringValue = @"NGC 99999";
+            [search find:nil];
+            After(0.5, ^{
+                Record(@"search.miss_in_panel",
+                    search.message.length > 0 && search.isShown && !NSApp.modalWindow,
+                    [NSString stringWithFormat:@"message '%@', shown %d, modal %@", search.message,
+                        search.isShown, NSApp.modalWindow.title ?: @"none"]);
+                [search closePanel];
+                After(0.5, ^{
+                    Record(@"search.close", !search.isShown, search.isShown ? @"still shown" : @"closed");
+                    next();
+                });
+            });
+        });
+    });
+    opened = OpenMenuItem(@"Edit", @"Advanced search");
+}
+
+/// The visible window titled title, or nil.
+static NSWindow *WindowTitled(NSString *title) {
+    for (NSWindow *window in NSApp.windows)
+        if (window.isVisible && [window.title isEqualToString:title]) return window;
+    return nil;
+}
+
+/// Saves window's content, drawn in-process, as name in the work folder for a
+/// look; no screen capture.
+static void SaveWindowImage(NSWindow *window, NSString *name) {
+    NSView *view = window.contentView;
+    if (!view) return;
+    NSBitmapImageRep *rep = [view bitmapImageRepForCachingDisplayInRect:view.bounds];
+    [view cacheDisplayInRect:view.bounds toBitmapImageRep:rep];
+    [[rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}]
+        writeToFile:[WorkDir stringByAppendingPathComponent:name] atomically:YES];
+}
+
+/// Object Info for Jupiter opens Object Details, whose buttons sit in a bar
+/// along the bottom; View Neighbor opens Neighbor Information, which shows no
+/// Close button. Both windows are kept as details.png and neighbor.png.
+static void CheckNeighborWindow(void (^next)(void)) {
+    OpenMenuItem(@"Edit", @"Advanced search");
+    id<CelesteAdvancedSearch> search =
+        [NSClassFromString(@"CDCAdvancedSearch") valueForKey:@"current"];
+    [search selectKind:8];
+    search.filterField.stringValue = @"Jup";
+    [search filterChanged:nil];
+    [search findInfo:nil];
+    After(1, ^{
+        NSWindow *details = WindowTitled(@"Object Details");
+        NSButton *center = details ? Button(details, @"Center on Object") : nil;
+        NSButton *neighbor = details ? Button(details, @"View Neighbor") : nil;
+        CGFloat height = details.contentView.bounds.size.height;
+        CGFloat y = [center convertRect:center.bounds toView:nil].origin.y;
+        SaveWindowImage(details, @"details.png");
+        Record(@"details.bottom_bar", center && neighbor && y < height / 4,
+            [NSString stringWithFormat:@"button at %.0f of %.0f, windows %@", y, height,
+                WindowList()]);
+        [neighbor performClick:nil];
+        After(1.5, ^{
+            NSWindow *list = WindowTitled(@"Neighbor Information");
+            NSButton *close = list ? Button(list, @"Close") : nil;
+            SaveWindowImage(list, @"neighbor.png");
+            Record(@"neighbor.window",
+                list && (!close || close.isHiddenOrHasHiddenAncestor) &&
+                    !WindowTitled(@"Information"),
+                [NSString stringWithFormat:@"close %@, windows %@",
+                    close ? (close.isHiddenOrHasHiddenAncestor ? @"hidden" : @"shown") : @"none",
+                    WindowList()]);
+            // Close the list under either title, so a failure leaves no window
+            // in front of the charts for the next checks.
+            [(list ?: WindowTitled(@"Information")) performClose:nil];
+            [details performClose:nil];
+            [search closePanel];
+            After(0.5, next);
+        });
+    });
+}
+
+/// Edit > Find (Command-F) puts the cursor in the front chart window's search
+/// field; Edit > Advanced search has Shift-Command-F.
+static void CheckFindKeys(void (^next)(void)) {
+    NSMenuItem *find = FindMenuItem(NSApp.mainMenu, @"Find", NULL);
+    NSMenuItem *advanced = FindMenuItem(NSApp.mainMenu, @"Advanced search", NULL);
+    NSEventModifierFlags mask = NSEventModifierFlagCommand | NSEventModifierFlagShift |
+        NSEventModifierFlagOption | NSEventModifierFlagControl;
+    BOOL findKey = [find.keyEquivalent.lowercaseString isEqualToString:@"f"] &&
+        (find.keyEquivalentModifierMask & mask) == NSEventModifierFlagCommand &&
+        ![find.keyEquivalent isEqualToString:@"F"];
+    BOOL advancedKey = [advanced.keyEquivalent.lowercaseString isEqualToString:@"f"] &&
+        ((advanced.keyEquivalentModifierMask & mask) ==
+                (NSEventModifierFlagCommand | NSEventModifierFlagShift) ||
+            ([advanced.keyEquivalent isEqualToString:@"F"] &&
+                (advanced.keyEquivalentModifierMask & mask) == NSEventModifierFlagCommand));
+    Record(@"keys.find_menu", find && advanced && findKey && advancedKey,
+        [NSString stringWithFormat:@"find '%@' %lu, advanced '%@' %lu", find.keyEquivalent,
+            (unsigned long)(find.keyEquivalentModifierMask & mask), advanced.keyEquivalent,
+            (unsigned long)(advanced.keyEquivalentModifierMask & mask)]);
+    NSWindow *chart = ChartWindows().firstObject;
+    PutInFront(chart);
+    [chart makeFirstResponder:nil];
+    BOOL opened = OpenMenuItem(@"Edit", @"Find");
+    After(0.5, ^{
+        NSResponder *responder = chart.firstResponder;
+        NSTextField *field = nil;
+        if ([responder isKindOfClass:[NSTextView class]] &&
+            [((NSTextView *)responder).delegate isKindOfClass:[NSTextField class]])
+            field = (NSTextField *)((NSTextView *)responder).delegate;
+        NSToolbarItem *item = ToolbarItem(chart, @"control.search");
+        Record(@"keys.find_focuses_search",
+            opened && field && item.view && [field isDescendantOf:item.view],
+            [NSString stringWithFormat:@"menu %d, responder %@, search item %@", opened,
+                responder.className ?: @"none", item ? @"present" : @"none"]);
+        [chart makeFirstResponder:nil];
+        next();
+    });
+}
+
 /// Runs block with the app's modal window once one is shown, or with nil after
 /// timeout seconds.
 static void WhenModal(NSTimeInterval timeout, void (^block)(NSWindow *)) {
@@ -815,9 +1113,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckCustomizeToolbar(^{ CheckExtraTools(^{
-                    CheckSetupGeneral(^{ CheckSettingsPanes(^{ RestartThroughSettings(); }); });
-                }); }); });
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckCustomizeToolbar(^{
+                    CheckExtraTools(^{ CheckSetupGeneral(^{ CheckSettingsPanes(^{
+                        RestartThroughSettings();
+                    }); }); });
+                }); }); }); }); }); });
             }
         });
     });
