@@ -643,3 +643,29 @@ lists the two Swift sources with the others.
 
 The prior reviewed blobs were `4b1a8915289002baa9604a795a2dd61143fc24a9` for
 `pu_main.pas` and `e57dcc32a88511b73eb3e5739d2b2d396805ef87` for `Makefile.in`.
+
+### Setup > Observatory laid out with SwiftUI
+
+On macOS, Setup > Observatory is a SwiftUI form
+(`skychart/macos/SetupObservatory.swift`) in two tabs, Observatory and Horizon,
+laid out like Date / time and backed the same way by its hidden Lazarus page
+(`fu_config_observatory`). Latitude and longitude are degree, minute and second
+fields with N/S and W/E segmented controls; favourites, time zone and country
+are pop-up menus. The world map is the page's own picture (Celeste's earth map,
+or the one chosen with the Map button), so it works offline: the observatory
+is marked on it, a click moves it there through the page's latitude and
+longitude fields, and zoom buttons enlarge the map around it. Horizon groups
+the local horizon line and picture, atmospheric refraction, absorption and the
+depressed horizon.
+
+The page applies latitude and longitude when a field is left, so
+`cu_native_setup` now runs a field's OnExit when the SwiftUI field hands over
+its text, and reads an image's picture for the map.
+
+`skychart/pu_main.pas` shows the layout where it creates the window, under
+`{$ifdef LCLCocoa}`, and only when the Swift object is linked; without it, and
+on other systems, the Lazarus page shows as before. `skychart/Makefile.in`
+lists the Swift source with the others.
+
+The prior reviewed blobs were `d35de25f20a1605ccc24dac2fbe191610bde9ffa` for
+`pu_main.pas` and `d46225ec1d421e6b059403425041186cd9a54581` for `Makefile.in`.
