@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -5349,6 +5349,9 @@ begin
 {$ifdef LCLCocoa}
     // No OK, Apply or Cancel: each change applies as it is made.
     TLiveSettings.Attach(ConfigTime, ConfigTime.Panel1, ConfigTime.Button2Click);
+    // Laid out with SwiftUI when the Swift object is linked; the page stays,
+    // hidden, and does the work.
+    ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime');
 {$endif}
     ConfigTime.f_config_time1.PageControl1.ShowTabs := True;
     ConfigTime.f_config_time1.PageControl1.PageIndex := 0;
