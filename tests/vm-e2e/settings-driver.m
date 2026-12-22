@@ -478,7 +478,8 @@ static void CheckChartFeatures(void (^next)(void)) {
         NSMutableArray *tabs = [NSMutableArray array];
         for (NSTabViewItem *item in pages.tabViewItems)
             if (item.label.length) [tabs addObject:Plain(item.label)];
-        Record(@"setup.chart.native", hosted && tabs.count == 6,
+        Record(@"setup.chart.native",
+            hosted && tabs.count == 6 && [tabs.firstObject isEqual:@"Coordinates"],
             window ? [NSString stringWithFormat:@"hosting %@, tabs %@", hosted ? @"yes" : @"no",
                          [tabs componentsJoinedByString:@"/"]]
                    : WindowList());

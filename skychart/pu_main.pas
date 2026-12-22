@@ -5572,6 +5572,8 @@ begin
     // Laid out with SwiftUI when the Swift object is linked, and named for
     // what it sets; the page stays, hidden, and does the work.
     ShowNativeSetup(ConfigChart, ConfigChart.f_config_chart1, 'chart', rsChartFeatures);
+    // In a window named Chart Features the first tab is its Coordinates.
+    ConfigChart.f_config_chart1.Page1.Caption := rsCoordinates;
 {$endif}
     ConfigChart.f_config_chart1.PageControl1.ShowTabs := True;
     ConfigChart.f_config_chart1.PageControl1.PageIndex := 0;
@@ -10375,7 +10377,12 @@ begin
     if ConfigSolsys <> nil then
       ConfigSolsys.SetLang;
     if ConfigChart <> nil then
+    begin
       ConfigChart.SetLang;
+      {$ifdef LCLCocoa}
+      ConfigChart.f_config_chart1.Page1.Caption := rsCoordinates;
+      {$endif}
+    end;
     if ConfigTime <> nil then
       ConfigTime.SetLang;
     if ConfigObservatory <> nil then

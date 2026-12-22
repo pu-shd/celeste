@@ -97,3 +97,18 @@ def test_swift_source_is_built_and_checked() -> None:
     assert "skychart/macos/SetupChart.swift" in BUILD
     assert "macos/SetupChart.swift" in MAKEFILE
     assert "skychart/macos/SetupChart.swift" in SUITE
+
+
+def test_first_tab_is_coordinates_on_macos_only() -> None:
+    """In a window named Chart Features, "Chart, coordinates" as the first
+    tab repeats the old name; it is renamed where the window is made and
+    again after a language change resets it, under LCLCocoa only."""
+    assert "rsCoordinates = 'Coordinates';" in UNIT
+    renames = re.findall(
+        r"\{\$ifdef LCLCocoa\}(?:(?!\{\$endif\}).)*?"
+        r"ConfigChart\.f_config_chart1\.Page1\.Caption := rsCoordinates;",
+        MAIN,
+        re.S,
+    )
+    assert len(renames) == 2
+    assert "ConfigChart.SetLang;\n      {$ifdef LCLCocoa}\n      ConfigChart.f_config_chart1.Page1" in MAIN

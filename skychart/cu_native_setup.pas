@@ -26,6 +26,7 @@ uses
 resourcestring
   { Setup > Chart, coordinates is named for what it sets on macOS. }
   rsChartFeatures = 'Chart Features';
+  rsCoordinates = 'Coordinates';
 
 type
   { Reads and sets the controls owned by Root, found by name. An unknown

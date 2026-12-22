@@ -674,8 +674,9 @@ The prior reviewed blobs were `d35de25f20a1605ccc24dac2fbe191610bde9ffa` for
 
 On macOS, Setup > Chart, coordinates is named Chart Features, in its menu
 item, hint and window title, and is a SwiftUI window
-(`skychart/macos/SetupChart.swift`) in the page's six tabs: Chart, coordinates,
-Field of vision, Projection, Object filter, Grid spacing and Object list. It
+(`skychart/macos/SetupChart.swift`) in the page's six tabs: Coordinates
+(Chart, coordinates on the page), Field of vision, Projection, Object filter,
+Grid spacing and Object list. It
 is backed by its hidden Lazarus page (`fu_config_chart`) like Date / time and
 Observatory. The per-field settings are tables with one row per field of
 vision: the field's range, its projection, its star and nebula magnitude
@@ -690,9 +691,10 @@ for the window, set again each time it shows, since a language change sets
 the form's caption.
 
 `skychart/pu_main.pas` shows the layout where it creates the window, and
-renames the menu item, under `{$ifdef LCLCocoa}`; without the Swift object,
-and on other systems, the Lazarus page shows as before under its upstream
-name. `skychart/Makefile.in` lists the Swift source with the others.
+renames the menu item and the first tab, under `{$ifdef LCLCocoa}`; the tab
+is renamed again after a language change sets it back. Without the Swift
+object, and on other systems, the Lazarus page shows as before under its
+upstream names. `skychart/Makefile.in` lists the Swift source with the others.
 
 The prior reviewed blobs were `a01dcaa223e49880484cbcf94e71c729bb156652` for
 `pu_main.pas` and `5ce8e3352e7483ac3b8fc2f6585225f63f3c8464` for `Makefile.in`.
