@@ -24,6 +24,13 @@ New artifacts use the product slug. Publish each release under `v<version>`
 and keep published artifacts under their original tag.
 Use the recorded source and packaging commits when rebuilding a past candidate.
 
+The native test compares profiles with the retained upstream candidate named in
+`config/upstream-profile-baseline.json`. A new release workspace does not have
+it. Before `./scripts/test.sh --native`, copy
+`<previous workspace>/signing/<baseline version>/` into `$CARTES_SIGN_ROOT/`.
+Without it, the test stops with "missing retained upstream profile baseline
+manifest". The test checks the copy against its pinned hash.
+
 ## Steps
 
 Use a clean checkout of a commit that merged into `packaging`. The commit must
