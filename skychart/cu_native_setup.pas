@@ -42,6 +42,9 @@ type
     function Index(const Name: string): Integer;
     procedure SetIndex(const Name: string; Value: Integer);
     procedure GetItems(const Name: string; List: TStrings);
+    { The picture an image shows, in the graphic's own file format (BMP for
+      a bitmap), or empty when there is none. }
+    function Picture(const Name: string): TBytes;
     { A check group's or check list's item. }
     function ItemChecked(const Name: string; Item: Integer): Boolean;
     procedure SetItemChecked(const Name: string; Item: Integer; Value: Boolean);
@@ -91,8 +94,12 @@ function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: str
 implementation
 
 uses
-  StdCtrls, ExtCtrls, ComCtrls, CheckLst, Buttons, GroupedEdit
+  TypInfo, Graphics, StdCtrls, ExtCtrls, ComCtrls, CheckLst, Buttons, GroupedEdit
   {$ifdef LCLCocoa}, cu_window_toolbar{$endif};
+
+type
+  { Reaches a field's OnExit, which TWinControl keeps protected. }
+  TExitAccess = class(TWinControl);
 
 constructor TSetupControls.Create(Root: TComponent; OnClose: TNotifyEvent);
 begin
@@ -130,9 +137,15 @@ begin
   C := Find(Name);
   if C is TCustomEdit then
   begin
-    // Setting the text runs OnChange, as typing does.
+    // Setting the text runs OnChange, as typing does. The SwiftUI field
+    // hands its text over when editing ends, as leaving a field does, so
+    // OnExit runs too: some pages, like Observatory's latitude, act then.
     if TCustomEdit(C).Text <> Value then
+    begin
       TCustomEdit(C).Text := Value;
+      if Assigned(TExitAccess(C).OnExit) then
+        TExitAccess(C).OnExit(C);
+    end;
   end
   else if C is TCustomComboBox then
   begin
@@ -148,6 +161,30 @@ begin
     // A folder or file field: its inner edit runs OnChange.
     if TControl(C).Caption <> Value then
       TControl(C).Caption := Value;
+  end;
+end;
+
+function TSetupControls.Picture(const Name: string): TBytes;
+var
+  C: TComponent;
+  Source: TObject;
+  Stream: TBytesStream;
+begin
+  Result := nil;
+  C := Find(Name);
+  // TImage and Celeste's TZoomImage both publish Picture.
+  if (C = nil) or not IsPublishedProp(C, 'Picture') then
+    Exit;
+  Source := GetObjectProp(C, 'Picture');
+  if not (Source is TPicture) or (TPicture(Source).Graphic = nil) or
+    TPicture(Source).Graphic.Empty then
+    Exit;
+  Stream := TBytesStream.Create;
+  try
+    TPicture(Source).Graphic.SaveToStream(Stream);
+    Result := Copy(Stream.Bytes, 0, Stream.Size);
+  finally
+    Stream.Free;
   end;
 end;
 
@@ -383,6 +420,7 @@ type
     function indexOf(Name: NSString): NSInteger; message 'indexOf:';
     procedure setIndex_of(Value: NSInteger; Name: NSString); message 'setIndex:of:';
     function itemsOf(Name: NSString): NSArray; message 'itemsOf:';
+    function pictureOf(Name: NSString): NSData; message 'pictureOf:';
     function itemCheckedOf_at(Name: NSString; Item: NSInteger): ObjCBOOL; message 'itemCheckedOf:at:';
     procedure setItemChecked_of_at(Value: ObjCBOOL; Name: NSString; Item: NSInteger);
       message 'setItemChecked:of:at:';
@@ -417,6 +455,7 @@ type
     function indexOf(Name: NSString): NSInteger;
     procedure setIndex_of(Value: NSInteger; Name: NSString);
     function itemsOf(Name: NSString): NSArray;
+    function pictureOf(Name: NSString): NSData;
     function itemCheckedOf_at(Name: NSString; Item: NSInteger): ObjCBOOL;
     procedure setItemChecked_of_at(Value: ObjCBOOL; Name: NSString; Item: NSInteger);
     function positionOf(Name: NSString): NSInteger;
@@ -531,6 +570,20 @@ begin
     List.Free;
   end;
   Result := Items;
+end;
+
+function TSetupControlsTarget.pictureOf(Name: NSString): NSData;
+var
+  Bytes: TBytes;
+begin
+  Result := NSData.data;
+  try
+    Bytes := Controls.Picture(UTF8Of(Name));
+    if Length(Bytes) > 0 then
+      Result := NSData.dataWithBytes_length(@Bytes[0], Length(Bytes));
+  except
+    on E: Exception do LogError(E);
+  end;
 end;
 
 function TSetupControlsTarget.itemCheckedOf_at(Name: NSString; Item: NSInteger): ObjCBOOL;
