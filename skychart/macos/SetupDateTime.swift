@@ -27,7 +27,7 @@ struct DateTimeSetup: View {
 }
 
 /// The date and time the chart shows, its time zone, and how it follows the
-/// clock. ΔT and the start of the Gregorian calendar are under More options.
+/// clock, ΔT, and the start of the Gregorian calendar.
 private struct DateTimePage: View {
     @ObservedObject var model: SetupModel
 
