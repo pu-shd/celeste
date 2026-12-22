@@ -573,3 +573,38 @@ The prior reviewed blobs were `bdcea7ec99da107bf76884662feeb996d84613ea` for
 `c866a7fe8b4b0853bab34e08dc20a2feea5d7c36` for `Makefile.in`,
 `b5453a06df8eff9993a045cdfc3900264080d5e9` for `pu_detail.pas` and
 `2cf9e12e277a84ea1f09546d5b348229dc069c1d` for `pu_info.pas`.
+
+### Setup windows without OK, Apply and Cancel
+
+On macOS a settings window applies each change as it is made and closes with
+its close button or Escape. The Setup windows (Date / time,
+Observatory, Chart, coordinates, Catalog, Solar system, Display, Pictures,
+Internet, Calendar, and General, which Telescope settings and SAMP setup open)
+now work that way. Their bottom bar of OK, Apply, Cancel and Help is hidden,
+and `skychart/cu_live_settings.pas` presses Apply for the user: it compares
+what the window's controls show at each poll and applies a change once the
+controls stop changing, so a number applies when the typing pauses. Closing
+the window applies a change the polls had not reached. The windows stay modal,
+so the chart they copied their settings from cannot change underneath them.
+
+Each page already keeps a change in its own copy of the settings, and OK did
+the same work as Apply, so nothing is lost. Observatory's Apply also saves the
+site to the favorites; there, changes apply through `ApplyConfigObservatory`
+while editing, and the Apply button's handler runs once at close, so a site
+name is not saved at every pause in the typing. The Manage tool box script
+window takes each choice at once, so it loses its Close button the same way.
+Command-W does not close these windows: while a Lazarus window is modal, the
+main menu that owns the shortcut ignores it.
+
+`skychart/pu_main.pas` attaches this to each window where it creates it, under
+`{$ifdef LCLCocoa}`. The form files are unchanged, so Linux and upstream keep
+the buttons.
+
+The Setup menu also hides Save configuration now, since Celeste saves its
+configuration at quit on macOS; All configuration options, which repeats the
+Setup windows above it; and Reset chart and options. Their actions stay, so
+other systems keep them and the toolbar editor still offers the actions. The
+separators before them would end the menu, so they are hidden too.
+
+The prior reviewed blob of `pu_main.pas` was
+`e308e2c0ede6bb09a1ffbfd12f2af8bd7e6cbae9`.

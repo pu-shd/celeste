@@ -186,6 +186,9 @@ if [ "$widget" = cocoa ]; then
   # Window Help buttons are hidden; the Help menu reaches the manual.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/help-buttons.pas
   "$binary_root/help-buttons" | grep -Ex "PASS: [0-9]+ help button checks"
+  # Setup windows apply each change as it is made, without OK, Apply or Cancel.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/live-settings.pas
+  "$binary_root/live-settings" | grep -Ex "PASS: [0-9]+ live settings checks"
   # The macOS status bar shows each two-line message on one line.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/status-line.pas
   "$binary_root/status-line" | grep -Ex "PASS: [0-9]+ status line checks"
