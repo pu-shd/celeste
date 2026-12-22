@@ -39,22 +39,25 @@ inside it:
   items; an item added to the left bar is kept after the restart;
 - View > Full screen, Edit > Edit label, Setup > Toolbar editor, Setup >
   Reset language, Setup > Save configuration now, Setup > All configuration
-  options and Setup > Reset chart and options are hidden, and the Setup menu
-  does not end on a separator;
-- Setup > Display and Setup > Date / time show no OK, Apply or Cancel; turning
+  options and Setup > Reset chart and options are hidden;
+- the Setup menu is folded into Chart: Chart ends with a separator and Date &
+  Time, Observatory, Chart Features, Catalog, Solar System, Display, Pictures,
+  Update and Calendar, Setup is hidden, and View > Tool box ends with a
+  separator and Manage tool box script;
+- Chart > Display and Chart > Date & Time show no OK, Apply or Cancel; turning
   Show coordinates grid off redraws the chart while the window is open, and
   turning it back on redraws it again; the close button closes Display and
-  Escape closes Date / time;
-- Setup > Date / time is a SwiftUI form in three tabs over the hidden Lazarus
+  Escape closes Date & Time;
+- Chart > Date & Time is a SwiftUI form in three tabs over the hidden Lazarus
   page; with Use system time turned off its 0h button redraws the chart while
   the window is open, and Escape closes the window;
-- Setup > Manage tool box script has no Close button, and Escape closes it;
-- Setup > Observatory is a SwiftUI form in two tabs over the hidden Lazarus
+- View > Tool box > Manage tool box script has no Close button, and Escape closes it;
+- Chart > Observatory is a SwiftUI form in two tabs over the hidden Lazarus
   page; choosing the other hemisphere redraws the chart while the window is
   open (it is then turned back), and Escape closes the window;
-- Setup > Chart Features (Chart, coordinates elsewhere) is a SwiftUI window
-  in six tabs over the hidden Lazarus page; Show the compass rose redraws the chart
-  while the window is open (it is then turned back), each tab is saved as
+- Chart > Chart Features (Setup > Chart, coordinates elsewhere) is a SwiftUI
+  window in six tabs over the hidden Lazarus page; Show the compass rose
+  redraws the chart while the window is open (it is then turned back), each tab is saved as
   `chart-1.png` to `chart-6.png`, and Escape closes the window;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;

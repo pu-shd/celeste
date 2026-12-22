@@ -104,13 +104,37 @@ static void After(NSTimeInterval seconds, void (^block)(void)) {
 }
 
 static NSString *Plain(NSString *title) {
-    NSString *text = [title stringByReplacingOccurrencesOfString:@"&" withString:@""];
+    // An accelerator ampersand goes; "Date & Time" keeps its own.
+    NSString *text = [title stringByReplacingOccurrencesOfString:@"&(?=\\S)" withString:@""
+        options:NSRegularExpressionSearch range:NSMakeRange(0, title.length)];
     text = [text stringByReplacingOccurrencesOfString:@"…" withString:@""];
     text = [text stringByReplacingOccurrencesOfString:@"..." withString:@""];
     return [text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
 }
 
-/// The menu item titled Title in the top-level menu titled Menu (any, if nil).
+/// Performs the item titled title in menu or, failing that, in one of its
+/// submenus.
+static BOOL OpenMenuItemIn(NSMenu *menu, NSString *path, NSString *title) {
+    [menu update];
+    for (NSInteger i = 0; i < menu.numberOfItems; i++) {
+        NSMenuItem *item = [menu itemAtIndex:i];
+        if ([Plain(item.title) isEqualToString:title]) {
+            Log(@"open menu %@ > %@", path, Plain(item.title));
+            [menu performActionForItemAtIndex:i];
+            return YES;
+        }
+    }
+    for (NSMenuItem *item in menu.itemArray) {
+        if (item.submenu &&
+            OpenMenuItemIn(item.submenu,
+                [NSString stringWithFormat:@"%@ > %@", path, Plain(item.title)], title))
+            return YES;
+    }
+    return NO;
+}
+
+/// The menu item titled Title in the top-level menu titled Menu (any, if nil),
+/// or in one of its submenus.
 static BOOL OpenMenuItem(NSString *menuTitle, NSString *title) {
     for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
         NSMenu *menu = top.submenu;
@@ -118,15 +142,7 @@ static BOOL OpenMenuItem(NSString *menuTitle, NSString *title) {
         if (menuTitle && ![Plain(top.title) isEqualToString:menuTitle] &&
             ![Plain(menu.title) isEqualToString:menuTitle])
             continue;
-        [menu update];
-        for (NSInteger i = 0; i < menu.numberOfItems; i++) {
-            NSMenuItem *item = [menu itemAtIndex:i];
-            if ([Plain(item.title) isEqualToString:title]) {
-                Log(@"open menu %@ > %@", Plain(top.title), Plain(item.title));
-                [menu performActionForItemAtIndex:i];
-                return YES;
-            }
-        }
+        if (OpenMenuItemIn(menu, Plain(top.title), title)) return YES;
     }
     return NO;
 }
@@ -459,7 +475,7 @@ static void CheckObservatory(void (^next)(void)) {
             });
         });
     });
-    if (!OpenMenuItem(@"Setup", @"Observatory"))
+    if (!OpenMenuItem(@"Chart", @"Observatory"))
         Record(@"setup.observatory.native", NO, @"no menu item");
     After(1, next);
 }
@@ -512,7 +528,7 @@ static void CheckChartFeatures(void (^next)(void)) {
             });
         });
     });
-    if (!OpenMenuItem(@"Setup", @"Chart Features"))
+    if (!OpenMenuItem(@"Chart", @"Chart Features"))
         Record(@"setup.chart.native", NO, @"no menu item");
     After(1, next);
 }
@@ -556,11 +572,11 @@ static void CheckSetupWindows(void (^next)(void)) {
         });
     });
     After(0.5, ^{
-        if (!OpenMenuItem(@"Setup", @"Display")) Record(@"setup.display.no_buttons", NO, @"no menu item");
+        if (!OpenMenuItem(@"Chart", @"Display")) Record(@"setup.display.no_buttons", NO, @"no menu item");
         After(1, ^{
             Record(@"setup.display.closes", !ModalTitled(@"Display") && !NSApp.modalWindow, WindowList());
             After(3, ^{
-                NSWindow *time = ModalTitled(@"Date / time");
+                NSWindow *time = ModalTitled(@"Date & Time");
                 NSString *buttons = time ? DialogButtons(time) : @"no window";
                 Record(@"setup.time.no_buttons", time && buttons.length == 0,
                     time ? (buttons.length ? buttons : @"none") : WindowList());
@@ -616,7 +632,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                             if (time) PostKey(@"\x1b", 53, 0);
                             After(1.5, ^{
                                 // Recorded before the fallback close, which only keeps the run going.
-                                Record(@"setup.time.escape_closes", time && !ModalTitled(@"Date / time"),
+                                Record(@"setup.time.escape_closes", time && !ModalTitled(@"Date & Time"),
                                     WindowList());
                                 // Only this window: the next check may have opened its own.
                                 if (time.isVisible) [time performClose:nil];
@@ -625,7 +641,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                     });
                 });
             });
-            if (!OpenMenuItem(@"Setup", @"Date / time")) Record(@"setup.time.no_buttons", NO, @"no menu item");
+            if (!OpenMenuItem(@"Chart", @"Date & Time")) Record(@"setup.time.no_buttons", NO, @"no menu item");
             After(1, ^{
                 After(3, ^{
                     NSWindow *box = ModalTitled(@"Manage tool box script");
@@ -639,7 +655,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                         if (box.isVisible) [box performClose:nil];
                     });
                 });
-                if (!OpenMenuItem(@"Setup", @"Manage tool box script"))
+                if (!OpenMenuItem(@"View", @"Manage tool box script"))
                     Record(@"toolbox.no_close", NO, @"no menu item");
                 After(1, ^{ CheckObservatory(^{ CheckChartFeatures(next); }); });
             });
@@ -1030,17 +1046,34 @@ static void CheckHiddenMenus(void (^next)(void)) {
         }
     Record(@"menus.hidden", shown.count == 0,
         shown.count ? [shown componentsJoinedByString:@", "] : @"none shown");
-    // With those gone the Setup menu must not end on, or repeat, a separator.
-    NSMutableArray *visible = [NSMutableArray array];
-    for (NSMenuItem *top in NSApp.mainMenu.itemArray)
-        if ([Plain(top.title) isEqualToString:@"Setup"])
-            for (NSMenuItem *item in top.submenu.itemArray)
-                if (!item.isHidden) [visible addObject:item.isSeparatorItem ? @"-" : Plain(item.title)];
-    NSString *setup = [visible componentsJoinedByString:@" | "];
-    Record(@"menus.setup_tidy",
-        visible.count > 0 && ![visible.lastObject isEqual:@"-"] && ![visible.firstObject isEqual:@"-"] &&
-            ![setup containsString:@"- | -"],
-        setup);
+    // Setup is folded into the Chart menu: its windows end Chart after a
+    // separator, and Manage tool box script ends View > Tool box.
+    NSString *setup = @"hidden", *chart = @"", *toolbox = @"";
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        NSString *name = Plain(top.title);
+        NSMutableArray *visible = [NSMutableArray array];
+        for (NSMenuItem *item in top.submenu.itemArray) {
+            if (item.isHidden) continue;
+            [visible addObject:item.isSeparatorItem ? @"-" : Plain(item.title)];
+            if ([name isEqualToString:@"View"] && [Plain(item.title) isEqualToString:@"Tool box"]) {
+                NSMutableArray *box = [NSMutableArray array];
+                for (NSMenuItem *sub in item.submenu.itemArray)
+                    if (!sub.isHidden) [box addObject:sub.isSeparatorItem ? @"-" : Plain(sub.title)];
+                toolbox = [box componentsJoinedByString:@" | "];
+            }
+        }
+        if ([name isEqualToString:@"Setup"] && !top.isHidden)
+            setup = [visible componentsJoinedByString:@" | "];
+        if ([name isEqualToString:@"Chart"]) chart = [visible componentsJoinedByString:@" | "];
+    }
+    NSString *windows = @"- | Date & Time | Observatory | Chart Features | Catalog | "
+                         "Solar System | Display | Pictures | Update | Calendar";
+    Record(@"menus.setup_folded",
+        [setup isEqualToString:@"hidden"] && [chart hasSuffix:windows] &&
+            [toolbox hasSuffix:@"- | Manage tool box script"],
+        [NSString stringWithFormat:@"Setup %@; Chart ends %@; Tool box %@", setup,
+            chart.length > windows.length ? [chart substringFromIndex:chart.length - windows.length]
+                                          : chart, toolbox]);
     next();
 }
 
