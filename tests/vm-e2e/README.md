@@ -37,8 +37,15 @@ inside it:
   removed from the toolbar stays removed after the restart;
 - View > Customize > Extra Tools opens the Extra Tools sheet with the editor's
   items; an item added to the left bar is kept after the restart;
-- View > Full screen, Edit > Edit label, Setup > Toolbar editor and Setup >
-  Reset language are hidden;
+- View > Full screen, Edit > Edit label, Setup > Toolbar editor, Setup >
+  Reset language, Setup > Save configuration now, Setup > All configuration
+  options and Setup > Reset chart and options are hidden, and the Setup menu
+  does not end on a separator;
+- Setup > Display and Setup > Date / time show no OK, Apply or Cancel; turning
+  Show coordinates grid off redraws the chart while the window is open, and
+  turning it back on redraws it again; the close button closes Display and
+  Escape closes Date / time;
+- Setup > Manage tool box script has no Close button, and Escape closes it;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it asks to save that chart: Cancel keeps it and

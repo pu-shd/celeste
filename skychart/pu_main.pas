@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -2984,6 +2984,16 @@ begin
     // Celeste always saves its configuration at quit on macOS; Settings >
     // General > Prompt for save on exit brings back the question.
     MenuSaveConfigurationOnExit.Visible := False;
+    // Saving at quit also makes Setup > Save configuration now redundant.
+    // Setup > All configuration options repeats the Setup windows above it,
+    // and Setup > Reset chart and options is left out on macOS. The
+    // separators before them would end the menu, so they go too.
+    MenuSaveConfigurationNow.Visible := False;
+    MenuConfig.Visible := False;
+    MenuResetChart.Visible := False;
+    N26.Visible := False;
+    N8.Visible := False;
+    N6.Visible := False;
     // Setup > General has only Telescope, an empty General page and SAMP on
     // macOS; Telescope > Telescope settings and SAMP setup open those pages.
     MenuGeneralConfig.Visible := False;
@@ -5299,6 +5309,10 @@ begin
   if not SetupCalendar.Enabled then exit;
   if ConfigCalendar = nil then begin
     ConfigCalendar := Tf_configcalendar.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigCalendar, ConfigCalendar.Panel1, ConfigCalendar.Button2Click);
+{$endif}
     ConfigCalendar.f_config_calendar1.PageControl1.ShowTabs := True;
     ConfigCalendar.f_config_calendar1.PageControl1.PageIndex := 0;
     ConfigCalendar.f_config_calendar1.onApplyConfig := ApplyConfigCalendar;
@@ -5332,6 +5346,10 @@ begin
   if not SetupTime.Enabled then exit;
   if ConfigTime = nil then begin
     ConfigTime := Tf_configtime.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigTime, ConfigTime.Panel1, ConfigTime.Button2Click);
+{$endif}
     ConfigTime.f_config_time1.PageControl1.ShowTabs := True;
     ConfigTime.f_config_time1.PageControl1.PageIndex := 0;
     ConfigTime.f_config_time1.onApplyConfig := ApplyConfigTime;
@@ -5543,6 +5561,10 @@ begin
   if not SetupChart.Enabled then exit;
   if ConfigChart = nil then begin
     ConfigChart := Tf_configchart.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigChart, ConfigChart.Panel1, ConfigChart.Button4Click);
+{$endif}
     ConfigChart.f_config_chart1.PageControl1.ShowTabs := True;
     ConfigChart.f_config_chart1.PageControl1.PageIndex := 0;
     ConfigChart.f_config_chart1.onApplyConfig := ApplyConfigChart;
@@ -5592,6 +5614,10 @@ begin
   if not SetupSolSys.Enabled then exit;
   if ConfigSolsys = nil then begin
     ConfigSolsys := Tf_configsolsys.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigSolsys, ConfigSolsys.Panel1, ConfigSolsys.Button2Click);
+{$endif}
     ConfigSolsys.f_config_solsys1.PageControl1.ShowTabs := True;
     ConfigSolsys.f_config_solsys1.PageControl1.PageIndex := 0;
     ConfigSolsys.f_config_solsys1.onApplyConfig := ApplyConfigSolsys;
@@ -5775,6 +5801,10 @@ begin
   if not SetupSystem.Enabled then exit;
   if ConfigSystem = nil then begin
     ConfigSystem := Tf_configsystem.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigSystem, ConfigSystem.Panel1, ConfigSystem.Button2Click);
+{$endif}
     ConfigSystem.f_config_system1.PageControl1.ShowTabs := True;
     ConfigSystem.f_config_system1.PageControl1.PageIndex := 0;
     ConfigSystem.f_config_system1.onApplyConfig := ApplyConfigSystem;
@@ -5814,6 +5844,10 @@ begin
   if ConfigSystem = nil then
   begin
     ConfigSystem := Tf_configsystem.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigSystem, ConfigSystem.Panel1, ConfigSystem.Button2Click);
+{$endif}
     ConfigSystem.f_config_system1.PageControl1.ShowTabs := True;
     ConfigSystem.f_config_system1.PageControl1.PageIndex := 0;
     ConfigSystem.f_config_system1.onApplyConfig := ApplyConfigSystem;
@@ -5855,6 +5889,10 @@ begin
   if not SetupInternet.Enabled then exit;
   if ConfigInternet = nil then begin
     ConfigInternet := Tf_configinternet.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigInternet, ConfigInternet.Panel1, ConfigInternet.Button2Click);
+{$endif}
     ConfigInternet.f_config_internet1.PageControl1.ShowTabs := True;
     ConfigInternet.f_config_internet1.PageControl1.PageIndex := 0;
     ConfigInternet.f_config_internet1.onApplyConfig := ApplyConfigInternet;
@@ -5886,6 +5924,10 @@ begin
   if not SetupPictures.Enabled then exit;
   if ConfigPictures = nil then begin
     ConfigPictures := Tf_configpictures.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigPictures, ConfigPictures.Panel2, ConfigPictures.Button2Click);
+{$endif}
     ConfigPictures.f_config_pictures1.PageControl1.ShowTabs := True;
     ConfigPictures.f_config_pictures1.PageControl1.PageIndex := 0;
     ConfigPictures.f_config_pictures1.onApplyConfig := ApplyConfigPictures;
@@ -5952,6 +5994,12 @@ begin
   if not SetupObservatory.Enabled then exit;
   if ConfigObservatory = nil then begin
     ConfigObservatory := Tf_configobservatory.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made. Apply also
+    // saves the site to the favorites, so that part runs once, at close.
+    TLiveSettings.Attach(ConfigObservatory, ConfigObservatory.Panel1,
+      ApplyConfigObservatory, ConfigObservatory.Button2Click);
+{$endif}
     ConfigObservatory.f_config_observatory1.PageControl1.ShowTabs := True;
     ConfigObservatory.f_config_observatory1.PageControl1.PageIndex := 0;
     ConfigObservatory.f_config_observatory1.onApplyConfig := ApplyConfigObservatory;
@@ -6014,6 +6062,10 @@ begin
   if not SetupCatalog.Enabled then exit;
   if ConfigCatalog = nil then begin
     ConfigCatalog := Tf_configcatalog.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigCatalog, ConfigCatalog.Panel1, ConfigCatalog.Button2Click);
+{$endif}
     ConfigCatalog.f_config_catalog1.PageControl1.ShowTabs := True;
     ConfigCatalog.f_config_catalog1.PageControl1.PageIndex := 0;
     ConfigCatalog.f_config_catalog1.onApplyConfig := ApplyConfigCatalog;
@@ -6120,6 +6172,10 @@ begin
   if ConfigDisplay = nil then
   begin
     ConfigDisplay := Tf_configdisplay.Create(self);
+{$ifdef LCLCocoa}
+    // No OK, Apply or Cancel: each change applies as it is made.
+    TLiveSettings.Attach(ConfigDisplay, ConfigDisplay.Panel1, ConfigDisplay.Button4Click);
+{$endif}
     ConfigDisplay.f_config_display1.PageControl1.ShowTabs := True;
     ConfigDisplay.f_config_display1.PageControl1.PageIndex := 0;
     ConfigDisplay.f_config_display1.onApplyConfig := ApplyConfigDisplay;
@@ -13253,6 +13309,11 @@ var
   i: integer;
 begin
   f_scriptconfig := Tf_scriptconfig.Create(self);
+{$ifdef LCLCocoa}
+  // Choosing a script takes effect at once, so the window has no Close
+  // button: its close button or Escape closes it.
+  TLiveSettings.Attach(f_scriptconfig, f_scriptconfig.Panel1, nil);
+{$endif}
   SetLength(f_scriptconfig.Fscript, numscript);
   f_scriptconfig.onScriptSelect := ShowScriptPanel;
   for i := 0 to numscript - 1 do

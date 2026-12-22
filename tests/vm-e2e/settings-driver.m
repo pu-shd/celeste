@@ -306,8 +306,8 @@ static void CheckSetupGeneral(void (^next)(void)) {
             [labels containsObject:@"Telescope"] && [labels containsObject:@"General"] &&
                 [labels containsObject:@"SAMP"],
             shown);
-        NSButton *cancel = Button(setup, @"Cancel");
-        if (cancel) [cancel performClick:nil]; else [NSApp abortModal];
+        // The window has no Cancel button on macOS; its close button closes it.
+        [setup performClose:nil];
     });
     After(0.5, ^{
         NSMenuItem *general = SetupGeneralItem();
@@ -316,6 +316,144 @@ static void CheckSetupGeneral(void (^next)(void)) {
         if (!OpenMenuItem(nil, @"Telescope settings"))
             Record(@"setup.general.telescope_menu", NO, @"not found");
         After(2, next);
+    });
+}
+
+/// The visible button titled title in window, or nil; hidden ones do not count.
+static NSButton *ShownButton(NSWindow *window, NSString *title) {
+    for (NSButton *button in ViewsOf(window, [NSButton class]))
+        if ([Plain(button.title) isEqualToString:title] && !button.isHiddenOrHasHiddenAncestor)
+            return button;
+    return nil;
+}
+
+/// The names of the OK, Apply, Cancel and Close buttons window shows.
+static NSString *DialogButtons(NSWindow *window) {
+    NSMutableArray *shown = [NSMutableArray array];
+    for (NSString *title in @[ @"OK", @"Apply", @"Cancel", @"Close" ])
+        if (ShownButton(window, title)) [shown addObject:title];
+    return [shown componentsJoinedByString:@", "];
+}
+
+/// The first front window titled title that is not a chart.
+static NSWindow *ModalTitled(NSString *title) {
+    for (NSWindow *window in NSApp.windows)
+        if (window.isVisible && [Plain(window.title) isEqualToString:title]) return window;
+    return nil;
+}
+
+/// The chart window's content as PNG bytes, drawn in-process.
+static NSData *ChartImage(void) {
+    for (NSWindow *window in NSApp.windows)
+        if (window.isVisible && window.toolbar && [window.toolbar.identifier hasPrefix:@"CelesteMainBar"]) {
+            NSView *view = window.contentView;
+            NSBitmapImageRep *rep = [view bitmapImageRepForCachingDisplayInRect:view.bounds];
+            [view cacheDisplayInRect:view.bounds toBitmapImageRep:rep];
+            return [rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
+        }
+    return nil;
+}
+
+/// The checkbox titled title on any tab of window; selects the tab that holds it.
+static NSButton *CheckboxOnTabs(NSWindow *window, NSString *title) {
+    NSButton *found = ShownButton(window, title);
+    for (NSTabView *tabs in ViewsOf(window, [NSTabView class])) {
+        for (NSTabViewItem *item in tabs.tabViewItems) {
+            if (found) return found;
+            [tabs selectTabViewItem:item];
+            [window displayIfNeeded];
+            found = ShownButton(window, title);
+        }
+    }
+    return found;
+}
+
+/// A key press delivered in-process as AppKit delivers it.
+static void PressKey(NSString *characters, unsigned short keyCode, NSEventModifierFlags flags) {
+    NSWindow *key = NSApp.keyWindow ?: NSApp.modalWindow;
+    NSEvent *event = [NSEvent keyEventWithType:NSEventTypeKeyDown location:NSZeroPoint
+        modifierFlags:flags timestamp:[[NSProcessInfo processInfo] systemUptime]
+        windowNumber:key.windowNumber context:nil characters:characters
+        charactersIgnoringModifiers:characters isARepeat:NO keyCode:keyCode];
+    Log(@"key %u with \"%@\" in front", keyCode, key.title);
+    [NSApp sendEvent:event];
+}
+
+/// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
+/// redraws the chart as soon as Show coordinates grid changes, and its close
+/// button closes it. Escape closes Setup > Date / time and the tool box
+/// script window, which has no Close button. Each window runs a
+/// modal loop inside its menu command, so the checks are queued first.
+static void CheckSetupWindows(void (^next)(void)) {
+    __block NSData *before = nil;
+    __block NSInteger stateBefore = -1;
+    After(3, ^{
+        NSWindow *display = ModalTitled(@"Display");
+        NSString *buttons = display ? DialogButtons(display) : @"no window";
+        Record(@"setup.display.no_buttons", display && buttons.length == 0,
+            display ? (buttons.length ? buttons : @"none") : WindowList());
+        NSButton *grid = display ? CheckboxOnTabs(display, @"Show coordinates grid") : nil;
+        if (!grid) {
+            Record(@"setup.display.live_apply", NO, @"no Show coordinates grid checkbox");
+            [display performClose:nil];
+            return;
+        }
+        before = ChartImage();
+        stateBefore = grid.state;
+        Click(display, grid);
+        After(2.5, ^{
+            NSData *after = ChartImage();
+            Record(@"setup.display.live_apply",
+                grid.state != stateBefore && before && after && ![before isEqualToData:after],
+                [NSString stringWithFormat:@"state %ld -> %ld, chart %@", (long)stateBefore,
+                    (long)grid.state, [before isEqualToData:after] ? @"unchanged" : @"redrawn"]);
+            Click(display, grid);
+            After(2.5, ^{
+                NSData *restored = ChartImage();
+                Record(@"setup.display.live_restore",
+                    grid.state == stateBefore && restored && ![restored isEqualToData:after],
+                    [NSString stringWithFormat:@"state %ld", (long)grid.state]);
+                [display performClose:nil];
+            });
+        });
+    });
+    After(0.5, ^{
+        if (!OpenMenuItem(@"Setup", @"Display")) Record(@"setup.display.no_buttons", NO, @"no menu item");
+        After(1, ^{
+            Record(@"setup.display.closes", !ModalTitled(@"Display") && !NSApp.modalWindow, WindowList());
+            After(3, ^{
+                NSWindow *time = ModalTitled(@"Date / time");
+                NSString *buttons = time ? DialogButtons(time) : @"no window";
+                Record(@"setup.time.no_buttons", time && buttons.length == 0,
+                    time ? (buttons.length ? buttons : @"none") : WindowList());
+                if (time) PressKey(@"\x1b", 53, 0);
+                After(1.5, ^{
+                    // Recorded before the fallback close, which only keeps the run going.
+                    Record(@"setup.time.escape_closes", time && !ModalTitled(@"Date / time"),
+                        WindowList());
+                    // Only this window: the next check may have opened its own.
+                    if (time.isVisible) [time performClose:nil];
+                });
+            });
+            if (!OpenMenuItem(@"Setup", @"Date / time")) Record(@"setup.time.no_buttons", NO, @"no menu item");
+            After(1, ^{
+                After(3, ^{
+                    NSWindow *box = ModalTitled(@"Manage tool box script");
+                    NSString *buttons = box ? DialogButtons(box) : @"no window";
+                    Record(@"toolbox.no_close", box && buttons.length == 0,
+                        box ? (buttons.length ? buttons : @"none") : WindowList());
+                    if (box) PressKey(@"\x1b", 53, 0);
+                    After(1.5, ^{
+                        Record(@"toolbox.escape_closes",
+                            box && !ModalTitled(@"Manage tool box script"), WindowList());
+                        if (box.isVisible) [box performClose:nil];
+                    });
+                });
+                if (!OpenMenuItem(@"Setup", @"Manage tool box script"))
+                    Record(@"toolbox.no_close", NO, @"no menu item");
+                After(1, next);
+            });
+        });
     });
 }
 
@@ -691,7 +829,8 @@ static void CheckNativeToolbar(void (^next)(void)) {
 
 /// Menu commands that other commands cover on macOS are hidden.
 static void CheckHiddenMenus(void (^next)(void)) {
-    NSArray *gone = @[ @"full screen", @"edit label", @"toolbar editor", @"reset language" ];
+    NSArray *gone = @[ @"full screen", @"edit label", @"toolbar editor", @"reset language",
+        @"save configuration now", @"all configuration options", @"reset chart and options" ];
     NSMutableArray *shown = [NSMutableArray array];
     for (NSMenuItem *top in NSApp.mainMenu.itemArray)
         for (NSMenuItem *item in top.submenu.itemArray) {
@@ -701,6 +840,17 @@ static void CheckHiddenMenus(void (^next)(void)) {
         }
     Record(@"menus.hidden", shown.count == 0,
         shown.count ? [shown componentsJoinedByString:@", "] : @"none shown");
+    // With those gone the Setup menu must not end on, or repeat, a separator.
+    NSMutableArray *visible = [NSMutableArray array];
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray)
+        if ([Plain(top.title) isEqualToString:@"Setup"])
+            for (NSMenuItem *item in top.submenu.itemArray)
+                if (!item.isHidden) [visible addObject:item.isSeparatorItem ? @"-" : Plain(item.title)];
+    NSString *setup = [visible componentsJoinedByString:@" | "];
+    Record(@"menus.setup_tidy",
+        visible.count > 0 && ![visible.lastObject isEqual:@"-"] && ![visible.firstObject isEqual:@"-"] &&
+            ![setup containsString:@"- | -"],
+        setup);
     next();
 }
 
@@ -1114,9 +1264,9 @@ __attribute__((constructor)) static void Start(void) {
                 ReportRestarted();
             } else {
                 CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckCustomizeToolbar(^{
-                    CheckExtraTools(^{ CheckSetupGeneral(^{ CheckSettingsPanes(^{
+                    CheckExtraTools(^{ CheckSetupGeneral(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
-                    }); }); });
+                    }); }); }); });
                 }); }); }); }); }); });
             }
         });
