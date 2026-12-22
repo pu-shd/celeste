@@ -33,7 +33,9 @@ case "$mode" in
       "$project_root/skychart/macos/ExtraTools.swift" \
       "$project_root/skychart/macos/ToolbarPalette.swift" \
       "$project_root/skychart/macos/ChartPrint.swift" \
-      "$project_root/skychart/macos/AdvancedSearch.swift" -o "$temporary/settings.o"
+      "$project_root/skychart/macos/AdvancedSearch.swift" \
+      "$project_root/skychart/macos/NativeSetup.swift" \
+      "$project_root/skychart/macos/SetupDateTime.swift" -o "$temporary/settings.o"
     mv -- "$temporary/settings.o" "$object"
     ;;
   link)

@@ -1,0 +1,787 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Celeste contributors
+unit cu_native_setup;
+
+{ A Setup window laid out with SwiftUI on macOS (macos/NativeSetup.swift).
+
+  The Lazarus page stays and does the work, hidden: the SwiftUI view reads
+  and sets its controls by name through TSetupControls, so every rule the
+  page has (date rollover, time zones, which fields are enabled, Apply)
+  stays the same, and Linux and upstream keep the page as it is. Setting a
+  value runs the control's own change handler, as a click or keystroke
+  would. TLiveSettings (cu_live_settings) then applies the change to the
+  chart, as it does for the Lazarus page.
+
+  Without the Swift object (native tools that reuse these units) the
+  Lazarus page shows as before. }
+
+{$mode objfpc}{$H+}
+{$ifdef LCLCocoa}{$modeswitch objectivec1}{$endif}
+
+interface
+
+uses
+  Classes, SysUtils, Controls, Forms {$ifdef LCLCocoa}, CocoaAll{$endif};
+
+type
+  { Reads and sets the controls owned by Root, found by name. An unknown
+    name reads as empty or zero and is ignored when set. }
+  TSetupControls = class
+  private
+    FRoot: TComponent;
+    FOnClose: TNotifyEvent;
+  public
+    constructor Create(Root: TComponent; OnClose: TNotifyEvent = nil);
+    function Find(const Name: string): TComponent;
+    { Text of an edit or pop-up, or a label's or check box's caption. }
+    function Text(const Name: string): string;
+    procedure SetText(const Name, Value: string);
+    function Checked(const Name: string): Boolean;
+    procedure SetChecked(const Name: string; Value: Boolean);
+    { Selected item of a pop-up, radio group or list. }
+    function Index(const Name: string): Integer;
+    procedure SetIndex(const Name: string; Value: Integer);
+    procedure GetItems(const Name: string; List: TStrings);
+    { A check group's or check list's item. }
+    function ItemChecked(const Name: string; Item: Integer): Boolean;
+    procedure SetItemChecked(const Name: string; Item: Integer; Value: Boolean);
+    { A slider's position and range. }
+    function Position(const Name: string): Integer;
+    procedure SetPosition(const Name: string; Value: Integer);
+    function Minimum(const Name: string): Integer;
+    function Maximum(const Name: string): Integer;
+    { Whether the control and every parent is enabled, and visible. }
+    function Enabled(const Name: string): Boolean;
+    function Shown(const Name: string): Boolean;
+    procedure Press(const Name: string);
+    { An up-down arrow's click: Up for the upper arrow. }
+    procedure Step(const Name: string; Up: Boolean);
+    procedure Close;
+    property Root: TComponent read FRoot;
+  end;
+
+{$ifdef LCLCocoa}
+type
+  TNativeSetup = class
+  private
+    FHost: NSObject;
+    FTarget: NSObject;
+    FControls: TSetupControls;
+    FForm: TCustomForm;
+    FOldShow: TNotifyEvent;
+    procedure FormShow(Sender: TObject);
+    procedure CloseForm(Sender: TObject);
+    procedure Place;
+    procedure MakeKey(Data: PtrInt);
+  public
+    destructor Destroy; override;
+    { Reads every control again, after the page changed them. }
+    procedure Reload;
+    property Controls: TSetupControls read FControls;
+    { The CDCNativeSetup, for tests. }
+    property Host: NSObject read FHost;
+  end;
+
+{ Shows Form's Page (a frame or panel) as the SwiftUI layout named Layout,
+  e.g. 'datetime'. Returns nil, leaving the Lazarus page, without the Swift
+  object or that layout. The result is freed with the form. }
+function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string): TNativeSetup;
+{$endif}
+
+implementation
+
+uses
+  StdCtrls, ExtCtrls, ComCtrls, CheckLst, Buttons, GroupedEdit
+  {$ifdef LCLCocoa}, cu_window_toolbar{$endif};
+
+constructor TSetupControls.Create(Root: TComponent; OnClose: TNotifyEvent);
+begin
+  inherited Create;
+  FRoot := Root;
+  FOnClose := OnClose;
+end;
+
+function TSetupControls.Find(const Name: string): TComponent;
+begin
+  Result := nil;
+  if (FRoot <> nil) and (Name <> '') then
+    Result := FRoot.FindComponent(Name);
+end;
+
+function TSetupControls.Text(const Name: string): string;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if C is TCustomEdit then
+    Result := TCustomEdit(C).Text
+  else if C is TCustomComboBox then
+    Result := TCustomComboBox(C).Text
+  else if C is TControl then
+    Result := TControl(C).Caption
+  else
+    Result := '';
+end;
+
+procedure TSetupControls.SetText(const Name, Value: string);
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if C is TCustomEdit then
+  begin
+    // Setting the text runs OnChange, as typing does.
+    if TCustomEdit(C).Text <> Value then
+      TCustomEdit(C).Text := Value;
+  end
+  else if C is TCustomComboBox then
+  begin
+    if TCustomComboBox(C).Text <> Value then
+    begin
+      TCustomComboBox(C).Text := Value;
+      if Assigned(TComboBox(C).OnChange) then
+        TComboBox(C).OnChange(C);
+    end;
+  end
+  else if C is TCustomAbstractGroupedEdit then
+  begin
+    // A folder or file field: its inner edit runs OnChange.
+    if TControl(C).Caption <> Value then
+      TControl(C).Caption := Value;
+  end;
+end;
+
+function TSetupControls.Checked(const Name: string): Boolean;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  Result := (C is TCustomCheckBox) and (TCustomCheckBox(C).State = cbChecked);
+end;
+
+procedure TSetupControls.SetChecked(const Name: string; Value: Boolean);
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  // Changing Checked runs OnClick and OnChange, as a click does.
+  if (C is TCustomCheckBox) and (Checked(Name) <> Value) then
+    if Value then
+      TCustomCheckBox(C).State := cbChecked
+    else
+      TCustomCheckBox(C).State := cbUnchecked;
+end;
+
+function TSetupControls.Index(const Name: string): Integer;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if C is TCustomComboBox then
+    Result := TCustomComboBox(C).ItemIndex
+  else if C is TCustomRadioGroup then
+    Result := TCustomRadioGroup(C).ItemIndex
+  else if C is TCustomListBox then
+    Result := TCustomListBox(C).ItemIndex
+  else
+    Result := -1;
+end;
+
+procedure TSetupControls.SetIndex(const Name: string; Value: Integer);
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if Index(Name) = Value then
+    Exit;
+  // Setting ItemIndex runs no handler in a pop-up or list, so run the one
+  // a click runs.
+  if C is TCustomComboBox then
+  begin
+    TCustomComboBox(C).ItemIndex := Value;
+    if Assigned(TComboBox(C).OnSelect) then
+      TComboBox(C).OnSelect(C);
+    if Assigned(TComboBox(C).OnChange) then
+      TComboBox(C).OnChange(C);
+  end
+  else if C is TCustomRadioGroup then
+    // A radio group runs OnClick itself when ItemIndex changes.
+    TCustomRadioGroup(C).ItemIndex := Value
+  else if C is TCustomListBox then
+  begin
+    TCustomListBox(C).ItemIndex := Value;
+    if Assigned(TListBox(C).OnClick) then
+      TListBox(C).OnClick(C);
+  end;
+end;
+
+procedure TSetupControls.GetItems(const Name: string; List: TStrings);
+var
+  C: TComponent;
+begin
+  List.Clear;
+  C := Find(Name);
+  if C is TCustomComboBox then
+    List.Assign(TCustomComboBox(C).Items)
+  else if C is TCustomRadioGroup then
+    List.Assign(TCustomRadioGroup(C).Items)
+  else if C is TCustomCheckGroup then
+    List.Assign(TCustomCheckGroup(C).Items)
+  else if C is TCustomListBox then
+    List.Assign(TCustomListBox(C).Items);
+end;
+
+function TSetupControls.ItemChecked(const Name: string; Item: Integer): Boolean;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  Result := False;
+  if (C is TCustomCheckGroup) and (Item >= 0) and (Item < TCustomCheckGroup(C).Items.Count) then
+    Result := TCustomCheckGroup(C).Checked[Item]
+  else if (C is TCustomCheckListBox) and (Item >= 0) and (Item < TCustomCheckListBox(C).Count) then
+    Result := TCustomCheckListBox(C).Checked[Item];
+end;
+
+procedure TSetupControls.SetItemChecked(const Name: string; Item: Integer; Value: Boolean);
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if ItemChecked(Name, Item) = Value then
+    Exit;
+  if (C is TCustomCheckGroup) and (Item >= 0) and (Item < TCustomCheckGroup(C).Items.Count) then
+  begin
+    TCustomCheckGroup(C).Checked[Item] := Value;
+    if Assigned(TCheckGroup(C).OnItemClick) then
+      TCheckGroup(C).OnItemClick(C, Item);
+  end
+  else if (C is TCustomCheckListBox) and (Item >= 0) and (Item < TCustomCheckListBox(C).Count) then
+  begin
+    TCustomCheckListBox(C).Checked[Item] := Value;
+    if Assigned(TCheckListBox(C).OnItemClick) then
+      TCheckListBox(C).OnItemClick(C, Item);
+  end;
+end;
+
+function TSetupControls.Position(const Name: string): Integer;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if C is TCustomTrackBar then
+    Result := TCustomTrackBar(C).Position
+  else
+    Result := 0;
+end;
+
+procedure TSetupControls.SetPosition(const Name: string; Value: Integer);
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  // Changing Position runs OnChange.
+  if (C is TCustomTrackBar) and (TCustomTrackBar(C).Position <> Value) then
+    TCustomTrackBar(C).Position := Value;
+end;
+
+function TSetupControls.Minimum(const Name: string): Integer;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if C is TCustomTrackBar then
+    Result := TCustomTrackBar(C).Min
+  else
+    Result := 0;
+end;
+
+function TSetupControls.Maximum(const Name: string): Integer;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if C is TCustomTrackBar then
+    Result := TCustomTrackBar(C).Max
+  else
+    Result := 0;
+end;
+
+function TSetupControls.Enabled(const Name: string): Boolean;
+var
+  C: TComponent;
+  Control: TControl;
+begin
+  C := Find(Name);
+  Result := C is TControl;
+  if not Result then
+    Exit;
+  Control := TControl(C);
+  // The page itself is hidden behind the SwiftUI view, so stop at Root.
+  while (Control <> nil) and (Control <> FRoot) do
+  begin
+    if not Control.Enabled then
+      Exit(False);
+    Control := Control.Parent;
+  end;
+end;
+
+function TSetupControls.Shown(const Name: string): Boolean;
+var
+  C: TComponent;
+  Control: TControl;
+begin
+  C := Find(Name);
+  Result := C is TControl;
+  if not Result then
+    Exit;
+  Control := TControl(C);
+  while (Control <> nil) and (Control <> FRoot) and not (Control is TTabSheet) do
+  begin
+    if not Control.Visible then
+      Exit(False);
+    Control := Control.Parent;
+  end;
+end;
+
+procedure TSetupControls.Press(const Name: string);
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if (C is TCustomButton) and Enabled(Name) then
+    TCustomButton(C).Click
+  else if (C is TCustomSpeedButton) and Enabled(Name) then
+    TCustomSpeedButton(C).Click;
+end;
+
+procedure TSetupControls.Step(const Name: string; Up: Boolean);
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if (C is TCustomUpDown) and Enabled(Name) and Assigned(TUpDown(C).OnClick) then
+    if Up then
+      TUpDown(C).OnClick(C, btNext)
+    else
+      TUpDown(C).OnClick(C, btPrev);
+end;
+
+procedure TSetupControls.Close;
+begin
+  if Assigned(FOnClose) then
+    FOnClose(Self);
+end;
+
+{$ifdef LCLCocoa}
+type
+  TCelesteSetupControls = objcprotocol external name 'CDCSetupControls' (NSObjectProtocol)
+    function textOf(Name: NSString): NSString; message 'textOf:';
+    procedure setText_of(Value, Name: NSString); message 'setText:of:';
+    function checkedOf(Name: NSString): ObjCBOOL; message 'checkedOf:';
+    procedure setChecked_of(Value: ObjCBOOL; Name: NSString); message 'setChecked:of:';
+    function indexOf(Name: NSString): NSInteger; message 'indexOf:';
+    procedure setIndex_of(Value: NSInteger; Name: NSString); message 'setIndex:of:';
+    function itemsOf(Name: NSString): NSArray; message 'itemsOf:';
+    function itemCheckedOf_at(Name: NSString; Item: NSInteger): ObjCBOOL; message 'itemCheckedOf:at:';
+    procedure setItemChecked_of_at(Value: ObjCBOOL; Name: NSString; Item: NSInteger);
+      message 'setItemChecked:of:at:';
+    function positionOf(Name: NSString): NSInteger; message 'positionOf:';
+    procedure setPosition_of(Value: NSInteger; Name: NSString); message 'setPosition:of:';
+    function minimumOf(Name: NSString): NSInteger; message 'minimumOf:';
+    function maximumOf(Name: NSString): NSInteger; message 'maximumOf:';
+    function enabledOf(Name: NSString): ObjCBOOL; message 'enabledOf:';
+    function shownOf(Name: NSString): ObjCBOOL; message 'shownOf:';
+    procedure press(Name: NSString); message 'press:';
+    procedure step_up(Name: NSString; Up: ObjCBOOL); message 'step:up:';
+    procedure closeWindow; message 'closeWindow';
+  end;
+
+  TCelesteNativeSetup = objcclass external name 'CDCNativeSetup' (NSObject)
+    class function hostLayout_controls(Layout: NSString; Controls: TCelesteSetupControls): TCelesteNativeSetup;
+      message 'hostLayout:controls:';
+    function view: NSView; message 'view';
+    function fittingSize: NSSize; message 'fittingSize';
+    procedure reload; message 'reload';
+    procedure detach; message 'detach';
+  end;
+  TCelesteNativeSetupClass = class of TCelesteNativeSetup;
+
+  TSetupControlsTarget = objcclass(NSObject, TCelesteSetupControls)
+  public
+    Controls: TSetupControls;
+    function textOf(Name: NSString): NSString;
+    procedure setText_of(Value, Name: NSString);
+    function checkedOf(Name: NSString): ObjCBOOL;
+    procedure setChecked_of(Value: ObjCBOOL; Name: NSString);
+    function indexOf(Name: NSString): NSInteger;
+    procedure setIndex_of(Value: NSInteger; Name: NSString);
+    function itemsOf(Name: NSString): NSArray;
+    function itemCheckedOf_at(Name: NSString; Item: NSInteger): ObjCBOOL;
+    procedure setItemChecked_of_at(Value: ObjCBOOL; Name: NSString; Item: NSInteger);
+    function positionOf(Name: NSString): NSInteger;
+    procedure setPosition_of(Value: NSInteger; Name: NSString);
+    function minimumOf(Name: NSString): NSInteger;
+    function maximumOf(Name: NSString): NSInteger;
+    function enabledOf(Name: NSString): ObjCBOOL;
+    function shownOf(Name: NSString): ObjCBOOL;
+    procedure press(Name: NSString);
+    procedure step_up(Name: NSString; Up: ObjCBOOL);
+    procedure closeWindow;
+  end;
+
+function UTF8Of(S: NSString): string;
+begin
+  if S = nil then
+    Result := ''
+  else
+    Result := StrPas(S.UTF8String);
+end;
+
+{ An exception must not unwind through SwiftUI's frames: each call logs it
+  and answers with nothing. }
+procedure LogError(E: Exception);
+begin
+  WriteLn(StdErr, 'Setup window: ', E.Message);
+end;
+
+function TSetupControlsTarget.textOf(Name: NSString): NSString;
+begin
+  try
+    Result := NativeStr(Controls.Text(UTF8Of(Name)));
+  except
+    on E: Exception do
+    begin
+      LogError(E);
+      Result := NativeStr('');
+    end;
+  end;
+end;
+
+procedure TSetupControlsTarget.setText_of(Value, Name: NSString);
+begin
+  try
+    Controls.SetText(UTF8Of(Name), UTF8Of(Value));
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+function TSetupControlsTarget.checkedOf(Name: NSString): ObjCBOOL;
+begin
+  try
+    Result := Controls.Checked(UTF8Of(Name));
+  except
+    on E: Exception do
+    begin
+      LogError(E);
+      Result := False;
+    end;
+  end;
+end;
+
+procedure TSetupControlsTarget.setChecked_of(Value: ObjCBOOL; Name: NSString);
+begin
+  try
+    Controls.SetChecked(UTF8Of(Name), Value);
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+function TSetupControlsTarget.indexOf(Name: NSString): NSInteger;
+begin
+  try
+    Result := Controls.Index(UTF8Of(Name));
+  except
+    on E: Exception do
+    begin
+      LogError(E);
+      Result := -1;
+    end;
+  end;
+end;
+
+procedure TSetupControlsTarget.setIndex_of(Value: NSInteger; Name: NSString);
+begin
+  try
+    Controls.SetIndex(UTF8Of(Name), Value);
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+function TSetupControlsTarget.itemsOf(Name: NSString): NSArray;
+var
+  List: TStringList;
+  Items: NSMutableArray;
+  I: Integer;
+begin
+  Items := NSMutableArray.array_;
+  List := TStringList.Create;
+  try
+    try
+      Controls.GetItems(UTF8Of(Name), List);
+      for I := 0 to List.Count - 1 do
+        Items.addObject(NativeStr(List[I]));
+    except
+      on E: Exception do LogError(E);
+    end;
+  finally
+    List.Free;
+  end;
+  Result := Items;
+end;
+
+function TSetupControlsTarget.itemCheckedOf_at(Name: NSString; Item: NSInteger): ObjCBOOL;
+begin
+  try
+    Result := Controls.ItemChecked(UTF8Of(Name), Item);
+  except
+    on E: Exception do
+    begin
+      LogError(E);
+      Result := False;
+    end;
+  end;
+end;
+
+procedure TSetupControlsTarget.setItemChecked_of_at(Value: ObjCBOOL; Name: NSString; Item: NSInteger);
+begin
+  try
+    Controls.SetItemChecked(UTF8Of(Name), Item, Value);
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+function TSetupControlsTarget.positionOf(Name: NSString): NSInteger;
+begin
+  try
+    Result := Controls.Position(UTF8Of(Name));
+  except
+    on E: Exception do
+    begin
+      LogError(E);
+      Result := 0;
+    end;
+  end;
+end;
+
+procedure TSetupControlsTarget.setPosition_of(Value: NSInteger; Name: NSString);
+begin
+  try
+    Controls.SetPosition(UTF8Of(Name), Value);
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+function TSetupControlsTarget.minimumOf(Name: NSString): NSInteger;
+begin
+  try
+    Result := Controls.Minimum(UTF8Of(Name));
+  except
+    on E: Exception do
+    begin
+      LogError(E);
+      Result := 0;
+    end;
+  end;
+end;
+
+function TSetupControlsTarget.maximumOf(Name: NSString): NSInteger;
+begin
+  try
+    Result := Controls.Maximum(UTF8Of(Name));
+  except
+    on E: Exception do
+    begin
+      LogError(E);
+      Result := 0;
+    end;
+  end;
+end;
+
+function TSetupControlsTarget.enabledOf(Name: NSString): ObjCBOOL;
+begin
+  try
+    Result := Controls.Enabled(UTF8Of(Name));
+  except
+    on E: Exception do
+    begin
+      LogError(E);
+      Result := False;
+    end;
+  end;
+end;
+
+function TSetupControlsTarget.shownOf(Name: NSString): ObjCBOOL;
+begin
+  try
+    Result := Controls.Shown(UTF8Of(Name));
+  except
+    on E: Exception do
+    begin
+      LogError(E);
+      Result := False;
+    end;
+  end;
+end;
+
+procedure TSetupControlsTarget.press(Name: NSString);
+begin
+  try
+    Controls.Press(UTF8Of(Name));
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+procedure TSetupControlsTarget.step_up(Name: NSString; Up: ObjCBOOL);
+begin
+  try
+    Controls.Step(UTF8Of(Name), Up);
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+procedure TSetupControlsTarget.closeWindow;
+begin
+  try
+    Controls.Close;
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+type
+  { Frees the TNativeSetup with its form. }
+  TNativeSetupOwner = class(TComponent)
+  public
+    Setup: TNativeSetup;
+    destructor Destroy; override;
+  end;
+
+destructor TNativeSetupOwner.Destroy;
+begin
+  Setup.Free;
+  inherited Destroy;
+end;
+
+procedure TNativeSetup.CloseForm(Sender: TObject);
+begin
+  FForm.Close;
+end;
+
+destructor TNativeSetup.Destroy;
+begin
+  Application.RemoveAsyncCalls(Self);
+  if FHost <> nil then
+  begin
+    TCelesteNativeSetup(FHost).detach;
+    TCelesteNativeSetup(FHost).view.removeFromSuperview;
+    FHost.release;
+  end;
+  if FTarget <> nil then
+    FTarget.release;
+  FControls.Free;
+  inherited Destroy;
+end;
+
+procedure TNativeSetup.Reload;
+begin
+  if FHost <> nil then
+    TCelesteNativeSetup(FHost).reload;
+end;
+
+procedure TNativeSetup.Place;
+var
+  Content, View: NSView;
+begin
+  if FHost = nil then
+    Exit;
+  // Showing a form modally can give it a new Cocoa window, which loses the
+  // view, so the view is put in the form's current one each time.
+  Content := NSView(FForm.Handle);
+  View := TCelesteNativeSetup(FHost).view;
+  if View.superview <> Content then
+  begin
+    View.removeFromSuperview;
+    View.setFrame(Content.bounds);
+    View.setAutoresizingMask(NSViewWidthSizable or NSViewHeightSizable);
+    Content.addSubview(View);
+  end;
+end;
+
+procedure TNativeSetup.MakeKey(Data: PtrInt);
+var
+  Window: NSWindow;
+begin
+  if not (FForm.Visible and FForm.HandleAllocated) then
+    Exit;
+  Window := NSView(FForm.Handle).window;
+  if (Window <> nil) and not Window.isKeyWindow then
+    Window.makeKeyAndOrderFront(nil);
+end;
+
+procedure TNativeSetup.FormShow(Sender: TObject);
+begin
+  if Assigned(FOldShow) then
+    FOldShow(Sender);
+  Place;
+  // With its Lazarus page hidden the form has no control to focus, and LCL
+  // then leaves the chart key, so keys would go to the chart behind it.
+  // The window is made key once it is on screen.
+  Application.QueueAsyncCall(@MakeKey, 0);
+  // The page loaded the chart's settings into its controls; show them.
+  Reload;
+end;
+
+function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string): TNativeSetup;
+var
+  HostClass: TCelesteNativeSetupClass;
+  Host: TCelesteNativeSetup;
+  Target: TSetupControlsTarget;
+  Setup: TNativeSetup;
+  Size: NSSize;
+  Owner: TNativeSetupOwner;
+begin
+  Result := nil;
+  HostClass := TCelesteNativeSetupClass(NSClassFromString(NSSTR('CDCNativeSetup')));
+  if HostClass = nil then
+  begin
+    WriteLn(StdErr, 'Setup window: no CDCNativeSetup class; keeping the Lazarus page');
+    Exit;
+  end;
+  Setup := TNativeSetup.Create;
+  Setup.FForm := Form;
+  Setup.FControls := TSetupControls.Create(Page, @Setup.CloseForm);
+  Target := TSetupControlsTarget.alloc.init;
+  Target.Controls := Setup.FControls;
+  Setup.FTarget := Target;
+  Host := HostClass.hostLayout_controls(NativeStr(Layout), Target);
+  if Host = nil then
+  begin
+    WriteLn(StdErr, 'Setup window: no SwiftUI layout named ', Layout);
+    Setup.Free;
+    Exit;
+  end;
+  Host.retain;
+  Setup.FHost := Host;
+  Result := Setup;
+  Owner := TNativeSetupOwner.Create(Form);
+  Owner.Setup := Result;
+  // The page and its bottom bar stay, hidden, and keep doing the work.
+  Page.Visible := False;
+  Size := Host.fittingSize;
+  Form.ClientWidth := Round(Size.width);
+  Form.ClientHeight := Round(Size.height);
+  Form.HandleNeeded;
+  Result.Place;
+  Result.FOldShow := TForm(Form).OnShow;
+  TForm(Form).OnShow := @Result.FormShow;
+end;
+{$endif}
+end.

@@ -608,3 +608,38 @@ separators before them would end the menu, so they are hidden too.
 
 The prior reviewed blob of `pu_main.pas` was
 `e308e2c0ede6bb09a1ffbfd12f2af8bd7e6cbae9`.
+
+### Setup > Date / time laid out with SwiftUI
+
+On macOS, Setup > Date / time is a SwiftUI form (`skychart/macos/NativeSetup.swift`
+and `skychart/macos/SetupDateTime.swift`) in three tabs, Time, Simulation and
+Animation. Labels sit right-aligned in one column with the controls beside
+them, as in the Mac's own settings windows. Dates and times use number fields
+with stepper arrows, choices use pop-up menus and segmented controls, the
+objects to simulate are check boxes in columns, and ΔT and the start of the
+Gregorian calendar show with the other time options rather than behind a More
+options button. Folder and program fields open the standard Open panel.
+
+The Lazarus page (`fu_config_time`) stays in the window, hidden, and does the
+work. `skychart/cu_native_setup.pas` lets the SwiftUI view read and set its
+controls by name: a field hands over its text when editing ends, and setting a
+control runs the handler a click or keystroke runs, so the page's rules (date
+rollover, time zones, which fields are enabled) stay as they are. The labels
+are the page's own translated captions, so the window follows Celeste's
+language. Each change is then applied as on the other Setup windows
+(`cu_live_settings`).
+
+Buttons and check boxes are AppKit `NSButton`s, which carry their titles, so
+the end-to-end tests find them by name. As the Lazarus page is hidden, the form
+has no control of its own to focus, so `cu_native_setup` puts the view in the
+form's window each time it shows (showing it modally makes a new window) and
+makes that window key, and the view closes the window on Escape itself.
+
+`skychart/pu_main.pas` shows the layout where it creates the window, under
+`{$ifdef LCLCocoa}`, and only when the Swift object is linked; it then opens
+the page's More options panel, so the controls on it report themselves shown.
+Without it, and on other systems, the Lazarus page shows as before. `skychart/Makefile.in`
+lists the two Swift sources with the others.
+
+The prior reviewed blobs were `4b1a8915289002baa9604a795a2dd61143fc24a9` for
+`pu_main.pas` and `e57dcc32a88511b73eb3e5739d2b2d396805ef87` for `Makefile.in`.

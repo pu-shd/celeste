@@ -45,6 +45,9 @@ inside it:
   Show coordinates grid off redraws the chart while the window is open, and
   turning it back on redraws it again; the close button closes Display and
   Escape closes Date / time;
+- Setup > Date / time is a SwiftUI form in three tabs over the hidden Lazarus
+  page; with Use system time turned off its 0h button redraws the chart while
+  the window is open, and Escape closes the window;
 - Setup > Manage tool box script has no Close button, and Escape closes it;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
