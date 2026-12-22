@@ -303,9 +303,12 @@ begin
   Check(ShowNativeSetup(Form, Page, 'no such layout') = nil, 'an unknown layout is refused');
   Check(Page.Visible, 'a refused layout leaves the page');
   Form.Caption := 'Chart, coordinates';
-  Setup := ShowNativeSetup(Form, Page, 'datetime', 'Chart Features');
+  Setup := ShowNativeSetup(Form, Page, 'datetime', 'Date & Time');
   Check(Setup <> nil, 'with the Swift object the Date / time layout exists');
-  Check(Form.Caption = 'Chart Features', 'a title names the window');
+  // Cocoa reads the caption back from the window, where the doubled
+  // ampersand shows as one.
+  Check(String(NSView(Form.Handle).window.title.UTF8String) = 'Date & Time',
+    'a title names the window and shows its ampersand');
   Check(not Page.Visible, 'the Lazarus page is hidden behind it');
   Check((Form.ClientWidth > 400) and (Form.ClientHeight > 300), 'the window takes the layout''s size');
   Form.Show;
@@ -315,7 +318,8 @@ begin
   Form.Caption := 'Chart, coordinates';
   Form.Show;
   Application.ProcessMessages;
-  Check(Form.Caption = 'Chart Features', 'the title stays when the form sets its caption again');
+  Check(String(NSView(Form.Handle).window.title.UTF8String) = 'Date & Time',
+    'the title stays when the form sets its caption again');
   Before := Page.Presses;
   Setup.Reload;
   Check(Page.Presses = Before, 'reloading reads the page without acting on it');
