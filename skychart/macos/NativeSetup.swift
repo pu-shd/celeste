@@ -16,6 +16,7 @@ protocol SetupControls: NSObjectProtocol {
     @objc(indexOf:) func index(of name: String) -> Int
     @objc(setIndex:of:) func setIndex(_ value: Int, of name: String)
     @objc(itemsOf:) func items(of name: String) -> [String]
+    @objc(pictureOf:) func picture(of name: String) -> Data
     @objc(itemCheckedOf:at:) func itemChecked(of name: String, at item: Int) -> Bool
     @objc(setItemChecked:of:at:) func setItemChecked(_ value: Bool, of name: String, at item: Int)
     @objc(positionOf:) func position(of name: String) -> Int
@@ -38,12 +39,27 @@ final class SetupModel: ObservableObject {
     /// Text being typed in a field, by control, until editing ends. View
     /// state lives here: the build VM's toolchain cannot expand @State.
     @Published var drafts: [String: String] = [:]
+    /// Numbers the view keeps, such as a map's zoom, by name.
+    @Published var numbers: [String: Double] = [:]
+    /// Pictures by control: large, so read once each time the window shows
+    /// and after a button, which may load another.
+    private var pictures: [String: NSImage] = [:]
 
     init(controls: SetupControls) {
         self.controls = controls
     }
 
     func reload() { revision &+= 1 }
+
+    func picture(_ name: String) -> NSImage? {
+        if let image = pictures[name] { return image }
+        let data = controls.picture(of: name)
+        guard !data.isEmpty, let image = NSImage(data: data) else { return nil }
+        pictures[name] = image
+        return image
+    }
+
+    func forgetPictures() { pictures.removeAll() }
 
     func text(_ name: String) -> String { controls.text(of: name) }
 
@@ -83,6 +99,7 @@ final class SetupModel: ObservableObject {
 
     func press(_ name: String) {
         controls.press(name)
+        forgetPictures()
         reload()
     }
 
@@ -471,6 +488,8 @@ final class NativeSetup: NSObject {
         switch layout {
         case "datetime":
             return NativeSetup(model: model, content: AnyView(DateTimeSetup(model: model)))
+        case "observatory":
+            return NativeSetup(model: model, content: AnyView(ObservatorySetup(model: model)))
         default:
             return nil
         }
@@ -478,5 +497,9 @@ final class NativeSetup: NSObject {
 
     @objc var view: NSView { hosting }
     @objc var fittingSize: NSSize { hosting.fittingSize }
-    @objc func reload() { model.reload() }
+    /// Reads the page again as the window shows, its pictures too.
+    @objc func reload() {
+        model.forgetPictures()
+        model.reload()
+    }
 }

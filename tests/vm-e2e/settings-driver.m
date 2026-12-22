@@ -392,6 +392,78 @@ static void PostKey(NSString *characters, unsigned short keyCode, NSEventModifie
     [NSApp postEvent:event atStart:NO];
 }
 
+/// The segmented control in window whose segments are labelled labels.
+static NSSegmentedControl *Segments(NSWindow *window, NSArray<NSString *> *labels) {
+    for (NSSegmentedControl *control in ViewsOf(window, [NSSegmentedControl class])) {
+        NSMutableArray *found = [NSMutableArray array];
+        for (NSInteger i = 0; i < control.segmentCount; i++)
+            [found addObject:[control labelForSegment:i] ?: @""];
+        if ([found isEqualToArray:labels]) return control;
+    }
+    return nil;
+}
+
+/// Chooses segment in control as a click does: SwiftUI reads the choice in
+/// the control's action.
+static void ChooseSegment(NSSegmentedControl *control, NSInteger segment) {
+    control.selectedSegment = segment;
+    [NSApp sendAction:control.action to:control.target from:control];
+}
+
+/// Setup > Observatory is a SwiftUI form in two tabs over the hidden Lazarus
+/// page. Turning the latitude to the other hemisphere redraws the chart while
+/// the window is open; it is turned back, and Escape closes the window.
+static void CheckObservatory(void (^next)(void)) {
+    After(3, ^{
+        NSWindow *window = ModalTitled(@"Observatory");
+        BOOL hosted = NO;
+        for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        NSMutableArray *tabs = [NSMutableArray array];
+        for (NSTabView *tabView in window ? ViewsOf(window, [NSTabView class]) : @[])
+            for (NSTabViewItem *item in tabView.tabViewItems)
+                if (item.label.length) [tabs addObject:Plain(item.label)];
+        NSSegmentedControl *hemisphere = window ? Segments(window, @[ @"N", @"S" ]) : nil;
+        Record(@"setup.observatory.native", hosted && tabs.count == 2 && hemisphere,
+            [NSString stringWithFormat:@"hosting %@, tabs %@, N/S %@", hosted ? @"yes" : @"no",
+                [tabs componentsJoinedByString:@"/"], hemisphere ? @"shown" : @"missing"]);
+        NSInteger was = hemisphere.selectedSegment;
+        NSData *before = ChartImage();
+        if (hemisphere) ChooseSegment(hemisphere, 1 - was);
+        After(2.5, ^{
+            NSData *after = ChartImage();
+            Record(@"setup.observatory.live_apply",
+                hemisphere && hemisphere.selectedSegment == 1 - was && before && after &&
+                    ![before isEqualToData:after],
+                [NSString stringWithFormat:@"segment %ld -> %ld, chart %@", (long)was,
+                    (long)hemisphere.selectedSegment,
+                    [before isEqualToData:after] ? @"unchanged" : @"redrawn"]);
+            if (hemisphere) ChooseSegment(Segments(window, @[ @"N", @"S" ]), was);
+            After(2.5, ^{
+                // Kept with the run's results to review the layout, once the
+                // map has been drawn.
+                if (window) SaveWindowImage(window, @"observatory.png");
+                NSTabView *pages = window ? ViewsOf(window, [NSTabView class]).firstObject : nil;
+                if (pages.numberOfTabViewItems > 1) {
+                    [pages selectTabViewItemAtIndex:1];
+                    [window.contentView layoutSubtreeIfNeeded];
+                    [window displayIfNeeded];
+                    SaveWindowImage(window, @"observatory-horizon.png");
+                }
+                if (window) PostKey(@"\x1b", 53, 0);
+                After(1.5, ^{
+                    Record(@"setup.observatory.escape_closes",
+                        window && !ModalTitled(@"Observatory"), WindowList());
+                    if (window.isVisible) [window performClose:nil];
+                });
+            });
+        });
+    });
+    if (!OpenMenuItem(@"Setup", @"Observatory"))
+        Record(@"setup.observatory.native", NO, @"no menu item");
+    After(1, next);
+}
+
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
 /// redraws the chart as soon as Show coordinates grid changes, and its close
 /// button closes it. Escape closes Setup > Date / time and the tool box
@@ -516,7 +588,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                 });
                 if (!OpenMenuItem(@"Setup", @"Manage tool box script"))
                     Record(@"toolbox.no_close", NO, @"no menu item");
-                After(1, next);
+                After(1, ^{ CheckObservatory(next); });
             });
         });
     });
@@ -1114,7 +1186,9 @@ static NSWindow *WindowTitled(NSString *title) {
 /// Saves window's content, drawn in-process, as name in the work folder for a
 /// look; no screen capture.
 static void SaveWindowImage(NSWindow *window, NSString *name) {
-    NSView *view = window.contentView;
+    // The frame view, which draws the window's background: alone, the
+    // content view of a SwiftUI form leaves its backgrounds black.
+    NSView *view = window.contentView.superview ?: window.contentView;
     if (!view) return;
     NSBitmapImageRep *rep = [view bitmapImageRepForCachingDisplayInRect:view.bounds];
     [view cacheDisplayInRect:view.bounds toBitmapImageRep:rep];

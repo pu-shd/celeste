@@ -49,6 +49,9 @@ inside it:
   page; with Use system time turned off its 0h button redraws the chart while
   the window is open, and Escape closes the window;
 - Setup > Manage tool box script has no Close button, and Escape closes it;
+- Setup > Observatory is a SwiftUI form in two tabs over the hidden Lazarus
+  page; choosing the other hemisphere redraws the chart while the window is
+  open (it is then turned back), and Escape closes the window;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it asks to save that chart: Cancel keeps it and

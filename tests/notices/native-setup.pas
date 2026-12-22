@@ -11,6 +11,9 @@ program NativeSetupTest;
     check groups and check lists, whose setters run none, and radio groups
     exactly once, so
     the page's rules (date rollover, enabling fields) still apply;
+  - a field's OnExit running when the SwiftUI field hands over its text,
+    as Observatory's latitude and longitude apply then, and an image's
+    picture read for the Observatory map;
   - disabled controls and arrows not acting, and unknown names doing nothing
     rather than failing;
   - without the Swift object the Lazarus page stays; with it, the SwiftUI
@@ -20,7 +23,7 @@ program NativeSetupTest;
 {$mode objfpc}{$H+}
 {$modeswitch objectivec1}
 
-uses Interfaces, Classes, Forms, Controls, StdCtrls, ExtCtrls, ComCtrls, CheckLst,
+uses Interfaces, Classes, Forms, Controls, Graphics, StdCtrls, ExtCtrls, ComCtrls, CheckLst,
   SysUtils, CocoaAll, cu_native_setup;
 
 var
@@ -51,9 +54,11 @@ type
     Note: TLabel;
     Inner: TPanel;
     Hidden: TEdit;
-    Changes, Selects, Clicks, Items, Steps, Presses, Closes: Integer;
+    Map: TImage;
+    Exits, Changes, Selects, Clicks, Items, Steps, Presses, Closes: Integer;
     LastStep: TUDBtnType;
     procedure Changed(Sender: TObject);
+    procedure Exited(Sender: TObject);
     procedure Selected(Sender: TObject);
     procedure Clicked(Sender: TObject);
     procedure ItemClicked(Sender: TObject; Index: Integer);
@@ -64,6 +69,7 @@ type
   end;
 
 procedure TPage.Changed(Sender: TObject); begin Inc(Changes); end;
+procedure TPage.Exited(Sender: TObject); begin Inc(Exits); end;
 procedure TPage.Selected(Sender: TObject); begin Inc(Selects); end;
 procedure TPage.Clicked(Sender: TObject); begin Inc(Clicks); end;
 procedure TPage.ItemClicked(Sender: TObject; Index: Integer); begin Inc(Items); end;
@@ -91,6 +97,7 @@ begin
   Edit := TEdit.Create(Self);
   Place(Edit, 'Edit', Self);
   Edit.OnChange := @Changed;
+  Edit.OnExit := @Exited;
   Box := TCheckBox.Create(Self);
   Place(Box, 'Box', Self);
   Box.Caption := '&Use system time ';
@@ -133,6 +140,11 @@ begin
   Place(Inner, 'Inner', Self);
   Hidden := TEdit.Create(Self);
   Place(Hidden, 'Hidden', Inner);
+  Map := TImage.Create(Self);
+  Place(Map, 'Map', Self);
+  Map.Picture.Bitmap.SetSize(4, 2);
+  // Sized alone a bitmap holds no pixels yet and reads as empty.
+  Map.Picture.Bitmap.Canvas.Pixels[0, 0] := clRed;
 end;
 
 var
@@ -160,11 +172,16 @@ begin
 
     Bridge.SetText('Edit', '2026');
     Check((Page.Edit.Text = '2026') and (Page.Changes = 1), 'setting a field runs OnChange');
+    Check(Page.Exits = 1, 'handing over a field''s text runs OnExit, as leaving it does');
     Bridge.SetText('Edit', '2026');
-    Check(Page.Changes = 1, 'setting the same text runs nothing');
+    Check((Page.Changes = 1) and (Page.Exits = 1), 'setting the same text runs nothing');
     Check(Bridge.Text('Edit') = '2026', 'a field reads its text');
     Check(Bridge.Text('Note') = '12:00 UT', 'a label reads its caption');
     Check(Bridge.Text('Box') = '&Use system time ', 'a check box reads its caption');
+
+    Check(Length(Bridge.Picture('Map')) > 0, 'an image gives its picture');
+    Check((Length(Bridge.Picture('Edit')) = 0) and (Length(Bridge.Picture('Missing')) = 0),
+      'a control without a picture gives none');
 
     Bridge.SetChecked('Box', True);
     Check(Page.Box.Checked and Bridge.Checked('Box') and (Page.Clicks = 1),

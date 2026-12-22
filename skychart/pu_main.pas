@@ -6004,6 +6004,9 @@ begin
     // saves the site to the favorites, so that part runs once, at close.
     TLiveSettings.Attach(ConfigObservatory, ConfigObservatory.Panel1,
       ApplyConfigObservatory, ConfigObservatory.Button2Click);
+    // Laid out with SwiftUI when the Swift object is linked; the page stays,
+    // hidden, and does the work.
+    ShowNativeSetup(ConfigObservatory, ConfigObservatory.f_config_observatory1, 'observatory');
 {$endif}
     ConfigObservatory.f_config_observatory1.PageControl1.ShowTabs := True;
     ConfigObservatory.f_config_observatory1.PageControl1.PageIndex := 0;
