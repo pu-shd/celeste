@@ -14,6 +14,10 @@ program NativeSetupTest;
   - a field's OnExit running when the SwiftUI field hands over its text,
     as Observatory's latitude and longitude apply then, and an image's
     picture read for the Observatory map;
+  - an angle field (like Celeste's TRaDec) read through its published Text
+    and set through its published Value, running its OnChange, and a
+    pop-up whose text was set to an item reading as that item, as Chart
+    Features' grid spacing and projections need;
   - disabled controls and arrows not acting, and unknown names doing nothing
     rather than failing;
   - without the Swift object the Lazarus page stays; with it, the SwiftUI
@@ -40,6 +44,24 @@ begin
 end;
 
 type
+  { Stands in for Celeste's TRaDec: a panel with a published number. }
+  TAngle = class(TPanel)
+  private
+    FValue: Double;
+    FOnChange: TNotifyEvent;
+    function GetText: string;
+  published
+    property Value: Double read FValue write FValue;
+    property Text: string read GetText;
+    property OnChange: TNotifyEvent read FOnChange write FOnChange;
+  end;
+
+function TAngle.GetText: string;
+begin
+  Result := FormatFloat('0.00', FValue) + 'd';
+end;
+
+type
   TPage = class(TPanel)
   public
     Edit: TEdit;
@@ -55,6 +77,8 @@ type
     Inner: TPanel;
     Hidden: TEdit;
     Map: TImage;
+    Angle: TAngle;
+    Projection: TComboBox;
     Exits, Changes, Selects, Clicks, Items, Steps, Presses, Closes: Integer;
     LastStep: TUDBtnType;
     procedure Changed(Sender: TObject);
@@ -143,6 +167,12 @@ begin
   Map := TImage.Create(Self);
   Place(Map, 'Map', Self);
   Map.Picture.Bitmap.SetSize(4, 2);
+  Angle := TAngle.Create(Self);
+  Place(Angle, 'Angle', Self);
+  Angle.OnChange := @Changed;
+  Projection := TComboBox.Create(Self);
+  Place(Projection, 'Projection', Self);
+  Projection.Items.CommaText := 'HAI,MER,CAR';
   // Sized alone a bitmap holds no pixels yet and reads as empty.
   Map.Picture.Bitmap.Canvas.Pixels[0, 0] := clRed;
 end;
@@ -182,6 +212,21 @@ begin
     Check(Length(Bridge.Picture('Map')) > 0, 'an image gives its picture');
     Check((Length(Bridge.Picture('Edit')) = 0) and (Length(Bridge.Picture('Missing')) = 0),
       'a control without a picture gives none');
+
+    Page.Changes := 0;
+    Page.Angle.Value := 10;
+    Check(Bridge.Text('Angle') = '10.00d', 'an angle field reads its published text');
+    Bridge.SetText('Angle', '0.5');
+    Check((Page.Angle.Value = 0.5) and (Page.Changes = 1), 'setting an angle field runs OnChange');
+    Bridge.SetText('Angle', '0.5');
+    Bridge.SetText('Angle', 'half');
+    Check((Page.Angle.Value = 0.5) and (Page.Changes = 1),
+      'the same or an unreadable number runs nothing');
+    Page.Changes := 0;
+
+    Page.Projection.ItemIndex := -1;
+    Page.Projection.Text := 'MER';
+    Check(Bridge.Index('Projection') = 1, 'a pop-up whose text is an item reads as that item');
 
     Bridge.SetChecked('Box', True);
     Check(Page.Box.Checked and Bridge.Checked('Box') and (Page.Clicks = 1),
@@ -257,13 +302,20 @@ begin
 
   Check(ShowNativeSetup(Form, Page, 'no such layout') = nil, 'an unknown layout is refused');
   Check(Page.Visible, 'a refused layout leaves the page');
-  Setup := ShowNativeSetup(Form, Page, 'datetime');
+  Form.Caption := 'Chart, coordinates';
+  Setup := ShowNativeSetup(Form, Page, 'datetime', 'Chart Features');
   Check(Setup <> nil, 'with the Swift object the Date / time layout exists');
+  Check(Form.Caption = 'Chart Features', 'a title names the window');
   Check(not Page.Visible, 'the Lazarus page is hidden behind it');
   Check((Form.ClientWidth > 400) and (Form.ClientHeight > 300), 'the window takes the layout''s size');
   Form.Show;
   Application.ProcessMessages;
   Check(NSView(Form.Handle).subviews.count > 0, 'the SwiftUI view is in the window');
+  Form.Hide;
+  Form.Caption := 'Chart, coordinates';
+  Form.Show;
+  Application.ProcessMessages;
+  Check(Form.Caption = 'Chart Features', 'the title stays when the form sets its caption again');
   Before := Page.Presses;
   Setup.Reload;
   Check(Page.Presses = Before, 'reloading reads the page without acting on it');
