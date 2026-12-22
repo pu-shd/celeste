@@ -148,6 +148,7 @@ if [ "$widget" = cocoa ]; then
     "$project_root/skychart/macos/ChartTabs.swift" "$project_root/skychart/macos/WindowToolbar.swift" \
     "$project_root/skychart/macos/ExtraTools.swift" "$project_root/skychart/macos/ToolbarPalette.swift" \
     "$project_root/skychart/macos/ChartPrint.swift" "$project_root/skychart/macos/AdvancedSearch.swift" \
+    "$project_root/skychart/macos/NativeSetup.swift" "$project_root/skychart/macos/SetupDateTime.swift" \
     "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
@@ -229,6 +230,12 @@ if [ "$widget" = cocoa ]; then
   "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/chart-print.pas
   "$binary_root/chart-print" | grep -Ex "PASS: [0-9]+ chart print checks"
+  # Setup > Date / time is laid out with SwiftUI; without Swift, the Lazarus page stays.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/native-setup.pas
+  "$binary_root/native-setup" | grep -Fx "PASS: without the Swift object Setup windows keep their Lazarus pages"
+  "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
+    "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/native-setup.pas
+  "$binary_root/native-setup" | grep -Ex "PASS: [0-9]+ native setup checks"
   # Edit > Advanced search is a native Find panel; without Swift, the search window stays.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/search-panel.pas
   "$binary_root/search-panel" | grep -Fx "PASS: without the Swift object Celeste keeps its search window"
