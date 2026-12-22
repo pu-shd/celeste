@@ -464,6 +464,58 @@ static void CheckObservatory(void (^next)(void)) {
     After(1, next);
 }
 
+/// Setup > Chart, coordinates is Chart Features on macOS: a SwiftUI window in
+/// six tabs over the hidden Lazarus page. Show the compass rose, on the Grid spacing tab,
+/// redraws the chart while the window is open; it is turned back, each tab is
+/// kept as a picture to review the layout, and Escape closes the window.
+static void CheckChartFeatures(void (^next)(void)) {
+    After(3, ^{
+        NSWindow *window = ModalTitled(@"Chart Features");
+        BOOL hosted = NO;
+        for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        NSTabView *pages = window ? ViewsOf(window, [NSTabView class]).firstObject : nil;
+        NSMutableArray *tabs = [NSMutableArray array];
+        for (NSTabViewItem *item in pages.tabViewItems)
+            if (item.label.length) [tabs addObject:Plain(item.label)];
+        Record(@"setup.chart.native", hosted && tabs.count == 6,
+            window ? [NSString stringWithFormat:@"hosting %@, tabs %@", hosted ? @"yes" : @"no",
+                         [tabs componentsJoinedByString:@"/"]]
+                   : WindowList());
+        NSButton *rose = window ? CheckboxOnTabs(window, @"Show the compass rose") : nil;
+        NSControlStateValue was = rose.state;
+        NSData *before = ChartImage();
+        [rose performClick:nil];
+        After(2.5, ^{
+            NSData *after = ChartImage();
+            NSButton *now = window ? CheckboxOnTabs(window, @"Show the compass rose") : nil;
+            Record(@"setup.chart.live_apply",
+                rose && now.state != was && before && after && ![before isEqualToData:after],
+                [NSString stringWithFormat:@"compass rose %@, chart %@",
+                    rose ? (now.state == was ? @"unchanged" : @"toggled") : @"missing",
+                    [before isEqualToData:after] ? @"unchanged" : @"redrawn"]);
+            [now performClick:nil];
+            After(2.5, ^{
+                for (NSInteger i = 0; i < pages.numberOfTabViewItems; i++) {
+                    [pages selectTabViewItemAtIndex:i];
+                    [window.contentView layoutSubtreeIfNeeded];
+                    [window displayIfNeeded];
+                    SaveWindowImage(window, [NSString stringWithFormat:@"chart-%ld.png", (long)i + 1]);
+                }
+                if (window) PostKey(@"\x1b", 53, 0);
+                After(1.5, ^{
+                    Record(@"setup.chart.escape_closes",
+                        window && !ModalTitled(@"Chart Features"), WindowList());
+                    if (window.isVisible) [window performClose:nil];
+                });
+            });
+        });
+    });
+    if (!OpenMenuItem(@"Setup", @"Chart Features"))
+        Record(@"setup.chart.native", NO, @"no menu item");
+    After(1, next);
+}
+
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
 /// redraws the chart as soon as Show coordinates grid changes, and its close
 /// button closes it. Escape closes Setup > Date / time and the tool box
@@ -588,7 +640,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                 });
                 if (!OpenMenuItem(@"Setup", @"Manage tool box script"))
                     Record(@"toolbox.no_close", NO, @"no menu item");
-                After(1, ^{ CheckObservatory(next); });
+                After(1, ^{ CheckObservatory(^{ CheckChartFeatures(next); }); });
             });
         });
     });
