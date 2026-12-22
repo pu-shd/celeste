@@ -233,6 +233,72 @@ struct SetupField: View {
     }
 }
 
+/// An angle field, Celeste's TRaDec: shown as 10°30′00″ or 1h30m00s, and
+/// typed as up to three numbers (degrees or hours, minutes, seconds) with any
+/// marks between them. The page gets the angle as a decimal.
+struct SetupAngleField: View {
+    @ObservedObject var model: SetupModel
+    let name: String
+    let hours: Bool
+    var width: CGFloat = 110
+
+    var body: some View {
+        let shown = SetupAngle.display(model.text(name), hours: hours)
+        TextField(
+            model.label(name),
+            text: Binding(
+                get: { model.drafts[name] ?? shown },
+                set: { model.drafts[name] = $0 }),
+            onEditingChanged: { editing in
+                if !editing { commit() }
+            },
+            onCommit: commit
+        )
+        .labelsHidden()
+        .multilineTextAlignment(.trailing)
+        .frame(width: width)
+        .disabled(!model.enabled(name))
+        .accessibilityIdentifier("setup." + name)
+    }
+
+    private func commit() {
+        guard let typed = model.drafts.removeValue(forKey: name) else { return }
+        if let value = SetupAngle.value(typed) {
+            model.commit(name, String(value))
+        } else {
+            model.reload()
+        }
+    }
+}
+
+enum SetupAngle {
+    static func parts(_ text: String) -> [Double] {
+        text.components(separatedBy: CharacterSet(charactersIn: "0123456789.").inverted)
+            .filter { !$0.isEmpty }
+            .compactMap(Double.init)
+    }
+
+    /// TRaDec's text, 010d30m00s or 01h30m00s, with the Mac's marks.
+    static func display(_ text: String, hours: Bool) -> String {
+        let numbers = parts(text)
+        guard numbers.count == 3 else { return text }
+        let minutes = String(format: "%02d", Int(numbers[1]))
+        let seconds = String(format: "%02d", Int(numbers[2].rounded()))
+        return hours
+            ? "\(Int(numbers[0]))h\(minutes)m\(seconds)s"
+            : "\(Int(numbers[0]))°\(minutes)′\(seconds)″"
+    }
+
+    /// Degrees or hours, then minutes and seconds; nil when none was typed.
+    static func value(_ typed: String) -> Double? {
+        let numbers = parts(typed)
+        guard let first = numbers.first else { return nil }
+        let minutes = numbers.count > 1 ? numbers[1] : 0
+        let seconds = numbers.count > 2 ? numbers[2] : 0
+        return first + minutes / 60 + seconds / 3600
+    }
+}
+
 /// A number field with the page's up-down arrows beside it.
 struct SetupStepperField: View {
     @ObservedObject var model: SetupModel
@@ -310,8 +376,11 @@ struct SetupToggle: View {
 
     var body: some View {
         let checked = model.checked(name)
+        // A caption broken over lines on the page reads as one line beside a
+        // Mac checkbox.
+        let title = model.label(name).split(whereSeparator: \.isNewline).joined(separator: " ")
         SetupNSButton(
-            title: model.label(name), identifier: "setup." + name, checkbox: true,
+            title: title, identifier: "setup." + name, checkbox: true,
             isOn: checked.wrappedValue, enabled: model.enabled(name)
         ) { checked.wrappedValue = $0 }
         .fixedSize()
@@ -490,6 +559,8 @@ final class NativeSetup: NSObject {
             return NativeSetup(model: model, content: AnyView(DateTimeSetup(model: model)))
         case "observatory":
             return NativeSetup(model: model, content: AnyView(ObservatorySetup(model: model)))
+        case "chart":
+            return NativeSetup(model: model, content: AnyView(ChartFeaturesSetup(model: model)))
         default:
             return nil
         }
