@@ -319,6 +319,8 @@ static void CheckSetupGeneral(void (^next)(void)) {
     });
 }
 
+static void SaveWindowImage(NSWindow *window, NSString *name);
+
 /// The visible button titled title in window, or nil; hidden ones do not count.
 static NSButton *ShownButton(NSWindow *window, NSString *title) {
     for (NSButton *button in ViewsOf(window, [NSButton class]))
@@ -379,6 +381,17 @@ static void PressKey(NSString *characters, unsigned short keyCode, NSEventModifi
     [NSApp sendEvent:event];
 }
 
+/// Queues a key press, as typing does, for the key or modal window.
+static void PostKey(NSString *characters, unsigned short keyCode, NSEventModifierFlags flags) {
+    NSWindow *key = NSApp.keyWindow ?: NSApp.modalWindow;
+    NSEvent *event = [NSEvent keyEventWithType:NSEventTypeKeyDown location:NSZeroPoint
+        modifierFlags:flags timestamp:[[NSProcessInfo processInfo] systemUptime]
+        windowNumber:key.windowNumber context:nil characters:characters
+        charactersIgnoringModifiers:characters isARepeat:NO keyCode:keyCode];
+    Log(@"queued key %u with \"%@\" in front", keyCode, key.title);
+    [NSApp postEvent:event atStart:NO];
+}
+
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
 /// redraws the chart as soon as Show coordinates grid changes, and its close
 /// button closes it. Escape closes Setup > Date / time and the tool box
@@ -426,13 +439,57 @@ static void CheckSetupWindows(void (^next)(void)) {
                 NSString *buttons = time ? DialogButtons(time) : @"no window";
                 Record(@"setup.time.no_buttons", time && buttons.length == 0,
                     time ? (buttons.length ? buttons : @"none") : WindowList());
-                if (time) PressKey(@"\x1b", 53, 0);
-                After(1.5, ^{
-                    // Recorded before the fallback close, which only keeps the run going.
-                    Record(@"setup.time.escape_closes", time && !ModalTitled(@"Date / time"),
-                        WindowList());
-                    // Only this window: the next check may have opened its own.
-                    if (time.isVisible) [time performClose:nil];
+                // Laid out with SwiftUI: a hosting view holds three tabs, and
+                // the Lazarus page's own fields are hidden behind it.
+                NSView *hosting = nil;
+                for (NSView *view in time ? ViewsOf(time, [NSView class]) : @[])
+                    if (!hosting && [NSStringFromClass(view.class) containsString:@"NSHostingView"])
+                        hosting = view;
+                BOOL hosted = hosting != nil;
+                NSMutableArray *tabs = [NSMutableArray array];
+                for (NSTabView *tabView in time ? ViewsOf(time, [NSTabView class]) : @[])
+                    for (NSTabViewItem *item in tabView.tabViewItems)
+                        if (item.label.length) [tabs addObject:Plain(item.label)];
+                NSButton *midnight = time ? ShownButton(time, @"0h") : nil;
+                Record(@"setup.time.native", hosted && tabs.count == 3 && midnight,
+                    [NSString stringWithFormat:@"hosting %@, tabs %@, 0h %@", hosted ? @"yes" : @"no",
+                        [tabs componentsJoinedByString:@"/"], midnight ? @"shown" : @"missing"]);
+                // Kept with the run's results to review the layout.
+                if (time) SaveWindowImage(time, @"datetime.png");
+                // 0h is disabled while the chart follows the system clock.
+                NSButton *system = time ? ShownButton(time, @"Use system time (UT)") : nil;
+                BOOL following = system.state == NSControlStateValueOn;
+                // performClick:, as the app is not active in the VM: a mouse
+                // click on a window that is not key may only bring it forward.
+                if (following) [system performClick:nil];
+                After(2, ^{
+                    NSData *before = ChartImage();
+                    // Found again: SwiftUI may have made a new button
+                    // when the page enabled it.
+                    NSButton *zero = ShownButton(time, @"0h");
+                    BOOL pressed = zero.enabled && zero.window == time;
+                    if (pressed) [zero performClick:nil];
+                    After(2.5, ^{
+                        NSData *after = ChartImage();
+                        Record(@"setup.time.native_apply", pressed && before && after &&
+                                ![before isEqualToData:after],
+                            [NSString stringWithFormat:@"following %d, pressed %d, chart %@",
+                                following, pressed,
+                                [before isEqualToData:after] ? @"unchanged" : @"redrawn"]);
+                        if (following) [ShownButton(time, @"Use system time (UT)") performClick:nil];
+                        After(2, ^{
+                            // Queued, as a typed key is, so the window's own
+                            // key handling sees it.
+                            if (time) PostKey(@"\x1b", 53, 0);
+                            After(1.5, ^{
+                                // Recorded before the fallback close, which only keeps the run going.
+                                Record(@"setup.time.escape_closes", time && !ModalTitled(@"Date / time"),
+                                    WindowList());
+                                // Only this window: the next check may have opened its own.
+                                if (time.isVisible) [time performClose:nil];
+                            });
+                        });
+                    });
                 });
             });
             if (!OpenMenuItem(@"Setup", @"Date / time")) Record(@"setup.time.no_buttons", NO, @"no menu item");
