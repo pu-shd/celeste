@@ -38,8 +38,6 @@ final class SetupModel: ObservableObject {
     /// Text being typed in a field, by control, until editing ends. View
     /// state lives here: the build VM's toolchain cannot expand @State.
     @Published var drafts: [String: String] = [:]
-    /// Disclosure groups that are open, by name.
-    @Published var expanded: Set<String> = []
 
     init(controls: SetupControls) {
         self.controls = controls
@@ -76,14 +74,6 @@ final class SetupModel: ObservableObject {
     func commitDraft(_ name: String) {
         guard let value = drafts.removeValue(forKey: name) else { return }
         commit(name, value)
-    }
-
-    func isExpanded(_ name: String) -> Binding<Bool> {
-        Binding(
-            get: { self.expanded.contains(name) },
-            set: {
-                if $0 { self.expanded.insert(name) } else { self.expanded.remove(name) }
-            })
     }
 
     func commit(_ name: String, _ value: String) {
@@ -374,16 +364,25 @@ struct SetupChecks: View {
 
     var body: some View {
         let items = model.items(name)
-        LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: columns),
-            alignment: .leading, spacing: 6
-        ) {
-            ForEach(items.indices, id: \.self) { index in
-                Toggle(items[index], isOn: model.item(name, index))
-                    .accessibilityIdentifier("setup.\(name).\(index)")
+        let rows = stride(from: 0, to: items.count, by: max(columns, 1)).map {
+            Array($0..<min($0 + columns, items.count))
+        }
+        // One line holds the boxes at their own width; columns of several
+        // lines share the width. Titles never wrap, and the first line's
+        // baseline meets the row's label.
+        let column: CGFloat? = rows.count > 1 ? width / CGFloat(columns) - 12 : nil
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(rows, id: \.self) { row in
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    ForEach(row, id: \.self) { index in
+                        Toggle(items[index], isOn: model.item(name, index))
+                            .fixedSize()
+                            .frame(minWidth: column, alignment: .leading)
+                            .accessibilityIdentifier("setup.\(name).\(index)")
+                    }
+                }
             }
         }
-        .frame(width: width, alignment: .leading)
         .disabled(!model.enabled(name))
     }
 }

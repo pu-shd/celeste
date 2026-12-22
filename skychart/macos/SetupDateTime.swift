@@ -80,44 +80,29 @@ private struct DateTimePage: View {
                 Text(model.label("Label142"))
             }
             SetupDivider()
-            SetupRow("") {
-                DisclosureGroup(model.label("Button4"), isExpanded: model.isExpanded("Button4")) {
-                    MoreTimeOptions(model: model)
-                        .padding(.top, 8)
-                }
-                .frame(width: 520, alignment: .leading)
-                .accessibilityIdentifier("setup.Button4")
-            }
-        }
-    }
-}
-
-/// ΔT (TT − UT) and the first day of the Gregorian calendar.
-private struct MoreTimeOptions: View {
-    @ObservedObject var model: SetupModel
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(model.label("Label135") + ":")
+            SetupRow(model.label("Label135")) {
                 Text(model.text("Tdt_Ut") + " " + model.label("Label136"))
                     .foregroundColor(.secondary)
             }
-            Text(model.label("Label150"))
-                .font(.footnote)
-                .foregroundColor(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            SetupRow("") {
                 SetupToggle(model: model, name: "CheckBox4")
-                SetupField(model: model, name: "dt_ut", width: 80)
+                SetupField(model: model, name: "dt_ut", width: 110)
                 Text(model.label("Label136"))
             }
-            if !model.label("dterr").isEmpty && model.shown("dterr") {
-                Text(model.label("dterr"))
+            SetupRow("") {
+                Text(model.label("Label150"))
                     .font(.footnote)
                     .foregroundColor(.secondary)
+                    .frame(width: 440, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            if !model.label("dterr").isEmpty && model.shown("dterr") {
+                SetupRow("") {
+                    SetupNote(text: model.label("dterr"))
+                }
+            }
+            // Its long label would widen the label column for every row.
+            SetupRow("") {
                 Text(model.label("Label12") + ":")
                 SetupField(model: model, name: "GregY", width: 56)
                 SetupField(model: model, name: "GregM", width: 36)

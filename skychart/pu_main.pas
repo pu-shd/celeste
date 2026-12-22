@@ -5350,8 +5350,10 @@ begin
     // No OK, Apply or Cancel: each change applies as it is made.
     TLiveSettings.Attach(ConfigTime, ConfigTime.Panel1, ConfigTime.Button2Click);
     // Laid out with SwiftUI when the Swift object is linked; the page stays,
-    // hidden, and does the work.
-    ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime');
+    // hidden, and does the work. The layout shows every option, so the
+    // page's More options panel is open for the controls on it.
+    if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime') <> nil then
+      ConfigTime.f_config_time1.Panel8.Visible := True;
 {$endif}
     ConfigTime.f_config_time1.PageControl1.ShowTabs := True;
     ConfigTime.f_config_time1.PageControl1.PageIndex := 0;

@@ -23,7 +23,7 @@ SUITE = (ROOT / "scripts/about-credit.sh").read_text(encoding="utf-8")
 # model call with the name first.
 NAMES = re.compile(
     r'(?:name|arrows): "(\w+)"'
-    r'|model\.(?:label|text|press|shown|enabled|items|index|isExpanded)\("(\w+)"'
+    r'|model\.(?:label|text|press|shown|enabled|items|index)\("(\w+)"'
     r'|controls\.(?:minimum|maximum)\(of: "(\w+)"'
     r'|model\.position\("(\w+)"'
 )
@@ -51,7 +51,8 @@ def test_date_time_window_uses_the_layout_on_macos_only() -> None:
     )
     assert (
         block
-        and "ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime');" in block.group(1)
+        and "if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime') <> nil then"
+        in block.group(1)
     )
     assert "cu_live_settings, cu_native_setup, cocoawsservice,{$endif}" in MAIN
     assert 'case "datetime":' in BRIDGE
@@ -120,3 +121,26 @@ def test_time_zone_popup_keeps_to_the_window() -> None:
     """The time zone list has long entries; sized to the longest, the popup
     widened the form and pushed the labels out of the window."""
     assert 'SetupPopup(model: model, name: "TZComboBox", maxWidth: 300)' in LAYOUT
+
+
+def test_every_option_shows_without_a_disclosure() -> None:
+    """On a Mac the window shows all of its options; ΔT and the start of
+    the Gregorian calendar were behind a More options disclosure."""
+    assert "DisclosureGroup" not in LAYOUT
+    assert 'model.label("Label135")' in LAYOUT
+    # The Gregorian start sits after the column: its long label would push
+    # every row right and the dividers out of the window.
+    assert 'Text(model.label("Label12") + ":")' in LAYOUT
+    # Those controls sit on the page's More options panel, which starts
+    # hidden; open, the ΔT error note shows when the page shows it.
+    assert "ConfigTime.f_config_time1.Panel8.Visible := True;" in MAIN
+
+
+def test_check_box_titles_stay_on_one_line() -> None:
+    """In a grid of equal columns Date format's Second wrapped before its
+    last letter, and the boxes sat below the row's label."""
+    checks = re.search(r"struct SetupChecks: View \{.*?\n\}", BRIDGE, re.S)
+    assert checks
+    assert "LazyVGrid" not in checks.group(0)
+    assert ".fixedSize()" in checks.group(0)
+    assert "HStack(alignment: .firstTextBaseline" in checks.group(0)

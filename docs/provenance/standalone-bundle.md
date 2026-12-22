@@ -617,8 +617,8 @@ Animation. Labels sit right-aligned in one column with the controls beside
 them, as in the Mac's own settings windows. Dates and times use number fields
 with stepper arrows, choices use pop-up menus and segmented controls, the
 objects to simulate are check boxes in columns, and ΔT and the start of the
-Gregorian calendar are under More options. Folder and program fields open the
-standard Open panel.
+Gregorian calendar show with the other time options rather than behind a More
+options button. Folder and program fields open the standard Open panel.
 
 The Lazarus page (`fu_config_time`) stays in the window, hidden, and does the
 work. `skychart/cu_native_setup.pas` lets the SwiftUI view read and set its
@@ -636,8 +636,9 @@ form's window each time it shows (showing it modally makes a new window) and
 makes that window key, and the view closes the window on Escape itself.
 
 `skychart/pu_main.pas` shows the layout where it creates the window, under
-`{$ifdef LCLCocoa}`, and only when the Swift object is linked. Without it, and
-on other systems, the Lazarus page shows as before. `skychart/Makefile.in`
+`{$ifdef LCLCocoa}`, and only when the Swift object is linked; it then opens
+the page's More options panel, so the controls on it report themselves shown.
+Without it, and on other systems, the Lazarus page shows as before. `skychart/Makefile.in`
 lists the two Swift sources with the others.
 
 The prior reviewed blobs were `4b1a8915289002baa9604a795a2dd61143fc24a9` for
