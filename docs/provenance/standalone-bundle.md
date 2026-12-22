@@ -698,3 +698,20 @@ upstream names. `skychart/Makefile.in` lists the Swift source with the others.
 
 The prior reviewed blobs were `a01dcaa223e49880484cbcf94e71c729bb156652` for
 `pu_main.pas` and `5ce8e3352e7483ac3b8fc2f6585225f63f3c8464` for `Makefile.in`.
+
+### Setup folded into the Chart menu on macOS
+
+"Setup" is not a Mac menu name, and the windows it lists set up the chart.
+On macOS, `skychart/pu_main.pas` moves the Setup window items, in their
+upstream order, to the end of the Chart menu after a separator, and moves
+Manage tool box script to the end of View > Tool box, beside the tool boxes
+it edits. The Setup menu, left with only items already hidden on macOS, is
+hidden. The items are moved at run time, under `{$ifdef LCLCocoa}`, so they
+keep their actions and captions and `pu_main.lfm` keeps upstream's Setup
+menu; Linux is unchanged.
+
+Date / time is named Date & Time, in its menu item and window title, in Mac
+title case; the menu caption doubles the ampersand so it shows.
+
+The prior reviewed blobs were `26a4a0facd24d7e039e036bb137ce54e231cf0a9` for
+`pu_main.pas` and `1a44254609a2fd5d0be681594bd1f5191035252b` for `Makefile.in`.

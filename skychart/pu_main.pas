@@ -3006,6 +3006,26 @@ begin
     MenuEditLabels.Visible := False;
     MenuEditToolbar.Visible := False;
     MenuResetLanguage.Visible := False;
+    // The Setup windows set up the chart, so on macOS they end the Chart
+    // menu after a separator, and Setup, left empty, goes: "Setup" is not a
+    // Mac menu name. Manage tool box script joins the tool boxes it edits in
+    // View > Tool box.
+    MacItem := TMenuItem.Create(Self);
+    MacItem.Caption := '-';
+    SubChart.Add(MacItem);
+    for MacMenu in [MenuDateConfig, MenuObsConfig, MenuChartConfig, MenuCatalogConfig,
+      MenuSolsysConfig, MenuDisplayConfig, MenuPictureConfig, MenuInternetConfig,
+      MenuCalendarConfig] do
+    begin
+      SubSetup.Remove(MacMenu);
+      SubChart.Add(MacMenu);
+    end;
+    MacItem := TMenuItem.Create(Self);
+    MacItem.Caption := '-';
+    SubToolbox.Add(MacItem);
+    SubSetup.Remove(MenuToolboxConfig);
+    SubToolbox.Add(MenuToolboxConfig);
+    SubSetup.Visible := False;
     // Command-F puts the cursor in the search field and Shift-Command-F opens
     // Advanced search, as Find and its options do in Mac apps. They are
     // Command keys whatever the shortcuts setting, since Control-F changes a
@@ -5352,7 +5372,7 @@ begin
     // Laid out with SwiftUI when the Swift object is linked; the page stays,
     // hidden, and does the work. The layout shows every option, so the
     // page's More options panel is open for the controls on it.
-    if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime') <> nil then
+    if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime', rsDateAndTime) <> nil then
       ConfigTime.f_config_time1.Panel8.Visible := True;
 {$endif}
     ConfigTime.f_config_time1.PageControl1.ShowTabs := True;
@@ -10523,6 +10543,10 @@ begin
   // Menu Setup
   SetupTime.Caption := accel + rsDateTime + Ellipsis;
   SetupTime.hint := rsSetDateAndTi;
+  {$ifdef LCLCocoa}
+  // A menu caption doubles an ampersand to show it.
+  SetupTime.Caption := accel + StringReplace(rsDateAndTime, '&', '&&', [rfReplaceAll]) + Ellipsis;
+  {$endif}
   SetupTime.Category := CatSetupOption;
   SetupObservatory.Caption := accel + rsObservatory + Ellipsis;
   SetupObservatory.hint := rsSetObservato;
