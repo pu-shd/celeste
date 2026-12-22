@@ -480,6 +480,14 @@ static void CheckSetupWindows(void (^next)(void)) {
                         After(2, ^{
                             // Queued, as a typed key is, so the window's own
                             // key handling sees it.
+                            // The Simulation tab too, for its rows of check boxes.
+                            NSTabView *pages = time ? ViewsOf(time, [NSTabView class]).firstObject : nil;
+                            if (pages.numberOfTabViewItems > 1) {
+                                [pages selectTabViewItemAtIndex:1];
+                                [time.contentView layoutSubtreeIfNeeded];
+                                [time displayIfNeeded];
+                                SaveWindowImage(time, @"datetime-simulation.png");
+                            }
                             if (time) PostKey(@"\x1b", 53, 0);
                             After(1.5, ^{
                                 // Recorded before the fallback close, which only keeps the run going.
