@@ -5569,6 +5569,9 @@ begin
 {$ifdef LCLCocoa}
     // No OK, Apply or Cancel: each change applies as it is made.
     TLiveSettings.Attach(ConfigChart, ConfigChart.Panel1, ConfigChart.Button4Click);
+    // Laid out with SwiftUI when the Swift object is linked, and named for
+    // what it sets; the page stays, hidden, and does the work.
+    ShowNativeSetup(ConfigChart, ConfigChart.f_config_chart1, 'chart', rsChartFeatures);
 {$endif}
     ConfigChart.f_config_chart1.PageControl1.ShowTabs := True;
     ConfigChart.f_config_chart1.PageControl1.PageIndex := 0;
@@ -10522,6 +10525,10 @@ begin
   SetupDisplay.Category := CatSetupOption;
   SetupChart.Caption := accel + rsChartCoordin + Ellipsis;
   SetupChart.Hint := rsChartCoordin;
+  {$ifdef LCLCocoa}
+  SetupChart.Caption := accel + rsChartFeatures + Ellipsis;
+  SetupChart.Hint := rsChartFeatures;
+  {$endif}
   SetupChart.Category := CatSetupOption;
   SetupCatalog.Caption := accel + rsCatalog + Ellipsis;
   SetupCatalog.Hint := rsCatalog;
