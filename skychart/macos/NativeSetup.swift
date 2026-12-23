@@ -38,6 +38,7 @@ protocol SetupControls: NSObjectProtocol {
     @objc(setDay:of:) func setDay(_ value: Double, of name: String)
     @objc(popup:row:) func popup(_ name: String, row: Int)
     @objc(colorOf:) func color(of name: String) -> Int
+    @objc(hold:down:) func hold(_ name: String, down: Bool)
 }
 
 /// Reads the page's controls, and redraws after each change, since a
@@ -131,6 +132,18 @@ final class SetupModel: ObservableObject {
         controls.step(name, up: up)
         reload()
     }
+
+    /// Holds a control down, as a press on a handpad arrow does, or lets it
+    /// go. Held controls are kept by name, so one is let go only once.
+    func hold(_ name: String, down: Bool) {
+        let key = "held." + name
+        guard (numbers[key] != nil) != down else { return }
+        numbers[key] = down ? 1 : nil
+        controls.hold(name, down: down)
+        reload()
+    }
+
+    func held(_ name: String) -> Bool { numbers["held." + name] != nil }
 
     /// A string grid's rows, counting its title row.
     func rows(_ name: String) -> Int { controls.rows(of: name) }
