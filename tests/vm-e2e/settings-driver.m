@@ -533,6 +533,83 @@ static void CheckChartFeatures(void (^next)(void)) {
     After(1, next);
 }
 
+/// The pop-up whose items are titles, in order, in window.
+static NSPopUpButton *PopupWithItems(NSWindow *window, NSArray<NSString *> *titles) {
+    for (NSPopUpButton *popup in ViewsOf(window, [NSPopUpButton class]))
+        if ([popup.itemTitles isEqualToArray:titles]) return popup;
+    return nil;
+}
+
+/// Chooses item in popup as a click does, so SwiftUI reads the choice.
+static void ChooseItem(NSPopUpButton *popup, NSString *item) {
+    [popup selectItemWithTitle:item];
+    [NSApp sendAction:popup.action to:popup.target from:popup];
+}
+
+/// Chart > Catalog is a SwiftUI window in three tabs over the hidden Lazarus
+/// page; Other software and Obsolete stars are left out. Turning the star
+/// catalog Gaia - Hipparcos off redraws the chart while the window is open;
+/// it is turned back on, each tab is kept as a picture, and Escape closes it.
+static void CheckCatalog(void (^next)(void)) {
+    After(3, ^{
+        NSWindow *window = ModalTitled(@"Catalog");
+        BOOL hosted = NO;
+        for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        NSTabView *pages = window ? ViewsOf(window, [NSTabView class]).firstObject : nil;
+        NSMutableArray *tabs = [NSMutableArray array];
+        for (NSTabViewItem *item in pages.tabViewItems)
+            if (item.label.length) [tabs addObject:Plain(item.label)];
+        NSSegmentedControl *kinds = nil;
+        for (NSSegmentedControl *control in window ? ViewsOf(window, [NSSegmentedControl class]) : @[])
+            if (control.segmentCount == 5) kinds = control;
+        Record(@"setup.catalog.native",
+            hosted && [tabs isEqualToArray:@[ @"Catalog", @"VO Catalog", @"User defined objects" ]] &&
+                kinds,
+            window ? [NSString stringWithFormat:@"hosting %@, tabs %@, kinds %@",
+                         hosted ? @"yes" : @"no", [tabs componentsJoinedByString:@"/"],
+                         kinds ? @"shown" : @"missing"]
+                   : WindowList());
+        if (window) SaveWindowImage(window, @"catalog-stars.png");
+        // The first on/off pop-up of the Stars list is Gaia - Hipparcos.
+        NSPopUpButton *gaia = window ? PopupWithItems(window, @[ @"Enabled", @"Disabled" ]) : nil;
+        NSString *was = gaia.titleOfSelectedItem;
+        NSData *before = ChartImage();
+        if (gaia) ChooseItem(gaia, [was isEqualToString:@"Enabled"] ? @"Disabled" : @"Enabled");
+        After(2.5, ^{
+            {
+                NSData *after = ChartImage();
+                NSPopUpButton *now = PopupWithItems(window, @[ @"Enabled", @"Disabled" ]);
+                Record(@"setup.catalog.live_apply",
+                    gaia && ![now.titleOfSelectedItem isEqualToString:was] && before && after &&
+                        ![before isEqualToData:after],
+                    [NSString stringWithFormat:@"Gaia - Hipparcos %@ -> %@, chart %@",
+                        was ?: @"missing", now.titleOfSelectedItem ?: @"missing",
+                        [before isEqualToData:after] ? @"unchanged" : @"redrawn"]);
+                if (now && was) ChooseItem(now, was);
+                After(2.5, ^{
+                    for (NSInteger i = 1; i < pages.numberOfTabViewItems; i++) {
+                        [pages selectTabViewItemAtIndex:i];
+                        [window.contentView layoutSubtreeIfNeeded];
+                        [window displayIfNeeded];
+                        SaveWindowImage(window,
+                            [NSString stringWithFormat:@"catalog-%ld.png", (long)i + 1]);
+                    }
+                    if (window) PostKey(@"\x1b", 53, 0);
+                    After(1.5, ^{
+                        Record(@"setup.catalog.escape_closes",
+                            window && !ModalTitled(@"Catalog"), WindowList());
+                        if (window.isVisible) [window performClose:nil];
+                    });
+                });
+            }
+        });
+    });
+    if (!OpenMenuItem(@"Chart", @"Catalog"))
+        Record(@"setup.catalog.native", NO, @"no menu item");
+    After(1, next);
+}
+
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
 /// redraws the chart as soon as Show coordinates grid changes, and its close
 /// button closes it. Escape closes Setup > Date / time and the tool box
@@ -657,7 +734,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                 });
                 if (!OpenMenuItem(@"View", @"Manage tool box script"))
                     Record(@"toolbox.no_close", NO, @"no menu item");
-                After(1, ^{ CheckObservatory(^{ CheckChartFeatures(next); }); });
+                After(1, ^{ CheckObservatory(^{ CheckChartFeatures(^{ CheckCatalog(next); }); }); });
             });
         });
     });
