@@ -317,8 +317,12 @@ begin
   Page1.TabVisible := False;
   Page4.TabVisible := False;
   GroupBox4.Visible := False;
-  if (PageControl1.ActivePage = Page1) or (PageControl1.ActivePage = Page4) then
-    PageControl1.ActivePage := Page3;
+  // Every group on the General page is now in Settings, so the page is
+  // empty and goes too; Telescope and SAMP stay.
+  Page3.TabVisible := False;
+  if (PageControl1.ActivePage = Page1) or (PageControl1.ActivePage = Page3) or
+    (PageControl1.ActivePage = Page4) then
+    PageControl1.ActivePage := Page2;
 {$endif}
   ShowLanguage;
   ShowSYS;
@@ -550,12 +554,12 @@ end;
 
 procedure Tf_config_system.CheckBox2Change(Sender: TObject);
 begin
-  cmain.SampConfirmImage := CheckBox1.Checked;
+  cmain.SampConfirmImage := CheckBox2.Checked;
 end;
 
 procedure Tf_config_system.CheckBox3Change(Sender: TObject);
 begin
-  cmain.SampConfirmTable := CheckBox1.Checked;
+  cmain.SampConfirmTable := CheckBox3.Checked;
 end;
 
 procedure Tf_config_system.CheckBox4Change(Sender: TObject);

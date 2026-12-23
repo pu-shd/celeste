@@ -894,3 +894,41 @@ unchanged. `skychart/Makefile.in` is unchanged.
 
 The prior reviewed blobs were `0b74d094b1f2f47fe74738a9244e49bc2d96172d` for
 `pu_main.pas` and `2fa90793e9e9c0dc105bfa8fd32e153d1c56c53f` for `Makefile.in`.
+
+### SAMP confirmation boxes keep their own settings
+
+In `skychart/fu_config_system.pas`, the handlers for the SAMP boxes "Ask
+for confirmation before to load the image" and "... the table" set
+`SampConfirmImage` and `SampConfirmTable` from the coordinates box,
+`CheckBox1`, so neither box's own click was kept. Each handler now reads
+its own box. This fixes Celeste on every system; the page shows each
+setting in its own box already.
+
+The prior reviewed blob was `7f2b7a19e1badb3a3ecb08f4f50369a930f5bd70` for `fu_config_system.pas`.
+
+### Telescope Settings and SAMP Settings laid out with SwiftUI
+
+On macOS, Setup > General is hidden, and its window held only the
+telescope and SAMP pages: the language, server and every group of its
+General page moved to Settings. That General page, left with just its
+heading, is now hidden too (`skychart/fu_config_system.pas`, `Init`, under
+`{$ifdef darwin}`), and a hidden page falls back to the telescope page.
+
+With the Swift object linked, the window is laid out with SwiftUI
+(`skychart/macos/SetupTelescope.swift`) over its hidden Lazarus page, like
+the other Setup windows, and shows the one page it was opened at, without
+tabs: Telescope > Telescope Settings shows the telescope page, and SAMP
+Settings the SAMP page. `skychart/pu_main.pas` names the window for that
+page each time it opens, and names both menu items the same way, in Mac
+title case; the names are in `cu_native_setup`. The page's rules still
+apply: choosing Manual mount shows the knob settings, and each SAMP option
+follows its box.
+
+Every change in `pu_main.pas` is under `{$ifdef LCLCocoa}` and asks
+`NativeSetupLinked`; without the Swift object, and on other systems, the
+Lazarus window shows as before. `skychart/Makefile.in` lists the Swift
+source with the others.
+
+The prior reviewed blobs were `a2b2b0a7389e849c790db76fdb2c8249aa31a3da` for
+`pu_main.pas`, `2fa90793e9e9c0dc105bfa8fd32e153d1c56c53f` for `Makefile.in`
+and `b2467e10c251b433014f531461f6adb07ce09d51` for `fu_config_system.pas`.

@@ -57,7 +57,9 @@ def test_setup_general_hides_the_moved_pages_on_macos_only() -> None:
         "Page1.TabVisible := False;",
         "Page4.TabVisible := False;",
         "GroupBox4.Visible := False;",
-        "PageControl1.ActivePage := Page3;",
+        # The General page is hidden too once its groups moved, so a hidden
+        # page falls back to Telescope.
+        "PageControl1.ActivePage := Page2;",
     ):
         assert line in darwin
     outside = _routine(SYSTEM, "Tf_config_system.Init").replace(darwin, "")
@@ -145,8 +147,8 @@ def test_vm_end_to_end_check_covers_restart_and_the_new_panes() -> None:
     driver = (ROOT / "tests/vm-e2e/settings-driver.m").read_text(encoding="utf-8")
     harness = (ROOT / "tests/vm-e2e/settings-e2e.zsh").read_text(encoding="utf-8")
     for check in (
-        "setup.general.language_hidden",
-        "setup.general.server_hidden",
+        # One SwiftUI window with no tabs: Language and Server are gone.
+        "setup.telescope.native",
         "settings.panes",
         "settings.network.mirror_kept",
         "restart.confirmation",

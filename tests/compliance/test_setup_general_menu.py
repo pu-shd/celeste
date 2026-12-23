@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Celeste contributors
-"""On macOS, Setup > General is left with Telescope, an empty General page and
-SAMP: the rest moved to Settings. Telescope > Telescope settings and SAMP
-setup open those pages, so the menu item is hidden there. Its action, the
-window and the item stay for other systems and upstream merges."""
+"""On macOS, Setup > General is left with Telescope and SAMP: the rest moved
+to Settings, and its General page, left empty, is hidden. Telescope >
+Telescope Settings and SAMP Settings open those pages, so the menu item is
+hidden there. Its action, the window and the item stay for other systems
+and upstream merges."""
 
 from __future__ import annotations
 
@@ -30,5 +31,6 @@ def test_the_item_action_and_other_ways_in_are_kept() -> None:
 
 def test_vm_check_covers_the_hidden_item() -> None:
     assert '@"setup.general.menu_hidden"' in DRIVER
-    assert 'OpenMenuItem(nil, @"Telescope settings")' in DRIVER
+    assert 'OpenMenuItem(nil, @"Telescope Settings")' in DRIVER
+    assert 'OpenMenuItem(nil, @"SAMP Settings")' in DRIVER
     assert 'OpenMenuItem(@"Setup", @"General")' not in DRIVER

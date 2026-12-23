@@ -31,6 +31,9 @@ resourcestring
   rsDateAndTime = 'Date & Time';
   { Date & Time with the calendar's setting, which moves there. }
   rsDateTimeAndCalendar = 'Date, Time, & Calendar';
+  { Setup > General's two pages left on macOS, each a window of its own. }
+  rsTelescopeSettings = 'Telescope Settings';
+  rsSAMPSettings = 'SAMP Settings';
 
 type
   { Reads and sets the controls owned by Root, found by name. An unknown
