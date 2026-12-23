@@ -18,6 +18,11 @@ program NativeSetupTest;
     and set through its published Value, running its OnChange, and a
     pop-up whose text was set to an item reading as that item, as Chart
     Features' grid spacing and projections need;
+  - a string grid's rows, cells, column titles and pick lists read, a cell
+    set as typing sets it (the page's validation may refuse it), a row
+    selected, and a click on a cell reaching the page's mouse handlers at
+    that cell, even on a tab not shown and a row scrolled out of view, as
+    Catalog's lists need; a page control's page read and chosen;
   - disabled controls and arrows not acting, and unknown names doing nothing
     rather than failing;
   - without the Swift object the Lazarus page stays; with it, the SwiftUI
@@ -28,7 +33,7 @@ program NativeSetupTest;
 {$modeswitch objectivec1}
 
 uses Interfaces, Classes, Forms, Controls, Graphics, StdCtrls, ExtCtrls, ComCtrls, CheckLst,
-  SysUtils, CocoaAll, cu_native_setup;
+  Grids, SysUtils, CocoaAll, cu_native_setup;
 
 var
   Checks: Integer = 0;
@@ -79,6 +84,9 @@ type
     Map: TImage;
     Angle: TAngle;
     Projection: TComboBox;
+    Tabs: TPageControl;
+    Grid: TStringGrid;
+    DownCol, DownRow, UpCol, UpRow, Edits: Integer;
     Exits, Changes, Selects, Clicks, Items, Steps, Presses, Closes: Integer;
     LastStep: TUDBtnType;
     procedure Changed(Sender: TObject);
@@ -89,6 +97,11 @@ type
     procedure Stepped(Sender: TObject; Button: TUDBtnType);
     procedure Pressed(Sender: TObject);
     procedure Closed(Sender: TObject);
+    procedure GridDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+    procedure GridUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+    procedure GridValidate(Sender: TObject; ACol, ARow: Integer; const OldValue: string;
+      var NewValue: string);
+    procedure GridEdited(Sender: TObject; ACol, ARow: Integer; const Value: string);
     constructor Build(AOwner: TComponent);
   end;
 
@@ -99,6 +112,31 @@ procedure TPage.Clicked(Sender: TObject); begin Inc(Clicks); end;
 procedure TPage.ItemClicked(Sender: TObject; Index: Integer); begin Inc(Items); end;
 procedure TPage.Pressed(Sender: TObject); begin Inc(Presses); end;
 procedure TPage.Closed(Sender: TObject); begin Inc(Closes); end;
+
+procedure TPage.GridDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  Grid.MouseToCell(X, Y, DownCol, DownRow);
+end;
+
+procedure TPage.GridUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  Grid.MouseToCell(X, Y, UpCol, UpRow);
+end;
+
+{ Like Catalog's grids: a field must be a number. }
+procedure TPage.GridValidate(Sender: TObject; ACol, ARow: Integer; const OldValue: string;
+  var NewValue: string);
+begin
+  if StrToIntDef(NewValue, -1) < 0 then
+    NewValue := OldValue;
+end;
+
+procedure TPage.GridEdited(Sender: TObject; ACol, ARow: Integer; const Value: string);
+begin
+  Inc(Edits);
+end;
 
 procedure TPage.Stepped(Sender: TObject; Button: TUDBtnType);
 begin
@@ -173,6 +211,31 @@ begin
   Projection := TComboBox.Create(Self);
   Place(Projection, 'Projection', Self);
   Projection.Items.CommaText := 'HAI,MER,CAR';
+  // The grid is on the second tab, not shown, as Catalog's are.
+  Tabs := TPageControl.Create(Self);
+  Place(Tabs, 'Tabs', Self);
+  Tabs.SetBounds(0, 0, 300, 160);
+  Tabs.AddTabSheet.Caption := 'Stars';
+  Tabs.AddTabSheet.Caption := 'Nebulae';
+  Tabs.PageIndex := 0;
+  Grid := TStringGrid.Create(Self);
+  Place(Grid, 'Grid', Tabs.Pages[1]);
+  Grid.SetBounds(0, 0, 260, 120);
+  Grid.FixedCols := 1;
+  Grid.FixedRows := 1;
+  with Grid.Columns.Add do
+  begin
+    Title.Caption := 'Type';
+    PickList.CommaText := 'Star,Galaxy';
+  end;
+  Grid.Columns.Add.Title.Caption := 'Min';
+  Grid.Columns.Add.Title.Caption := 'Path';
+  Grid.RowCount := 30;
+  Grid.Cells[2, 5] := '3';
+  Grid.OnMouseDown := @GridDown;
+  Grid.OnMouseUp := @GridUp;
+  Grid.OnValidateEntry := @GridValidate;
+  Grid.OnSetEditText := @GridEdited;
   // Sized alone a bitmap holds no pixels yet and reads as empty.
   Map.Picture.Bitmap.Canvas.Pixels[0, 0] := clRed;
 end;
@@ -283,6 +346,35 @@ begin
     Check(Bridge.Shown('Edit') and Bridge.Enabled('Edit'),
       'the page itself, hidden behind the SwiftUI view, does not hide its controls');
     Page.Visible := True;
+
+    Check(Bridge.RowCount('Grid') = 30, 'a grid gives its rows, with its title row');
+    Check(Bridge.Cell('Grid', 2, 5) = '3', 'a grid reads a cell');
+    Check(Bridge.Cell('Grid', 9, 99) = '', 'a cell out of range reads as empty');
+    Bridge.GetItems('Grid', Names);
+    Check(Names.CommaText = 'Type,Min,Path', 'a grid lists its column titles');
+    Bridge.GetPickList('Grid', 1, Names);
+    Check(Names.CommaText = 'Star,Galaxy', 'a grid column gives its pick list');
+    Bridge.GetPickList('Grid', 0, Names);
+    Check(Names.Count = 0, 'the fixed column has no pick list');
+    Bridge.SetCell('Grid', 2, 5, '7');
+    Check((Page.Grid.Cells[2, 5] = '7') and (Page.Edits = 1), 'setting a cell runs OnSetEditText');
+    Bridge.SetCell('Grid', 2, 5, 'seven');
+    Bridge.SetCell('Grid', 2, 5, '7');
+    Check((Page.Grid.Cells[2, 5] = '7') and (Page.Edits = 1),
+      'a value the page refuses, or the same value, changes nothing');
+    Bridge.SetCell('Grid', 0, 5, 'x');
+    Check(Page.Grid.Cells[0, 5] = '', 'the fixed column is not set');
+    Bridge.PressCell('Grid', 2, 3);
+    Check((Page.DownCol = 2) and (Page.DownRow = 3) and (Page.UpCol = 2) and (Page.UpRow = 3),
+      'clicking a cell runs the mouse handlers at that cell, on a tab not shown');
+    Bridge.PressCell('Grid', 0, 27);
+    Check((Page.UpCol = 0) and (Page.UpRow = 27), 'a row out of view is scrolled to and clicked');
+    Bridge.SetIndex('Grid', 4);
+    Check((Bridge.Index('Grid') = 4) and (Page.Grid.Row = 4), 'selecting a row selects it');
+    Bridge.SetIndex('Grid', 0);
+    Check(Bridge.Index('Grid') = 4, 'the title row is not selected');
+    Bridge.SetIndex('Tabs', 1);
+    Check((Bridge.Index('Tabs') = 1) and (Page.Tabs.PageIndex = 1), 'a page control shows a page');
 
     Bridge.Close;
     Check(Page.Closes = 1, 'Escape in the SwiftUI view closes the window');

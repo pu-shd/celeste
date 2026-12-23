@@ -46,10 +46,24 @@ type
     procedure SetText(const Name, Value: string);
     function Checked(const Name: string): Boolean;
     procedure SetChecked(const Name: string; Value: Boolean);
-    { Selected item of a pop-up, radio group or list. }
+    { Selected item of a pop-up, radio group or list, the selected row of a
+      string grid, or the page a page control shows. }
     function Index(const Name: string): Integer;
     procedure SetIndex(const Name: string; Value: Integer);
+    { Items of a pop-up, radio group, check group or list, or the column
+      titles of a string grid. }
     procedure GetItems(const Name: string; List: TStrings);
+    { A string grid's rows, counting its title row, and its cells. }
+    function RowCount(const Name: string): Integer;
+    function Cell(const Name: string; Col, Row: Integer): string;
+    { Sets a cell as typing does: the grid's OnValidateEntry may change the
+      value, then OnSetEditText runs. }
+    procedure SetCell(const Name: string; Col, Row: Integer; const Value: string);
+    { Clicks a cell: the grid's mouse handlers run at the cell, as a click
+      runs them, so the page toggles, chooses or downloads as it would. }
+    procedure PressCell(const Name: string; Col, Row: Integer);
+    { The pick list of a string grid's column. }
+    procedure GetPickList(const Name: string; Col: Integer; List: TStrings);
     { The picture an image shows, in the graphic's own file format (BMP for
       a bitmap), or empty when there is none. }
     function Picture(const Name: string): TBytes;
@@ -108,7 +122,8 @@ function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: str
 implementation
 
 uses
-  TypInfo, Graphics, StdCtrls, ExtCtrls, ComCtrls, CheckLst, Buttons, GroupedEdit
+  Types, Math, TypInfo, Graphics, StdCtrls, ExtCtrls, ComCtrls, CheckLst, Buttons, Grids,
+  GroupedEdit
   {$ifdef LCLCocoa}, cu_window_toolbar{$endif};
 
 type
@@ -268,6 +283,10 @@ begin
     Result := TCustomRadioGroup(C).ItemIndex
   else if C is TCustomListBox then
     Result := TCustomListBox(C).ItemIndex
+  else if C is TCustomStringGrid then
+    Result := TCustomStringGrid(C).Selection.Top
+  else if C is TCustomTabControl then
+    Result := TCustomTabControl(C).PageIndex
   else
     Result := -1;
 end;
@@ -297,12 +316,23 @@ begin
     TCustomListBox(C).ItemIndex := Value;
     if Assigned(TListBox(C).OnClick) then
       TListBox(C).OnClick(C);
-  end;
+  end
+  else if (C is TStringGrid) and (Value >= TStringGrid(C).FixedRows) and
+    (Value < TStringGrid(C).RowCount) then
+  begin
+    // The page's buttons act on the selection's top row, or on Row.
+    TStringGrid(C).Row := Value;
+    TStringGrid(C).Selection := Rect(0, Value, 0, Value);
+  end
+  else if C is TPageControl then
+    // A page control runs OnChange itself when the page changes.
+    TPageControl(C).PageIndex := Value;
 end;
 
 procedure TSetupControls.GetItems(const Name: string; List: TStrings);
 var
   C: TComponent;
+  Col: Integer;
 begin
   List.Clear;
   C := Find(Name);
@@ -313,7 +343,100 @@ begin
   else if C is TCustomCheckGroup then
     List.Assign(TCustomCheckGroup(C).Items)
   else if C is TCustomListBox then
-    List.Assign(TCustomListBox(C).Items);
+    List.Assign(TCustomListBox(C).Items)
+  else if C is TStringGrid then
+    for Col := 0 to TStringGrid(C).Columns.Count - 1 do
+      List.Add(TStringGrid(C).Columns[Col].Title.Caption);
+end;
+
+function TSetupControls.RowCount(const Name: string): Integer;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if C is TCustomStringGrid then
+    Result := TCustomStringGrid(C).RowCount
+  else
+    Result := 0;
+end;
+
+function TSetupControls.Cell(const Name: string; Col, Row: Integer): string;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  Result := '';
+  if (C is TCustomStringGrid) and (Col >= 0) and (Col < TCustomStringGrid(C).ColCount) and
+    (Row >= 0) and (Row < TCustomStringGrid(C).RowCount) then
+    Result := TCustomStringGrid(C).Cells[Col, Row];
+end;
+
+procedure TSetupControls.SetCell(const Name: string; Col, Row: Integer; const Value: string);
+var
+  C: TComponent;
+  Grid: TStringGrid;
+  Old, New: string;
+begin
+  C := Find(Name);
+  if not (C is TStringGrid) then
+    Exit;
+  Grid := TStringGrid(C);
+  if (Col < Grid.FixedCols) or (Col >= Grid.ColCount) or (Row < Grid.FixedRows) or
+    (Row >= Grid.RowCount) then
+    Exit;
+  Old := Grid.Cells[Col, Row];
+  New := Value;
+  if Old = New then
+    Exit;
+  if Assigned(Grid.OnValidateEntry) then
+    Grid.OnValidateEntry(Grid, Col, Row, Old, New);
+  // A value the page refuses leaves the cell as it was.
+  if New = Old then
+    Exit;
+  Grid.Cells[Col, Row] := New;
+  if Assigned(Grid.OnSetEditText) then
+    Grid.OnSetEditText(Grid, Col, Row, New);
+end;
+
+procedure TSetupControls.PressCell(const Name: string; Col, Row: Integer);
+var
+  C: TComponent;
+  Grid: TStringGrid;
+  Box: TRect;
+  X, Y: Integer;
+begin
+  C := Find(Name);
+  if not (C is TStringGrid) then
+    Exit;
+  Grid := TStringGrid(C);
+  if (Col < 0) or (Col >= Grid.ColCount) or (Row < Grid.FixedRows) or
+    (Row >= Grid.RowCount) then
+    Exit;
+  // The handlers find the cell from the point, so the row must be in view.
+  if (Row < Grid.TopRow) or (Row >= Grid.TopRow + Max(Grid.VisibleRowCount, 1)) then
+    Grid.TopRow := Row;
+  Box := Grid.CellRect(Col, Row);
+  X := (Box.Left + Box.Right) div 2;
+  Y := (Box.Top + Box.Bottom) div 2;
+  if Assigned(Grid.OnMouseDown) then
+    Grid.OnMouseDown(Grid, mbLeft, [], X, Y);
+  if Assigned(Grid.OnMouseUp) then
+    Grid.OnMouseUp(Grid, mbLeft, [], X, Y);
+end;
+
+procedure TSetupControls.GetPickList(const Name: string; Col: Integer; List: TStrings);
+var
+  C: TComponent;
+  Grid: TStringGrid;
+begin
+  List.Clear;
+  C := Find(Name);
+  if not (C is TStringGrid) then
+    Exit;
+  Grid := TStringGrid(C);
+  // Columns start after the fixed column.
+  if (Col >= Grid.FixedCols) and (Col - Grid.FixedCols < Grid.Columns.Count) then
+    List.Assign(Grid.Columns[Col - Grid.FixedCols].PickList);
 end;
 
 function TSetupControls.ItemChecked(const Name: string; Item: Integer): Boolean;
@@ -481,6 +604,15 @@ type
     procedure press(Name: NSString); message 'press:';
     procedure step_up(Name: NSString; Up: ObjCBOOL); message 'step:up:';
     procedure closeWindow; message 'closeWindow';
+    function rowsOf(Name: NSString): NSInteger; message 'rowsOf:';
+    function cellOf_column_row(Name: NSString; Col, Row: NSInteger): NSString;
+      message 'cellOf:column:row:';
+    procedure setCell_of_column_row(Value, Name: NSString; Col, Row: NSInteger);
+      message 'setCell:of:column:row:';
+    procedure pressCell_column_row(Name: NSString; Col, Row: NSInteger);
+      message 'pressCell:column:row:';
+    function pickListOf_column(Name: NSString; Col: NSInteger): NSArray;
+      message 'pickListOf:column:';
   end;
 
   TCelesteNativeSetup = objcclass external name 'CDCNativeSetup' (NSObject)
@@ -515,6 +647,11 @@ type
     procedure press(Name: NSString);
     procedure step_up(Name: NSString; Up: ObjCBOOL);
     procedure closeWindow;
+    function rowsOf(Name: NSString): NSInteger;
+    function cellOf_column_row(Name: NSString; Col, Row: NSInteger): NSString;
+    procedure setCell_of_column_row(Value, Name: NSString; Col, Row: NSInteger);
+    procedure pressCell_column_row(Name: NSString; Col, Row: NSInteger);
+    function pickListOf_column(Name: NSString; Col: NSInteger): NSArray;
   end;
 
 function UTF8Of(S: NSString): string;
@@ -755,6 +892,66 @@ begin
   except
     on E: Exception do LogError(E);
   end;
+end;
+
+function TSetupControlsTarget.rowsOf(Name: NSString): NSInteger;
+begin
+  Result := 0;
+  try
+    Result := Controls.RowCount(UTF8Of(Name));
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+function TSetupControlsTarget.cellOf_column_row(Name: NSString; Col, Row: NSInteger): NSString;
+begin
+  Result := NativeStr('');
+  try
+    Result := NativeStr(Controls.Cell(UTF8Of(Name), Col, Row));
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+procedure TSetupControlsTarget.setCell_of_column_row(Value, Name: NSString; Col, Row: NSInteger);
+begin
+  try
+    Controls.SetCell(UTF8Of(Name), Col, Row, UTF8Of(Value));
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+procedure TSetupControlsTarget.pressCell_column_row(Name: NSString; Col, Row: NSInteger);
+begin
+  try
+    Controls.PressCell(UTF8Of(Name), Col, Row);
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+function TSetupControlsTarget.pickListOf_column(Name: NSString; Col: NSInteger): NSArray;
+var
+  List: TStringList;
+  Items: NSMutableArray;
+  I: Integer;
+begin
+  Items := NSMutableArray.array_;
+  List := TStringList.Create;
+  try
+    try
+      Controls.GetPickList(UTF8Of(Name), Col, List);
+      for I := 0 to List.Count - 1 do
+        Items.addObject(NativeStr(List[I]));
+    except
+      on E: Exception do LogError(E);
+    end;
+  finally
+    List.Free;
+  end;
+  Result := Items;
 end;
 
 type
