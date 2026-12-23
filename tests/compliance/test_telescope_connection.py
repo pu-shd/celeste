@@ -128,3 +128,31 @@ def test_the_form_is_upstream_off_macos() -> None:
     # Taking out a block between two procedures leaves their blank lines.
     ours = re.sub(r"\n{3,}", "\n\n", ours)
     assert hashlib.sha256(ours.encode("latin-1")).hexdigest() == UPSTREAM_MOUNT_TEXT
+
+
+def test_every_control_the_layout_shows_has_a_caption() -> None:
+    """The Alt-Az checkbox and the handpad's stop button have no caption on
+    the upstream form, so the SwiftUI window showed an unlabelled checkbox
+    and a blank button. The macOS block gives them translated captions."""
+    native = MOUNT[MOUNT.index("procedure Tpop_scope.ShowNative") :]
+    native = native[: native.index("ShowNativeSetup(")]
+    assert "ShowAltAz.Caption := rsAltAzCoordin;" in native
+    assert "ArrowStop.Caption := rsStop;" in native
+
+
+def test_a_refreshing_window_fits_its_content() -> None:
+    """The window took its height once, from the first fitting size, so a
+    shorter page (INDI rather than Alpaca) sat centred in empty space. A
+    refreshing layout refits the window as its content changes, keeping its
+    top-left corner where it was."""
+    tick = BRIDGE[BRIDGE.index("@objc private func tick()") :]
+    tick = tick[: tick.index("\n    }\n")]
+    assert "fit()" in tick
+    fit = BRIDGE[BRIDGE.index("private func fit()") :]
+    assert "hosting.fittingSize" in fit
+    assert "window.frame.maxY" in fit
+
+
+def test_the_alpaca_rows_fit_the_window() -> None:
+    """The discovery row ran past the window's right margin."""
+    assert 'SetupPopup(model: model, name: "AlpacaMountList", maxWidth: 180)' in LAYOUT

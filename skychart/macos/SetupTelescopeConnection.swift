@@ -103,7 +103,7 @@ private struct AlpacaFields: View {
             }
             SetupRow("") {
                 SetupButton(model: model, name: "BtnDiscover")
-                SetupPopup(model: model, name: "AlpacaMountList", maxWidth: 240)
+                SetupPopup(model: model, name: "AlpacaMountList", maxWidth: 180)
                 Text(model.label("Label5")).fixedSize()
                 SetupField(model: model, name: "AlpacaDiscoveryPort", width: 60)
             }
@@ -211,7 +211,7 @@ private struct Handpad: View {
                             title: model.label("ArrowStop"), identifier: "setup.ArrowStop",
                             checkbox: false, isOn: false, enabled: model.enabled("ArrowStop")
                         ) { _ in model.press("ArrowStop") }
-                        .frame(width: 44)
+                        .frame(width: 60)
                         Arrow(model: model, name: "ArrowRight", symbol: "arrowtriangle.right.fill")
                     }
                     Arrow(model: model, name: "ArrowDown", symbol: "arrowtriangle.down.fill")

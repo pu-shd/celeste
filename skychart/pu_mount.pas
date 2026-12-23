@@ -824,6 +824,9 @@ begin
   AddCaption('HandpadTitle', rsHandpad);
   AddCaption('HandpadNote', rsHandpadNote);
   AddCaption('FlipTitle', rsFlipNSMoveme);
+  // The form leaves these two without a caption; the layout shows one.
+  ShowAltAz.Caption := rsAltAzCoordin;
+  ArrowStop.Caption := rsStop;
   ShowNativeSetup(Self, Holder, 'telescopeconnection', rsTelescopeConnection, Self);
 end;
 
