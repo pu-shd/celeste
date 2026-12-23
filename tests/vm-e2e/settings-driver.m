@@ -1476,6 +1476,15 @@ static void CheckHiddenMenus(void (^next)(void)) {
         }
     Record(@"menus.hidden", shown.count == 0,
         shown.count ? [shown componentsJoinedByString:@", "] : @"none shown");
+    // View > Toolbar > Main menu would empty the Mac menu bar.
+    NSString *mainMenu = @"hidden";
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray)
+        for (NSMenuItem *item in top.submenu.itemArray)
+            for (NSMenuItem *sub in item.submenu.itemArray)
+                if (!sub.isHidden && [[Plain(sub.title) lowercaseString] hasPrefix:@"main menu"])
+                    mainMenu = [NSString stringWithFormat:@"%@ > %@ > %@", top.title, item.title,
+                        sub.title];
+    Record(@"menus.main_menu_hidden", [mainMenu isEqualToString:@"hidden"], mainMenu);
     // Setup is folded into the Chart menu: its windows end Chart after a
     // separator, and Manage tool box script ends View > Tool box.
     NSString *setup = @"hidden", *chart = @"", *toolbox = @"";

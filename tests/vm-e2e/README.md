@@ -42,7 +42,8 @@ inside it:
   items; an item added to the left bar is kept after the restart;
 - View > Full screen, Edit > Edit label, Setup > Toolbar editor, Setup >
   Reset language, Setup > Save configuration now, Setup > All configuration
-  options and Setup > Reset chart and options are hidden;
+  options and Setup > Reset chart and options are hidden, and so is View >
+  Toolbar > Main menu, which would empty the Mac menu bar;
 - the Setup menu is folded into Chart: Chart ends with a separator and Date,
   Time, & Calendar, Observatory, Chart Features, Catalog, Solar System,
   Display, Pictures and Update, Setup is hidden, and View > Tool box ends with
