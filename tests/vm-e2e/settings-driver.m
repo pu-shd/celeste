@@ -533,6 +533,16 @@ static void CheckChartFeatures(void (^next)(void)) {
     After(1, next);
 }
 
+/// Keeps the chart window as a picture with the run's results.
+static void SaveChartImage(NSString *name) {
+    for (NSWindow *window in NSApp.windows)
+        if (window.isVisible && window.toolbar &&
+            [window.toolbar.identifier hasPrefix:@"CelesteMainBar"]) {
+            SaveWindowImage(window, name);
+            return;
+        }
+}
+
 /// The pop-up whose items are titles, in order, in window.
 static NSPopUpButton *PopupWithItems(NSWindow *window, NSArray<NSString *> *titles) {
     for (NSPopUpButton *popup in ViewsOf(window, [NSPopUpButton class]))
@@ -540,10 +550,17 @@ static NSPopUpButton *PopupWithItems(NSWindow *window, NSArray<NSString *> *titl
     return nil;
 }
 
-/// Chooses item in popup as a click does, so SwiftUI reads the choice.
+/// Chooses item in popup as a click does. A SwiftUI pop-up reads the
+/// choice from the menu item's own action, not the button's.
 static void ChooseItem(NSPopUpButton *popup, NSString *item) {
-    [popup selectItemWithTitle:item];
-    [NSApp sendAction:popup.action to:popup.target from:popup];
+    NSInteger index = [popup indexOfItemWithTitle:item];
+    if (index < 0) return;
+    [popup selectItemAtIndex:index];
+    NSMenuItem *chosen = [popup itemAtIndex:index];
+    if (chosen.action)
+        [popup.menu performActionForItemAtIndex:index];
+    else
+        [NSApp sendAction:popup.action to:popup.target from:popup];
 }
 
 /// Chart > Catalog is a SwiftUI window in three tabs over the hidden Lazarus
@@ -575,10 +592,12 @@ static void CheckCatalog(void (^next)(void)) {
         NSPopUpButton *gaia = window ? PopupWithItems(window, @[ @"Enabled", @"Disabled" ]) : nil;
         NSString *was = gaia.titleOfSelectedItem;
         NSData *before = ChartImage();
+        SaveChartImage(@"catalog-chart-before.png");
         if (gaia) ChooseItem(gaia, [was isEqualToString:@"Enabled"] ? @"Disabled" : @"Enabled");
-        After(2.5, ^{
+        After(5, ^{
             {
                 NSData *after = ChartImage();
+                SaveChartImage(@"catalog-chart-after.png");
                 NSPopUpButton *now = PopupWithItems(window, @[ @"Enabled", @"Disabled" ]);
                 Record(@"setup.catalog.live_apply",
                     gaia && ![now.titleOfSelectedItem isEqualToString:was] && before && after &&
