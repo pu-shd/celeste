@@ -783,3 +783,32 @@ lists the Swift source with the others.
 
 The prior reviewed blobs were `64640e2b919fa24704d1ebdcfc8b1c0be8ee2557` for
 `pu_main.pas` and `58ad314e622452efb6ad5951c8f2bb26993da5da` for `Makefile.in`.
+
+### Setup > Display laid out with SwiftUI
+
+On macOS, Setup > Display (Chart > Display) is a SwiftUI window
+(`skychart/macos/SetupDisplay.swift`) backed by its hidden Lazarus page
+(`fu_config_display`), like the other Setup windows. Its ten tabs become a
+sidebar, as in System Settings, bound to the page's tab control so Celeste
+can still open the window at a given page. Every setting stays: stars and
+nebulae, colors, deep-sky colors, sky color, grids, lines, labels, fonts
+and the finder circles and rectangles.
+
+Colors are the page's own swatches: a click runs the shape's mouse handler,
+so the page opens its color dialog and keeps its rules (a sky color that
+also sets the background and text colors, the deep-sky brightness preview).
+Fonts show the page's font names, and Choose presses the page's button,
+which opens its font dialog. Label sizes, magnitude steps and rotations
+step within their up-down arrows' ranges. The finder lists read the page's
+grids: a row's check box clicks the grid's cell, its fields set cells
+through the grid, and Compute acts on the selected row.
+
+`cu_native_setup` now reads a color swatch's color and clicks it.
+
+`skychart/pu_main.pas` shows the layout where it creates the window, under
+`{$ifdef LCLCocoa}`, and only when the Swift object is linked; without it,
+and on other systems, the Lazarus page shows as before. `skychart/Makefile.in`
+lists the Swift source with the others.
+
+The prior reviewed blobs were `e601d62494262c7c24b1a43349c5f9998722c9e3` for
+`pu_main.pas` and `3619f0f7cf2a97e8a339f0e3913252a4397368cc` for `Makefile.in`.

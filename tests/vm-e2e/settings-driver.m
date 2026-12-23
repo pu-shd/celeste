@@ -372,7 +372,27 @@ static NSData *ChartImage(void) {
     return nil;
 }
 
-/// The checkbox titled title on any tab of window; selects the tab that holds it.
+/// The sidebar of a Setup window laid out as one (Display), or nil.
+static NSTableView *Sidebar(NSWindow *window) {
+    return ViewsOf(window, [NSTableView class]).firstObject;
+}
+
+/// Shows section index of window's sidebar, as a click on it does: SwiftUI
+/// reads the choice from the table's selection notice.
+static void ShowSection(NSWindow *window, NSInteger index) {
+    NSTableView *sidebar = Sidebar(window);
+    if (!sidebar || index >= sidebar.numberOfRows) return;
+    [sidebar selectRowIndexes:[NSIndexSet indexSetWithIndex:index] byExtendingSelection:NO];
+    [[NSNotificationCenter defaultCenter]
+        postNotificationName:NSTableViewSelectionDidChangeNotification
+                      object:sidebar];
+    [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.3]];
+    [window.contentView layoutSubtreeIfNeeded];
+    [window displayIfNeeded];
+}
+
+/// The checkbox titled title on any tab or sidebar section of window;
+/// shows the tab or section that holds it.
 static NSButton *CheckboxOnTabs(NSWindow *window, NSString *title) {
     NSButton *found = ShownButton(window, title);
     for (NSTabView *tabs in ViewsOf(window, [NSTabView class])) {
@@ -382,6 +402,11 @@ static NSButton *CheckboxOnTabs(NSWindow *window, NSString *title) {
             [window displayIfNeeded];
             found = ShownButton(window, title);
         }
+    }
+    NSInteger sections = Sidebar(window).numberOfRows;
+    for (NSInteger index = 0; !found && index < sections; index++) {
+        ShowSection(window, index);
+        found = ShownButton(window, title);
     }
     return found;
 }
@@ -731,6 +756,31 @@ static void CheckSetupWindows(void (^next)(void)) {
         NSString *buttons = display ? DialogButtons(display) : @"no window";
         Record(@"setup.display.no_buttons", display && buttons.length == 0,
             display ? (buttons.length ? buttons : @"none") : WindowList());
+        // Laid out with SwiftUI: a sidebar of the page's ten tabs, each kept
+        // as a picture to review the layout.
+        BOOL hosted = NO;
+        for (NSView *view in display ? ViewsOf(display, [NSView class]) : @[])
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        NSInteger sections = display ? Sidebar(display).numberOfRows : 0;
+        Record(@"setup.display.native", hosted && sections == 10,
+            [NSString stringWithFormat:@"hosting %@, sidebar %ld sections",
+                hosted ? @"yes" : @"no", (long)sections]);
+        // A section wider than the window pushes the sidebar off its left
+        // edge; every section has to fit beside the sidebar where it starts.
+        NSMutableArray<NSString *> *overflows = [NSMutableArray array];
+        for (NSInteger index = 0; index < sections; index++) {
+            ShowSection(display, index);
+            SaveWindowImage(display, [NSString stringWithFormat:@"display-%ld.png", (long)index + 1]);
+            NSView *bar = Sidebar(display).enclosingScrollView ?: Sidebar(display);
+            NSRect frame = [bar convertRect:bar.bounds toView:nil];
+            if (frame.origin.x < 0)
+                [overflows addObject:[NSString stringWithFormat:@"%ld at x %.0f",
+                    (long)index + 1, frame.origin.x]];
+        }
+        Record(@"setup.display.fits", sections == 10 && overflows.count == 0,
+            overflows.count ? [@"sidebar pushed left in section "
+                stringByAppendingString:[overflows componentsJoinedByString:@", "]]
+                : @"every section fits beside the sidebar");
         NSButton *grid = display ? CheckboxOnTabs(display, @"Show coordinates grid") : nil;
         if (!grid) {
             Record(@"setup.display.live_apply", NO, @"no Show coordinates grid checkbox");
