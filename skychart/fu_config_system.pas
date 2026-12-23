@@ -317,8 +317,12 @@ begin
   Page1.TabVisible := False;
   Page4.TabVisible := False;
   GroupBox4.Visible := False;
-  if (PageControl1.ActivePage = Page1) or (PageControl1.ActivePage = Page4) then
-    PageControl1.ActivePage := Page3;
+  // Every group on the General page is now in Settings, so the page is
+  // empty and goes too; Telescope and SAMP stay.
+  Page3.TabVisible := False;
+  if (PageControl1.ActivePage = Page1) or (PageControl1.ActivePage = Page3) or
+    (PageControl1.ActivePage = Page4) then
+    PageControl1.ActivePage := Page2;
 {$endif}
   ShowLanguage;
   ShowSYS;

@@ -14,9 +14,9 @@
 // Accessibility or Screen Recording permission.
 //
 // Phase 1 (first launch):
-//   - the Setup menu no longer shows General; the window it opened, reached
-//     through Telescope > Telescope settings, no longer shows the Language and
-//     Server tabs;
+//   - the Setup menu no longer shows General; its window is Telescope >
+//     Telescope Settings and SAMP Settings, SwiftUI windows with no tabs,
+//     so its Language, Server and empty General pages are gone;
 //   - Settings has the Network pane, the language menu and the network
 //     controls, and a mirror chosen there is kept after the restart;
 //   - File > Print opens the macOS print panel as a sheet with a Celeste section
@@ -295,46 +295,6 @@ static NSMenuItem *SetupGeneralItem(void) {
     return nil;
 }
 
-static void CheckSetupGeneral(void (^next)(void)) {
-    // Setup > General is hidden on macOS; Telescope > Telescope settings opens
-    // the same window. The modal window runs its own loop; inspect it from a
-    // timer, then cancel it, which returns from the menu action below.
-    After(4, ^{
-        // Setup > General is titled General and holds the page tabs.
-        NSWindow *setup = nil;
-        for (NSWindow *window in NSApp.windows)
-            if (window.isVisible && [Plain(window.title) isEqualToString:@"General"] &&
-                [ViewsOf(window, [NSTabView class]) count] > 0)
-                setup = window;
-        if (!setup) {
-            Record(@"setup.general.opens", NO, WindowList());
-            [NSApp abortModal];
-            return;
-        }
-        NSMutableArray *labels = [NSMutableArray array];
-        NSTabView *tabs = ViewsOf(setup, [NSTabView class]).firstObject;
-        for (NSTabViewItem *item in tabs.tabViewItems) [labels addObject:Plain(item.label)];
-        NSString *shown = [labels componentsJoinedByString:@", "];
-        Record(@"setup.general.opens", YES, setup.title);
-        Record(@"setup.general.language_hidden", ![labels containsObject:@"Language"], shown);
-        Record(@"setup.general.server_hidden", ![labels containsObject:@"Server"], shown);
-        Record(@"setup.general.others_kept",
-            [labels containsObject:@"Telescope"] && [labels containsObject:@"General"] &&
-                [labels containsObject:@"SAMP"],
-            shown);
-        // The window has no Cancel button on macOS; its close button closes it.
-        [setup performClose:nil];
-    });
-    After(0.5, ^{
-        NSMenuItem *general = SetupGeneralItem();
-        Record(@"setup.general.menu_hidden", general == nil || general.hidden,
-            general ? (general.hidden ? @"hidden" : @"shown") : @"absent");
-        if (!OpenMenuItem(nil, @"Telescope settings"))
-            Record(@"setup.general.telescope_menu", NO, @"not found");
-        After(2, next);
-    });
-}
-
 static void SaveWindowImage(NSWindow *window, NSString *name);
 
 /// The visible button titled title in window, or nil; hidden ones do not count.
@@ -449,6 +409,80 @@ static NSSegmentedControl *Segments(NSWindow *window, NSArray<NSString *> *label
 static void ChooseSegment(NSSegmentedControl *control, NSInteger segment) {
     control.selectedSegment = segment;
     [NSApp sendAction:control.action to:control.target from:control];
+}
+
+/// Setup > General is hidden on macOS. Its two pages left, Telescope and
+/// SAMP, are SwiftUI windows over the hidden Lazarus page, with no tabs:
+/// Telescope > Telescope Settings and SAMP Settings. Choosing Manual mount
+/// shows the knob settings, the page's own rule; it is turned back. Each
+/// window is kept as a picture, and Escape closes it.
+static void CheckTelescopeSettings(void (^next)(void)) {
+    After(3, ^{
+        NSWindow *window = ModalTitled(@"Telescope Settings");
+        BOOL hosted = NO;
+        for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        NSInteger tabs = window ? ViewsOf(window, [NSTabView class]).count : -1;
+        NSSegmentedControl *select =
+            window ? Segments(window, @[ @"ASCOM, Alpaca, INDI", @"Manual mount" ]) : nil;
+        Record(@"setup.telescope.native", hosted && tabs == 0 && select,
+            window ? [NSString stringWithFormat:@"hosting %@, %ld tab views, interface %@",
+                         hosted ? @"yes" : @"no", (long)tabs, select ? @"shown" : @"missing"]
+                   : WindowList());
+        if (window) SaveWindowImage(window, @"telescope.png");
+        NSInteger was = select.selectedSegment;
+        if (select) ChooseSegment(select, 1);
+        After(1.5, ^{
+            [window.contentView layoutSubtreeIfNeeded];
+            NSButton *knob = window ? ShownButton(window, @"Reverse RA knob") : nil;
+            if (window) SaveWindowImage(window, @"telescope-manual.png");
+            NSSegmentedControl *again =
+                Segments(window, @[ @"ASCOM, Alpaca, INDI", @"Manual mount" ]);
+            if (again && was != 1) ChooseSegment(again, was < 0 ? 0 : was);
+            Record(@"setup.telescope.manual", knob != nil,
+                knob ? @"knob settings shown" : @"no knob settings");
+            After(1.5, ^{
+                if (window) PostKey(@"\x1b", 53, 0);
+                After(1.5, ^{
+                    Record(@"setup.telescope.escape_closes",
+                        window && !ModalTitled(@"Telescope Settings"), WindowList());
+                    if (window.isVisible) [window performClose:nil];
+                });
+            });
+        });
+    });
+    After(0.5, ^{
+        NSMenuItem *general = SetupGeneralItem();
+        Record(@"setup.general.menu_hidden", general == nil || general.hidden,
+            general ? (general.hidden ? @"hidden" : @"shown") : @"absent");
+        if (!OpenMenuItem(nil, @"Telescope Settings"))
+            Record(@"setup.telescope.native", NO, @"no menu item");
+        After(2, ^{
+            After(3, ^{
+                NSWindow *samp = ModalTitled(@"SAMP Settings");
+                BOOL hosted = NO;
+                for (NSView *view in samp ? ViewsOf(samp, [NSView class]) : @[])
+                    if ([NSStringFromClass(view.class) containsString:@"NSHostingView"])
+                        hosted = YES;
+                NSButton *hub = samp ? ShownButton(samp,
+                    @"Try to auto-connect to a SAMP hub when the program start") : nil;
+                Record(@"setup.samp.native", hosted && hub,
+                    samp ? [NSString stringWithFormat:@"hosting %@, hub option %@",
+                               hosted ? @"yes" : @"no", hub ? @"shown" : @"missing"]
+                         : WindowList());
+                if (samp) SaveWindowImage(samp, @"samp.png");
+                if (samp) PostKey(@"\x1b", 53, 0);
+                After(1.5, ^{
+                    Record(@"setup.samp.escape_closes", samp && !ModalTitled(@"SAMP Settings"),
+                        WindowList());
+                    if (samp.isVisible) [samp performClose:nil];
+                });
+            });
+            if (!OpenMenuItem(nil, @"SAMP Settings"))
+                Record(@"setup.samp.native", NO, @"no menu item");
+            After(1, next);
+        });
+    });
 }
 
 /// Setup > Observatory is a SwiftUI form in two tabs over the hidden Lazarus
@@ -1886,7 +1920,7 @@ __attribute__((constructor)) static void Start(void) {
                 ReportRestarted();
             } else {
                 CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckCustomizeToolbar(^{
-                    CheckExtraTools(^{ CheckSetupGeneral(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
+                    CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); }); });
                 }); }); }); }); }); });

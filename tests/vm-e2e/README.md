@@ -5,9 +5,12 @@
 `settings-e2e.zsh` opens a test copy of the real Celeste app and checks, from
 inside it:
 
-- the Setup menu no longer shows General on macOS, and the window it opened,
-  still reached through Telescope > Telescope settings, no longer shows the
-  Language and Server tabs;
+- the Setup menu no longer shows General on macOS; its window is now two
+  SwiftUI windows with no tabs over the hidden Lazarus page, Telescope >
+  Telescope Settings and SAMP Settings, so its Language, Server and empty
+  General pages are gone; choosing Manual mount shows the knob settings (it
+  is then turned back), the windows are saved as `telescope.png`,
+  `telescope-manual.png` and `samp.png`, and Escape closes each;
 - Settings has the General, Appearance, Network, Updates and Advanced panes,
   the language menu, and the Network pane's controls;
 - a Simbad & Vizier mirror chosen in Settings is kept after a restart;

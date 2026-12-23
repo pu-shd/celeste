@@ -854,6 +854,8 @@ final class NativeSetup: NSObject {
                 model: model, content: AnyView(PicturesSetup(model: model)), refreshing: true)
         case "update":
             return NativeSetup(model: model, content: AnyView(UpdateSetup(model: model)))
+        case "telescope":
+            return NativeSetup(model: model, content: AnyView(TelescopeSetup(model: model)))
         default:
             return nil
         }

@@ -5855,12 +5855,29 @@ begin
 {$ifdef LCLCocoa}
     // No OK, Apply or Cancel: each change applies as it is made.
     TLiveSettings.Attach(ConfigSystem, ConfigSystem.Panel1, ConfigSystem.Button2Click);
+    // Laid out with SwiftUI when the Swift object is linked; the page stays,
+    // hidden, and does the work. The layout shows the page it is opened at,
+    // as Telescope Settings or SAMP Settings.
+    ShowNativeSetup(ConfigSystem, ConfigSystem.f_config_system1, 'telescope');
 {$endif}
     ConfigSystem.f_config_system1.PageControl1.ShowTabs := True;
     ConfigSystem.f_config_system1.PageControl1.PageIndex := 0;
     ConfigSystem.f_config_system1.onApplyConfig := ApplyConfigSystem;
     ConfigSystem.f_config_system1.onSaveAndRestart := SaveAndRestart;
   end;
+{$ifdef LCLCocoa}
+  // The SwiftUI window is Telescope Settings, or SAMP Settings at the SAMP
+  // page; it has no other page to show.
+  if NativeSetupLinked then
+  begin
+    if page <> 4 then
+      page := 1;
+    if page = 4 then
+      ConfigSystem.Caption := rsSAMPSettings
+    else
+      ConfigSystem.Caption := rsTelescopeSettings;
+  end;
+{$endif}
   try
     ConfigSystem.f_config_system1.cdb := cdcdb;
     ConfigSystem.f_config_system1.ccat.Assign(catalog.cfgcat);
@@ -5898,6 +5915,8 @@ begin
 {$ifdef LCLCocoa}
     // No OK, Apply or Cancel: each change applies as it is made.
     TLiveSettings.Attach(ConfigSystem, ConfigSystem.Panel1, ConfigSystem.Button2Click);
+    // As SetupSystemPage makes it, for Telescope Settings shown later.
+    ShowNativeSetup(ConfigSystem, ConfigSystem.f_config_system1, 'telescope');
 {$endif}
     ConfigSystem.f_config_system1.PageControl1.ShowTabs := True;
     ConfigSystem.f_config_system1.PageControl1.PageIndex := 0;
@@ -10825,6 +10844,14 @@ begin
   // Menu Telescope
   TelescopeSetup.Caption := accel + rsTelescopeSet + Ellipsis;
   TelescopeSetup.Hint := rsTelescopeSet;
+  {$ifdef LCLCocoa}
+  // Named as its window is, in Mac title case.
+  if NativeSetupLinked then
+  begin
+    TelescopeSetup.Caption := accel + rsTelescopeSettings + Ellipsis;
+    TelescopeSetup.Hint := rsTelescopeSettings;
+  end;
+  {$endif}
   TelescopeSetup.Category := CatSetup;
   telescopeConnect.Caption := accel + rsConnectTeles + Ellipsis;
   telescopeConnect.hint := rsConnectTeles;
@@ -10896,6 +10923,10 @@ begin
   MenuSAMPDisconnect.Caption := rsDisconnectFr;
   MenuSAMPStatus.Caption := rsSAMPStatus;
   MenuSAMPSetup.Caption := rsSAMPSetup;
+  {$ifdef LCLCocoa}
+  if NativeSetupLinked then
+    MenuSAMPSetup.Caption := rsSAMPSettings + Ellipsis;
+  {$endif}
   MenuPrintPreview.Caption := accel + rsPrintPreview;
   // Menu Edit
   SubEdit.Caption := accel + rsEdit;
