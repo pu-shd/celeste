@@ -34,6 +34,9 @@ protocol SetupControls: NSObjectProtocol {
         _ value: String, of name: String, column: Int, row: Int)
     @objc(pressCell:column:row:) func pressCell(_ name: String, column: Int, row: Int)
     @objc(pickListOf:column:) func pickList(of name: String, column: Int) -> [String]
+    @objc(dayOf:) func day(of name: String) -> Double
+    @objc(setDay:of:) func setDay(_ value: Double, of name: String)
+    @objc(popup:row:) func popup(_ name: String, row: Int)
 }
 
 /// Reads the page's controls, and redraws after each change, since a
@@ -136,6 +139,30 @@ final class SetupModel: ObservableObject {
         controls.pickList(of: name, column: column)
     }
 
+    /// A date field's day. The page gives a TDateTime, days since 30
+    /// December 1899, for a day that starts at 0h UT.
+    func day(_ name: String) -> Binding<Date> {
+        Binding(
+            get: {
+                let days = self.controls.day(of: name)
+                return Date(timeIntervalSince1970: (days - SetupModel.unixDay) * 86_400)
+            },
+            set: {
+                let days = ($0.timeIntervalSince1970 / 86_400).rounded(.down)
+                self.controls.setDay(days + SetupModel.unixDay, of: name)
+                self.reload()
+            })
+    }
+
+    /// TDateTime of 1 January 1970.
+    static let unixDay = 25_569.0
+
+    /// Opens a list view's context menu at a row, so the page's menu items
+    /// then act on that row's item.
+    func popup(_ name: String, _ row: Int) {
+        controls.popup(name, row: row)
+    }
+
     func checked(_ name: String) -> Binding<Bool> {
         Binding(
             get: { self.controls.checked(of: name) },
@@ -162,6 +189,10 @@ final class SetupModel: ObservableObject {
                 self.reload()
             })
     }
+
+    /// A slider's or up-down arrow's range.
+    func minimum(_ name: String) -> Int { controls.minimum(of: name) }
+    func maximum(_ name: String) -> Int { controls.maximum(of: name) }
 
     func position(_ name: String) -> Binding<Double> {
         Binding(
@@ -429,6 +460,26 @@ struct SetupButton: View {
     }
 }
 
+/// A small button beside a list, such as + and −, that presses the page's
+/// button and shows its caption as help.
+struct SetupListButton: View {
+    @ObservedObject var model: SetupModel
+    let name: String
+    let symbol: String
+
+    var body: some View {
+        Button {
+            model.press(name)
+        } label: {
+            Image(systemName: symbol)
+                .frame(width: 16, height: 16)
+        }
+        .disabled(!model.enabled(name))
+        .help(model.label(name))
+        .accessibilityIdentifier("setup." + name)
+    }
+}
+
 /// An AppKit push button or check box. Unlike a SwiftUI one, the NSButton
 /// carries its title and identifier, so tests and tools find it by them.
 struct SetupNSButton: NSViewRepresentable {
@@ -537,6 +588,58 @@ struct SetupNote: View {
     }
 }
 
+/// A memo the page writes its messages to, as it loads or downloads, kept
+/// scrolled to its end.
+struct SetupMessages: View {
+    @ObservedObject var model: SetupModel
+    let name: String
+    /// The most lines shown; a long load writes many more.
+    var limit = 400
+
+    var body: some View {
+        let lines = model.text(name).replacingOccurrences(of: "\r\n", with: "\n")
+            .split(separator: "\n", omittingEmptySubsequences: false)
+        let text = lines.suffix(limit).joined(separator: "\n")
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(text)
+                        .font(.system(size: 11, design: .monospaced))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Color.clear.frame(height: 1).id("end")
+                }
+                .padding(6)
+            }
+            .onAppear { proxy.scrollTo("end", anchor: .bottom) }
+            .onChange(of: text) { _ in proxy.scrollTo("end", anchor: .bottom) }
+        }
+        .background(Color(NSColor.textBackgroundColor))
+        .overlay(
+            RoundedRectangle(cornerRadius: 4).stroke(Color(NSColor.separatorColor))
+        )
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("setup." + name)
+    }
+}
+
+/// A date field: a date edit or a Julian day picker, shown as a Mac date
+/// picker. Days are in UT, as the page keeps them.
+struct SetupDayPicker: View {
+    @ObservedObject var model: SetupModel
+    let name: String
+
+    var body: some View {
+        DatePicker(model.label(name), selection: model.day(name), displayedComponents: .date)
+            .labelsHidden()
+            .datePickerStyle(FieldDatePickerStyle())
+            .environment(\.timeZone, TimeZone(identifier: "UTC") ?? .current)
+            .fixedSize()
+            .disabled(!model.enabled(name))
+            .accessibilityIdentifier("setup." + name)
+    }
+}
+
 /// A Setup window's SwiftUI content, put in the Lazarus window in place of
 /// its page by cu_native_setup.pas.
 @MainActor
@@ -545,8 +648,12 @@ final class NativeSetup: NSObject {
     let model: SetupModel
     private let hosting: NSView
     private var monitor: Any?
+    private var refresh: Timer?
 
-    private init(model: SetupModel, content: AnyView) {
+    /// With refreshing, the view reads the page again twice a second while
+    /// the window shows: the page writes its messages as it loads or
+    /// downloads, during a button's action.
+    private init(model: SetupModel, content: AnyView, refreshing: Bool = false) {
         self.model = model
         let controls = model.controls
         hosting = NSHostingView(rootView: content.onExitCommand { controls.closeWindow() })
@@ -557,6 +664,19 @@ final class NativeSetup: NSObject {
             guard let self = self, self.closes(on: event) else { return event }
             return nil
         }
+        if refreshing {
+            // Default mode only: not while a menu or pop-up is open.
+            let timer = Timer(
+                timeInterval: 0.5, target: self, selector: #selector(tick), userInfo: nil,
+                repeats: true)
+            RunLoop.main.add(timer, forMode: .default)
+            refresh = timer
+        }
+    }
+
+    @objc private func tick() {
+        guard hosting.window?.isVisible == true else { return }
+        model.reload()
     }
 
     /// Closes the window for Escape while it is the key or modal window,
@@ -572,10 +692,12 @@ final class NativeSetup: NSObject {
         return true
     }
 
-    /// Stops watching keys; called as the window goes away.
+    /// Stops watching keys and refreshing; called as the window goes away.
     @objc func detach() {
         if let monitor = monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
+        refresh?.invalidate()
+        refresh = nil
     }
 
     /// The window laid out as Layout, or nil for a layout Celeste lacks.
@@ -591,6 +713,9 @@ final class NativeSetup: NSObject {
             return NativeSetup(model: model, content: AnyView(ChartFeaturesSetup(model: model)))
         case "catalog":
             return NativeSetup(model: model, content: AnyView(CatalogSetup(model: model)))
+        case "solsys":
+            return NativeSetup(
+                model: model, content: AnyView(SolarSystemSetup(model: model)), refreshing: true)
         default:
             return nil
         }

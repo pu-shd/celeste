@@ -23,6 +23,12 @@ program NativeSetupTest;
     selected, and a click on a cell reaching the page's mouse handlers at
     that cell, even on a tab not shown and a row scrolled out of view, as
     Catalog's lists need; a page control's page read and chosen;
+  - a list view read as a grid, its items checked as a click checks them,
+    and its context menu opened at an item, on a tab not shown, so the
+    page's menu items then act on that item, as Solar System's SPICE files
+    need; a date edit's and a Julian day picker's day read and set, running
+    OnChange; an up-down arrow's position and range; a spin field's value
+    set even without a handle;
   - disabled controls and arrows not acting, and unknown names doing nothing
     rather than failing;
   - without the Swift object the Lazarus page stays; with it, the SwiftUI
@@ -32,8 +38,8 @@ program NativeSetupTest;
 {$mode objfpc}{$H+}
 {$modeswitch objectivec1}
 
-uses Interfaces, Classes, Forms, Controls, Graphics, StdCtrls, ExtCtrls, ComCtrls, CheckLst,
-  Grids, SysUtils, CocoaAll, cu_native_setup;
+uses Interfaces, Classes, Types, Forms, Controls, Graphics, StdCtrls, ExtCtrls, ComCtrls,
+  CheckLst, Grids, Menus, EditBtn, Spin, DateUtils, SysUtils, CocoaAll, cu_native_setup;
 
 var
   Checks: Integer = 0;
@@ -67,6 +73,17 @@ begin
 end;
 
 type
+  { Stands in for Celeste's TJDDatePicker: a published Julian day. }
+  TJDPicker = class(TPanel)
+  private
+    FJD: Double;
+    FOnChange: TNotifyEvent;
+  published
+    property JD: Double read FJD write FJD;
+    property OnChange: TNotifyEvent read FOnChange write FOnChange;
+  end;
+
+type
   TPage = class(TPanel)
   public
     Edit: TEdit;
@@ -86,6 +103,16 @@ type
     Projection: TComboBox;
     Tabs: TPageControl;
     Grid: TStringGrid;
+    Files: TListView;
+    Menu: TPopupMenu;
+    RefreshItem: TMenuItem;
+    Day: TDateEdit;
+    JDDay: TJDPicker;
+    Months: TUpDown;
+    MonthsEdit: TEdit;
+    Days: TSpinEdit;
+    Popped, Refreshed: string;
+    FileChecks: Integer;
     DownCol, DownRow, UpCol, UpRow, Edits: Integer;
     Exits, Changes, Selects, Clicks, Items, Steps, Presses, Closes: Integer;
     LastStep: TUDBtnType;
@@ -98,6 +125,9 @@ type
     procedure Pressed(Sender: TObject);
     procedure Closed(Sender: TObject);
     procedure GridDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+    procedure FileChecked(Sender: TObject; Item: TListItem);
+    procedure FilePopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
+    procedure RefreshClick(Sender: TObject);
     procedure GridUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure GridValidate(Sender: TObject; ACol, ARow: Integer; const OldValue: string;
       var NewValue: string);
@@ -138,6 +168,29 @@ begin
   Inc(Edits);
 end;
 
+procedure TPage.FileChecked(Sender: TObject; Item: TListItem);
+begin
+  Inc(FileChecks);
+end;
+
+{ As Solar System's SPICE list does: the item under the point. }
+procedure TPage.FilePopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
+var
+  Item: TListItem;
+begin
+  Item := Files.GetItemAt(MousePos.X, MousePos.Y);
+  if Item <> nil then
+    Popped := Item.Caption
+  else
+    Popped := '';
+  Handled := Popped = '';
+end;
+
+procedure TPage.RefreshClick(Sender: TObject);
+begin
+  Refreshed := Popped;
+end;
+
 procedure TPage.Stepped(Sender: TObject; Button: TUDBtnType);
 begin
   Inc(Steps);
@@ -145,6 +198,8 @@ begin
 end;
 
 constructor TPage.Build(AOwner: TComponent);
+var
+  I: Integer;
 
   procedure Place(Control: TControl; const AName: string; AParent: TWinControl);
   begin
@@ -238,6 +293,52 @@ begin
   Grid.OnMouseUp := @GridUp;
   Grid.OnValidateEntry := @GridValidate;
   Grid.OnSetEditText := @GridEdited;
+  // The SPICE file list is on a third tab, never shown.
+  Tabs.AddTabSheet.Caption := 'Files';
+  Files := TListView.Create(Self);
+  Place(Files, 'Files', Tabs.Pages[2]);
+  Files.Align := alClient;
+  Files.ViewStyle := vsReport;
+  Files.Checkboxes := True;
+  Files.Columns.Add.Caption := 'File';
+  Files.Columns.Add.Caption := 'From';
+  for I := 1 to 40 do
+    with Files.Items.Add do
+    begin
+      Caption := 'f' + IntToStr(I) + '.bsp';
+      SubItems.Add('2026-0' + IntToStr(1 + I mod 9) + '-01');
+    end;
+  Files.OnItemChecked := @FileChecked;
+  Files.OnContextPopup := @FilePopup;
+  Menu := TPopupMenu.Create(Self);
+  Menu.Name := 'Menu';
+  RefreshItem := TMenuItem.Create(Self);
+  RefreshItem.Name := 'Refresh';
+  RefreshItem.Caption := 'Refresh';
+  RefreshItem.OnClick := @RefreshClick;
+  Menu.Items.Add(RefreshItem);
+  Day := TDateEdit.Create(Self);
+  Place(Day, 'Day', Self);
+  Day.Date := EncodeDate(2026, 12, 23);
+  Day.OnChange := @Changed;
+  JDDay := TJDPicker.Create(Self);
+  Place(JDDay, 'JDDay', Self);
+  JDDay.JD := 2461397.5;
+  JDDay.OnChange := @Changed;
+  MonthsEdit := TEdit.Create(Self);
+  Place(MonthsEdit, 'MonthsEdit', Self);
+  Months := TUpDown.Create(Self);
+  Place(Months, 'Months', Self);
+  Months.Associate := MonthsEdit;
+  Months.Min := 2;
+  Months.Max := 12;
+  Months.Position := 2;
+  Days := TSpinEdit.Create(Self);
+  Place(Days, 'Days', Tabs.Pages[2]);
+  Days.MinValue := 1;
+  Days.MaxValue := 365;
+  Days.Value := 5;
+  Days.OnChange := @Changed;
   // Sized alone a bitmap holds no pixels yet and reads as empty.
   Map.Picture.Bitmap.Canvas.Pixels[0, 0] := clRed;
 end;
@@ -378,6 +479,59 @@ begin
     Check(Bridge.Index('Grid') = 4, 'the title row is not selected');
     Bridge.SetIndex('Tabs', 1);
     Check((Bridge.Index('Tabs') = 1) and (Page.Tabs.PageIndex = 1), 'a page control shows a page');
+    Bridge.SetIndex('Tabs', 0);
+
+    Check(Bridge.RowCount('Files') = 41, 'a list view gives its items as rows, with a title row');
+    Check((Bridge.Cell('Files', 0, 0) = 'File') and (Bridge.Cell('Files', 1, 0) = 'From'),
+      'a list view''s title row holds its column titles');
+    Check((Bridge.Cell('Files', 0, 3) = 'f3.bsp') and (Bridge.Cell('Files', 1, 3) = '2026-04-01'),
+      'a list view row reads its caption and subitems');
+    Check(Bridge.Cell('Files', 5, 3) = '', 'a list view cell out of range reads as empty');
+    Bridge.SetItemChecked('Files', 2, True);
+    Check(Page.Files.Items[2].Checked and Bridge.ItemChecked('Files', 2) and (Page.FileChecks >= 1),
+      'checking a list view item runs OnItemChecked');
+    Bridge.Popup('Files', 3);
+    Check(Page.Popped = 'f3.bsp', 'a context menu opens at the item, on a tab not shown');
+    Bridge.Popup('Files', 37);
+    Check(Page.Popped = 'f37.bsp', 'a context menu opens at an item scrolled out of view');
+    Bridge.Popup('Files', 99);
+    Check(Page.Popped = 'f37.bsp', 'a row out of range opens nothing');
+    Bridge.GetItems('Menu', Names);
+    Check(Names.CommaText = 'Refresh', 'a pop-up menu lists its items');
+    Check(Bridge.Text('Refresh') = 'Refresh', 'a menu item reads its caption, for a button');
+    Bridge.Press('Refresh');
+    Check(Page.Refreshed = 'f37.bsp', 'pressing a menu item runs it, for the item the menu opened at');
+    Check(Page.Tabs.PageIndex = 0, 'opening a menu leaves the shown tab');
+
+    Page.Changes := 0;
+    Check(SameDate(Bridge.Day('Day'), EncodeDate(2026, 12, 23)), 'a date edit reads its day');
+    Bridge.SetDay('Day', EncodeDate(2027, 1, 2));
+    Check(SameDate(Page.Day.Date, EncodeDate(2027, 1, 2)) and (Page.Changes >= 1),
+      'setting a date edit''s day runs OnChange');
+    Check(SameDate(Bridge.Day('JDDay'), EncodeDate(2026, 12, 23)),
+      'a Julian day picker reads its day');
+    Page.Changes := 0;
+    Bridge.SetDay('JDDay', EncodeDate(2026, 1, 1));
+    Check((Abs(Page.JDDay.JD - 2461041.5) < 1e-6) and (Page.Changes = 1),
+      'setting a Julian day picker''s day runs OnChange');
+    Bridge.SetDay('JDDay', EncodeDate(2026, 1, 1));
+    Check(Page.Changes = 1, 'setting the same day runs nothing');
+
+    Check((Bridge.Position('Months') = 2) and (Bridge.Minimum('Months') = 2) and
+      (Bridge.Maximum('Months') = 12), 'an up-down arrow gives its position and range');
+    Bridge.SetPosition('Months', 6);
+    Check((Page.Months.Position = 6) and (Bridge.Position('Months') = 6),
+      'setting an up-down arrow''s position moves it');
+
+    Page.Changes := 0;
+    Bridge.SetText('Days', '9');
+    Check((Page.Days.Value = 9) and (Page.Changes >= 1) and (Bridge.Text('Days') = '9'),
+      'setting a spin field on a tab not shown sets its value and runs OnChange');
+    Before := Page.Changes;
+    Bridge.SetText('Days', '9');
+    Bridge.SetText('Days', 'nine');
+    Check((Page.Days.Value = 9) and (Page.Changes = Before),
+      'the same or an unreadable number leaves a spin field');
 
     Bridge.Close;
     Check(Page.Closes = 1, 'Escape in the SwiftUI view closes the window');

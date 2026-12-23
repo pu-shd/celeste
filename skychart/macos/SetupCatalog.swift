@@ -111,10 +111,10 @@ private struct CatalogListsPage: View {
             }
             .frame(minHeight: 300)
             HStack(spacing: 8) {
-                ListButton(model: model, name: "addcat", symbol: "plus")
-                ListButton(model: model, name: "delcat", symbol: "minus")
-                ListButton(model: model, name: "Button2", symbol: "chevron.up")
-                ListButton(model: model, name: "Button3", symbol: "chevron.down")
+                SetupListButton(model: model, name: "addcat", symbol: "plus")
+                SetupListButton(model: model, name: "delcat", symbol: "minus")
+                SetupListButton(model: model, name: "Button2", symbol: "chevron.up")
+                SetupListButton(model: model, name: "Button3", symbol: "chevron.down")
                 Spacer()
                 SetupButton(
                     model: model, name: "ButtonInstallCat2",
@@ -350,26 +350,6 @@ private struct ColorSwatch: View {
     }
 }
 
-/// A small button beside a list, such as + and −, that presses the page's
-/// button and shows its caption as help.
-private struct ListButton: View {
-    @ObservedObject var model: SetupModel
-    let name: String
-    let symbol: String
-
-    var body: some View {
-        Button {
-            model.press(name)
-        } label: {
-            Image(systemName: symbol)
-                .frame(width: 16, height: 16)
-        }
-        .disabled(!model.enabled(name))
-        .help(model.label(name))
-        .accessibilityIdentifier("setup." + name)
-    }
-}
-
 /// A text cell, handed to the page when editing ends.
 private struct CellField: View {
     @ObservedObject var model: SetupModel
@@ -471,8 +451,8 @@ private struct VOCatalogPage: View {
             }
             .frame(minHeight: 300)
             HStack(spacing: 8) {
-                ListButton(model: model, name: "Button5", symbol: "plus")
-                ListButton(model: model, name: "Button6", symbol: "minus")
+                SetupListButton(model: model, name: "Button5", symbol: "plus")
+                SetupListButton(model: model, name: "Button6", symbol: "minus")
                 SetupButton(model: model, name: "Button7")
                 Spacer()
                 SetupButton(model: model, name: "Button1")
@@ -538,8 +518,8 @@ private struct UserObjectsPage: View {
             }
             .frame(minHeight: 340)
             HStack(spacing: 8) {
-                ListButton(model: model, name: "addobj", symbol: "plus")
-                ListButton(model: model, name: "delobj", symbol: "minus")
+                SetupListButton(model: model, name: "addobj", symbol: "plus")
+                SetupListButton(model: model, name: "delobj", symbol: "minus")
                 Spacer()
                 SetupButton(model: model, name: "Button9", title: model.label("Button9") + "…")
                 SetupButton(model: model, name: "Button8")

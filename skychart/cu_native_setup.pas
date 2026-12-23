@@ -41,7 +41,8 @@ type
     constructor Create(Root: TComponent; OnClose: TNotifyEvent = nil);
     function Find(const Name: string): TComponent;
     { Text of an edit or pop-up, a control's published Text (an angle
-      field, as 010d30m00s), or a label's or check box's caption. }
+      field, as 010d30m00s), or a label's, check box's or menu item's
+      caption. }
     function Text(const Name: string): string;
     procedure SetText(const Name, Value: string);
     function Checked(const Name: string): Boolean;
@@ -50,10 +51,12 @@ type
       string grid, or the page a page control shows. }
     function Index(const Name: string): Integer;
     procedure SetIndex(const Name: string; Value: Integer);
-    { Items of a pop-up, radio group, check group or list, or the column
-      titles of a string grid. }
+    { Items of a pop-up, radio group, check group or list, the column
+      titles of a string grid, or the captions of a pop-up menu's items. }
     procedure GetItems(const Name: string; List: TStrings);
-    { A string grid's rows, counting its title row, and its cells. }
+    { A string grid's rows, counting its title row, and its cells. A list
+      view reads the same way: row 0 holds its column titles, and each item
+      is a row after it, its caption then its subitems. }
     function RowCount(const Name: string): Integer;
     function Cell(const Name: string; Col, Row: Integer): string;
     { Sets a cell as typing does: the grid's OnValidateEntry may change the
@@ -67,10 +70,11 @@ type
     { The picture an image shows, in the graphic's own file format (BMP for
       a bitmap), or empty when there is none. }
     function Picture(const Name: string): TBytes;
-    { A check group's or check list's item. }
+    { A check group's or check list's item, or a list view's item (0 for
+      the first item), whose OnItemChecked runs as for a click. }
     function ItemChecked(const Name: string; Item: Integer): Boolean;
     procedure SetItemChecked(const Name: string; Item: Integer; Value: Boolean);
-    { A slider's position and range. }
+    { A slider's or up-down arrow's position and range. }
     function Position(const Name: string): Integer;
     procedure SetPosition(const Name: string; Value: Integer);
     function Minimum(const Name: string): Integer;
@@ -78,13 +82,23 @@ type
     { Whether the control and every parent is enabled, and visible. }
     function Enabled(const Name: string): Boolean;
     function Shown(const Name: string): Boolean;
+    { Clicks a button, or a menu item, as a pop-up menu's items. }
     procedure Press(const Name: string);
+    { The day a date field shows, as a TDateTime: a date edit's Date, or a
+      Julian day picker's JD. Setting it runs the field's OnChange. }
+    function Day(const Name: string): TDateTime;
+    procedure SetDay(const Name: string; Value: TDateTime);
+    { Opens a list view's context menu at Row (1 for its first item), as a
+      right click does: the page's OnContextPopup runs at the item, so its
+      menu items then act on that item. The menu itself does not show. }
+    procedure Popup(const Name: string; Row: Integer);
     { An up-down arrow's click: Up for the upper arrow. }
     procedure Step(const Name: string; Up: Boolean);
     procedure Close;
     property Root: TComponent read FRoot;
   private
     procedure SetNumber(C: TComponent; const Value: string);
+    procedure SetSpinValue(C: TComponent; const Value: string);
   end;
 
 {$ifdef LCLCocoa}
@@ -123,7 +137,7 @@ implementation
 
 uses
   Types, Math, TypInfo, Graphics, StdCtrls, ExtCtrls, ComCtrls, CheckLst, Buttons, Grids,
-  GroupedEdit
+  GroupedEdit, Menus, EditBtn, Spin
   {$ifdef LCLCocoa}, cu_window_toolbar{$endif};
 
 type
@@ -157,6 +171,8 @@ begin
     Result := GetStrProp(C, 'Text')
   else if C is TControl then
     Result := TControl(C).Caption
+  else if C is TMenuItem then
+    Result := TMenuItem(C).Caption
   else
     Result := '';
 end;
@@ -166,7 +182,9 @@ var
   C: TComponent;
 begin
   C := Find(Name);
-  if C is TCustomEdit then
+  if C is TCustomFloatSpinEdit then
+    SetSpinValue(C, Value)
+  else if C is TCustomEdit then
   begin
     // Setting the text runs OnChange, as typing does. The SwiftUI field
     // hands its text over when editing ends, as leaving a field does, so
@@ -196,6 +214,26 @@ begin
   else if (C <> nil) and IsPublishedProp(C, 'Value') and
     (PropType(C, 'Value') = tkFloat) then
     SetNumber(C, Value);
+end;
+
+procedure TSetupControls.SetSpinValue(C: TComponent; const Value: string);
+var
+  Spin: TCustomFloatSpinEdit;
+  Number: Double;
+  Point: TFormatSettings;
+begin
+  Spin := TCustomFloatSpinEdit(C);
+  // A spin field reads its Value from its text only through its handle,
+  // which a field on the hidden page may lack, so set Value itself. That
+  // runs OnChange only with a handle; the page's handler reads Value, so
+  // running it here as well is harmless.
+  Point := DefaultFormatSettings;
+  Point.DecimalSeparator := '.';
+  if not TryStrToFloat(Trim(Value), Number, Point) or SameValue(Spin.Value, Number) then
+    Exit;
+  Spin.Value := Number;
+  if Assigned(TFloatSpinEdit(Spin).OnChange) then
+    TFloatSpinEdit(Spin).OnChange(Spin);
 end;
 
 procedure TSetupControls.SetNumber(C: TComponent; const Value: string);
@@ -346,7 +384,10 @@ begin
     List.Assign(TCustomListBox(C).Items)
   else if C is TStringGrid then
     for Col := 0 to TStringGrid(C).Columns.Count - 1 do
-      List.Add(TStringGrid(C).Columns[Col].Title.Caption);
+      List.Add(TStringGrid(C).Columns[Col].Title.Caption)
+  else if C is TPopupMenu then
+    for Col := 0 to TPopupMenu(C).Items.Count - 1 do
+      List.Add(TPopupMenu(C).Items[Col].Caption);
 end;
 
 function TSetupControls.RowCount(const Name: string): Integer;
@@ -356,8 +397,30 @@ begin
   C := Find(Name);
   if C is TCustomStringGrid then
     Result := TCustomStringGrid(C).RowCount
+  else if C is TCustomListView then
+    Result := TCustomListView(C).Items.Count + 1
   else
     Result := 0;
+end;
+
+function ListViewCell(View: TListView; Col, Row: Integer): string;
+var
+  Item: TListItem;
+begin
+  Result := '';
+  if (Col < 0) or (Row < 0) or (Row > View.Items.Count) then
+    Exit;
+  if Row = 0 then
+  begin
+    if Col < View.Columns.Count then
+      Result := View.Columns[Col].Caption;
+    Exit;
+  end;
+  Item := View.Items[Row - 1];
+  if Col = 0 then
+    Result := Item.Caption
+  else if Col <= Item.SubItems.Count then
+    Result := Item.SubItems[Col - 1];
 end;
 
 function TSetupControls.Cell(const Name: string; Col, Row: Integer): string;
@@ -368,7 +431,9 @@ begin
   Result := '';
   if (C is TCustomStringGrid) and (Col >= 0) and (Col < TCustomStringGrid(C).ColCount) and
     (Row >= 0) and (Row < TCustomStringGrid(C).RowCount) then
-    Result := TCustomStringGrid(C).Cells[Col, Row];
+    Result := TCustomStringGrid(C).Cells[Col, Row]
+  else if C is TListView then
+    Result := ListViewCell(TListView(C), Col, Row);
 end;
 
 procedure TSetupControls.SetCell(const Name: string; Col, Row: Integer; const Value: string);
@@ -448,7 +513,9 @@ begin
   if (C is TCustomCheckGroup) and (Item >= 0) and (Item < TCustomCheckGroup(C).Items.Count) then
     Result := TCustomCheckGroup(C).Checked[Item]
   else if (C is TCustomCheckListBox) and (Item >= 0) and (Item < TCustomCheckListBox(C).Count) then
-    Result := TCustomCheckListBox(C).Checked[Item];
+    Result := TCustomCheckListBox(C).Checked[Item]
+  else if (C is TCustomListView) and (Item >= 0) and (Item < TCustomListView(C).Items.Count) then
+    Result := TCustomListView(C).Items[Item].Checked;
 end;
 
 procedure TSetupControls.SetItemChecked(const Name: string; Item: Integer; Value: Boolean);
@@ -469,6 +536,15 @@ begin
     TCustomCheckListBox(C).Checked[Item] := Value;
     if Assigned(TCheckListBox(C).OnItemClick) then
       TCheckListBox(C).OnItemClick(C, Item);
+  end
+  else if (C is TListView) and (Item >= 0) and (Item < TListView(C).Items.Count) then
+  begin
+    // Setting Checked runs OnItemChecked only once the list has a handle,
+    // which a list on a hidden page may not; the page's handler reads every
+    // item, so running it again is harmless.
+    TListView(C).Items[Item].Checked := Value;
+    if Assigned(TListView(C).OnItemChecked) then
+      TListView(C).OnItemChecked(C, TListView(C).Items[Item]);
   end;
 end;
 
@@ -479,6 +555,8 @@ begin
   C := Find(Name);
   if C is TCustomTrackBar then
     Result := TCustomTrackBar(C).Position
+  else if C is TCustomUpDown then
+    Result := TUpDown(C).Position
   else
     Result := 0;
 end;
@@ -490,7 +568,10 @@ begin
   C := Find(Name);
   // Changing Position runs OnChange.
   if (C is TCustomTrackBar) and (TCustomTrackBar(C).Position <> Value) then
-    TCustomTrackBar(C).Position := Value;
+    TCustomTrackBar(C).Position := Value
+  // An up-down arrow shows its position in the field it is tied to.
+  else if (C is TCustomUpDown) and (TUpDown(C).Position <> Value) then
+    TUpDown(C).Position := Value;
 end;
 
 function TSetupControls.Minimum(const Name: string): Integer;
@@ -500,6 +581,8 @@ begin
   C := Find(Name);
   if C is TCustomTrackBar then
     Result := TCustomTrackBar(C).Min
+  else if C is TCustomUpDown then
+    Result := TUpDown(C).Min
   else
     Result := 0;
 end;
@@ -511,6 +594,8 @@ begin
   C := Find(Name);
   if C is TCustomTrackBar then
     Result := TCustomTrackBar(C).Max
+  else if C is TCustomUpDown then
+    Result := TUpDown(C).Max
   else
     Result := 0;
 end;
@@ -560,7 +645,82 @@ begin
   if (C is TCustomButton) and Enabled(Name) then
     TCustomButton(C).Click
   else if (C is TCustomSpeedButton) and Enabled(Name) then
-    TCustomSpeedButton(C).Click;
+    TCustomSpeedButton(C).Click
+  else if (C is TMenuItem) and TMenuItem(C).Enabled then
+    TMenuItem(C).Click;
+end;
+
+const
+  { Julian day of TDateTime 0, 30 December 1899 at 0h. }
+  DateTimeJD = 2415018.5;
+
+function TSetupControls.Day(const Name: string): TDateTime;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  Result := 0;
+  if C = nil then
+    Exit;
+  // Celeste's TJDDatePicker publishes JD.
+  if IsPublishedProp(C, 'JD') and (PropType(C, 'JD') = tkFloat) then
+    Result := GetFloatProp(C, 'JD') - DateTimeJD
+  else if C is TDateEdit then
+    Result := TDateEdit(C).Date;
+end;
+
+procedure TSetupControls.SetDay(const Name: string; Value: TDateTime);
+var
+  C: TComponent;
+  Handler: TMethod;
+begin
+  C := Find(Name);
+  if (C = nil) or (Day(Name) = Value) then
+    Exit;
+  if IsPublishedProp(C, 'JD') and (PropType(C, 'JD') = tkFloat) then
+    SetFloatProp(C, 'JD', Value + DateTimeJD)
+  else if C is TDateEdit then
+    TDateEdit(C).Date := Value
+  else
+    Exit;
+  // Picking a day runs OnChange; setting the property may not.
+  if IsPublishedProp(C, 'OnChange') then
+  begin
+    Handler := GetMethodProp(C, 'OnChange');
+    if Handler.Code <> nil then
+      TNotifyEvent(Handler)(C);
+  end;
+end;
+
+procedure TSetupControls.Popup(const Name: string; Row: Integer);
+var
+  C: TComponent;
+  View: TListView;
+  Item: TListItem;
+  X, Y: Integer;
+  Handled: Boolean;
+begin
+  C := Find(Name);
+  if not (C is TListView) then
+    Exit;
+  View := TListView(C);
+  if (Row < 1) or (Row > View.Items.Count) or not Assigned(View.OnContextPopup) then
+    Exit;
+  // The handler finds the item under the point with GetItemAt, which needs
+  // the list's handle and the item in view. On Cocoa an item's DisplayRect
+  // is not in GetItemAt's coordinates, so look for the point with
+  // GetItemAt itself, down the middle of the list.
+  View.HandleNeeded;
+  Item := View.Items[Row - 1];
+  Item.MakeVisible(False);
+  X := Max(View.ClientWidth div 2, 1);
+  Y := 0;
+  while (Y < View.ClientHeight) and (View.GetItemAt(X, Y) <> Item) do
+    Inc(Y, 2);
+  if Y >= View.ClientHeight then
+    Exit;
+  Handled := False;
+  View.OnContextPopup(View, Point(X, Y), Handled);
 end;
 
 procedure TSetupControls.Step(const Name: string; Up: Boolean);
@@ -613,6 +773,9 @@ type
       message 'pressCell:column:row:';
     function pickListOf_column(Name: NSString; Col: NSInteger): NSArray;
       message 'pickListOf:column:';
+    function dayOf(Name: NSString): Double; message 'dayOf:';
+    procedure setDay_of(Value: Double; Name: NSString); message 'setDay:of:';
+    procedure popup_row(Name: NSString; Row: NSInteger); message 'popup:row:';
   end;
 
   TCelesteNativeSetup = objcclass external name 'CDCNativeSetup' (NSObject)
@@ -652,6 +815,9 @@ type
     procedure setCell_of_column_row(Value, Name: NSString; Col, Row: NSInteger);
     procedure pressCell_column_row(Name: NSString; Col, Row: NSInteger);
     function pickListOf_column(Name: NSString; Col: NSInteger): NSArray;
+    function dayOf(Name: NSString): Double;
+    procedure setDay_of(Value: Double; Name: NSString);
+    procedure popup_row(Name: NSString; Row: NSInteger);
   end;
 
 function UTF8Of(S: NSString): string;
@@ -952,6 +1118,34 @@ begin
     List.Free;
   end;
   Result := Items;
+end;
+
+function TSetupControlsTarget.dayOf(Name: NSString): Double;
+begin
+  Result := 0;
+  try
+    Result := Controls.Day(UTF8Of(Name));
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+procedure TSetupControlsTarget.setDay_of(Value: Double; Name: NSString);
+begin
+  try
+    Controls.SetDay(UTF8Of(Name), Value);
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+procedure TSetupControlsTarget.popup_row(Name: NSString; Row: NSInteger);
+begin
+  try
+    Controls.Popup(UTF8Of(Name), Row);
+  except
+    on E: Exception do LogError(E);
+  end;
 end;
 
 type
