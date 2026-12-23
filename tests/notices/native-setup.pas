@@ -33,8 +33,9 @@ program NativeSetupTest;
     reaching its mouse handler, as Display's colors need;
   - disabled controls and arrows not acting, and unknown names doing nothing
     rather than failing;
-  - without the Swift object the Lazarus page stays; with it, the SwiftUI
-    view covers the window, the page is hidden, and an unknown layout is
+  - without the Swift object the Lazarus page stays and the SwiftUI windows
+    read as not linked, as Setup > Calendar needs; with it, the SwiftUI view
+    covers the window, the page is hidden, and an unknown layout is
     refused. }
 
 {$mode objfpc}{$H+}
@@ -607,6 +608,7 @@ begin
 
   if NSClassFromString(NSStr('CDCNativeSetup')) = nil then
   begin
+    Check(not NativeSetupLinked, 'without the Swift object the SwiftUI windows are not linked');
     Check(ShowNativeSetup(Form, Page, 'datetime') = nil, 'without the Swift object there is no SwiftUI view');
     Check(Page.Visible, 'without the Swift object the Lazarus page stays');
     Form.Free;
@@ -614,6 +616,7 @@ begin
     Exit;
   end;
 
+  Check(NativeSetupLinked, 'with the Swift object the SwiftUI windows are linked');
   Check(ShowNativeSetup(Form, Page, 'no such layout') = nil, 'an unknown layout is refused');
   Check(Page.Visible, 'a refused layout leaves the page');
   Form.Caption := 'Chart, coordinates';

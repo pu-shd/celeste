@@ -240,6 +240,9 @@ if [ "$widget" = cocoa ]; then
   "$project_root/scripts/swift-settings.sh" link "$swift_settings_object" \
     "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/native-setup.pas
   "$binary_root/native-setup" | grep -Ex "PASS: [0-9]+ native setup checks"
+  # The calendar's graph height is set in Date, Time, & Calendar on macOS.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/calendar-setting.pas
+  "$binary_root/calendar-setting" | grep -Ex "PASS: [0-9]+ calendar setting checks"
   # Edit > Advanced search is a native Find panel; without Swift, the search window stays.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/search-panel.pas
   "$binary_root/search-panel" | grep -Fx "PASS: without the Swift object Celeste keeps its search window"
