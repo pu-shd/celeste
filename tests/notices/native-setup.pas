@@ -28,7 +28,8 @@ program NativeSetupTest;
     page's menu items then act on that item, as Solar System's SPICE files
     need; a date edit's and a Julian day picker's day read and set, running
     OnChange; an up-down arrow's position and range; a spin field's value
-    set even without a handle;
+    set even without a handle; a color swatch's color read and a click on it
+    reaching its mouse handler, as Display's colors need;
   - disabled controls and arrows not acting, and unknown names doing nothing
     rather than failing;
   - without the Swift object the Lazarus page stays; with it, the SwiftUI
@@ -111,6 +112,8 @@ type
     Months: TUpDown;
     MonthsEdit: TEdit;
     Days: TSpinEdit;
+    Swatch: TShape;
+    SwatchClicks: Integer;
     Popped, Refreshed: string;
     FileChecks: Integer;
     DownCol, DownRow, UpCol, UpRow, Edits: Integer;
@@ -128,6 +131,7 @@ type
     procedure FileChecked(Sender: TObject; Item: TListItem);
     procedure FilePopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
     procedure RefreshClick(Sender: TObject);
+    procedure SwatchUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure GridUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure GridValidate(Sender: TObject; ACol, ARow: Integer; const OldValue: string;
       var NewValue: string);
@@ -189,6 +193,15 @@ end;
 procedure TPage.RefreshClick(Sender: TObject);
 begin
   Refreshed := Popped;
+end;
+
+{ As Display's color swatches do: a click opens the color dialog. }
+procedure TPage.SwatchUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  if (X > 0) and (Y > 0) then
+    Inc(SwatchClicks);
+  Swatch.Brush.Color := clBlue;
 end;
 
 procedure TPage.Stepped(Sender: TObject; Button: TUDBtnType);
@@ -339,6 +352,11 @@ begin
   Days.MaxValue := 365;
   Days.Value := 5;
   Days.OnChange := @Changed;
+  Swatch := TShape.Create(Self);
+  Place(Swatch, 'Swatch', Tabs.Pages[2]);
+  Swatch.SetBounds(0, 0, 30, 20);
+  Swatch.Brush.Color := clRed;
+  Swatch.OnMouseUp := @SwatchUp;
   // Sized alone a bitmap holds no pixels yet and reads as empty.
   Map.Picture.Bitmap.Canvas.Pixels[0, 0] := clRed;
 end;
@@ -532,6 +550,12 @@ begin
     Bridge.SetText('Days', 'nine');
     Check((Page.Days.Value = 9) and (Page.Changes = Before),
       'the same or an unreadable number leaves a spin field');
+
+    Check(Bridge.Color('Swatch') = $0000FF, 'a color swatch reads its color, as a TColor');
+    Check(Bridge.Color('Edit') = -1, 'a control without a swatch reads as no color');
+    Bridge.Press('Swatch');
+    Check((Page.SwatchClicks = 1) and (Bridge.Color('Swatch') = $FF0000),
+      'clicking a color swatch runs its mouse handler inside it, on a tab not shown');
 
     Bridge.Close;
     Check(Page.Closes = 1, 'Escape in the SwiftUI view closes the window');

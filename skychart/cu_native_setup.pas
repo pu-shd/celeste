@@ -82,8 +82,12 @@ type
     { Whether the control and every parent is enabled, and visible. }
     function Enabled(const Name: string): Boolean;
     function Shown(const Name: string): Boolean;
-    { Clicks a button, or a menu item, as a pop-up menu's items. }
+    { Clicks a button, a menu item, as a pop-up menu's items, or a color
+      swatch (a shape), whose mouse handlers run at its middle as a click
+      runs them, so the page opens its color dialog. }
     procedure Press(const Name: string);
+    { A color swatch's color: a shape's brush, as a TColor; -1 for none. }
+    function Color(const Name: string): Integer;
     { The day a date field shows, as a TDateTime: a date edit's Date, or a
       Julian day picker's JD. Setting it runs the field's OnChange. }
     function Day(const Name: string): TDateTime;
@@ -647,7 +651,26 @@ begin
   else if (C is TCustomSpeedButton) and Enabled(Name) then
     TCustomSpeedButton(C).Click
   else if (C is TMenuItem) and TMenuItem(C).Enabled then
-    TMenuItem(C).Click;
+    TMenuItem(C).Click
+  else if (C is TShape) and Enabled(Name) then
+    with TShape(C) do
+    begin
+      if Assigned(OnMouseDown) then
+        OnMouseDown(C, mbLeft, [], Width div 2, Height div 2);
+      if Assigned(OnMouseUp) then
+        OnMouseUp(C, mbLeft, [], Width div 2, Height div 2);
+    end;
+end;
+
+function TSetupControls.Color(const Name: string): Integer;
+var
+  C: TComponent;
+begin
+  C := Find(Name);
+  if C is TShape then
+    Result := ColorToRGB(TShape(C).Brush.Color)
+  else
+    Result := -1;
 end;
 
 const
@@ -776,6 +799,7 @@ type
     function dayOf(Name: NSString): Double; message 'dayOf:';
     procedure setDay_of(Value: Double; Name: NSString); message 'setDay:of:';
     procedure popup_row(Name: NSString; Row: NSInteger); message 'popup:row:';
+    function colorOf(Name: NSString): NSInteger; message 'colorOf:';
   end;
 
   TCelesteNativeSetup = objcclass external name 'CDCNativeSetup' (NSObject)
@@ -818,6 +842,7 @@ type
     function dayOf(Name: NSString): Double;
     procedure setDay_of(Value: Double; Name: NSString);
     procedure popup_row(Name: NSString; Row: NSInteger);
+    function colorOf(Name: NSString): NSInteger;
   end;
 
 function UTF8Of(S: NSString): string;
@@ -1134,6 +1159,16 @@ procedure TSetupControlsTarget.setDay_of(Value: Double; Name: NSString);
 begin
   try
     Controls.SetDay(UTF8Of(Name), Value);
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+function TSetupControlsTarget.colorOf(Name: NSString): NSInteger;
+begin
+  Result := -1;
+  try
+    Result := Controls.Color(UTF8Of(Name));
   except
     on E: Exception do LogError(E);
   end;
