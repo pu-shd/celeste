@@ -19,6 +19,14 @@ lock must match that unit. The product version appears in filenames, About,
 startup logs, and the network identity. Profile compatibility follows the
 upstream settings schema. Increment the version for each corrected build.
 
+The test profiles carry Celeste's settings version, `cdcver` in
+`skychart/cdc_version.inc`, from `PROFILE_CONFIG_VERSION` in
+`src/cartes/config.py`. When an upstream merge raises `cdcver`, update the
+constant in the same packaging change that moves the lock. `prepare` stops if
+they differ. With an older version, Celeste treats each test run as an upgrade.
+Startup then waits on the modal Release Notes window, and the native chart
+checks see a 10×10 chart.
+
 Use `<upstream>-c<N>` identifiers for historical evidence and baseline tests.
 New artifacts use the product slug. Publish each release under `v<version>`
 and keep published artifacts under their original tag.

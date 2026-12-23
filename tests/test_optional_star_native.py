@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from cartes.config import PROFILE_CONFIG_VERSION
 from cartes.errors import IntegrityError
 from cartes.optional_star_native import compare_optional_configs, parse_original_summary
 
@@ -205,7 +206,7 @@ def test_optional_render_uses_recognized_profile_version(tmp_path: Path) -> None
         def put(self, runner: FakeRunner, local: Path, remote: Path) -> None:
             settings = configparser.ConfigParser()
             settings.read_string(local.read_text())
-            assert settings["main"].get("version") == "4.3t"
+            assert settings["main"].get("version") == PROFILE_CONFIG_VERSION
             assert settings["observatory"].get("obstz") == "Etc/UTC"
 
         def get(self, runner: FakeRunner, remote: Path, local: Path) -> None:

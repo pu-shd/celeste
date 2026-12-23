@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from cartes.runner import Runner
     from cartes.vm import Golden, Guest, VMHost
 
+from cartes import config
 from cartes.boundary import Check
 from cartes.errors import IntegrityError
 
@@ -149,7 +150,7 @@ def render_in_guest(
         runner.run(guest.command(["/bin/mkdir", "-p", str(folder)]))
         lines = [
             "[main]",
-            "version=4.3t",
+            "version=" + config.PROFILE_CONFIG_VERSION,
             "[observatory]",
             "ObsTZ=Etc/UTC",
             "[catalog]",

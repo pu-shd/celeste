@@ -1243,7 +1243,7 @@ def test_vm_candidate_test_produces_complete_report(tmp_path: Path, repo_root: P
     # the former manual questions are answered by the in-guest checker, not a person
     kinds = {c["name"]: c["kind"] for c in report["checks"]}
     assert all(kinds[name] == "automated" for name in nativetest.MANUAL_PROMPTS)
-    assert w.gui_starts and w.gui_starts[0][-1] == "plain"
+    assert w.gui_starts and w.gui_starts[0][-2:] == ["plain", config.PROFILE_CONFIG_VERSION]
     assert (tmp_path / "gui-evidence/report.json").is_file()
     # the test VM shows a window and is a throwaway clone
     assert "--no-graphics" not in launcher.started[0]
@@ -1531,6 +1531,7 @@ def test_vm_final_test_produces_importable_report(tmp_path: Path, repo_root: Pat
         "varobs",
         "skychart",
         "quarantined",
+        config.PROFILE_CONFIG_VERSION,
     ]
     # Gatekeeper's verdict on the quarantined app is recorded before anything opens it
     spctl = next(i for i, c in enumerate(w.remote) if c[0] == "/usr/sbin/spctl" and app in c)

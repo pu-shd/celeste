@@ -31,6 +31,7 @@ from importlib import resources
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from cartes import config
 from cartes.boundary import Check
 from cartes.errors import CartesError
 
@@ -68,7 +69,7 @@ MAX_DETAIL = 1800
 START_SCRIPT = (
     'cd "$1" || exit 2; '
     '( /usr/bin/nohup /usr/bin/timeout -k 10 "$2" /bin/zsh "$1/native_gui.zsh" '
-    '"$1" "$3" "$4" "$5" "$6" "$7" "$8" </dev/null >"$1/run.log" 2>&1 & ); '
+    '"$1" "$3" "$4" "$5" "$6" "$7" "$8" "$9" </dev/null >"$1/run.log" 2>&1 & ); '
     "echo started"
 )
 
@@ -205,6 +206,7 @@ def _run(
                 target.varobs_executable,
                 target.profile,
                 "quarantined" if target.quarantined else "plain",
+                config.PROFILE_CONFIG_VERSION,
             ]
         ),
         check=False,

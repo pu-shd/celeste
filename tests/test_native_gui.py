@@ -289,3 +289,75 @@ if sys.platform == "darwin" and shutil.which("osascript") is not None:
                 "title": "",
             }
         ]
+
+
+class _Started:
+    returncode = 1
+    stdout = ""
+    stderr = "refused"
+
+
+class _Runner:
+    def __init__(self) -> None:
+        self.commands: list[list[str]] = []
+
+    def run(self, argv: list[str], **_: object) -> _Started:
+        self.commands.append(list(argv))
+        return _Started()
+
+
+class _Guest:
+    name = "test-guest"
+
+    def command(self, argv: list[str]) -> list[str]:
+        return list(argv)
+
+    def put(self, *_: object, **__: object) -> None:
+        return None
+
+
+def test_checker_seeds_the_settings_version_it_is_given(tmp_path: Path) -> None:
+    """Regression: the checker seeded version=4.3t after SkyChart 4.3-5070 raised cdcver
+    to 4.3u. Celeste took each run for an upgrade and held startup on its modal Release
+    Notes window, so the chart stayed 10x10 and the planet, star and Details checks
+    failed. The host passes the one settings version; the guest writes it."""
+    from cartes import config
+
+    runner = _Runner()
+    target = native_gui.Target(
+        app=Path("/Applications/Celeste.app"),
+        executable="celeste",
+        varobs=Path("/Applications/Celeste VarObs.app"),
+        varobs_executable="varobs",
+        profile="Celeste",
+    )
+    native_gui.run(runner, _Guest(), target, Path("/tmp/w"), tmp_path, notify=lambda _: None)  # type: ignore[arg-type]
+    start = next(c for c in runner.commands if native_gui.START_SCRIPT in c)
+    assert start[-1] == config.PROFILE_CONFIG_VERSION
+    assert '"$9"' in native_gui.START_SCRIPT
+    assert 'print -r -- "version=$CONFIG_VERSION"' in SCRIPT
+    assert "version=4.3" not in SCRIPT
+
+
+if shutil.which("zsh") is not None:
+
+    @pytest.mark.parametrize("version", [None, "4.3u; rm -rf /", ""])
+    def test_guest_script_requires_a_plain_settings_version(
+        tmp_path: Path, version: str | None
+    ) -> None:
+        """Without a settings version, or with anything but one like 4.3u, the checker
+        stops at its usage line before it touches a profile."""
+        args = [str(tmp_path), "a", "b", "c", "d", "Profile", "plain"]
+        if version is not None:
+            args.append(version)
+        result = subprocess.run(
+            ["zsh", str(GUEST / "native_gui.zsh"), *args],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        assert result.returncode == 2
+        assert "usage: native_gui.zsh" in result.stderr
+        assert not (tmp_path / "results").exists()

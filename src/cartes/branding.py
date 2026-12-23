@@ -152,6 +152,35 @@ def _constants(text: str) -> dict[str, str]:
     return constants
 
 
+CONFIG_VERSION_RE = re.compile(r"^\s*cdcver\s*=\s*'([0-9]+\.[0-9]+[a-z]?)'\s*;", re.M)
+
+
+def config_version(source_root: Path) -> str:
+    """Celeste's settings version, cdcver, read as data from skychart/cdc_version.inc."""
+    path = source_root / "skychart/cdc_version.inc"
+    if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= 4096:
+        raise IntegrityError("missing or unsafe settings version unit")
+    try:
+        found = CONFIG_VERSION_RE.findall(path.read_bytes().decode("utf-8"))
+    except UnicodeError as error:
+        raise IntegrityError("unparsed settings version unit") from error
+    if len(found) != 1:
+        raise IntegrityError("the settings version unit must define cdcver exactly once")
+    return str(found[0])
+
+
+def check_config_version(source_root: Path) -> None:
+    """The test profiles must carry the source's cdcver. With an older one Celeste treats
+    each test run as an upgrade and holds startup on its modal Release Notes window, so
+    the native chart checks fail with a 10x10 chart instead of naming the cause."""
+    source = config_version(source_root)
+    if source != config.PROFILE_CONFIG_VERSION:
+        raise IntegrityError(
+            f"the source's settings version is {source} but the test profiles use "
+            f"{config.PROFILE_CONFIG_VERSION}; update config.PROFILE_CONFIG_VERSION"
+        )
+
+
 def load(source_root: Path) -> Identity:
     path = source_root / "skychart/cu_branding.pas"
     if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= 16384:

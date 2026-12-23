@@ -152,6 +152,7 @@ def prepare(ctx: Context, *, provisional: bool) -> dict[str, Any]:
         if (trees["skychart"] / "skychart/cu_branding.pas").is_file():
             identity = branding.load(trees["skychart"])
             branding.validate_release_version(identity, ctx.version, upstream.upstream_version)
+            branding.check_config_version(trees["skychart"])
         elif config.PRODUCT_VERSION_RE.fullmatch(ctx.version):
             raise IntegrityError("product candidate requires its canonical branding unit")
         build_input = prep / "build-input.tar"
