@@ -20,6 +20,11 @@ PRODUCT_VERSION_RE = re.compile(
 )
 MAX_PRODUCT_RC = 255
 ARCH = "arm64"  # Apple Silicon only
+# Celeste's settings version: cdcver in skychart/cdc_version.inc. Every profile the
+# release tests seed carries it. With an older one Celeste treats the run as an upgrade
+# and holds startup on its modal Release Notes window, so no chart is ever drawn. The
+# prepare stage stops when the source's cdcver differs (see branding.check_config_version).
+PROFILE_CONFIG_VERSION = "4.3u"
 
 _PATTERNS: dict[str, tuple[str, str]] = {
     "CARTES_BUILD_BACKEND": (r"^(vm|user)$", "vm (disposable macOS VM) or user (build account)"),

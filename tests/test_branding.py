@@ -231,3 +231,47 @@ def test_dmg_uses_generated_identity_for_layout_and_installation_instructions(
     assert observed["volume"] == identity.name + " 4.3-5056-c6"
     assert identity.name + "/" + identity.applications[0].bundle_name in observed["readme"]
     assert "Cartes du Ciel/skychart.app" not in observed["readme"]
+
+
+def _version_unit(root: Path, text: str) -> Path:
+    unit = root / "skychart/cdc_version.inc"
+    unit.parent.mkdir(parents=True, exist_ok=True)
+    unit.write_text(text)
+    return root
+
+
+def test_config_version_reads_cdcver(tmp_path: Path) -> None:
+    from cartes.branding import config_version
+
+    root = _version_unit(
+        tmp_path, "const\n  cdcbeta = true;\n  cdcversion = '4.3';\n  cdcver = '4.3u';\n"
+    )
+    assert config_version(root) == "4.3u"
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["const\n  cdcversion = '4.3';\n", "  cdcver = '4.3u';\n  cdcver = '4.3v';\n"],
+)
+def test_config_version_needs_exactly_one_cdcver(tmp_path: Path, text: str) -> None:
+    from cartes.branding import config_version
+
+    with pytest.raises(IntegrityError, match="cdcver exactly once"):
+        config_version(_version_unit(tmp_path, text))
+
+
+def test_config_version_check_names_a_stale_test_profile(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Regression: SkyChart 4.3-5070 raised cdcver to 4.3u while the test profiles still
+    said 4.3t, and the native GUI checks failed with a 10x10 chart. prepare now stops
+    first and says which constant to update."""
+    from cartes import config
+    from cartes.branding import check_config_version
+
+    root = _version_unit(tmp_path, "  cdcver = '4.3u';\n")
+    monkeypatch.setattr(config, "PROFILE_CONFIG_VERSION", "4.3t")
+    with pytest.raises(IntegrityError, match=r"settings version is 4\.3u.*use 4\.3t"):
+        check_config_version(root)
+    monkeypatch.setattr(config, "PROFILE_CONFIG_VERSION", "4.3u")
+    check_config_version(root)

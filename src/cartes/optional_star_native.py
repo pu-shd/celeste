@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from cartes import config
 from cartes.errors import IntegrityError
 
 if TYPE_CHECKING:
@@ -158,7 +159,7 @@ def render_optional_in_guest(
         runner.run(guest.command(["/bin/mkdir", "-p", str(folder)]))
         lines = [
             "[main]",
-            "version=4.3t",
+            "version=" + config.PROFILE_CONFIG_VERSION,
             "[observatory]",
             "ObsTZ=Etc/UTC",
             "[catalog]",

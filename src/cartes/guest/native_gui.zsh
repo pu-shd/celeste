@@ -4,6 +4,11 @@
 #
 # usage: native_gui.zsh <work dir> <app bundle> <main executable> <varobs bundle>
 #                       <varobs executable> <profile directory name> <plain|quarantined>
+#                       <settings version>
+#
+# The settings version is Celeste's cdcver, written to the seeded profile. An older one
+# makes Celeste treat the run as an upgrade: startup then waits on the modal Release
+# Notes window, the chart is never laid out, and the chart checks see a 10x10 picture.
 #
 # The host copies this script and native_gui.js into <work dir>, starts it with
 # nohup, polls for <work dir>/done with short SSH calls and copies back report.json
@@ -35,8 +40,8 @@
 set -euo pipefail
 setopt null_glob
 
-[[ $# -eq 7 && ( $7 == plain || $7 == quarantined ) ]] || { print -u2 "usage: native_gui.zsh <work> <app> <exe> <varobs app> <varobs exe> <profile> <plain|quarantined>"; exit 2; }
-W=$1 APP=$2 EXE=$3 VAROBS=$4 VAROBS_EXE=$5 PROFILE_NAME=$6 MODE=$7
+[[ $# -eq 8 && ( $7 == plain || $7 == quarantined ) && $8 =~ '^[0-9]+\.[0-9]+[a-z]?$' ]] || { print -u2 "usage: native_gui.zsh <work> <app> <exe> <varobs app> <varobs exe> <profile> <plain|quarantined> <settings version>"; exit 2; }
+W=$1 APP=$2 EXE=$3 VAROBS=$4 VAROBS_EXE=$5 PROFILE_NAME=$6 MODE=$7 CONFIG_VERSION=$8
 QUARANTINE=com.apple.quarantine
 DIALOG_LOG='process == "CoreServicesUIAgent" OR process == "syspolicyd" OR process == "UserNotificationCenter"'
 BUDGET=${CARTES_GUI_BUDGET:-900}
@@ -133,7 +138,7 @@ seed_profile() {  # seed_profile <dss url or empty>
   mkdir -p "$P"
   {
     print -r -- "[main]"
-    print -r -- "version=4.3t"
+    print -r -- "version=$CONFIG_VERSION"
     print -r -- "ConfirmDownload=0"
     print -r -- "AutostartServerOptIn=1"
     print -r -- "ServerIPaddr=127.0.0.1"
