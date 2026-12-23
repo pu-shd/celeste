@@ -932,3 +932,15 @@ source with the others.
 The prior reviewed blobs were `a2b2b0a7389e849c790db76fdb2c8249aa31a3da` for
 `pu_main.pas`, `2fa90793e9e9c0dc105bfa8fd32e153d1c56c53f` for `Makefile.in`
 and `b2467e10c251b433014f531461f6adb07ce09d51` for `fu_config_system.pas`.
+
+## The Mac menu bar cannot be hidden
+
+View > Toolbar > Main menu, and its Control-Shift-M shortcut, set the main
+form's menu to nil, which on macOS empties the Mac menu bar and leaves no
+menu to turn it back on with. A `NoMenu` key in `skychart.ini` did the same
+at startup. On macOS, `skychart/pu_main.pas` now hides the item, makes the
+action do nothing so the shortcut does nothing, and ignores `NoMenu`. Each
+change is under `{$ifdef LCLCocoa}`, so other systems keep the option.
+
+The prior reviewed blob was `6259493f37facffe20a99270080231a2f9663ca0` for
+`pu_main.pas`.

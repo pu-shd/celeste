@@ -2254,6 +2254,10 @@ end;
 
 procedure Tf_main.ViewMainMenuExecute(Sender: TObject);
 begin
+{$ifdef LCLCocoa}
+// Without its menu the form empties the Mac menu bar, with no way back.
+Exit;
+{$endif}
 try
   if Menu=nil then
     menu:=MainMenu1
@@ -3022,6 +3026,9 @@ begin
     end;
     // The calendar's one setting is in Date, Time, & Calendar.
     MenuCalendarConfig.Visible := not NativeSetupLinked;
+    // The Mac menu bar is the app's only menu, so View > Toolbar > Main
+    // menu, which hides it, is not offered.
+    ViewMainMenu.Visible := False;
     MacItem := TMenuItem.Create(Self);
     MacItem.Caption := '-';
     SubToolbox.Add(MacItem);
@@ -8678,6 +8685,9 @@ begin
         OpenFileCMD := ReadString(section, 'OpenFileCMD', OpenFileCMD);
 {$endif}
         NoMenu := ReadBool(section, 'NoMenu', false);
+{$ifdef LCLCocoa}
+        NoMenu := False;
+{$endif}
         cfgm.btnsize := ReadInteger(section, 'BtnSize', cfgm.btnsize);
         cfgm.btncaption := ReadBool(section, 'BtnCaption', cfgm.btncaption);
         NightVision := ReadBool(section, 'NightVision', NightVision);
