@@ -3075,6 +3075,12 @@ begin
     OnSetTelescopeAutoconnect := SetTelescopeAutoconnect;
     // The Telescope menu offers only what the telescope can do as it opens.
     SubTelescope.OnClick := UpdateTelescopeMenu;
+    // Window's lock item named only what it would lock on, and read "No
+    // object to lock on" most of the time; the chart's menu and the toolbar
+    // still lock on an object. Lock chart position sits with Position in View.
+    MenuTrack.Visible := False;
+    SubWindow.Remove(MenuLockChart);
+    SubView.Insert(SubView.IndexOf(MenuPosition) + 1, MenuLockChart);
     // Settings > Advanced and Appearance replace the database, personal data
     // and screen resolution boxes of Setup > General.
     AdvancedSettings.DatabaseFile := AdvancedDatabaseFile;

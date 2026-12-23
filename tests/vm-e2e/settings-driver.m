@@ -1573,6 +1573,22 @@ static void CheckHiddenMenus(void (^next)(void)) {
                 [telescope addObject:[NSString stringWithFormat:@"%@%@",
                     [Plain(item.title) lowercaseString], item.enabled ? @"" : @" (off)"]];
     }
+    // Window has no lock item; Lock chart position follows Position in View.
+    NSString *window = @"", *view = @"";
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        NSMutableArray *visible = [NSMutableArray array];
+        for (NSMenuItem *item in top.submenu.itemArray)
+            if (!item.isHidden && !item.isSeparatorItem)
+                [visible addObject:[Plain(item.title) lowercaseString]];
+        if ([Plain(top.title) isEqualToString:@"Window"])
+            window = [visible componentsJoinedByString:@" | "];
+        if ([Plain(top.title) isEqualToString:@"View"])
+            view = [visible componentsJoinedByString:@" | "];
+    }
+    Record(@"menus.window_lock",
+        ![window containsString:@"lock"] &&
+            [view containsString:@"position | lock chart position"],
+        [NSString stringWithFormat:@"Window: %@; View: %@", window, view]);
     NSString *items = [telescope componentsJoinedByString:@" | "];
     Record(@"menus.telescope_states",
         [telescope containsObject:@"slew"] && ![telescope containsObject:@"abort slew"] &&

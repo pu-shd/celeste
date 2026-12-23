@@ -992,3 +992,14 @@ stays available. Each change is under `{$ifdef LCLCocoa}`, so other
 systems keep the menu as it was.
 
 The prior reviewed blob was `bcc3de2e46bd3b29442aca71453496f2ab8b4e78` for `pu_main.pas`.
+
+## The Window menu loses its lock item and Lock chart position moves to View
+
+On macOS the Window menu's lock item read "No object to lock on" whenever no
+object was chosen, and Lock chart position sat among the window commands.
+`skychart/pu_main.pas` now hides the lock item, as the chart's menu and the
+toolbar still lock on an object, and moves Lock chart position after
+Position in the View menu. Both changes are in the LCLCocoa set-up, so other
+systems keep the menu as it was.
+
+The prior reviewed blob was `f91b15bfc06300d89c4877236140dbca0fa8cf26` for `pu_main.pas`.

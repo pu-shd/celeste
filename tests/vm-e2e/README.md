@@ -24,6 +24,8 @@ inside it:
 - with no telescope connected and no INDI server running, the Telescope menu
   shows one Slew item, no Abort Slew, and Sync, Track telescope and INDI
   Control panel unavailable;
+- the Window menu has no lock item, and Lock chart position follows Position
+  in the View menu;
 - a Simbad & Vizier mirror chosen in Settings is kept after a restart;
 - turning "Adjust the window size to the screen DPI" on or off and choosing
   Restart quits Celeste and opens it again from the same path, with the new
