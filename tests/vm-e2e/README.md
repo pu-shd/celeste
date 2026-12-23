@@ -79,6 +79,12 @@ inside it:
   archive tab lists the page's ten folder rows, and its Adjust the visualisation scale button turns the
   window to Background; the tabs are saved as `pictures-*.png`, and Escape
   closes the window;
+- Chart > Update is a SwiftUI window in four tabs (Orbital elements, Online
+  DSS, Artificial satellites, Proxy) over the hidden Lazarus page; the First
+  5000 + NEO + TNO button fills the asteroid list with four URLs and Default
+  turns it back to one, the proxy's server fields and password show only with Use HTTP
+  Proxy on (it is then turned off), the tabs are saved as `update-*.png`, and
+  Escape closes the window;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it asks to save that chart: Cancel keeps it and

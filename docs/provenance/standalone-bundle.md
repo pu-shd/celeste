@@ -841,3 +841,31 @@ lists the Swift source with the others.
 
 The prior reviewed blobs were `9d837b9717bc5193d03734e4ea6e291a9bedce15` for
 `pu_main.pas` and `b6c0149072e88bc1435b60c08838aacc775b9e5b` for `Makefile.in`.
+
+### Setup > Update laid out with SwiftUI
+
+On macOS, Setup > Update is a SwiftUI window
+(`skychart/macos/SetupUpdate.swift`) backed by its hidden Lazarus page
+(`fu_config_internet`), like the other Setup windows. Its four tabs stay
+tabs, bound to the page's tab control, so Celeste can still open the window
+at a given tab: orbital elements, online DSS, artificial satellites and the
+proxy. Every setting stays.
+
+The lists of URLs are Mac text views. Smart quotes, dashes and links are
+off in them, so a URL stays as typed. Each change goes to the page's memo
+as it is typed, so closing the window keeps it. The page's buttons still
+fill the lists in. The online DSS servers are a list of the page's grid
+rows, a name and a URL each. The proxy's server fields show only with a
+proxy on, as on the page, and its password is a secure field.
+
+The online DSS grid keeps its cells in the settings only when editing ends.
+`cu_native_setup` now ends editing when it sets a cell, as leaving the cell
+does.
+
+`skychart/pu_main.pas` shows the layout where it creates the window, under
+`{$ifdef LCLCocoa}`, and only when the Swift object is linked; without it,
+and on other systems, the Lazarus page shows as before. `skychart/Makefile.in`
+lists the Swift source with the others.
+
+The prior reviewed blobs were `5485b9a92e9ba4471aebc54aa11a4a784c43c17f` for
+`pu_main.pas` and `b5932e356ad57ec6457e7a88a4c500f47d87c4be` for `Makefile.in`.
