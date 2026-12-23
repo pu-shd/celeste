@@ -550,12 +550,12 @@ end;
 
 procedure Tf_config_system.CheckBox2Change(Sender: TObject);
 begin
-  cmain.SampConfirmImage := CheckBox1.Checked;
+  cmain.SampConfirmImage := CheckBox2.Checked;
 end;
 
 procedure Tf_config_system.CheckBox3Change(Sender: TObject);
 begin
-  cmain.SampConfirmTable := CheckBox1.Checked;
+  cmain.SampConfirmTable := CheckBox3.Checked;
 end;
 
 procedure Tf_config_system.CheckBox4Change(Sender: TObject);

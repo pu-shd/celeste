@@ -894,3 +894,14 @@ unchanged. `skychart/Makefile.in` is unchanged.
 
 The prior reviewed blobs were `0b74d094b1f2f47fe74738a9244e49bc2d96172d` for
 `pu_main.pas` and `2fa90793e9e9c0dc105bfa8fd32e153d1c56c53f` for `Makefile.in`.
+
+### SAMP confirmation boxes keep their own settings
+
+In `skychart/fu_config_system.pas`, the handlers for the SAMP boxes "Ask
+for confirmation before to load the image" and "... the table" set
+`SampConfirmImage` and `SampConfirmTable` from the coordinates box,
+`CheckBox1`, so neither box's own click was kept. Each handler now reads
+its own box. This fixes Celeste on every system; the page shows each
+setting in its own box already.
+
+The prior reviewed blob was `7f2b7a19e1badb3a3ecb08f4f50369a930f5bd70` for `fu_config_system.pas`.
