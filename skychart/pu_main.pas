@@ -6214,6 +6214,9 @@ begin
 {$ifdef LCLCocoa}
     // No OK, Apply or Cancel: each change applies as it is made.
     TLiveSettings.Attach(ConfigDisplay, ConfigDisplay.Panel1, ConfigDisplay.Button4Click);
+    // Laid out with SwiftUI when the Swift object is linked; the page stays,
+    // hidden, and does the work.
+    ShowNativeSetup(ConfigDisplay, ConfigDisplay.f_config_display1, 'display');
 {$endif}
     ConfigDisplay.f_config_display1.PageControl1.ShowTabs := True;
     ConfigDisplay.f_config_display1.PageControl1.PageIndex := 0;

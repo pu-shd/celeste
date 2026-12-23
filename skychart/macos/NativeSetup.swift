@@ -37,6 +37,7 @@ protocol SetupControls: NSObjectProtocol {
     @objc(dayOf:) func day(of name: String) -> Double
     @objc(setDay:of:) func setDay(_ value: Double, of name: String)
     @objc(popup:row:) func popup(_ name: String, row: Int)
+    @objc(colorOf:) func color(of name: String) -> Int
 }
 
 /// Reads the page's controls, and redraws after each change, since a
@@ -163,6 +164,16 @@ final class SetupModel: ObservableObject {
         controls.popup(name, row: row)
     }
 
+    /// A color swatch's color, or nil for none. The page keeps colors as
+    /// TColor: blue in the high byte, red in the low.
+    func color(_ name: String) -> Color? {
+        let value = controls.color(of: name)
+        guard value >= 0 else { return nil }
+        return Color(
+            red: Double(value & 0xFF) / 255, green: Double((value >> 8) & 0xFF) / 255,
+            blue: Double((value >> 16) & 0xFF) / 255)
+    }
+
     func checked(_ name: String) -> Binding<Bool> {
         Binding(
             get: { self.controls.checked(of: name) },
@@ -188,6 +199,10 @@ final class SetupModel: ObservableObject {
                 self.controls.setItemChecked($0, of: name, at: item)
                 self.reload()
             })
+    }
+
+    func setPosition(_ name: String, _ value: Int) {
+        controls.setPosition(value, of: name)
     }
 
     /// A slider's or up-down arrow's range.
@@ -623,6 +638,64 @@ struct SetupMessages: View {
     }
 }
 
+/// A color swatch: the page's shape, whose click opens the page's color
+/// dialog.
+struct SetupColorWell: View {
+    @ObservedObject var model: SetupModel
+    let name: String
+    var help: String?
+
+    var body: some View {
+        Button {
+            model.press(name)
+        } label: {
+            ZStack {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(model.color(name) ?? Color.clear)
+                RoundedRectangle(cornerRadius: 4)
+                    .stroke(Color.secondary.opacity(0.6), lineWidth: 1)
+            }
+            .frame(width: 44, height: 22)
+        }
+        .buttonStyle(BorderlessButtonStyle())
+        .disabled(!model.enabled(name))
+        .help(help ?? "")
+        .accessibilityIdentifier("setup." + name)
+    }
+}
+
+/// A number field with arrows that step it within an up-down arrow's
+/// range: the page reads the field, which the arrow is tied to.
+struct SetupNumberStepper: View {
+    @ObservedObject var model: SetupModel
+    let field: String
+    let arrows: String
+    var width: CGFloat = 40
+
+    var body: some View {
+        HStack(spacing: 2) {
+            SetupField(model: model, name: field, width: width)
+            Stepper(
+                model.label(field),
+                onIncrement: { step(1) },
+                onDecrement: { step(-1) }
+            )
+            .labelsHidden()
+            .disabled(!model.enabled(field))
+            .accessibilityIdentifier("setup." + arrows)
+        }
+    }
+
+    private func step(_ by: Int) {
+        let low = model.minimum(arrows)
+        let high = max(low, model.maximum(arrows))
+        let value = (Int(model.text(field).trimmingCharacters(in: .whitespaces)) ?? low) + by
+        let kept = min(max(value, low), high)
+        model.setPosition(arrows, kept)
+        model.commit(field, String(kept))
+    }
+}
+
 /// A date field: a date edit or a Julian day picker, shown as a Mac date
 /// picker. Days are in UT, as the page keeps them.
 struct SetupDayPicker: View {
@@ -713,6 +786,8 @@ final class NativeSetup: NSObject {
             return NativeSetup(model: model, content: AnyView(ChartFeaturesSetup(model: model)))
         case "catalog":
             return NativeSetup(model: model, content: AnyView(CatalogSetup(model: model)))
+        case "display":
+            return NativeSetup(model: model, content: AnyView(DisplaySetup(model: model)))
         case "solsys":
             return NativeSetup(
                 model: model, content: AnyView(SolarSystemSetup(model: model)), refreshing: true)

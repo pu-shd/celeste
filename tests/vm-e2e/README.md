@@ -64,6 +64,10 @@ inside it:
   turning Gaia - Hipparcos off redraws the chart while the window is open (it
   is then turned back on), the tabs are saved as `catalog-*.png`, and Escape
   closes the window;
+- Chart > Display is a SwiftUI window with a sidebar of its ten sections
+  over the hidden Lazarus page; each section is saved as `display-*.png` and
+  must fit beside the sidebar without pushing it off the window, and
+  Show coordinates grid, in the Grids section, redraws the chart;
 - Chart > Solar System is a SwiftUI window in five tabs (Solar System,
   Planet, Comet, Asteroid, SPICE ephemeris) over the hidden Lazarus page;
   turning off Show Planet on the Chart redraws the chart while the window is
