@@ -117,6 +117,7 @@ type
     Popped, Refreshed: string;
     FileChecks: Integer;
     DownCol, DownRow, UpCol, UpRow, Edits: Integer;
+    Drawn: string;
     Exits, Changes, Selects, Clicks, Items, Steps, Presses, Closes: Integer;
     LastStep: TUDBtnType;
     procedure Changed(Sender: TObject);
@@ -136,6 +137,8 @@ type
     procedure GridValidate(Sender: TObject; ACol, ARow: Integer; const OldValue: string;
       var NewValue: string);
     procedure GridEdited(Sender: TObject; ACol, ARow: Integer; const Value: string);
+    procedure GridDrawn(Sender: TObject; ACol, ARow: Integer; ARect: TRect;
+      AState: TGridDrawState);
     constructor Build(AOwner: TComponent);
   end;
 
@@ -170,6 +173,19 @@ end;
 procedure TPage.GridEdited(Sender: TObject; ACol, ARow: Integer; const Value: string);
 begin
   Inc(Edits);
+end;
+
+{ Like Pictures' archive grid: the page reads a cell into its settings as
+  it draws it, and draws on the grid's canvas. }
+procedure TPage.GridDrawn(Sender: TObject; ACol, ARow: Integer; ARect: TRect;
+  AState: TGridDrawState);
+begin
+  if (ACol = 3) and (ARow > 0) then
+  begin
+    Drawn := Grid.Cells[ACol, ARow];
+    Grid.Canvas.Brush.Color := clWindow;
+    Grid.Canvas.FillRect(ARect);
+  end;
 end;
 
 procedure TPage.FileChecked(Sender: TObject; Item: TListItem);
@@ -306,6 +322,7 @@ begin
   Grid.OnMouseUp := @GridUp;
   Grid.OnValidateEntry := @GridValidate;
   Grid.OnSetEditText := @GridEdited;
+  Grid.OnDrawCell := @GridDrawn;
   // The SPICE file list is on a third tab, never shown.
   Tabs.AddTabSheet.Caption := 'Files';
   Files := TListView.Create(Self);
@@ -471,6 +488,9 @@ begin
     Check(Bridge.RowCount('Grid') = 30, 'a grid gives its rows, with its title row');
     Check(Bridge.Cell('Grid', 2, 5) = '3', 'a grid reads a cell');
     Check(Bridge.Cell('Grid', 9, 99) = '', 'a cell out of range reads as empty');
+    // Pictures' archive grid names its columns in Columns, not in its cells.
+    Check((Bridge.Cell('Grid', 1, 0) = 'Type') and (Bridge.Cell('Grid', 3, 0) = 'Path'),
+      'a title cell reads its column''s title');
     Bridge.GetItems('Grid', Names);
     Check(Names.CommaText = 'Type,Min,Path', 'a grid lists its column titles');
     Bridge.GetPickList('Grid', 1, Names);
@@ -483,6 +503,16 @@ begin
     Bridge.SetCell('Grid', 2, 5, '7');
     Check((Page.Grid.Cells[2, 5] = '7') and (Page.Edits = 1),
       'a value the page refuses, or the same value, changes nothing');
+    // Behind the SwiftUI view the page is hidden and never draws, so a page
+    // that reads cells as it draws them would miss the change.
+    Page.Visible := False;
+    Bridge.SetCell('Grid', 3, 6, '42');
+    Check(Page.Drawn = '42', 'a hidden grid draws a changed cell for the page to read');
+    Page.Grid.Cells[3, 8] := 'b8';
+    Page.Drawn := '';
+    Bridge.PressCell('Grid', 3, 8);
+    Check(Page.Drawn = 'b8', 'a hidden grid draws a clicked row');
+    Page.Visible := True;
     Bridge.SetCell('Grid', 0, 5, 'x');
     Check(Page.Grid.Cells[0, 5] = '', 'the fixed column is not set');
     Bridge.PressCell('Grid', 2, 3);
