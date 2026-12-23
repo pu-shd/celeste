@@ -107,7 +107,10 @@ begin
     Result := Result + #1 + IntToStr(TCustomCheckListBox(Control).ItemIndex);
   end
   else if Control is TCustomListBox then
-    Result := IntToStr(TCustomListBox(Control).ItemIndex)
+    // Its items too: Solar System's ephemeris order is a list the page's
+    // buttons add to, delete from and reorder.
+    Result := IntToStr(TCustomListBox(Control).ItemIndex) + #1 +
+      TCustomListBox(Control).Items.Text
   else if Control is TCustomTrackBar then
     Result := IntToStr(TCustomTrackBar(Control).Position)
   else if Control is TCustomScrollBar then

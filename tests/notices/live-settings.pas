@@ -7,8 +7,10 @@ program LiveSettings;
   These checks guard against the failures that design invites: a change that
   is never applied, a redraw at every poll while nothing changes, a change
   lost when the window closes before the next poll, a hidden OK still
-  answering Return, and Observatory saving each half-typed site name to the
-  favorites instead of saving the site once at close. }
+  answering Return, Observatory saving each half-typed site name to the
+  favorites instead of saving the site once at close, and a list's items
+  changing without its selection, as Solar System's ephemeris order does
+  when an ephemeris is added or the defaults restored, never applying. }
 
 {$mode objfpc}{$H+}
 
@@ -56,6 +58,7 @@ type
     Radio: TRadioGroup;
     Track: TTrackBar;
     Grid: TStringGrid;
+    Order: TListBox;
     Swatch: TShape;
     Note: TLabel;
     Shown: Integer;
@@ -108,6 +111,9 @@ begin
   Grid.Parent := Self;
   Grid.RowCount := 3;
   Grid.ColCount := 3;
+  Order := TListBox.Create(Self);
+  Order.Parent := Self;
+  Order.Items.CommaText := '441,440';
   Swatch := TShape.Create(Self);
   Swatch.Parent := Self;
   Swatch.Brush.Color := clRed;
@@ -184,6 +190,8 @@ begin
     Check(Polled(Live, Counter) = 1, 'a slider change applies');
     Form.Grid.Cells[1, 1] := 'x';
     Check(Polled(Live, Counter) = 1, 'a grid cell change applies');
+    Form.Order.Items.Insert(0, '430');
+    Check(Polled(Live, Counter) = 1, 'a list''s items changing applies, its selection unchanged');
     Form.Swatch.Brush.Color := clBlue;
     Check(Polled(Live, Counter) = 1, 'a color swatch change applies');
     Form.Note.Caption := 'RA 1h';
@@ -192,15 +200,15 @@ begin
     Form.Edit.Text := '47';
     Form.Close;
     Application.ProcessMessages;
-    Check(Counter.Applied = 8, 'closing applies a change the polls had not reached');
+    Check(Counter.Applied = 9, 'closing applies a change the polls had not reached');
     Check(not Live.Timer.Enabled, 'polling stops while the window is closed');
     Form.Show;
     Application.ProcessMessages;
     Live.Timer.Enabled := False;
     Form.Close;
     Application.ProcessMessages;
-    Check(Counter.Applied = 8, 'closing without a change applies nothing');
-    Check(Live.ApplyCount = 8, 'the live settings count every apply');
+    Check(Counter.Applied = 9, 'closing without a change applies nothing');
+    Check(Live.ApplyCount = 9, 'the live settings count every apply');
   finally
     Form.Free;
   end;
