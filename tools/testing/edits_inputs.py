@@ -12,6 +12,11 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# UI roots added by upstream merges after the H1 inputs were frozen. They
+# load through the UI manifest's resource gate, but the frozen inputs, whose
+# hash the recorded oracles pin, gain no cases for them.
+POST_H1_ROOTS = frozenset({"skychart/fu_obslist.lfm"})
+
 
 def set_value(prop: str, value: object) -> dict[str, object]:
     return {"op": "set", "property": prop, "value": str(value)}
@@ -97,7 +102,7 @@ def resources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                         "ArrowKeys",
                     }:
                         active["setup"].append(set_value(prop[1], prop[2]))
-    if len(forms) != 70 or len(controls) != 187:
+    if len(forms) != 71 or len(controls) != 187:
         raise ValueError(f"Incomplete UI inventory: {len(forms)} roots/{len(controls)} controls")
     return forms, controls
 
@@ -381,6 +386,8 @@ def generate() -> tuple[dict[str, Any], dict[str, Any], str, str]:
                 fixture("TFloatEdit", *steps, snapshot("format-order", read=True)),
             )
         for form in forms:
+            if form["path"] in POST_H1_ROOTS:
+                continue
             add(
                 "forms",
                 locale,

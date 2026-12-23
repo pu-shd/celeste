@@ -96,43 +96,71 @@ def validate_merges(
                 errors.append(f"invalid upstream merge entry: {tag} {name}")
 
 
+def edit_entries(value: Any) -> list[Any]:
+    """A path's reviewed fork edits: one entry, or a list of them, one after
+    each upstream merge they follow."""
+    return value if isinstance(value, list) else [value]
+
+
 def validate_fork_edits(
     root: Path,
     files: dict[str, Any],
-    tags: set[str],
+    tags: list[str],
     edits: dict[str, Any],
     errors: list[str],
 ) -> None:
-    for name, entry in sorted(edits.items()):
+    for name, value in sorted(edits.items()):
+        entries = edit_entries(value)
+        after_tags = [str(entry.get("after_tag")) for entry in entries if isinstance(entry, dict)]
+        # At most one edit after each merge, listed in merge order.
+        order = [tags.index(tag) for tag in after_tags if tag in tags]
         if (
-            name not in files
-            or not isinstance(entry, dict)
-            or set(entry) != {"after_tag", "issue", "evidence", "before", "after"}
-            or not isinstance(entry["after_tag"], str)
-            or entry["after_tag"] not in tags
-            or type(entry["issue"]) is not int
-            or entry["issue"] <= 0
-            or not isinstance(entry["evidence"], str)
-            or not is_identity(entry["before"])
-            or (entry["after"] is not None and not is_identity(entry["after"]))
-            or entry["before"] == entry["after"]
+            not entries
+            or len(after_tags) != len(entries)
+            or len(order) != len(after_tags)
+            or order != sorted(set(order))
         ):
             errors.append("invalid reviewed fork edit: " + name)
             continue
-        if (
-            name.endswith(".po")
-            and entry["after"] is not None
-            and (
-                name != LCL_ZH_ALIAS or entry["after"] != identity(safe_path(root, LCL_ZH_VERIFIED))
-            )
-        ):
-            errors.append("upstream translation must use an overlay: " + name)
-        try:
-            evidence = safe_path(root, entry["evidence"]).is_file()
-        except ValueError:
-            evidence = False
-        if not evidence:
-            errors.append("missing reviewed fork edit evidence: " + name)
+        for entry in entries:
+            validate_fork_edit(root, files, tags, name, entry, errors)
+
+
+def validate_fork_edit(
+    root: Path,
+    files: dict[str, Any],
+    tags: list[str],
+    name: str,
+    entry: Any,
+    errors: list[str],
+) -> None:
+    if (
+        name not in files
+        or not isinstance(entry, dict)
+        or set(entry) != {"after_tag", "issue", "evidence", "before", "after"}
+        or not isinstance(entry["after_tag"], str)
+        or entry["after_tag"] not in tags
+        or type(entry["issue"]) is not int
+        or entry["issue"] <= 0
+        or not isinstance(entry["evidence"], str)
+        or not is_identity(entry["before"])
+        or (entry["after"] is not None and not is_identity(entry["after"]))
+        or entry["before"] == entry["after"]
+    ):
+        errors.append("invalid reviewed fork edit: " + name)
+        return
+    if (
+        name.endswith(".po")
+        and entry["after"] is not None
+        and (name != LCL_ZH_ALIAS or entry["after"] != identity(safe_path(root, LCL_ZH_VERIFIED)))
+    ):
+        errors.append("upstream translation must use an overlay: " + name)
+    try:
+        evidence = safe_path(root, entry["evidence"]).is_file()
+    except ValueError:
+        evidence = False
+    if not evidence:
+        errors.append("missing reviewed fork edit evidence: " + name)
 
 
 def compare(
@@ -159,14 +187,14 @@ def compare(
     merge_errors: list[str] = []
     validate_merges(root, files, merges, merge_errors)
     if not merge_errors:
-        validate_fork_edits(root, files, {merge["tag"] for merge in merges}, edits, merge_errors)
+        validate_fork_edits(root, files, [merge["tag"] for merge in merges], edits, merge_errors)
     errors.extend(merge_errors)
     merged: list[str] = []
     for name, record in sorted(files.items()):
         current = identity(safe_path(root, name))
         latest_upstream = record["upstream"]
         chain: list[tuple[str, dict[str, Any]]] = []
-        fork_edit = edits.get(name)
+        fork_edit = edit_entries(edits[name]) if name in edits else []
         merged_path = False
         for merge in [] if merge_errors else merges:
             if name in merge["files"]:
@@ -176,8 +204,9 @@ def compare(
                 latest_upstream = entry["upstream_after"]
                 chain.append((f"upstream merge {merge['tag']}", entry))
                 merged_path = True
-            if fork_edit is not None and fork_edit["after_tag"] == merge["tag"]:
-                chain.append((f"reviewed fork edit #{fork_edit['issue']}", fork_edit))
+            for edit in fork_edit:
+                if edit["after_tag"] == merge["tag"]:
+                    chain.append((f"reviewed fork edit #{edit['issue']}", edit))
         if current is None:
             retired.append(name)
         elif current != latest_upstream:
@@ -348,8 +377,10 @@ def readable_report(result: dict[str, Any]) -> str:
                 feature = result["feature_allowlist"][path]
                 reasons.append(f"#{feature['issue']}: {feature['reason']} ({feature['evidence']})")
             if path in fork_edits:
-                edit = fork_edits[path]
-                reasons.append(f"#{edit['issue']} after {edit['after_tag']} ({edit['evidence']})")
+                for edit in edit_entries(fork_edits[path]):
+                    reasons.append(
+                        f"#{edit['issue']} after {edit['after_tag']} ({edit['evidence']})"
+                    )
             for merge in result.get("upstream_merges", []):
                 if path in result.get("merge_modified", []) and path in merge_paths.get(
                     str(merge.get("tag")), set()

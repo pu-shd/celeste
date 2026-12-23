@@ -9,7 +9,7 @@ that remain reachable through branches, tags and pull requests.
 
 ## Removal and provenance
 
-Celeste is based on [SkyChart 4.3-5065](https://github.com/pchev/skychart/tree/9679815d1063e55902353d682d431e5cdd36376c)
+Celeste is based on [SkyChart 4.3-5070](https://github.com/pchev/skychart/tree/ee96601a4f651443318f01954823df1fa5a14ece)
 by Patrick Chevalley and contributors. The [rights ledger](rights-review-ledger.json)
 records retired files and original SHA-256 digests. The
 [upstream change record](../../config/upstream-merges.json) records prior Git

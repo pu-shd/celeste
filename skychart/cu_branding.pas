@@ -12,7 +12,7 @@ const
   ProductVersion = '1.0.7';
   ProductShortVersion = '1.0.7';
   ProductBundleVersion = '1.0.7';
-  ProductUpstreamVersion = '4.3-5065';
+  ProductUpstreamVersion = '4.3-5070';
   VarObsName = ProductName + ' VarObs';
   CatGenName = ProductName + ' CatGen';
   MainBundleName = ProductName + '.app';

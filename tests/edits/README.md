@@ -24,7 +24,10 @@ wrong input hash, mismatch, duplicate/missing case or empty inventory fails clos
 The H1 cases define the actual execution manifest (still unexecuted); the spec's unexecuted B1 proposals
 remain draft future coverage and are never reported as passing observations.
 
-Every application root from `skychart/*.lfm` and `varobs/*.lfm` is linked and loaded.
+Every application root from `skychart/*.lfm` and `varobs/*.lfm` is linked and loaded. Roots that upstream merges added after H1, listed in `POST_H1_ROOTS` in
+`tools/testing/edits_inputs.py` (the `fu_obslist` frame from 4.3-5070), are in the
+UI manifest and load with the others, but add no cases to the frozen inputs,
+whose hash the recorded oracles pin.
 Forms use their real class and unchanged resource through CreateNew/resource
 streaming; frames use real constructors. This tests runtime component/property
 resolution and original numeric controls, without entering application OnCreate

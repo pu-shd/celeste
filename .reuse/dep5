@@ -442,7 +442,8 @@ Files: skychart/pr_vodetail.pas
 Copyright: Copyright (C) 2011 Patrick Chevalley
 License: GPL-2.0-or-later
 
-Files: skychart/pu_obslist.pas
+Files: skychart/fu_obslist.pas
+ skychart/pu_obslist.pas
  system_integration/Windows/installer/skychart/Presetup/readme_astrolabe.txt
 Copyright: Copyright (C) 2013 Patrick Chevalley
 License: GPL-2.0-or-later
@@ -784,6 +785,7 @@ Files: .gitignore
  skychart/pu_observatory_db.lfm
  skychart/pu_observatory_db.pas
  skychart/pu_obslist.lfm
+ skychart/fu_obslist.lfm
  skychart/pu_pascaleditor.lfm
  skychart/pu_planetinfo.lfm
  skychart/pu_position.lfm
