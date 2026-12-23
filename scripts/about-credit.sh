@@ -154,6 +154,7 @@ if [ "$widget" = cocoa ]; then
     "$project_root/skychart/macos/SetupDisplay.swift" "$project_root/skychart/macos/SetupPictures.swift" \
     "$project_root/skychart/macos/SetupUpdate.swift" \
     "$project_root/skychart/macos/SetupTelescope.swift" \
+    "$project_root/skychart/macos/SetupTelescopeConnection.swift" \
     "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
@@ -244,6 +245,9 @@ if [ "$widget" = cocoa ]; then
   # The calendar's graph height is set in Date, Time, & Calendar on macOS.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/calendar-setting.pas
   "$binary_root/calendar-setting" | grep -Ex "PASS: [0-9]+ calendar setting checks"
+  # Connect automatically on startup is offered only for a telescope that connected.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/telescope-autoconnect.pas
+  "$binary_root/telescope-autoconnect" | grep -Ex "PASS: [0-9]+ telescope autoconnect checks"
   # Edit > Advanced search is a native Find panel; without Swift, the search window stays.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/search-panel.pas
   "$binary_root/search-panel" | grep -Fx "PASS: without the Swift object Celeste keeps its search window"

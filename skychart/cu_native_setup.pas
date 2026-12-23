@@ -34,14 +34,22 @@ resourcestring
   { Setup > General's two pages left on macOS, each a window of its own. }
   rsTelescopeSettings = 'Telescope Settings';
   rsSAMPSettings = 'SAMP Settings';
+  { Telescope > Connect telescope, and its window, on macOS. }
+  rsTelescopeConnection = 'Telescope Connection';
+  rsHandpad = 'Handpad';
+  rsHandpadNote = 'Once connected, a mount that can move each axis is moved from here.';
 
 type
+  TSetupFitEvent = procedure(Width, Height: Integer) of object;
+
   { Reads and sets the controls owned by Root, found by name. An unknown
     name reads as empty or zero and is ignored when set. }
   TSetupControls = class
   private
     FRoot: TComponent;
+    FPage: TControl;
     FOnClose: TNotifyEvent;
+    FOnFit: TSetupFitEvent;
   public
     constructor Create(Root: TComponent; OnClose: TNotifyEvent = nil);
     function Find(const Name: string): TComponent;
@@ -93,6 +101,10 @@ type
     procedure Press(const Name: string);
     { A color swatch's color: a shape's brush, as a TColor; -1 for none. }
     function Color(const Name: string): Integer;
+    { Holds a control down, or lets it go: its mouse down, or its mouse up,
+      runs at its middle, as a press held on it runs them. Telescope
+      Connection's handpad moves the mount while an arrow is held. }
+    procedure Hold(const Name: string; Down: Boolean);
     { The day a date field shows, as a TDateTime: a date edit's Date, or a
       Julian day picker's JD. Setting it runs the field's OnChange. }
     function Day(const Name: string): TDateTime;
@@ -104,7 +116,14 @@ type
     { An up-down arrow's click: Up for the upper arrow. }
     procedure Step(const Name: string; Up: Boolean);
     procedure Close;
+    { Sizes the window's content to Width by Height, as the layout's
+      content grows or shrinks. }
+    procedure Fit(Width, Height: Integer);
     property Root: TComponent read FRoot;
+    property OnFit: TSetupFitEvent read FOnFit write FOnFit;
+    { The hidden control holding the page, where Enabled and Shown stop
+      looking at parents; Root itself when it is a control. }
+    property Page: TControl read FPage write FPage;
   private
     procedure SetNumber(C: TComponent; const Value: string);
     procedure SetSpinValue(C: TComponent; const Value: string);
@@ -122,6 +141,7 @@ type
     FTitle: string;
     procedure FormShow(Sender: TObject);
     procedure CloseForm(Sender: TObject);
+    procedure FitForm(Width, Height: Integer);
     procedure Place;
     procedure MakeKey(Data: PtrInt);
   public
@@ -139,10 +159,12 @@ function NativeSetupLinked: Boolean;
 { Shows Form's Page (a frame or panel) as the SwiftUI layout named Layout,
   e.g. 'datetime'. Returns nil, leaving the Lazarus page, without the Swift
   object or that layout. A Title, when given, names the window each time it
-  shows, over the caption the form sets itself. The result is freed with
-  the form. }
+  shows, over the caption the form sets itself. The layout names the
+  controls Root owns, the Page by default; a form's own controls, in a panel
+  made to hold them, are owned by the form. The result is freed with the
+  form. }
 function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string;
-  const Title: string = ''): TNativeSetup;
+  const Title: string = ''; Root: TComponent = nil): TNativeSetup;
 {$endif}
 
 implementation
@@ -155,11 +177,15 @@ uses
 type
   { Reaches a field's OnExit, which TWinControl keeps protected. }
   TExitAccess = class(TWinControl);
+  { Reaches a control's mouse handlers, which TControl keeps protected. }
+  TMouseAccess = class(TControl);
 
 constructor TSetupControls.Create(Root: TComponent; OnClose: TNotifyEvent);
 begin
   inherited Create;
   FRoot := Root;
+  if Root is TControl then
+    FPage := TControl(Root);
   FOnClose := OnClose;
 end;
 
@@ -669,8 +695,8 @@ begin
   if not Result then
     Exit;
   Control := TControl(C);
-  // The page itself is hidden behind the SwiftUI view, so stop at Root.
-  while (Control <> nil) and (Control <> FRoot) do
+  // The page itself is hidden behind the SwiftUI view, so stop at it.
+  while (Control <> nil) and (Control <> FPage) do
   begin
     if not Control.Enabled then
       Exit(False);
@@ -688,7 +714,7 @@ begin
   if not Result then
     Exit;
   Control := TControl(C);
-  while (Control <> nil) and (Control <> FRoot) and not (Control is TTabSheet) do
+  while (Control <> nil) and (Control <> FPage) and not (Control is TTabSheet) do
   begin
     if not Control.Visible then
       Exit(False);
@@ -715,6 +741,21 @@ begin
       if Assigned(OnMouseUp) then
         OnMouseUp(C, mbLeft, [], Width div 2, Height div 2);
     end;
+end;
+
+procedure TSetupControls.Hold(const Name: string; Down: Boolean);
+var
+  C: TComponent;
+  Control: TMouseAccess;
+begin
+  C := Find(Name);
+  if not (C is TControl) or not Enabled(Name) then
+    Exit;
+  Control := TMouseAccess(C);
+  if Down and Assigned(Control.OnMouseDown) then
+    Control.OnMouseDown(C, mbLeft, [], Control.Width div 2, Control.Height div 2)
+  else if not Down and Assigned(Control.OnMouseUp) then
+    Control.OnMouseUp(C, mbLeft, [], Control.Width div 2, Control.Height div 2);
 end;
 
 function TSetupControls.Color(const Name: string): Integer;
@@ -819,6 +860,12 @@ begin
     FOnClose(Self);
 end;
 
+procedure TSetupControls.Fit(Width, Height: Integer);
+begin
+  if Assigned(FOnFit) and (Width > 0) and (Height > 0) then
+    FOnFit(Width, Height);
+end;
+
 {$ifdef LCLCocoa}
 type
   TCelesteSetupControls = objcprotocol external name 'CDCSetupControls' (NSObjectProtocol)
@@ -855,6 +902,8 @@ type
     procedure setDay_of(Value: Double; Name: NSString); message 'setDay:of:';
     procedure popup_row(Name: NSString; Row: NSInteger); message 'popup:row:';
     function colorOf(Name: NSString): NSInteger; message 'colorOf:';
+    procedure hold_down(Name: NSString; Down: ObjCBOOL); message 'hold:down:';
+    procedure fitWidth_height(Width, Height: Double); message 'fitWidth:height:';
   end;
 
   TCelesteNativeSetup = objcclass external name 'CDCNativeSetup' (NSObject)
@@ -898,6 +947,8 @@ type
     procedure setDay_of(Value: Double; Name: NSString);
     procedure popup_row(Name: NSString; Row: NSInteger);
     function colorOf(Name: NSString): NSInteger;
+    procedure hold_down(Name: NSString; Down: ObjCBOOL);
+    procedure fitWidth_height(Width, Height: Double);
   end;
 
 function UTF8Of(S: NSString): string;
@@ -1219,6 +1270,24 @@ begin
   end;
 end;
 
+procedure TSetupControlsTarget.hold_down(Name: NSString; Down: ObjCBOOL);
+begin
+  try
+    Controls.Hold(UTF8Of(Name), Down);
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
+procedure TSetupControlsTarget.fitWidth_height(Width, Height: Double);
+begin
+  try
+    Controls.Fit(Round(Width), Round(Height));
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
 function TSetupControlsTarget.colorOf(Name: NSString): NSInteger;
 begin
   Result := -1;
@@ -1255,6 +1324,16 @@ end;
 procedure TNativeSetup.CloseForm(Sender: TObject);
 begin
   FForm.Close;
+end;
+
+// Lazarus sizes the view the layout sits in, so the form is resized rather
+// than its Cocoa window; the window keeps its top-left corner.
+procedure TNativeSetup.FitForm(Width, Height: Integer);
+begin
+  if FForm.ClientWidth <> Width then
+    FForm.ClientWidth := Width;
+  if FForm.ClientHeight <> Height then
+    FForm.ClientHeight := Height;
 end;
 
 destructor TNativeSetup.Destroy;
@@ -1330,7 +1409,7 @@ begin
 end;
 
 function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string;
-  const Title: string): TNativeSetup;
+  const Title: string; Root: TComponent): TNativeSetup;
 var
   HostClass: TCelesteNativeSetupClass;
   Host: TCelesteNativeSetup;
@@ -1348,7 +1427,11 @@ begin
   end;
   Setup := TNativeSetup.Create;
   Setup.FForm := Form;
-  Setup.FControls := TSetupControls.Create(Page, @Setup.CloseForm);
+  if Root = nil then
+    Root := Page;
+  Setup.FControls := TSetupControls.Create(Root, @Setup.CloseForm);
+  Setup.FControls.Page := Page;
+  Setup.FControls.OnFit := @Setup.FitForm;
   Target := TSetupControlsTarget.alloc.init;
   Target.Controls := Setup.FControls;
   Setup.FTarget := Target;

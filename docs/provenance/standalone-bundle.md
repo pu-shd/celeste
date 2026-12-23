@@ -944,3 +944,36 @@ change is under `{$ifdef LCLCocoa}`, so other systems keep the option.
 
 The prior reviewed blob was `6259493f37facffe20a99270080231a2f9663ca0` for
 `pu_main.pas`.
+
+## Telescope Connection laid out with SwiftUI, with Connect automatically on startup
+
+On macOS, Telescope > Connect telescope is named Telescope Connection, as is
+its window, `skychart/pu_mount.pas`. With the Swift object linked, the form
+moves its own controls into a panel that stays hidden and keeps driving the
+mount, and the window is laid out with SwiftUI
+(`skychart/macos/SetupTelescopeConnection.swift`). The layout reads the form
+twice a second for the position, lights and messages. `cu_native_setup` lets
+a layout name the controls a form owns, not only a frame's, and hold a
+control down and let it go, as the handpad arrows need.
+
+Connect automatically on startup is offered only for a telescope that has
+connected (`skychart/cu_telescope_autoconnect.pas`). When the mount
+connects, the form remembers its setup: the interface and that interface's
+driver, server and device. Celeste keeps it in `ConnectedTelescope` in the
+`[main]` section of `skychart.ini` at once. The check box in Telescope
+Connection, and the same option in Settings > General, are available only
+while the chart's setup is that one, and show the option off otherwise. A
+chart connects at startup only when the option is on and its setup is ready.
+So a changed driver, server or interface, or Celeste's default INDI
+simulator, must connect once first. Settings > General applies the option
+to every chart, to each open Setup window's copy of the chart settings, and
+to `skychart.ini` at once.
+
+Every change in `pu_mount.pas` and `pu_main.pas` is under
+`{$ifdef LCLCocoa}`. Without the Swift object the form keeps its Lazarus
+layout, and on other systems Celeste connects at startup as before.
+`skychart/Makefile.in` lists the Swift source with the others.
+
+The prior reviewed blobs were `92e809b63ca36d06dbdd392133d2d48d82b37280` for
+`pu_main.pas`, `1344e091a71d590d7b9e098456eedd6b5bd7f101` for `Makefile.in`
+and `541b5adb356306da1fcd3ab066135b41affbdf30` for `pu_mount.pas`.

@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -518,6 +518,9 @@ type
     procedure ShowMacSettings(Sender: TObject);
     procedure ApplyKeyboardShortcuts;
     procedure GeneralSettingsChange;
+    procedure TelescopeConnectedChange;
+    function ActiveChartConfig: Tconf_skychart;
+    procedure SetTelescopeAutoconnect(Value: Boolean);
     function AdvancedDatabaseFile: string;
     procedure AdvancedUseDatabaseFile(const Path: string);
     function AdvancedCheckDatabase: string;
@@ -1512,7 +1515,9 @@ begin
         RefreshTimer.Enabled := False;
         RefreshTimer.Enabled := True;
         f_main.ActiveControl := Image1;
-        if sc.cfgsc.TelescopeAutoconnect then cmd_ConnectTelescope;
+        // On macOS only a telescope setup that has connected connects at startup.
+        if {$ifdef LCLCocoa}AutoconnectAtStartup(sc.cfgsc){$else}sc.cfgsc.TelescopeAutoconnect{$endif} then
+          cmd_ConnectTelescope;
       end;
   if ScriptPanel.Visible then
     Fscript[ActiveScript].ActivateEvent;
@@ -3057,6 +3062,11 @@ begin
       FilePrintSetup1.Visible := False;
     end;
     OnGeneralSettingsChange := GeneralSettingsChange;
+    // Connect automatically on startup, in Telescope Connection and
+    // Settings > General, is offered once a telescope has connected.
+    OnTelescopeConnected := TelescopeConnectedChange;
+    ActiveTelescopeConfig := ActiveChartConfig;
+    OnSetTelescopeAutoconnect := SetTelescopeAutoconnect;
     // Settings > Advanced and Appearance replace the database, personal data
     // and screen resolution boxes of Setup > General.
     AdvancedSettings.DatabaseFile := AdvancedDatabaseFile;
@@ -3467,6 +3477,9 @@ begin
   FreeAndNil(ChartFiles);
   FreeAndNil(SwiftToolbar);
   OnGeneralSettingsChange := nil;
+  OnTelescopeConnected := nil;
+  ActiveTelescopeConfig := nil;
+  OnSetTelescopeAutoconnect := nil;
   ClearAdvancedSettings;
   ClearLanguageSettings;
   ClearNetworkSettings;
@@ -5883,6 +5896,9 @@ begin
       ConfigSystem.Caption := rsSAMPSettings
     else
       ConfigSystem.Caption := rsTelescopeSettings;
+    // The note names the menu item by its macOS name.
+    ConfigSystem.f_config_system1.TelescopeLabel.Caption :=
+      'ASCOM, Alpaca, INDI' + crlf + Format(rsUseTheMenuOr, [rsTelescopeConnection]);
   end;
 {$endif}
   try
@@ -8672,6 +8688,7 @@ begin
         ConfirmSaveConfig := PromptSaveOnExit;
         LoadPromptSaveOnChartClose(
           ReadBool(section, PromptSaveOnChartCloseKey, DefaultPromptSaveOnChartClose));
+        LoadConnectedTelescope(ReadString(section, ConnectedTelescopeKey, ''));
         ApplyKeyboardShortcuts;
 {$else}
         SaveConfigOnExit.Checked :=
@@ -10865,6 +10882,12 @@ begin
   TelescopeSetup.Category := CatSetup;
   telescopeConnect.Caption := accel + rsConnectTeles + Ellipsis;
   telescopeConnect.hint := rsConnectTeles;
+  {$ifdef LCLCocoa}
+  // Named as its window is. The toolbar button's tooltip, which the menu
+  // state sets again, still says what a click does.
+  if NativeSetupLinked then
+    telescopeConnect.Caption := accel + rsTelescopeConnection + Ellipsis;
+  {$endif}
   telescopeConnect.Category := CatTelescope;
   TelescopePanel.Caption := '&INDI ' + rsControlPanel + Ellipsis;
   TelescopePanel.Hint := 'INDI ' + rsControlPanel;
@@ -13936,6 +13959,51 @@ begin
     end;
   except
   end;
+end;
+
+// Connect automatically on startup (cu_telescope_autoconnect). The setup
+// that last connected is kept at once, so quitting without saving keeps it.
+procedure Tf_main.TelescopeConnectedChange;
+begin
+  SaveMainSetting(ConnectedTelescopeKey, ConnectedTelescope);
+end;
+
+function Tf_main.ActiveChartConfig: Tconf_skychart;
+begin
+  if MultiFrame1.ActiveObject is Tf_chart then
+    Result := Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc
+  else
+    Result := def_cfgsc;
+end;
+
+// Settings > General: the option applies to every chart, as Celeste saves
+// the active chart's, and to each open Setup window's copy of the chart
+// settings, which it applies whole at each change.
+procedure Tf_main.SetTelescopeAutoconnect(Value: Boolean);
+var
+  i: Integer;
+
+  procedure Keep(Config: Tconf_skychart);
+  begin
+    if Config <> nil then
+      Config.TelescopeAutoconnect := Value;
+  end;
+
+begin
+  Keep(def_cfgsc);
+  for i := 0 to MultiFrame1.ChildCount - 1 do
+    if MultiFrame1.Childs[i].DockedObject is Tf_chart then
+      Keep(Tf_chart(MultiFrame1.Childs[i].DockedObject).sc.cfgsc);
+  if ConfigSystem <> nil then Keep(ConfigSystem.f_config_system1.csc);
+  if ConfigTime <> nil then Keep(ConfigTime.f_config_time1.csc);
+  if ConfigObservatory <> nil then Keep(ConfigObservatory.f_config_observatory1.csc);
+  if ConfigChart <> nil then Keep(ConfigChart.f_config_chart1.csc);
+  if ConfigCatalog <> nil then Keep(ConfigCatalog.f_config_catalog1.csc);
+  if ConfigDisplay <> nil then Keep(ConfigDisplay.f_config_display1.csc);
+  if ConfigSolsys <> nil then Keep(ConfigSolsys.f_config_solsys1.csc);
+  if ConfigPictures <> nil then Keep(ConfigPictures.f_config_pictures1.csc);
+  if ConfigCalendar <> nil then Keep(ConfigCalendar.f_config_calendar1.csc);
+  SaveMainSetting('TelescopeAutoconnect', IntToStr(Ord(Value)));
 end;
 
 // macOS window tabs for charts. Each chart frame moves into its own window

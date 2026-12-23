@@ -38,6 +38,8 @@ protocol SetupControls: NSObjectProtocol {
     @objc(setDay:of:) func setDay(_ value: Double, of name: String)
     @objc(popup:row:) func popup(_ name: String, row: Int)
     @objc(colorOf:) func color(of name: String) -> Int
+    @objc(hold:down:) func hold(_ name: String, down: Bool)
+    @objc(fitWidth:height:) func fit(width: Double, height: Double)
 }
 
 /// Reads the page's controls, and redraws after each change, since a
@@ -131,6 +133,18 @@ final class SetupModel: ObservableObject {
         controls.step(name, up: up)
         reload()
     }
+
+    /// Holds a control down, as a press on a handpad arrow does, or lets it
+    /// go. Held controls are kept by name, so one is let go only once.
+    func hold(_ name: String, down: Bool) {
+        let key = "held." + name
+        guard (numbers[key] != nil) != down else { return }
+        numbers[key] = down ? 1 : nil
+        controls.hold(name, down: down)
+        reload()
+    }
+
+    func held(_ name: String) -> Bool { numbers["held." + name] != nil }
 
     /// A string grid's rows, counting its title row.
     func rows(_ name: String) -> Int { controls.rows(of: name) }
@@ -808,6 +822,21 @@ final class NativeSetup: NSObject {
     @objc private func tick() {
         guard hosting.window?.isVisible == true else { return }
         model.reload()
+        fit()
+    }
+
+    /// Sizes the window to its content, which grows and shrinks as the page
+    /// changes. Lazarus sizes the view the content sits in, so the form is
+    /// resized, keeping the window's top-left corner where it was.
+    private func fit() {
+        let size = hosting.fittingSize
+        let current = hosting.bounds.size
+        guard abs(size.height - current.height) > 1 || abs(size.width - current.width) > 1
+        else { return }
+        model.controls.fit(width: Double(size.width), height: Double(size.height))
+        // Lazarus's view does not resize its subviews, so the layout follows
+        // it here rather than staying centred at its old size.
+        if let superview = hosting.superview { hosting.frame = superview.bounds }
     }
 
     /// Closes the window for Escape while it is the key or modal window,
@@ -856,6 +885,11 @@ final class NativeSetup: NSObject {
             return NativeSetup(model: model, content: AnyView(UpdateSetup(model: model)))
         case "telescope":
             return NativeSetup(model: model, content: AnyView(TelescopeSetup(model: model)))
+        case "telescopeconnection":
+            // Read twice a second for the mount's position, lights and messages.
+            return NativeSetup(
+                model: model, content: AnyView(TelescopeConnectionSetup(model: model)),
+                refreshing: true)
         default:
             return nil
         }

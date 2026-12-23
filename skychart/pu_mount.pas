@@ -37,7 +37,8 @@ uses
   indibaseclient, indibasedevice, cu_ascomrest, math, LCLIntf, u_util, u_constant, u_help, u_translation,
   Messages, SysUtils, Classes, Graphics, Controls,
   Forms, Dialogs, UScaleDPI, LazSysUtils, cu_alpacamanagement,
-  StdCtrls, Buttons, ComCtrls, Menus, ExtCtrls, Arrow, Spin;
+  StdCtrls, Buttons, ComCtrls, Menus, ExtCtrls, Arrow, Spin
+  {$ifdef LCLCocoa}, cu_native_setup, cu_telescope_autoconnect{$endif};
 
 type
 
@@ -219,6 +220,10 @@ type
     procedure IndiNewDevice(dp: Basedevice);
     procedure IndiDisconnected(Sender: TObject);
     function SearchAlpacaDevice(id: string): boolean;
+    {$ifdef LCLCocoa}
+    procedure ShowNative;
+    procedure AutoconnectIdle(Sender: TObject; var Done: Boolean);
+    {$endif}
   public
     { Public declarations }
     csc: Tconf_skychart;
@@ -246,6 +251,9 @@ type
     property Slewing: boolean read FSlewing;
     property onObservatoryCoord: TNotifyEvent read FObservatoryCoord write FObservatoryCoord;
     property onIndiPanel: TNotifyEvent read FonIndiPanel write FonIndiPanel;
+    {$ifdef LCLCocoa}
+    destructor Destroy; override;
+    {$endif}
   end;
 
 
@@ -458,6 +466,11 @@ begin
       ButtonSetLocation.Enabled := True;
       ButtonGetLocation.Enabled := True;
       UpdTrackingButton;
+      {$ifdef LCLCocoa}
+      // This setup works: Connect automatically on startup may be turned on.
+      TelescopeConnected(csc);
+      ShowAutoconnect(cbAutoconnect, csc);
+      {$endif}
     end;
     devConnecting:  begin
       led.brush.color := clYellow;
@@ -687,6 +700,9 @@ begin
   AscomDevice.Text := csc.AscomDevice;
   ShowAltAz.Checked := csc.TelescopeAltAz;
   cbAutoconnect.Checked := csc.TelescopeAutoconnect;
+  {$ifdef LCLCocoa}
+  ShowAutoconnect(cbAutoconnect, csc);
+  {$endif}
   ReadIntBox.Text := IntToStr(csc.TelescopeInterval);
   PageControl1.ActivePageIndex := csc.TelescopeInterface;
   ARestProtocol.ItemIndex := csc.AlpacaProtocol;
@@ -759,11 +775,73 @@ begin
   {$ifndef mswindows}
   ASCOMLocal.TabVisible:=false;
   {$endif}
+  {$ifdef LCLCocoa}
+  ShowNative;
+  Application.AddOnIdleHandler(@AutoconnectIdle);
+  {$endif}
 end;
+
+{$ifdef LCLCocoa}
+destructor Tpop_scope.Destroy;
+begin
+  Application.RemoveOnIdleHandler(@AutoconnectIdle);
+  inherited Destroy;
+end;
+
+// On macOS the window is Telescope Connection, laid out with SwiftUI
+// (SetupTelescopeConnection.swift) over this form's controls, which move
+// into a panel that stays hidden and keeps doing the work. Hidden there,
+// Connect cannot take the focus as the form shows.
+procedure Tpop_scope.ShowNative;
+var
+  Holder: TPanel;
+  i: Integer;
+
+  // A caption the layout shows that the form has no control for.
+  procedure AddCaption(const Name, Text: string);
+  var
+    L: TLabel;
+  begin
+    L := TLabel.Create(Self);
+    L.Name := Name;
+    L.Caption := Text;
+    L.Visible := False;
+    L.Parent := Holder;
+  end;
+
+begin
+  if not NativeSetupLinked then
+    Exit;
+  Holder := TPanel.Create(Self);
+  Holder.BevelOuter := bvNone;
+  Holder.Align := alClient;
+  Holder.Parent := Self;
+  for i := ControlCount - 1 downto 0 do
+    if Controls[i] <> Holder then
+      Controls[i].Parent := Holder;
+  AddCaption('StatusConnected', rsConnected3);
+  AddCaption('StatusDisconnected', rsDisconnected3);
+  AddCaption('HandpadTitle', rsHandpad);
+  AddCaption('HandpadNote', rsHandpadNote);
+  AddCaption('FlipTitle', rsFlipNSMoveme);
+  // The form leaves these two without a caption; the layout shows one.
+  ShowAltAz.Caption := rsAltAzCoordin;
+  ArrowStop.Caption := rsStop;
+  ShowNativeSetup(Self, Holder, 'telescopeconnection', rsTelescopeConnection, Self);
+end;
+
+// Connect automatically on startup is available only for the setup that
+// last connected; the setup changes as its fields are edited.
+procedure Tpop_scope.AutoconnectIdle(Sender: TObject; var Done: Boolean);
+begin
+  if Visible and (csc <> nil) then
+    ShowAutoconnect(cbAutoconnect, csc);
+end;
+{$endif}
 
 procedure Tpop_scope.FormShow(Sender: TObject);
 begin
- if ButtonConnect.Enabled then ActiveControl:=ButtonConnect;
+ if ButtonConnect.Enabled {$ifdef LCLCocoa}and ButtonConnect.CanFocus{$endif} then ActiveControl:=ButtonConnect;
  BtnIndiGui.Visible:=PageControl1.ActivePageIndex=2;
 end;
 

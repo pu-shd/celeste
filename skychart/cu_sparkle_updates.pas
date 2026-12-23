@@ -18,7 +18,7 @@ implementation
 
 uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads,
   cu_swift_settings, cu_general_settings, cu_advanced_settings, cu_language_settings,
-  cu_network_settings, u_translation;
+  cu_network_settings, cu_telescope_autoconnect, u_translation;
 
 resourcestring
   rsAppearanceLight = 'Light';
@@ -57,6 +57,9 @@ type
     procedure setNativeKeyboardShortcuts(Value: ObjCBOOL); message 'setNativeKeyboardShortcuts:';
     function promptsToSaveOnChartClose: ObjCBOOL; message 'promptsToSaveOnChartClose';
     procedure setPromptsToSaveOnChartClose(Value: ObjCBOOL); message 'setPromptsToSaveOnChartClose:';
+    function telescopeAutoconnectAvailable: ObjCBOOL; message 'telescopeAutoconnectAvailable';
+    function telescopeAutoconnect: ObjCBOOL; message 'telescopeAutoconnect';
+    procedure setTelescopeAutoconnect(Value: ObjCBOOL); message 'setTelescopeAutoconnect:';
     procedure checkForUpdates; message 'checkForUpdates';
     function databaseFile: NSString; message 'databaseFile';
     function useDatabaseFile(Path: NSString): NSString; message 'useDatabaseFile:';
@@ -198,6 +201,21 @@ end;
 procedure TSparkleSettingsTarget.setPromptsToSaveOnChartClose(Value: ObjCBOOL);
 begin
   SetPromptSaveOnChartClose(Value);
+end;
+
+function TSparkleSettingsTarget.telescopeAutoconnectAvailable: ObjCBOOL;
+begin
+  Result := StartupAutoconnectAvailable;
+end;
+
+function TSparkleSettingsTarget.telescopeAutoconnect: ObjCBOOL;
+begin
+  Result := StartupAutoconnect;
+end;
+
+procedure TSparkleSettingsTarget.setTelescopeAutoconnect(Value: ObjCBOOL);
+begin
+  SetStartupAutoconnect(Value);
 end;
 
 procedure TSparkleSettingsTarget.checkForUpdates;

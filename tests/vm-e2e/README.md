@@ -11,8 +11,16 @@ inside it:
   General pages are gone; choosing Manual mount shows the knob settings (it
   is then turned back), the windows are saved as `telescope.png`,
   `telescope-manual.png` and `samp.png`, and Escape closes each;
+- Telescope > Telescope Connection is a SwiftUI window over the hidden
+  Lazarus form; choosing ASCOM Alpaca shows Discover (it is then turned
+  back), Connect automatically on startup is unavailable since no telescope
+  has connected, the window is saved as `telescope-connection.png` and
+  `telescope-connection-alpaca.png`, and back on INDI the layout fills the
+  window at its own height (`telescope-connection-indi.png`);
 - Settings has the General, Appearance, Network, Updates and Advanced panes,
-  the language menu, and the Network pane's controls;
+  the language menu, and the Network pane's controls; General's Connect
+  telescope automatically on startup is unavailable while no telescope has
+  connected;
 - a Simbad & Vizier mirror chosen in Settings is kept after a restart;
 - turning "Adjust the window size to the screen DPI" on or off and choosing
   Restart quits Celeste and opens it again from the same path, with the new

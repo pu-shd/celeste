@@ -17,6 +17,10 @@
 //   - the Setup menu no longer shows General; its window is Telescope >
 //     Telescope Settings and SAMP Settings, SwiftUI windows with no tabs,
 //     so its Language, Server and empty General pages are gone;
+//   - Telescope > Telescope Connection is a SwiftUI window whose interface is
+//     chosen with a segmented control, and whose Connect automatically on
+//     startup, like Settings > General's, is unavailable while no telescope
+//     has connected;
 //   - Settings has the Network pane, the language menu and the network
 //     controls, and a mirror chosen there is kept after the restart;
 //   - File > Print opens the macOS print panel as a sheet with a Celeste section
@@ -481,6 +485,71 @@ static void CheckTelescopeSettings(void (^next)(void)) {
             if (!OpenMenuItem(nil, @"SAMP Settings"))
                 Record(@"setup.samp.native", NO, @"no menu item");
             After(1, next);
+        });
+    });
+}
+
+/// Telescope > Telescope Connection is a SwiftUI window over the hidden
+/// Lazarus form. Its interface is chosen with a segmented control; Alpaca
+/// shows Discover. A telescope that never connected cannot connect at
+/// startup, so the option is there but unavailable. Escape closes the window
+/// while no mount is connected.
+static void CheckTelescopeConnection(void (^next)(void)) {
+    NSArray *interfaces = @[ @"ASCOM Alpaca", @"INDI" ];
+    if (!OpenMenuItem(nil, @"Telescope Connection"))
+        Record(@"setup.telescope_connection.native", NO, @"no menu item");
+    After(3, ^{
+        NSWindow *window = ModalTitled(@"Telescope Connection");
+        BOOL hosted = NO;
+        for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        NSSegmentedControl *select = window ? Segments(window, interfaces) : nil;
+        NSButton *connect = window ? ShownButton(window, @"Connect") : nil;
+        Record(@"setup.telescope_connection.native", hosted && select && connect,
+            window ? [NSString stringWithFormat:@"hosting %@, interface %@, connect %@",
+                         hosted ? @"yes" : @"no", select ? @"shown" : @"missing",
+                         connect ? @"shown" : @"missing"]
+                   : WindowList());
+        NSButton *autoconnect =
+            window ? ShownButton(window, @"Connect automatically on startup") : nil;
+        Record(@"setup.telescope_connection.autoconnect_unavailable",
+            autoconnect && !autoconnect.enabled && autoconnect.state == NSControlStateValueOff,
+            autoconnect ? [NSString stringWithFormat:@"enabled %d, state %ld",
+                              autoconnect.enabled, (long)autoconnect.state]
+                        : @"no option");
+        if (window) SaveWindowImage(window, @"telescope-connection.png");
+        NSInteger was = select.selectedSegment;
+        if (select) ChooseSegment(select, 0);
+        After(1.5, ^{
+            [window.contentView layoutSubtreeIfNeeded];
+            NSButton *discover = window ? ShownButton(window, @"Discover") : nil;
+            if (window) SaveWindowImage(window, @"telescope-connection-alpaca.png");
+            Record(@"setup.telescope_connection.alpaca", discover != nil,
+                discover ? @"Discover shown" : @"no Discover");
+            NSSegmentedControl *again = window ? Segments(window, interfaces) : nil;
+            if (again && was >= 0 && was != 0) ChooseSegment(again, was);
+            // Command-W and the close button close this window; Escape is
+            // not kept as a close key for new windows.
+            After(1.5, ^{
+                // Back on the shorter page, the layout fills the window at its
+                // own height rather than sitting centred at the old one.
+                NSView *hosting = nil;
+                for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+                    if ([NSStringFromClass([view class]) containsString:@"NSHostingView"]) {
+                        hosting = view;
+                        break;
+                    }
+                CGFloat fitting = hosting ? hosting.fittingSize.height : 0;
+                BOOL fills = hosting && hosting.superview &&
+                    fabs(hosting.frame.size.height - hosting.superview.bounds.size.height) <= 1 &&
+                    fabs(hosting.frame.size.height - fitting) <= 1;
+                Record(@"setup.telescope_connection.fits", fills,
+                    [NSString stringWithFormat:@"view %.0f, holder %.0f, fitting %.0f",
+                        hosting.frame.size.height, hosting.superview.bounds.size.height, fitting]);
+                if (window) SaveWindowImage(window, @"telescope-connection-indi.png");
+                if (window.isVisible) [window performClose:nil];
+                After(1, next);
+            });
         });
     });
 }
@@ -1114,14 +1183,22 @@ static void CheckSettingsPanes(void (^next)(void)) {
             if (!language) DumpViews(settings.contentView, 0);
             Record(@"settings.general.language", language != nil && language.numberOfItems > 1,
                 language ? [language.itemTitles componentsJoinedByString:@", "] : @"no language menu");
-            // Native shortcuts, prompt on exit, then prompt on chart close (on by default).
+            // Native shortcuts, prompt on exit, prompt on chart close (on by
+            // default), then connect telescope at startup, unavailable while
+            // no telescope has connected.
             NSArray *general = Checkboxes(settings);
             NSMutableArray *states = [NSMutableArray array];
             for (NSButton *box in general) [states addObject:@(box.state)];
             Record(@"settings.general.chart_close_prompt",
-                general.count == 3 && [general.lastObject state] == NSControlStateValueOn,
+                general.count == 4 && [general[2] state] == NSControlStateValueOn,
                 [NSString stringWithFormat:@"checkbox states %@",
                     [states componentsJoinedByString:@","]]);
+            NSButton *telescope = general.count == 4 ? general[3] : nil;
+            Record(@"settings.general.telescope_autoconnect",
+                telescope && !telescope.enabled && telescope.state == NSControlStateValueOff,
+                telescope ? [NSString stringWithFormat:@"enabled %d, state %ld",
+                                telescope.enabled, (long)telescope.state]
+                          : @"no option");
             [(id<CelesteSettingsPanes>)settings selectPane:2];
             After(1, ^{
                 NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
@@ -1929,9 +2006,9 @@ __attribute__((constructor)) static void Start(void) {
                 ReportRestarted();
             } else {
                 CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckCustomizeToolbar(^{
-                    CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
+                    CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckTelescopeConnection(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
-                    }); }); }); });
+                    }); }); }); }); });
                 }); }); }); }); }); });
             }
         });

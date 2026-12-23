@@ -30,7 +30,11 @@ program NativeSetupTest;
     need; a date edit's and a Julian day picker's day read and set, running
     OnChange; an up-down arrow's position and range; a spin field's value
     set even without a handle; a color swatch's color read and a click on it
-    reaching its mouse handler, as Display's colors need;
+    reaching its mouse handler, as Display's colors need; a control held
+    and let go, running its mouse down and then its mouse up, as Telescope
+    Connection's handpad arrows need; a form's own controls, moved into a
+    hidden panel, found through the form and shown, as Telescope
+    Connection, a form rather than a frame, needs;
   - disabled controls and arrows not acting, and unknown names doing nothing
     rather than failing;
   - without the Swift object the Lazarus page stays and the SwiftUI windows
@@ -116,10 +120,12 @@ type
     Days: TSpinEdit;
     Swatch: TShape;
     SwatchClicks: Integer;
+    Pad: TPaintBox;
+    PadEvents: string;
     Popped, Refreshed: string;
     FileChecks: Integer;
     DownCol, DownRow, UpCol, UpRow, Edits, EditsDone: Integer;
-    Drawn: string;
+    Drawn, Fitted: string;
     Exits, Changes, Selects, Clicks, Items, Steps, Presses, Closes: Integer;
     LastStep: TUDBtnType;
     procedure Changed(Sender: TObject);
@@ -130,11 +136,14 @@ type
     procedure Stepped(Sender: TObject; Button: TUDBtnType);
     procedure Pressed(Sender: TObject);
     procedure Closed(Sender: TObject);
+    procedure Fitted_(W, H: Integer);
     procedure GridDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure FileChecked(Sender: TObject; Item: TListItem);
     procedure FilePopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
     procedure RefreshClick(Sender: TObject);
     procedure SwatchUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+    procedure PadDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+    procedure PadUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure GridUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure GridValidate(Sender: TObject; ACol, ARow: Integer; const OldValue: string;
       var NewValue: string);
@@ -152,6 +161,11 @@ procedure TPage.Clicked(Sender: TObject); begin Inc(Clicks); end;
 procedure TPage.ItemClicked(Sender: TObject; Index: Integer); begin Inc(Items); end;
 procedure TPage.Pressed(Sender: TObject); begin Inc(Presses); end;
 procedure TPage.Closed(Sender: TObject); begin Inc(Closes); end;
+
+procedure TPage.Fitted_(W, H: Integer);
+begin
+  Fitted := Fitted + Format('%dx%d ', [W, H]);
+end;
 
 procedure TPage.GridDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
   X, Y: Integer);
@@ -228,6 +242,22 @@ begin
   if (X > 0) and (Y > 0) then
     Inc(SwatchClicks);
   Swatch.Brush.Color := clBlue;
+end;
+
+{ As Telescope Connection's handpad arrows do: the mount moves while an
+  arrow is held, from its mouse down, and stops at its mouse up. }
+procedure TPage.PadDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  if (X > 0) and (Y > 0) then
+    PadEvents := PadEvents + 'd';
+end;
+
+procedure TPage.PadUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  if (X > 0) and (Y > 0) then
+    PadEvents := PadEvents + 'u';
 end;
 
 procedure TPage.Stepped(Sender: TObject; Button: TUDBtnType);
@@ -385,6 +415,11 @@ begin
   Swatch.SetBounds(0, 0, 30, 20);
   Swatch.Brush.Color := clRed;
   Swatch.OnMouseUp := @SwatchUp;
+  Pad := TPaintBox.Create(Self);
+  Place(Pad, 'Pad', Tabs.Pages[2]);
+  Pad.SetBounds(0, 0, 24, 24);
+  Pad.OnMouseDown := @PadDown;
+  Pad.OnMouseUp := @PadUp;
   // Sized alone a bitmap holds no pixels yet and reads as empty.
   Map.Picture.Bitmap.Canvas.Pixels[0, 0] := clRed;
 end;
@@ -396,6 +431,10 @@ var
   Names: TStringList;
   Setup: TNativeSetup;
   Before: Integer;
+  Owned: TForm;
+  Holder: TPanel;
+  Box: TCheckBox;
+  Other: TSetupControls;
 begin
   Application.Initialize;
   Form := TForm.CreateNew(nil);
@@ -599,6 +638,26 @@ begin
     Check((Page.SwatchClicks = 1) and (Bridge.Color('Swatch') = $FF0000),
       'clicking a color swatch runs its mouse handler inside it, on a tab not shown');
 
+    Bridge.Hold('Pad', True);
+    Check(Page.PadEvents = 'd', 'holding a control runs only its mouse down, inside it');
+    Bridge.Hold('Pad', False);
+    Check(Page.PadEvents = 'du', 'letting it go runs its mouse up');
+    Page.Pad.Enabled := False;
+    Bridge.Hold('Pad', True);
+    Bridge.Hold('Pad', False);
+    Check(Page.PadEvents = 'du', 'a disabled control is not held');
+    Page.Pad.Enabled := True;
+    Bridge.Hold('Edit', True);
+    Bridge.Hold('Nothing', True);
+
+    // A layout whose content changes size refits its window through here.
+    Bridge.Fit(580, 500);
+    Bridge.OnFit := @Page.Fitted_;
+    Bridge.Fit(580, 500);
+    Bridge.Fit(0, 500);
+    Bridge.Fit(580, 0);
+    Check(Page.Fitted = '580x500 ', 'fitting passes on a real size, and nothing without a handler');
+
     Bridge.Close;
     Check(Page.Closes = 1, 'Escape in the SwiftUI view closes the window');
   finally
@@ -606,12 +665,39 @@ begin
     Bridge.Free;
   end;
 
+  // A form's own controls, moved into a panel that is then hidden.
+  Owned := TForm.CreateNew(nil);
+  Holder := TPanel.Create(Owned);
+  Holder.Parent := Owned;
+  Box := TCheckBox.Create(Owned);
+  Box.Name := 'Box';
+  Box.Parent := Holder;
+  Holder.Visible := False;
+  Other := TSetupControls.Create(Owned);
+  try
+    Check(Other.Find('Box') = Box, 'a form''s own controls are found through the form');
+    Check(not Other.Shown('Box'), 'without its page named, a hidden holder hides them');
+    Other.Page := Holder;
+    Check(Other.Shown('Box') and Other.Enabled('Box'),
+      'with the holder as the page, its controls are shown and available');
+    Box.Enabled := False;
+    Check(not Other.Enabled('Box'), 'a disabled control in the holder is disabled');
+    Box.Enabled := True;
+  finally
+    Other.Free;
+  end;
+  Holder.Visible := True;
+  // LCL queues a resize of a shown or hidden control; freeing its form with
+  // the call still queued fails as the program ends.
+  Application.ProcessMessages;
+
   if NSClassFromString(NSStr('CDCNativeSetup')) = nil then
   begin
     Check(not NativeSetupLinked, 'without the Swift object the SwiftUI windows are not linked');
     Check(ShowNativeSetup(Form, Page, 'datetime') = nil, 'without the Swift object there is no SwiftUI view');
     Check(Page.Visible, 'without the Swift object the Lazarus page stays');
     Form.Free;
+    Owned.Free;
     WriteLn('PASS: without the Swift object Setup windows keep their Lazarus pages');
     Exit;
   end;
@@ -644,5 +730,11 @@ begin
   Application.ProcessMessages;
   Check(not Form.Visible, 'closing from the SwiftUI view closes the window');
   Form.Free;
+  Setup := ShowNativeSetup(Owned, Holder, 'datetime', '', Owned);
+  Check((Setup <> nil) and (Setup.Controls.Find('Box') = Box) and Setup.Controls.Shown('Box'),
+    'a layout over a form''s own controls finds and shows them');
+  Check(not Holder.Visible, 'the holder is hidden behind it, not the form');
+  Application.ProcessMessages;
+  Owned.Free;
   WriteLn('PASS: ', Checks, ' native setup checks');
 end.

@@ -72,7 +72,7 @@ def test_the_field_is_added_only_with_the_layout() -> None:
     assert time.index("ConfigTime.f_config_time1.csc.Assign(sc.cfgsc);") < load
     assert load < time.index("ConfigTime.showmodal;")
     assert "cu_setup_calendar" not in MAIN.replace(
-        "cu_native_setup, cu_setup_calendar, cocoawsservice,{$endif}", ""
+        "cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cocoawsservice,{$endif}", ""
     )
 
 
