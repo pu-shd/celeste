@@ -629,6 +629,95 @@ static void CheckCatalog(void (^next)(void)) {
     After(1, next);
 }
 
+/// The control in window whose identifier is identifier, as Setup's AppKit
+/// buttons carry, after the window lays out what it shows.
+static NSView *Identified(NSWindow *window, NSString *identifier) {
+    [window.contentView layoutSubtreeIfNeeded];
+    [window displayIfNeeded];
+    for (NSView *view in ViewsOf(window, [NSView class]))
+        if ([view.identifier isEqualToString:identifier]) return view;
+    return nil;
+}
+
+/// Shows tab index of window's tab view and keeps it as a picture.
+static void SaveTab(NSWindow *window, NSTabView *pages, NSInteger index, NSString *name) {
+    if (index >= pages.numberOfTabViewItems) return;
+    [pages selectTabViewItemAtIndex:index];
+    [window.contentView layoutSubtreeIfNeeded];
+    [window displayIfNeeded];
+    SaveWindowImage(window, name);
+}
+
+/// Chart > Solar System is a SwiftUI window in five tabs over the hidden
+/// Lazarus page. Turning off Show Planet on the Chart redraws the chart
+/// while the window is open (Jupiter and Mars are in view); it is turned
+/// back. The Asteroid tab's segmented control turns the page's own tabs:
+/// Prepare Monthly Data shows Compute. Each tab is kept as a picture, and
+/// Escape closes the window.
+static void CheckSolarSystem(void (^next)(void)) {
+    After(3, ^{
+        NSWindow *window = ModalTitled(@"Solar System");
+        BOOL hosted = NO;
+        for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        NSTabView *pages = window ? ViewsOf(window, [NSTabView class]).firstObject : nil;
+        NSMutableArray *tabs = [NSMutableArray array];
+        for (NSTabViewItem *item in pages.tabViewItems)
+            if (item.label.length) [tabs addObject:Plain(item.label)];
+        Record(@"setup.solsys.native",
+            hosted && [tabs isEqualToArray:@[ @"Solar System", @"Planet", @"Comet", @"Asteroid",
+                @"SPICE ephemeris" ]],
+            window ? [NSString stringWithFormat:@"hosting %@, tabs %@", hosted ? @"yes" : @"no",
+                         [tabs componentsJoinedByString:@"/"]]
+                   : WindowList());
+        if (window) SaveTab(window, pages, 0, @"solsys-1.png");
+        if (pages.numberOfTabViewItems > 1) [pages selectTabViewItemAtIndex:1];
+        NSButton *planets = window ? (NSButton *)Identified(window, @"setup.PlanetBox") : nil;
+        NSControlStateValue was = planets.state;
+        NSData *before = ChartImage();
+        [planets performClick:nil];
+        After(2.5, ^{
+            NSData *after = ChartImage();
+            NSButton *now = (NSButton *)Identified(window, @"setup.PlanetBox");
+            Record(@"setup.solsys.live_apply",
+                planets && now.state != was && before && after && ![before isEqualToData:after],
+                [NSString stringWithFormat:@"Show Planet %@, chart %@",
+                    planets ? (now.state == was ? @"unchanged" : @"toggled") : @"missing",
+                    [before isEqualToData:after] ? @"unchanged" : @"redrawn"]);
+            [now performClick:nil];
+            After(2.5, ^{
+                SaveTab(window, pages, 1, @"solsys-2.png");
+                SaveTab(window, pages, 2, @"solsys-3.png");
+                SaveTab(window, pages, 3, @"solsys-4.png");
+                NSSegmentedControl *kinds = nil;
+                for (NSSegmentedControl *control in ViewsOf(window, [NSSegmentedControl class]))
+                    if (control.segmentCount == 4) kinds = control;
+                if (kinds) ChooseSegment(kinds, 2);
+                After(1.5, ^{
+                    NSView *compute = Identified(window, @"setup.AstCompute");
+                    Record(@"setup.solsys.subtabs", kinds && compute,
+                        [NSString stringWithFormat:@"asteroid tabs %@, Compute %@",
+                            kinds ? @"shown" : @"missing", compute ? @"shown" : @"missing"]);
+                    if (window) SaveWindowImage(window, @"solsys-4-prepare.png");
+                    for (NSSegmentedControl *control in ViewsOf(window, [NSSegmentedControl class]))
+                        if (control.segmentCount == 4) ChooseSegment(control, 0);
+                    SaveTab(window, pages, 4, @"solsys-5.png");
+                    [pages selectTabViewItemAtIndex:0];
+                    if (window) PostKey(@"\x1b", 53, 0);
+                    After(1.5, ^{
+                        Record(@"setup.solsys.escape_closes",
+                            window && !ModalTitled(@"Solar System"), WindowList());
+                        if (window.isVisible) [window performClose:nil];
+                    });
+                });
+            });
+        });
+    });
+    if (!OpenMenuItem(@"Chart", @"Solar System"))
+        Record(@"setup.solsys.native", NO, @"no menu item");
+    After(1, next);
+}
+
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
 /// redraws the chart as soon as Show coordinates grid changes, and its close
 /// button closes it. Escape closes Setup > Date / time and the tool box
@@ -753,7 +842,11 @@ static void CheckSetupWindows(void (^next)(void)) {
                 });
                 if (!OpenMenuItem(@"View", @"Manage tool box script"))
                     Record(@"toolbox.no_close", NO, @"no menu item");
-                After(1, ^{ CheckObservatory(^{ CheckChartFeatures(^{ CheckCatalog(next); }); }); });
+                After(1, ^{
+                    CheckObservatory(^{
+                        CheckChartFeatures(^{ CheckCatalog(^{ CheckSolarSystem(next); }); });
+                    });
+                });
             });
         });
     });

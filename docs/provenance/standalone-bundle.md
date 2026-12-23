@@ -748,3 +748,38 @@ lists the Swift source with the others.
 
 The prior reviewed blobs were `d6a37e05314d015294ed5fad83710be6c998f430` for
 `pu_main.pas` and `1a44254609a2fd5d0be681594bd1f5191035252b` for `Makefile.in`.
+
+### Setup > Solar System laid out with SwiftUI
+
+On macOS, Setup > Solar System (Chart > Solar System) is a SwiftUI window
+(`skychart/macos/SetupSolarSystem.swift`) backed by its hidden Lazarus page
+(`fu_config_solsys`), like the other Setup windows. It keeps all five tabs:
+Solar System, Planet, Comet, Asteroid and SPICE ephemeris. The Comet and
+Asteroid tabs' own tabs become a segmented control bound to the page's tab
+controls, so the page can still turn to one itself, as it does after
+loading asteroid elements. The page hides one asteroid tab (Data
+Maintenance); the window leaves it out too.
+
+Loading, downloading, computing and deleting still run on the page, which
+writes its messages to its memos during the button's action. The window
+shows each memo scrolled to its end and reads the page again twice a second
+while it shows, so the messages appear as they are written. The SPICE file
+list reads the page's list view; each file's check box checks its item, and
+a file's Refresh and Delete open the page's context menu at the item first,
+so the page's menu items act on that file as after a right click.
+
+`cu_native_setup` now reads and sets a date edit's and a Julian day
+picker's day, an up-down arrow's position and range, a spin field's value
+(set directly, since a spin field on the hidden page may have no handle to
+read its text), a list view's rows, cells and check boxes, opens a list
+view's context menu at an item, and clicks a menu item.
+`cu_live_settings` now counts a list's items in its fingerprint, so adding
+an ephemeris or restoring the default order applies at once.
+
+`skychart/pu_main.pas` shows the layout where it creates the window, under
+`{$ifdef LCLCocoa}`, and only when the Swift object is linked; without it,
+and on other systems, the Lazarus page shows as before. `skychart/Makefile.in`
+lists the Swift source with the others.
+
+The prior reviewed blobs were `64640e2b919fa24704d1ebdcfc8b1c0be8ee2557` for
+`pu_main.pas` and `58ad314e622452efb6ad5951c8f2bb26993da5da` for `Makefile.in`.

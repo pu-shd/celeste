@@ -5647,6 +5647,9 @@ begin
 {$ifdef LCLCocoa}
     // No OK, Apply or Cancel: each change applies as it is made.
     TLiveSettings.Attach(ConfigSolsys, ConfigSolsys.Panel1, ConfigSolsys.Button2Click);
+    // Laid out with SwiftUI when the Swift object is linked; the page stays,
+    // hidden, and does the work.
+    ShowNativeSetup(ConfigSolsys, ConfigSolsys.f_config_solsys1, 'solsys');
 {$endif}
     ConfigSolsys.f_config_solsys1.PageControl1.ShowTabs := True;
     ConfigSolsys.f_config_solsys1.PageControl1.PageIndex := 0;
