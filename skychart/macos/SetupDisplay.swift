@@ -99,22 +99,6 @@ private struct GroupTitle: View {
     }
 }
 
-/// A slider for the page's track bar, over its range.
-private struct TrackSlider: View {
-    @ObservedObject var model: SetupModel
-    let name: String
-    var width: CGFloat = 240
-
-    var body: some View {
-        let low = Double(model.minimum(name))
-        let high = max(low + 1, Double(model.maximum(name)))
-        Slider(value: model.position(name), in: low...high)
-            .frame(width: width)
-            .disabled(!model.enabled(name))
-            .accessibilityIdentifier("setup." + name)
-    }
-}
-
 /// A spin field with arrows; the page keeps the value in its range.
 private struct SpinField: View {
     @ObservedObject var model: SetupModel
@@ -178,15 +162,15 @@ private struct StarsPage: View {
                 SetupSegments(model: model, name: "stardisplay")
             }
             if model.shown("Panel7") {
-                SetupRow(model.label("Label256")) { TrackSlider(model: model, name: "StarSizeBar") }
+                SetupRow(model.label("Label256")) { SetupSlider(model: model, name: "StarSizeBar") }
                 SetupRow(model.label("Label257")) {
-                    TrackSlider(model: model, name: "SizeContrastBar")
+                    SetupSlider(model: model, name: "SizeContrastBar")
                 }
                 SetupRow(model.label("Label262")) {
-                    TrackSlider(model: model, name: "StarContrastBar")
+                    SetupSlider(model: model, name: "StarContrastBar")
                 }
                 SetupRow(model.label("Label263")) {
-                    TrackSlider(model: model, name: "SaturationBar")
+                    SetupSlider(model: model, name: "SaturationBar")
                 }
                 SetupRow("") {
                     ForEach(
@@ -198,10 +182,10 @@ private struct StarsPage: View {
             }
             if model.shown("Panel4") {
                 SetupRow(model.label("Label258")) {
-                    TrackSlider(model: model, name: "StarSizeBar1")
+                    SetupSlider(model: model, name: "StarSizeBar1")
                 }
                 SetupRow(model.label("Label259")) {
-                    TrackSlider(model: model, name: "StarDynBar1")
+                    SetupSlider(model: model, name: "StarDynBar1")
                 }
                 SetupRow("") {
                     ForEach(["StarButton5", "StarButton6", "StarButton7"], id: \.self) {
@@ -339,13 +323,13 @@ private struct DeepSkyColourPage: View {
             SetupForm {
                 SetupRow(model.label("Label1")) {
                     Text(model.label("Label3")).foregroundColor(.secondary)
-                    TrackSlider(model: model, name: "NebGrayBar", width: 200)
+                    SetupSlider(model: model, name: "NebGrayBar", width: 200)
                     Text(model.label("Label4")).foregroundColor(.secondary)
                     Swatch(color: model.color("Shape29"))
                 }
                 SetupRow(model.label("Label2")) {
                     Text(model.label("Label3")).foregroundColor(.secondary)
-                    TrackSlider(model: model, name: "NebBrightBar", width: 200)
+                    SetupSlider(model: model, name: "NebBrightBar", width: 200)
                     Text(model.label("Label4")).foregroundColor(.secondary)
                     Swatch(color: model.color("Shape30"))
                 }
@@ -465,7 +449,7 @@ private struct LinesPage: View {
             }
             SetupRow("") { SetupToggle(model: model, name: "SurfaceBlure") }
             SetupRow(model.label("Transparency")) {
-                TrackSlider(model: model, name: "SurfaceAlpha", width: 200)
+                SetupSlider(model: model, name: "SurfaceAlpha", width: 200)
             }
             SetupDivider()
             SetupRow(model.label("GroupBox4")) { SetupToggle(model: model, name: "milkyway") }
@@ -703,7 +687,7 @@ private struct FinderPage: View {
                         ) { _ in model.pressCell(grid, 1, row) }
                         .frame(width: 24)
                         ForEach(columns, id: \.self) { column in
-                            FinderCell(model: model, grid: grid, column: column, row: row)
+                            SetupCellField(model: model, grid: grid, column: column, row: row)
                                 .frame(
                                     minWidth: width(column), maxWidth: maxWidth(column),
                                     alignment: .leading)
@@ -749,33 +733,5 @@ private struct FinderPage: View {
             set: { row in
                 if let row = row { model.choice(grid).wrappedValue = row }
             })
-    }
-}
-
-/// A finder cell, handed to the page when editing ends.
-private struct FinderCell: View {
-    @ObservedObject var model: SetupModel
-    let grid: String
-    let column: Int
-    let row: Int
-
-    var body: some View {
-        let key = "\(grid):\(column):\(row)"
-        TextField(
-            "",
-            text: Binding(
-                get: { model.drafts[key] ?? model.cell(grid, column, row) },
-                set: { model.drafts[key] = $0 }),
-            onEditingChanged: { editing in
-                if !editing { commit(key) }
-            },
-            onCommit: { commit(key) }
-        )
-        .textFieldStyle(RoundedBorderTextFieldStyle())
-    }
-
-    private func commit(_ key: String) {
-        guard let value = model.drafts.removeValue(forKey: key) else { return }
-        model.setCell(grid, column, row, value)
     }
 }

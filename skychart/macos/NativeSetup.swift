@@ -713,6 +713,50 @@ struct SetupDayPicker: View {
     }
 }
 
+/// A slider for the page's track bar, over its range.
+struct SetupSlider: View {
+    @ObservedObject var model: SetupModel
+    let name: String
+    var width: CGFloat = 240
+
+    var body: some View {
+        let low = Double(model.minimum(name))
+        let high = max(low + 1, Double(model.maximum(name)))
+        Slider(value: model.position(name), in: low...high)
+            .frame(width: width)
+            .disabled(!model.enabled(name))
+            .accessibilityIdentifier("setup." + name)
+    }
+}
+
+/// A grid cell as a text field, handed to the page when editing ends.
+struct SetupCellField: View {
+    @ObservedObject var model: SetupModel
+    let grid: String
+    let column: Int
+    let row: Int
+
+    var body: some View {
+        let key = "\(grid):\(column):\(row)"
+        TextField(
+            "",
+            text: Binding(
+                get: { model.drafts[key] ?? model.cell(grid, column, row) },
+                set: { model.drafts[key] = $0 }),
+            onEditingChanged: { editing in
+                if !editing { commit(key) }
+            },
+            onCommit: { commit(key) }
+        )
+        .textFieldStyle(RoundedBorderTextFieldStyle())
+    }
+
+    private func commit(_ key: String) {
+        guard let value = model.drafts.removeValue(forKey: key) else { return }
+        model.setCell(grid, column, row, value)
+    }
+}
+
 /// A Setup window's SwiftUI content, put in the Lazarus window in place of
 /// its page by cu_native_setup.pas.
 @MainActor
