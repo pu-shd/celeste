@@ -819,6 +819,8 @@ type
     AllSkyMaximized:boolean;
     AccelList: array[0..MaxMenulevel] of string;
     httpdownload: THTTPBigDownload;
+    NumObslist: integer;
+    ArrayObslist: array of TObslist; // only used to read the config, then cleared
     procedure ProcessParams1;
     procedure ProcessParams2;
     procedure ProcessParams3;
@@ -1624,7 +1626,6 @@ begin
     f_detail.OnNeighborObj := NeighborObj;
     f_detail.OnKeydown := FormKeyDown;
     f_obslist.planet := planet;
-    f_obslist.FileNameEdit1.FileName := slash(HomeDir) + f_obslist.DefaultList;
     if VerboseMsg then
       WriteTrace('InitDS2000');
     InitDS2000;
@@ -1868,12 +1869,16 @@ begin
     f_obslist.onGetObjectCoord := GetObjectCoord;
     f_obslist.onObjLabelChange := ObsListChange;
     f_obslist.onSlew := ObsListSlew;
-    if (cfgm.InitObsList <> '') and (FileExists(cfgm.InitObsList)) then
-    begin
-      f_obslist.FileNameEdit1.FileName := SysToUTF8(cfgm.InitObsList);
-    end;
     f_obslist.cfgsc := Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc;
-    f_obslist.AllLabels.Checked := f_obslist.cfgsc.ObslistAlLabels;
+    f_obslist.DefaultColor:=def_cfgplot.LabelColor[9];
+    if NumObslist>0 then begin
+      f_obslist.SetLists(NumObslist, ArrayObslist);
+      // no more need, clear
+      for i:=0 to NumObslist-1 do
+         ArrayObslist[i].Free;
+      NumObslist:=0;
+      SetLength(ArrayObslist,0);
+    end;
     f_obslist.LimitType := cfgm.ObsListLimitType;
     f_obslist.AirmassCombo.Text := cfgm.ObslistAirmass;
     f_obslist.LimitAirmassTonight.Checked := cfgm.ObslistAirmassLimit1;
@@ -1882,7 +1887,6 @@ begin
     f_obslist.HourAngleCombo.Text := cfgm.ObslistHourAngle;
     f_obslist.LimitHourangleTonight.Checked := cfgm.ObslistHourAngleLimit1;
     f_obslist.LimitHourangleNow.Checked := cfgm.ObslistHourAngleLimit2;
-    f_obslist.LoadObsList;
     Autorefresh.Interval := max(10, min(60,cfgm.autorefreshdelay)) * 1000;
     AutoRefreshLock := False;
     Autorefresh.Enabled := True;
@@ -3487,6 +3491,7 @@ begin
 end;
 
 procedure Tf_main.FormDestroy(Sender: TObject);
+var i: integer;
 begin
   {$ifdef LCLCocoa}
   SetMacAppearanceChangeHandler(nil);
@@ -3669,6 +3674,8 @@ begin
       end;
       if Action <> caNone then
       begin
+        // Upstream asks to save a changed observing list first.
+        f_obslist.CheckModified;
         {$ifdef LCLCocoa}
         DisbandChartTabs;
         {$endif}
@@ -6569,6 +6576,7 @@ begin
     def_cfgplot.Assign(cplot);
     def_cfgplot.starshapesize := starshape.Picture.bitmap.Width div 11;
     def_cfgplot.starshapew := def_cfgplot.starshapesize div 2;
+    f_obslist.DefaultColor:=def_cfgplot.LabelColor[9];
   end;
   InitFonts;
   if def_cfgsc.ConstLatinLabel then
@@ -9070,7 +9078,13 @@ begin
             JPL_DE[i] := DefaultJPL_DE[i];
         end;
         section := 'obslist';
-        cfgm.InitObsList := ReadString(section, 'listname', '');
+        NumObslist:= ReadInteger(section,'NumObslist',0);
+        SetLength(ArrayObslist,NumObslist);
+        for i:=0 to NumObslist-1 do begin
+           ArrayObslist[i]:=TObslist.Create;
+           ArrayObslist[i].fn := ReadString(section, 'listname'+inttostr(i), '');
+           ArrayObslist[i].labelcolor := TColor(ReadInteger(section, 'listcolor'+inttostr(i), $00FF00));
+        end;
         cfgm.ObslistAirmass :=
           ReadString(section, 'airmass', f_obslist.AirmassCombo.Text);
         cfgm.ObslistAirmassLimit1 :=
@@ -9529,6 +9543,21 @@ begin
       ini.Free;
     end;
   end;
+  if Config_Version < '4.3u' then begin
+    // multiple observation list
+    inif := TMeminifile.Create(Configfile);
+    NumObslist:=1;
+    SetLength(ArrayObslist,NumObslist);
+    ArrayObslist[0]:=TObslist.Create;
+    ArrayObslist[0].fn:=inif.ReadString('obslist', 'listname', '');
+    ArrayObslist[0].labelcolor:=clLime;
+    f_obslist.cfgsc:=def_cfgsc;
+    f_obslist.SetLists(NumObslist, ArrayObslist);
+    inif.DeleteKey('obslist', 'listname');
+    inif.UpdateFile;
+    inif.Free;
+  end;
+
 
   SaveDefault;
 end;
@@ -10077,7 +10106,7 @@ end;
 
 procedure Tf_main.SavePrivateConfig(filename: string);
 var
-  i, j: integer;
+  i, j, n : integer;
   inif: TMemIniFile;
   section, buf: string;
 begin
@@ -10354,10 +10383,11 @@ begin
         for i := 1 to nJPL_DE do
           WriteInteger(section, 'JPL_DE' + IntToStr(i), JPL_DE[i]);
         section := 'obslist';
-        buf := UTF8ToSys(f_obslist.FileNameEdit1.FileName);
-        if buf <> '' then
-        begin
-          WriteString(section, 'listname', buf);
+        n:=f_obslist.NumList;
+        WriteInteger(section,'NumObslist',n);
+        for i:=0 to n-1 do begin
+          WriteString(section, 'listname'+inttostr(i), f_obslist.Lists[i].FileNameEdit1.FileName);
+          WriteInteger(section, 'listcolor'+inttostr(i), f_obslist.Lists[i].ColorDialog1.Color);
         end;
         WriteString(section, 'airmass', f_obslist.AirmassCombo.Text);
         WriteBool(section, 'airmasslimit1', f_obslist.LimitAirmassTonight.Checked);
@@ -12187,7 +12217,8 @@ begin
       end;
       if cmd = '--obslist' then
       begin
-        cfgm.InitObsList := parm;
+        if NumObslist>0 then
+          ArrayObslist[0].fn := parm;
       end;
     end;
     if chartchanged then
@@ -13043,6 +13074,8 @@ begin
     ButtonMoreNeb.Picture.Assign(btn);
     Ilist.GetBitmap(55, btn);
     ButtonLessNeb.Picture.Assign(btn);
+    Ilist.GetBitmap(92, btn);
+    f_obslist.BtnReload:=btn;
     btn.Free;
     //ChildControl.Left := ToolBarMain.Width - ChildControl.Width;
   except

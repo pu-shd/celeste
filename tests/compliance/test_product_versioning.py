@@ -11,12 +11,12 @@ def test_product_versions_have_one_canonical_definition_and_preserve_upstream_sc
         "ProductVersion": "1.0.7",
         "ProductShortVersion": "1.0.7",
         "ProductBundleVersion": "1.0.7",
-        "ProductUpstreamVersion": "4.3-5065",
+        "ProductUpstreamVersion": "4.3-5070",
     }.items():
         assert f"{name} = '{value}';" in identity
         native = (ROOT / "tests/notices/versioning.pas").read_text()
         assert f"Require({name} = '{value}'," in native
-    assert "cdcver = '4.3t';" in (ROOT / "skychart/cdc_version.inc").read_text()
+    assert "cdcver = '4.3u';" in (ROOT / "skychart/cdc_version.inc").read_text()
     assert "{$i cdc_version.inc}" in (ROOT / "skychart/u_constant.pas").read_text()
     for path in (ROOT / "skychart").rglob("*.pas"):
         if path.name != "cu_branding.pas":

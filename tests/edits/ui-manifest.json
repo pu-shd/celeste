@@ -101,6 +101,15 @@
       "sha256": "a5aa6867b439e32ab5184905828a02e4e8cfa088b3a382d603be9ce74f5e4791"
     },
     {
+      "path": "skychart/fu_obslist.lfm",
+      "instance": "fr_obslist",
+      "class": "Tfr_obslist",
+      "unit": "fu_obslist",
+      "ancestor": "TFrame",
+      "minimum_components": 23,
+      "sha256": "acac46ad5554e6f6832762eb971f9b09ff3ea9e6713d38e51dc9d464e09883fc"
+    },
+    {
       "path": "skychart/fu_script.lfm",
       "instance": "f_script",
       "class": "Tf_script",
@@ -403,8 +412,8 @@
       "class": "Tf_obslist",
       "unit": "pu_obslist",
       "ancestor": "TForm",
-      "minimum_components": 43,
-      "sha256": "04c37919d63756dfdcbea2f67c1539fd39f34749cacae5a6216c5fa1d8e0988b"
+      "minimum_components": 31,
+      "sha256": "e905baaef2e52a16cb9fb209b7ea8d8dab66e035f52cf18fbcecec5a001154b1"
     },
     {
       "path": "skychart/pu_pascaleditor.lfm",

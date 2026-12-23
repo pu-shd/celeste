@@ -12,7 +12,7 @@ version against all four constants before building, and names every product
 artifact from ProductSlug. Bundle names, IDs, URLs and data directory remain
 in this same unit.
 
-The upstream cdc_version.inc and its inclusion remain unchanged: cdcver4.3t
+The upstream cdc_version.inc and its inclusion remain unchanged: cdcver4.3u (4.3t before the 4.3-5070 merge)
 is the settings/catalog compatibility version, not the product's marketing
 version. Replacing it with1.0.0 would incorrectly classify existing upstream
 settings as newer than the application. The main caption, About label and

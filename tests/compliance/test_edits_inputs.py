@@ -57,8 +57,8 @@ def test_every_application_form_frame_and_original_control_is_in_scope() -> None
         for p in (ROOT / directory).glob("*.lfm")
     }
     assert {item["path"] for item in ui["forms"]} == actual_paths
-    assert len(actual_paths) == 70
-    assert Counter(item["ancestor"] for item in ui["forms"]) == {"TForm": 58, "TFrame": 12}
+    assert len(actual_paths) == 71
+    assert Counter(item["ancestor"] for item in ui["forms"]) == {"TForm": 58, "TFrame": 13}
     assert Counter(item["kind"] for item in data["controls"]) == {
         "TFloatEdit": 83,
         "TLongEdit": 64,
@@ -140,3 +140,23 @@ def test_normal_builds_compare_both_frozen_original_platform_oracles() -> None:
         text = (ROOT / relative).read_text()
         assert "edit-vectors.sh --compare" in text
         assert "edit-vectors.sh --record-original" not in text
+
+
+def test_roots_added_after_h1_load_without_changing_frozen_inputs() -> None:
+    """Upstream 4.3-5070 added the fu_obslist frame. The recorded oracles pin
+    the inputs' hash, so a new root adding probe cases would fail every
+    comparison; it loads through the UI manifest instead."""
+    from tools.testing.edits_inputs import POST_H1_ROOTS
+
+    data = json.loads((ROOT / "tests/edits/inputs.json").read_text())
+    ui = json.loads((ROOT / "tests/edits/ui-manifest.json").read_text())
+    roots = {item["path"] for item in ui["forms"]}
+    probed = {
+        fixture["resource"]
+        for case in data["cases"]
+        for fixture in case["fixtures"]
+        if fixture.get("kind") == "resource-root"
+    }
+    assert POST_H1_ROOTS <= roots
+    assert not POST_H1_ROOTS & probed
+    assert probed | POST_H1_ROOTS == roots

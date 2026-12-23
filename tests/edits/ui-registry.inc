@@ -11,6 +11,7 @@
   RegisterUI('skychart/fu_config_solsys.lfm', fu_config_solsys.Tf_config_solsys);
   RegisterUI('skychart/fu_config_system.lfm', fu_config_system.Tf_config_system);
   RegisterUI('skychart/fu_config_time.lfm', fu_config_time.Tf_config_time);
+  RegisterUI('skychart/fu_obslist.lfm', fu_obslist.Tfr_obslist);
   RegisterUI('skychart/fu_script.lfm', fu_script.Tf_script);
   RegisterUI('skychart/pr_vodetail.lfm', pr_vodetail.Tf_vodetail);
   RegisterUI('skychart/pu_about.lfm', pu_about.Tf_about);
