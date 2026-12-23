@@ -24,9 +24,11 @@ uses
   Classes, SysUtils, Controls, Forms {$ifdef LCLCocoa}, CocoaAll{$endif};
 
 resourcestring
-  { Setup > Chart, coordinates is named for what it sets on macOS. }
+  { Names of Setup windows on macOS, in Mac title case and named for what
+    they set. }
   rsChartFeatures = 'Chart Features';
   rsCoordinates = 'Coordinates';
+  rsDateAndTime = 'Date & Time';
 
 type
   { Reads and sets the controls owned by Root, found by name. An unknown
@@ -883,9 +885,11 @@ begin
   Form.ClientHeight := Round(Size.height);
   Form.HandleNeeded;
   Result.Place;
-  Result.FTitle := Title;
+  // Cocoa reads an ampersand in a window title as a menu accelerator and
+  // drops it, so "Date & Time" doubles its own to show it.
+  Result.FTitle := StringReplace(Title, '&', '&&', [rfReplaceAll]);
   if Title <> '' then
-    Form.Caption := Title;
+    Form.Caption := Result.FTitle;
   Result.FOldShow := TForm(Form).OnShow;
   TForm(Form).OnShow := @Result.FormShow;
 end;

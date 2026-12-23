@@ -51,7 +51,8 @@ def test_date_time_window_uses_the_layout_on_macos_only() -> None:
     )
     assert (
         block
-        and "if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime') <> nil then"
+        and "if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime',"
+        " rsDateAndTime) <> nil then"
         in block.group(1)
     )
     assert "cu_live_settings, cu_native_setup, cocoawsservice,{$endif}" in MAIN
