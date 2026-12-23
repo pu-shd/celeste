@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cu_telescope_menu, cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cu_telescope_menu, cu_server_window, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -522,6 +522,8 @@ type
     function ActiveChartConfig: Tconf_skychart;
     procedure SetTelescopeAutoconnect(Value: Boolean);
     procedure UpdateTelescopeMenu(Sender: TObject);
+    function ServerState: TServerState;
+    procedure UpdateServerMenu;
     function AdvancedDatabaseFile: string;
     procedure AdvancedUseDatabaseFile(const Path: string);
     function AdvancedCheckDatabase: string;
@@ -810,6 +812,8 @@ type
     // When the Telescope menu last looked for an INDI server, and found one.
     IndiServerChecked: QWord;
     IndiServerFound: boolean;
+    // The port the TCP/IP server listens on, once it does.
+    ServerPort: string;
     {$endif}
     // save maximized state pre-allsky
     AllSkyMaximized:boolean;
@@ -1836,6 +1840,9 @@ begin
         WriteTrace('Start server');
       StartServer;
     end;
+    {$ifdef LCLCocoa}
+    UpdateServerMenu;
+    {$endif}
 {$ifdef unix}
     if VerboseMsg then
       WriteTrace('Add signal handler');
@@ -3867,6 +3874,9 @@ end;
 procedure Tf_main.SubViewClick(Sender: TObject);
 begin
   ViewClock.Checked := (f_clock <> nil) and (f_clock.Visible);
+  {$ifdef LCLCocoa}
+  UpdateServerMenu;
+  {$endif}
 end;
 
 procedure Tf_main.rot_plusExecute(Sender: TObject);
@@ -10698,6 +10708,11 @@ begin
   ViewAllTollbar.Caption := accel + rsAllToolsBar;
   ViewMainMenu.Caption := accel + rsMainMenu +' (Ctrl+Shift+M)';
   ViewServerInfo.Caption := accel + rsServerInform + Ellipsis;
+  {$ifdef LCLCocoa}
+  // Named for the server, as Settings > Network names it.
+  if NativeSetupLinked then
+    ViewServerInfo.Caption := accel + rsTCPIPServerTitle + Ellipsis;
+  {$endif}
   ViewServerInfo.Hint := rsServerInform;
   ViewServerInfo.Category := CatInformation;
   ViewClock.Caption := accel + rsClock + Ellipsis;
@@ -12543,6 +12558,15 @@ end;
 
 procedure Tf_main.ViewServerInfoExecute(Sender: TObject);
 begin
+  {$ifdef LCLCocoa}
+  // A window of its own, as the server's; the Info window keeps its other
+  // pages.
+  if NativeSetupLinked then
+  begin
+    ShowServerWindow(Self, ServerState, KillTCPClient);
+    Exit;
+  end;
+  {$endif}
   f_info.setpage(0);
   f_info.serverinfo.Caption := f_main.serverinfo;
   f_info.Show;
@@ -12659,6 +12683,9 @@ begin
   if msg <> cfgm.ServerIPport then
     msg := Format(rsDifferentTha, [msg]);
   serverinfo := Format(rsListenOnPort, [msg]);
+  {$ifdef LCLCocoa}
+  ServerPort := tcpport;
+  {$endif}
   SetLpanel1(serverinfo);
 {$ifdef mswindows}
   Registry1 := TRegistry.Create;
@@ -13920,6 +13947,7 @@ begin
   // As from Setup, the server starts or stops at the next launch.
   cfgm.AutostartServer := Value;
   SaveMainSetting('AutostartServerOptIn', BoolToStr(Value, '1', '0'));
+  UpdateServerMenu;
 end;
 
 function Tf_main.NetworkServerAddress: string;
@@ -14049,6 +14077,40 @@ begin
     end;
   ShowTelescopeMenu(State, MenuTelescopeSlew, MenuTelescopeAbortSlew, TelescopeSlew,
     TelescopeAbortSlew, TelescopeSync, TrackTelescope, TelescopePanel);
+end;
+
+// View > TCP/IP Server (cu_server_window): the server's state, and the
+// programs connected to it, as the server's own window reads them.
+function Tf_main.ServerState: TServerState;
+var
+  i, n: integer;
+begin
+  Result := Default(TServerState);
+  Result.ConfiguredPort := cfgm.ServerIPport;
+  if TCPDaemon = nil then
+    Exit;
+  Result.Running := True;
+  Result.Port := ServerPort;
+  n := 0;
+  for i := 1 to Maxwindow do
+    if TCPDaemon.ThrdActive[i] and (TCPDaemon.TCPThrd[i] <> nil) and
+      (TCPDaemon.TCPThrd[i].sock <> nil) and not TCPDaemon.TCPThrd[i].terminated then
+    begin
+      SetLength(Result.Clients, n + 1);
+      Result.Clients[n].Slot := i;
+      Result.Clients[n].Address := TCPDaemon.TCPThrd[i].RemoteIP + ':' +
+        TCPDaemon.TCPThrd[i].RemotePort;
+      Result.Clients[n].Chart := TCPDaemon.TCPThrd[i].active_chart;
+      Result.Clients[n].Since := TCPDaemon.TCPThrd[i].connecttime;
+      Inc(n);
+    end;
+end;
+
+// The server is turned on in Settings > Network; with it off there is
+// nothing to show, so View > TCP/IP Server is unavailable.
+procedure Tf_main.UpdateServerMenu;
+begin
+  ViewServerInfo.Enabled := ServerMenuAvailable(cfgm.AutostartServer);
 end;
 
 // macOS window tabs for charts. Each chart frame moves into its own window

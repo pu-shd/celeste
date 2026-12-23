@@ -155,6 +155,7 @@ if [ "$widget" = cocoa ]; then
     "$project_root/skychart/macos/SetupUpdate.swift" \
     "$project_root/skychart/macos/SetupTelescope.swift" \
     "$project_root/skychart/macos/SetupTelescopeConnection.swift" \
+    "$project_root/skychart/macos/SetupServer.swift" \
     "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \
@@ -251,6 +252,9 @@ if [ "$widget" = cocoa ]; then
   # The Telescope menu offers only what the telescope can do now.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/telescope-menu.pas
   "$binary_root/telescope-menu" | grep -Ex "PASS: [0-9]+ telescope menu checks"
+  # View > TCP/IP Server is the server's own window, offered while it is on.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/server-window.pas
+  "$binary_root/server-window" | grep -Ex "PASS: [0-9]+ server window checks"
   # Edit > Advanced search is a native Find panel; without Swift, the search window stays.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/search-panel.pas
   "$binary_root/search-panel" | grep -Fx "PASS: without the Swift object Celeste keeps its search window"
