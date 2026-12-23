@@ -111,4 +111,7 @@ def test_first_tab_is_coordinates_on_macos_only() -> None:
         re.S,
     )
     assert len(renames) == 2
-    assert "ConfigChart.SetLang;\n      {$ifdef LCLCocoa}\n      ConfigChart.f_config_chart1.Page1" in MAIN
+    assert (
+        "ConfigChart.SetLang;\n      {$ifdef LCLCocoa}\n      ConfigChart.f_config_chart1.Page1"
+        in MAIN
+    )
