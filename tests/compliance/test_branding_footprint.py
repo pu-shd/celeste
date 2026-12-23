@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from tools.compliance.branding_footprint import compare
+from tools.compliance.branding_footprint import compare, readable_report
 
 
 def test_readable_report_preserves_reasons_features_and_retired_paths(tmp_path: Path) -> None:
@@ -333,6 +333,58 @@ def test_fork_edit_is_pinned_after_its_reviewed_upstream_base(tmp_path: Path) ->
         ]
         == "pass"
     )
+
+
+def test_fork_edits_after_each_upstream_merge_chain(tmp_path: Path) -> None:
+    """A path edited after one merge, merged again, and edited after that keeps
+    one reviewed edit per merge. With one edit allowed per path, the second
+    edit could not be recorded and the gate failed every later fork change."""
+    merged_tree(tmp_path)
+    (tmp_path / "rights.md").write_text("review evidence")
+    first = {
+        "after_tag": "upstream/4.3-5065",
+        "before": blob("fork with upstream fix"),
+        "after": blob("reviewed fork fix"),
+        "issue": 109,
+        "evidence": "rights.md",
+    }
+    second = merge(
+        before=blob("reviewed fork fix"),
+        after=blob("fork with second fix"),
+        upstream_before=blob("upstream fix"),
+        upstream_after=blob("second upstream fix"),
+    )[0]
+    second["tag"] = "upstream/4.3-5070"
+    later = {
+        "after_tag": "upstream/4.3-5070",
+        "before": blob("fork with second fix"),
+        "after": blob("later fork fix"),
+        "issue": 110,
+        "evidence": "rights.md",
+    }
+    records = [*merge(), second]
+    (tmp_path / "unit.pas").write_text("later fork fix")
+    result = compare(
+        tmp_path, inventory(), {}, upstream_merges=records, fork_edits={"unit.pas": [first, later]}
+    )
+    assert result["result"] == "pass", result["errors"]
+    assert "#109 after upstream/4.3-5065" in readable_report(result)
+    assert "#110 after upstream/4.3-5070" in readable_report(result)
+    # A single edit cannot span both merges.
+    assert (
+        compare(tmp_path, inventory(), {}, upstream_merges=records, fork_edits={"unit.pas": first})[
+            "result"
+        ]
+        == "fail"
+    )
+    # Edits must follow distinct merges, in merge order.
+    for wrong in ([later, first], [first, first], []):
+        assert (
+            compare(
+                tmp_path, inventory(), {}, upstream_merges=records, fork_edits={"unit.pas": wrong}
+            )["result"]
+            == "fail"
+        )
 
 
 def test_documented_fork_retirement_keeps_prior_review(tmp_path: Path) -> None:
