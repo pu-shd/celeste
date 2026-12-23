@@ -29,6 +29,8 @@ resourcestring
   rsChartFeatures = 'Chart Features';
   rsCoordinates = 'Coordinates';
   rsDateAndTime = 'Date & Time';
+  { Date & Time with the calendar's setting, which moves there. }
+  rsDateTimeAndCalendar = 'Date, Time, & Calendar';
 
 type
   { Reads and sets the controls owned by Root, found by name. An unknown
@@ -127,6 +129,9 @@ type
     { The CDCNativeSetup, for tests. }
     property Host: NSObject read FHost;
   end;
+
+{ True when the Swift object, with the SwiftUI Setup windows, is linked. }
+function NativeSetupLinked: Boolean;
 
 { Shows Form's Page (a frame or panel) as the SwiftUI layout named Layout,
   e.g. 'datetime'. Returns nil, leaving the Lazarus page, without the Swift
@@ -1314,6 +1319,11 @@ begin
   Application.QueueAsyncCall(@MakeKey, 0);
   // The page loaded the chart's settings into its controls; show them.
   Reload;
+end;
+
+function NativeSetupLinked: Boolean;
+begin
+  Result := NSClassFromString(NSSTR('CDCNativeSetup')) <> nil;
 end;
 
 function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string;

@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -3020,6 +3020,8 @@ begin
       SubSetup.Remove(MacMenu);
       SubChart.Add(MacMenu);
     end;
+    // The calendar's one setting is in Date, Time, & Calendar.
+    MenuCalendarConfig.Visible := not NativeSetupLinked;
     MacItem := TMenuItem.Create(Self);
     MacItem.Caption := '-';
     SubToolbox.Add(MacItem);
@@ -5316,6 +5318,14 @@ end;
 
 procedure Tf_main.SetupCalendarExecute(Sender: TObject);
 begin
+{$ifdef LCLCocoa}
+  // The calendar's one setting is in Date, Time, & Calendar.
+  if NativeSetupLinked then
+  begin
+    SetupTimePage(-1);
+    exit;
+  end;
+{$endif}
   SetupCalendarPage(-1);
 end;
 
@@ -5371,9 +5381,14 @@ begin
     TLiveSettings.Attach(ConfigTime, ConfigTime.Panel1, ConfigTime.Button2Click);
     // Laid out with SwiftUI when the Swift object is linked; the page stays,
     // hidden, and does the work. The layout shows every option, so the
-    // page's More options panel is open for the controls on it.
-    if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime', rsDateAndTime) <> nil then
+    // page's More options panel is open for the controls on it. The
+    // calendar's setting joins it, in a field of its own on the page.
+    if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime',
+      rsDateTimeAndCalendar) <> nil then
+    begin
       ConfigTime.f_config_time1.Panel8.Visible := True;
+      TCalendarSetting.Attach(ConfigTime.f_config_time1, ConfigTime.f_config_time1.csc);
+    end;
 {$endif}
     ConfigTime.f_config_time1.PageControl1.ShowTabs := True;
     ConfigTime.f_config_time1.PageControl1.PageIndex := 0;
@@ -5394,6 +5409,9 @@ begin
       end;
     cfgm.persdir := privatedir;
     ConfigTime.f_config_time1.cmain.Assign(cfgm);
+{$ifdef LCLCocoa}
+    LoadCalendarSetting(ConfigTime.f_config_time1);
+{$endif}
     formpos(ConfigTime, mouse.cursorpos.x, mouse.cursorpos.y);
     if page>=0 then ConfigTime.f_config_time1.PageControl1.PageIndex := page;
     ConfigTime.showmodal;
@@ -10559,8 +10577,13 @@ begin
   SetupTime.Caption := accel + rsDateTime + Ellipsis;
   SetupTime.hint := rsSetDateAndTi;
   {$ifdef LCLCocoa}
-  // A menu caption doubles an ampersand to show it.
-  SetupTime.Caption := accel + StringReplace(rsDateAndTime, '&', '&&', [rfReplaceAll]) + Ellipsis;
+  // A menu caption doubles an ampersand to show it. With the SwiftUI
+  // windows the calendar's setting is set here too.
+  if NativeSetupLinked then
+    SetupTime.Caption := accel + StringReplace(rsDateTimeAndCalendar, '&', '&&', [rfReplaceAll]) +
+      Ellipsis
+  else
+    SetupTime.Caption := accel + StringReplace(rsDateAndTime, '&', '&&', [rfReplaceAll]) + Ellipsis;
   {$endif}
   SetupTime.Category := CatSetupOption;
   SetupObservatory.Caption := accel + rsObservatory + Ellipsis;

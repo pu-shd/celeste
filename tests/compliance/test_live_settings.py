@@ -91,7 +91,7 @@ def test_setup_menu_items_hidden_on_macos() -> None:
 
 
 def test_live_settings_unit_contract() -> None:
-    assert "cu_live_settings, cu_native_setup, cocoawsservice,{$endif}" in MAIN
+    assert "cu_live_settings, cu_native_setup, cu_setup_calendar, cocoawsservice,{$endif}" in MAIN
     # Hidden OK and Cancel must not answer Return and Escape.
     assert "Default := False;" in UNIT and "Cancel := False;" in UNIT
     # Labels show hover readouts, not settings.

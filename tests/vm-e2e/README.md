@@ -40,17 +40,20 @@ inside it:
 - View > Full screen, Edit > Edit label, Setup > Toolbar editor, Setup >
   Reset language, Setup > Save configuration now, Setup > All configuration
   options and Setup > Reset chart and options are hidden;
-- the Setup menu is folded into Chart: Chart ends with a separator and Date &
-  Time, Observatory, Chart Features, Catalog, Solar System, Display, Pictures,
-  Update and Calendar, Setup is hidden, and View > Tool box ends with a
-  separator and Manage tool box script;
-- Chart > Display and Chart > Date & Time show no OK, Apply or Cancel; turning
-  Show coordinates grid off redraws the chart while the window is open, and
-  turning it back on redraws it again; the close button closes Display and
-  Escape closes Date & Time;
-- Chart > Date & Time is a SwiftUI form in three tabs over the hidden Lazarus
-  page; with Use system time turned off its 0h button redraws the chart while
-  the window is open, and Escape closes the window;
+- the Setup menu is folded into Chart: Chart ends with a separator and Date,
+  Time, & Calendar, Observatory, Chart Features, Catalog, Solar System,
+  Display, Pictures and Update, Setup is hidden, and View > Tool box ends with
+  a separator and Manage tool box script; Calendar is hidden, as its one
+  setting is in Date, Time, & Calendar;
+- Chart > Display and Chart > Date, Time, & Calendar show no OK, Apply or
+  Cancel; turning Show coordinates grid off redraws the chart while the
+  window is open, and turning it back on redraws it again; the close button
+  closes Display and Escape closes Date, Time, & Calendar;
+- Chart > Date, Time, & Calendar is a SwiftUI form in four tabs over the
+  hidden Lazarus page; with Use system time turned off its 0h button redraws
+  the chart while the window is open, the Calendar tab shows the calendar's
+  graph height (saved as `datetime-calendar.png`), and Escape closes the
+  window;
 - View > Tool box > Manage tool box script has no Close button, and Escape closes it;
 - Chart > Observatory is a SwiftUI form in two tabs over the hidden Lazarus
   page; choosing the other hemisphere redraws the chart while the window is
