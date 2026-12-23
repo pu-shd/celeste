@@ -528,17 +528,11 @@ static void CheckTelescopeConnection(void (^next)(void)) {
                 discover ? @"Discover shown" : @"no Discover");
             NSSegmentedControl *again = window ? Segments(window, interfaces) : nil;
             if (again && was >= 0 && was != 0) ChooseSegment(again, was);
+            // Command-W and the close button close this window; Escape is
+            // not kept as a close key for new windows.
             After(1.5, ^{
-                if (window) {
-                    [window makeKeyAndOrderFront:nil];
-                    PostKey(@"\x1b", 53, 0);
-                }
-                After(1.5, ^{
-                    Record(@"setup.telescope_connection.escape_closes",
-                        window && !ModalTitled(@"Telescope Connection"), WindowList());
-                    if (window.isVisible) [window performClose:nil];
-                    After(1, next);
-                });
+                if (window.isVisible) [window performClose:nil];
+                After(1, next);
             });
         });
     });
