@@ -23,6 +23,11 @@ interface
 uses
   Classes, SysUtils, Controls, Forms {$ifdef LCLCocoa}, CocoaAll{$endif};
 
+resourcestring
+  { Setup > Chart, coordinates is named for what it sets on macOS. }
+  rsChartFeatures = 'Chart Features';
+  rsCoordinates = 'Coordinates';
+
 type
   { Reads and sets the controls owned by Root, found by name. An unknown
     name reads as empty or zero and is ignored when set. }
@@ -33,7 +38,8 @@ type
   public
     constructor Create(Root: TComponent; OnClose: TNotifyEvent = nil);
     function Find(const Name: string): TComponent;
-    { Text of an edit or pop-up, or a label's or check box's caption. }
+    { Text of an edit or pop-up, a control's published Text (an angle
+      field, as 010d30m00s), or a label's or check box's caption. }
     function Text(const Name: string): string;
     procedure SetText(const Name, Value: string);
     function Checked(const Name: string): Boolean;
@@ -61,6 +67,8 @@ type
     procedure Step(const Name: string; Up: Boolean);
     procedure Close;
     property Root: TComponent read FRoot;
+  private
+    procedure SetNumber(C: TComponent; const Value: string);
   end;
 
 {$ifdef LCLCocoa}
@@ -72,6 +80,7 @@ type
     FControls: TSetupControls;
     FForm: TCustomForm;
     FOldShow: TNotifyEvent;
+    FTitle: string;
     procedure FormShow(Sender: TObject);
     procedure CloseForm(Sender: TObject);
     procedure Place;
@@ -87,8 +96,11 @@ type
 
 { Shows Form's Page (a frame or panel) as the SwiftUI layout named Layout,
   e.g. 'datetime'. Returns nil, leaving the Lazarus page, without the Swift
-  object or that layout. The result is freed with the form. }
-function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string): TNativeSetup;
+  object or that layout. A Title, when given, names the window each time it
+  shows, over the caption the form sets itself. The result is freed with
+  the form. }
+function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string;
+  const Title: string = ''): TNativeSetup;
 {$endif}
 
 implementation
@@ -124,6 +136,8 @@ begin
     Result := TCustomEdit(C).Text
   else if C is TCustomComboBox then
     Result := TCustomComboBox(C).Text
+  else if (C is TControl) and IsPublishedProp(C, 'Text') then
+    Result := GetStrProp(C, 'Text')
   else if C is TControl then
     Result := TControl(C).Caption
   else
@@ -161,6 +175,33 @@ begin
     // A folder or file field: its inner edit runs OnChange.
     if TControl(C).Caption <> Value then
       TControl(C).Caption := Value;
+  end
+  else if (C <> nil) and IsPublishedProp(C, 'Value') and
+    (PropType(C, 'Value') = tkFloat) then
+    SetNumber(C, Value);
+end;
+
+procedure TSetupControls.SetNumber(C: TComponent; const Value: string);
+var
+  Number: Double;
+  Point: TFormatSettings;
+  Handler: TMethod;
+begin
+  // A control that holds a number, such as Celeste's angle field TRaDec:
+  // the SwiftUI view sends a decimal, and setting Value runs no handler, so
+  // its OnChange runs here, as typing in it does.
+  Point := DefaultFormatSettings;
+  Point.DecimalSeparator := '.';
+  if not TryStrToFloat(Trim(Value), Number, Point) then
+    Exit;
+  if GetFloatProp(C, 'Value') = Number then
+    Exit;
+  SetFloatProp(C, 'Value', Number);
+  if IsPublishedProp(C, 'OnChange') then
+  begin
+    Handler := GetMethodProp(C, 'OnChange');
+    if Handler.Code <> nil then
+      TNotifyEvent(Handler)(C);
   end;
 end;
 
@@ -215,7 +256,12 @@ var
 begin
   C := Find(Name);
   if C is TCustomComboBox then
-    Result := TCustomComboBox(C).ItemIndex
+  begin
+    Result := TCustomComboBox(C).ItemIndex;
+    // A pop-up whose text was set to one of its items shows that item.
+    if Result < 0 then
+      Result := TCustomComboBox(C).Items.IndexOf(TCustomComboBox(C).Text);
+  end
   else if C is TCustomRadioGroup then
     Result := TCustomRadioGroup(C).ItemIndex
   else if C is TCustomListBox then
@@ -783,6 +829,9 @@ procedure TNativeSetup.FormShow(Sender: TObject);
 begin
   if Assigned(FOldShow) then
     FOldShow(Sender);
+  // A language change sets the form's own caption again.
+  if FTitle <> '' then
+    FForm.Caption := FTitle;
   Place;
   // With its Lazarus page hidden the form has no control to focus, and LCL
   // then leaves the chart key, so keys would go to the chart behind it.
@@ -792,7 +841,8 @@ begin
   Reload;
 end;
 
-function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string): TNativeSetup;
+function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string;
+  const Title: string): TNativeSetup;
 var
   HostClass: TCelesteNativeSetupClass;
   Host: TCelesteNativeSetup;
@@ -833,6 +883,9 @@ begin
   Form.ClientHeight := Round(Size.height);
   Form.HandleNeeded;
   Result.Place;
+  Result.FTitle := Title;
+  if Title <> '' then
+    Form.Caption := Title;
   Result.FOldShow := TForm(Form).OnShow;
   TForm(Form).OnShow := @Result.FormShow;
 end;
