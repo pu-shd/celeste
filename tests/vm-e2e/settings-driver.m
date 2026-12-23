@@ -531,6 +531,22 @@ static void CheckTelescopeConnection(void (^next)(void)) {
             // Command-W and the close button close this window; Escape is
             // not kept as a close key for new windows.
             After(1.5, ^{
+                // Back on the shorter page, the layout fills the window at its
+                // own height rather than sitting centred at the old one.
+                NSView *hosting = nil;
+                for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+                    if ([NSStringFromClass([view class]) containsString:@"NSHostingView"]) {
+                        hosting = view;
+                        break;
+                    }
+                CGFloat fitting = hosting ? hosting.fittingSize.height : 0;
+                BOOL fills = hosting && hosting.superview &&
+                    fabs(hosting.frame.size.height - hosting.superview.bounds.size.height) <= 1 &&
+                    fabs(hosting.frame.size.height - fitting) <= 1;
+                Record(@"setup.telescope_connection.fits", fills,
+                    [NSString stringWithFormat:@"view %.0f, holder %.0f, fitting %.0f",
+                        hosting.frame.size.height, hosting.superview.bounds.size.height, fitting]);
+                if (window) SaveWindowImage(window, @"telescope-connection-indi.png");
                 if (window.isVisible) [window performClose:nil];
                 After(1, next);
             });

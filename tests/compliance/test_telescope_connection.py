@@ -155,6 +155,9 @@ def test_a_refreshing_window_fits_its_content() -> None:
     # layout in it, at the old size: the form itself is resized.
     assert "model.controls.fit(width:" in fit
     assert "setFrame" not in fit
+    # Lazarus's content view does not autoresize its subviews, so the layout
+    # is sized to it again; without that it stayed centred at its old height.
+    assert "hosting.frame = superview.bounds" in fit
     assert "Setup.FControls.OnFit := @Setup.FitForm;" in UNIT
     form_fit = UNIT[UNIT.index("procedure TNativeSetup.FitForm") :]
     form_fit = form_fit[: form_fit.index("end;")]

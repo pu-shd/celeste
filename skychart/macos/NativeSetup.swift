@@ -834,6 +834,9 @@ final class NativeSetup: NSObject {
         guard abs(size.height - current.height) > 1 || abs(size.width - current.width) > 1
         else { return }
         model.controls.fit(width: Double(size.width), height: Double(size.height))
+        // Lazarus's view does not resize its subviews, so the layout follows
+        // it here rather than staying centred at its old size.
+        if let superview = hosting.superview { hosting.frame = superview.bounds }
     }
 
     /// Closes the window for Escape while it is the key or modal window,

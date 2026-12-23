@@ -15,7 +15,8 @@ inside it:
   Lazarus form; choosing ASCOM Alpaca shows Discover (it is then turned
   back), Connect automatically on startup is unavailable since no telescope
   has connected, the window is saved as `telescope-connection.png` and
-  `telescope-connection-alpaca.png`;
+  `telescope-connection-alpaca.png`, and back on INDI the layout fills the
+  window at its own height (`telescope-connection-indi.png`);
 - Settings has the General, Appearance, Network, Updates and Advanced panes,
   the language menu, and the Network pane's controls; General's Connect
   telescope automatically on startup is unavailable while no telescope has

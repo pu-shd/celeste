@@ -136,7 +136,7 @@ type
     procedure Stepped(Sender: TObject; Button: TUDBtnType);
     procedure Pressed(Sender: TObject);
     procedure Closed(Sender: TObject);
-    procedure Fitted_(Width, Height: Integer);
+    procedure Fitted_(W, H: Integer);
     procedure GridDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure FileChecked(Sender: TObject; Item: TListItem);
     procedure FilePopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
@@ -162,9 +162,9 @@ procedure TPage.ItemClicked(Sender: TObject; Index: Integer); begin Inc(Items); 
 procedure TPage.Pressed(Sender: TObject); begin Inc(Presses); end;
 procedure TPage.Closed(Sender: TObject); begin Inc(Closes); end;
 
-procedure TPage.Fitted_(Width, Height: Integer);
+procedure TPage.Fitted_(W, H: Integer);
 begin
-  Fitted := Fitted + Format('%dx%d ', [Width, Height]);
+  Fitted := Fitted + Format('%dx%d ', [W, H]);
 end;
 
 procedure TPage.GridDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
