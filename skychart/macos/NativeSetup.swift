@@ -869,6 +869,11 @@ final class NativeSetup: NSObject {
             return NativeSetup(model: model, content: AnyView(UpdateSetup(model: model)))
         case "telescope":
             return NativeSetup(model: model, content: AnyView(TelescopeSetup(model: model)))
+        case "telescopeconnection":
+            // Read twice a second for the mount's position, lights and messages.
+            return NativeSetup(
+                model: model, content: AnyView(TelescopeConnectionSetup(model: model)),
+                refreshing: true)
         default:
             return nil
         }

@@ -60,7 +60,10 @@ def test_date_time_window_uses_the_layout_on_macos_only() -> None:
         "      rsDateTimeAndCalendar) <> nil then"
         in block.group(1)
     )
-    assert "cu_live_settings, cu_native_setup, cu_setup_calendar, cocoawsservice,{$endif}" in MAIN
+    assert (
+        "cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, "
+        "cocoawsservice,{$endif}" in MAIN
+    )
     assert 'case "datetime":' in BRIDGE
 
 

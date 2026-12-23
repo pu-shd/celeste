@@ -13,6 +13,10 @@ protocol SettingsActions: NSObjectProtocol {
     var automaticDownloadsEnabled: Bool { get set }
     var promptsToSaveOnExit: Bool { get set }
     var promptsToSaveOnChartClose: Bool { get set }
+    /// Whether the active chart's telescope has connected, so it may
+    /// connect at startup.
+    var telescopeAutoconnectAvailable: Bool { get }
+    var telescopeAutoconnect: Bool { get set }
     var nativeKeyboardShortcuts: Bool { get set }
     func checkForUpdates()
     var databaseFile: String { get }
@@ -90,6 +94,16 @@ final class SettingsModel: NSObject, @preconcurrency ObservableObject {
         set {
             objectWillChange.send()
             actions.promptsToSaveOnChartClose = newValue
+        }
+    }
+
+    @objc var telescopeAutoconnectAvailable: Bool { actions.telescopeAutoconnectAvailable }
+
+    @objc var telescopeAutoconnect: Bool {
+        get { actions.telescopeAutoconnect }
+        set {
+            objectWillChange.send()
+            actions.telescopeAutoconnect = newValue
         }
     }
 
@@ -290,6 +304,16 @@ private struct GeneralSettingsView: View {
                     """,
                 identifier: "settings.general.promptSaveChart",
                 isOn: $model.promptsToSaveOnChartClose)
+            DescribedToggle(
+                title: "Connect telescope automatically on startup",
+                detail: """
+                    Connect to the telescope when Celeste starts. Available once \
+                    the telescope has connected from Telescope > Telescope Connection.
+                    """,
+                identifier: "settings.general.telescopeAutoconnect",
+                isOn: $model.telescopeAutoconnect
+            )
+            .disabled(!model.telescopeAutoconnectAvailable)
         }
         .padding(20)
         .frame(width: SettingsPane.width, alignment: .leading)

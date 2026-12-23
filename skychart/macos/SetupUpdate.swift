@@ -196,7 +196,7 @@ private struct ProxyPage: View {
 
 /// A password field. The page keeps each key as it is typed, as its own
 /// field does.
-private struct SetupSecureField: View {
+struct SetupSecureField: View {
     @ObservedObject var model: SetupModel
     let name: String
     var width: CGFloat = 200
