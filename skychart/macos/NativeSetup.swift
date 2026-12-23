@@ -39,6 +39,7 @@ protocol SetupControls: NSObjectProtocol {
     @objc(popup:row:) func popup(_ name: String, row: Int)
     @objc(colorOf:) func color(of name: String) -> Int
     @objc(hold:down:) func hold(_ name: String, down: Bool)
+    @objc(fitWidth:height:) func fit(width: Double, height: Double)
 }
 
 /// Reads the page's controls, and redraws after each change, since a
@@ -825,17 +826,14 @@ final class NativeSetup: NSObject {
     }
 
     /// Sizes the window to its content, which grows and shrinks as the page
-    /// changes, keeping the window's top-left corner where it was.
+    /// changes. Lazarus sizes the view the content sits in, so the form is
+    /// resized, keeping the window's top-left corner where it was.
     private func fit() {
-        guard let window = hosting.window else { return }
-        hosting.layoutSubtreeIfNeeded()
         let size = hosting.fittingSize
-        let current = window.contentRect(forFrameRect: window.frame).size
+        let current = hosting.bounds.size
         guard abs(size.height - current.height) > 1 || abs(size.width - current.width) > 1
         else { return }
-        var frame = window.frameRect(forContentRect: NSRect(origin: .zero, size: size))
-        frame.origin = NSPoint(x: window.frame.minX, y: window.frame.maxY - frame.height)
-        window.setFrame(frame, display: true)
+        model.controls.fit(width: Double(size.width), height: Double(size.height))
     }
 
     /// Closes the window for Escape while it is the key or modal window,

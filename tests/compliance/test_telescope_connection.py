@@ -149,8 +149,16 @@ def test_a_refreshing_window_fits_its_content() -> None:
     tick = tick[: tick.index("\n    }\n")]
     assert "fit()" in tick
     fit = BRIDGE[BRIDGE.index("private func fit()") :]
+    fit = fit[: fit.index("\n    }\n")]
     assert "hosting.fittingSize" in fit
-    assert "window.frame.maxY" in fit
+    # Resizing the Cocoa window alone left Lazarus's content view, and the
+    # layout in it, at the old size: the form itself is resized.
+    assert "model.controls.fit(width:" in fit
+    assert "setFrame" not in fit
+    assert "Setup.FControls.OnFit := @Setup.FitForm;" in UNIT
+    form_fit = UNIT[UNIT.index("procedure TNativeSetup.FitForm") :]
+    form_fit = form_fit[: form_fit.index("end;")]
+    assert "FForm.ClientHeight := Height;" in form_fit
 
 
 def test_the_alpaca_rows_fit_the_window() -> None:

@@ -40,6 +40,8 @@ resourcestring
   rsHandpadNote = 'Once connected, a mount that can move each axis is moved from here.';
 
 type
+  TSetupFitEvent = procedure(Width, Height: Integer) of object;
+
   { Reads and sets the controls owned by Root, found by name. An unknown
     name reads as empty or zero and is ignored when set. }
   TSetupControls = class
@@ -47,6 +49,7 @@ type
     FRoot: TComponent;
     FPage: TControl;
     FOnClose: TNotifyEvent;
+    FOnFit: TSetupFitEvent;
   public
     constructor Create(Root: TComponent; OnClose: TNotifyEvent = nil);
     function Find(const Name: string): TComponent;
@@ -113,7 +116,11 @@ type
     { An up-down arrow's click: Up for the upper arrow. }
     procedure Step(const Name: string; Up: Boolean);
     procedure Close;
+    { Sizes the window's content to Width by Height, as the layout's
+      content grows or shrinks. }
+    procedure Fit(Width, Height: Integer);
     property Root: TComponent read FRoot;
+    property OnFit: TSetupFitEvent read FOnFit write FOnFit;
     { The hidden control holding the page, where Enabled and Shown stop
       looking at parents; Root itself when it is a control. }
     property Page: TControl read FPage write FPage;
@@ -134,6 +141,7 @@ type
     FTitle: string;
     procedure FormShow(Sender: TObject);
     procedure CloseForm(Sender: TObject);
+    procedure FitForm(Width, Height: Integer);
     procedure Place;
     procedure MakeKey(Data: PtrInt);
   public
@@ -852,6 +860,12 @@ begin
     FOnClose(Self);
 end;
 
+procedure TSetupControls.Fit(Width, Height: Integer);
+begin
+  if Assigned(FOnFit) and (Width > 0) and (Height > 0) then
+    FOnFit(Width, Height);
+end;
+
 {$ifdef LCLCocoa}
 type
   TCelesteSetupControls = objcprotocol external name 'CDCSetupControls' (NSObjectProtocol)
@@ -889,6 +903,7 @@ type
     procedure popup_row(Name: NSString; Row: NSInteger); message 'popup:row:';
     function colorOf(Name: NSString): NSInteger; message 'colorOf:';
     procedure hold_down(Name: NSString; Down: ObjCBOOL); message 'hold:down:';
+    procedure fitWidth_height(Width, Height: Double); message 'fitWidth:height:';
   end;
 
   TCelesteNativeSetup = objcclass external name 'CDCNativeSetup' (NSObject)
@@ -933,6 +948,7 @@ type
     procedure popup_row(Name: NSString; Row: NSInteger);
     function colorOf(Name: NSString): NSInteger;
     procedure hold_down(Name: NSString; Down: ObjCBOOL);
+    procedure fitWidth_height(Width, Height: Double);
   end;
 
 function UTF8Of(S: NSString): string;
@@ -1263,6 +1279,15 @@ begin
   end;
 end;
 
+procedure TSetupControlsTarget.fitWidth_height(Width, Height: Double);
+begin
+  try
+    Controls.Fit(Round(Width), Round(Height));
+  except
+    on E: Exception do LogError(E);
+  end;
+end;
+
 function TSetupControlsTarget.colorOf(Name: NSString): NSInteger;
 begin
   Result := -1;
@@ -1299,6 +1324,16 @@ end;
 procedure TNativeSetup.CloseForm(Sender: TObject);
 begin
   FForm.Close;
+end;
+
+// Lazarus sizes the view the layout sits in, so the form is resized rather
+// than its Cocoa window; the window keeps its top-left corner.
+procedure TNativeSetup.FitForm(Width, Height: Integer);
+begin
+  if FForm.ClientWidth <> Width then
+    FForm.ClientWidth := Width;
+  if FForm.ClientHeight <> Height then
+    FForm.ClientHeight := Height;
 end;
 
 destructor TNativeSetup.Destroy;
@@ -1396,6 +1431,7 @@ begin
     Root := Page;
   Setup.FControls := TSetupControls.Create(Root, @Setup.CloseForm);
   Setup.FControls.Page := Page;
+  Setup.FControls.OnFit := @Setup.FitForm;
   Target := TSetupControlsTarget.alloc.init;
   Target.Controls := Setup.FControls;
   Setup.FTarget := Target;

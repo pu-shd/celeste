@@ -125,7 +125,7 @@ type
     Popped, Refreshed: string;
     FileChecks: Integer;
     DownCol, DownRow, UpCol, UpRow, Edits, EditsDone: Integer;
-    Drawn: string;
+    Drawn, Fitted: string;
     Exits, Changes, Selects, Clicks, Items, Steps, Presses, Closes: Integer;
     LastStep: TUDBtnType;
     procedure Changed(Sender: TObject);
@@ -136,6 +136,7 @@ type
     procedure Stepped(Sender: TObject; Button: TUDBtnType);
     procedure Pressed(Sender: TObject);
     procedure Closed(Sender: TObject);
+    procedure Fitted_(Width, Height: Integer);
     procedure GridDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure FileChecked(Sender: TObject; Item: TListItem);
     procedure FilePopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
@@ -160,6 +161,11 @@ procedure TPage.Clicked(Sender: TObject); begin Inc(Clicks); end;
 procedure TPage.ItemClicked(Sender: TObject; Index: Integer); begin Inc(Items); end;
 procedure TPage.Pressed(Sender: TObject); begin Inc(Presses); end;
 procedure TPage.Closed(Sender: TObject); begin Inc(Closes); end;
+
+procedure TPage.Fitted_(Width, Height: Integer);
+begin
+  Fitted := Fitted + Format('%dx%d ', [Width, Height]);
+end;
 
 procedure TPage.GridDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
   X, Y: Integer);
@@ -643,6 +649,14 @@ begin
     Page.Pad.Enabled := True;
     Bridge.Hold('Edit', True);
     Bridge.Hold('Nothing', True);
+
+    // A layout whose content changes size refits its window through here.
+    Bridge.Fit(580, 500);
+    Bridge.OnFit := @Page.Fitted_;
+    Bridge.Fit(580, 500);
+    Bridge.Fit(0, 500);
+    Bridge.Fit(580, 0);
+    Check(Page.Fitted = '580x500 ', 'fitting passes on a real size, and nothing without a handler');
 
     Bridge.Close;
     Check(Page.Closes = 1, 'Escape in the SwiftUI view closes the window');
