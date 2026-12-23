@@ -218,9 +218,11 @@ begin
   Tabs.AddTabSheet.Caption := 'Stars';
   Tabs.AddTabSheet.Caption := 'Nebulae';
   Tabs.PageIndex := 0;
+  // Filling its tab, which has never been shown, the grid has no size yet,
+  // as Catalog's grids have none behind the SwiftUI view.
   Grid := TStringGrid.Create(Self);
   Place(Grid, 'Grid', Tabs.Pages[1]);
-  Grid.SetBounds(0, 0, 260, 120);
+  Grid.Align := alClient;
   Grid.FixedCols := 1;
   Grid.FixedRows := 1;
   with Grid.Columns.Add do
@@ -369,6 +371,7 @@ begin
       'clicking a cell runs the mouse handlers at that cell, on a tab not shown');
     Bridge.PressCell('Grid', 0, 27);
     Check((Page.UpCol = 0) and (Page.UpRow = 27), 'a row out of view is scrolled to and clicked');
+    Check(Page.Grid.Align = alClient, 'the grid keeps its alignment after a click');
     Bridge.SetIndex('Grid', 4);
     Check((Bridge.Index('Grid') = 4) and (Page.Grid.Row = 4), 'selecting a row selects it');
     Bridge.SetIndex('Grid', 0);
