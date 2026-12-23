@@ -13,15 +13,15 @@ from tests.fakes import FakeRunner
 DATA = Path(__file__).parent / "data/upstream"
 
 
-def test_packaging_pins_the_reviewed_4_3_5065_fork_merge(
+def test_packaging_pins_the_reviewed_4_3_5070_fork_merge(
     repo_root: Path,
 ) -> None:
     from cartes import locks
 
     lock = locks.load_upstream(repo_root)
-    assert lock.source("skychart").commit == "840ee66b6d971ae89a004ad74927cea687d5b771"
-    assert lock.raw["based_on"]["commit"] == "9679815d1063e55902353d682d431e5cdd36376c"
-    assert lock.upstream_version == "4.3-5065"
+    assert lock.source("skychart").commit == "0b8b87e9054161a81fb4eb7fce8cad20f81dadea"
+    assert lock.raw["based_on"]["commit"] == "ee96601a4f651443318f01954823df1fa5a14ece"
+    assert lock.upstream_version == "4.3-5070"
 
 
 def replay() -> tuple[dict[str, object], FakeRunner]:

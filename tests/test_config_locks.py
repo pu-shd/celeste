@@ -15,9 +15,9 @@ def test_real_locks_are_valid(repo_root: Path) -> None:
     up = locks.load_upstream(repo_root)
     tc = locks.load_toolchain(repo_root)
     assert up.source("skychart").url == "https://github.com/pu-shd/celeste.git"
-    assert up.raw["based_on"]["commit"] == "9679815d1063e55902353d682d431e5cdd36376c"
-    assert up.raw["based_on"]["ref"] == "refs/tags/4.3-5065"
-    assert up.upstream_version == "4.3-5065"
+    assert up.raw["based_on"]["commit"] == "ee96601a4f651443318f01954823df1fa5a14ece"
+    assert up.raw["based_on"]["ref"] == "refs/tags/4.3-5070"
+    assert up.upstream_version == "4.3-5070"
     assert up.patches == ()
     assert set(tc.architectures) == {"arm64"}
     assert "install_nonfree" not in up.excluded_targets
