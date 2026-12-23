@@ -977,3 +977,18 @@ layout, and on other systems Celeste connects at startup as before.
 The prior reviewed blobs were `92e809b63ca36d06dbdd392133d2d48d82b37280` for
 `pu_main.pas`, `1344e091a71d590d7b9e098456eedd6b5bd7f101` for `Makefile.in`
 and `541b5adb356306da1fcd3ab066135b41affbdf30` for `pu_mount.pas`.
+
+## The Telescope menu offers only what the telescope can do now
+
+On macOS, `skychart/pu_main.pas` feeds the Telescope menu the active
+chart's telescope state (`skychart/cu_telescope_menu.pas`) as the chart
+changes and as the menu opens. Sync and Track telescope are available only
+while the telescope is connected. Slew and Abort Slew are one item, which is
+Abort Slew only while a slew is under way, so a second slew cannot be
+started by mistake. INDI Control panel is available only while an INDI
+server can answer: on this Mac, while an `indiserver` process runs; the
+processes of another computer cannot be seen, so for a remote server it
+stays available. Each change is under `{$ifdef LCLCocoa}`, so other
+systems keep the menu as it was.
+
+The prior reviewed blob was `bcc3de2e46bd3b29442aca71453496f2ab8b4e78` for `pu_main.pas`.

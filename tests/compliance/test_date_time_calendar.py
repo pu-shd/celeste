@@ -71,9 +71,9 @@ def test_the_field_is_added_only_with_the_layout() -> None:
     load = time.index("LoadCalendarSetting(ConfigTime.f_config_time1);")
     assert time.index("ConfigTime.f_config_time1.csc.Assign(sc.cfgsc);") < load
     assert load < time.index("ConfigTime.showmodal;")
-    assert "cu_setup_calendar" not in MAIN.replace(
-        "cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cocoawsservice,{$endif}", ""
-    )
+    # Named once, in the LCLCocoa uses clause.
+    assert MAIN.count("cu_setup_calendar") == 1
+    assert "cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect" in MAIN
 
 
 def test_the_field_matches_setup_calendar() -> None:

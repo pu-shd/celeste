@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cu_telescope_menu, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -521,6 +521,7 @@ type
     procedure TelescopeConnectedChange;
     function ActiveChartConfig: Tconf_skychart;
     procedure SetTelescopeAutoconnect(Value: Boolean);
+    procedure UpdateTelescopeMenu(Sender: TObject);
     function AdvancedDatabaseFile: string;
     procedure AdvancedUseDatabaseFile(const Path: string);
     function AdvancedCheckDatabase: string;
@@ -805,6 +806,11 @@ type
     ActiveScript: integer;
     FTelescopeConnected: boolean;
     NoMenu: boolean;
+    {$ifdef LCLCocoa}
+    // When the Telescope menu last looked for an INDI server, and found one.
+    IndiServerChecked: QWord;
+    IndiServerFound: boolean;
+    {$endif}
     // save maximized state pre-allsky
     AllSkyMaximized:boolean;
     AccelList: array[0..MaxMenulevel] of string;
@@ -3067,6 +3073,8 @@ begin
     OnTelescopeConnected := TelescopeConnectedChange;
     ActiveTelescopeConfig := ActiveChartConfig;
     OnSetTelescopeAutoconnect := SetTelescopeAutoconnect;
+    // The Telescope menu offers only what the telescope can do as it opens.
+    SubTelescope.OnClick := UpdateTelescopeMenu;
     // Settings > Advanced and Appearance replace the database, personal data
     // and screen resolution boxes of Setup > General.
     AdvancedSettings.DatabaseFile := AdvancedDatabaseFile;
@@ -11504,6 +11512,9 @@ begin
         TelescopeSlew.Enabled := True;
         TelescopeSync.Enabled := True;
       end;
+      {$ifdef LCLCocoa}
+      UpdateTelescopeMenu(nil);
+      {$endif}
       if (abs(sc.cfgsc.theta) > (pi - secarc)) and
         (abs(sc.cfgsc.theta) < (pi + secarc)) then
         rotate180.ImageIndex := 93
@@ -14004,6 +14015,34 @@ begin
   if ConfigPictures <> nil then Keep(ConfigPictures.f_config_pictures1.csc);
   if ConfigCalendar <> nil then Keep(ConfigCalendar.f_config_calendar1.csc);
   SaveMainSetting('TelescopeAutoconnect', IntToStr(Ord(Value)));
+end;
+
+// The Telescope menu (cu_telescope_menu): Sync and Track only while
+// connected, one Slew item that aborts while slewing, and the INDI control
+// panel only while an INDI server can answer. Looking for the server's
+// process is done as the menu opens, and at most every few seconds as the
+// chart changes.
+procedure Tf_main.UpdateTelescopeMenu(Sender: TObject);
+var
+  State: TTelescopeMenuState;
+begin
+  State := Default(TTelescopeMenuState);
+  if MultiFrame1.ActiveObject is Tf_chart then
+    with Tf_chart(MultiFrame1.ActiveObject) do
+    begin
+      State.Manual := sc.cfgsc.ManualTelescope;
+      State.Connected := Connect1.Checked;
+      State.Slewing := State.Connected and not State.Manual and
+        (cmd_GetScopeSlewing = msgTrue);
+      if (Sender = SubTelescope) or (GetTickCount64 - IndiServerChecked > 3000) then
+      begin
+        IndiServerFound := IndiServerAvailable(sc.cfgsc.IndiServerHost);
+        IndiServerChecked := GetTickCount64;
+      end;
+      State.IndiServer := IndiServerFound;
+    end;
+  ShowTelescopeMenu(State, MenuTelescopeSlew, MenuTelescopeAbortSlew, TelescopeSlew,
+    TelescopeAbortSlew, TelescopeSync, TrackTelescope, TelescopePanel);
 end;
 
 // macOS window tabs for charts. Each chart frame moves into its own window
