@@ -226,9 +226,6 @@ type
     {$endif}
   public
     { Public declarations }
-    {$ifdef LCLCocoa}
-    destructor Destroy; override;
-    {$endif}
     csc: Tconf_skychart;
     procedure SetLang;
     procedure ScopeLoadConfig;
@@ -254,6 +251,9 @@ type
     property Slewing: boolean read FSlewing;
     property onObservatoryCoord: TNotifyEvent read FObservatoryCoord write FObservatoryCoord;
     property onIndiPanel: TNotifyEvent read FonIndiPanel write FonIndiPanel;
+    {$ifdef LCLCocoa}
+    destructor Destroy; override;
+    {$endif}
   end;
 
 
