@@ -40,7 +40,8 @@ case "$mode" in
       "$project_root/skychart/macos/SetupChart.swift" \
       "$project_root/skychart/macos/SetupCatalog.swift" \
       "$project_root/skychart/macos/SetupSolarSystem.swift" \
-      "$project_root/skychart/macos/SetupDisplay.swift" -o "$temporary/settings.o"
+      "$project_root/skychart/macos/SetupDisplay.swift" \
+      "$project_root/skychart/macos/SetupPictures.swift" -o "$temporary/settings.o"
     mv -- "$temporary/settings.o" "$object"
     ;;
   link)

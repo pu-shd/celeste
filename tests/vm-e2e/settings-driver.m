@@ -743,6 +743,58 @@ static void CheckSolarSystem(void (^next)(void)) {
     After(1, next);
 }
 
+/// Chart > Pictures is a SwiftUI window in four tabs over the hidden Lazarus
+/// page. The archive tab lists
+/// the page's ten folder rows, and its "Adjust the visualisation scale"
+/// button turns the page, and so the window, to Background. Each tab is kept
+/// as a picture, and Escape closes the window.
+static void CheckPictures(void (^next)(void)) {
+    After(3, ^{
+        NSWindow *window = ModalTitled(@"Pictures");
+        BOOL hosted = NO;
+        for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        NSTabView *pages = window ? ViewsOf(window, [NSTabView class]).firstObject : nil;
+        NSMutableArray *tabs = [NSMutableArray array];
+        for (NSTabViewItem *item in pages.tabViewItems)
+            if (item.label.length) [tabs addObject:Plain(item.label)];
+        Record(@"setup.pictures.native",
+            hosted && [tabs isEqualToArray:@[ @"DSO Catalog pictures", @"Background",
+                @"DSS RealSky", @"Image archive" ]],
+            window ? [NSString stringWithFormat:@"hosting %@, tabs %@", hosted ? @"yes" : @"no",
+                         [tabs componentsJoinedByString:@"/"]]
+                   : WindowList());
+        if (window) SaveTab(window, pages, 0, @"pictures-1.png");
+        if (window) SaveTab(window, pages, 1, @"pictures-2.png");
+        if (window) SaveTab(window, pages, 2, @"pictures-3.png");
+        if (window) SaveTab(window, pages, 3, @"pictures-4.png");
+        NSInteger rows = 0;
+        for (NSInteger row = 1; row <= 12; row++)
+            if (window && Identified(window, [NSString stringWithFormat:@"setup.StringGrid1.%ld",
+                (long)row])) rows++;
+        NSButton *adjust = window ? (NSButton *)Identified(window, @"setup.Button1") : nil;
+        [adjust performClick:nil];
+        After(1.5, ^{
+            NSInteger shown = pages.selectedTabViewItem
+                ? [pages indexOfTabViewItem:pages.selectedTabViewItem] : -1;
+            Record(@"setup.pictures.archive",
+                rows == 10 && adjust && shown == 1,
+                [NSString stringWithFormat:@"%ld archive rows, adjust %@, then tab %ld",
+                    (long)rows, adjust ? @"pressed" : @"missing", (long)shown + 1]);
+            [pages selectTabViewItemAtIndex:0];
+            if (window) PostKey(@"\x1b", 53, 0);
+            After(1.5, ^{
+                Record(@"setup.pictures.escape_closes",
+                    window && !ModalTitled(@"Pictures"), WindowList());
+                if (window.isVisible) [window performClose:nil];
+            });
+        });
+    });
+    if (!OpenMenuItem(@"Chart", @"Pictures"))
+        Record(@"setup.pictures.native", NO, @"no menu item");
+    After(1, next);
+}
+
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
 /// redraws the chart as soon as Show coordinates grid changes, and its close
 /// button closes it. Escape closes Setup > Date / time and the tool box
@@ -894,7 +946,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                     Record(@"toolbox.no_close", NO, @"no menu item");
                 After(1, ^{
                     CheckObservatory(^{
-                        CheckChartFeatures(^{ CheckCatalog(^{ CheckSolarSystem(next); }); });
+                        CheckChartFeatures(^{ CheckCatalog(^{ CheckSolarSystem(^{ CheckPictures(next); }); }); });
                     });
                 });
             });

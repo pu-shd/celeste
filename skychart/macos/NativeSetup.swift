@@ -54,6 +54,8 @@ final class SetupModel: ObservableObject {
     /// Pictures by control: large, so read once each time the window shows
     /// and after a button, which may load another.
     private var pictures: [String: NSImage] = [:]
+    /// The bytes each live picture was made from.
+    private var pictureData: [String: Data] = [:]
 
     init(controls: SetupControls) {
         self.controls = controls
@@ -67,6 +69,18 @@ final class SetupModel: ObservableObject {
         guard !data.isEmpty, let image = NSImage(data: data) else { return nil }
         pictures[name] = image
         return image
+    }
+
+    /// A picture the page redraws by itself, such as Pictures' preview of
+    /// the background image: read each time, made again only when it changed.
+    func livePicture(_ name: String) -> NSImage? {
+        let data = controls.picture(of: name)
+        guard !data.isEmpty else { return nil }
+        if pictureData[name] != data || pictures[name] == nil {
+            pictures[name] = NSImage(data: data)
+            pictureData[name] = data
+        }
+        return pictures[name]
     }
 
     func forgetPictures() { pictures.removeAll() }
@@ -835,6 +849,9 @@ final class NativeSetup: NSObject {
         case "solsys":
             return NativeSetup(
                 model: model, content: AnyView(SolarSystemSetup(model: model)), refreshing: true)
+        case "pictures":
+            return NativeSetup(
+                model: model, content: AnyView(PicturesSetup(model: model)), refreshing: true)
         default:
             return nil
         }

@@ -5960,6 +5960,9 @@ begin
 {$ifdef LCLCocoa}
     // No OK, Apply or Cancel: each change applies as it is made.
     TLiveSettings.Attach(ConfigPictures, ConfigPictures.Panel2, ConfigPictures.Button2Click);
+    // Laid out with SwiftUI when the Swift object is linked; the page stays,
+    // hidden, and does the work.
+    ShowNativeSetup(ConfigPictures, ConfigPictures.f_config_pictures1, 'pictures');
 {$endif}
     ConfigPictures.f_config_pictures1.PageControl1.ShowTabs := True;
     ConfigPictures.f_config_pictures1.PageControl1.PageIndex := 0;

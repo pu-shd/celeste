@@ -812,3 +812,32 @@ lists the Swift source with the others.
 
 The prior reviewed blobs were `e601d62494262c7c24b1a43349c5f9998722c9e3` for
 `pu_main.pas` and `3619f0f7cf2a97e8a339f0e3913252a4397368cc` for `Makefile.in`.
+
+### Setup > Pictures laid out with SwiftUI
+
+On macOS, Setup > Pictures is a SwiftUI window
+(`skychart/macos/SetupPictures.swift`) backed by its hidden Lazarus page
+(`fu_config_pictures`), like the other Setup windows. Its four tabs stay
+tabs, bound to the page's tab control: object pictures, the background
+picture, online DSS and the image archive. Every setting stays.
+
+The Background tab shows the page's own preview of the picture. The page
+draws it a moment after a slider moves, so the window reads the page again
+twice a second while it is open. A preview is made again only when its
+bytes change. The image archive is a list of the page's grid rows: a check
+box clicks the grid's cell, the folder field sets the cell, and Choose picks
+a folder and turns the row on, as the page's folder button does.
+
+The archive grid reads its cells into the settings only as it draws them.
+Behind the SwiftUI view the page is hidden and never draws, so
+`cu_native_setup` now draws a changed row of a hidden grid on a bitmap, off
+screen, for the page to read. It also reads a grid's column titles from its
+`Columns`, which the grid's title cells do not hold.
+
+`skychart/pu_main.pas` shows the layout where it creates the window, under
+`{$ifdef LCLCocoa}`, and only when the Swift object is linked; without it,
+and on other systems, the Lazarus page shows as before. `skychart/Makefile.in`
+lists the Swift source with the others.
+
+The prior reviewed blobs were `9d837b9717bc5193d03734e4ea6e291a9bedce15` for
+`pu_main.pas` and `b6c0149072e88bc1435b60c08838aacc775b9e5b` for `Makefile.in`.
