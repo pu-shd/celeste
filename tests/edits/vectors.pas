@@ -321,7 +321,7 @@ begin
     finally InputText.Free; end;
     Require(UIManifest.Get('schema_version',0)=1,'known UI manifest');
     Cases:=Document.Arrays['cases']; Require((Document.Get('planned',0)=1695) and (Cases.Count=1695),'all 1695 planned public-API probes');
-    Require((UIManifest.Arrays['forms'].Count=70) and (Document.Arrays['controls'].Count=187),'complete static form/control inventory');
+    Require((UIManifest.Arrays['forms'].Count=71) and (Document.Arrays['controls'].Count=187),'complete static form/control inventory');
     if Recording then begin
       Sources:=Document.Arrays['original_sources']; Require(Sources.Count=3,'original source identities');
       for I:=0 to Sources.Count-1 do
@@ -340,7 +340,7 @@ begin
       {$else}Require(Oracle.Get('platform','')='Linux-aarch64','Linux oracle');{$endif}
     end else Expected:=nil;
     {$I ui-registry.inc}
-    Require(Length(Registry)=70,'all UI classes linked');
+    Require(Length(Registry)=71,'all UI classes linked');
     Application.Initialize; Application.ShowMainForm:=false;
     Application.CreateForm(TForm,Host); Host.Visible:=false;
     Recorder:=TRecorder.Create; Recorder.Events:=TStringList.Create;

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -160,3 +161,21 @@ def test_roots_added_after_h1_load_without_changing_frozen_inputs() -> None:
     assert POST_H1_ROOTS <= roots
     assert not POST_H1_ROOTS & probed
     assert probed | POST_H1_ROOTS == roots
+
+
+def test_probe_form_count_matches_the_ui_manifest() -> None:
+    """The Linux edits probe requires an exact form count; a merge that adds
+    a form to the UI manifest (4.3-5070's fu_obslist frame) failed CI with
+    "complete static form/control inventory" until the probe was updated."""
+    source = (ROOT / "tests/edits/vectors.pas").read_text()
+    manifest = json.loads((ROOT / "tests/edits/ui-manifest.json").read_text())
+    count = re.search(r"UIManifest\.Arrays\['forms'\]\.Count=(\d+)", source)
+    assert count is not None
+    assert int(count.group(1)) == len(manifest["forms"])
+    # The probe links a class per form; it checked 70 after the inventory
+    # check passed, failing "all UI classes linked".
+    linked = re.search(r"Length\(Registry\)=(\d+)", source)
+    assert linked is not None
+    assert int(linked.group(1)) == len(manifest["forms"])
+    registry = (ROOT / "tests/edits/ui-registry.inc").read_text()
+    assert registry.count("RegisterUI(") == len(manifest["forms"])
