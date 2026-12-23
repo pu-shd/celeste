@@ -429,6 +429,26 @@ struct SetupButton: View {
     }
 }
 
+/// A small button beside a list, such as + and −, that presses the page's
+/// button and shows its caption as help.
+struct SetupListButton: View {
+    @ObservedObject var model: SetupModel
+    let name: String
+    let symbol: String
+
+    var body: some View {
+        Button {
+            model.press(name)
+        } label: {
+            Image(systemName: symbol)
+                .frame(width: 16, height: 16)
+        }
+        .disabled(!model.enabled(name))
+        .help(model.label(name))
+        .accessibilityIdentifier("setup." + name)
+    }
+}
+
 /// An AppKit push button or check box. Unlike a SwiftUI one, the NSButton
 /// carries its title and identifier, so tests and tools find it by them.
 struct SetupNSButton: NSViewRepresentable {
