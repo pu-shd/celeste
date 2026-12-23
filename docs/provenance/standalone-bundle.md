@@ -715,3 +715,36 @@ title case; the menu caption doubles the ampersand so it shows.
 
 The prior reviewed blobs were `26a4a0facd24d7e039e036bb137ce54e231cf0a9` for
 `pu_main.pas` and `1a44254609a2fd5d0be681594bd1f5191035252b` for `Makefile.in`.
+
+### Setup > Catalog laid out with SwiftUI
+
+On macOS, Setup > Catalog (Chart > Catalog) is a SwiftUI window
+(`skychart/macos/SetupCatalog.swift`) in three tabs: Catalog, VO Catalog and
+User defined objects. It is backed by its hidden Lazarus page
+(`fu_config_catalog`) like the other Setup windows. The Other software
+(Deepsky 2000, HNSKY) and Obsolete stars tabs are left out on macOS; the
+page keeps them for Linux and upstream.
+
+The page's grids become lists. The Catalog tab shows one kind of object at
+a time, chosen with a segmented control: each catalog has a pop-up for on,
+search only or off, its fields of vision as pop-ups listing each field's
+range, its folder with a Choose button, a color swatch and a download
+button. The VO Catalog and User defined objects tabs list their tables and
+objects the same way, with + and − buttons below.
+
+A control in a list clicks the grid's cell, so the page's rules apply: a
+catalog without its files stays off, a click on the folder opens the page's
+header-file dialog, and the color and download open the page's own dialogs.
+`cu_native_setup` now reads a string grid's rows, cells, column titles and
+pick lists, sets a cell through the grid's OnValidateEntry and
+OnSetEditText, runs the grid's mouse handlers at a cell (scrolling the row
+into view first, since the handlers find the cell from the point), selects
+a row, and chooses a page control's page.
+
+`skychart/pu_main.pas` shows the layout where it creates the window, under
+`{$ifdef LCLCocoa}`, and only when the Swift object is linked; without it,
+and on other systems, the Lazarus page shows as before. `skychart/Makefile.in`
+lists the Swift source with the others.
+
+The prior reviewed blobs were `d6a37e05314d015294ed5fad83710be6c998f430` for
+`pu_main.pas` and `1a44254609a2fd5d0be681594bd1f5191035252b` for `Makefile.in`.

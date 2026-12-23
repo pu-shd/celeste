@@ -28,6 +28,12 @@ protocol SetupControls: NSObjectProtocol {
     @objc(press:) func press(_ name: String)
     @objc(step:up:) func step(_ name: String, up: Bool)
     @objc(closeWindow) func closeWindow()
+    @objc(rowsOf:) func rows(of name: String) -> Int
+    @objc(cellOf:column:row:) func cell(of name: String, column: Int, row: Int) -> String
+    @objc(setCell:of:column:row:) func setCell(
+        _ value: String, of name: String, column: Int, row: Int)
+    @objc(pressCell:column:row:) func pressCell(_ name: String, column: Int, row: Int)
+    @objc(pickListOf:column:) func pickList(of name: String, column: Int) -> [String]
 }
 
 /// Reads the page's controls, and redraws after each change, since a
@@ -106,6 +112,28 @@ final class SetupModel: ObservableObject {
     func step(_ name: String, up: Bool) {
         controls.step(name, up: up)
         reload()
+    }
+
+    /// A string grid's rows, counting its title row.
+    func rows(_ name: String) -> Int { controls.rows(of: name) }
+
+    func cell(_ name: String, _ column: Int, _ row: Int) -> String {
+        controls.cell(of: name, column: column, row: row)
+    }
+
+    func setCell(_ name: String, _ column: Int, _ row: Int, _ value: String) {
+        controls.setCell(value, of: name, column: column, row: row)
+        reload()
+    }
+
+    /// Clicks a cell: the page toggles, chooses or downloads, as for a click.
+    func pressCell(_ name: String, _ column: Int, _ row: Int) {
+        controls.pressCell(name, column: column, row: row)
+        reload()
+    }
+
+    func pickList(_ name: String, _ column: Int) -> [String] {
+        controls.pickList(of: name, column: column)
     }
 
     func checked(_ name: String) -> Binding<Bool> {
@@ -561,6 +589,8 @@ final class NativeSetup: NSObject {
             return NativeSetup(model: model, content: AnyView(ObservatorySetup(model: model)))
         case "chart":
             return NativeSetup(model: model, content: AnyView(ChartFeaturesSetup(model: model)))
+        case "catalog":
+            return NativeSetup(model: model, content: AnyView(CatalogSetup(model: model)))
         default:
             return nil
         }

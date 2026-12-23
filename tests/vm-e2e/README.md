@@ -59,6 +59,11 @@ inside it:
   window in six tabs over the hidden Lazarus page; Show the compass rose
   redraws the chart while the window is open (it is then turned back), each tab is saved as
   `chart-1.png` to `chart-6.png`, and Escape closes the window;
+- Chart > Catalog is a SwiftUI window in three tabs (Catalog, VO Catalog,
+  User defined objects) over the hidden Lazarus page; on the Nebulae list,
+  turning Open NGC off redraws the chart while the window is open (it is then
+  turned back on), the tabs are saved as `catalog-*.png`, and Escape closes
+  the window;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it asks to save that chart: Cancel keeps it and
