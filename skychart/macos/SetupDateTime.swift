@@ -4,8 +4,10 @@ import AppKit
 import SwiftUI
 
 /// Setup > Date / time on macOS: the Lazarus page fu_config_time laid out as a
-/// Mac settings window, in three tabs. Names are the page's controls and
-/// captions come from the page, so the window follows Celeste's language.
+/// Mac settings window, in four tabs, named Date, Time, & Calendar. The last
+/// tab holds the calendar's one setting, in a field cu_setup_calendar.pas
+/// adds to the page. Names are the page's controls and captions come from
+/// the page, so the window follows Celeste's language.
 struct DateTimeSetup: View {
     @ObservedObject var model: SetupModel
 
@@ -20,6 +22,9 @@ struct DateTimeSetup: View {
             AnimationPage(model: model)
                 .padding(20)
                 .tabItem { Text(model.label("Page3")) }
+            CalendarPage(model: model)
+                .padding(20)
+                .tabItem { Text(model.label("CalendarTab")) }
         }
         .padding(16)
         .frame(width: 660, height: 560)
@@ -232,6 +237,27 @@ private struct AnimationPage: View {
             SetupRow("") {
                 SetupButton(model: model, name: "Button9")
             }
+        }
+    }
+}
+
+/// The height of the calendar's graphs, from Setup > Calendar.
+private struct CalendarPage: View {
+    @ObservedObject var model: SetupModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(model.label("CalendarGroup"))
+                .font(.headline)
+                .fixedSize()
+            SetupForm {
+                SetupRow(model.label("CalendarHeightLabel")) {
+                    SetupField(model: model, name: "CalGraphHeight", width: 60)
+                    SetupNote(text: "100–500")
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer()
         }
     }
 }

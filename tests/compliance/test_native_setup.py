@@ -15,6 +15,7 @@ LAYOUT = (ROOT / "skychart/macos/SetupDateTime.swift").read_text(encoding="utf-8
 BRIDGE = (ROOT / "skychart/macos/NativeSetup.swift").read_text(encoding="utf-8")
 UNIT = (ROOT / "skychart/cu_native_setup.pas").read_text(encoding="utf-8")
 PAGE = (ROOT / "skychart/fu_config_time.lfm").read_text(encoding="latin-1")
+CALENDAR = (ROOT / "skychart/cu_setup_calendar.pas").read_text(encoding="utf-8")
 BUILD = (ROOT / "scripts/swift-settings.sh").read_text(encoding="utf-8")
 MAKEFILE = (ROOT / "skychart/Makefile.in").read_text(encoding="utf-8")
 SUITE = (ROOT / "scripts/about-credit.sh").read_text(encoding="utf-8")
@@ -39,7 +40,11 @@ def test_every_control_the_layout_names_is_on_the_page() -> None:
     names = _layout_names()
     assert len(names) >= 60
     objects = set(re.findall(r"^\s*object (\w+): T\w+", PAGE, re.M))
-    assert names - objects == set()
+    # The calendar's field and captions, which cu_setup_calendar adds.
+    added = set(re.findall(r"Name := '(\w+)';", CALENDAR))
+    added |= set(re.findall(r"AddLabel\(Page, '(\w+)'", CALENDAR))
+    assert {"CalGraphHeight", "CalendarTab", "CalendarGroup", "CalendarHeightLabel"} <= added
+    assert names - objects - added == set()
 
 
 def test_date_time_window_uses_the_layout_on_macos_only() -> None:
@@ -51,11 +56,11 @@ def test_date_time_window_uses_the_layout_on_macos_only() -> None:
     )
     assert (
         block
-        and "if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime',"
-        " rsDateAndTime) <> nil then"
+        and "if ShowNativeSetup(ConfigTime, ConfigTime.f_config_time1, 'datetime',\n"
+        "      rsDateTimeAndCalendar) <> nil then"
         in block.group(1)
     )
-    assert "cu_live_settings, cu_native_setup, cocoawsservice,{$endif}" in MAIN
+    assert "cu_live_settings, cu_native_setup, cu_setup_calendar, cocoawsservice,{$endif}" in MAIN
     assert 'case "datetime":' in BRIDGE
 
 

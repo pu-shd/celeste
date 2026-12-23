@@ -869,3 +869,28 @@ lists the Swift source with the others.
 
 The prior reviewed blobs were `5485b9a92e9ba4471aebc54aa11a4a784c43c17f` for
 `pu_main.pas` and `b5932e356ad57ec6457e7a88a4c500f47d87c4be` for `Makefile.in`.
+
+### Calendar's setting moved to Date, Time, & Calendar
+
+On macOS, with the SwiftUI Setup windows, Setup > Calendar's one setting,
+the height of the calendar's graphs, is set in Date & Time, renamed Date,
+Time, & Calendar, in a Calendar tab after its own three
+(`skychart/macos/SetupDateTime.swift`). Calendar is hidden from the Chart
+menu, and its action opens Date, Time, & Calendar instead.
+
+The Date & Time page (`fu_config_time`) has no field for the setting, and
+its form file stays upstream's. `skychart/cu_setup_calendar.pas` adds a
+hidden field to the page as the window is made, with Setup > Calendar's
+captions and range (100 to 500), for the SwiftUI layout to reach by name.
+The page's own chart settings hold the value, so applying the page applies
+it, and the page's live settings see the field change. `cu_native_setup`
+gains `NativeSetupLinked`, which tells whether the SwiftUI windows are
+linked, and the new window name.
+
+Linux, and macOS without the Swift object, keep Setup > Calendar and the
+name Date & Time: every change in `skychart/pu_main.pas` is under
+`{$ifdef LCLCocoa}` and asks `NativeSetupLinked`. `Tf_configcalendar` is
+unchanged. `skychart/Makefile.in` is unchanged.
+
+The prior reviewed blobs were `0b74d094b1f2f47fe74738a9244e49bc2d96172d` for
+`pu_main.pas` and `2fa90793e9e9c0dc105bfa8fd32e153d1c56c53f` for `Makefile.in`.

@@ -104,7 +104,7 @@ static void After(NSTimeInterval seconds, void (^block)(void)) {
 }
 
 static NSString *Plain(NSString *title) {
-    // An accelerator ampersand goes; "Date & Time" keeps its own.
+    // An accelerator ampersand goes; "Date, Time, & Calendar" keeps its own.
     NSString *text = [title stringByReplacingOccurrencesOfString:@"&(?=\\S)" withString:@""
         options:NSRegularExpressionSearch range:NSMakeRange(0, title.length)];
     text = [text stringByReplacingOccurrencesOfString:@"…" withString:@""];
@@ -948,12 +948,13 @@ static void CheckSetupWindows(void (^next)(void)) {
         After(1, ^{
             Record(@"setup.display.closes", !ModalTitled(@"Display") && !NSApp.modalWindow, WindowList());
             After(3, ^{
-                NSWindow *time = ModalTitled(@"Date & Time");
+                NSWindow *time = ModalTitled(@"Date, Time, & Calendar");
                 NSString *buttons = time ? DialogButtons(time) : @"no window";
                 Record(@"setup.time.no_buttons", time && buttons.length == 0,
                     time ? (buttons.length ? buttons : @"none") : WindowList());
-                // Laid out with SwiftUI: a hosting view holds three tabs, and
-                // the Lazarus page's own fields are hidden behind it.
+                // Laid out with SwiftUI: a hosting view holds four tabs, the
+                // last for the calendar, and the Lazarus page's own fields are
+                // hidden behind it.
                 NSView *hosting = nil;
                 for (NSView *view in time ? ViewsOf(time, [NSView class]) : @[])
                     if (!hosting && [NSStringFromClass(view.class) containsString:@"NSHostingView"])
@@ -964,7 +965,9 @@ static void CheckSetupWindows(void (^next)(void)) {
                     for (NSTabViewItem *item in tabView.tabViewItems)
                         if (item.label.length) [tabs addObject:Plain(item.label)];
                 NSButton *midnight = time ? ShownButton(time, @"0h") : nil;
-                Record(@"setup.time.native", hosted && tabs.count == 3 && midnight,
+                Record(@"setup.time.native",
+                    hosted && tabs.count == 4 && [tabs.lastObject isEqualToString:@"Calendar"] &&
+                        midnight,
                     [NSString stringWithFormat:@"hosting %@, tabs %@, 0h %@", hosted ? @"yes" : @"no",
                         [tabs componentsJoinedByString:@"/"], midnight ? @"shown" : @"missing"]);
                 // Kept with the run's results to review the layout.
@@ -1001,10 +1004,23 @@ static void CheckSetupWindows(void (^next)(void)) {
                                 [time displayIfNeeded];
                                 SaveWindowImage(time, @"datetime-simulation.png");
                             }
+                            // The calendar's graph height, moved from Setup >
+                            // Calendar, shows the chart's 100.
+                            NSTextField *height = nil;
+                            if (pages.numberOfTabViewItems > 3) {
+                                [pages selectTabViewItemAtIndex:3];
+                                [time.contentView layoutSubtreeIfNeeded];
+                                [time displayIfNeeded];
+                                height = Field(time, @"100");
+                                SaveWindowImage(time, @"datetime-calendar.png");
+                            }
+                            Record(@"setup.time.calendar", height != nil,
+                                height ? @"graph height 100" : @"no graph height field");
+                            [pages selectTabViewItemAtIndex:0];
                             if (time) PostKey(@"\x1b", 53, 0);
                             After(1.5, ^{
                                 // Recorded before the fallback close, which only keeps the run going.
-                                Record(@"setup.time.escape_closes", time && !ModalTitled(@"Date & Time"),
+                                Record(@"setup.time.escape_closes", time && !ModalTitled(@"Date, Time, & Calendar"),
                                     WindowList());
                                 // Only this window: the next check may have opened its own.
                                 if (time.isVisible) [time performClose:nil];
@@ -1013,7 +1029,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                     });
                 });
             });
-            if (!OpenMenuItem(@"Chart", @"Date & Time")) Record(@"setup.time.no_buttons", NO, @"no menu item");
+            if (!OpenMenuItem(@"Chart", @"Date, Time, & Calendar")) Record(@"setup.time.no_buttons", NO, @"no menu item");
             After(1, ^{
                 After(3, ^{
                     NSWindow *box = ModalTitled(@"Manage tool box script");
@@ -1446,8 +1462,9 @@ static void CheckHiddenMenus(void (^next)(void)) {
             setup = [visible componentsJoinedByString:@" | "];
         if ([name isEqualToString:@"Chart"]) chart = [visible componentsJoinedByString:@" | "];
     }
-    NSString *windows = @"- | Date & Time | Observatory | Chart Features | Catalog | "
-                         "Solar System | Display | Pictures | Update | Calendar";
+    // Setup > Calendar's one setting is in Date, Time, & Calendar.
+    NSString *windows = @"- | Date, Time, & Calendar | Observatory | Chart Features | Catalog | "
+                         "Solar System | Display | Pictures | Update";
     Record(@"menus.setup_folded",
         [setup isEqualToString:@"hidden"] && [chart hasSuffix:windows] &&
             [toolbox hasSuffix:@"- | Manage tool box script"],
