@@ -151,6 +151,18 @@ static BOOL OpenMenuItem(NSString *menuTitle, NSString *title) {
     return NO;
 }
 
+/// View's item whose plain title, in lower case, begins with prefix.
+static NSMenuItem *ViewItem(NSString *prefix) {
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        if (![Plain(top.title) isEqualToString:@"View"]) continue;
+        [top.submenu update];
+        for (NSMenuItem *item in top.submenu.itemArray)
+            if (!item.isHidden && [[Plain(item.title) lowercaseString] hasPrefix:prefix])
+                return item;
+    }
+    return nil;
+}
+
 static void Views(NSView *view, NSMutableArray *found, Class kind) {
     if ([view isKindOfClass:kind]) [found addObject:view];
     for (NSView *child in view.subviews) Views(child, found, kind);
@@ -1162,6 +1174,8 @@ static void CheckSetupWindows(void (^next)(void)) {
     });
 }
 
+static void CheckServerWindow(NSWindow *settings, void (^next)(void));
+
 static void CheckSettingsPanes(void (^next)(void)) {
     if (!OpenMenuItem(nil, @"Settings")) {
         Record(@"settings.opens", NO, @"no Settings menu item");
@@ -1222,8 +1236,53 @@ static void CheckSettingsPanes(void (^next)(void)) {
                 After(1, ^{
                     Record(@"settings.network.mirror_chosen", mirror.indexOfSelectedItem == 2,
                         mirror.titleOfSelectedItem ?: @"none");
-                    next();
+                    CheckServerWindow(settings, next);
                 });
+            });
+        });
+    });
+}
+
+/// View > Server information is View > TCP/IP Server, named as Settings >
+/// Network names the server, and is unavailable while the server is off
+/// there. Turned on, the item opens the server's own window, titled for it,
+/// which says the server starts the next time Celeste opens and has no
+/// Close button. The server is then turned off again, as it was.
+static void CheckServerWindow(NSWindow *settings, void (^next)(void)) {
+    NSMenuItem *off = ViewItem(@"tcp/ip server");
+    Record(@"menus.tcp_server_off", off && !off.enabled && !ViewItem(@"server information"),
+        off ? [NSString stringWithFormat:@"%@, enabled %d", Plain(off.title), off.enabled]
+            : @"no TCP/IP Server item");
+    NSArray *boxes = Checkboxes(settings);
+    NSButton *server = boxes.count == 1 ? boxes.firstObject : nil;
+    if (server.state != NSControlStateValueOff) server = nil;
+    // A posted click, as for the restart toggle: SwiftUI's checkbox does not
+    // update its setting for performClick.
+    if (server) Click(settings, server);
+    After(1, ^{
+        NSMenuItem *on = ViewItem(@"tcp/ip server");
+        Record(@"menus.tcp_server_on", server && on.enabled,
+            [NSString stringWithFormat:@"setting %ld, enabled %d", (long)server.state, on.enabled]);
+        OpenMenuItem(@"View", @"TCP/IP Server");
+        After(2, ^{
+            NSWindow *window = ModalTitled(@"TCP/IP Server");
+            if (window) SaveWindowImage(window, @"tcp-server.png");
+            Record(@"setup.tcp_server.window", window && !ModalTitled(@"Info"),
+                WindowList());
+            Record(@"setup.tcp_server.no_close", window && !ShownButton(window, @"Close"),
+                window && ShownButton(window, @"Close") ? @"Close shown" : @"no Close");
+            // What the window says (not running, no programs) is checked by
+            // tests/notices/server-window.pas and shown in tcp-server.png.
+            if (window.isVisible) [window performClose:nil];
+            [settings makeKeyAndOrderFront:nil];
+            if (server) Click(settings, server);
+            After(1, ^{
+                NSMenuItem *again = ViewItem(@"tcp/ip server");
+                Record(@"menus.tcp_server_off_again",
+                    server.state == NSControlStateValueOff && again && !again.enabled,
+                    [NSString stringWithFormat:@"setting %ld, enabled %d", (long)server.state,
+                        again.enabled]);
+                next();
             });
         });
     });

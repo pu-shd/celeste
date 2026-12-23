@@ -1003,3 +1003,23 @@ Position in the View menu. Both changes are in the LCLCocoa set-up, so other
 systems keep the menu as it was.
 
 The prior reviewed blob was `f91b15bfc06300d89c4877236140dbca0fa8cf26` for `pu_main.pas`.
+
+## View > Server information is View > TCP/IP Server, a window of its own
+
+On macOS, View > Server information opened the shared Info window, titled
+"Info", with a Close button and a list of numbered slots that did not say
+which server it meant. `skychart/pu_main.pas` now names the item TCP/IP
+Server, as Settings > Network names the server, offers it only while the
+server is turned on there, and opens the server's own window
+(`skychart/cu_server_window.pas`, laid out by
+`skychart/macos/SetupServer.swift`). The window says where the server
+listens, or that it starts the next time Celeste opens, and lists the
+programs connected, each with Disconnect. It has no Close button; the
+window's close button and Command-W close it. `pu_main.pas` records the
+port the server listens on and gathers the server's state for the window.
+Each change is under `{$ifdef LCLCocoa}`, and a build without the Swift
+object keeps the Info window, so other systems keep the item as it was.
+`skychart/Makefile.in` lists the Swift source with the others.
+
+The prior reviewed blobs were `a85208296aa03dc9e0e24c6e38ec42799e28fad8` for
+`pu_main.pas` and `1a6c9d6ccfef9d98d5ff489a7a988fb35dd64ad3` for `Makefile.in`.

@@ -21,6 +21,10 @@ inside it:
   the language menu, and the Network pane's controls; General's Connect
   telescope automatically on startup is unavailable while no telescope has
   connected;
+- View > TCP/IP Server (Server information elsewhere) is unavailable while
+  the server is off in Settings > Network; turned on there, it opens the
+  server's own window, titled TCP/IP Server and with no Close button, which
+  lists no programs (`tcp-server.png`), and the server is turned off again;
 - with no telescope connected and no INDI server running, the Telescope menu
   shows one Slew item, no Abort Slew, and Sync, Track telescope and INDI
   Control panel unavailable;
