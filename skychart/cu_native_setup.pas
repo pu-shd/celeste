@@ -505,6 +505,11 @@ begin
   Grid.Cells[Col, Row] := New;
   if Assigned(Grid.OnSetEditText) then
     Grid.OnSetEditText(Grid, Col, Row, New);
+  // The SwiftUI field hands its text over when editing ends, so editing
+  // ends here too: some pages, like Update's online pictures, keep their
+  // cells then.
+  if Assigned(Grid.OnEditingDone) then
+    Grid.OnEditingDone(Grid);
   DrawHiddenRow(Grid, Row);
 end;
 

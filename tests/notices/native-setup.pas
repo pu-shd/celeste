@@ -19,10 +19,11 @@ program NativeSetupTest;
     pop-up whose text was set to an item reading as that item, as Chart
     Features' grid spacing and projections need;
   - a string grid's rows, cells, column titles and pick lists read, a cell
-    set as typing sets it (the page's validation may refuse it), a row
-    selected, and a click on a cell reaching the page's mouse handlers at
-    that cell, even on a tab not shown and a row scrolled out of view, as
-    Catalog's lists need; a page control's page read and chosen;
+    set as typing sets it (the page's validation may refuse it) and its
+    editing ended, as Update's online pictures need, a row selected, and
+    a click on a cell reaching the page's mouse handlers at that cell, even
+    on a tab not shown and a row scrolled out of view, as Catalog's lists
+    need; a page control's page read and chosen;
   - a list view read as a grid, its items checked as a click checks them,
     and its context menu opened at an item, on a tab not shown, so the
     page's menu items then act on that item, as Solar System's SPICE files
@@ -116,7 +117,7 @@ type
     SwatchClicks: Integer;
     Popped, Refreshed: string;
     FileChecks: Integer;
-    DownCol, DownRow, UpCol, UpRow, Edits: Integer;
+    DownCol, DownRow, UpCol, UpRow, Edits, EditsDone: Integer;
     Drawn: string;
     Exits, Changes, Selects, Clicks, Items, Steps, Presses, Closes: Integer;
     LastStep: TUDBtnType;
@@ -137,6 +138,7 @@ type
     procedure GridValidate(Sender: TObject; ACol, ARow: Integer; const OldValue: string;
       var NewValue: string);
     procedure GridEdited(Sender: TObject; ACol, ARow: Integer; const Value: string);
+    procedure GridDone(Sender: TObject);
     procedure GridDrawn(Sender: TObject; ACol, ARow: Integer; ARect: TRect;
       AState: TGridDrawState);
     constructor Build(AOwner: TComponent);
@@ -173,6 +175,13 @@ end;
 procedure TPage.GridEdited(Sender: TObject; ACol, ARow: Integer; const Value: string);
 begin
   Inc(Edits);
+end;
+
+{ Like Update's online pictures grid: the page reads every cell into its
+  settings when editing ends. }
+procedure TPage.GridDone(Sender: TObject);
+begin
+  Inc(EditsDone);
 end;
 
 { Like Pictures' archive grid: the page reads a cell into its settings as
@@ -322,6 +331,7 @@ begin
   Grid.OnMouseUp := @GridUp;
   Grid.OnValidateEntry := @GridValidate;
   Grid.OnSetEditText := @GridEdited;
+  Grid.OnEditingDone := @GridDone;
   Grid.OnDrawCell := @GridDrawn;
   // The SPICE file list is on a third tab, never shown.
   Tabs.AddTabSheet.Caption := 'Files';
@@ -503,6 +513,7 @@ begin
     Bridge.SetCell('Grid', 2, 5, '7');
     Check((Page.Grid.Cells[2, 5] = '7') and (Page.Edits = 1),
       'a value the page refuses, or the same value, changes nothing');
+    Check(Page.EditsDone = 1, 'setting a cell ends editing, once, as leaving it does');
     // Behind the SwiftUI view the page is hidden and never draws, so a page
     // that reads cells as it draws them would miss the change.
     Page.Visible := False;

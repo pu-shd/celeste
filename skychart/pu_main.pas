@@ -5925,6 +5925,9 @@ begin
 {$ifdef LCLCocoa}
     // No OK, Apply or Cancel: each change applies as it is made.
     TLiveSettings.Attach(ConfigInternet, ConfigInternet.Panel1, ConfigInternet.Button2Click);
+    // Laid out with SwiftUI when the Swift object is linked; the page stays,
+    // hidden, and does the work.
+    ShowNativeSetup(ConfigInternet, ConfigInternet.f_config_internet1, 'update');
 {$endif}
     ConfigInternet.f_config_internet1.PageControl1.ShowTabs := True;
     ConfigInternet.f_config_internet1.PageControl1.PageIndex := 0;

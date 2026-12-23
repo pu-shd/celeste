@@ -795,6 +795,91 @@ static void CheckPictures(void (^next)(void)) {
     After(1, next);
 }
 
+/// The lines of a URL list's text view, without blank ones.
+static NSArray *ListLines(NSWindow *window, NSString *name) {
+    NSScrollView *scroll = (NSScrollView *)Identified(window, name);
+    if (![scroll isKindOfClass:[NSScrollView class]]) return nil;
+    NSTextView *text = (NSTextView *)scroll.documentView;
+    if (![text isKindOfClass:[NSTextView class]]) return nil;
+    return [[text.string componentsSeparatedByString:@"\n"]
+        filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"length > 0"]];
+}
+
+/// Chart > Update is a SwiftUI window in four tabs over the hidden Lazarus
+/// page. The page's buttons fill in its URL lists: First 5000 + NEO + TNO
+/// gives four asteroid URLs, and Default turns it back to one. The proxy's
+/// server fields, with its password, show only with a proxy on. Each tab is
+/// kept as a picture, and Escape closes the window.
+static void CheckUpdate(void (^next)(void)) {
+    After(3, ^{
+        NSWindow *window = ModalTitled(@"Update");
+        BOOL hosted = NO;
+        for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        NSTabView *pages = window ? ViewsOf(window, [NSTabView class]).firstObject : nil;
+        NSMutableArray *tabs = [NSMutableArray array];
+        for (NSTabViewItem *item in pages.tabViewItems)
+            if (item.label.length) [tabs addObject:Plain(item.label)];
+        Record(@"setup.update.native",
+            hosted && [tabs isEqualToArray:@[ @"Orbital elements", @"Online DSS",
+                @"Artificial satellites", @"Proxy" ]],
+            window ? [NSString stringWithFormat:@"hosting %@, tabs %@", hosted ? @"yes" : @"no",
+                         [tabs componentsJoinedByString:@"/"]]
+                   : WindowList());
+        if (window) SaveTab(window, pages, 1, @"update-2.png");
+        if (window) SaveTab(window, pages, 2, @"update-3.png");
+        if (window) SaveTab(window, pages, 3, @"update-4.png");
+        [pages selectTabViewItemAtIndex:0];
+        [window.contentView layoutSubtreeIfNeeded];
+        NSButton *more = window ? (NSButton *)Identified(window, @"setup.astcdcneo") : nil;
+        [more performClick:nil];
+        After(1.5, ^{
+            NSArray *neo = ListLines(window, @"setup.AsteroidUrlList");
+            BOOL comets = ListLines(window, @"setup.CometUrlList").count > 0;
+            NSButton *reset = (NSButton *)Identified(window, @"setup.astdefault");
+            [reset performClick:nil];
+            After(1.5, ^{
+                NSArray *plain = ListLines(window, @"setup.AsteroidUrlList");
+                if (window) SaveWindowImage(window, @"update-1.png");
+                Record(@"setup.update.lists",
+                    comets && neo.count == 4 && plain.count == 1,
+                    [NSString stringWithFormat:@"comets %@, asteroid URLs %ld then %ld",
+                        comets ? @"listed" : @"missing", (long)neo.count, (long)plain.count]);
+                [pages selectTabViewItemAtIndex:3];
+                [window.contentView layoutSubtreeIfNeeded];
+                NSInteger hidden = ViewsOf(window, [NSSecureTextField class]).count;
+                NSButton *proxy = (NSButton *)Identified(window, @"setup.httpproxy");
+                [proxy performClick:nil];
+                After(1.5, ^{
+                    [window.contentView layoutSubtreeIfNeeded];
+                    NSInteger shown = ViewsOf(window, [NSSecureTextField class]).count;
+                    if (window) SaveWindowImage(window, @"update-5.png");
+                    [proxy performClick:nil];
+                    After(1.5, ^{
+                        [window.contentView layoutSubtreeIfNeeded];
+                        NSInteger again = ViewsOf(window, [NSSecureTextField class]).count;
+                        Record(@"setup.update.proxy",
+                            proxy && hidden == 0 && shown == 1 && again == 0,
+                            [NSString stringWithFormat:@"password fields %ld, %ld with a proxy, "
+                                                       @"then %ld",
+                                (long)hidden, (long)shown, (long)again]);
+                        [pages selectTabViewItemAtIndex:0];
+                        if (window) PostKey(@"\x1b", 53, 0);
+                        After(1.5, ^{
+                            Record(@"setup.update.escape_closes",
+                                window && !ModalTitled(@"Update"), WindowList());
+                            if (window.isVisible) [window performClose:nil];
+                        });
+                    });
+                });
+            });
+        });
+    });
+    if (!OpenMenuItem(@"Chart", @"Update"))
+        Record(@"setup.update.native", NO, @"no menu item");
+    After(1, next);
+}
+
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
 /// redraws the chart as soon as Show coordinates grid changes, and its close
 /// button closes it. Escape closes Setup > Date / time and the tool box
@@ -946,7 +1031,11 @@ static void CheckSetupWindows(void (^next)(void)) {
                     Record(@"toolbox.no_close", NO, @"no menu item");
                 After(1, ^{
                     CheckObservatory(^{
-                        CheckChartFeatures(^{ CheckCatalog(^{ CheckSolarSystem(^{ CheckPictures(next); }); }); });
+                        CheckChartFeatures(^{
+                            CheckCatalog(^{
+                                CheckSolarSystem(^{ CheckPictures(^{ CheckUpdate(next); }); });
+                            });
+                        });
                     });
                 });
             });
