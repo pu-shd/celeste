@@ -151,7 +151,7 @@ if [ "$widget" = cocoa ]; then
     "$project_root/skychart/macos/NativeSetup.swift" "$project_root/skychart/macos/SetupDateTime.swift" \
     "$project_root/skychart/macos/SetupObservatory.swift" "$project_root/skychart/macos/SetupChart.swift" \
     "$project_root/skychart/macos/SetupCatalog.swift" "$project_root/skychart/macos/SetupSolarSystem.swift" \
-    "$project_root/skychart/macos/SetupDisplay.swift" \
+    "$project_root/skychart/macos/SetupDisplay.swift" "$project_root/skychart/macos/SetupPictures.swift" \
     "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \

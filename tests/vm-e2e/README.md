@@ -74,6 +74,11 @@ inside it:
   open (it is then turned back on), the Asteroid tab's segmented control
   turns the page's own tabs (Prepare Monthly Data shows Compute), the tabs
   are saved as `solsys-*.png`, and Escape closes the window;
+- Chart > Pictures is a SwiftUI window in four tabs (DSO Catalog pictures,
+  Background, DSS RealSky, Image archive) over the hidden Lazarus page; the
+  archive tab lists the page's ten folder rows, and its Adjust the visualisation scale button turns the
+  window to Background; the tabs are saved as `pictures-*.png`, and Escape
+  closes the window;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it asks to save that chart: Cancel keeps it and

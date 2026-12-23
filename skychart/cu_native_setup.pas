@@ -427,6 +427,16 @@ begin
     Result := Item.SubItems[Col - 1];
 end;
 
+{ A grid's cell. A grid with Columns shows each column's title in its title
+  row, which the cells there do not hold, as in Pictures' archive grid. }
+function GridCell(Grid: TStringGrid; Col, Row: Integer): string;
+begin
+  Result := Grid.Cells[Col, Row];
+  if (Result = '') and (Row < Grid.FixedRows) and Grid.Columns.Enabled and
+    (Col >= Grid.FixedCols) and (Col - Grid.FixedCols < Grid.Columns.Count) then
+    Result := Grid.Columns[Col - Grid.FixedCols].Title.Caption;
+end;
+
 function TSetupControls.Cell(const Name: string; Col, Row: Integer): string;
 var
   C: TComponent;
@@ -435,9 +445,39 @@ begin
   Result := '';
   if (C is TCustomStringGrid) and (Col >= 0) and (Col < TCustomStringGrid(C).ColCount) and
     (Row >= 0) and (Row < TCustomStringGrid(C).RowCount) then
-    Result := TCustomStringGrid(C).Cells[Col, Row]
+    Result := GridCell(TStringGrid(C), Col, Row)
   else if C is TListView then
     Result := ListViewCell(TListView(C), Col, Row);
+end;
+
+{ Some pages read a grid's cells into their settings only as they draw
+  them: Pictures' archive grid does. Behind the SwiftUI view the page is
+  hidden and never draws, so a changed row is drawn on a bitmap, off
+  screen, for the page to read. }
+procedure DrawHiddenRow(Grid: TStringGrid; Row: Integer);
+var
+  Bitmap: TBitmap;
+  Col: Integer;
+  Box: TRect;
+begin
+  if Grid.IsVisible or not Assigned(Grid.OnDrawCell) or Grid.Canvas.HandleAllocated then
+    Exit;
+  Bitmap := TBitmap.Create;
+  try
+    Bitmap.SetSize(Max(Grid.Width, 1), Max(Grid.DefaultRowHeight, 1));
+    Grid.Canvas.Handle := Bitmap.Canvas.Handle;
+    try
+      for Col := 0 to Grid.ColCount - 1 do
+      begin
+        Box := Rect(0, 0, Max(Grid.ColWidths[Col], 1), Bitmap.Height);
+        Grid.OnDrawCell(Grid, Col, Row, Box, []);
+      end;
+    finally
+      Grid.Canvas.Handle := 0;
+    end;
+  finally
+    Bitmap.Free;
+  end;
 end;
 
 procedure TSetupControls.SetCell(const Name: string; Col, Row: Integer; const Value: string);
@@ -465,6 +505,7 @@ begin
   Grid.Cells[Col, Row] := New;
   if Assigned(Grid.OnSetEditText) then
     Grid.OnSetEditText(Grid, Col, Row, New);
+  DrawHiddenRow(Grid, Row);
 end;
 
 procedure TSetupControls.PressCell(const Name: string; Col, Row: Integer);
@@ -491,6 +532,7 @@ begin
     Grid.OnMouseDown(Grid, mbLeft, [], X, Y);
   if Assigned(Grid.OnMouseUp) then
     Grid.OnMouseUp(Grid, mbLeft, [], X, Y);
+  DrawHiddenRow(Grid, Row);
 end;
 
 procedure TSetupControls.GetPickList(const Name: string; Col: Integer; List: TStrings);

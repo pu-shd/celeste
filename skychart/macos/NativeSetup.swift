@@ -54,6 +54,8 @@ final class SetupModel: ObservableObject {
     /// Pictures by control: large, so read once each time the window shows
     /// and after a button, which may load another.
     private var pictures: [String: NSImage] = [:]
+    /// The bytes each live picture was made from.
+    private var pictureData: [String: Data] = [:]
 
     init(controls: SetupControls) {
         self.controls = controls
@@ -67,6 +69,18 @@ final class SetupModel: ObservableObject {
         guard !data.isEmpty, let image = NSImage(data: data) else { return nil }
         pictures[name] = image
         return image
+    }
+
+    /// A picture the page redraws by itself, such as Pictures' preview of
+    /// the background image: read each time, made again only when it changed.
+    func livePicture(_ name: String) -> NSImage? {
+        let data = controls.picture(of: name)
+        guard !data.isEmpty else { return nil }
+        if pictureData[name] != data || pictures[name] == nil {
+            pictures[name] = NSImage(data: data)
+            pictureData[name] = data
+        }
+        return pictures[name]
     }
 
     func forgetPictures() { pictures.removeAll() }
@@ -713,6 +727,50 @@ struct SetupDayPicker: View {
     }
 }
 
+/// A slider for the page's track bar, over its range.
+struct SetupSlider: View {
+    @ObservedObject var model: SetupModel
+    let name: String
+    var width: CGFloat = 240
+
+    var body: some View {
+        let low = Double(model.minimum(name))
+        let high = max(low + 1, Double(model.maximum(name)))
+        Slider(value: model.position(name), in: low...high)
+            .frame(width: width)
+            .disabled(!model.enabled(name))
+            .accessibilityIdentifier("setup." + name)
+    }
+}
+
+/// A grid cell as a text field, handed to the page when editing ends.
+struct SetupCellField: View {
+    @ObservedObject var model: SetupModel
+    let grid: String
+    let column: Int
+    let row: Int
+
+    var body: some View {
+        let key = "\(grid):\(column):\(row)"
+        TextField(
+            "",
+            text: Binding(
+                get: { model.drafts[key] ?? model.cell(grid, column, row) },
+                set: { model.drafts[key] = $0 }),
+            onEditingChanged: { editing in
+                if !editing { commit(key) }
+            },
+            onCommit: { commit(key) }
+        )
+        .textFieldStyle(RoundedBorderTextFieldStyle())
+    }
+
+    private func commit(_ key: String) {
+        guard let value = model.drafts.removeValue(forKey: key) else { return }
+        model.setCell(grid, column, row, value)
+    }
+}
+
 /// A Setup window's SwiftUI content, put in the Lazarus window in place of
 /// its page by cu_native_setup.pas.
 @MainActor
@@ -791,6 +849,9 @@ final class NativeSetup: NSObject {
         case "solsys":
             return NativeSetup(
                 model: model, content: AnyView(SolarSystemSetup(model: model)), refreshing: true)
+        case "pictures":
+            return NativeSetup(
+                model: model, content: AnyView(PicturesSetup(model: model)), refreshing: true)
         default:
             return nil
         }
