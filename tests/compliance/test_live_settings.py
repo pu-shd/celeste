@@ -93,6 +93,7 @@ def test_setup_menu_items_hidden_on_macos() -> None:
 def test_live_settings_unit_contract() -> None:
     assert (
         "cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, "
+        "cu_telescope_menu, "
         "cocoawsservice,{$endif}" in MAIN
     )
     # Hidden OK and Cancel must not answer Return and Escape.

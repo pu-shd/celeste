@@ -62,6 +62,7 @@ def test_date_time_window_uses_the_layout_on_macos_only() -> None:
     )
     assert (
         "cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, "
+        "cu_telescope_menu, "
         "cocoawsservice,{$endif}" in MAIN
     )
     assert 'case "datetime":' in BRIDGE

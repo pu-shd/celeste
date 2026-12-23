@@ -1562,6 +1562,24 @@ static void CheckHiddenMenus(void (^next)(void)) {
                     mainMenu = [NSString stringWithFormat:@"%@ > %@ > %@", top.title, item.title,
                         sub.title];
     Record(@"menus.main_menu_hidden", [mainMenu isEqualToString:@"hidden"], mainMenu);
+    // With no telescope connected and no INDI server running, the Telescope
+    // menu shows one Slew item and leaves Sync, Track telescope and the INDI
+    // control panel unavailable.
+    NSMutableArray *telescope = [NSMutableArray array];
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        if (![Plain(top.title) isEqualToString:@"Telescope"]) continue;
+        for (NSMenuItem *item in top.submenu.itemArray)
+            if (!item.isHidden && !item.isSeparatorItem)
+                [telescope addObject:[NSString stringWithFormat:@"%@%@",
+                    [Plain(item.title) lowercaseString], item.enabled ? @"" : @" (off)"]];
+    }
+    NSString *items = [telescope componentsJoinedByString:@" | "];
+    Record(@"menus.telescope_states",
+        [telescope containsObject:@"slew"] && ![telescope containsObject:@"abort slew"] &&
+            [telescope containsObject:@"sync (off)"] &&
+            [telescope containsObject:@"track telescope (off)"] &&
+            [telescope containsObject:@"indi control panel (off)"],
+        items);
     // Setup is folded into the Chart menu: its windows end Chart after a
     // separator, and Manage tool box script ends View > Tool box.
     NSString *setup = @"hidden", *chart = @"", *toolbox = @"";
