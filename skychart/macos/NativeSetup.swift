@@ -821,6 +821,21 @@ final class NativeSetup: NSObject {
     @objc private func tick() {
         guard hosting.window?.isVisible == true else { return }
         model.reload()
+        fit()
+    }
+
+    /// Sizes the window to its content, which grows and shrinks as the page
+    /// changes, keeping the window's top-left corner where it was.
+    private func fit() {
+        guard let window = hosting.window else { return }
+        hosting.layoutSubtreeIfNeeded()
+        let size = hosting.fittingSize
+        let current = window.contentRect(forFrameRect: window.frame).size
+        guard abs(size.height - current.height) > 1 || abs(size.width - current.width) > 1
+        else { return }
+        var frame = window.frameRect(forContentRect: NSRect(origin: .zero, size: size))
+        frame.origin = NSPoint(x: window.frame.minX, y: window.frame.maxY - frame.height)
+        window.setFrame(frame, display: true)
     }
 
     /// Closes the window for Escape while it is the key or modal window,
