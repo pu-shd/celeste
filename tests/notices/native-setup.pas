@@ -673,6 +673,9 @@ begin
     Other.Free;
   end;
   Holder.Visible := True;
+  // LCL queues a resize of a shown or hidden control; freeing its form with
+  // the call still queued fails as the program ends.
+  Application.ProcessMessages;
 
   if NSClassFromString(NSStr('CDCNativeSetup')) = nil then
   begin
@@ -717,6 +720,7 @@ begin
   Check((Setup <> nil) and (Setup.Controls.Find('Box') = Box) and Setup.Controls.Shown('Box'),
     'a layout over a form''s own controls finds and shows them');
   Check(not Holder.Visible, 'the holder is hidden behind it, not the form');
+  Application.ProcessMessages;
   Owned.Free;
   WriteLn('PASS: ', Checks, ' native setup checks');
 end.
