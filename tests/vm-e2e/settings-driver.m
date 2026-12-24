@@ -2066,6 +2066,78 @@ static void CheckWindowButtons(void (^next)(void)) {
     });
 }
 
+static NSString *ButtonState(NSWindow *window, NSString *title) {
+    NSButton *button = window ? Button(window, title) : nil;
+    if (!button) return @"none";
+    return button.isHiddenOrHasHiddenAncestor ? @"hidden" : @"shown";
+}
+
+static NSString *FieldTexts(NSWindow *window) {
+    NSMutableArray *texts = [NSMutableArray array];
+    for (NSTextField *field in ViewsOf(window, [NSTextField class]))
+        if (field.isEditable && !field.isHiddenOrHasHiddenAncestor)
+            [texts addObject:field.stringValue];
+    return [texts componentsJoinedByString:@" "];
+}
+
+static BOOL NoDialogButtons(NSWindow *window) {
+    for (NSString *title in @[ @"OK", @"Apply", @"Cancel" ])
+        if ([ButtonState(window, title) isEqualToString:@"shown"]) return NO;
+    return YES;
+}
+
+/// Set FOV and Position have no OK, Apply or Cancel. Moving Set FOV's
+/// slider changes the chart's field of view by itself: the window opened
+/// again shows the new field, as it starts from the chart's.
+static void CheckLiveFov(void (^next)(void)) {
+    __block NSString *moved = @"";
+    After(2, ^{
+        NSWindow *zoom = WindowTitled(@"Set FOV");
+        NSString *before = FieldTexts(zoom);
+        NSSlider *slider = ViewsOf(zoom, [NSSlider class]).firstObject;
+        BOOL buttons = zoom && NoDialogButtons(zoom);
+        SaveWindowImage(zoom, @"set-fov.png");
+        if (slider) {
+            slider.doubleValue = slider.minValue + (slider.maxValue - slider.minValue) * 0.3;
+            [slider sendAction:slider.action to:slider.target];
+        }
+        After(1.5, ^{
+            moved = FieldTexts(zoom);
+            [zoom performClose:nil];
+            After(1.5, ^{
+                After(2, ^{
+                    NSWindow *again = WindowTitled(@"Set FOV");
+                    NSString *reopened = FieldTexts(again);
+                    Record(@"view.set_fov_live",
+                        buttons && slider && moved.length && ![moved isEqualToString:before] &&
+                            [reopened isEqualToString:moved],
+                        [NSString stringWithFormat:
+                            @"buttons %@, field %@ -> %@, reopened %@",
+                            buttons ? @"none" : @"shown", before, moved, reopened]);
+                    [again performClose:nil];
+                    After(1.5, ^{
+                        After(2, ^{
+                            NSWindow *position = WindowTitled(@"Position");
+                            SaveWindowImage(position, @"position.png");
+                            Record(@"view.position_live", position && NoDialogButtons(position),
+                                [NSString stringWithFormat:@"OK %@, Apply %@, Cancel %@",
+                                    ButtonState(position, @"OK"),
+                                    ButtonState(position, @"Apply"),
+                                    ButtonState(position, @"Cancel")]);
+                            [position performClose:nil];
+                            After(1, next);
+                        });
+                        // Modal: returns once the window above closes it.
+                        OpenMenuItem(@"View", @"Position");
+                    });
+                });
+                OpenMenuItem(@"View", @"Set FOV");
+            });
+        });
+    });
+    OpenMenuItem(@"View", @"Set FOV");
+}
+
 /// Edit > Find (Command-F) puts the cursor in the front chart window's search
 /// field; Edit > Advanced search has Shift-Command-F.
 static void CheckFindKeys(void (^next)(void)) {
@@ -2230,11 +2302,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckCustomizeToolbar(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckCustomizeToolbar(^{
                     CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckTelescopeConnection(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); }); }); });
-                }); }); }); }); }); }); }); });
+                }); }); }); }); }); }); }); }); });
             }
         });
     });
