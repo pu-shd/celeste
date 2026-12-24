@@ -37,7 +37,7 @@ uses
   {$ifdef LCLCocoa}cu_general_settings, cu_advanced_settings, cu_language_settings,
   cu_network_settings,{$endif}
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
-  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cu_telescope_menu, cu_server_window, cocoawsservice,{$endif}
+  cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cu_telescope_menu, cu_server_window, cu_planet_info_native, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
@@ -2455,6 +2455,12 @@ begin
     f_planetinfo.planet := planet;
 
     f_planetinfo.CenterAtNoon := cfgm.CenterAtNoon;
+    {$ifdef LCLCocoa}
+    // A SwiftUI sidebar takes the place of the icon bar, the time bar and
+    // the side panel; the kiosk mode hides them all instead.
+    if not cfgm.KioskMode then
+      ShowPlanetInfoNative(f_planetinfo);
+    {$endif}
   end;
 
   if MultiFrame1.ActiveObject is Tf_chart then

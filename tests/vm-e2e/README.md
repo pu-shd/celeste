@@ -59,6 +59,10 @@ inside it:
   opens Neighbor Information without a Close button;
 - Edit > Find has Command-F and puts the cursor in the chart window's search
   field; Edit > Advanced search has Shift-Command-F;
+- View > Solar System Information has a sidebar beside the picture with a
+  13-view list and the time bar's buttons; choosing Jupiter keeps it chosen,
+  and Play reads Pause while time plays and Play again once stopped (kept as
+  `planet-info.png`, `planet-info-jupiter.png` and `planet-info-playing.png`);
 - View > Customize > Toolbar opens the native sheet with the Toolbar Editor's
   items and the macOS default bar (without new, open, save, print, Cascade,
   Tile Vertically, Redo, advanced search and Now, and with a space before the

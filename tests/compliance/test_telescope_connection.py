@@ -160,7 +160,7 @@ def test_a_refreshing_window_fits_its_content() -> None:
     assert "hosting.frame = superview.bounds" in fit
     assert "Setup.FControls.OnFit := @Setup.FitForm;" in UNIT
     form_fit = UNIT[UNIT.index("procedure TNativeSetup.FitForm") :]
-    form_fit = form_fit[: form_fit.index("end;")]
+    form_fit = form_fit[: form_fit.index("\nend;")]
     assert "FForm.ClientHeight := Height;" in form_fit
 
 

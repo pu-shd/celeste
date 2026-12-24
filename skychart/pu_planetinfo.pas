@@ -236,6 +236,12 @@ type
     procedure DecTimeSpeed;
     function GetTimeSpeed_Str: string;
 
+    // A button of the time bar (NAV_ResetTime .. NAV_IncTimeSpeed), as a
+    // click on it does, and whether it is on: for the play buttons, whether
+    // time plays that way.
+    procedure NavButton(index: integer);
+    function NavLit(index: integer): boolean;
+
   end;
 
 var
@@ -1204,7 +1210,27 @@ end;
 procedure Tf_planetinfo.PaintBox2Click(Sender: TObject);
 var
   p : tPoint;
-  index : integer;
+begin
+  if ChartSync then exit;
+
+  p := Mouse.CursorPos;
+  p := PaintBox2.ScreenToClient(p);
+
+  NavButton(p.X div NAV_btnLen);
+end;
+
+function Tf_planetinfo.NavLit(index: integer): boolean;
+begin
+  // RefreshInfo lights the current button only while it draws, so the play
+  // buttons are on while the timer plays time in their direction.
+  if (index = NAV_Play) or (index = NAV_PlayPrev) then
+    Result := MainTimer.Enabled and (not ChartSync) and (NAV_Current = index)
+  else
+    Result := (index >= 0) and (index < NAV_Bits.Size) and NAV_Bits.Bits[index];
+end;
+
+procedure Tf_planetinfo.NavButton(index: integer);
+var
   NAV_OldPlay: integer;
 
   procedure Blink_Internal;
@@ -1216,11 +1242,6 @@ var
 begin
 
   if ChartSync then exit;
-
-  p := Mouse.CursorPos;
-  p := PaintBox2.ScreenToClient(p);
-
-  index := p.X div NAV_btnLen;
 
   case index of
 
