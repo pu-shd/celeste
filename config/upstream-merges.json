@@ -369,7 +369,7 @@
           },
           "after": {
             "mode": "100644",
-            "git_blob_sha1": "a7b386b9df095a1a9e3ce94e69c5cc6f85d32884"
+            "git_blob_sha1": "5a7df98270d6a6db33b56369323dd82e4d9dd87c"
           },
           "upstream_before": {
             "mode": "100644",
@@ -1004,7 +1004,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "52188a2cb1a2f45c684350204ecbc33be0440777"
+        "git_blob_sha1": "6b14a1db8a006a8d5959d796f1ee74958709b61e"
       }
     },
     "skychart/pu_edittoolbar.pas": {
@@ -5765,6 +5765,32 @@
       "after": {
         "mode": "100644",
         "git_blob_sha1": "81114cd9f77aa09d39e44ded075de857ad0e7e3e"
+      }
+    },
+    "skychart/pu_mosaic.pas": {
+      "after_tag": "upstream/4.3-5070",
+      "issue": 3,
+      "evidence": "docs/provenance/standalone-bundle.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "689c9c60cbd94e0e75aea5547084d8064b558c3c"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "2c82b863f7890551a3873c6f27b48641c623472f"
+      }
+    },
+    "skychart/pu_precession.pas": {
+      "after_tag": "upstream/4.3-5070",
+      "issue": 3,
+      "evidence": "docs/provenance/standalone-bundle.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "4ce6a9ed687e90609972c1baaf3f2e3cd87a09a5"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "0e7be81602ebc124e63f34c0efe812e7bfc7fd84"
       }
     }
   }

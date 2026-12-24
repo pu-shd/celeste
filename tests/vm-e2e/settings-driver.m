@@ -1989,6 +1989,68 @@ static void CheckClock(void (^next)(void)) {
     OpenMenuItemIn(clock.menu, @"View", Plain(clock.title));
 }
 
+static NSString *Shown(NSWindow *window, NSString *title) {
+    NSButton *button = window ? Button(window, title) : nil;
+    if (!button) return @"none";
+    return button.isHiddenOrHasHiddenAncestor ? @"hidden" : @"shown";
+}
+
+/// Calendar, Mosaic and Object List close from the title bar, without a
+/// Close button; Mosaic has no Clear and keeps Load and Save; Pole
+/// precession's button reads Draw.
+static void CheckWindowButtons(void (^next)(void)) {
+    OpenMenuItem(@"View", @"Calendar");
+    After(2, ^{
+        NSWindow *calendar = WindowTitled(@"Calendar");
+        SaveWindowImage(calendar, @"calendar.png");
+        Record(@"view.calendar_buttons",
+            calendar && [Shown(calendar, @"Close") isEqualToString:@"hidden"] &&
+                [Shown(calendar, @"Refresh") isEqualToString:@"shown"],
+            [NSString stringWithFormat:@"close %@, windows %@", Shown(calendar, @"Close"),
+                WindowList()]);
+        [calendar performClose:nil];
+        OpenMenuItem(@"View", @"Mosaic");
+        After(2, ^{
+            NSWindow *mosaic = WindowTitled(@"Mosaic");
+            NSButton *load = mosaic ? Button(mosaic, @"Load") : nil;
+            NSButton *save = mosaic ? Button(mosaic, @"Save") : nil;
+            SaveWindowImage(mosaic, @"mosaic.png");
+            Record(@"view.mosaic_buttons",
+                mosaic && [Shown(mosaic, @"Close") isEqualToString:@"hidden"] &&
+                    [Shown(mosaic, @"Clear") isEqualToString:@"hidden"] &&
+                    [Shown(mosaic, @"Load") isEqualToString:@"shown"] &&
+                    [Shown(mosaic, @"Save") isEqualToString:@"shown"] &&
+                    NSMinX(load.frame) < NSMinX(save.frame),
+                [NSString stringWithFormat:@"close %@, clear %@, load %@ at %.0f, save %@ at %.0f",
+                    Shown(mosaic, @"Close"), Shown(mosaic, @"Clear"), Shown(mosaic, @"Load"),
+                    NSMinX(load.frame), Shown(mosaic, @"Save"), NSMinX(save.frame)]);
+            [mosaic performClose:nil];
+            OpenMenuItem(@"View", @"Pole precession");
+            After(2, ^{
+                NSWindow *pole = WindowTitled(@"Pole precession");
+                SaveWindowImage(pole, @"pole-precession.png");
+                Record(@"view.pole_draw",
+                    pole && [Shown(pole, @"Draw") isEqualToString:@"shown"] &&
+                        [Shown(pole, @"Apply") isEqualToString:@"none"],
+                    [NSString stringWithFormat:@"draw %@, apply %@, windows %@",
+                        Shown(pole, @"Draw"), Shown(pole, @"Apply"), WindowList()]);
+                [pole performClose:nil];
+                OpenMenuItem(@"View", @"Object list");
+                After(2, ^{
+                    NSWindow *list = WindowTitled(@"Object List");
+                    SaveWindowImage(list, @"object-list.png");
+                    Record(@"view.object_list",
+                        list && ![Shown(list, @"Close") isEqualToString:@"shown"],
+                        [NSString stringWithFormat:@"close %@, windows %@",
+                            Shown(list, @"Close"), WindowList()]);
+                    [(list ?: WindowTitled(@"Info")) performClose:nil];
+                    After(0.5, next);
+                });
+            });
+        });
+    });
+}
+
 /// Edit > Find (Command-F) puts the cursor in the front chart window's search
 /// field; Edit > Advanced search has Shift-Command-F.
 static void CheckFindKeys(void (^next)(void)) {
@@ -2153,11 +2215,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckCustomizeToolbar(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckCustomizeToolbar(^{
                     CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckTelescopeConnection(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); }); }); });
-                }); }); }); }); }); }); });
+                }); }); }); }); }); }); }); });
             }
         });
     });

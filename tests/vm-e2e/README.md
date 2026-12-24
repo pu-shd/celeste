@@ -35,6 +35,8 @@ inside it:
   tool bar (View > Customize edits the bars);
 - View > Clock opens the clock without LCL's "Can not focus" error while the
   charts are in window tabs;
+- Calendar, Mosaic and Object List have no Close button, Mosaic has no Clear
+  and keeps Load and Save, and Pole precession's button reads Draw;
 - a Simbad & Vizier mirror chosen in Settings is kept after a restart;
 - turning "Adjust the window size to the screen DPI" on or off and choosing
   Restart quits Celeste and opens it again from the same path, with the new

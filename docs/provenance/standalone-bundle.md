@@ -1043,3 +1043,22 @@ showing the clock while the tabs are on. The change is under LCLCocoa, so
 other systems still focus the main form as before.
 
 The prior reviewed blob was `ec1be1064a2f839de8ac14e74ad0d2588f15f037` for `pu_main.pas`.
+
+## Calendar, Mosaic, Pole precession and Object List buttons
+
+On macOS, windows close from the title bar or with Command-W. In
+`skychart/pu_calendar.pas` the calendar now hides its Close button. In
+`skychart/pu_mosaic.pas` the mosaic hides Close and Clear. Clear only blanked
+the frames until the next change redrew them, and closing the window already
+restores the chart. Load and Save move to the right and gain an ellipsis, as
+both open a file dialog. Closing from the title bar stops a pending redraw,
+as Close did. In `skychart/pu_precession.pas` the Apply button reads Draw.
+In `skychart/pu_main.pas` View > Object list is titled Object List and shows
+no bottom bar, as Neighbor Information already does. Each change is under
+LCLCocoa, so other systems keep the windows as they were.
+
+The prior reviewed blobs were `a7b386b9df095a1a9e3ce94e69c5cc6f85d32884` for
+`pu_main.pas`, `52188a2cb1a2f45c684350204ecbc33be0440777` for
+`pu_calendar.pas`, `689c9c60cbd94e0e75aea5547084d8064b558c3c` for
+`pu_mosaic.pas` and `4ce6a9ed687e90609972c1baaf3f2e3cd87a09a5` for
+`pu_precession.pas`.
