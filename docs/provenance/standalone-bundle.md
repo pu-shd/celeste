@@ -1062,3 +1062,16 @@ The prior reviewed blobs were `a7b386b9df095a1a9e3ce94e69c5cc6f85d32884` for
 `pu_calendar.pas`, `689c9c60cbd94e0e75aea5547084d8064b558c3c` for
 `pu_mosaic.pas` and `4ce6a9ed687e90609972c1baaf3f2e3cd87a09a5` for
 `pu_precession.pas`.
+
+## Set FOV and Position apply each change as it is made
+
+On macOS, View > Set FOV and View > Position have no OK, Apply or Cancel. The
+chart follows each change once typing or dragging pauses, and the title bar
+closes the window. `skychart/pu_main.pas` attaches TLiveSettings, the helper
+the Setup windows already use, when each window first opens. It hides
+Position's button bar, and Set FOV's OK, Apply and Cancel, which sit on the
+form itself, and shortens Set FOV to its slider and field. The upstream forms
+are unchanged and the code is under LCLCocoa, so other systems keep the
+buttons.
+
+The prior reviewed blob was `5a7df98270d6a6db33b56369323dd82e4d9dd87c` for `pu_main.pas`.

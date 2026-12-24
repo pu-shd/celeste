@@ -37,6 +37,8 @@ inside it:
   charts are in window tabs;
 - Calendar, Mosaic and Object List have no Close button, Mosaic has no Clear
   and keeps Load and Save, and Pole precession's button reads Draw;
+- Set FOV and Position have no OK, Apply or Cancel, and moving Set FOV's
+  slider changes the chart's field of view without another click;
 - a Simbad & Vizier mirror chosen in Settings is kept after a restart;
 - turning "Adjust the window size to the screen DPI" on or off and choosing
   Restart quits Celeste and opens it again from the same path, with the new

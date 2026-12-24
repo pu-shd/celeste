@@ -754,6 +754,8 @@ type
     // The file each chart was opened from or saved to, for its window's proxy
     // icon: Strings are paths, Objects the chart frames.
     ChartFiles: TStringList;
+    // Set FOV and Position apply each change as it is made.
+    LiveZoom, LivePosition: TLiveSettings;
     {$endif}
     {$ifdef LCLCocoa}
     SymbolsApplied: boolean;
@@ -3844,6 +3846,19 @@ begin
     begin
       formpos(f_zoom, mouse.cursorpos.x, mouse.cursorpos.y);
       f_zoom.onApply := ZoomBarApply;
+      {$ifdef LCLCocoa}
+      // No OK, Apply or Cancel: the field of view follows the slider and the
+      // field as they change, and the title bar closes the window.
+      if LiveZoom = nil then
+      begin
+        LiveZoom := TLiveSettings.Attach(f_zoom, f_zoom.BitBtn1, ZoomBarApply);
+        f_zoom.BitBtn1.Default := False;
+        f_zoom.BitBtn2.Cancel := False;
+        f_zoom.BitBtn2.Visible := False;
+        f_zoom.BitBtn3.Visible := False;
+        f_zoom.ClientHeight := f_zoom.BitBtn1.Top;
+      end;
+      {$endif}
       f_zoom.fov := rad2deg * sc.cfgsc.fov;
       f_zoom.showmodal;
       if f_zoom.modalresult = mrOk then
@@ -5032,6 +5047,12 @@ begin
       f_position.catalog := sc.catalog;
       f_position.AzNorth := sc.catalog.cfgshr.AzNorth;
       formpos(f_position, mouse.cursorpos.x, mouse.cursorpos.y);
+      {$ifdef LCLCocoa}
+      // No OK, Apply or Cancel: the chart follows each change, and the title
+      // bar closes the window.
+      if LivePosition = nil then
+        LivePosition := TLiveSettings.Attach(f_position, f_position.Panel5, PositionApply);
+      {$endif}
       f_position.showmodal;
       if f_position.modalresult = mrOk then
       begin
