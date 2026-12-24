@@ -1941,6 +1941,11 @@ begin
   if f_splash <> nil then
     f_splash.Close;
   application.ProcessMessages;
+  {$ifdef LCLCocoa}
+  // The changelog and the update window carry the release notes, so neither
+  // the first launch nor a launch after an update opens them here.
+  exit;
+  {$endif}
   buf := slash(HelpDir) + 'celeste-release-notes.txt';
   if fileexists(buf) then
   begin

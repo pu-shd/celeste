@@ -1097,3 +1097,15 @@ The prior reviewed blobs were `1ec8566259c1ec3b02a5735a37b533e86be9fcc3` for
 `pu_main.pas`, `69ea73e717df6b60ccfb5168fdb3f9886a2f229e` for
 `pu_planetinfo.pas` and `f88c08a1c1f9b3f5795245b9132b0c179fb7dba6` for
 `Makefile.in`.
+
+## Release notes no longer open at launch
+
+Upstream opens the Info window modally with its release notes on the first
+launch and on any launch after the profile's version falls behind the
+app's. Each upstream merge raises that version, so every Celeste update
+opened upstream's notes before the chart. On macOS the changelog and the
+update window carry the release notes, so `skychart/pu_main.pas` makes
+`ShowReleaseNotes` close the splash and return under `{$ifdef LCLCocoa}`.
+The profile is still migrated, and other systems keep upstream's window.
+
+The prior reviewed blob was `c5a6fe8dac2ae4a7e1be71a83f54751edd78216b` for `pu_main.pas`.
