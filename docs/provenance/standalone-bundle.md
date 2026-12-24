@@ -1075,3 +1075,25 @@ are unchanged and the code is under LCLCocoa, so other systems keep the
 buttons.
 
 The prior reviewed blob was `5a7df98270d6a6db33b56369323dd82e4d9dd87c` for `pu_main.pas`.
+
+## Solar System Information gets a native sidebar
+
+On macOS, View > Solar System Information showed an icon bar, a time bar
+drawn in a paint box, and radio groups and check boxes in a side panel.
+`skychart/cu_planet_info_native.pas` keeps Celeste's own picture and puts a
+SwiftUI sidebar (`skychart/macos/PlanetInfoSidebar.swift`) beside it, with a
+view list, the time bar's buttons as SF Symbols, and the window's own
+options. The sidebar sets the window's controls by name and presses hidden
+buttons that run the window's actions and time-bar buttons, so the window
+keeps doing the work. `skychart/pu_planetinfo.pas` moves the body of the
+time bar's click handler into `NavButton`, which the click still calls, and
+adds `NavLit` to read which buttons are lit; nothing else in the window
+changes, so other systems keep it as it was. `skychart/pu_main.pas` shows
+the sidebar under `{$ifdef LCLCocoa}` outside kiosk mode, and a build without
+the Swift object keeps the window as it was. `skychart/Makefile.in` lists the
+Swift source with the others.
+
+The prior reviewed blobs were `1ec8566259c1ec3b02a5735a37b533e86be9fcc3` for
+`pu_main.pas`, `69ea73e717df6b60ccfb5168fdb3f9886a2f229e` for
+`pu_planetinfo.pas` and `f88c08a1c1f9b3f5795245b9132b0c179fb7dba6` for
+`Makefile.in`.

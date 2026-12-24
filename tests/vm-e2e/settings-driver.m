@@ -2140,6 +2140,57 @@ static void CheckLiveFov(void (^next)(void)) {
 
 /// Edit > Find (Command-F) puts the cursor in the front chart window's search
 /// field; Edit > Advanced search has Shift-Command-F.
+/// View > Solar System Information shows a SwiftUI sidebar beside the
+/// picture: a view list, the time bar's buttons and the window's options.
+/// Picking Jupiter changes the view; Play turns into Pause while time plays.
+static void CheckPlanetInfo(void (^next)(void)) {
+    OpenMenuItem(@"View", @"Solar System Information");
+    After(3, ^{
+        NSWindow *info = nil;
+        for (NSWindow *window in NSApp.windows)
+            if (window.isVisible && [window.title hasPrefix:@"Solar System"]) info = window;
+        NSPopUpButton *views = nil;
+        for (NSPopUpButton *popup in ViewsOf(info, [NSPopUpButton class]))
+            if (popup.numberOfItems == 13) views = popup;
+        NSButton *play = (NSButton *)Identified(info, @"planetinfo.NavPlay");
+        SaveWindowImage(info, @"planet-info.png");
+        Record(@"view.planetinfo_sidebar",
+            info && views && play && Identified(info, @"planetinfo.NavReset") &&
+                Identified(info, @"planetinfo.NavFaster"),
+            [NSString stringWithFormat:@"window %@, views %@, play %@", info.title,
+                [views.itemTitles componentsJoinedByString:@"|"], play ? @"yes" : @"no"]);
+        if (!info || !views || !play) { [info performClose:nil]; After(0.5, next); return; }
+        Choose(views, 6);
+        After(2, ^{
+            NSPopUpButton *after = nil;
+            for (NSPopUpButton *popup in ViewsOf(info, [NSPopUpButton class]))
+                if (popup.numberOfItems == 13) after = popup;
+            SaveWindowImage(info, @"planet-info-jupiter.png");
+            Record(@"view.planetinfo_view", after.indexOfSelectedItem == 6,
+                [NSString stringWithFormat:@"selected %@ (%ld)", after.titleOfSelectedItem,
+                    (long)after.indexOfSelectedItem]);
+            NSButton *start = (NSButton *)Identified(info, @"planetinfo.NavPlay");
+            Click(info, start);
+            After(1.5, ^{
+                NSButton *playing = (NSButton *)Identified(info, @"planetinfo.NavPlay");
+                NSString *during = playing.toolTip ?: @"";
+                SaveWindowImage(info, @"planet-info-playing.png");
+                Click(info, playing);
+                After(1.5, ^{
+                    NSButton *stopped = (NSButton *)Identified(info, @"planetinfo.NavPlay");
+                    Record(@"view.planetinfo_play",
+                        [during isEqualToString:@"Pause"] &&
+                            [stopped.toolTip isEqualToString:@"Play"],
+                        [NSString stringWithFormat:@"while playing %@, after %@", during,
+                            stopped.toolTip]);
+                    [info performClose:nil];
+                    After(0.5, next);
+                });
+            });
+        });
+    });
+}
+
 static void CheckFindKeys(void (^next)(void)) {
     NSMenuItem *find = FindMenuItem(NSApp.mainMenu, @"Find", NULL);
     NSMenuItem *advanced = FindMenuItem(NSApp.mainMenu, @"Advanced search", NULL);
@@ -2302,11 +2353,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckCustomizeToolbar(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckPlanetInfo(^{ CheckCustomizeToolbar(^{
                     CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckTelescopeConnection(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); }); }); });
-                }); }); }); }); }); }); }); }); });
+                }); }); }); }); }); }); }); }); }); });
             }
         });
     });

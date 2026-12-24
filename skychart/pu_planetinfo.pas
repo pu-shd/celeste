@@ -236,6 +236,11 @@ type
     procedure DecTimeSpeed;
     function GetTimeSpeed_Str: string;
 
+    // A button of the time bar (NAV_ResetTime .. NAV_IncTimeSpeed), as a
+    // click on it does, and whether the bar shows it lit.
+    procedure NavButton(index: integer);
+    function NavLit(index: integer): boolean;
+
   end;
 
 var
@@ -1204,7 +1209,22 @@ end;
 procedure Tf_planetinfo.PaintBox2Click(Sender: TObject);
 var
   p : tPoint;
-  index : integer;
+begin
+  if ChartSync then exit;
+
+  p := Mouse.CursorPos;
+  p := PaintBox2.ScreenToClient(p);
+
+  NavButton(p.X div NAV_btnLen);
+end;
+
+function Tf_planetinfo.NavLit(index: integer): boolean;
+begin
+  Result := (index >= 0) and (index < NAV_Bits.Size) and NAV_Bits.Bits[index];
+end;
+
+procedure Tf_planetinfo.NavButton(index: integer);
+var
   NAV_OldPlay: integer;
 
   procedure Blink_Internal;
@@ -1216,11 +1236,6 @@ var
 begin
 
   if ChartSync then exit;
-
-  p := Mouse.CursorPos;
-  p := PaintBox2.ScreenToClient(p);
-
-  index := p.X div NAV_btnLen;
 
   case index of
 

@@ -137,6 +137,8 @@ type
     FTarget: NSObject;
     FControls: TSetupControls;
     FForm: TCustomForm;
+    { Set for a layout shown in a panel of the window (ShowNativePanel). }
+    FPanel: TWinControl;
     FOldShow: TNotifyEvent;
     FTitle: string;
     procedure FormShow(Sender: TObject);
@@ -165,6 +167,14 @@ function NativeSetupLinked: Boolean;
   form. }
 function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: string;
   const Title: string = ''; Root: TComponent = nil): TNativeSetup;
+
+{ Shows the SwiftUI layout named Layout in Panel, a part of Form, beside the
+  form's other controls, which stay. The layout names the controls Form owns.
+  The panel takes the layout's width; its height is the window's. Returns
+  nil, leaving the panel empty, without the Swift object or that layout. The
+  result is freed with the form. }
+function ShowNativePanel(Form: TCustomForm; Panel: TWinControl;
+  const Layout: string): TNativeSetup;
 {$endif}
 
 implementation
@@ -1330,6 +1340,13 @@ end;
 // than its Cocoa window; the window keeps its top-left corner.
 procedure TNativeSetup.FitForm(Width, Height: Integer);
 begin
+  // A panel keeps the window's height and takes the layout's width.
+  if FPanel <> nil then
+  begin
+    if FPanel.Width <> Width then
+      FPanel.Width := Width;
+    Exit;
+  end;
   if FForm.ClientWidth <> Width then
     FForm.ClientWidth := Width;
   if FForm.ClientHeight <> Height then
@@ -1365,7 +1382,10 @@ begin
     Exit;
   // Showing a form modally can give it a new Cocoa window, which loses the
   // view, so the view is put in the form's current one each time.
-  Content := NSView(FForm.Handle);
+  if FPanel <> nil then
+    Content := NSView(FPanel.Handle)
+  else
+    Content := NSView(FForm.Handle);
   View := TCelesteNativeSetup(FHost).view;
   if View.superview <> Content then
   begin
@@ -1459,6 +1479,46 @@ begin
   Result.FTitle := StringReplace(Title, '&', '&&', [rfReplaceAll]);
   if Title <> '' then
     Form.Caption := Result.FTitle;
+  Result.FOldShow := TForm(Form).OnShow;
+  TForm(Form).OnShow := @Result.FormShow;
+end;
+
+function ShowNativePanel(Form: TCustomForm; Panel: TWinControl;
+  const Layout: string): TNativeSetup;
+var
+  HostClass: TCelesteNativeSetupClass;
+  Host: TCelesteNativeSetup;
+  Target: TSetupControlsTarget;
+  Setup: TNativeSetup;
+  Owner: TNativeSetupOwner;
+begin
+  Result := nil;
+  HostClass := TCelesteNativeSetupClass(NSClassFromString(NSSTR('CDCNativeSetup')));
+  if HostClass = nil then
+    Exit;
+  Setup := TNativeSetup.Create;
+  Setup.FForm := Form;
+  Setup.FPanel := Panel;
+  Setup.FControls := TSetupControls.Create(Form, @Setup.CloseForm);
+  Setup.FControls.OnFit := @Setup.FitForm;
+  Target := TSetupControlsTarget.alloc.init;
+  Target.Controls := Setup.FControls;
+  Setup.FTarget := Target;
+  Host := HostClass.hostLayout_controls(NativeStr(Layout), Target);
+  if Host = nil then
+  begin
+    WriteLn(StdErr, 'Window panel: no SwiftUI layout named ', Layout);
+    Setup.Free;
+    Exit;
+  end;
+  Host.retain;
+  Setup.FHost := Host;
+  Result := Setup;
+  Owner := TNativeSetupOwner.Create(Form);
+  Owner.Setup := Result;
+  Panel.Width := Round(Host.fittingSize.width);
+  Panel.HandleNeeded;
+  Result.Place;
   Result.FOldShow := TForm(Form).OnShow;
   TForm(Form).OnShow := @Result.FormShow;
 end;

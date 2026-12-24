@@ -889,6 +889,11 @@ final class NativeSetup: NSObject {
             // Read twice a second as programs connect and disconnect.
             return NativeSetup(
                 model: model, content: AnyView(ServerSetup(model: model)), refreshing: true)
+        case "planetinfo":
+            // Read twice a second as time plays and the view changes.
+            return NativeSetup(
+                model: model, content: AnyView(PlanetInfoSidebar(model: model)),
+                refreshing: true)
         case "telescopeconnection":
             // Read twice a second for the mount's position, lights and messages.
             return NativeSetup(
