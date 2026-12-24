@@ -1023,3 +1023,13 @@ object keeps the Info window, so other systems keep the item as it was.
 
 The prior reviewed blobs were `a85208296aa03dc9e0e24c6e38ec42799e28fad8` for
 `pu_main.pas` and `1a6c9d6ccfef9d98d5ff489a7a988fb35dd64ad3` for `Makefile.in`.
+
+## View drops Edit tool bar, Trajectories and the two mouse modes
+
+On macOS, View > Customize edits the toolbars, so View > Tool Bar's Edit tool
+bar item and the separator under it are hidden. Trajectories, Change mouse
+mode and Distance measurement are hidden from View too, with the separator
+that set the two modes apart. `skychart/pu_main.pas` hides the items in the
+LCLCocoa set-up, so other systems keep the menus as they were.
+
+The prior reviewed blob was `e6b871d9e0844d6df97ec50027d90f9d7e7245b1` for `pu_main.pas`.

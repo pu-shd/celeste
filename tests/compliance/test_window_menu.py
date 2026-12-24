@@ -33,3 +33,22 @@ def test_linux_keeps_the_window_menu() -> None:
     window = FORM[FORM.index("object SubWindow: TMenuItem") :]
     assert "object MenuTrack: TMenuItem" in window[:2000]
     assert "object MenuLockChart: TMenuItem" in window[:2000]
+
+
+def test_view_drops_edit_tool_bar_trajectories_and_the_mouse_modes() -> None:
+    """View > Customize edits the toolbars, so Tool Bar's Edit tool bar and its
+    separator are hidden on macOS, as are Trajectories, Change mouse mode and
+    Distance measurement with the separator above the two modes. Hiding, not
+    removing, keeps the items and their actions for Linux."""
+    hide = re.search(
+        r"MenuEditToolbar2\.Visible := False;\n\s*MenuItem2\.Visible := False;\n"
+        r"\s*MenuTrajectory\.Visible := False;\n\s*MenuMousemode\.Visible := False;\n"
+        r"\s*MenuScaleMode\.Visible := False;\n\s*N7\.Visible := False;",
+        MAIN,
+    )
+    assert hide
+    before = MAIN[: hide.start()]
+    assert before.rfind("{$ifdef LCLCocoa}") > before.rfind("{$endif}")
+    view = FORM[FORM.index("object SubView: TMenuItem") : FORM.index("object SubChart: TMenuItem")]
+    for item in ("MenuEditToolbar2", "MenuTrajectory", "MenuMousemode", "MenuScaleMode"):
+        assert f"object {item}: TMenuItem" in view

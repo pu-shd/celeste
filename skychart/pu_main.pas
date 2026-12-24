@@ -3092,6 +3092,16 @@ begin
     MenuTrack.Visible := False;
     SubWindow.Remove(MenuLockChart);
     SubView.Insert(SubView.IndexOf(MenuPosition) + 1, MenuLockChart);
+    // View > Customize edits the toolbars, so Toolbar's Edit tool bar and the
+    // separator under it go. Trajectories, Change mouse mode and Distance
+    // measurement leave View too, with the separator that set the two modes
+    // apart.
+    MenuEditToolbar2.Visible := False;
+    MenuItem2.Visible := False;
+    MenuTrajectory.Visible := False;
+    MenuMousemode.Visible := False;
+    MenuScaleMode.Visible := False;
+    N7.Visible := False;
     // Settings > Advanced and Appearance replace the database, personal data
     // and screen resolution boxes of Setup > General.
     AdvancedSettings.DatabaseFile := AdvancedDatabaseFile;
