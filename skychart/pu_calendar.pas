@@ -267,6 +267,10 @@ begin
   ScaleDPI(Self);
   DownloadDialog1.ScaleDpi:=UScaleDPI.scale;
   SetLang;
+  {$ifdef LCLCocoa}
+  // The title bar closes the calendar, as it does other Mac windows.
+  BtnClose.Visible := False;
+  {$endif}
   config := Tconf_skychart.Create;
   AzNorth := True;
   if VerboseMsg then

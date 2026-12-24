@@ -128,6 +128,11 @@ begin
   ButtonClear.Caption := rsClear;
   ButtonSave.Caption := rsSave;
   ButtonClose.Caption := rsClose;
+  {$ifdef LCLCocoa}
+  // Both open a file dialog first.
+  ButtonLoad.Caption := rsLoad + Ellipsis;
+  ButtonSave.Caption := rsSave + Ellipsis;
+  {$endif}
 end;
 
 procedure Tf_mosaic.FormCreate(Sender: TObject);
@@ -136,6 +141,15 @@ begin
   dra := dde / 15;
   ScaleDPI(Self);
   SetLang;
+  {$ifdef LCLCocoa}
+  // The title bar closes the window, and closing it already takes the
+  // mosaic off the chart; Clear only blanked the frames until the next
+  // change redrew them. Load and Save take their places at the right.
+  ButtonClose.Visible := False;
+  ButtonClear.Visible := False;
+  ButtonLoad.Left := ButtonSave.Left;
+  ButtonSave.Left := ButtonClose.Left;
+  {$endif}
 end;
 
 procedure Tf_mosaic.FormShow(Sender: TObject);
@@ -147,6 +161,11 @@ end;
 
 procedure Tf_mosaic.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
+  {$ifdef LCLCocoa}
+  // The title bar is the way to close: stop a pending redraw, as Close did,
+  // so it cannot put the mosaic back after the chart is restored.
+  ApplyTimer.Enabled := false;
+  {$endif}
   if Assigned(FonEndMosaic) then FonEndMosaic(Self);
 end;
 

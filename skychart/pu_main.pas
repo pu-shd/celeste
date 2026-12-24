@@ -4029,6 +4029,12 @@ begin
   begin
     f_info.Caption := 'Neighbor Information';
     f_info.Panel1.Visible := False;
+  end
+  else
+  begin
+    // View > Object list is Object List, closed from its title bar as well.
+    f_info.Caption := 'Object List';
+    f_info.Panel1.Visible := False;
   end;
   {$endif}
   f_info.BringToFront;

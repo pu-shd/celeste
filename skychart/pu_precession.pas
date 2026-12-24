@@ -78,6 +78,10 @@ begin
   Label3.Caption := rsTo;
   DrawLabel.Caption := rsLabelEvery;
   Button1.Caption := rsApply;
+  {$ifdef LCLCocoa}
+  // The button draws the pole's path on the chart.
+  Button1.Caption := 'Draw';
+  {$endif}
 end;
 
 procedure Tf_precession.FormShow(Sender: TObject);
