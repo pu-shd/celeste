@@ -1649,7 +1649,7 @@ static void CheckHiddenMenus(void (^next)(void)) {
             [view containsString:@"position | lock chart position"],
         [NSString stringWithFormat:@"Window: %@; View: %@", window, view]);
     // View offers no Trajectories, mouse-mode or distance-measurement item,
-    // Tool Bar no Edit tool bar (View > Customize edits the bars), and no
+    // Toolbar no Edit tool bar (View > Customize edits the bars), and no
     // two separators meet where the items were.
     NSString *bar = @"";
     BOOL doubled = NO;
@@ -1660,7 +1660,7 @@ static void CheckHiddenMenus(void (^next)(void)) {
             if (item.isHidden) continue;
             if (item.isSeparatorItem && separator) doubled = YES;
             separator = item.isSeparatorItem;
-            if ([[Plain(item.title) lowercaseString] hasPrefix:@"tool bar"]) {
+            if ([[Plain(item.title) lowercaseString] hasPrefix:@"toolbar"]) {
                 NSMutableArray *visible = [NSMutableArray array];
                 for (NSMenuItem *sub in item.submenu.itemArray)
                     if (!sub.isHidden && !sub.isSeparatorItem)
