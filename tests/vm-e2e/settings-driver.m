@@ -1961,6 +1961,34 @@ static void CheckNeighborWindow(void (^next)(void)) {
     });
 }
 
+/// View > Clock opens the clock beside the chart without LCL's "Can not
+/// focus" error: with the charts in window tabs the main form is hidden, so
+/// the chart's window takes the focus back instead.
+static void CheckClock(void (^next)(void)) {
+    NSMenuItem *clock = ViewItem(@"clock");
+    if (!clock) {
+        Record(@"view.clock", NO, @"no Clock item in View");
+        next();
+        return;
+    }
+    __block BOOL done = NO;
+    After(2, ^{
+        if (done) return;
+        done = YES;
+        NSWindow *shown = WindowTitled(@"Clock");
+        NSWindow *modal = NSApp.modalWindow;
+        NSWindow *key = NSApp.keyWindow;
+        Record(@"view.clock", shown && !modal,
+            [NSString stringWithFormat:@"clock %@, modal %@, key %@, windows %@",
+                shown ? @"shown" : @"missing", modal ? modal.title : @"none",
+                key ? key.title : @"none", WindowList()]);
+        if (modal) [NSApp abortModal];
+        OpenMenuItemIn(clock.menu, @"View", Plain(clock.title));
+        After(0.5, next);
+    });
+    OpenMenuItemIn(clock.menu, @"View", Plain(clock.title));
+}
+
 /// Edit > Find (Command-F) puts the cursor in the front chart window's search
 /// field; Edit > Advanced search has Shift-Command-F.
 static void CheckFindKeys(void (^next)(void)) {
@@ -2125,11 +2153,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckCustomizeToolbar(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckCustomizeToolbar(^{
                     CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckTelescopeConnection(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); }); }); });
-                }); }); }); }); }); });
+                }); }); }); }); }); }); });
             }
         });
     });
