@@ -33,6 +33,8 @@ inside it:
 - the View menu has no Trajectories, Change mouse mode or Distance
   measurement item and no doubled separator, and View > Tool Bar has no Edit
   tool bar (View > Customize edits the bars);
+- View > Clock opens the clock without LCL's "Can not focus" error while the
+  charts are in window tabs;
 - a Simbad & Vizier mirror chosen in Settings is kept after a restart;
 - turning "Adjust the window size to the screen DPI" on or off and choosing
   Restart quits Celeste and opens it again from the same path, with the new

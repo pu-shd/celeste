@@ -1033,3 +1033,13 @@ that set the two modes apart. `skychart/pu_main.pas` hides the items in the
 LCLCocoa set-up, so other systems keep the menus as they were.
 
 The prior reviewed blob was `e6b871d9e0844d6df97ec50027d90f9d7e7245b1` for `pu_main.pas`.
+
+## View > Clock gives the focus back to the chart's tab
+
+On macOS, View > Clock showed LCL's "Can not focus" error. Once the charts
+move into window tabs the main form is hidden, and focusing a hidden form
+raises. `skychart/pu_main.pas` now selects the active chart's window after
+showing the clock while the tabs are on. The change is under LCLCocoa, so
+other systems still focus the main form as before.
+
+The prior reviewed blob was `ec1be1064a2f839de8ac14e74ad0d2588f15f037` for `pu_main.pas`.

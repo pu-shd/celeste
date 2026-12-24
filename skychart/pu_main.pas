@@ -6976,6 +6976,13 @@ begin
     formpos(f_clock, P.x, P.y);
     f_clock.Font.Color := cfgm.ClockColor;
     f_clock.Show;
+    {$ifdef LCLCocoa}
+    // With the charts in window tabs the main form is hidden and cannot take
+    // the focus, so the chart's window gets it back from the clock.
+    if ChartTabsOn then
+      SelectChartWindow(ChartTabForm(MultiFrame1.ActiveChild))
+    else
+    {$endif}
     f_main.SetFocus;
     ViewClock.Checked := True;
   end;
