@@ -1648,6 +1648,33 @@ static void CheckHiddenMenus(void (^next)(void)) {
         ![window containsString:@"lock"] &&
             [view containsString:@"position | lock chart position"],
         [NSString stringWithFormat:@"Window: %@; View: %@", window, view]);
+    // View offers no Trajectories, mouse-mode or distance-measurement item,
+    // Tool Bar no Edit tool bar (View > Customize edits the bars), and no
+    // two separators meet where the items were.
+    NSString *bar = @"";
+    BOOL doubled = NO;
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        if (![Plain(top.title) isEqualToString:@"View"]) continue;
+        BOOL separator = NO;
+        for (NSMenuItem *item in top.submenu.itemArray) {
+            if (item.isHidden) continue;
+            if (item.isSeparatorItem && separator) doubled = YES;
+            separator = item.isSeparatorItem;
+            if ([[Plain(item.title) lowercaseString] hasPrefix:@"tool bar"]) {
+                NSMutableArray *visible = [NSMutableArray array];
+                for (NSMenuItem *sub in item.submenu.itemArray)
+                    if (!sub.isHidden && !sub.isSeparatorItem)
+                        [visible addObject:[Plain(sub.title) lowercaseString]];
+                bar = [visible componentsJoinedByString:@" | "];
+            }
+        }
+    }
+    Record(@"menus.view_cleanup",
+        bar.length > 0 && ![bar containsString:@"edit tool bar"] &&
+            ![view containsString:@"trajector"] && ![view containsString:@"mouse mode"] &&
+            ![view containsString:@"distance measure"] && !doubled,
+        [NSString stringWithFormat:@"Tool Bar: %@; separators doubled: %@; View: %@", bar,
+            doubled ? @"yes" : @"no", view]);
     NSString *items = [telescope componentsJoinedByString:@" | "];
     Record(@"menus.telescope_states",
         [telescope containsObject:@"slew"] && ![telescope containsObject:@"abort slew"] &&

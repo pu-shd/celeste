@@ -30,6 +30,9 @@ inside it:
   Control panel unavailable;
 - the Window menu has no lock item, and Lock chart position follows Position
   in the View menu;
+- the View menu has no Trajectories, Change mouse mode or Distance
+  measurement item and no doubled separator, and View > Tool Bar has no Edit
+  tool bar (View > Customize edits the bars);
 - a Simbad & Vizier mirror chosen in Settings is kept after a restart;
 - turning "Adjust the window size to the screen DPI" on or off and choosing
   Restart quits Celeste and opens it again from the same path, with the new
