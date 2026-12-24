@@ -22,10 +22,7 @@ def source(name: str) -> str:
 
 
 def constants(text: str, prefix: str) -> dict[str, int]:
-    return {
-        name: int(value)
-        for name, value in re.findall(rf"\b({prefix}\w+)\s*=\s*(\d+);", text)
-    }
+    return {name: int(value) for name, value in re.findall(rf"\b({prefix}\w+)\s*=\s*(\d+);", text)}
 
 
 def body(text: str, header: str) -> str:
@@ -42,8 +39,18 @@ def test_view_list_follows_the_icon_bar_order() -> None:
     assert f"PlanetInfoViewCount = {views['View_Sim2'] + 1};" in native
     actions = re.findall(r"^\s*(\d+): Result := FForm\.(ac\w+);", native, re.M)
     expected = [
-        "acPlanetsVisibility", "acSun", "acMercury", "acVenus", "acEarth", "acMars",
-        "acJupiter", "acSaturn", "acUranus", "acNeptune", "acPluto", "acSim1",
+        "acPlanetsVisibility",
+        "acSun",
+        "acMercury",
+        "acVenus",
+        "acEarth",
+        "acMars",
+        "acJupiter",
+        "acSaturn",
+        "acUranus",
+        "acNeptune",
+        "acPluto",
+        "acSim1",
     ]
     assert [int(i) for i, _ in actions] == list(range(len(expected)))
     assert [action for _, action in actions] == expected
@@ -67,12 +74,26 @@ def test_nav_buttons_match_the_time_bar_numbers() -> None:
     assert names
     order = re.findall(r"'(\w+)'", names.group(1))
     assert order == [
-        "NavReset", "NavBack", "NavForward", "NavPlayBack", "NavPlay", "NavSlower", "NavFaster",
+        "NavReset",
+        "NavBack",
+        "NavForward",
+        "NavPlayBack",
+        "NavPlay",
+        "NavSlower",
+        "NavFaster",
     ]
-    assert [nav[n] for n in (
-        "NAV_ResetTime", "NAV_StepPrev", "NAV_StepForward", "NAV_PlayPrev", "NAV_Play",
-        "NAV_DecTimeSpeed", "NAV_IncTimeSpeed",
-    )] == list(range(len(order)))
+    assert [
+        nav[n]
+        for n in (
+            "NAV_ResetTime",
+            "NAV_StepPrev",
+            "NAV_StepForward",
+            "NAV_PlayPrev",
+            "NAV_Play",
+            "NAV_DecTimeSpeed",
+            "NAV_IncTimeSpeed",
+        )
+    ] == list(range(len(order)))
     assert f"PlanetInfoNavCount = {len(order)};" in native
     assert "Button.Tag := i;" in native
     assert "FForm.NavButton(TComponent(Sender).Tag);" in native
@@ -115,12 +136,17 @@ def test_window_shows_the_sidebar_outside_kiosk_mode() -> None:
     main = source("pu_main.pas")
     page = body(main, "procedure Tf_main.PlanetInfoPage(")
     block = re.search(r"\{\$ifdef LCLCocoa\}(.*?)\{\$endif\}", page, re.S)
-    assert block and "if not cfgm.KioskMode then\n      ShowPlanetInfoNative(f_planetinfo);" in block.group(1)
+    shown = "if not cfgm.KioskMode then\n      ShowPlanetInfoNative(f_planetinfo);"
+    assert block and shown in block.group(1)
     native = source("cu_planet_info_native.pas")
     show = body(native, "function ShowPlanetInfoNative(")
     assert "ShowNativePanel(Form, Result.Sidebar, 'planetinfo')" in show
-    for hidden in ("Form.tbPlanets.Visible := False;", "Form.PanelTop.Visible := False;",
-                   "Form.PanelLeft.Visible := False;", "Form.cbIcons.Checked := False;"):
+    for hidden in (
+        "Form.tbPlanets.Visible := False;",
+        "Form.PanelTop.Visible := False;",
+        "Form.PanelLeft.Visible := False;",
+        "Form.cbIcons.Checked := False;",
+    ):
         assert hidden in show
     # Without the Swift object the window stays as upstream draws it.
     assert show.index("if not NativeSetupLinked then") < show.index("Attach(Form)")
@@ -129,7 +155,9 @@ def test_window_shows_the_sidebar_outside_kiosk_mode() -> None:
 def test_swift_layout_is_registered_and_built() -> None:
     swift = (SKYCHART / "macos" / "NativeSetup.swift").read_text()
     assert re.search(
-        r'case "planetinfo":\s*(?://[^\n]*\s*)?return NativeSetup\(\s*model: model, content: AnyView\(PlanetInfoSidebar\(model: model\)\),\s*refreshing: true\)',
+        r'case "planetinfo":\s*(?://[^\n]*\s*)?return NativeSetup\(\s*'
+        r"model: model, content: AnyView\(PlanetInfoSidebar\(model: model\)\),\s*"
+        r"refreshing: true\)",
         swift,
     )
     assert "macos/PlanetInfoSidebar.swift" in source("Makefile.in")
