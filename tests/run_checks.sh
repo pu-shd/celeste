@@ -10,7 +10,11 @@ if [ -x .venv/bin/python ] && [ -z "${PYTHON:-}" ]; then PY=.venv/bin/python; fi
 step() { printf '\n== %s\n' "$*"; }
 
 step "shellcheck"
-shellcheck -x -P SCRIPTDIR scripts/*.sh vm/*.sh tests/run_checks.sh
+# The pinned shellcheck-py in .venv matches CI; a newer one on PATH adds checks
+# (0.12's SC2337) that CI does not run.
+SHELLCHECK=shellcheck
+if [ -x .venv/bin/shellcheck ]; then SHELLCHECK=.venv/bin/shellcheck; fi
+"$SHELLCHECK" -x -P SCRIPTDIR scripts/*.sh vm/*.sh tests/run_checks.sh
 for f in scripts/*.sh vm/*.sh tests/run_checks.sh; do bash -n "$f"; done
 echo "shellcheck: $(find scripts vm -name '*.sh' | wc -l | tr -d ' ') scripts + run_checks.sh OK"
 
