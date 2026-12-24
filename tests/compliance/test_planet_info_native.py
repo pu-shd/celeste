@@ -163,3 +163,12 @@ def test_swift_layout_is_registered_and_built() -> None:
     assert "macos/PlanetInfoSidebar.swift" in source("Makefile.in")
     for script in ("swift-settings.sh", "about-credit.sh"):
         assert "PlanetInfoSidebar.swift" in (ROOT / "scripts" / script).read_text(), script
+
+
+def test_play_buttons_read_the_timer_not_the_drawn_highlight() -> None:
+    """RefreshInfo sets the current button's bit while it draws and clears it
+    after, so NAV_Bits never showed Play as on; the sidebar kept a Play symbol
+    while time played. Play is on while the timer runs in its direction."""
+    lit = body(source("pu_planetinfo.pas"), "function Tf_planetinfo.NavLit(")
+    assert "(index = NAV_Play) or (index = NAV_PlayPrev)" in lit
+    assert "MainTimer.Enabled and (not ChartSync) and (NAV_Current = index)" in lit

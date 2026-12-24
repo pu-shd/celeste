@@ -237,7 +237,8 @@ type
     function GetTimeSpeed_Str: string;
 
     // A button of the time bar (NAV_ResetTime .. NAV_IncTimeSpeed), as a
-    // click on it does, and whether the bar shows it lit.
+    // click on it does, and whether it is on: for the play buttons, whether
+    // time plays that way.
     procedure NavButton(index: integer);
     function NavLit(index: integer): boolean;
 
@@ -1220,7 +1221,12 @@ end;
 
 function Tf_planetinfo.NavLit(index: integer): boolean;
 begin
-  Result := (index >= 0) and (index < NAV_Bits.Size) and NAV_Bits.Bits[index];
+  // RefreshInfo lights the current button only while it draws, so the play
+  // buttons are on while the timer plays time in their direction.
+  if (index = NAV_Play) or (index = NAV_PlayPrev) then
+    Result := MainTimer.Enabled and (not ChartSync) and (NAV_Current = index)
+  else
+    Result := (index >= 0) and (index < NAV_Bits.Size) and NAV_Bits.Bits[index];
 end;
 
 procedure Tf_planetinfo.NavButton(index: integer);
