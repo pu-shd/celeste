@@ -1989,6 +1989,22 @@ static void CheckClock(void (^next)(void)) {
     OpenMenuItemIn(clock.menu, @"View", Plain(clock.title));
 }
 
+static NSString *Shown(NSWindow *window, NSString *title);
+
+/// The visible window whose title starts with prefix; Calendar's title
+/// carries the time and the zone after the name.
+static NSWindow *WindowStarting(NSString *prefix) {
+    for (NSWindow *window in NSApp.windows)
+        if (window.isVisible && [window.title hasPrefix:prefix]) return window;
+    return nil;
+}
+
+/// A button hidden before the window first showed has no NSView ("none");
+/// both that and "hidden" mean the user cannot see it.
+static BOOL Gone(NSWindow *window, NSString *title) {
+    return window && ![Shown(window, title) isEqualToString:@"shown"];
+}
+
 static NSString *Shown(NSWindow *window, NSString *title) {
     NSButton *button = window ? Button(window, title) : nil;
     if (!button) return @"none";
@@ -2001,10 +2017,10 @@ static NSString *Shown(NSWindow *window, NSString *title) {
 static void CheckWindowButtons(void (^next)(void)) {
     OpenMenuItem(@"View", @"Calendar");
     After(2, ^{
-        NSWindow *calendar = WindowTitled(@"Calendar");
+        NSWindow *calendar = WindowStarting(@"Calendar");
         SaveWindowImage(calendar, @"calendar.png");
         Record(@"view.calendar_buttons",
-            calendar && [Shown(calendar, @"Close") isEqualToString:@"hidden"] &&
+            Gone(calendar, @"Close") &&
                 [Shown(calendar, @"Refresh") isEqualToString:@"shown"],
             [NSString stringWithFormat:@"close %@, windows %@", Shown(calendar, @"Close"),
                 WindowList()]);
@@ -2016,8 +2032,7 @@ static void CheckWindowButtons(void (^next)(void)) {
             NSButton *save = mosaic ? Button(mosaic, @"Save") : nil;
             SaveWindowImage(mosaic, @"mosaic.png");
             Record(@"view.mosaic_buttons",
-                mosaic && [Shown(mosaic, @"Close") isEqualToString:@"hidden"] &&
-                    [Shown(mosaic, @"Clear") isEqualToString:@"hidden"] &&
+                Gone(mosaic, @"Close") && Gone(mosaic, @"Clear") &&
                     [Shown(mosaic, @"Load") isEqualToString:@"shown"] &&
                     [Shown(mosaic, @"Save") isEqualToString:@"shown"] &&
                     NSMinX(load.frame) < NSMinX(save.frame),
