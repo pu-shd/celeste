@@ -36,14 +36,14 @@ type
     FSidebar: TPanel;
     FTimer: TTimer;
     FSyncing: Boolean;
-    function MakeCheck(const Name: string): TCheckBox;
+    function MakeCheck(const CheckName: string): TCheckBox;
     procedure ViewChange(Sender: TObject);
     procedure NavClick(Sender: TObject);
     procedure Tick(Sender: TObject);
   public
     constructor Attach(Form: Tf_planetinfo);
     { The view's action, as the icon bar's button for View runs it. }
-    function ViewAction(View: Integer): TAction;
+    function ViewAction(Index: Integer): TAction;
     { Copies the window's state into the hidden controls the sidebar reads. }
     procedure Sync;
     property View: TComboBox read FView;
@@ -115,17 +115,17 @@ begin
   Sync;
 end;
 
-function TPlanetInfoNative.MakeCheck(const Name: string): TCheckBox;
+function TPlanetInfoNative.MakeCheck(const CheckName: string): TCheckBox;
 begin
   Result := TCheckBox.Create(FForm);
-  Result.Name := Name;
+  Result.Name := CheckName;
   Result.Caption := '';
   Result.Parent := FHolder;
 end;
 
-function TPlanetInfoNative.ViewAction(View: Integer): TAction;
+function TPlanetInfoNative.ViewAction(Index: Integer): TAction;
 begin
-  case View of
+  case Index of
     0: Result := FForm.acPlanetsVisibility;
     1: Result := FForm.acSun;
     2: Result := FForm.acMercury;
@@ -159,11 +159,11 @@ end;
 
 procedure TPlanetInfoNative.Sync;
 
-  procedure Mirror(const Name: string; Value: Boolean);
+  procedure Mirror(const CheckName: string; Value: Boolean);
   var
     Box: TCheckBox;
   begin
-    Box := FForm.FindComponent(Name) as TCheckBox;
+    Box := FForm.FindComponent(CheckName) as TCheckBox;
     if (Box <> nil) and (Box.Checked <> Value) then
       Box.Checked := Value;
   end;
