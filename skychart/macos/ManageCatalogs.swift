@@ -270,8 +270,9 @@ private struct CatalogItemRow: View {
         model.press(button)
     }
 
-    /// Remove deletes files, so it asks first in a sheet on the window, with
-    /// Remove marked as destructive and Cancel to back out.
+    /// Remove deletes files, so it asks first in a sheet on this window (not
+    /// whichever window is key), with Remove marked as destructive and
+    /// Cancel to back out.
     private func confirmRemove() {
         let alert = NSAlert()
         alert.alertStyle = .warning
@@ -287,7 +288,7 @@ private struct CatalogItemRow: View {
             model.commit("NativeTarget", String(id))
             model.press("NativeRemove")
         }
-        if let window = NSApp.keyWindow {
+        if let window = model.host?.window {
             alert.beginSheetModal(for: window, completionHandler: finish)
         } else {
             finish(alert.runModal())

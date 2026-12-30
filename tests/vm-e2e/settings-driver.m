@@ -2254,9 +2254,10 @@ static void CheckManageCatalogs(void (^next)(void)) {
                     [NSString stringWithFormat:@"listed %d, pressed %d, installed %d", listed,
                         pressed, installed]);
                 if (!installed) { [window performClose:nil]; After(0.5, next); return; }
-                // Remove… asks in a modal alert; its Remove button is
-                // clicked from a timer while the press waits for it.
+                // Remove… asks in a sheet on the window; its Remove button
+                // is pressed from a timer once the sheet is down.
                 __block NSString *question = @"";
+                __block BOOL sheet = NO;
                 After(2, ^{
                     for (NSWindow *alert in NSApp.windows) {
                         if (!alert.isVisible || alert == window) continue;
@@ -2264,16 +2265,18 @@ static void CheckManageCatalogs(void (^next)(void)) {
                         if (!remove || !Button(alert, @"Cancel")) continue;
                         for (NSTextField *text in ViewsOf(alert, [NSTextField class]))
                             if ([text.stringValue hasPrefix:@"Remove"]) question = text.stringValue;
-                        MouseClick(remove);
+                        sheet = window.attachedSheet == alert;
+                        // A posted click doesn't reach an NSAlert sheet's buttons.
+                        [remove performClick:nil];
                     }
                     Until(20, ^BOOL {
                         return Identified(window, @"catalogs.install.SH 2") != nil &&
                             ![[NSFileManager defaultManager] fileExistsAtPath:version];
                     }, ^(BOOL removed) {
                         Record(@"update.catalog_remove",
-                            removed && [question isEqualToString:@"Remove “SH 2”?"],
-                            [NSString stringWithFormat:@"question \"%@\", removed %d", question,
-                                removed]);
+                            removed && sheet && [question isEqualToString:@"Remove “SH 2”?"],
+                            [NSString stringWithFormat:@"question \"%@\", sheet %d, removed %d",
+                                question, sheet, removed]);
                         [window performClose:nil];
                         After(1, next);
                     });

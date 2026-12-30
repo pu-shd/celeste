@@ -136,6 +136,7 @@ def test_remove_asks_in_a_native_sheet() -> None:
         "remove.hasDestructiveAction = true",
         'addButton(withTitle: "Cancel")',
         "beginSheetModal(for: window",
+        "if let window = model.host?.window {",
         "response == .alertFirstButtonReturn",
         'model.press("NativeRemove")',
     ):

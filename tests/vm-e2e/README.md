@@ -58,7 +58,7 @@ inside it:
 - Update > Manage Object Catalog (no longer Install object catalog) opens a
   SwiftUI window with a sidebar of the seven kinds and no Close or Open
   Catalog Setup button (`manage-catalogs.png`); SH 2 is installed with its
-  row's Install button and its files appear, then Remove… asks "Remove
+  row's Install button and its files appear, then Remove… asks in a sheet "Remove
   “SH 2”?" and, confirmed, its files go (`manage-catalogs-dso.png`,
   `manage-catalogs-installed.png`);
 - Help > Copy Diagnostic Report puts a report on the clipboard and says so;
