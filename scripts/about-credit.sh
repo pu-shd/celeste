@@ -127,7 +127,10 @@ echo "OK: product version, bundle version and upstream source identity are disti
 # no home path; the always-on log stays small and never raises.
 rm -rf -- "$test_root/diagnostics"
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/diagnostics.pas
-"$binary_root/diagnostics" "$test_root/diagnostics" | grep -Ex "PASS: [0-9]+ diagnostics checks"
+# Print the program's own lines on failure, which name the failed check.
+diagnostics_out=$("$binary_root/diagnostics" "$test_root/diagnostics") || {
+  echo "$diagnostics_out" >&2; exit 1; }
+echo "$diagnostics_out" | grep -Ex "PASS: [0-9]+ diagnostics checks"
 echo "OK: diagnostic log and report"
 
 # Toolbars wrap their buttons onto extra rows instead of cutting them off.
