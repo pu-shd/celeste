@@ -38,6 +38,7 @@ type
   TLiveSettings = class(TComponent)
   private
     FForm: TCustomForm;
+    FButtonBar: TControl;
     FApply, FDone: TNotifyEvent;
     FTimer: TTimer;
     FShown, FApplied, FLast: string;
@@ -174,6 +175,7 @@ begin
           Default := False;
           Cancel := False;
         end;
+  FButtonBar := ButtonBar;
   ButtonBar.Visible := False;
   FTimer := TTimer.Create(Self);
   FTimer.Enabled := False;
@@ -245,6 +247,9 @@ procedure TLiveSettings.FormShow(Sender: TObject);
 begin
   if Assigned(FOldShow) then
     FOldShow(Sender);
+  // Code that borrows the window, such as Update > Comet on Solar System,
+  // shows the bar again as it finishes; each showing hides it.
+  FButtonBar.Visible := False;
   Reset;
   FTimer.Enabled := True;
 end;
