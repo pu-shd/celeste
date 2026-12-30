@@ -1995,11 +1995,20 @@ end;
 
 procedure Tf_main.SelectLayout(allowcancel: boolean=false);
 var i: integer;
+    choice: TModalResult;
 begin
+  {$ifdef LCLCocoa}
+  // macOS doesn't ask: a new profile gets the standard layout, which the
+  // native toolbar is built around, and an upgrade keeps its own.
+  if allowcancel then exit;
+  choice := mrYes;
+  {$else}
   Application.CreateForm(Tf_selectlayout, f_selectlayout);
   f_selectlayout.ShowCancel(allowcancel);
   f_selectlayout.ShowModal;
-  if f_selectlayout.ModalResult=mrYes then begin
+  choice := f_selectlayout.ModalResult;
+  {$endif}
+  if choice=mrYes then begin
     nummainbar := numstandardmainbar;
     numobjectbar := numstandardobjectbar;
     numleftbar := numstandardleftbar;
@@ -2026,7 +2035,7 @@ begin
     MenuViewLeftBar.Checked := True;
     MenuViewRightBar.Checked := True;
   end
-  else if f_selectlayout.ModalResult=mrNo then begin
+  else if choice=mrNo then begin
     nummainbar := numdefaultmainbar;
     numobjectbar := numdefaultobjectbar;
     numleftbar := numdefaultleftbar;

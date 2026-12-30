@@ -1148,3 +1148,14 @@ Lazarus window and its buttons.
 
 The prior reviewed blobs were `b16c7afd1acf35aa4456b892e4b2d48ef82de23a` for
 `pu_main.pas` and `647f67445b20ad9c130fff8bad3d71c2656f6f8f` for `Makefile.in`.
+
+## macOS picks the toolbar layout
+
+On first use upstream asks for a button layout in a Layout selection
+window, and asks again, with Cancel, for a profile older than 4.3a. On
+macOS, under `{$ifdef LCLCocoa}`, `Tf_main.SelectLayout` in
+`skychart/pu_main.pas` doesn't show the window: a new profile gets the
+standard layout, which the native toolbar is built around, and an older
+profile keeps its own. Other systems keep the prompt.
+
+The prior reviewed blob was `0dcced29620b1daf823ccc9283802f334ac3470b` for `pu_main.pas`.
