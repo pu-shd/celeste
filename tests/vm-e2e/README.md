@@ -66,7 +66,8 @@ inside it:
   System nor the Calendar, and end with an alert that says what was updated
   (the diagnostics log says so too); Stop on Asteroid elements closes its
   window with no alert and logs that the user stopped it. These need the
-  network;
+  network, and www.ap-i.net's host turns an address away (503 and a
+  challenge page) after many requests, so don't loop this run against it;
 - Help > Copy Diagnostic Report puts a report on the clipboard and says so;
   the report gives the Celeste and macOS versions and the always-on log,
   which records each launch, and shows the home folder only as `~`;

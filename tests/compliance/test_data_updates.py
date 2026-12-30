@@ -73,6 +73,9 @@ def test_progress_window_downloads_on_the_thread() -> None:
     assert "ShowNativeSetup(FForm, FHolder, 'updateprogress', Title, FForm);" in unit
     assert "ShowAlert(akInformation, Message, Info, ['OK']);" in unit
     assert "ShowDiagnosticError(Format(rsCouldntUpdate" in unit
+    # A server turning requests away (503) is not a connection problem.
+    fail = body(unit, "procedure TUpdateProgress.Fail(")
+    assert fail.index("Pos('Unavailable', FLastError) > 0") < fail.index("rsServerLimited")
     fail = body(unit, "procedure TUpdateProgress.Fail(")
     assert fail.index("if FStopped then") < fail.index("ShowDiagnosticError(")
 

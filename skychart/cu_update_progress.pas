@@ -30,6 +30,8 @@ resourcestring
   rsDownloadingPart = 'Downloading %s (%d of %d)…';
   rsLoadingData = 'Loading %s…';
   rsServerBusy = 'The server is busy; trying again…';
+  rsServerLimited = 'The server is busy or is limiting downloads from your network for ' +
+    'now. Try again in a few hours.';
   rsCouldntUpdate = '%0:s couldn''t update %1:s.';
   rsUpdateAdvice = 'Check your internet connection and try again. If it keeps failing, ' +
     'the server may be unavailable for a while.';
@@ -441,7 +443,12 @@ begin
   Full := Trim(FLastError + LineEnding + More);
   if FLastUrl <> '' then
     Full := Full + LineEnding + 'Source: ' + FLastUrl;
-  ShowDiagnosticError(Format(rsCouldntUpdate, [ProductName, FWhat]), rsUpdateAdvice, Full);
+  // A 503 is the server turning requests away, which a connection check
+  // doesn't help with.
+  if Pos('Unavailable', FLastError) > 0 then
+    ShowDiagnosticError(Format(rsCouldntUpdate, [ProductName, FWhat]), rsServerLimited, Full)
+  else
+    ShowDiagnosticError(Format(rsCouldntUpdate, [ProductName, FWhat]), rsUpdateAdvice, Full);
 end;
 
 end.
