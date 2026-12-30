@@ -1968,6 +1968,8 @@ static void CheckNeighborWindow(void (^next)(void)) {
     });
 }
 
+static NSMenuItem *UpdateItem(NSString *prefix);
+
 /// View > Clock opens the clock beside the chart without LCL's "Can not
 /// focus" error: with the charts in window tabs the main form is hidden, so
 /// the chart's window takes the focus back instead.
@@ -1983,6 +1985,29 @@ static void CheckClock(void (^next)(void)) {
         if (done) return;
         done = YES;
         NSWindow *shown = WindowTitled(@"Clock");
+        if (shown) SaveWindowImage(shown, @"clock.png");
+        // QA found a red-on-black tool window under a light title bar; it is
+        // now a standard window showing the SwiftUI clock.
+        BOOL hosted = NO;
+        for (NSView *view in ViewsOf(shown, [NSView class]))
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        BOOL utility = (shown.styleMask & NSWindowStyleMaskUtilityWindow) != 0;
+        Record(@"view.clock_native", shown && hosted && !utility,
+            [NSString stringWithFormat:@"hosted %d, utility %d", hosted, utility]);
+        // Tool box > All configuration options is upstream's settings panel,
+        // which macOS keeps in Settings; the GRS item had a stray colon.
+        BOOL allConfig = NO, toolbox = NO;
+        NSMenuItem *box = ViewItem(@"tool box");
+        for (NSMenuItem *item in box.submenu.itemArray) {
+            toolbox = YES;
+            if (!item.isHidden && [Plain(item.title) hasPrefix:@"All configuration"]) allConfig = YES;
+        }
+        Record(@"view.toolbox_no_all_config", toolbox && !allConfig,
+            [NSString stringWithFormat:@"tool box %d, all configuration shown %d", toolbox,
+                allConfig]);
+        NSMenuItem *grs = UpdateItem(@"jupiter grs");
+        Record(@"update.grs_caption", grs && ![grs.title hasSuffix:@":"],
+            [NSString stringWithFormat:@"title %@", grs.title]);
         NSWindow *modal = NSApp.modalWindow;
         NSWindow *key = NSApp.keyWindow;
         Record(@"view.clock", shown && !modal,
@@ -2280,6 +2305,9 @@ static void CheckDataUpdate(NSString *name, NSString *prefix, NSString *title,
             if (field.stringValue.length) [texts addObject:field.stringValue];
         NSString *log = [NSString stringWithContentsOfFile:logPath
             encoding:NSUTF8StringEncoding error:nil] ?: @"";
+        // A small file can download between two looks; the window logs its
+        // title as it opens.
+        if ([log containsString:[@"Update: " stringByAppendingString:title]]) progress = YES;
         Record([NSString stringWithFormat:@"update.data_%@", name],
             item && ended && alert && progress && !borrowed &&
                 [log containsString:[what stringByAppendingString:@" updated"]],

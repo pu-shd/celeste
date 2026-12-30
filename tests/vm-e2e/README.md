@@ -34,7 +34,9 @@ inside it:
   measurement item and no doubled separator, and View > Tool Bar has no Edit
   tool bar (View > Customize edits the bars);
 - View > Clock opens the clock without LCL's "Can not focus" error while the
-  charts are in window tabs;
+  charts are in window tabs, as a standard window showing the SwiftUI clock
+  rather than a tool window (`clock.png`); View > Tool box has no All
+  configuration options, and Update's Jupiter GRS longitude has no colon;
 - Calendar, Mosaic and Object List have no Close button, Mosaic has no Clear
   and keeps Load and Save, and Pole precession's button reads Draw;
 - Set FOV and Position have no OK, Apply or Cancel, and moving Set FOV's
