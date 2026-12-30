@@ -109,5 +109,26 @@ begin
   GunzipFile(Root + 'packed.gz', Root + 'unpacked.dat');
   Require(ReadText(Root + 'unpacked.dat') = 'packed elements' + LineEnding, 'gzip unpacks');
 
+  // ap-i.net's host can answer with a browser security check (a captcha
+  // page) in place of the file. It must not be taken for data.
+  WriteText(Root + 'check.html', '<!DOCTYPE html><html><head><title>Test de s' + #$C3#$A9 +
+    'curit' + #$C3#$A9 + ' / Security check...</title></head><body>captcha</body></html>');
+  Require(IsSecurityCheckPage(Root + 'check.html'), 'the security check page is recognised');
+  WriteText(Root + 'check2.html', '<html><body><div id="captcha-challenge"></div></body></html>');
+  Require(IsSecurityCheckPage(Root + 'check2.html'), 'a captcha page is recognised');
+  Require(not IsSecurityCheckPage(Root + 'unpacked.dat'), 'data is not a security check');
+  WriteText(Root + 'notes.txt', 'Security check of the captcha field, no page');
+  Require(not IsSecurityCheckPage(Root + 'notes.txt'), 'only a web page is a security check');
+  Require(not IsSecurityCheckPage(Root + 'missing.html'), 'a missing file is no check');
+  Require(IsGzipFile(Root + 'packed.gz'), 'a gzip file is known');
+  Require(not IsGzipFile(Root + 'unpacked.dat'), 'plain text is not gzip');
+  WriteText(Root + 'packed.zip', 'PK'#3#4'rest');
+  Require(IsZipFile(Root + 'packed.zip'), 'a zip file is known');
+  Require(not IsZipFile(Root + 'packed.gz'), 'gzip is not zip');
+  Require(DownloadedName('https://www.ap-i.net/pub/skychart/deltat.txt') = 'deltat.txt',
+    'the file name a browser saves');
+  Require(DownloadedName('https://x/a/MPCORB.DAT.gz?x=1') = 'MPCORB.DAT.gz',
+    'a query is not part of the name');
+
   WriteLn('PASS: ', Checks, ' data update checks');
 end.

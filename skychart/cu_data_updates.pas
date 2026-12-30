@@ -28,6 +28,17 @@ procedure GunzipFile(const Source, Target: string);
 { Adds Source's bytes to the end of Target, on a line of their own. }
 procedure AppendFile(const Source, Target: string);
 
+{ True when FileName is a web page asking for a browser security check (a
+  captcha), which a server can send in place of the file asked for. }
+function IsSecurityCheckPage(const FileName: string): Boolean;
+
+{ True when FileName starts as a gzip or a zip file. }
+function IsGzipFile(const FileName: string): Boolean;
+function IsZipFile(const FileName: string): Boolean;
+
+{ The name a browser gives the file at Url: its last path part. }
+function DownloadedName(const Url: string): string;
+
 implementation
 
 uses
@@ -166,6 +177,68 @@ begin
   finally
     Input.Free;
   end;
+end;
+
+{ Up to Count bytes from the start of FileName, or '' if it can't be read. }
+function Head(const FileName: string; Count: Integer): RawByteString;
+var
+  Input: TFileStream;
+begin
+  Result := '';
+  if not FileExists(FileName) then
+    Exit;
+  try
+    Input := TFileStream.Create(FileName, fmOpenRead or fmShareDenyNone);
+    try
+      if Input.Size < Count then
+        Count := Input.Size;
+      SetLength(Result, Count);
+      if Count > 0 then
+        Input.ReadBuffer(Result[1], Count);
+    finally
+      Input.Free;
+    end;
+  except
+    Result := '';
+  end;
+end;
+
+function IsSecurityCheckPage(const FileName: string): Boolean;
+var
+  Text: string;
+begin
+  // o2switch's page, which ap-i.net's host sends, is titled "Test de
+  // sécurité / Security check" and runs a captcha challenge.
+  Text := LowerCase(Head(FileName, 65536));
+  Result := ((Pos('<html', Text) > 0) or (Pos('<!doctype html', Text) > 0)) and
+    ((Pos('security check', Text) > 0) or (Pos('captcha', Text) > 0));
+end;
+
+function IsGzipFile(const FileName: string): Boolean;
+begin
+  Result := Head(FileName, 2) = #$1F#$8B;
+end;
+
+function IsZipFile(const FileName: string): Boolean;
+begin
+  Result := Head(FileName, 4) = 'PK'#3#4;
+end;
+
+function DownloadedName(const Url: string): string;
+var
+  At: Integer;
+begin
+  Result := Url;
+  At := Pos('?', Result);
+  if At > 0 then
+    Result := Copy(Result, 1, At - 1);
+  At := Pos('#', Result);
+  if At > 0 then
+    Result := Copy(Result, 1, At - 1);
+  At := Length(Result);
+  while (At > 0) and (Result[At] <> '/') do
+    Dec(At);
+  Result := Copy(Result, At + 1, MaxInt);
 end;
 
 end.

@@ -32,6 +32,22 @@ resourcestring
   rsServerBusy = 'The server is busy; trying again in %d s…';
   rsServerLimited = 'The server is busy or is limiting downloads from your network for ' +
     'now. Try again in a few hours.';
+  rsSecurityCheck = 'The update server is asking for a browser security check.';
+  rsSecurityCheckSteps = '%1:s now checks that downloads come from a person, which %0:s ' +
+    'can''t answer. You can download the file in your web browser instead:' + LineEnding +
+    LineEnding + '1. Click Open in Browser, and complete the check if one appears.' +
+    LineEnding + '2. Save the file %2:s. If it opens as text in the browser, choose ' +
+    'File > Save As.' + LineEnding + '3. Come back and click Choose File, then choose the ' +
+    'saved file. %0:s loads it as if it had downloaded it.';
+  rsChooseWhenSaved = 'Choose %s when your browser has saved it.';
+  rsChooseWhenSavedNote = 'Your browser saves it in your Downloads folder unless you chose ' +
+    'another. If the check comes back, complete it, then save the file again.';
+  rsNotTheFile = 'That file is the security check page, not %s.';
+  rsNotTheFileNote = 'Complete the check in your browser, then save the file it shows.';
+  rsOpenInBrowser = 'Open in Browser';
+  rsChooseFile = 'Choose File…';
+  rsCancel = 'Cancel';
+  rsWaitingForBrowser = 'Waiting for %s from your browser…';
   rsCouldntUpdate = '%0:s couldn''t update %1:s.';
   rsUpdateAdvice = 'Check your internet connection and try again. If it keeps failing, ' +
     'the server may be unavailable for a while.';
@@ -64,10 +80,12 @@ type
     FWhat: string;
     FStopped: Boolean;
     FLastUrl, FLastError: string;
+    FSecurityCheck: Boolean;
     procedure StopClick(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     function DownloadOther(const Url, FileName: string; Main: Tconf_main): Boolean;
     function DownloadOnce(const Url, FileName: string; Main: Tconf_main): Boolean;
+    function GetByHand(const Url, FileName: string): Boolean;
   public
     { Title names the window, such as "Updating Delta T"; What names the
       data in messages, such as "Delta T". }
@@ -76,8 +94,11 @@ type
     procedure Step(const Text: string);
     procedure Detail(const Text: string; Percent: Double = -1);
     { Downloads Url to FileName, which is replaced only when the download
-      succeeds. False after a failure or Stop. }
-    function Download(const Url, FileName: string; Main: Tconf_main): Boolean;
+      succeeds. False after a failure or Stop. When the server sends a
+      browser security check instead, the user can fetch the file in a
+      browser and choose it, unless the file is Optional. }
+    function Download(const Url, FileName: string; Main: Tconf_main;
+      Optional: Boolean = False): Boolean;
     { Downloads each usable URL of List, a step each, into FileName: gzip
       files unpacked and the parts joined, as upstream's Solar System does.
       Says so when the list is empty. False after a failure or Stop, with
@@ -100,7 +121,7 @@ function DataUpdateRunning: Boolean;
 implementation
 
 uses
-  StrUtils, cu_branding, cu_httpdownload, downloaddialog, cu_data_updates, cu_diagnostics,
+  StrUtils, Dialogs, FileUtil, LCLIntf, cu_branding, cu_httpdownload, downloaddialog, cu_data_updates, cu_diagnostics,
   cu_diagnostics_ui, cu_native_setup;
 
 type
@@ -260,7 +281,8 @@ begin
   end;
 end;
 
-function TUpdateProgress.Download(const Url, FileName: string; Main: Tconf_main): Boolean;
+function TUpdateProgress.Download(const Url, FileName: string; Main: Tconf_main;
+  Optional: Boolean): Boolean;
 const
   // Seconds before each retry. ap-i.net's host answers 503 to bursts of
   // requests, so quick retries only add to the burst.
@@ -272,6 +294,14 @@ begin
   for Try_ := 1 to 3 do
   begin
     Result := DownloadOnce(Url, FileName, Main);
+    // A check made for a person fails again however long the wait.
+    if FSecurityCheck then
+    begin
+      LogDiagnostic('Update', 'Security check page instead of ' + Url);
+      if not Optional then
+        Result := GetByHand(Url, FileName);
+      Exit;
+    end;
     if Result or FStopped or (Pos('Unavailable', FLastError) = 0) or (Try_ = 3) then
       Exit;
     LogDiagnostic('Update', Format('Server busy, trying again in %d s: %s',
@@ -298,6 +328,7 @@ var
 begin
   FLastUrl := Url;
   FLastError := '';
+  FSecurityCheck := False;
   Part := FileName + '.part';
   if FileExists(Part) then
     DeleteFile(Part);
@@ -328,6 +359,14 @@ begin
     end;
   end;
   Result := Wait.Ok and not FStopped and FileExists(Part);
+  // The server's security check page comes as the body, sometimes with
+  // 200, and must not be loaded as data.
+  if (Wait.Ok or (Wait.Error <> '')) and IsSecurityCheckPage(Part) then
+  begin
+    FSecurityCheck := True;
+    Result := False;
+    Wait.Error := Trim(Wait.Error + ' (the server sent a browser security check page)');
+  end;
   if Result then
     Result := Place(Part, FileName)
   else
@@ -336,6 +375,102 @@ begin
     if FileExists(Part) then
       DeleteFile(Part);
   end;
+end;
+
+function UrlHost(const Url: string): string;
+var
+  At: Integer;
+begin
+  Result := Url;
+  At := Pos('://', Result);
+  if At > 0 then
+    Delete(Result, 1, At + 2);
+  At := Pos('/', Result);
+  if At > 0 then
+    Result := Copy(Result, 1, At - 1);
+end;
+
+function TUpdateProgress.GetByHand(const Url, FileName: string): Boolean;
+var
+  Saved, Part: string;
+  Choice: Integer;
+  Opened: Boolean;
+  Dialog: TOpenDialog;
+begin
+  // The user passes the check in a browser, which saves the file, and
+  // the update goes on with it.
+  Result := False;
+  Saved := DownloadedName(Url);
+  Step(Format(rsWaitingForBrowser, [Saved]));
+  Opened := False;
+  repeat
+    if not Opened then
+    begin
+      Choice := ShowAlert(akWarning, rsSecurityCheck,
+        Format(rsSecurityCheckSteps, [ProductName, UrlHost(Url), Saved]),
+        [rsOpenInBrowser, rsChooseFile, rsCancel]);
+      // Buttons as for the next alert: 0 Choose File, 1 Open, 2 Cancel.
+      case Choice of
+        0: Choice := 1;
+        1: Choice := 0;
+      end;
+    end
+    else
+      Choice := ShowAlert(akInformation, Format(rsChooseWhenSaved, [Saved]),
+        rsChooseWhenSavedNote, [rsChooseFile, rsOpenInBrowser, rsCancel]);
+    case Choice of
+      1:
+      begin
+        LogDiagnostic('Update', 'Opened in the browser: ' + Url);
+        OpenURL(Url);
+        Opened := True;
+      end;
+      0:
+      begin
+        Dialog := TOpenDialog.Create(nil);
+        try
+          Dialog.Title := Format(rsChooseWhenSaved, [Saved]);
+          Dialog.InitialDir := IncludeTrailingPathDelimiter(GetUserDir) + 'Downloads';
+          Dialog.FileName := Saved;
+          Dialog.Options := Dialog.Options + [ofFileMustExist];
+          if Dialog.Execute then
+          begin
+            if IsSecurityCheckPage(Dialog.FileName) then
+            begin
+              ShowAlert(akWarning, Format(rsNotTheFile, [Saved]), rsNotTheFileNote, ['OK']);
+              Opened := True;
+            end
+            else
+            begin
+              Part := FileName + '.part';
+              Result := CopyFile(Dialog.FileName, Part, [cffOverwriteFile]) and
+                Place(Part, FileName);
+              if Result then
+              begin
+                LogDiagnostic('Update', 'Chose ' + Dialog.FileName + ' for ' + Url);
+                FSecurityCheck := False;
+                FLastError := '';
+                Exit;
+              end;
+              FLastError := 'Couldn''t copy ' + Dialog.FileName;
+              Exit;
+            end;
+          end
+          else
+            Opened := True;
+        finally
+          Dialog.Free;
+        end;
+      end;
+    else
+      begin
+        // Cancel ends the update quietly, as Stop does.
+        LogDiagnostic('Update', 'Security check: cancelled by the user');
+        FStopped := True;
+        Exit;
+      end;
+    end;
+  until False;
 end;
 
 function TUpdateProgress.DownloadOther(const Url, FileName: string; Main: Tconf_main): Boolean;
@@ -406,8 +541,14 @@ begin
       try
         if Part <> Target then
         begin
-          GunzipFile(Part, Target);
-          DeleteFile(Part);
+          // A browser may have unpacked a file the user chose.
+          if IsGzipFile(Part) then
+          begin
+            GunzipFile(Part, Target);
+            DeleteFile(Part);
+          end
+          else
+            Place(Part, Target);
         end;
         if Target <> FileName then
         begin
@@ -451,7 +592,9 @@ begin
     Full := Full + LineEnding + 'Source: ' + FLastUrl;
   // A 503 is the server turning requests away, which a connection check
   // doesn't help with.
-  if Pos('Unavailable', FLastError) > 0 then
+  if FSecurityCheck then
+    ShowDiagnosticError(Format(rsCouldntUpdate, [ProductName, FWhat]), rsSecurityCheck, Full)
+  else if Pos('Unavailable', FLastError) > 0 then
     ShowDiagnosticError(Format(rsCouldntUpdate, [ProductName, FWhat]), rsServerLimited, Full)
   else
     ShowDiagnosticError(Format(rsCouldntUpdate, [ProductName, FWhat]), rsUpdateAdvice, Full);

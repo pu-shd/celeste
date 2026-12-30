@@ -1046,7 +1046,7 @@ implementation
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation, cu_restart,
   {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,
   cu_diagnostics, cu_diagnostics_ui, cu_updcatalog_native, cu_update_progress, fu_config_solsys,
-  u_satellite, u_unzip,{$endif}
+  u_satellite, u_unzip, cu_data_updates,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -14549,7 +14549,7 @@ begin
       closefile(f);
     end;
     Updater.Step(Format(rsDownloadingOne, ['asteroid light curves']));
-    if not Updater.Download(URL_Asteroid_Lightcurve_Date, fn, cfgm) then
+    if not Updater.Download(URL_Asteroid_Lightcurve_Date, fn, cfgm, True) then
     begin
       LogDiagnostic('Update', 'Light curves skipped: ' + Updater.LastError);
       exit;
@@ -14561,10 +14561,10 @@ begin
     if dt1 = dt2 then
       exit;
     fn := slash(tempdir) + 'lc_summary.txt';
-    if Updater.Download(URL_Asteroid_Lightcurve_Database, fn, cfgm) then
+    if Updater.Download(URL_Asteroid_Lightcurve_Database, fn, cfgm, True) then
       cdcdb.LoadAstExt(fn);
     fn := slash(tempdir) + 'lc_familylookup.txt';
-    if Updater.Download(URL_Asteroid_Lightcurve_Family, fn, cfgm) then
+    if Updater.Download(URL_Asteroid_Lightcurve_Family, fn, cfgm, True) then
       cdcdb.LoadAstFam(fn);
   except
     on E: Exception do
@@ -14677,11 +14677,16 @@ begin
         Progress.Step(Format(rsDownloadingOne, ['satellite elements']))
       else
         Progress.Step(Format(rsDownloadingPart, ['satellite elements', i + 1, n]));
-      if Progress.Download(url, fn, cfgm) then
+      // The magnitudes are optional: no browser detour for them.
+      if Progress.Download(url, fn, cfgm, pos('qsmag', url) > 0) then
       begin
         ok := True;
+        // A browser may have unpacked a zip the user chose.
         if LowerCase(ext) = '.zip' then
-          FileUnzipAll(PChar(fn), PChar(SatDir));
+          if IsZipFile(fn) then
+            FileUnzipAll(PChar(fn), PChar(SatDir))
+          else
+            RenameFile(fn, ChangeFileExt(fn, '.txt'));
       end
       else if Progress.Stopped or (pos('qsmag', url) = 0) then
       begin

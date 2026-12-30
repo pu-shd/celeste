@@ -133,3 +133,51 @@ def test_busy_server_retries_wait_long() -> None:
     assert "Waits: array[1..2] of Integer = (15, 45);" in download
     assert "Detail(Format(rsServerBusy, [Left]));" in download
     assert "if FStopped then" in download
+
+
+def test_security_check_is_recognised_and_not_retried() -> None:
+    """ap-i.net's host answers with a captcha page ("Security check").
+
+    The downloader saved the page as the file's body and Celeste waited
+    15 s and 45 s to ask again, which can't pass a check made for a person.
+    The page must be recognised, not retried, and not loaded as data.
+    """
+    unit = source("cu_update_progress.pas")
+    once = body(unit, "function TUpdateProgress.DownloadOnce(")
+    assert "IsSecurityCheckPage(Part)" in once
+    assert "FSecurityCheck := True;" in once
+    download = body(unit, "function TUpdateProgress.Download(")
+    assert "if FSecurityCheck then" in download
+    assert download.index("if FSecurityCheck then") < download.index("Waits[Try_]")
+
+
+def test_security_check_offers_the_browser_and_a_file() -> None:
+    """The user can fetch the file in a browser and Celeste loads it."""
+    unit = source("cu_update_progress.pas")
+    manual = body(unit, "function TUpdateProgress.GetByHand(")
+    assert "rsOpenInBrowser" in manual and "rsChooseFile" in manual
+    assert "OpenURL(Url)" in manual
+    assert "TOpenDialog" in manual
+    assert "IsSecurityCheckPage(Dialog.FileName)" in manual
+    assert "CopyFile(" in manual
+    assert "rsSecurityCheck" in unit and "rsSecurityCheckSteps" in unit
+    download = body(unit, "function TUpdateProgress.Download(")
+    assert "GetByHand(Url, FileName)" in download
+    assert "Optional" in download
+
+
+def test_optional_files_skip_the_manual_path() -> None:
+    """Light curves and the satellite magnitudes are extras, not prompts."""
+    main = source("pu_main.pas")
+    ext = body(main, "procedure Tf_main.UpdateAstExtNative(")
+    assert ext.count("cfgm, True)") == 3
+    sats = body(main, "procedure Tf_main.UpdateSatellitesNative;")
+    assert "Progress.Download(url, fn, cfgm, pos('qsmag', url) > 0)" in sats
+    assert "IsZipFile(fn)" in sats
+
+
+def test_a_browser_unpacked_gzip_still_loads() -> None:
+    """Browsers may unpack a .gz file; it is then used as it is."""
+    unit = source("cu_update_progress.pas")
+    listing = body(unit, "function TUpdateProgress.DownloadList(")
+    assert "IsGzipFile(Part)" in listing

@@ -1183,3 +1183,19 @@ upstream's path.
 
 The prior reviewed blobs were `227fd3197c6f49718f6117fdee33f6fbfff9db19` for
 `pu_main.pas` and `f6c4a81e5e2033695c69e813e310aa63ec224c85` for `Makefile.in`.
+
+## Update's data items get past the server's security check by hand
+
+ap-i.net's host can answer a download with o2switch's browser security
+check, a captcha page titled "Test de sécurité / Security check", for any
+client, protocol or network. Waiting and asking again doesn't pass a check
+made for a person. On macOS `cu_update_progress` recognises the page,
+doesn't retry it, and offers Open in Browser and Choose File…: the user
+passes the check in a browser, saves the file, and the update goes on with
+it. Optional files are skipped rather than asked for, so under
+`{$ifdef LCLCocoa}` `skychart/pu_main.pas` marks the asteroid light curves
+and the satellite magnitudes optional, and uses a satellite file a browser
+already unpacked as it is. Other systems keep upstream's path.
+
+The prior reviewed blob was `5a9e73e1fac356954ad511e22abddfad63d1919d` for
+`pu_main.pas`.
