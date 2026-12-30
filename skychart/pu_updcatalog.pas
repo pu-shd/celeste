@@ -138,7 +138,7 @@ var
 
 implementation
 
-uses cu_branding;
+uses cu_branding{$ifdef LCLCocoa}, cu_diagnostics, cu_diagnostics_ui{$endif};
 
 const colaction=0; colinstall=1; colname=2; coldesc=3; colsize=4; colinfo=5;
 
@@ -658,6 +658,9 @@ end;
 procedure Tf_updcatalog.Install(info: TCatInfo);
 var ext: string;
 begin
+  {$ifdef LCLCocoa}
+  LogDiagnostic('Catalog install', 'Started ' + info.catname + ' from ' + info.url);
+  {$endif}
   ext := LowerCase(ExtractFileExt(info.url));
   if (Info.catnum=3) or (ext='.zip') then begin
     InstallOne(info);
@@ -748,19 +751,39 @@ try
           on E: Exception do
           begin
             ok:=false;
+            {$ifdef LCLCocoa}
+            ShowCatalogInstallError(InstallInfo.catname, InstallInfo.url, cisUnpack, ExceptionDetail(E));
+            {$else}
             ShowMessage('Unzip error : '+E.Message)
+            {$endif}
           end;
        end;
      end;
      if ok then
      begin
+        {$ifdef LCLCocoa}
+        // An error here used to escape to the download thread, which
+        // reported it as "Download error" although the download worked.
+        try
+          ActivateCatalog;
+          LogDiagnostic('Catalog install', 'Installed ' + InstallInfo.catname);
+        except
+          on E: Exception do
+            ShowCatalogInstallError(InstallInfo.catname, InstallInfo.url, cisActivate, ExceptionDetail(E));
+        end;
+        {$else}
         ActivateCatalog;
+        {$endif}
         if (InstallInfo.catnum<>3) then DeleteFile(fn);
      end;
   end
   else
   begin
+    {$ifdef LCLCocoa}
+    ShowCatalogInstallError(InstallInfo.catname, InstallInfo.url, cisDownload, httpdownload.HttpErr);
+    {$else}
     ShowMessage('Download error: '+httpdownload.HttpErr);
+    {$endif}
   end;
 finally
   EndInstallTimer.Enabled:=true;
@@ -890,7 +913,18 @@ procedure Tf_updcatalog.DownloadError;
 begin
 try
  try
+ {$ifdef LCLCocoa}
+ // Abort is the user's choice, not a failure to report.
+ if FAbort then
+   LogDiagnostic('Catalog install', 'Stopped by the user')
+ else if InstallInfo <> nil then
+   ShowCatalogInstallError(InstallInfo.catname, httpdownload.url, cisDownload, httpdownload.HttpErr)
+ else
+   ShowDiagnosticError('The download failed.', 'Check your internet connection and try again.',
+     httpdownload.HttpErr);
+ {$else}
  ShowMessage('Download error: '+httpdownload.HttpErr);
+ {$endif}
  if flist<>nil then FreeAndNil(flist);
  if flistsum<>nil then FreeAndNil(flistsum);
  except
@@ -1069,7 +1103,11 @@ begin
     end;
   end
   else begin
+    {$ifdef LCLCocoa}
+    ShowCatalogInstallError(info.catname, info.url, cisDownload, txt);
+    {$else}
     ShowMessage(rsError2+': '+txt);
+    {$endif}
     EndInstallTimer.Enabled:=true;
   end;
 end;
@@ -1142,7 +1180,11 @@ try
   httpdownload.Start;
 except
   on E: Exception do begin
+    {$ifdef LCLCocoa}
+    ShowCatalogInstallError(InstallInfo.catname, InstallInfo.url, cisDownload, ExceptionDetail(E));
+    {$else}
     ShowMessage(rsError2+': '+E.Message);
+    {$endif}
     EndInstallTimer.Enabled:=true;
   end;
 end;
@@ -1179,7 +1221,11 @@ try
              on E: Exception do
              begin
                ok:=false;
+               {$ifdef LCLCocoa}
+               ShowCatalogInstallError(InstallInfo.catname, InstallInfo.url, cisUnpack, ExceptionDetail(E));
+               {$else}
                ShowMessage('Unzip error : '+E.Message)
+               {$endif}
              end;
           end;
           if ok then begin
@@ -1198,6 +1244,9 @@ try
           end;
         end;
         ActivateCatalog;
+        {$ifdef LCLCocoa}
+        LogDiagnostic('Catalog install', 'Installed ' + InstallInfo.catname);
+        {$endif}
         finally
           FreeAndNil(flist);
           FreeAndNil(flistsum);
@@ -1209,12 +1258,20 @@ try
     begin
       FreeAndNil(flist);
       FreeAndNil(flistsum);
+      {$ifdef LCLCocoa}
+      ShowCatalogInstallError(InstallInfo.catname, InstallInfo.url, cisDownload, httpdownload.HttpErr);
+      {$else}
       ShowMessage('Download error: '+httpdownload.HttpErr);
+      {$endif}
       EndInstallTimer.Enabled:=true;
     end;
 except
   on E: Exception do begin
+    {$ifdef LCLCocoa}
+    ShowCatalogInstallError(InstallInfo.catname, InstallInfo.url, cisActivate, ExceptionDetail(E));
+    {$else}
     ShowMessage(rsError2+': '+E.Message);
+    {$endif}
     EndInstallTimer.Enabled:=true;
   end;
 end;

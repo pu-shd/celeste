@@ -220,7 +220,13 @@ try
 
  except
   on E: Exception do begin
+    {$ifdef LCLCocoa}
+    // The class tells a network failure from an error in the caller's
+    // completion handler, which Synchronize raises here.
+    FHttpErr:=E.ClassName+': '+E.Message;
+    {$else}
     FHttpErr:=E.Message;
+    {$endif}
     FHttpResult:=false;
     if assigned(FDownloadError) then Synchronize(FDownloadError);
   end;
