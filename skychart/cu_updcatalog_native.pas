@@ -34,7 +34,10 @@ const
   ncInstalledVersion = 6;
   ncPrerequisite = 7;
   ncWebPage = 8;
-  ncColumns = 9;
+  // The Remove sheet's question and note, translated here.
+  ncRemoveQuestion = 9;
+  ncRemoveNote = 10;
+  ncColumns = 11;
   { Kinds of catalog, in the order of the Lazarus window's tabs. }
   CatalogKindCount = 7;
 
@@ -194,6 +197,32 @@ begin
   Result := False;
 end;
 
+function RemoveQuestion(Info: TCatInfo): string;
+begin
+  Result := '';
+  {$ifdef LCLCocoa}
+  if Info.installed then
+    Result := Format(rsRemoveCatalogQ, [Info.catname]);
+  {$endif}
+end;
+
+// Catalogs in one folder go together; the note names the others.
+function RemoveNote(Info: TCatInfo): string;
+var
+  Others: string;
+begin
+  Result := '';
+  {$ifdef LCLCocoa}
+  if not Info.installed then
+    Exit;
+  Result := rsRemoveCatalogNote;
+  Others := StringReplace(Copy(Info.ListSamePathinGrid(Info.grid), 2, MaxInt), ';', ', ',
+    [rfReplaceAll]);
+  if Others <> '' then
+    Result := Result + ' ' + Format(rsAlsoRemoves, [Others]);
+  {$endif}
+end;
+
 procedure TUpdCatalogNative.Sync;
 var
   Lines, Fields: TStringList;
@@ -217,7 +246,8 @@ begin
         else
           Lines.Add(IntToStr(Kind) + #9 + Info.catname + #9 + Info.desc + #9 + Info.size +
             #9 + CatalogState(Info) + #9 + Info.version + #9 + Info.installedversion + #9 +
-            Info.prereq + #9 + Info.infourl);
+            Info.prereq + #9 + Info.infourl + #9 + RemoveQuestion(Info) + #9 +
+            RemoveNote(Info));
       end;
     end;
     Signature := Lines.Text;
@@ -268,6 +298,8 @@ begin
   {$ifdef LCLCocoa}
   if not NativeSetupLinked then
     Exit;
+  // The layout has a fixed size, so the window doesn't resize.
+  Form.BorderStyle := bsSingle;
   Result := TUpdCatalogNative.Attach(Form);
   if ShowNativeSetup(Form, Result.Holder, 'updcatalog', rsManageObjectCatalog, Form) = nil then
   begin

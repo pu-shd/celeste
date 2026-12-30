@@ -1034,23 +1034,16 @@ end;
 {$ifdef LCLCocoa}
 procedure Tf_updcatalog.NativeAction(Grid: TStringGrid; Row: integer; Remove: boolean);
 var info: TCatInfo;
-    others: string;
 begin
   if FRunning or (Grid = nil) or (Row < 1) or (Row >= Grid.RowCount) then Exit;
   info := TCatInfo(Grid.Objects[colinstall, Row]);
   if info = nil then Exit;
   // Install and Update start at once, as a Mac app's buttons do, and the
-  // progress bar can stop them; only Remove, which deletes files, asks.
+  // progress bar can stop them. Remove deletes files, so the window asks
+  // first, in a sheet, before it gets here.
   if Remove then
   begin
     if not info.installed then Exit;
-    others := StringReplace(Copy(info.ListSamePathinGrid(info.grid), 2, MaxInt), ';', ', ',
-      [rfReplaceAll]);
-    if others <> '' then
-      others := ' ' + Format(rsAlsoRemoves, [others]);
-    if QuestionDlg(Format(rsRemoveCatalogQ, [info.catname]), rsRemoveCatalogNote + others,
-      mtWarning, [mrYes, rsRemove, mrCancel, rsCancel, 'IsDefault'], 0) <> mrYes then
-      Exit;
     FRunning := True;
     FAbort := False;
     LogDiagnostic('Catalog install', 'Removed ' + info.catname);

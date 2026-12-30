@@ -34,7 +34,7 @@ struct ManageCatalogs: View {
                 }
             }
         }
-        .frame(width: 800, height: 540)
+        .frame(width: 860, height: 540)
     }
 
     /// The kind the sidebar shows. View state lives on the model, as the
@@ -139,6 +139,8 @@ struct Catalog: Identifiable {
     let installedVersion: String
     let prerequisite: String
     let webPage: String
+    let removeQuestion: String
+    let removeNote: String
 
     @MainActor static func all(_ model: SetupModel) -> [Catalog] {
         let grid = ManageCatalogs.grid
@@ -155,7 +157,9 @@ struct Catalog: Identifiable {
                 version: model.cell(grid, 5, row),
                 installedVersion: model.cell(grid, 6, row),
                 prerequisite: model.cell(grid, 7, row),
-                webPage: model.cell(grid, 8, row))
+                webPage: model.cell(grid, 8, row),
+                removeQuestion: model.cell(grid, 9, row),
+                removeNote: model.cell(grid, 10, row))
         }
     }
 }
@@ -196,7 +200,7 @@ private struct CatalogItemRow: View {
                 .foregroundColor(.secondary)
                 .frame(width: 64, alignment: .trailing)
             action
-                .frame(width: 150, alignment: .trailing)
+                .frame(width: 200, alignment: .trailing)
             Button {
                 showingInfo.wrappedValue.toggle()
             } label: {
@@ -225,7 +229,8 @@ private struct CatalogItemRow: View {
             HStack(spacing: 8) {
                 Label("Installed", systemImage: "checkmark.circle.fill")
                     .labelStyle(InstalledLabelStyle())
-                push("Remove…", "remove", enabled: true) { run("NativeRemove") }
+                    .fixedSize()
+                push("Remove…", "remove", enabled: true) { confirmRemove() }
             }
         }
     }
@@ -248,9 +253,9 @@ private struct CatalogItemRow: View {
             Button("Install") { run("NativeInstall") }.disabled(busy)
         case .update:
             Button("Update") { run("NativeInstall") }.disabled(busy)
-            Button("Remove…") { run("NativeRemove") }.disabled(busy)
+            Button("Remove…") { confirmRemove() }.disabled(busy)
         case .installed:
-            Button("Remove…") { run("NativeRemove") }.disabled(busy)
+            Button("Remove…") { confirmRemove() }.disabled(busy)
         case .prerequisite:
             EmptyView()
         }
@@ -263,6 +268,30 @@ private struct CatalogItemRow: View {
     private func run(_ button: String) {
         model.commit("NativeTarget", String(catalog.id))
         model.press(button)
+    }
+
+    /// Remove deletes files, so it asks first in a sheet on the window, with
+    /// Remove marked as destructive and Cancel to back out.
+    private func confirmRemove() {
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = catalog.removeQuestion
+        alert.informativeText = catalog.removeNote
+        let remove = alert.addButton(withTitle: "Remove")
+        remove.hasDestructiveAction = true
+        alert.addButton(withTitle: "Cancel")
+        let id = catalog.id
+        let model = self.model
+        let finish: (NSApplication.ModalResponse) -> Void = { response in
+            guard response == .alertFirstButtonReturn else { return }
+            model.commit("NativeTarget", String(id))
+            model.press("NativeRemove")
+        }
+        if let window = NSApp.keyWindow {
+            alert.beginSheetModal(for: window, completionHandler: finish)
+        } else {
+            finish(alert.runModal())
+        }
     }
 }
 
