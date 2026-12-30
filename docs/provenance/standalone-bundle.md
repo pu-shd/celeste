@@ -1159,3 +1159,23 @@ standard layout, which the native toolbar is built around, and an older
 profile keeps its own. Other systems keep the prompt.
 
 The prior reviewed blob was `0dcced29620b1daf823ccc9283802f334ac3470b` for `pu_main.pas`.
+
+## Update's data items show one progress window
+
+Update > DeltaT recent value, Jupiter GRS longitude, Comet elements,
+Asteroid elements and Artificial satellites open Solar System or the
+Calendar, press their download buttons and close them again, with a
+download dialog for each file and, for some, no message at the end. On
+macOS, under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` runs each in
+the window of the new `cu_update_progress` unit
+(`skychart/macos/UpdateProgress.swift`, which `skychart/Makefile.in`
+builds): a step, a progress bar and Stop, on the threaded downloader. A
+download lands beside the file it replaces, so a failure keeps the old
+data, and a native alert then says what was updated, or the diagnostic
+alert what failed. Comets, asteroids and the Great Red Spot still load
+through the Solar System page, which stays hidden. The diagnostic alert
+and the catalog window's prerequisite notice become native alerts
+(`skychart/pu_updcatalog.pas`). Other systems keep upstream's path.
+
+The prior reviewed blobs were `227fd3197c6f49718f6117fdee33f6fbfff9db19` for
+`pu_main.pas` and `f6c4a81e5e2033695c69e813e310aa63ec224c85` for `Makefile.in`.

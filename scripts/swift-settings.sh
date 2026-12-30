@@ -47,7 +47,8 @@ case "$mode" in
       "$project_root/skychart/macos/SetupTelescopeConnection.swift" \
       "$project_root/skychart/macos/SetupServer.swift" \
       "$project_root/skychart/macos/PlanetInfoSidebar.swift" \
-      "$project_root/skychart/macos/ManageCatalogs.swift" -o "$temporary/settings.o"
+      "$project_root/skychart/macos/ManageCatalogs.swift" \
+      "$project_root/skychart/macos/UpdateProgress.swift" -o "$temporary/settings.o"
     mv -- "$temporary/settings.o" "$object"
     ;;
   link)

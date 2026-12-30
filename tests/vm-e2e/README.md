@@ -61,6 +61,12 @@ inside it:
   row's Install button and its files appear, then Remove… asks in a sheet "Remove
   “SH 2”?" and, confirmed, its files go (`manage-catalogs-dso.png`,
   `manage-catalogs-installed.png`);
+- Update > DeltaT recent value, Jupiter GRS longitude, Comet elements and
+  Artificial satellites each show one "Updating …" window, open neither Solar
+  System nor the Calendar, and end with an alert that says what was updated
+  (the diagnostics log says so too); Stop on Asteroid elements closes its
+  window with no alert and logs that the user stopped it. These need the
+  network;
 - Help > Copy Diagnostic Report puts a report on the clipboard and says so;
   the report gives the Celeste and macOS versions and the always-on log,
   which records each launch, and shows the home folder only as `~`;

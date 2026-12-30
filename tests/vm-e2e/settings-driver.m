@@ -2176,7 +2176,8 @@ static void CheckDiagnostics(void (^next)(void)) {
                 [report componentsSeparatedByString:@"\n"].firstObject,
                 (unsigned long)log.length]);
         NSButton *button = Button(alert, @"OK");
-        if (button) MouseClick(button);
+        // A posted click doesn't reach NSAlert buttons; press it directly.
+        [button performClick:nil];
         After(1, next);
     });
     if (!OpenMenuItem(@"Help", @"Copy Diagnostic Report"))
@@ -2204,7 +2205,130 @@ static void Until(int tries, BOOL (^test)(void), void (^done)(BOOL)) {
 /// confirmation's Remove button, and its files come and go. The row
 /// buttons are Mac push buttons named for their catalog, and each sidebar
 /// item has an empty view named for it underneath.
+/// Update's item whose plain title, in lower case, begins with prefix.
+static NSMenuItem *UpdateItem(NSString *prefix) {
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        if (![Plain(top.title) isEqualToString:@"Update"]) continue;
+        [top.submenu update];
+        for (NSMenuItem *item in top.submenu.itemArray)
+            if ([Plain(item.title).lowercaseString hasPrefix:prefix]) return item;
+    }
+    return nil;
+}
+
+/// A visible alert whose text includes text, or nil.
+static NSWindow *AlertSaying(NSString *text) {
+    for (NSWindow *window in NSApp.windows) {
+        if (!window.isVisible) continue;
+        for (NSTextField *field in ViewsOf(window, [NSTextField class]))
+            if ([field.stringValue containsString:text]) return window;
+    }
+    return nil;
+}
+
+/// Runs Update > item (by title prefix) and waits for the alert that ends it.
+/// Upstream opened Solar System or the Calendar for these and closed them
+/// again, with a download dialog per file; QA could not tell what happened.
+/// Now one "Updating …" window shows the steps, nothing else opens, and an
+/// alert says what was updated.
+static void CheckDataUpdate(NSString *name, NSString *prefix, NSString *title,
+    NSString *done, NSString *what, void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    NSMenuItem *item = UpdateItem(prefix);
+    Log(@"update %@: item %@", name, Plain(item.title));
+    __block BOOL progress = NO, borrowed = NO;
+    __block NSMutableSet *seen = [NSMutableSet set];
+    // The item runs the whole update and its alert before it returns, so the
+    // watch starts first and the item runs from a timer.
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    Until(180, ^BOOL {
+        for (NSWindow *window in NSApp.windows) {
+            if (!window.isVisible) continue;
+            if ([window.title isEqualToString:title]) progress = YES;
+            if ([window.title hasPrefix:@"Solar System"] || [window.title hasPrefix:@"Calendar"] ||
+                [window.title hasPrefix:@"Date, Time"])
+                borrowed = YES;
+            if (window.title.length) [seen addObject:window.title];
+        }
+        return AlertSaying(done) != nil || AlertSaying(@"couldn") != nil;
+    }, ^(BOOL ended) {
+        NSWindow *alert = AlertSaying(done);
+        NSWindow *failure = AlertSaying(@"couldn");
+        NSMutableArray *texts = [NSMutableArray array];
+        for (NSTextField *field in ViewsOf(alert ?: failure, [NSTextField class]))
+            if (field.stringValue.length) [texts addObject:field.stringValue];
+        NSString *log = [NSString stringWithContentsOfFile:logPath
+            encoding:NSUTF8StringEncoding error:nil] ?: @"";
+        Record([NSString stringWithFormat:@"update.data_%@", name],
+            item && ended && alert && progress && !borrowed &&
+                [log containsString:[what stringByAppendingString:@" updated"]],
+            [NSString stringWithFormat:@"item %@, progress %d, borrowed %d, texts %@, windows %@",
+                Plain(item.title), progress, borrowed, [texts componentsJoinedByString:@" | "],
+                [seen.allObjects componentsJoinedByString:@", "]]);
+        // A posted click doesn't reach NSAlert buttons; press it directly.
+        NSButton *ok = Button(alert ?: failure, @"OK");
+        [ok performClick:nil];
+        After(1, next);
+    });
+}
+
+/// Stop ends an update with no alert: the window closes and the log says so.
+static void CheckDataUpdateStop(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    NSMenuItem *item = UpdateItem(@"asteroid");
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    __block NSWindow *window = nil;
+    Until(20, ^BOOL {
+        for (NSWindow *candidate in NSApp.windows)
+            if (candidate.isVisible && [candidate.title isEqualToString:@"Updating Asteroid Elements"])
+                window = candidate;
+        return window && Identified(window, @"update.stop") != nil;
+    }, ^(BOOL shown) {
+        NSButton *stop = (NSButton *)Identified(window, @"update.stop");
+        [stop performClick:nil];
+        Until(30, ^BOOL { return !window.isVisible; }, ^(BOOL closed) {
+            NSString *log = [NSString stringWithContentsOfFile:logPath
+                encoding:NSUTF8StringEncoding error:nil] ?: @"";
+            BOOL alert = AlertSaying(@"Asteroid elements are up to date") != nil ||
+                AlertSaying(@"couldn") != nil;
+            Record(@"update.data_stop",
+                item && shown && closed && !alert &&
+                    [log containsString:@"asteroid elements: stopped by the user"],
+                [NSString stringWithFormat:@"item %@, shown %d, closed %d, alert %d",
+                    Plain(item.title), shown, closed, alert]);
+            for (NSWindow *other in NSApp.windows) {
+                NSButton *ok = other.isVisible ? Button(other, @"OK") : nil;
+                if (ok && alert) [ok performClick:nil];
+            }
+            After(1, next);
+        });
+    });
+}
+
+static void CheckDataUpdates(void (^next)(void)) {
+    CheckDataUpdate(@"deltat", @"deltat", @"Updating Delta T", @"Delta T is up to date",
+        @"Delta T", ^{
+        CheckDataUpdate(@"grs", @"jupiter", @"Updating the Great Red Spot",
+            @"Great Red Spot's position is up to date", @"the Great Red Spot", ^{
+            CheckDataUpdate(@"comets", @"comet", @"Updating Comet Elements",
+                @"Comet elements are up to date", @"comet elements", ^{
+                CheckDataUpdate(@"satellites", @"artificial", @"Updating Satellite Elements",
+                    @"Satellite elements are up to date", @"satellite elements", ^{
+                    CheckDataUpdateStop(next);
+                });
+            });
+        });
+    });
+}
+
 static void CheckManageCatalogs(void (^next)(void)) {
+    Log(@"manage catalogs: start");
     NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
     NSString *version = [home stringByAppendingPathComponent:
         @"Library/Application Support/Celeste/catalog/sh2/SH 2_version.txt"];
@@ -2499,11 +2623,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckPlanetInfo(^{ CheckDiagnostics(^{ CheckManageCatalogs(^{ CheckCustomizeToolbar(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckPlanetInfo(^{ CheckDiagnostics(^{ CheckManageCatalogs(^{ CheckDataUpdates(^{ CheckCustomizeToolbar(^{
                     CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckTelescopeConnection(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); }); }); });
-                }); }); }); }); }); }); }); }); }); }); }); });
+                }); }); }); }); }); }); }); }); }); }); }); }); });
             }
         });
     });

@@ -558,6 +558,13 @@ type
     procedure NativeToolbarCustomized(Lines: TStrings);
     procedure MenuCustomizeToolbarClick(Sender: TObject);
     procedure MenuCopyDiagnosticsClick(Sender: TObject);
+    procedure PrepareSolsysForUpdate;
+    procedure UpdateDeltaTNative;
+    procedure UpdateGrsNative;
+    procedure UpdateCometsNative;
+    procedure UpdateAstExtNative(Progress: TObject);
+    procedure UpdateAsteroidsNative;
+    procedure UpdateSatellitesNative;
     procedure OpenExtraTools(Bar: integer);
     procedure ExtraToolsApply(Top, Left, Right: TStrings);
     procedure MenuCustomizeExtraToolsClick(Sender: TObject);
@@ -1038,7 +1045,8 @@ implementation
 
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation, cu_restart,
   {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,
-  cu_diagnostics, cu_diagnostics_ui, cu_updcatalog_native,{$endif}
+  cu_diagnostics, cu_diagnostics_ui, cu_updcatalog_native, cu_update_progress, fu_config_solsys,
+  u_satellite, u_unzip,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -13659,6 +13667,11 @@ begin
     ShowMessage(msgnossl);
     exit;
   end;
+  {$ifdef LCLCocoa}
+  // One progress window, then a message; Solar System doesn't open.
+  UpdateAsteroidsNative;
+  exit;
+  {$endif}
   UpdateAstExt;
   SetupSolsysPage(3, True);
 end;
@@ -13775,6 +13788,10 @@ begin
     ShowMessage(msgnossl);
     exit;
   end;
+  {$ifdef LCLCocoa}
+  UpdateCometsNative;
+  exit;
+  {$endif}
   SetupSolsysPage(2, True);
 end;
 
@@ -13786,6 +13803,12 @@ begin
       ShowMessage(msgnossl);
       exit;
     end;
+    {$ifdef LCLCocoa}
+    // One progress window for the three files, rather than three download
+    // dialogs, and a message whether they all came or not.
+    UpdateDeltaTNative;
+    exit;
+    {$endif}
     fn :=slash(privatedir)+'leap-seconds.list';
     if QuickDownload(URL_LEAPSECOND, fn) then begin
       LoadLeapseconds(false);
@@ -13811,6 +13834,10 @@ begin
     ShowMessage(msgnossl);
     exit;
   end;
+  {$ifdef LCLCocoa}
+  UpdateGrsNative;
+  exit;
+  {$endif}
   SetupSolsysPage(1, True);
 end;
 
@@ -13822,6 +13849,11 @@ begin
     ShowMessage(msgnossl);
     exit;
   end;
+  {$ifdef LCLCocoa}
+  // The Calendar doesn't open and close; the window says what happens.
+  UpdateSatellitesNative;
+  exit;
+  {$endif}
   calvisible := f_calendar.Visible;
   if not calvisible then
   begin
@@ -14329,6 +14361,348 @@ end;
 procedure Tf_main.MenuCopyDiagnosticsClick(Sender: TObject);
 begin
   CopyDiagnosticReport;
+end;
+
+procedure Tf_main.PrepareSolsysForUpdate;
+var
+  Page: Tf_config_solsys;
+begin
+  // Comets, asteroids and the Great Red Spot load through the Solar System
+  // page, as upstream's updates do, without its window showing.
+  if ConfigSolsys = nil then
+  begin
+    ConfigSolsys := Tf_configsolsys.Create(self);
+    // Made as SetupSolsysPage makes it, so Chart > Solar System opens as usual.
+    TLiveSettings.Attach(ConfigSolsys, ConfigSolsys.Panel1, ConfigSolsys.Button2Click);
+    ShowNativeSetup(ConfigSolsys, ConfigSolsys.f_config_solsys1, 'solsys');
+    ConfigSolsys.f_config_solsys1.PageControl1.ShowTabs := True;
+    ConfigSolsys.f_config_solsys1.PageControl1.PageIndex := 0;
+    ConfigSolsys.f_config_solsys1.onApplyConfig := ApplyConfigSolsys;
+    ConfigSolsys.f_config_solsys1.onPrepareAsteroid := PrepareAsteroid;
+    ConfigSolsys.f_config_solsys1.onDisableAsteroid := DisableAsteroid;
+    ConfigSolsys.f_config_solsys1.onEnableAsteroid := EnableAsteroid;
+  end;
+  Page := ConfigSolsys.f_config_solsys1;
+  Page.cdb := cdcdb;
+  Page.ccat.Assign(catalog.cfgcat);
+  Page.cshr.Assign(catalog.cfgshr);
+  Page.cplot.Assign(def_cfgplot);
+  Page.csc.Assign(def_cfgsc);
+  if MultiFrame1.ActiveObject is Tf_chart then
+  begin
+    Page.csc.Assign(Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc);
+    Page.cplot.Assign(Tf_chart(MultiFrame1.ActiveObject).sc.plot.cfgplot);
+  end;
+  cfgm.persdir := privatedir;
+  Page.cmain.Assign(cfgm);
+  // What the window does as it shows: the page's fields from the settings.
+  Page.Init;
+end;
+
+procedure Tf_main.UpdateDeltaTNative;
+const
+  Files: array[0..2] of string = ('leap-seconds.list', 'finals.data', 'deltat.txt');
+  Names: array[0..2] of string = ('leap seconds', 'Earth orientation data', 'Delta T values');
+var
+  Progress: TUpdateProgress;
+  Urls: array[0..2] of string;
+  i: integer;
+begin
+  if DataUpdateRunning then
+    exit;
+  Urls[0] := URL_LEAPSECOND;
+  Urls[1] := URL_IERS;
+  Urls[2] := URL_DELTAT;
+  Progress := TUpdateProgress.Create(rsUpdatingDeltaT, 'Delta T');
+  try
+    for i := 0 to 2 do
+    begin
+      Progress.Step(Format(rsDownloadingPart, [Names[i], i + 1, 3]));
+      if not Progress.Download(Urls[i], slash(privatedir) + Files[i], cfgm) then
+      begin
+        Progress.Fail;
+        exit;
+      end;
+      case i of
+        0: LoadLeapseconds(false);
+        1: LoadIERS;
+        2: LoadDeltaT;
+      end;
+    end;
+    Progress.Done(rsDeltaTDone, Format(rsDeltaTDoneNote, [ProductName]));
+  finally
+    Progress.Free;
+  end;
+end;
+
+procedure Tf_main.UpdateGrsNative;
+var
+  Progress: TUpdateProgress;
+  Page: Tf_config_solsys;
+  inif: TMemIniFile;
+  fn, section: string;
+  y, m, d: integer;
+  h, lon, drift: double;
+begin
+  if DataUpdateRunning then
+    exit;
+  Progress := TUpdateProgress.Create(rsUpdatingGRS, 'the Great Red Spot');
+  try
+    Progress.Step(Format(rsDownloadingOne, ['the Great Red Spot''s position']));
+    fn := slash(TempDir) + 'grs.txt';
+    if not Progress.Download(URL_GRS, fn, cfgm) then
+    begin
+      Progress.Fail;
+      exit;
+    end;
+    PrepareSolsysForUpdate;
+    Page := ConfigSolsys.f_config_solsys1;
+    section := 'grs';
+    inif := TMemIniFile.Create(fn);
+    try
+      if not inif.SectionExists(section) then
+      begin
+        Progress.Fail('The downloaded file has no [grs] section.');
+        exit;
+      end;
+      djd(Page.csc.GRSjd, y, m, d, h);
+      lon := inif.ReadFloat(section, 'RefGRSLon', Page.csc.GRSlongitude);
+      drift := inif.ReadFloat(section, 'RefGRSdrift', Page.csc.GRSdrift * 365.25);
+      y := inif.ReadInteger(section, 'RefGRSY', y);
+      m := inif.ReadInteger(section, 'RefGRSM', m);
+      d := inif.ReadInteger(section, 'RefGRSD', d);
+    finally
+      inif.Free;
+    end;
+    Page.csc.GRSlongitude := lon;
+    Page.csc.GRSdrift := drift / 365.25;
+    Page.csc.GRSjd := jd(y, m, d, 0);
+    activateconfig(Page.cmain, Page.csc, Page.ccat, Page.cshr, Page.cplot, nil, False);
+    inif := TMemIniFile.Create(Configfile);
+    try
+      section := 'default_chart';
+      inif.WriteFloat(section, 'GRSlongitude', Page.csc.GRSlongitude);
+      inif.WriteFloat(section, 'GRSjd', Page.csc.GRSjd);
+      inif.WriteFloat(section, 'GRSdrift', Page.csc.GRSdrift);
+      inif.UpdateFile;
+    finally
+      inif.Free;
+    end;
+    Progress.Done(rsGrsDone, Format(rsGrsDoneNote, [FormatFloat('0.0', lon) + '°',
+      FormatDateTime('mmmm d, yyyy', EncodeDate(y, m, d)), FormatFloat('0.0', drift) + '°']));
+  finally
+    Progress.Free;
+  end;
+end;
+
+procedure Tf_main.UpdateCometsNative;
+var
+  Progress: TUpdateProgress;
+  Page: Tf_config_solsys;
+  fn: string;
+begin
+  if DataUpdateRunning then
+    exit;
+  Progress := TUpdateProgress.Create(rsUpdatingComets, 'comet elements');
+  try
+    // The old comets stay until the new elements are here.
+    fn := slash(MPCDir) + 'COMET-' + FormatDateTime('yyyy-mm-dd', now) + '.DAT';
+    if not Progress.DownloadList(cfgm.CometUrlList, fn, 'comet elements', cfgm) then
+      exit;
+    Progress.Step(Format(rsLoadingData, ['comet elements']));
+    PrepareSolsysForUpdate;
+    Page := ConfigSolsys.f_config_solsys1;
+    if MultiFrame1.ActiveObject is Tf_chart then
+      Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc.ShowComet := false;
+    try
+      Page.DelComAllClick(nil);
+      Page.comfile.Text := systoutf8(fn);
+      Page.LoadcomClick(nil);
+    finally
+      if MultiFrame1.ActiveObject is Tf_chart then
+        Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc.ShowComet := true;
+      RefreshAllChild(False);
+    end;
+    Progress.Done(rsCometsDone, Format(rsCometsDoneNote, [ProductName]));
+  finally
+    Progress.Free;
+  end;
+end;
+
+procedure Tf_main.UpdateAstExtNative(Progress: TObject);
+var
+  Updater: TUpdateProgress;
+  fn, dt1, dt2: string;
+  f: textfile;
+begin
+  // As UpdateAstExt: the light curve tables, when they changed. They add to
+  // asteroid details, so a failure is logged and the update goes on.
+  Updater := Progress as TUpdateProgress;
+  try
+    fn := slash(tempdir) + 'lc_summary.DATE';
+    dt1 := '0000-00-00';
+    if FileExists(fn) then
+    begin
+      AssignFile(f, fn);
+      reset(f);
+      readln(f, dt1);
+      closefile(f);
+    end;
+    Updater.Step(Format(rsDownloadingOne, ['asteroid light curves']));
+    if not Updater.Download(URL_Asteroid_Lightcurve_Date, fn, cfgm) then
+    begin
+      LogDiagnostic('Update', 'Light curves skipped: ' + Updater.LastError);
+      exit;
+    end;
+    AssignFile(f, fn);
+    reset(f);
+    readln(f, dt2);
+    closefile(f);
+    if dt1 = dt2 then
+      exit;
+    fn := slash(tempdir) + 'lc_summary.txt';
+    if Updater.Download(URL_Asteroid_Lightcurve_Database, fn, cfgm) then
+      cdcdb.LoadAstExt(fn);
+    fn := slash(tempdir) + 'lc_familylookup.txt';
+    if Updater.Download(URL_Asteroid_Lightcurve_Family, fn, cfgm) then
+      cdcdb.LoadAstFam(fn);
+  except
+    on E: Exception do
+      LogDiagnostic('Update', 'Light curves skipped: ' + E.Message);
+  end;
+end;
+
+procedure Tf_main.UpdateAsteroidsNative;
+var
+  Progress: TUpdateProgress;
+  Page: Tf_config_solsys;
+  fn: string;
+begin
+  if DataUpdateRunning then
+    exit;
+  Progress := TUpdateProgress.Create(rsUpdatingAsteroids, 'asteroid elements');
+  try
+    UpdateAstExtNative(Progress);
+    if Progress.Stopped then
+    begin
+      Progress.Fail;
+      exit;
+    end;
+    fn := slash(MPCDir) + 'MPCORB-' + FormatDateTime('yyyy-mm-dd', now) + '.DAT';
+    if not Progress.DownloadList(cfgm.AsteroidUrlList, fn, 'asteroid elements', cfgm) then
+      exit;
+    Progress.Step(Format(rsLoadingData, ['asteroid elements']));
+    PrepareSolsysForUpdate;
+    Page := ConfigSolsys.f_config_solsys1;
+    DisableAsteroid(nil);
+    Page.mpcfile.Text := systoutf8(fn);
+    // Loading computes the coming months' positions, without asking.
+    Page.autoprocess := True;
+    try
+      Page.LoadMPCClick(nil);
+    finally
+      Page.autoprocess := False;
+    end;
+    if cdcdb.NumAsteroidElement = 0 then
+    begin
+      Progress.Fail('No asteroid elements could be read from ' + ExtractFileName(fn) + '.');
+      exit;
+    end;
+    EnableAsteroid(nil);
+    RefreshAllChild(False);
+    Progress.Done(rsAsteroidsDone, Format(rsAsteroidsDoneNote,
+      [ProductName, FormatFloat('#,##0', cdcdb.NumAsteroidElement)]));
+  finally
+    Progress.Free;
+  end;
+end;
+
+procedure Tf_main.UpdateSatellitesNative;
+var
+  Progress: TUpdateProgress;
+  Urls: TStringList;
+  i, n: integer;
+  url, ext, fn: string;
+  ok: boolean;
+
+  procedure ArchiveFiles(const ext: string);
+  var
+    fs: TSearchRec;
+    buf: string;
+  begin
+    // As the Calendar's DownloadTle: the old files are kept by their date.
+    if findfirst(slash(SatDir) + '*.' + ext, 0, fs) = 0 then
+    repeat
+      buf := slash(SatArchiveDir) + ExtractFileNameOnly(fs.Name) + '-' +
+        FormatDateTime('yyyy"-"mm"-"dd', TleDate(slash(SatDir) + fs.Name)) +
+        ExtractFileExt(fs.Name);
+      if CopyFile(slash(SatDir) + fs.Name, buf) then
+        DeleteFile(slash(SatDir) + fs.Name);
+    until findnext(fs) <> 0;
+    findclose(fs);
+  end;
+
+begin
+  if DataUpdateRunning then
+    exit;
+  Progress := TUpdateProgress.Create(rsUpdatingSatellites, 'satellite elements');
+  Urls := TStringList.Create;
+  try
+    for i := 0 to cfgm.TleUrlList.Count - 1 do
+    begin
+      url := trim(cfgm.TleUrlList[i]);
+      if (url <> '') and (pos('IRIDIUM', uppercase(url)) = 0) then
+        Urls.Add(url);
+    end;
+    if Urls.Count = 0 then
+    begin
+      Progress.DownloadList(Urls, '', 'satellite elements', cfgm);
+      exit;
+    end;
+    ArchiveFiles('tle');
+    ArchiveFiles('txt');
+    ArchiveFiles('TLE');
+    ArchiveFiles('TXT');
+    ok := False;
+    n := Urls.Count;
+    for i := 0 to n - 1 do
+    begin
+      url := Urls[i];
+      ext := ExtractFileExt(url);
+      if (UpperCase(ext) = '.TLE') or (UpperCase(ext) = '.TXT') or (UpperCase(ext) = '.ZIP') then
+        fn := slash(SatDir) + ExtractFileName(url)
+      else
+        fn := slash(SatDir) + 'tle' + IntToStr(i + 1) + '.txt';
+      if n = 1 then
+        Progress.Step(Format(rsDownloadingOne, ['satellite elements']))
+      else
+        Progress.Step(Format(rsDownloadingPart, ['satellite elements', i + 1, n]));
+      if Progress.Download(url, fn, cfgm) then
+      begin
+        ok := True;
+        if LowerCase(ext) = '.zip' then
+          FileUnzipAll(PChar(fn), PChar(SatDir));
+      end
+      else if Progress.Stopped or (pos('qsmag', url) = 0) then
+      begin
+        // Upstream goes on without the optional magnitude file.
+        Progress.Fail;
+        exit;
+      end;
+    end;
+    if not ok then
+    begin
+      Progress.Fail;
+      exit;
+    end;
+    // The Calendar reads the new files as its Satellites tab shows.
+    if f_calendar.Visible then
+      f_calendar.PageControl1Change(nil);
+    Progress.Done(rsSatellitesDone, Format(rsSatellitesDoneNote, [ProductName]));
+  finally
+    Urls.Free;
+    Progress.Free;
+  end;
 end;
 
 procedure Tf_main.MenuCustomizeToolbarClick(Sender: TObject);
