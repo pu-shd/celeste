@@ -35,32 +35,6 @@ function DiagnosticsLogPath: string;
 function RedactPaths(const Text: string): string;
 procedure LogDiagnostic(const Context, Detail: string);
 function RecentDiagnostics(Count: integer): string;
-var Lines: TStringList;
-    First, I: integer;
-begin
-  Result := '';
-  if (LogPath = '') or not FileExists(LogPath) then Exit;
-  Lines := TStringList.Create;
-  try
-    EnterCriticalSection(LogLock);
-    try
-      try
-        Lines.LoadFromFile(LogPath);
-      except
-        Lines.Clear;
-      end;
-    finally
-      LeaveCriticalSection(LogLock);
-    end;
-    First := Lines.Count - Count;
-    if First < 0 then First := 0;
-    for I := First to Lines.Count - 1 do
-      Result := Result + Lines[I] + LineEnding;
-  finally
-    Lines.Free;
-  end;
-end;
-
 function ExceptionDetail(E: Exception): string;
 function MacOSVersion: string;
 function DiagnosticReport(const Problem, Detail: string): string;
@@ -193,33 +167,6 @@ begin
     finally
       LeaveCriticalSection(LogLock);
     end;
-    First := Lines.Count - Count;
-    if First < 0 then First := 0;
-    for I := First to Lines.Count - 1 do
-      Result := Result + Lines[I] + LineEnding;
-  finally
-    Lines.Free;
-  end;
-end;
-
-var Lines: TStringList;
-    First, I: integer;
-begin
-  Result := '';
-  if (LogPath = '') or not FileExists(LogPath) then Exit;
-  Lines := TStringList.Create;
-  EnterCriticalSection(LogLock);
-  try
-    try
-      Lines.LoadFromFile(LogPath);
-    except
-      Exit;
-    end;
-  finally
-    LeaveCriticalSection(LogLock);
-    if Result <> '' then Lines.Free;
-  end;
-  try
     First := Lines.Count - Count;
     if First < 0 then First := 0;
     for I := First to Lines.Count - 1 do
