@@ -55,6 +55,12 @@ inside it:
   View Neighbor and no Close button, and is unavailable with no number typed;
   a catalog number that does not exist is said in the panel, with no alert;
   the panel closes;
+- Update > Manage Object Catalog (no longer Install object catalog) opens a
+  SwiftUI window with a sidebar of the seven kinds and no Close or Open
+  Catalog Setup button (`manage-catalogs.png`); SH 2 is installed with its
+  row's Install button and its files appear, then Remove… asks "Remove
+  “SH 2”?" and, confirmed, its files go (`manage-catalogs-dso.png`,
+  `manage-catalogs-installed.png`);
 - Help > Copy Diagnostic Report puts a report on the clipboard and says so;
   the report gives the Celeste and macOS versions and the always-on log,
   which records each launch, and shows the home folder only as `~`;

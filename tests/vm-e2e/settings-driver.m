@@ -2183,6 +2183,120 @@ static void CheckDiagnostics(void (^next)(void)) {
         Record(@"help.copy_diagnostic_report_item", NO, @"no Help > Copy Diagnostic Report");
 }
 
+/// The accessibility element under root whose identifier is identifier.
+/// SwiftUI buttons have no view of their own, so they are found this way.
+static id AXFind(id root, NSString *identifier, int depth) {
+    if (!root || depth > 60) return nil;
+    if ([root respondsToSelector:@selector(accessibilityIdentifier)] &&
+        [[root accessibilityIdentifier] isEqualToString:identifier])
+        return root;
+    if (![root respondsToSelector:@selector(accessibilityChildren)]) return nil;
+    for (id child in [root accessibilityChildren]) {
+        id found = AXFind(child, identifier, depth + 1);
+        if (found) return found;
+    }
+    return nil;
+}
+
+static BOOL AXPress(NSWindow *window, NSString *identifier) {
+    id element = AXFind(window, identifier, 0);
+    if (!element) return NO;
+    return [element accessibilityPerformPress];
+}
+
+/// Runs done(YES) once test holds, checking every second up to tries times.
+static void Until(int tries, BOOL (^test)(void), void (^done)(BOOL)) {
+    if (test()) { done(YES); return; }
+    if (tries <= 0) { done(NO); return; }
+    After(1, ^{ Until(tries - 1, test, done); });
+}
+
+/// Update > Manage Object Catalog: a SwiftUI window with a sidebar of kinds
+/// and no Close or Open Catalog Setup button. SH 2 (15 KB) is installed
+/// with its row's Install button, then removed with Remove… and the
+/// confirmation's Remove button, and its files come and go.
+static void CheckManageCatalogs(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *version = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/catalog/sh2/SH 2_version.txt"];
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    BOOL renamed = NO, oldName = NO;
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        if (![Plain(top.title) isEqualToString:@"Update"]) continue;
+        for (NSMenuItem *item in top.submenu.itemArray) {
+            if ([Plain(item.title) isEqualToString:@"Manage Object Catalog"]) renamed = YES;
+            if ([Plain(item.title) hasPrefix:@"Install object catalog"]) oldName = YES;
+        }
+    }
+    Record(@"update.manage_catalog_menu", renamed && !oldName,
+        [NSString stringWithFormat:@"renamed %d, old name %d", renamed, oldName]);
+    // The catalog list downloads as the window first shows, in a modal
+    // dialog, so the checks run from timers.
+    __block BOOL opened = NO;
+    Until(40, ^BOOL {
+        NSWindow *window = ModalTitled(@"Manage Object Catalog");
+        return window && AXFind(window, @"catalogs.kind.6", 0) != nil;
+    }, ^(BOOL shown) {
+        NSWindow *window = ModalTitled(@"Manage Object Catalog");
+        int kinds = 0;
+        for (int i = 0; i < 7; i++)
+            if (AXFind(window, [NSString stringWithFormat:@"catalogs.kind.%d", i], 0)) kinds++;
+        SaveWindowImage(window, @"manage-catalogs.png");
+        Record(@"update.manage_catalog_window",
+            shown && kinds == 7 && !ShownButton(window, @"Close") &&
+                !ShownButton(window, @"Open Catalog Setup"),
+            [NSString stringWithFormat:@"window %@, kinds %d, buttons %@, %@", window.title, kinds,
+                DialogButtons(window), WindowList()]);
+        if (!shown) { [window performClose:nil]; After(0.5, next); return; }
+        AXPress(window, @"catalogs.kind.3");
+        Until(10, ^BOOL { return AXFind(window, @"catalogs.install.SH 2", 0) != nil; }, ^(BOOL listed) {
+            SaveWindowImage(window, @"manage-catalogs-dso.png");
+            BOOL pressed = listed && AXPress(window, @"catalogs.install.SH 2");
+            Until(60, ^BOOL {
+                return AXFind(window, @"catalogs.remove.SH 2", 0) != nil &&
+                    [[NSFileManager defaultManager] fileExistsAtPath:version];
+            }, ^(BOOL installed) {
+                NSString *log = [NSString stringWithContentsOfFile:logPath
+                    encoding:NSUTF8StringEncoding error:nil] ?: @"";
+                SaveWindowImage(window, @"manage-catalogs-installed.png");
+                Record(@"update.catalog_install",
+                    installed && [log containsString:@"Catalog install: Installed SH 2"],
+                    [NSString stringWithFormat:@"listed %d, pressed %d, installed %d", listed,
+                        pressed, installed]);
+                if (!installed) { [window performClose:nil]; After(0.5, next); return; }
+                // Remove… asks in a modal alert; its Remove button is
+                // clicked from a timer while the press waits for it.
+                __block NSString *question = @"";
+                After(2, ^{
+                    for (NSWindow *alert in NSApp.windows) {
+                        if (!alert.isVisible || alert == window) continue;
+                        NSButton *remove = Button(alert, @"Remove");
+                        if (!remove || !Button(alert, @"Cancel")) continue;
+                        for (NSTextField *text in ViewsOf(alert, [NSTextField class]))
+                            if ([text.stringValue hasPrefix:@"Remove"]) question = text.stringValue;
+                        MouseClick(remove);
+                    }
+                    Until(20, ^BOOL {
+                        return AXFind(window, @"catalogs.install.SH 2", 0) != nil &&
+                            ![[NSFileManager defaultManager] fileExistsAtPath:version];
+                    }, ^(BOOL removed) {
+                        Record(@"update.catalog_remove",
+                            removed && [question isEqualToString:@"Remove “SH 2”?"],
+                            [NSString stringWithFormat:@"question \"%@\", removed %d", question,
+                                removed]);
+                        [window performClose:nil];
+                        After(1, next);
+                    });
+                });
+                AXPress(window, @"catalogs.remove.SH 2");
+            });
+        });
+    });
+    opened = OpenMenuItem(@"Update", @"Manage Object Catalog");
+    if (!opened) Log(@"no Update > Manage Object Catalog item");
+}
+
 static void CheckPlanetInfo(void (^next)(void)) {
     OpenMenuItem(@"View", @"Solar System Information");
     After(3, ^{
@@ -2393,11 +2507,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckPlanetInfo(^{ CheckDiagnostics(^{ CheckCustomizeToolbar(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckPlanetInfo(^{ CheckDiagnostics(^{ CheckManageCatalogs(^{ CheckCustomizeToolbar(^{
                     CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckTelescopeConnection(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); }); }); });
-                }); }); }); }); }); }); }); }); }); }); });
+                }); }); }); }); }); }); }); }); }); }); }); });
             }
         });
     });
