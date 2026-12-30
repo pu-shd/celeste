@@ -12,6 +12,7 @@ unit cu_diagnostics_ui;
   installer, which names the step that failed. }
 
 {$mode objfpc}{$H+}
+{$ifdef LCLCocoa}{$modeswitch objectivec1}{$endif}
 
 interface
 
@@ -19,6 +20,13 @@ uses Classes, SysUtils, Forms, Controls, Dialogs, Clipbrd, cu_diagnostics;
 
 type
   TCatalogInstallStep = (cisDownload, cisUnpack, cisActivate);
+  TAlertKind = (akInformation, akWarning, akError);
+
+{ Asks with the system's alert on macOS (NSAlert) and a Lazarus dialog
+  elsewhere. Buttons run right to left, the first the default; returns the
+  index of the one chosen. }
+function ShowAlert(Kind: TAlertKind; const Message, Info: string;
+  const Buttons: array of string): Integer;
 
 procedure ShowDiagnosticError(const Summary, Advice, Detail: string);
 procedure ShowCatalogInstallError(const Catalog, Url: string; Step: TCatalogInstallStep;
@@ -30,7 +38,7 @@ function CatalogInstallAdvice(Step: TCatalogInstallStep): string;
 
 implementation
 
-uses cu_branding;
+uses cu_branding{$ifdef LCLCocoa}, CocoaAll, CocoaUtils{$endif};
 
 const
   ReportHint = 'Choose Copy Report to copy details you can paste into an email to support.';
@@ -57,6 +65,49 @@ begin
   if P > 0 then Result := Copy(Result, 1, P - 1);
 end;
 
+function ShowAlert(Kind: TAlertKind; const Message, Info: string;
+  const Buttons: array of string): Integer;
+{$ifdef LCLCocoa}
+var
+  Alert: NSAlert;
+  Index: Integer;
+begin
+  Alert := NSAlert.alloc.init.autorelease;
+  case Kind of
+    akInformation: Alert.setAlertStyle(NSInformationalAlertStyle);
+    akWarning: Alert.setAlertStyle(NSWarningAlertStyle);
+  else
+    Alert.setAlertStyle(NSCriticalAlertStyle);
+  end;
+  Alert.setMessageText(NSStringUtf8(Message));
+  Alert.setInformativeText(NSStringUtf8(Info));
+  for Index := 0 to High(Buttons) do
+    Alert.addButtonWithTitle(NSStringUtf8(Buttons[Index]));
+  Result := Integer(Alert.runModal) - NSAlertFirstButtonReturn;
+end;
+{$else}
+const
+  Types: array[TAlertKind] of TMsgDlgType = (mtInformation, mtWarning, mtError);
+var
+  Choices: array of Variant;
+  Index: Integer;
+begin
+  SetLength(Choices, 0);
+  for Index := 0 to High(Buttons) do
+  begin
+    SetLength(Choices, Length(Choices) + 2);
+    Choices[High(Choices) - 1] := 100 + Index;
+    Choices[High(Choices)] := Buttons[Index];
+    if Index = 0 then
+    begin
+      SetLength(Choices, Length(Choices) + 1);
+      Choices[High(Choices)] := 'IsDefault';
+    end;
+  end;
+  Result := QuestionDlg(Message, Info, Types[Kind], Choices, 0) - 100;
+end;
+{$endif}
+
 procedure ShowDiagnosticError(const Summary, Advice, Detail: string);
 var Body: string;
 begin
@@ -68,8 +119,7 @@ begin
     if Detail <> '' then
       Body := Body + LineEnding + LineEnding + 'Error: ' + RedactPaths(FirstLine(Detail));
     Body := Body + LineEnding + LineEnding + ReportHint;
-    if QuestionDlg(Summary, Body, mtError,
-      [mrOK, 'OK', 'IsDefault', mrYes, 'Copy Report'], 0) = mrYes then
+    if ShowAlert(akError, Summary, Body, ['OK', 'Copy Report']) = 1 then
       Clipboard.AsText := DiagnosticReport(Summary, Detail);
   finally
     Showing := False;
@@ -113,11 +163,10 @@ procedure CopyDiagnosticReport;
 begin
   LogDiagnostic('Report', 'Copied from the Help menu');
   Clipboard.AsText := DiagnosticReport('', '');
-  QuestionDlg('The diagnostic report is on the clipboard.',
+  ShowAlert(akInformation, 'The diagnostic report is on the clipboard.',
     'Paste it into an email to support, with a note about what you were doing. ' +
     'It lists the ' + ProductName + ' and macOS versions and recent errors, ' +
-    'not your location or settings.',
-    mtInformation, [mrOK, 'OK', 'IsDefault'], 0);
+    'not your location or settings.', ['OK']);
 end;
 
 procedure TDiagnosticExceptionHandler.HandleException(Sender: TObject; E: Exception);

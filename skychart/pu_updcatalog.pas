@@ -1054,9 +1054,8 @@ begin
   if info.installed and not info.newversion then Exit;
   if (not info.installed) and (not info.prereqok) then
   begin
-    QuestionDlg(Format(rsInstallFirst, [info.prereq]),
-      Format(rsNeedsCatalog, [info.catname, info.prereq]),
-      mtInformation, [mrOK, rsOK, 'IsDefault'], 0);
+    ShowAlert(akInformation, Format(rsInstallFirst, [info.prereq]),
+      Format(rsNeedsCatalog, [info.catname, info.prereq]), [rsOK]);
     Exit;
   end;
   FRunning := True;

@@ -98,7 +98,7 @@ def test_repeated_errors_do_not_stack_alerts() -> None:
     handler = ui[ui.index("procedure TDiagnosticExceptionHandler.HandleException") :]
     assert handler.index("RepeatSeconds") < handler.index("ShowDiagnosticError(")
     show = ui[ui.index("procedure ShowDiagnosticError") :]
-    assert show.index("if Showing then Exit;") < show.index("QuestionDlg(")
+    assert show.index("if Showing then Exit;") < show.index("ShowAlert(akError")
 
 
 def test_help_menu_copies_the_report() -> None:
