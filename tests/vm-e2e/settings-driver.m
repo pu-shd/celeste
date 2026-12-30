@@ -92,6 +92,13 @@ static void Record(NSString *name, BOOL ok, NSString *detail) {
     Log(@"%@ %@ %@", ok ? @"PASS" : @"FAIL", name, detail);
 }
 
+/// A check that couldn't run for a reason outside the app, counted apart.
+static void Skip(NSString *name, NSString *detail) {
+    [Results appendFormat:@"%@\tskip\t%@\n", name,
+        [detail stringByReplacingOccurrencesOfString:@"\n" withString:@" "]];
+    Log(@"SKIP %@ %@", name, detail);
+}
+
 static void Finish(void) {
     NSString *path = [WorkDir stringByAppendingPathComponent:
         [NSString stringWithFormat:@"%@.tsv", Phase]];
@@ -2253,8 +2260,19 @@ static void CheckDataUpdate(NSString *name, NSString *prefix, NSString *title,
                 borrowed = YES;
             if (window.title.length) [seen addObject:window.title];
         }
-        return AlertSaying(done) != nil || AlertSaying(@"couldn") != nil;
+        return AlertSaying(done) != nil || AlertSaying(@"couldn") != nil ||
+            AlertSaying(@"browser security check") != nil;
     }, ^(BOOL ended) {
+        // ap-i.net's host may ask for a browser check, which only a person
+        // can pass: the update can't be tested now, which isn't a failure.
+        NSWindow *check = AlertSaying(@"browser security check");
+        if (check) {
+            [Button(check, @"Cancel") performClick:nil];
+            Skip([NSString stringWithFormat:@"update.data_%@", name],
+                @"the server asked for a browser security check");
+            After(2, next);
+            return;
+        }
         NSWindow *alert = AlertSaying(done);
         NSWindow *failure = AlertSaying(@"couldn");
         NSMutableArray *texts = [NSMutableArray array];
@@ -2311,13 +2329,57 @@ static void CheckDataUpdateStop(void (^next)(void)) {
     });
 }
 
+/// ap-i.net's host can answer with a browser security check (a captcha)
+/// instead of the file, which waiting and retrying can't pass. The update
+/// says so at once, offers the browser and a file, and Cancel ends it
+/// quietly. The run's comet list points at a local server sending that page.
+static void CheckSecurityCheck(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    NSMenuItem *item = UpdateItem(@"comet");
+    Log(@"update security check: item %@", Plain(item.title));
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    NSDate *start = [NSDate date];
+    // Under 15 s: a retry would wait that long before the alert.
+    Until(12, ^BOOL { return AlertSaying(@"browser security check") != nil; }, ^(BOOL asked) {
+        NSTimeInterval took = -start.timeIntervalSinceNow;
+        NSWindow *alert = AlertSaying(@"browser security check");
+        NSButton *browser = Button(alert, @"Open in Browser");
+        NSButton *choose = Button(alert, @"Choose File");
+        NSButton *cancel = Button(alert, @"Cancel");
+        BOOL steps = AlertSaying(@"Save the file comets.txt") != nil;
+        [cancel performClick:nil];
+        Until(10, ^BOOL {
+            for (NSWindow *window in NSApp.windows)
+                if (window.isVisible && [window.title isEqualToString:@"Updating Comet Elements"])
+                    return NO;
+            return YES;
+        }, ^(BOOL closed) {
+            NSString *log = [NSString stringWithContentsOfFile:logPath
+                encoding:NSUTF8StringEncoding error:nil] ?: @"";
+            BOOL failure = AlertSaying(@"couldn") != nil;
+            Record(@"update.security_check",
+                item && asked && browser && choose && cancel && steps && closed && !failure &&
+                    [log containsString:@"Security check page instead of"] &&
+                    [log containsString:@"Security check: cancelled by the user"] &&
+                    ![log containsString:@"Server busy, trying again"],
+                [NSString stringWithFormat:@"asked %d after %.1fs, buttons %d%d%d, steps %d, "
+                    @"closed %d, failure alert %d", asked, took, browser != nil, choose != nil,
+                    cancel != nil, steps, closed, failure]);
+            if (failure) [Button(AlertSaying(@"couldn"), @"OK") performClick:nil];
+            After(1, next);
+        });
+    });
+}
+
 static void CheckDataUpdates(void (^next)(void)) {
     CheckDataUpdate(@"deltat", @"deltat", @"Updating Delta T", @"Delta T is up to date",
         @"Delta T", ^{
         CheckDataUpdate(@"grs", @"jupiter", @"Updating the Great Red Spot",
             @"Great Red Spot's position is up to date", @"the Great Red Spot", ^{
-            CheckDataUpdate(@"comets", @"comet", @"Updating Comet Elements",
-                @"Comet elements are up to date", @"comet elements", ^{
+            CheckSecurityCheck(^{
                 CheckDataUpdate(@"satellites", @"artificial", @"Updating Satellite Elements",
                     @"Satellite elements are up to date", @"satellite elements", ^{
                     CheckDataUpdateStop(next);

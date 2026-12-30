@@ -42,20 +42,22 @@ gone() { local state; state=$(/bin/ps -p $1 -o stat= 2>/dev/null || true); [[ -z
 
 finish() {
   local rc=$?
+  [[ -n ${WEB:-} ]] && /bin/kill -TERM $WEB 2>/dev/null || true
   for pid in $(pids); do /bin/kill -TERM $pid 2>/dev/null || true; done
   sleep 2
   for pid in $(pids); do /bin/kill -KILL $pid 2>/dev/null || true; done
   for phase in phase1 phase2; do
     [[ -f $W/$phase.tsv ]] && cat "$W/$phase.tsv" >> "$REPORT"
   done
-  local passed failed
+  local passed failed skipped
   passed=$(/usr/bin/awk -F '\t' '$2 == "ok"' "$REPORT" | /usr/bin/wc -l | tr -d ' ')
-  failed=$(/usr/bin/awk -F '\t' '$2 != "ok"' "$REPORT" | /usr/bin/wc -l | tr -d ' ')
+  skipped=$(/usr/bin/awk -F '\t' '$2 == "skip"' "$REPORT" | /usr/bin/wc -l | tr -d ' ')
+  failed=$(/usr/bin/awk -F '\t' '$2 != "ok" && $2 != "skip"' "$REPORT" | /usr/bin/wc -l | tr -d ' ')
   (( failed == 0 )) || rc=1
   if (( rc == 0 )); then
-    print "PASS: $passed settings end-to-end checks" > "$W/summary"
+    print "PASS: $passed settings end-to-end checks, $skipped skipped" > "$W/summary"
   else
-    print "FAILED: $failed of $((passed + failed)) settings end-to-end checks" > "$W/summary"
+    print "FAILED: $failed of $((passed + failed)) settings end-to-end checks, $skipped skipped" > "$W/summary"
   fi
   print "exit $rc after $((SECONDS - START))s" > "$W/done"
   exit $rc
@@ -90,12 +92,20 @@ mkdir -p "$P"
   print -r -- "[main]"
   print -r -- "version=$VERSION"
   print -r -- "ConfirmDownload=0"
+  # Comets come from a local server that answers with a browser security
+  # check page, as ap-i.net's host can, so the check needs no outside server.
+  print -r -- "CometUrlCount=1"
+  print -r -- "CometUrl1=http://127.0.0.1:8765/comets.txt"
   print -r -- "[observatory]"
   print -r -- "ObsLatitude=46.2"
   print -r -- "ObsLongitude=-6.15"
   print -r -- "ObsName=Test"
   print -r -- "ObsTZ=Etc/UTC"
 } > "$P/skychart.ini"
+mkdir -p "$W/web"
+print -r -- '<!DOCTYPE html><html><head><title>Test de sécurité / Security check...</title></head><body><div class="captcha-challenge"></div></body></html>' > "$W/web/comets.txt"
+/usr/bin/python3 -m http.server 8765 --bind 127.0.0.1 --directory "$W/web" </dev/null >"$W/web.log" 2>&1 &
+WEB=$!
 # The command server stays off, as by default. Start Celeste
 # itself, not through nohup or timeout: dyld drops DYLD_* variables when it
 # starts a protected system binary, so its child would not get the driver.
