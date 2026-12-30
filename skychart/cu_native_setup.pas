@@ -38,6 +38,14 @@ resourcestring
   rsTelescopeConnection = 'Telescope Connection';
   rsHandpad = 'Handpad';
   rsHandpadNote = 'Once connected, a mount that can move each axis is moved from here.';
+  { Update > Install object catalog, and its window, on macOS. }
+  rsManageObjectCatalog = 'Manage Object Catalog';
+  rsRemove = 'Remove';
+  rsRemoveCatalogQ = 'Remove “%s”?';
+  rsRemoveCatalogNote = 'Its files are deleted from your Mac. You can install it again at any time.';
+  rsAlsoRemoves = 'This also removes %s, which share its files.';
+  rsInstallFirst = 'Install “%s” first.';
+  rsNeedsCatalog = '“%s” needs the “%s” catalog, which isn''t installed.';
 
 type
   TSetupFitEvent = procedure(Width, Height: Integer) of object;

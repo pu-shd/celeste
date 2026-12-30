@@ -123,6 +123,11 @@ type
     procedure SetLang;
     procedure Abort;
     procedure ConsistencyCheck;
+    {$ifdef LCLCocoa}
+    { Install, update or remove Grid's catalog at Row, for the SwiftUI
+      Manage Object Catalog window (cu_updcatalog_native). }
+    procedure NativeAction(Grid: TStringGrid; Row: integer; Remove: boolean);
+    {$endif}
     property Running: boolean read FRunning;
     property cmain: Tconf_main read Fcmain write Fcmain;
     property catalog: Tcatalog read Fcatalog write Fcatalog;
@@ -138,7 +143,7 @@ var
 
 implementation
 
-uses cu_branding{$ifdef LCLCocoa}, cu_diagnostics, cu_diagnostics_ui{$endif};
+uses cu_branding{$ifdef LCLCocoa}, cu_diagnostics, cu_diagnostics_ui, cu_native_setup{$endif};
 
 const colaction=0; colinstall=1; colname=2; coldesc=3; colsize=4; colinfo=5;
 
@@ -253,6 +258,9 @@ end;
 procedure Tf_updcatalog.SetLang;
 begin
   Caption:=rsInstallObjec;
+  {$ifdef LCLCocoa}
+  Caption:=rsManageObjectCatalog;
+  {$endif}
   panel1.Caption:=rsSelectTheCat;
   TabSheetStar.Caption:=rsStars;
   TabSheetVar.Caption:=rsVariableStar2;
@@ -1022,6 +1030,49 @@ finally
   PanelDownload.Visible:=false;
 end;
 end;
+
+{$ifdef LCLCocoa}
+procedure Tf_updcatalog.NativeAction(Grid: TStringGrid; Row: integer; Remove: boolean);
+var info: TCatInfo;
+    others: string;
+begin
+  if FRunning or (Grid = nil) or (Row < 1) or (Row >= Grid.RowCount) then Exit;
+  info := TCatInfo(Grid.Objects[colinstall, Row]);
+  if info = nil then Exit;
+  // Install and Update start at once, as a Mac app's buttons do, and the
+  // progress bar can stop them; only Remove, which deletes files, asks.
+  if Remove then
+  begin
+    if not info.installed then Exit;
+    others := StringReplace(Copy(info.ListSamePathinGrid(info.grid), 2, MaxInt), ';', ', ',
+      [rfReplaceAll]);
+    if others <> '' then
+      others := ' ' + Format(rsAlsoRemoves, [others]);
+    if QuestionDlg(Format(rsRemoveCatalogQ, [info.catname]), rsRemoveCatalogNote + others,
+      mtWarning, [mrYes, rsRemove, mrCancel, rsCancel, 'IsDefault'], 0) <> mrYes then
+      Exit;
+    FRunning := True;
+    FAbort := False;
+    LogDiagnostic('Catalog install', 'Removed ' + info.catname);
+    Uninstall(info);
+    EndInstallTimer.Enabled := True;
+    Exit;
+  end;
+  if info.installed and not info.newversion then Exit;
+  if (not info.installed) and (not info.prereqok) then
+  begin
+    QuestionDlg(Format(rsInstallFirst, [info.prereq]),
+      Format(rsNeedsCatalog, [info.catname, info.prereq]),
+      mtInformation, [mrOK, rsOK, 'IsDefault'], 0);
+    Exit;
+  end;
+  FRunning := True;
+  FAbort := False;
+  if info.newversion then
+    Uninstall(info);
+  Install(info);
+end;
+{$endif}
 
 procedure Tf_updcatalog.ButtonSetupClick(Sender: TObject);
 begin
