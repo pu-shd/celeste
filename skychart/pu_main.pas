@@ -1038,7 +1038,7 @@ implementation
 
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation, cu_restart,
   {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,
-  cu_diagnostics, cu_diagnostics_ui,{$endif}
+  cu_diagnostics, cu_diagnostics_ui, cu_updcatalog_native,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -1906,6 +1906,10 @@ begin
     f_updcatalog.catalog:=catalog;
     f_updcatalog.cmain:=cfgm;
     f_updcatalog.cdb := cdcdb;
+    {$ifdef LCLCocoa}
+    // Update > Manage Object Catalog is a SwiftUI window over this one.
+    ShowUpdCatalogNative(f_updcatalog);
+    {$endif}
     f_updcatalog.ConsistencyCheck;
     if firstuse then
       Application.QueueAsyncCall(OpenUpdCatalogAsync,0)
@@ -11148,6 +11152,10 @@ begin
   //Menu Update
   SubUpdate.Caption := rsUpdate1;
   MenuUpdCatalog.Caption := rsInstallObjec;
+  {$ifdef LCLCocoa}
+  // It installs, updates and removes catalogs, so on macOS it is named so.
+  MenuUpdCatalog.Caption := rsManageObjectCatalog;
+  {$endif}
   MenuUpdSoft.Caption := rsSearchSoftwa;
   MenuUpdDeltaT.Caption:= rsDeltatRecent;
   MenuUpdGrs.Caption := rsJupiterGRSLo;

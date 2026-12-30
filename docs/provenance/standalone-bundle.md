@@ -1128,3 +1128,23 @@ file, and it writes the home folder as `~`. Other systems keep upstream's
 messages.
 
 The prior reviewed blob was `1fefc4ab49a8a1bbebf0dc7335b694b1e1efaa6e` for `pu_main.pas`.
+
+## Manage Object Catalog is a SwiftUI window
+
+Update > Install object catalog installs, updates and removes catalogs, and
+its window spreads them over seven grids whose state shows only as a
+colored cell, with Yes/No questions and Open Catalog Setup and Close
+buttons. On macOS, under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` names
+the menu item Manage Object Catalog and attaches `cu_updcatalog_native`,
+which shows the window as `skychart/macos/ManageCatalogs.swift`: a sidebar
+of kinds, a row per catalog with Install, Update or Remove…, an info
+popover with its versions and web page, and a progress bar with Stop. The
+Lazarus window stays, hidden, and does the work through
+`Tf_updcatalog.NativeAction`, added to `skychart/pu_updcatalog.pas`;
+Install and Update start at once and only Remove asks. The window title
+follows the menu, and Open Catalog Setup and Close are not offered.
+`skychart/Makefile.in` builds the new Swift file. Other systems keep the
+Lazarus window and its buttons.
+
+The prior reviewed blobs were `b16c7afd1acf35aa4456b892e4b2d48ef82de23a` for
+`pu_main.pas` and `647f67445b20ad9c130fff8bad3d71c2656f6f8f` for `Makefile.in`.
