@@ -2143,6 +2143,46 @@ static void CheckLiveFov(void (^next)(void)) {
 /// View > Solar System Information shows a SwiftUI sidebar beside the
 /// picture: a view list, the time bar's buttons and the window's options.
 /// Picking Jupiter changes the view; Play turns into Pause while time plays.
+/// Help > Copy Diagnostic Report puts a report on the clipboard and says so.
+/// The report gives the versions and the always-on log (each launch is
+/// logged), and the home folder appears only as ~.
+static void CheckDiagnostics(void (^next)(void)) {
+    [[NSPasteboard generalPasteboard] clearContents];
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    // The confirmation is modal, so its check runs from a timer while the
+    // menu action waits for it.
+    After(2, ^{
+        NSWindow *alert = nil;
+        for (NSWindow *window in NSApp.windows) {
+            if (!window.isVisible || !Button(window, @"OK")) continue;
+            for (NSTextField *text in ViewsOf(window, [NSTextField class]))
+                if ([text.stringValue containsString:@"clipboard"]) alert = window;
+        }
+        NSString *report =
+            [[NSPasteboard generalPasteboard] stringForType:NSPasteboardTypeString] ?: @"";
+        NSString *log = [NSString stringWithContentsOfFile:logPath
+                                                  encoding:NSUTF8StringEncoding
+                                                     error:nil] ?: @"";
+        BOOL ok = alert && [report hasPrefix:@"Celeste diagnostic report"] &&
+            [report containsString:@"\nmacOS "] && [report containsString:@"Recent events:"] &&
+            [report containsString:@"Started: Celeste"] &&
+            ![report containsString:[home stringByAppendingString:@"/"]] &&
+            [log containsString:@"Report: Copied from the Help menu"];
+        Record(@"help.copy_diagnostic_report", ok,
+            [NSString stringWithFormat:@"alert %@, report %lu chars, first line %@, log %lu bytes",
+                alert ? @"yes" : @"no", (unsigned long)report.length,
+                [report componentsSeparatedByString:@"\n"].firstObject,
+                (unsigned long)log.length]);
+        NSButton *button = Button(alert, @"OK");
+        if (button) MouseClick(button);
+        After(1, next);
+    });
+    if (!OpenMenuItem(@"Help", @"Copy Diagnostic Report"))
+        Record(@"help.copy_diagnostic_report_item", NO, @"no Help > Copy Diagnostic Report");
+}
+
 static void CheckPlanetInfo(void (^next)(void)) {
     OpenMenuItem(@"View", @"Solar System Information");
     After(3, ^{
@@ -2353,11 +2393,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckPlanetInfo(^{ CheckCustomizeToolbar(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckPlanetInfo(^{ CheckDiagnostics(^{ CheckCustomizeToolbar(^{
                     CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckTelescopeConnection(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); }); }); });
-                }); }); }); }); }); }); }); }); }); });
+                }); }); }); }); }); }); }); }); }); }); });
             }
         });
     });

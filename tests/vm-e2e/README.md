@@ -55,6 +55,9 @@ inside it:
   View Neighbor and no Close button, and is unavailable with no number typed;
   a catalog number that does not exist is said in the panel, with no alert;
   the panel closes;
+- Help > Copy Diagnostic Report puts a report on the clipboard and says so;
+  the report gives the Celeste and macOS versions and the always-on log,
+  which records each launch, and shows the home folder only as `~`;
 - Object Details has its buttons in a bar along the bottom, and View Neighbor
   opens Neighbor Information without a Close button;
 - Edit > Find has Command-F and puts the cursor in the chart window's search
