@@ -1109,3 +1109,22 @@ update window carry the release notes, so `skychart/pu_main.pas` makes
 The profile is still migrated, and other systems keep upstream's window.
 
 The prior reviewed blob was `c5a6fe8dac2ae4a7e1be71a83f54751edd78216b` for `pu_main.pas`.
+
+## Errors offer a diagnostic report
+
+A failure while unpacking or adding a downloaded catalog escaped
+`Tf_updcatalog.DownloadComplete`, which the download thread runs through
+`Synchronize`. The thread caught it and reported it as "Download error"
+although the download had worked, and nothing was recorded unless verbose
+tracing was on. On macOS, under `{$ifdef LCLCocoa}`,
+`skychart/pu_updcatalog.pas` now names the failed step (download, unpack,
+add to charts) through `cu_diagnostics_ui`, and a user's Abort is logged
+rather than reported. `skychart/cu_httpdownload.pas` adds the exception
+class to the error text. `skychart/pu_main.pas` starts the always-on log in
+the profile folder once it is known, routes unhandled and startup errors to
+the same alert, and adds Help > Copy Diagnostic Report. The report holds
+versions, the problem and recent log lines. It never reads the settings
+file, and it writes the home folder as `~`. Other systems keep upstream's
+messages.
+
+The prior reviewed blob was `1fefc4ab49a8a1bbebf0dc7335b694b1e1efaa6e` for `pu_main.pas`.

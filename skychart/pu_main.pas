@@ -557,6 +557,7 @@ type
     procedure SetNativeToolbarCatalog;
     procedure NativeToolbarCustomized(Lines: TStrings);
     procedure MenuCustomizeToolbarClick(Sender: TObject);
+    procedure MenuCopyDiagnosticsClick(Sender: TObject);
     procedure OpenExtraTools(Bar: integer);
     procedure ExtraToolsApply(Top, Left, Right: TStrings);
     procedure MenuCustomizeExtraToolsClick(Sender: TObject);
@@ -1036,7 +1037,8 @@ implementation
 {$R *.lfm}
 
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation, cu_restart,
-  {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,{$endif}
+  {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,
+  cu_diagnostics, cu_diagnostics_ui,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -1927,7 +1929,13 @@ begin
     on E: Exception do
     begin
       WriteTrace('Initialization error: ' + E.Message);
+      {$ifdef LCLCocoa}
+      ShowDiagnosticError(ProductName + ' couldn''t finish opening your charts.',
+        'Quit and reopen ' + ProductName + '. Keep only one copy of ' + ProductName +
+        ' open, since copies share your settings.', ExceptionDetail(E));
+      {$else}
       MessageDlg('Initialization error: ' + E.Message, mtError, [mbClose], 0);
+      {$endif}
     end;
   end;
   if VerboseMsg then
@@ -3016,6 +3024,12 @@ begin
     PopupToolbar1.OnClick := PopupCustomizeClick;
     CocoaConfigMenu.appMenu.customMenus := MacMenu;
     MenuHelpAbout.Visible := False;
+    // Help > Copy Diagnostic Report, after Report a problem, puts the
+    // versions and recent errors on the clipboard for a support email.
+    MacItem := TMenuItem.Create(Self);
+    MacItem.Caption := 'Copy Diagnostic Report';
+    MacItem.OnClick := MenuCopyDiagnosticsClick;
+    SubHelp.Insert(MenuBugReport.MenuIndex + 1, MacItem);
     // Quit in the app menu (Command-Q) closes the app through the same
     // CloseQuery path, so File > Exit and its separator are redundant.
     MenuExit.Visible := False;
@@ -3288,6 +3302,12 @@ begin
     if VerboseMsg then
       debugln(step);
     InitTrace;
+    {$ifdef LCLCocoa}
+    // Always on, unlike the trace: errors on a user's Mac leave a record
+    // and Help > Copy Diagnostic Report can send it.
+    DiagnosticsInit(privatedir, GetUserDir);
+    InstallDiagnosticExceptionHandler;
+    {$endif}
     if isAdmin then WriteTrace(basecaption);
     WriteTrace('Program version : ' + ProductBuildLabel(RevisionStr));
     WriteTrace('Program compiled: ' + compile_time);
@@ -3502,9 +3522,15 @@ begin
     on E: Exception do
     begin
       WriteTrace(step + ': ' + E.Message);
+      {$ifdef LCLCocoa}
+      ShowDiagnosticError(ProductName + ' couldn''t start.',
+        'Open ' + ProductName + ' again. If it still won''t start, send the report to support.',
+        'Step: ' + step + LineEnding + ExceptionDetail(E));
+      {$else}
       MessageDlg(step + ': ' + E.Message + crlf + rsSomethingGoW +
         crlf + rsPleaseTryToR,
         mtError, [mbAbort], 0);
+      {$endif}
       Halt;
     end;
   end;
@@ -14281,6 +14307,11 @@ begin
   f_edittoolbar.LoadToolbar(3, configrightbar);
   f_edittoolbar.ActivateToolbar;
   ViewTopPanel;
+end;
+
+procedure Tf_main.MenuCopyDiagnosticsClick(Sender: TObject);
+begin
+  CopyDiagnosticReport;
 end;
 
 procedure Tf_main.MenuCustomizeToolbarClick(Sender: TObject);
