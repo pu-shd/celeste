@@ -80,6 +80,7 @@ struct ManageCatalogs: View {
                             .fill(kind == index ? Color.accentColor.opacity(0.18) : Color.clear))
                 }
                 .buttonStyle(PlainButtonStyle())
+                .background(ViewMarker(identifier: "catalogs.kind.\(index)"))
                 .accessibilityIdentifier("catalogs.kind.\(index)")
             }
         }
@@ -212,25 +213,31 @@ private struct CatalogItemRow: View {
         .contextMenu { menu }
     }
 
+    /// The row's action, as a Mac push button: Install, Update, or Remove…
+    /// beside the installed mark.
     @ViewBuilder private var action: some View {
         switch catalog.state {
         case .install, .prerequisite:
-            Button("Install") { run("NativeInstall") }
-                .disabled(busy || catalog.state == .prerequisite)
-                .accessibilityIdentifier("catalogs.install.\(catalog.name)")
+            push("Install", "install", enabled: catalog.state == .install) { run("NativeInstall") }
         case .update:
-            Button("Update") { run("NativeInstall") }
-                .disabled(busy)
-                .accessibilityIdentifier("catalogs.update.\(catalog.name)")
+            push("Update", "update", enabled: true) { run("NativeInstall") }
         case .installed:
             HStack(spacing: 8) {
                 Label("Installed", systemImage: "checkmark.circle.fill")
                     .labelStyle(InstalledLabelStyle())
-                Button("Remove…") { run("NativeRemove") }
-                    .disabled(busy)
-                    .accessibilityIdentifier("catalogs.remove.\(catalog.name)")
+                push("Remove…", "remove", enabled: true) { run("NativeRemove") }
             }
         }
+    }
+
+    private func push(_ title: String, _ kind: String, enabled: Bool, _ action: @escaping () -> Void)
+        -> some View
+    {
+        SetupNSButton(
+            title: title, identifier: "catalogs.\(kind).\(catalog.name)", checkbox: false,
+            isOn: false, enabled: enabled && !busy
+        ) { _ in action() }
+        .fixedSize()
     }
 
     @ViewBuilder private var menu: some View {
@@ -345,5 +352,25 @@ private struct ProgressFooter: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .accessibilityIdentifier("catalogs.progress")
+    }
+}
+
+/// An empty view named identifier, behind a SwiftUI control, so tests can
+/// find the control's place in the window. Clicks pass through it.
+private struct ViewMarker: NSViewRepresentable {
+    let identifier: String
+
+    final class Marker: NSView {
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    }
+
+    func makeNSView(context: Context) -> NSView {
+        let view = Marker()
+        view.identifier = NSUserInterfaceItemIdentifier(identifier)
+        return view
+    }
+
+    func updateNSView(_ view: NSView, context: Context) {
+        view.identifier = NSUserInterfaceItemIdentifier(identifier)
     }
 }

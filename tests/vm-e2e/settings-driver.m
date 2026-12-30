@@ -2183,25 +2183,12 @@ static void CheckDiagnostics(void (^next)(void)) {
         Record(@"help.copy_diagnostic_report_item", NO, @"no Help > Copy Diagnostic Report");
 }
 
-/// The accessibility element under root whose identifier is identifier.
-/// SwiftUI buttons have no view of their own, so they are found this way.
-static id AXFind(id root, NSString *identifier, int depth) {
-    if (!root || depth > 60) return nil;
-    if ([root respondsToSelector:@selector(accessibilityIdentifier)] &&
-        [[root accessibilityIdentifier] isEqualToString:identifier])
-        return root;
-    if (![root respondsToSelector:@selector(accessibilityChildren)]) return nil;
-    for (id child in [root accessibilityChildren]) {
-        id found = AXFind(child, identifier, depth + 1);
-        if (found) return found;
-    }
-    return nil;
-}
-
-static BOOL AXPress(NSWindow *window, NSString *identifier) {
-    id element = AXFind(window, identifier, 0);
-    if (!element) return NO;
-    return [element accessibilityPerformPress];
+/// Clicks the view named identifier in window, if it is there.
+static BOOL ClickNamed(NSWindow *window, NSString *identifier) {
+    NSView *view = Identified(window, identifier);
+    if (!view) return NO;
+    Click(window, view);
+    return YES;
 }
 
 /// Runs done(YES) once test holds, checking every second up to tries times.
@@ -2214,7 +2201,9 @@ static void Until(int tries, BOOL (^test)(void), void (^done)(BOOL)) {
 /// Update > Manage Object Catalog: a SwiftUI window with a sidebar of kinds
 /// and no Close or Open Catalog Setup button. SH 2 (15 KB) is installed
 /// with its row's Install button, then removed with Remove… and the
-/// confirmation's Remove button, and its files come and go.
+/// confirmation's Remove button, and its files come and go. The row
+/// buttons are Mac push buttons named for their catalog, and each sidebar
+/// item has an empty view named for it underneath.
 static void CheckManageCatalogs(void (^next)(void)) {
     NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
     NSString *version = [home stringByAppendingPathComponent:
@@ -2236,12 +2225,12 @@ static void CheckManageCatalogs(void (^next)(void)) {
     __block BOOL opened = NO;
     Until(40, ^BOOL {
         NSWindow *window = ModalTitled(@"Manage Object Catalog");
-        return window && AXFind(window, @"catalogs.kind.6", 0) != nil;
+        return window && Identified(window, @"catalogs.kind.6") != nil;
     }, ^(BOOL shown) {
         NSWindow *window = ModalTitled(@"Manage Object Catalog");
         int kinds = 0;
         for (int i = 0; i < 7; i++)
-            if (AXFind(window, [NSString stringWithFormat:@"catalogs.kind.%d", i], 0)) kinds++;
+            if (Identified(window, [NSString stringWithFormat:@"catalogs.kind.%d", i])) kinds++;
         SaveWindowImage(window, @"manage-catalogs.png");
         Record(@"update.manage_catalog_window",
             shown && kinds == 7 && !ShownButton(window, @"Close") &&
@@ -2249,12 +2238,12 @@ static void CheckManageCatalogs(void (^next)(void)) {
             [NSString stringWithFormat:@"window %@, kinds %d, buttons %@, %@", window.title, kinds,
                 DialogButtons(window), WindowList()]);
         if (!shown) { [window performClose:nil]; After(0.5, next); return; }
-        AXPress(window, @"catalogs.kind.3");
-        Until(10, ^BOOL { return AXFind(window, @"catalogs.install.SH 2", 0) != nil; }, ^(BOOL listed) {
+        ClickNamed(window, @"catalogs.kind.3");
+        Until(10, ^BOOL { return Identified(window, @"catalogs.install.SH 2") != nil; }, ^(BOOL listed) {
             SaveWindowImage(window, @"manage-catalogs-dso.png");
-            BOOL pressed = listed && AXPress(window, @"catalogs.install.SH 2");
+            BOOL pressed = listed && ClickNamed(window, @"catalogs.install.SH 2");
             Until(60, ^BOOL {
-                return AXFind(window, @"catalogs.remove.SH 2", 0) != nil &&
+                return Identified(window, @"catalogs.remove.SH 2") != nil &&
                     [[NSFileManager defaultManager] fileExistsAtPath:version];
             }, ^(BOOL installed) {
                 NSString *log = [NSString stringWithContentsOfFile:logPath
@@ -2278,7 +2267,7 @@ static void CheckManageCatalogs(void (^next)(void)) {
                         MouseClick(remove);
                     }
                     Until(20, ^BOOL {
-                        return AXFind(window, @"catalogs.install.SH 2", 0) != nil &&
+                        return Identified(window, @"catalogs.install.SH 2") != nil &&
                             ![[NSFileManager defaultManager] fileExistsAtPath:version];
                     }, ^(BOOL removed) {
                         Record(@"update.catalog_remove",
@@ -2289,7 +2278,7 @@ static void CheckManageCatalogs(void (^next)(void)) {
                         After(1, next);
                     });
                 });
-                AXPress(window, @"catalogs.remove.SH 2");
+                ClickNamed(window, @"catalogs.remove.SH 2");
             });
         });
     });
