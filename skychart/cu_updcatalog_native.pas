@@ -21,7 +21,7 @@ unit cu_updcatalog_native;
 interface
 
 uses
-  Classes, SysUtils, Controls, Forms, StdCtrls, ExtCtrls, Grids, pu_updcatalog;
+  Classes, SysUtils, Controls, Forms, StdCtrls, ExtCtrls, ComCtrls, Grids, pu_updcatalog;
 
 const
   { Columns of the hidden NativeCatalogs grid. }
