@@ -38,6 +38,13 @@ resourcestring
   rsTelescopeConnection = 'Telescope Connection';
   rsHandpad = 'Handpad';
   rsHandpadNote = 'Once connected, a mount that can move each axis is moved from here.';
+  { Update > Install object catalog, and its window, on macOS. }
+  rsManageObjectCatalog = 'Manage Object Catalog';
+  rsRemoveCatalogQ = 'Remove “%s”?';
+  rsRemoveCatalogNote = 'Its files are deleted from your Mac. You can install it again at any time.';
+  rsAlsoRemoves = 'This also removes %s, which share its files.';
+  rsInstallFirst = 'Install “%s” first.';
+  rsNeedsCatalog = '“%s” needs the “%s” catalog, which isn''t installed.';
 
 type
   TSetupFitEvent = procedure(Width, Height: Integer) of object;
@@ -1396,14 +1403,54 @@ begin
   end;
 end;
 
+// True when enough of the window's title bar is on a screen to drag it.
+function TitleBarOnScreen(Window: NSWindow): Boolean;
+var
+  Frame, Area: NSRect;
+  I: Integer;
+  Width, Height: Double;
+begin
+  Result := False;
+  Frame := Window.frame;
+  for I := 0 to Integer(NSScreen.screens.count) - 1 do
+  begin
+    Area := NSScreen(NSScreen.screens.objectAtIndex(I)).visibleFrame;
+    Width := Min(Frame.origin.x + Frame.size.width, Area.origin.x + Area.size.width) -
+      Max(Frame.origin.x, Area.origin.x);
+    // The title bar is the top 28 points of the frame.
+    Height := Min(Frame.origin.y + Frame.size.height, Area.origin.y + Area.size.height) -
+      Max(Frame.origin.y + Frame.size.height - 28, Area.origin.y);
+    if (Width >= 80) and (Height >= 20) then
+      Exit(True);
+  end;
+end;
+
 procedure TNativeSetup.MakeKey(Data: PtrInt);
 var
   Window: NSWindow;
+  Screen: NSScreen;
+  Frame, Area: NSRect;
 begin
   if not (FForm.Visible and FForm.HandleAllocated) then
     Exit;
   Window := NSView(FForm.Handle).window;
-  if (Window <> nil) and not Window.isKeyWindow then
+  if Window = nil then
+    Exit;
+  // LCL places a form near the active form, and with chart tabs that can be
+  // the main form parked off screen. A key window nobody can see still takes
+  // the menu bar, so the window is centred on the main screen.
+  Screen := NSScreen.mainScreen;
+  if (Screen <> nil) and not TitleBarOnScreen(Window) then
+  begin
+    Frame := Window.frame;
+    Area := Screen.visibleFrame;
+    Frame.size.width := Min(Frame.size.width, Area.size.width);
+    Frame.size.height := Min(Frame.size.height, Area.size.height);
+    Frame.origin.x := Area.origin.x + (Area.size.width - Frame.size.width) / 2;
+    Frame.origin.y := Area.origin.y + (Area.size.height - Frame.size.height) / 2;
+    Window.setFrame_display(Frame, True);
+  end;
+  if not Window.isKeyWindow then
     Window.makeKeyAndOrderFront(nil);
 end;
 

@@ -1109,3 +1109,111 @@ update window carry the release notes, so `skychart/pu_main.pas` makes
 The profile is still migrated, and other systems keep upstream's window.
 
 The prior reviewed blob was `c5a6fe8dac2ae4a7e1be71a83f54751edd78216b` for `pu_main.pas`.
+
+## Errors offer a diagnostic report
+
+A failure while unpacking or adding a downloaded catalog escaped
+`Tf_updcatalog.DownloadComplete`, which the download thread runs through
+`Synchronize`. The thread caught it and reported it as "Download error"
+although the download had worked, and nothing was recorded unless verbose
+tracing was on. On macOS, under `{$ifdef LCLCocoa}`,
+`skychart/pu_updcatalog.pas` now names the failed step (download, unpack,
+add to charts) through `cu_diagnostics_ui`, and a user's Abort is logged
+rather than reported. `skychart/cu_httpdownload.pas` adds the exception
+class to the error text. `skychart/pu_main.pas` starts the always-on log in
+the profile folder once it is known, routes unhandled and startup errors to
+the same alert, and adds Help > Copy Diagnostic Report. The report holds
+versions, the problem and recent log lines. It never reads the settings
+file, and it writes the home folder as `~`. Other systems keep upstream's
+messages.
+
+The prior reviewed blob was `1fefc4ab49a8a1bbebf0dc7335b694b1e1efaa6e` for `pu_main.pas`.
+
+## Manage Object Catalog is a SwiftUI window
+
+Update > Install object catalog installs, updates and removes catalogs, and
+its window spreads them over seven grids whose state shows only as a
+colored cell, with Yes/No questions and Open Catalog Setup and Close
+buttons. On macOS, under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` names
+the menu item Manage Object Catalog and attaches `cu_updcatalog_native`,
+which shows the window as `skychart/macos/ManageCatalogs.swift`: a sidebar
+of kinds, a row per catalog with Install, Update or Remove…, an info
+popover with its versions and web page, and a progress bar with Stop. The
+Lazarus window stays, hidden, and does the work through
+`Tf_updcatalog.NativeAction`, added to `skychart/pu_updcatalog.pas`;
+Install and Update start at once and only Remove asks. The window title
+follows the menu, and Open Catalog Setup and Close are not offered.
+`skychart/Makefile.in` builds the new Swift file. Other systems keep the
+Lazarus window and its buttons.
+
+The prior reviewed blobs were `b16c7afd1acf35aa4456b892e4b2d48ef82de23a` for
+`pu_main.pas` and `647f67445b20ad9c130fff8bad3d71c2656f6f8f` for `Makefile.in`.
+
+## macOS picks the toolbar layout
+
+On first use upstream asks for a button layout in a Layout selection
+window, and asks again, with Cancel, for a profile older than 4.3a. On
+macOS, under `{$ifdef LCLCocoa}`, `Tf_main.SelectLayout` in
+`skychart/pu_main.pas` doesn't show the window: a new profile gets the
+standard layout, which the native toolbar is built around, and an older
+profile keeps its own. Other systems keep the prompt.
+
+The prior reviewed blob was `0dcced29620b1daf823ccc9283802f334ac3470b` for `pu_main.pas`.
+
+## Update's data items show one progress window
+
+Update > DeltaT recent value, Jupiter GRS longitude, Comet elements,
+Asteroid elements and Artificial satellites open Solar System or the
+Calendar, press their download buttons and close them again, with a
+download dialog for each file and, for some, no message at the end. On
+macOS, under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` runs each in
+the window of the new `cu_update_progress` unit
+(`skychart/macos/UpdateProgress.swift`, which `skychart/Makefile.in`
+builds): a step, a progress bar and Stop, on the threaded downloader. A
+download lands beside the file it replaces, so a failure keeps the old
+data, and a native alert then says what was updated, or the diagnostic
+alert what failed. Comets, asteroids and the Great Red Spot still load
+through the Solar System page, which stays hidden. The diagnostic alert
+and the catalog window's prerequisite notice become native alerts
+(`skychart/pu_updcatalog.pas`). ap-i.net's host answers 503 to bursts of
+requests, so on macOS `skychart/cu_httpdownload.pas` reads a file's size
+from its GET rather than a HEAD request first, one request a file, and a
+busy server is retried after 15 and 45 seconds. Other systems keep
+upstream's path.
+
+The prior reviewed blobs were `227fd3197c6f49718f6117fdee33f6fbfff9db19` for
+`pu_main.pas` and `f6c4a81e5e2033695c69e813e310aa63ec224c85` for `Makefile.in`.
+
+## Update's data items get past the server's security check by hand
+
+ap-i.net's host can answer a download with o2switch's browser security
+check, a captcha page titled "Test de sécurité / Security check", for any
+client, protocol or network. Waiting and asking again doesn't pass a check
+made for a person. On macOS `cu_update_progress` recognises the page,
+doesn't retry it, and offers Open in Browser and Choose File…: the user
+passes the check in a browser, saves the file, and the update goes on with
+it. Optional files are skipped rather than asked for, so under
+`{$ifdef LCLCocoa}` `skychart/pu_main.pas` marks the asteroid light curves
+and the satellite magnitudes optional, and uses a satellite file a browser
+already unpacked as it is. Other systems keep upstream's path.
+
+The prior reviewed blob was `5a9e73e1fac356954ad511e22abddfad63d1919d` for
+`pu_main.pas`.
+
+## The Clock is a native window, and two menu items are tidied
+
+QA found View > Clock a red-on-black tool window under a light title bar,
+its proportional digits shifting as the seconds changed. On macOS, under
+`{$ifdef LCLCocoa}`, `skychart/pu_clock.pas` moves its labels to a panel
+shown as the new SwiftUI layout `skychart/macos/ClockFace.swift` (which
+`skychart/Makefile.in` builds): a standard window in the system's colours
+with monospaced digits. The colour box for the red face is hidden there. In
+`skychart/pu_main.pas` the Update menu's Jupiter GRS longitude item drops the
+colon its caption shares with Solar System's label, and View > Tool box >
+All configuration options, upstream's panel of settings that macOS keeps in
+Settings and the Chart menu, is hidden with its F9 key. Other systems keep
+upstream's clock and menus.
+
+The prior reviewed blobs were `bbeda2407a37d5b44a932ad401ec5a62db0eec55` for
+`pu_clock.pas`, `197264a7af65f8d339366b757a74d8b91b6e7eec` for `pu_main.pas`
+and `219ba15c693000be7bb1d7a7e8729c6b16f126b5` for `Makefile.in`.

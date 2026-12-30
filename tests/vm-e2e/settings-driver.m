@@ -92,6 +92,13 @@ static void Record(NSString *name, BOOL ok, NSString *detail) {
     Log(@"%@ %@ %@", ok ? @"PASS" : @"FAIL", name, detail);
 }
 
+/// A check that couldn't run for a reason outside the app, counted apart.
+static void Skip(NSString *name, NSString *detail) {
+    [Results appendFormat:@"%@\tskip\t%@\n", name,
+        [detail stringByReplacingOccurrencesOfString:@"\n" withString:@" "]];
+    Log(@"SKIP %@ %@", name, detail);
+}
+
 static void Finish(void) {
     NSString *path = [WorkDir stringByAppendingPathComponent:
         [NSString stringWithFormat:@"%@.tsv", Phase]];
@@ -1961,6 +1968,8 @@ static void CheckNeighborWindow(void (^next)(void)) {
     });
 }
 
+static NSMenuItem *UpdateItem(NSString *prefix);
+
 /// View > Clock opens the clock beside the chart without LCL's "Can not
 /// focus" error: with the charts in window tabs the main form is hidden, so
 /// the chart's window takes the focus back instead.
@@ -1976,6 +1985,29 @@ static void CheckClock(void (^next)(void)) {
         if (done) return;
         done = YES;
         NSWindow *shown = WindowTitled(@"Clock");
+        if (shown) SaveWindowImage(shown, @"clock.png");
+        // QA found a red-on-black tool window under a light title bar; it is
+        // now a standard window showing the SwiftUI clock.
+        BOOL hosted = NO;
+        for (NSView *view in ViewsOf(shown, [NSView class]))
+            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
+        BOOL utility = (shown.styleMask & NSWindowStyleMaskUtilityWindow) != 0;
+        Record(@"view.clock_native", shown && hosted && !utility,
+            [NSString stringWithFormat:@"hosted %d, utility %d", hosted, utility]);
+        // Tool box > All configuration options is upstream's settings panel,
+        // which macOS keeps in Settings; the GRS item had a stray colon.
+        BOOL allConfig = NO, toolbox = NO;
+        NSMenuItem *box = ViewItem(@"tool box");
+        for (NSMenuItem *item in box.submenu.itemArray) {
+            toolbox = YES;
+            if (!item.isHidden && [Plain(item.title) hasPrefix:@"All configuration"]) allConfig = YES;
+        }
+        Record(@"view.toolbox_no_all_config", toolbox && !allConfig,
+            [NSString stringWithFormat:@"tool box %d, all configuration shown %d", toolbox,
+                allConfig]);
+        NSMenuItem *grs = UpdateItem(@"jupiter grs");
+        Record(@"update.grs_caption", grs && ![grs.title hasSuffix:@":"],
+            [NSString stringWithFormat:@"title %@", grs.title]);
         NSWindow *modal = NSApp.modalWindow;
         NSWindow *key = NSApp.keyWindow;
         Record(@"view.clock", shown && !modal,
@@ -2143,6 +2175,334 @@ static void CheckLiveFov(void (^next)(void)) {
 /// View > Solar System Information shows a SwiftUI sidebar beside the
 /// picture: a view list, the time bar's buttons and the window's options.
 /// Picking Jupiter changes the view; Play turns into Pause while time plays.
+/// Help > Copy Diagnostic Report puts a report on the clipboard and says so.
+/// The report gives the versions and the always-on log (each launch is
+/// logged), and the home folder appears only as ~.
+static void CheckDiagnostics(void (^next)(void)) {
+    [[NSPasteboard generalPasteboard] clearContents];
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    // The confirmation is modal, so its check runs from a timer while the
+    // menu action waits for it.
+    After(2, ^{
+        NSWindow *alert = nil;
+        for (NSWindow *window in NSApp.windows) {
+            if (!window.isVisible || !Button(window, @"OK")) continue;
+            for (NSTextField *text in ViewsOf(window, [NSTextField class]))
+                if ([text.stringValue containsString:@"clipboard"]) alert = window;
+        }
+        NSString *report =
+            [[NSPasteboard generalPasteboard] stringForType:NSPasteboardTypeString] ?: @"";
+        NSString *log = [NSString stringWithContentsOfFile:logPath
+                                                  encoding:NSUTF8StringEncoding
+                                                     error:nil] ?: @"";
+        BOOL ok = alert && [report hasPrefix:@"Celeste diagnostic report"] &&
+            [report containsString:@"\nmacOS "] && [report containsString:@"Recent events:"] &&
+            [report containsString:@"Started: Celeste"] &&
+            ![report containsString:[home stringByAppendingString:@"/"]] &&
+            [log containsString:@"Report: Copied from the Help menu"];
+        Record(@"help.copy_diagnostic_report", ok,
+            [NSString stringWithFormat:@"alert %@, report %lu chars, first line %@, log %lu bytes",
+                alert ? @"yes" : @"no", (unsigned long)report.length,
+                [report componentsSeparatedByString:@"\n"].firstObject,
+                (unsigned long)log.length]);
+        NSButton *button = Button(alert, @"OK");
+        // A posted click doesn't reach NSAlert buttons; press it directly.
+        [button performClick:nil];
+        After(1, next);
+    });
+    if (!OpenMenuItem(@"Help", @"Copy Diagnostic Report"))
+        Record(@"help.copy_diagnostic_report_item", NO, @"no Help > Copy Diagnostic Report");
+}
+
+/// Clicks the view named identifier in window, if it is there.
+static BOOL ClickNamed(NSWindow *window, NSString *identifier) {
+    NSView *view = Identified(window, identifier);
+    if (!view) return NO;
+    Click(window, view);
+    return YES;
+}
+
+/// Runs done(YES) once test holds, checking every second up to tries times.
+static void Until(int tries, BOOL (^test)(void), void (^done)(BOOL)) {
+    if (test()) { done(YES); return; }
+    if (tries <= 0) { done(NO); return; }
+    After(1, ^{ Until(tries - 1, test, done); });
+}
+
+/// Update > Manage Object Catalog: a SwiftUI window with a sidebar of kinds
+/// and no Close or Open Catalog Setup button. SH 2 (15 KB) is installed
+/// with its row's Install button, then removed with Remove… and the
+/// confirmation's Remove button, and its files come and go. The row
+/// buttons are Mac push buttons named for their catalog, and each sidebar
+/// item has an empty view named for it underneath.
+/// Update's item whose plain title, in lower case, begins with prefix.
+static NSMenuItem *UpdateItem(NSString *prefix) {
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        if (![Plain(top.title) isEqualToString:@"Update"]) continue;
+        [top.submenu update];
+        for (NSMenuItem *item in top.submenu.itemArray)
+            if ([Plain(item.title).lowercaseString hasPrefix:prefix]) return item;
+    }
+    return nil;
+}
+
+/// A visible alert whose text includes text, or nil.
+static NSWindow *AlertSaying(NSString *text) {
+    for (NSWindow *window in NSApp.windows) {
+        if (!window.isVisible) continue;
+        for (NSTextField *field in ViewsOf(window, [NSTextField class]))
+            if ([field.stringValue containsString:text]) return window;
+    }
+    return nil;
+}
+
+/// Runs Update > item (by title prefix) and waits for the alert that ends it.
+/// Upstream opened Solar System or the Calendar for these and closed them
+/// again, with a download dialog per file; QA could not tell what happened.
+/// Now one "Updating …" window shows the steps, nothing else opens, and an
+/// alert says what was updated.
+static void CheckDataUpdate(NSString *name, NSString *prefix, NSString *title,
+    NSString *done, NSString *what, void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    NSMenuItem *item = UpdateItem(prefix);
+    Log(@"update %@: item %@", name, Plain(item.title));
+    __block BOOL progress = NO, borrowed = NO;
+    __block NSMutableSet *seen = [NSMutableSet set];
+    // The item runs the whole update and its alert before it returns, so the
+    // watch starts first and the item runs from a timer.
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    Until(180, ^BOOL {
+        for (NSWindow *window in NSApp.windows) {
+            if (!window.isVisible) continue;
+            if ([window.title isEqualToString:title]) progress = YES;
+            if ([window.title hasPrefix:@"Solar System"] || [window.title hasPrefix:@"Calendar"] ||
+                [window.title hasPrefix:@"Date, Time"])
+                borrowed = YES;
+            if (window.title.length) [seen addObject:window.title];
+        }
+        return AlertSaying(done) != nil || AlertSaying(@"couldn") != nil ||
+            AlertSaying(@"browser security check") != nil;
+    }, ^(BOOL ended) {
+        // ap-i.net's host may ask for a browser check, which only a person
+        // can pass: the update can't be tested now, which isn't a failure.
+        NSWindow *check = AlertSaying(@"browser security check");
+        if (check) {
+            [Button(check, @"Cancel") performClick:nil];
+            Skip([NSString stringWithFormat:@"update.data_%@", name],
+                @"the server asked for a browser security check");
+            After(2, next);
+            return;
+        }
+        NSWindow *alert = AlertSaying(done);
+        NSWindow *failure = AlertSaying(@"couldn");
+        NSMutableArray *texts = [NSMutableArray array];
+        for (NSTextField *field in ViewsOf(alert ?: failure, [NSTextField class]))
+            if (field.stringValue.length) [texts addObject:field.stringValue];
+        NSString *log = [NSString stringWithContentsOfFile:logPath
+            encoding:NSUTF8StringEncoding error:nil] ?: @"";
+        // A small file can download between two looks; the window logs its
+        // title as it opens.
+        if ([log containsString:[@"Update: " stringByAppendingString:title]]) progress = YES;
+        Record([NSString stringWithFormat:@"update.data_%@", name],
+            item && ended && alert && progress && !borrowed &&
+                [log containsString:[what stringByAppendingString:@" updated"]],
+            [NSString stringWithFormat:@"item %@, progress %d, borrowed %d, texts %@, windows %@",
+                Plain(item.title), progress, borrowed, [texts componentsJoinedByString:@" | "],
+                [seen.allObjects componentsJoinedByString:@", "]]);
+        // A posted click doesn't reach NSAlert buttons; press it directly.
+        NSButton *ok = Button(alert ?: failure, @"OK");
+        [ok performClick:nil];
+        After(1, next);
+    });
+}
+
+/// Stop ends an update with no alert: the window closes and the log says so.
+static void CheckDataUpdateStop(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    NSMenuItem *item = UpdateItem(@"asteroid");
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    __block NSWindow *window = nil;
+    Until(20, ^BOOL {
+        for (NSWindow *candidate in NSApp.windows)
+            if (candidate.isVisible && [candidate.title isEqualToString:@"Updating Asteroid Elements"])
+                window = candidate;
+        return window && Identified(window, @"update.stop") != nil;
+    }, ^(BOOL shown) {
+        NSButton *stop = (NSButton *)Identified(window, @"update.stop");
+        [stop performClick:nil];
+        Until(30, ^BOOL { return !window.isVisible; }, ^(BOOL closed) {
+            NSString *log = [NSString stringWithContentsOfFile:logPath
+                encoding:NSUTF8StringEncoding error:nil] ?: @"";
+            BOOL alert = AlertSaying(@"Asteroid elements are up to date") != nil ||
+                AlertSaying(@"couldn") != nil;
+            Record(@"update.data_stop",
+                item && shown && closed && !alert &&
+                    [log containsString:@"asteroid elements: stopped by the user"],
+                [NSString stringWithFormat:@"item %@, shown %d, closed %d, alert %d",
+                    Plain(item.title), shown, closed, alert]);
+            for (NSWindow *other in NSApp.windows) {
+                NSButton *ok = other.isVisible ? Button(other, @"OK") : nil;
+                if (ok && alert) [ok performClick:nil];
+            }
+            After(1, next);
+        });
+    });
+}
+
+/// ap-i.net's host can answer with a browser security check (a captcha)
+/// instead of the file, which waiting and retrying can't pass. The update
+/// says so at once, offers the browser and a file, and Cancel ends it
+/// quietly. The run's comet list points at a local server sending that page.
+static void CheckSecurityCheck(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    NSMenuItem *item = UpdateItem(@"comet");
+    Log(@"update security check: item %@", Plain(item.title));
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    NSDate *start = [NSDate date];
+    // Under 15 s: a retry would wait that long before the alert.
+    Until(12, ^BOOL { return AlertSaying(@"browser security check") != nil; }, ^(BOOL asked) {
+        NSTimeInterval took = -start.timeIntervalSinceNow;
+        NSWindow *alert = AlertSaying(@"browser security check");
+        NSButton *browser = Button(alert, @"Open in Browser");
+        NSButton *choose = Button(alert, @"Choose File");
+        NSButton *cancel = Button(alert, @"Cancel");
+        BOOL steps = AlertSaying(@"Save the file comets.txt") != nil;
+        [cancel performClick:nil];
+        Until(10, ^BOOL {
+            for (NSWindow *window in NSApp.windows)
+                if (window.isVisible && [window.title isEqualToString:@"Updating Comet Elements"])
+                    return NO;
+            return YES;
+        }, ^(BOOL closed) {
+            NSString *log = [NSString stringWithContentsOfFile:logPath
+                encoding:NSUTF8StringEncoding error:nil] ?: @"";
+            BOOL failure = AlertSaying(@"couldn") != nil;
+            Record(@"update.security_check",
+                item && asked && browser && choose && cancel && steps && closed && !failure &&
+                    [log containsString:@"Security check page instead of"] &&
+                    [log containsString:@"Security check: cancelled by the user"] &&
+                    ![log containsString:@"Server busy, trying again"],
+                [NSString stringWithFormat:@"asked %d after %.1fs, buttons %d%d%d, steps %d, "
+                    @"closed %d, failure alert %d", asked, took, browser != nil, choose != nil,
+                    cancel != nil, steps, closed, failure]);
+            if (failure) [Button(AlertSaying(@"couldn"), @"OK") performClick:nil];
+            After(1, next);
+        });
+    });
+}
+
+static void CheckDataUpdates(void (^next)(void)) {
+    CheckDataUpdate(@"deltat", @"deltat", @"Updating Delta T", @"Delta T is up to date",
+        @"Delta T", ^{
+        CheckDataUpdate(@"grs", @"jupiter", @"Updating the Great Red Spot",
+            @"Great Red Spot's position is up to date", @"the Great Red Spot", ^{
+            CheckSecurityCheck(^{
+                CheckDataUpdate(@"satellites", @"artificial", @"Updating Satellite Elements",
+                    @"Satellite elements are up to date", @"satellite elements", ^{
+                    CheckDataUpdateStop(next);
+                });
+            });
+        });
+    });
+}
+
+static void CheckManageCatalogs(void (^next)(void)) {
+    Log(@"manage catalogs: start");
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *version = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/catalog/sh2/SH 2_version.txt"];
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    BOOL renamed = NO, oldName = NO;
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        if (![Plain(top.title) isEqualToString:@"Update"]) continue;
+        for (NSMenuItem *item in top.submenu.itemArray) {
+            if ([Plain(item.title) isEqualToString:@"Manage Object Catalog"]) renamed = YES;
+            if ([Plain(item.title) hasPrefix:@"Install object catalog"]) oldName = YES;
+        }
+    }
+    Record(@"update.manage_catalog_menu", renamed && !oldName,
+        [NSString stringWithFormat:@"renamed %d, old name %d", renamed, oldName]);
+    // The catalog list downloads as the window first shows, in a modal
+    // dialog, so the checks run from timers.
+    __block BOOL opened = NO;
+    Until(40, ^BOOL {
+        NSWindow *window = ModalTitled(@"Manage Object Catalog");
+        return window && Identified(window, @"catalogs.kind.6") != nil;
+    }, ^(BOOL shown) {
+        NSWindow *window = ModalTitled(@"Manage Object Catalog");
+        int kinds = 0;
+        for (int i = 0; i < 7; i++)
+            if (Identified(window, [NSString stringWithFormat:@"catalogs.kind.%d", i])) kinds++;
+        SaveWindowImage(window, @"manage-catalogs.png");
+        Record(@"update.manage_catalog_window",
+            shown && kinds == 7 && !ShownButton(window, @"Close") &&
+                !ShownButton(window, @"Open Catalog Setup"),
+            [NSString stringWithFormat:@"window %@, kinds %d, buttons %@, %@", window.title, kinds,
+                DialogButtons(window), WindowList()]);
+        if (!shown) { [window performClose:nil]; After(0.5, next); return; }
+        ClickNamed(window, @"catalogs.kind.3");
+        Until(10, ^BOOL { return Identified(window, @"catalogs.install.SH 2") != nil; }, ^(BOOL listed) {
+            SaveWindowImage(window, @"manage-catalogs-dso.png");
+            BOOL pressed = listed && ClickNamed(window, @"catalogs.install.SH 2");
+            Until(60, ^BOOL {
+                return Identified(window, @"catalogs.remove.SH 2") != nil &&
+                    [[NSFileManager defaultManager] fileExistsAtPath:version];
+            }, ^(BOOL installed) {
+                NSString *log = [NSString stringWithContentsOfFile:logPath
+                    encoding:NSUTF8StringEncoding error:nil] ?: @"";
+                SaveWindowImage(window, @"manage-catalogs-installed.png");
+                Record(@"update.catalog_install",
+                    installed && [log containsString:@"Catalog install: Installed SH 2"],
+                    [NSString stringWithFormat:@"listed %d, pressed %d, installed %d", listed,
+                        pressed, installed]);
+                if (!installed) { [window performClose:nil]; After(0.5, next); return; }
+                // Remove… asks in a sheet on the window; its Remove button
+                // is pressed from a timer once the sheet is down.
+                __block NSString *question = @"";
+                __block BOOL sheet = NO;
+                After(2, ^{
+                    for (NSWindow *alert in NSApp.windows) {
+                        if (!alert.isVisible || alert == window) continue;
+                        NSButton *remove = Button(alert, @"Remove");
+                        if (!remove || !Button(alert, @"Cancel")) continue;
+                        for (NSTextField *text in ViewsOf(alert, [NSTextField class]))
+                            if ([text.stringValue hasPrefix:@"Remove"]) question = text.stringValue;
+                        sheet = window.attachedSheet == alert;
+                        // A posted click doesn't reach an NSAlert sheet's buttons.
+                        [remove performClick:nil];
+                    }
+                    Until(20, ^BOOL {
+                        return Identified(window, @"catalogs.install.SH 2") != nil &&
+                            ![[NSFileManager defaultManager] fileExistsAtPath:version];
+                    }, ^(BOOL removed) {
+                        Record(@"update.catalog_remove",
+                            removed && sheet && [question isEqualToString:@"Remove “SH 2”?"],
+                            [NSString stringWithFormat:@"question \"%@\", sheet %d, removed %d",
+                                question, sheet, removed]);
+                        [window performClose:nil];
+                        After(1, next);
+                    });
+                });
+                ClickNamed(window, @"catalogs.remove.SH 2");
+            });
+        });
+    });
+    opened = OpenMenuItem(@"Update", @"Manage Object Catalog");
+    if (!opened) Log(@"no Update > Manage Object Catalog item");
+}
+
 static void CheckPlanetInfo(void (^next)(void)) {
     OpenMenuItem(@"View", @"Solar System Information");
     After(3, ^{
@@ -2353,11 +2713,11 @@ __attribute__((constructor)) static void Start(void) {
             if (restarted) {
                 ReportRestarted();
             } else {
-                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckPlanetInfo(^{ CheckCustomizeToolbar(^{
+                CheckHiddenMenus(^{ CheckPrintPanel(^{ CheckSearchPanel(^{ CheckNeighborWindow(^{ CheckFindKeys(^{ CheckClock(^{ CheckWindowButtons(^{ CheckLiveFov(^{ CheckPlanetInfo(^{ CheckDiagnostics(^{ CheckManageCatalogs(^{ CheckDataUpdates(^{ CheckCustomizeToolbar(^{
                     CheckExtraTools(^{ CheckTelescopeSettings(^{ CheckTelescopeConnection(^{ CheckSetupWindows(^{ CheckSettingsPanes(^{
                         RestartThroughSettings();
                     }); }); }); }); });
-                }); }); }); }); }); }); }); }); }); });
+                }); }); }); }); }); }); }); }); }); }); }); }); });
             }
         });
     });

@@ -369,7 +369,7 @@
           },
           "after": {
             "mode": "100644",
-            "git_blob_sha1": "1fefc4ab49a8a1bbebf0dc7335b694b1e1efaa6e"
+            "git_blob_sha1": "44f539426325204ec309d05127b27536b9a53f22"
           },
           "upstream_before": {
             "mode": "100644",
@@ -692,7 +692,7 @@
       },
       "after": {
         "mode": "100644",
-        "git_blob_sha1": "647f67445b20ad9c130fff8bad3d71c2656f6f8f"
+        "git_blob_sha1": "a9e46b6942669e232a441c3e22582e351db9541e"
       }
     },
     "skychart/component/synapse/synautil.pas": {
@@ -5791,6 +5791,19 @@
       "after": {
         "mode": "100644",
         "git_blob_sha1": "0e7be81602ebc124e63f34c0efe812e7bfc7fd84"
+      }
+    },
+    "skychart/pu_clock.pas": {
+      "after_tag": "upstream/4.3-5070",
+      "issue": 3,
+      "evidence": "docs/provenance/standalone-bundle.md",
+      "before": {
+        "mode": "100644",
+        "git_blob_sha1": "bbeda2407a37d5b44a932ad401ec5a62db0eec55"
+      },
+      "after": {
+        "mode": "100644",
+        "git_blob_sha1": "b4cb639acfca98a1e30421ace6c7353939094e77"
       }
     }
   }

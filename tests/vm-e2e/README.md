@@ -34,7 +34,9 @@ inside it:
   measurement item and no doubled separator, and View > Tool Bar has no Edit
   tool bar (View > Customize edits the bars);
 - View > Clock opens the clock without LCL's "Can not focus" error while the
-  charts are in window tabs;
+  charts are in window tabs, as a standard window showing the SwiftUI clock
+  rather than a tool window (`clock.png`); View > Tool box has no All
+  configuration options, and Update's Jupiter GRS longitude has no colon;
 - Calendar, Mosaic and Object List have no Close button, Mosaic has no Clear
   and keeps Load and Save, and Pole precession's button reads Draw;
 - Set FOV and Position have no OK, Apply or Cancel, and moving Set FOV's
@@ -55,6 +57,29 @@ inside it:
   View Neighbor and no Close button, and is unavailable with no number typed;
   a catalog number that does not exist is said in the panel, with no alert;
   the panel closes;
+- Update > Manage Object Catalog (no longer Install object catalog) opens a
+  SwiftUI window with a sidebar of the seven kinds and no Close or Open
+  Catalog Setup button (`manage-catalogs.png`); SH 2 is installed with its
+  row's Install button and its files appear, then Remove… asks in a sheet "Remove
+  “SH 2”?" and, confirmed, its files go (`manage-catalogs-dso.png`,
+  `manage-catalogs-installed.png`);
+- Update > DeltaT recent value, Jupiter GRS longitude and Artificial
+  satellites each show one "Updating …" window, open neither Solar System nor
+  the Calendar, and end with an alert that says what was updated (the
+  diagnostics log says so too); Stop on Asteroid elements closes its window
+  with no alert and logs that the user stopped it. These need the network.
+  www.ap-i.net's host can answer any client with a browser security check (a
+  captcha page); when it does, the Delta T and Great Red Spot checks are
+  reported as skipped, and the summary counts them. Don't loop this run
+  against it;
+- Update > Comet elements gets its list from a local server (127.0.0.1:8765)
+  that sends a security check page: within 12 s, with no retry, an alert
+  says the server is asking for a browser security check and offers Open in
+  Browser, Choose File… and Cancel, with steps naming `comets.txt`; Cancel
+  closes the window with no failure alert and logs both;
+- Help > Copy Diagnostic Report puts a report on the clipboard and says so;
+  the report gives the Celeste and macOS versions and the always-on log,
+  which records each launch, and shows the home folder only as `~`;
 - Object Details has its buttons in a bar along the bottom, and View Neighbor
   opens Neighbor Information without a Close button;
 - Edit > Find has Command-F and puts the cursor in the chart window's search

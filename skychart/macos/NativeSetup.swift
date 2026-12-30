@@ -51,6 +51,8 @@ final class SetupModel: ObservableObject {
     /// Text being typed in a field, by control, until editing ends. View
     /// state lives here: the build VM's toolchain cannot expand @State.
     @Published var drafts: [String: String] = [:]
+    /// The view the content is hosted in, so a sheet can find its window.
+    weak var host: NSView?
     /// Numbers the view keeps, such as a map's zoom, by name.
     @Published var numbers: [String: Double] = [:]
     /// Pictures by control: large, so read once each time the window shows
@@ -803,6 +805,7 @@ final class NativeSetup: NSObject {
         let controls = model.controls
         hosting = NSHostingView(rootView: content.onExitCommand { controls.closeWindow() })
         super.init()
+        model.host = hosting
         // Lazarus sends keys to its focused control, and this window has
         // none, so Escape is caught here while the window is up.
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
@@ -894,6 +897,18 @@ final class NativeSetup: NSObject {
             return NativeSetup(
                 model: model, content: AnyView(PlanetInfoSidebar(model: model)),
                 refreshing: true)
+        case "updcatalog":
+            // Read twice a second as downloads progress and catalogs change.
+            return NativeSetup(
+                model: model, content: AnyView(ManageCatalogs(model: model)), refreshing: true)
+        case "clock":
+            // Read twice a second as the clock ticks.
+            return NativeSetup(
+                model: model, content: AnyView(ClockFace(model: model)), refreshing: true)
+        case "updateprogress":
+            // Read twice a second as the download goes.
+            return NativeSetup(
+                model: model, content: AnyView(UpdateProgress(model: model)), refreshing: true)
         case "telescopeconnection":
             // Read twice a second for the mount's position, lights and messages.
             return NativeSetup(

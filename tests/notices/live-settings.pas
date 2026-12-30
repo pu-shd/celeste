@@ -202,7 +202,11 @@ begin
     Application.ProcessMessages;
     Check(Counter.Applied = 9, 'closing applies a change the polls had not reached');
     Check(not Live.Timer.Enabled, 'polling stops while the window is closed');
+    // Update > Comet, Asteroid and Great Red Spot borrow Solar System and
+    // show its bar again as they finish; the next showing hides it.
+    Form.Bar.Visible := True;
     Form.Show;
+    Check(not Form.Bar.Visible, 'the bar stays hidden after other code shows it');
     Application.ProcessMessages;
     Live.Timer.Enabled := False;
     Form.Close;

@@ -153,7 +153,13 @@ try
 
     http.UserAgent:=ProductUserAgent(ProductVersion);
     http.OutputStream := nil;
+    {$ifdef LCLCocoa}
+    // One request per file: ap-i.net's host turns bursts of requests away,
+    // and the GET's Content-Length gives the size (SockMonitor).
+    FFileSize := 0;
+    {$else}
     FFileSize := HTTP_FileSize(http, Furl);
+    {$endif}
 
     http.OutputStream := FfileStream;
 
@@ -220,7 +226,13 @@ try
 
  except
   on E: Exception do begin
+    {$ifdef LCLCocoa}
+    // The class tells a network failure from an error in the caller's
+    // completion handler, which Synchronize raises here.
+    FHttpErr:=E.ClassName+': '+E.Message;
+    {$else}
     FHttpErr:=E.Message;
+    {$endif}
     FHttpResult:=false;
     if assigned(FDownloadError) then Synchronize(FDownloadError);
   end;
@@ -255,6 +267,10 @@ procedure THTTPBigDownload.SockMonitor(Sender: TObject; Writing: boolean; const 
 begin
   if not Writing then
   begin
+    {$ifdef LCLCocoa}
+    if FFileSize = 0 then
+      FFileSize := http.DownloadSize;
+    {$endif}
     FSockreadcount := FSockreadcount + len;
     HttpProgress(sender,FFileSize,FSockreadcount);
   end;

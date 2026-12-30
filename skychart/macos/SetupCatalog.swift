@@ -116,9 +116,10 @@ private struct CatalogListsPage: View {
                 SetupListButton(model: model, name: "Button2", symbol: "chevron.up")
                 SetupListButton(model: model, name: "Button3", symbol: "chevron.down")
                 Spacer()
+                // Opens Update > Manage Object Catalog, named as in the menu.
                 SetupButton(
                     model: model, name: "ButtonInstallCat2",
-                    title: model.label("ButtonInstallCat2") + "…")
+                    title: "Manage Object Catalog…")
             }
             HStack(spacing: 8) {
                 SetupNote(text: model.label("Label37"))

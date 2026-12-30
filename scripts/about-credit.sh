@@ -123,6 +123,25 @@ rm -rf -- "$test_root/bundle-layout-fixture"
 "$binary_root/versioning"
 echo "OK: product version, bundle version and upstream source identity are distinct"
 
+# Error alerts copy a diagnostic report: versions, the problem, recent events,
+# no home path; the always-on log stays small and never raises.
+rm -rf -- "$test_root/diagnostics-fixture"
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/diagnostics.pas
+# Print the program's own lines on failure, which name the failed check.
+diagnostics_out=$("$binary_root/diagnostics" "$test_root/diagnostics-fixture") || {
+  echo "$diagnostics_out" >&2; exit 1; }
+echo "$diagnostics_out" | grep -Ex "PASS: [0-9]+ diagnostics checks"
+echo "OK: diagnostic log and report"
+
+# The Update menu's downloads say their progress plainly and join element
+# files as upstream does.
+rm -rf -- "$test_root/data-updates-fixture"
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/data-updates.pas
+data_out=$("$binary_root/data-updates" "$test_root/data-updates-fixture") || {
+  echo "$data_out" >&2; exit 1; }
+echo "$data_out" | grep -Ex "PASS: [0-9]+ data update checks"
+echo "OK: data update progress and files"
+
 # Toolbars wrap their buttons onto extra rows instead of cutting them off.
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-rows.pas
 if [ "$widget" = gtk2 ]; then
@@ -157,6 +176,9 @@ if [ "$widget" = cocoa ]; then
     "$project_root/skychart/macos/SetupTelescopeConnection.swift" \
     "$project_root/skychart/macos/SetupServer.swift" \
     "$project_root/skychart/macos/PlanetInfoSidebar.swift" \
+    "$project_root/skychart/macos/ManageCatalogs.swift" \
+    "$project_root/skychart/macos/UpdateProgress.swift" \
+    "$project_root/skychart/macos/ClockFace.swift" \
     "$project_root/tools/icons/render_symbols.swift" "$project_root/tools/icons/rasterize_svg.swift"
   xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macosx11.0 -parse-as-library \
     "$project_root/skychart/macos/Symbols.swift" "$project_root/skychart/macos/SymbolMap.swift" \

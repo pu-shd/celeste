@@ -6,7 +6,8 @@ unit pu_clock;
 
 interface
 
-uses  u_constant, u_util, u_translation, u_projection, cu_planet, UScaleDPI,
+uses  {$ifdef LCLCocoa}cu_native_setup,{$endif}
+  u_constant, u_util, u_translation, u_projection, cu_planet, UScaleDPI,
   Classes, SysUtils, FileUtil, LResources, Forms, Controls, Graphics, Dialogs,
   ExtCtrls, StdCtrls, ColorBox;
 
@@ -52,6 +53,9 @@ type
   public
     { public declarations }
     cfgsc: Tconf_skychart;
+    {$ifdef LCLCocoa}
+    procedure ShowNative;
+    {$endif}
     procedure SetLang;
     procedure UpdateClock;
     property planet: Tplanet read Fplanet write Fplanet;
@@ -110,7 +114,40 @@ begin
   {$endif}
   ScaleDPI(Self);
   SetLang;
+  {$ifdef LCLCocoa}
+  ShowNative;
+  {$endif}
 end;
+
+{$ifdef LCLCocoa}
+procedure Tf_clock.ShowNative;
+var
+  Holder: TPanel;
+  Index: Integer;
+begin
+  // A window in the system style (macos/ClockFace.swift) with steady
+  // digits, in place of a red-on-black tool window under a light title
+  // bar. The labels move to a panel the layout reads; the colour box,
+  // for the red face, has no use there.
+  BorderStyle := bsSingle;
+  BorderIcons := [biSystemMenu, biMinimize];
+  // The face's black would show behind the layout's system colours.
+  Color := clDefault;
+  Panel1.Visible := False;
+  Holder := TPanel.Create(Self);
+  Holder.Name := 'Holder';
+  Holder.Caption := '';
+  Holder.BevelOuter := bvNone;
+  Holder.ParentColor := False;
+  Holder.Color := clDefault;
+  Holder.Align := alClient;
+  Holder.Parent := Self;
+  for Index := ControlCount - 1 downto 0 do
+    if Controls[Index] is TLabel then
+      Controls[Index].Parent := Holder;
+  ShowNativeSetup(Self, Holder, 'clock', rsClock, Self);
+end;
+{$endif}
 
 procedure Tf_clock.ColorBox1Change(Sender: TObject);
 begin
