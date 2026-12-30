@@ -1175,7 +1175,11 @@ data, and a native alert then says what was updated, or the diagnostic
 alert what failed. Comets, asteroids and the Great Red Spot still load
 through the Solar System page, which stays hidden. The diagnostic alert
 and the catalog window's prerequisite notice become native alerts
-(`skychart/pu_updcatalog.pas`). Other systems keep upstream's path.
+(`skychart/pu_updcatalog.pas`). ap-i.net's host answers 503 to bursts of
+requests, so on macOS `skychart/cu_httpdownload.pas` reads a file's size
+from its GET rather than a HEAD request first, one request a file, and a
+busy server is retried after 15 and 45 seconds. Other systems keep
+upstream's path.
 
 The prior reviewed blobs were `227fd3197c6f49718f6117fdee33f6fbfff9db19` for
 `pu_main.pas` and `f6c4a81e5e2033695c69e813e310aa63ec224c85` for `Makefile.in`.

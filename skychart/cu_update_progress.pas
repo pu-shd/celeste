@@ -29,7 +29,7 @@ resourcestring
   rsDownloadingOne = 'Downloading %s…';
   rsDownloadingPart = 'Downloading %s (%d of %d)…';
   rsLoadingData = 'Loading %s…';
-  rsServerBusy = 'The server is busy; trying again…';
+  rsServerBusy = 'The server is busy; trying again in %d s…';
   rsServerLimited = 'The server is busy or is limiting downloads from your network for ' +
     'now. Try again in a few hours.';
   rsCouldntUpdate = '%0:s couldn''t update %1:s.';
@@ -261,25 +261,31 @@ begin
 end;
 
 function TUpdateProgress.Download(const Url, FileName: string; Main: Tconf_main): Boolean;
+const
+  // Seconds before each retry. ap-i.net's host answers 503 to bursts of
+  // requests, so quick retries only add to the burst.
+  Waits: array[1..2] of Integer = (15, 45);
 var
-  Try_, Pause: Integer;
+  Try_, Left, Tick: Integer;
 begin
-  // A busy server answers 503 for a while (ap-i.net's host limits rates),
-  // so the download waits and tries again before it fails.
   Result := False;
   for Try_ := 1 to 3 do
   begin
     Result := DownloadOnce(Url, FileName, Main);
     if Result or FStopped or (Pos('Unavailable', FLastError) = 0) or (Try_ = 3) then
       Exit;
-    LogDiagnostic('Update', 'Server busy, trying again: ' + Url);
-    Detail(rsServerBusy);
-    for Pause := 1 to 100 * Try_ do
+    LogDiagnostic('Update', Format('Server busy, trying again in %d s: %s',
+      [Waits[Try_], Url]));
+    for Left := Waits[Try_] downto 1 do
     begin
-      Application.ProcessMessages;
-      CheckSynchronize(20);
-      if FStopped then
-        Exit;
+      Detail(Format(rsServerBusy, [Left]));
+      for Tick := 1 to 50 do
+      begin
+        Application.ProcessMessages;
+        CheckSynchronize(20);
+        if FStopped then
+          Exit;
+      end;
     end;
   end;
 end;

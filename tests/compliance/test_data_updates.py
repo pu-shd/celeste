@@ -108,3 +108,28 @@ def test_native_suite_runs_the_vectors() -> None:
     script = (ROOT / "scripts" / "about-credit.sh").read_text()
     assert "tests/notices/data-updates.pas" in script
     assert 'grep -Ex "PASS: [0-9]+ data update checks"' in script
+
+
+def test_one_request_per_file_on_macos() -> None:
+    """ap-i.net's host answers 503 to bursts of requests.
+
+    Upstream asks for each file's size with a HEAD request before the GET,
+    two requests a file. On macOS the GET's Content-Length gives the size.
+    """
+    unit = source("cu_httpdownload.pas")
+    execute = body(unit, "procedure THTTPBigDownload.Execute;")
+    cocoa = execute[execute.index("{$ifdef LCLCocoa}") : execute.index("{$else}")]
+    assert "FFileSize := 0;" in cocoa and "HTTP_FileSize" not in cocoa
+    other = execute[execute.index("{$else}") : execute.index("{$endif}", execute.index("{$else}"))]
+    assert "FFileSize := HTTP_FileSize(http, Furl);" in other
+    monitor = body(unit, "procedure THTTPBigDownload.SockMonitor(")
+    assert "FFileSize := http.DownloadSize;" in monitor
+
+
+def test_busy_server_retries_wait_long() -> None:
+    """Quick retries only add to a burst the server is turning away."""
+    unit = source("cu_update_progress.pas")
+    download = body(unit, "function TUpdateProgress.Download(")
+    assert "Waits: array[1..2] of Integer = (15, 45);" in download
+    assert "Detail(Format(rsServerBusy, [Left]));" in download
+    assert "if FStopped then" in download
