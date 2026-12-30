@@ -230,7 +230,9 @@ private struct CatalogItemRow: View {
         }
     }
 
-    private func push(_ title: String, _ kind: String, enabled: Bool, _ action: @escaping () -> Void)
+    private func push(
+        _ title: String, _ kind: String, enabled: Bool, _ action: @escaping () -> Void
+    )
         -> some View
     {
         SetupNSButton(
