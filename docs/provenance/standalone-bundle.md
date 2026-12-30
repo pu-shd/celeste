@@ -1199,3 +1199,21 @@ already unpacked as it is. Other systems keep upstream's path.
 
 The prior reviewed blob was `5a9e73e1fac356954ad511e22abddfad63d1919d` for
 `pu_main.pas`.
+
+## The Clock is a native window, and two menu items are tidied
+
+QA found View > Clock a red-on-black tool window under a light title bar,
+its proportional digits shifting as the seconds changed. On macOS, under
+`{$ifdef LCLCocoa}`, `skychart/pu_clock.pas` moves its labels to a panel
+shown as the new SwiftUI layout `skychart/macos/ClockFace.swift` (which
+`skychart/Makefile.in` builds): a standard window in the system's colours
+with monospaced digits. The colour box for the red face is hidden there. In
+`skychart/pu_main.pas` the Update menu's Jupiter GRS longitude item drops the
+colon its caption shares with Solar System's label, and View > Tool box >
+All configuration options, upstream's panel of settings that macOS keeps in
+Settings and the Chart menu, is hidden with its F9 key. Other systems keep
+upstream's clock and menus.
+
+The prior reviewed blobs were `bbeda2407a37d5b44a932ad401ec5a62db0eec55` for
+`pu_clock.pas`, `197264a7af65f8d339366b757a74d8b91b6e7eec` for `pu_main.pas`
+and `219ba15c693000be7bb1d7a7e8729c6b16f126b5` for `Makefile.in`.

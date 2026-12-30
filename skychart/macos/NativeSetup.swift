@@ -901,6 +901,10 @@ final class NativeSetup: NSObject {
             // Read twice a second as downloads progress and catalogs change.
             return NativeSetup(
                 model: model, content: AnyView(ManageCatalogs(model: model)), refreshing: true)
+        case "clock":
+            // Read twice a second as the clock ticks.
+            return NativeSetup(
+                model: model, content: AnyView(ClockFace(model: model)), refreshing: true)
         case "updateprogress":
             // Read twice a second as the download goes.
             return NativeSetup(

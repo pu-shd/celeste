@@ -3104,6 +3104,10 @@ begin
     SubToolbox.Add(MacItem);
     SubSetup.Remove(MenuToolboxConfig);
     SubToolbox.Add(MenuToolboxConfig);
+    // All configuration options is a panel of upstream's settings, which on
+    // macOS are in Settings and the Chart menu. Hidden with its F9 key.
+    MenuToolbox9.Visible := False;
+    MenuToolbox9.ShortCut := 0;
     SubSetup.Visible := False;
     // Command-F puts the cursor in the search field and Shift-Command-F opens
     // Advanced search, as Find and its options do in Mac apps. They are
@@ -11176,6 +11180,11 @@ begin
   MenuUpdSoft.Caption := rsSearchSoftwa;
   MenuUpdDeltaT.Caption:= rsDeltatRecent;
   MenuUpdGrs.Caption := rsJupiterGRSLo;
+  {$ifdef LCLCocoa}
+  // The caption is shared with Solar System's label, whose colon a menu
+  // item doesn't take.
+  MenuUpdGrs.Caption := TrimRight(StringReplace(rsJupiterGRSLo, ':', '', []));
+  {$endif}
   MenuUpdComet.Caption := rsCometElement2;
   MenuUpdAsteroid.Caption := rsAsteroidElem2;
   MenuUpdSatellite.Caption := rsArtificialSa;
