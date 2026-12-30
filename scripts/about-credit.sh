@@ -125,10 +125,10 @@ echo "OK: product version, bundle version and upstream source identity are disti
 
 # Error alerts copy a diagnostic report: versions, the problem, recent events,
 # no home path; the always-on log stays small and never raises.
-rm -rf -- "$test_root/diagnostics"
+rm -rf -- "$test_root/diagnostics-fixture"
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/diagnostics.pas
 # Print the program's own lines on failure, which name the failed check.
-diagnostics_out=$("$binary_root/diagnostics" "$test_root/diagnostics") || {
+diagnostics_out=$("$binary_root/diagnostics" "$test_root/diagnostics-fixture") || {
   echo "$diagnostics_out" >&2; exit 1; }
 echo "$diagnostics_out" | grep -Ex "PASS: [0-9]+ diagnostics checks"
 echo "OK: diagnostic log and report"

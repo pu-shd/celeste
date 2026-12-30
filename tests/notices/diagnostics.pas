@@ -42,7 +42,9 @@ begin
   Require(not DirectoryExists(Root), 'fresh fixture directory');
   Home := Root + 'Users/someone';
   Profile := Home + '/Library/Application Support/Celeste';
-  ForceDirectories(Profile);
+  // On Linux the program sits beside its fixture; a clash with its own
+  // file once left the folder uncreated and every later check misleading.
+  Require(ForceDirectories(Profile), 'fixture profile folder created');
 
   // Before DiagnosticsInit there is no log, and logging is a no-op.
   LogDiagnostic('Early', 'nothing to write yet');
