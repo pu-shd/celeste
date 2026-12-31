@@ -92,10 +92,16 @@ mkdir -p "$P"
   print -r -- "[main]"
   print -r -- "version=$VERSION"
   print -r -- "ConfirmDownload=0"
-  # Comets come from a local server that answers with a browser security
-  # check page, as ap-i.net's host can, so the check needs no outside server.
+  # A local server answers with a browser security check page, as
+  # ap-i.net's host can, so the checks need no outside server: comets must
+  # then come from NASA/JPL, and the satellites' first source shows the
+  # browser route until the driver serves a real file in its place.
   print -r -- "CometUrlCount=1"
   print -r -- "CometUrl1=http://127.0.0.1:8765/comets.txt"
+  print -r -- "TleUrlCount=3"
+  print -r -- "TleUrl1=http://127.0.0.1:8765/check.txt"
+  print -r -- "TleUrl2=https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=tle"
+  print -r -- "TleUrl3=https://www.mmccants.org/programs/qsmag.zip"
   print -r -- "[observatory]"
   print -r -- "ObsLatitude=46.2"
   print -r -- "ObsLongitude=-6.15"
@@ -104,6 +110,7 @@ mkdir -p "$P"
 } > "$P/skychart.ini"
 mkdir -p "$W/web"
 print -r -- '<!DOCTYPE html><html><head><title>Test de sécurité / Security check...</title></head><body><div class="captcha-challenge"></div></body></html>' > "$W/web/comets.txt"
+/bin/cp "$W/web/comets.txt" "$W/web/check.txt"
 /usr/bin/python3 -m http.server 8765 --bind 127.0.0.1 --directory "$W/web" </dev/null >"$W/web.log" 2>&1 &
 WEB=$!
 # The command server stays off, as by default. Start Celeste

@@ -2365,7 +2365,9 @@ static void CheckSecurityCheck(void (^next)(void)) {
     NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
     NSString *logPath = [home stringByAppendingPathComponent:
         @"Library/Application Support/Celeste/diagnostics.log"];
-    NSMenuItem *item = UpdateItem(@"comet");
+    // Satellites, whose first source is a local captcha page: comets and
+    // asteroids now go to NASA/JPL instead of offering the browser.
+    NSMenuItem *item = UpdateItem(@"artificial");
     Log(@"update security check: item %@", Plain(item.title));
     if (item)
         After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
@@ -2377,11 +2379,11 @@ static void CheckSecurityCheck(void (^next)(void)) {
         NSButton *browser = Button(alert, @"Open in Browser");
         NSButton *choose = Button(alert, @"Choose File");
         NSButton *cancel = Button(alert, @"Cancel");
-        BOOL steps = AlertSaying(@"Save the file comets.txt") != nil;
+        BOOL steps = AlertSaying(@"Save the file check.txt") != nil;
         [cancel performClick:nil];
         Until(10, ^BOOL {
             for (NSWindow *window in NSApp.windows)
-                if (window.isVisible && [window.title isEqualToString:@"Updating Comet Elements"])
+                if (window.isVisible && [window.title isEqualToString:@"Updating Satellite Elements"])
                     return NO;
             return YES;
         }, ^(BOOL closed) {
@@ -2397,8 +2399,54 @@ static void CheckSecurityCheck(void (^next)(void)) {
                     @"closed %d, failure alert %d", asked, took, browser != nil, choose != nil,
                     cancel != nil, steps, closed, failure]);
             if (failure) [Button(AlertSaying(@"couldn"), @"OK") performClick:nil];
+            // The browser now has the file: the local source serves a real
+            // TLE, so the satellite update that follows can finish.
+            NSString *dir = NSProcessInfo.processInfo.environment[@"CELESTE_E2E_DIR"];
+            [@"ISS (ZARYA)\n"
+              "1 25544U 98067A   08264.51782528 -.00002182  00000-0 -11606-4 0  2927\n"
+              "2 25544  51.6416 247.4627 0006703 130.5360 325.0288 15.72125391563537\n"
+                writeToFile:[dir stringByAppendingPathComponent:@"web/check.txt"]
+                atomically:YES encoding:NSASCIIStringEncoding error:nil];
             After(1, next);
         });
+    });
+}
+
+/// Comet elements whose configured source answers with a security check
+/// page now come from the NASA/JPL Small-Body Database: no browser detour,
+/// no failure alert, and the done message says where they came from.
+static void CheckJplFallback(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    NSMenuItem *item = UpdateItem(@"comet");
+    Log(@"update jpl fallback: item %@", Plain(item.title));
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    __block BOOL browser = NO;
+    Until(180, ^BOOL {
+        if (AlertSaying(@"browser security check")) browser = YES;
+        return AlertSaying(@"Comet elements are up to date") != nil ||
+            AlertSaying(@"couldn") != nil || browser;
+    }, ^(BOOL ended) {
+        NSWindow *done = AlertSaying(@"Comet elements are up to date");
+        NSWindow *failure = AlertSaying(@"couldn");
+        BOOL jpl = AlertSaying(@"NASA/JPL Small-Body Database") != nil;
+        NSString *log = [NSString stringWithContentsOfFile:logPath
+            encoding:NSUTF8StringEncoding error:nil] ?: @"";
+        NSRange from = [log rangeOfString:@"comet elements: " options:NSBackwardsSearch];
+        NSString *count = from.location == NSNotFound ? @"" :
+            [[log substringFromIndex:from.location] componentsSeparatedByString:@"\n"].firstObject;
+        Record(@"update.jpl_fallback",
+            item && ended && done && jpl && !failure && !browser &&
+                [log containsString:@"comet elements: configured sources failed, trying NASA/JPL"] &&
+                [log containsString:@"from NASA/JPL"] &&
+                [log containsString:@"comet elements updated"],
+            [NSString stringWithFormat:@"done %d, says NASA/JPL %d, failure %d, browser %d, %@",
+                done != nil, jpl, failure != nil, browser, count]);
+        if (browser) [Button(AlertSaying(@"browser security check"), @"Cancel") performClick:nil];
+        [Button(done ?: failure, @"OK") performClick:nil];
+        After(1, next);
     });
 }
 
@@ -2410,7 +2458,9 @@ static void CheckDataUpdates(void (^next)(void)) {
             CheckSecurityCheck(^{
                 CheckDataUpdate(@"satellites", @"artificial", @"Updating Satellite Elements",
                     @"Satellite elements are up to date", @"satellite elements", ^{
-                    CheckDataUpdateStop(next);
+                    CheckJplFallback(^{
+                        CheckDataUpdateStop(next);
+                    });
                 });
             });
         });
