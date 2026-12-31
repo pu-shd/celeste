@@ -60,7 +60,7 @@ def test_native_updates_borrow_no_window() -> None:
     assert "Page.Init;" in prepare and "ConfigSolsys.Show" not in prepare
     # Comets: the old ones stay until the new elements are downloaded.
     comets = body(main, "procedure Tf_main.UpdateCometsNative;")
-    assert comets.index("DownloadList(cfgm.CometUrlList") < comets.index("DelComAllClick")
+    assert comets.index("DownloadElements(cfgm.CometUrlList") < comets.index("DelComAllClick")
 
 
 def test_progress_window_downloads_on_the_thread() -> None:
@@ -181,3 +181,42 @@ def test_a_browser_unpacked_gzip_still_loads() -> None:
     unit = source("cu_update_progress.pas")
     listing = body(unit, "function TUpdateProgress.DownloadList(")
     assert "IsGzipFile(Part)" in listing
+
+
+def test_comet_and_asteroid_updates_fall_back_to_jpl() -> None:
+    """One unreachable host must not stop the comet or asteroid update.
+
+    The asteroid default (mpc5000.dat on www.ap-i.net) has answered with a
+    browser security check and with TLS errors, and the comet default is one
+    host too. Both updates now try their configured sources first, then the
+    NASA/JPL Small-Body Database, converted by cu_sbdb to the same formats.
+    The configured sources keep priority, and a failure alert appears only
+    when JPL fails as well.
+    """
+    main = source("pu_main.pas")
+    for header, comets in (
+        ("procedure Tf_main.UpdateCometsNative;", "True"),
+        ("procedure Tf_main.UpdateAsteroidsNative;", "False"),
+    ):
+        handler = body(main, header)
+        assert "Progress.DownloadList(" not in handler
+        assert f"cfgm, {comets}) then" in handler
+        assert "Progress.UsedJpl" in handler and "rsJplFallbackNote" in handler
+
+    unit = source("cu_update_progress.pas")
+    elements = body(unit, "function TUpdateProgress.DownloadElements(")
+    primary = elements.index("DownloadList(List, FileName, Data, Main, True)")
+    assert primary < elements.index("SbdbCometURL") < elements.index("ConvertSbdbComets")
+    assert "if Result or FStopped then" in elements
+    assert "Fail('Before NASA/JPL: ' + Primary);" in elements
+    listing = body(unit, "function TUpdateProgress.DownloadList(")
+    assert "Download(Urls[Index], Part, Main, Fallback)" in listing
+    assert listing.count("if not Fallback then") == 2
+
+    sbdb = source("cu_sbdb.pas")
+    for url in ("SbdbCometURL", "SbdbAsteroidURL"):
+        assert f"{url} = 'https://ssd-api.jpl.nasa.gov/sbdb_query.api?" in sbdb
+    assert "sort=H&limit=5001" in sbdb and "SbdbAsteroidLimit = 5000;" in sbdb
+    assert "if Pdes = '134340' then" in sbdb
+    script = (ROOT / "scripts/about-credit.sh").read_text()
+    assert "tests/notices/sbdb-elements.pas" in script

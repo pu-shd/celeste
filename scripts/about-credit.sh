@@ -142,6 +142,15 @@ data_out=$("$binary_root/data-updates" "$test_root/data-updates-fixture") || {
 echo "$data_out" | grep -Ex "PASS: [0-9]+ data update checks"
 echo "OK: data update progress and files"
 
+# Comet and asteroid updates fall back to NASA/JPL's Small-Body Database;
+# its conversion matches the reviewed comet converter and the MPCORB columns.
+rm -rf -- "$test_root/sbdb-fixture"
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/sbdb-elements.pas
+sbdb_out=$("$binary_root/sbdb-elements" "$project_root" "$test_root/sbdb-fixture") || {
+  echo "$sbdb_out" >&2; exit 1; }
+echo "$sbdb_out" | grep -Ex "PASS: [0-9]+ SBDB element checks"
+echo "OK: NASA/JPL comet and asteroid elements"
+
 # Toolbars wrap their buttons onto extra rows instead of cutting them off.
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-rows.pas
 if [ "$widget" = gtk2 ]; then

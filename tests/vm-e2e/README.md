@@ -72,11 +72,16 @@ inside it:
   captcha page); when it does, the Delta T and Great Red Spot checks are
   reported as skipped, and the summary counts them. Don't loop this run
   against it;
-- Update > Comet elements gets its list from a local server (127.0.0.1:8765)
-  that sends a security check page: within 12 s, with no retry, an alert
-  says the server is asking for a browser security check and offers Open in
-  Browser, Choose File… and Cancel, with steps naming `comets.txt`; Cancel
-  closes the window with no failure alert and logs both;
+- A local server (127.0.0.1:8765) sends a security check page as the first
+  Update > Artificial satellites source: within 12 s, with no retry, an
+  alert says the server is asking for a browser security check and offers
+  Open in Browser, Choose File… and Cancel, with steps naming `check.txt`;
+  Cancel closes the window with no failure alert and logs both. The driver
+  then serves a real TLE as `check.txt`, so the satellite update after it
+  finishes;
+- Update > Comet elements gets the same page from the local server and falls
+  back to the NASA/JPL Small-Body Database: no browser alert, no failure,
+  and a done alert that names NASA/JPL (needs the network);
 - Help > Copy Diagnostic Report puts a report on the clipboard and says so;
   the report gives the Celeste and macOS versions and the always-on log,
   which records each launch, and shows the home folder only as `~`;
