@@ -64,6 +64,9 @@ resourcestring
   rsAsteroidsDone = 'Asteroid elements are up to date.';
   rsAsteroidsDoneNote = '%0:s loaded %1:s asteroids and computed their positions for the ' +
     'coming months.';
+  rsDownloadingFromJpl = 'Downloading %s from NASA/JPL…';
+  rsJplFallbackNote = 'The usual sources were unavailable, so these elements come from ' +
+    'the NASA/JPL Small-Body Database.';
   rsSatellitesDone = 'Satellite elements are up to date.';
   rsSatellitesDoneNote = 'The Calendar''s Satellites tab uses the orbital elements %s ' +
     'just downloaded.';
@@ -80,7 +83,7 @@ type
     FWhat: string;
     FStopped: Boolean;
     FLastUrl, FLastError: string;
-    FSecurityCheck: Boolean;
+    FSecurityCheck, FUsedJpl: Boolean;
     procedure StopClick(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     function DownloadOther(const Url, FileName: string; Main: Tconf_main): Boolean;
@@ -102,9 +105,19 @@ type
     { Downloads each usable URL of List, a step each, into FileName: gzip
       files unpacked and the parts joined, as upstream's Solar System does.
       Says so when the list is empty. False after a failure or Stop, with
-      the failure already shown. }
+      the failure already shown, unless Fallback: then nothing is shown, a
+      security check page is not offered for the browser, and the caller
+      tries another source. }
     function DownloadList(List: TStrings; const FileName, Data: string;
-      Main: Tconf_main): Boolean;
+      Main: Tconf_main; Fallback: Boolean = False): Boolean;
+    { As DownloadList for comet or asteroid elements, then, when List gives
+      nothing usable, the NASA/JPL Small-Body Database, converted to the
+      same format. The configured sources keep priority; JPL only replaces
+      a failure. Fail is shown only when both fail. }
+    function DownloadElements(List: TStrings; const FileName, Data: string;
+      Main: Tconf_main; Comets: Boolean): Boolean;
+    { True when the last DownloadElements used the JPL fallback. }
+    property UsedJpl: Boolean read FUsedJpl;
     { Closes the window and says the update is done. }
     procedure Done(const Message, Info: string);
     { Closes the window and says what failed, with Copy Report, unless the
@@ -122,6 +135,7 @@ implementation
 
 uses
   StrUtils, Dialogs, FileUtil, LCLIntf, cu_branding, cu_httpdownload, downloaddialog, cu_data_updates, cu_diagnostics,
+  cu_sbdb,
   cu_diagnostics_ui, cu_native_setup;
 
 type
@@ -502,7 +516,7 @@ begin
 end;
 
 function TUpdateProgress.DownloadList(List: TStrings; const FileName, Data: string;
-  Main: Tconf_main): Boolean;
+  Main: Tconf_main; Fallback: Boolean): Boolean;
 var
   Urls: TStringList;
   Index: Integer;
@@ -512,6 +526,11 @@ begin
   Urls := TStringList.Create;
   try
     UsableUrls(List, Urls);
+    if (Urls.Count = 0) and Fallback then
+    begin
+      FLastError := Format(rsNoUpdateSources, [FWhat]);
+      Exit;
+    end;
     if Urls.Count = 0 then
     begin
       FForm.Hide;
@@ -533,9 +552,12 @@ begin
         Part := Target + '.gz'
       else
         Part := Target;
-      if not Download(Urls[Index], Part, Main) then
+      // With a fallback to follow, a security check page is not worth a
+      // detour through the browser.
+      if not Download(Urls[Index], Part, Main, Fallback) then
       begin
-        Fail;
+        if not Fallback then
+          Fail;
         Exit;
       end;
       try
@@ -559,7 +581,8 @@ begin
         on E: Exception do
         begin
           FLastError := E.ClassName + ': ' + E.Message;
-          Fail;
+          if not Fallback then
+            Fail;
           Exit;
         end;
       end;
@@ -568,6 +591,53 @@ begin
   finally
     Urls.Free;
   end;
+end;
+
+function TUpdateProgress.DownloadElements(List: TStrings; const FileName, Data: string;
+  Main: Tconf_main; Comets: Boolean): Boolean;
+var
+  Url, Json, Primary: string;
+  Converted: TSbdbResult;
+begin
+  FUsedJpl := False;
+  Result := DownloadList(List, FileName, Data, Main, True);
+  if Result or FStopped then
+  begin
+    if FStopped then
+      Fail;
+    Exit;
+  end;
+  Primary := FLastError;
+  if FLastUrl <> '' then
+    Primary := Primary + ' (' + FLastUrl + ')';
+  LogDiagnostic('Update', FWhat + ': configured sources failed, trying NASA/JPL: ' + Primary);
+  if Comets then
+    Url := SbdbCometURL
+  else
+    Url := SbdbAsteroidURL;
+  Json := FileName + '.sbdb.json';
+  Step(Format(rsDownloadingFromJpl, [Data]));
+  FSecurityCheck := False;
+  if Download(Url, Json, Main, True) then
+  try
+    if FileExists(FileName) then
+      DeleteFile(FileName);
+    if Comets then
+      Converted := ConvertSbdbComets(Json, FileName)
+    else
+      Converted := ConvertSbdbAsteroids(Json, FileName);
+    LogDiagnostic('Update', Format('%s: %d from NASA/JPL, %d skipped',
+      [FWhat, Converted.Written, Converted.Skipped]));
+    FUsedJpl := True;
+    Result := True;
+  except
+    on E: Exception do
+      FLastError := E.ClassName + ': ' + E.Message;
+  end;
+  if FileExists(Json) then
+    DeleteFile(Json);
+  if not Result then
+    Fail('Before NASA/JPL: ' + Primary);
 end;
 
 procedure TUpdateProgress.Done(const Message, Info: string);

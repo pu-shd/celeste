@@ -1217,3 +1217,32 @@ upstream's clock and menus.
 The prior reviewed blobs were `bbeda2407a37d5b44a932ad401ec5a62db0eec55` for
 `pu_clock.pas`, `197264a7af65f8d339366b757a74d8b91b6e7eec` for `pu_main.pas`
 and `219ba15c693000be7bb1d7a7e8729c6b16f126b5` for `Makefile.in`.
+
+## Comet and asteroid updates fall back to NASA/JPL
+
+Update > Asteroid elements downloads `mpc5000.dat` from www.ap-i.net. That
+host has answered with a browser security check and, in December 2026,
+with TLS errors. Update > Comet elements also relies on a single host. On
+macOS both updates now try their configured sources first. If those give
+nothing usable, they download the same kind of elements from the NASA/JPL
+Small-Body Database query API, which is public domain:
+- comets: every comet, with the query and fields of the pinned
+  `data/sources/jpl-ssd` snapshot;
+- asteroids: the 5,000 brightest numbered asteroids, without Pluto, which
+  Celeste already draws as a planet.
+
+The new unit `skychart/cu_sbdb.pas` converts the result to the MPC comet
+one-line format and to MPCORB, the formats Celeste already loads. The comet
+conversion is a port of the reviewed `tools/data_pipeline/comet_samples.py`
+and gives the same lines for all 2,252 pinned rows
+(`tests/notices/sbdb-elements.pas`). It rounds decimals half to even, as
+Python does. With a fallback to follow, a security check page no longer
+leads to the browser route, and a failure alert appears only when JPL fails
+too. The done message then says the elements came from NASA/JPL.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` calls
+`TUpdateProgress.DownloadElements` in place of `DownloadList` for these two
+items. Other systems keep upstream's path.
+
+The prior reviewed blob was `44f539426325204ec309d05127b27536b9a53f22` for
+`pu_main.pas`.

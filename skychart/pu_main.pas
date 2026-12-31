@@ -14516,7 +14516,7 @@ begin
   try
     // The old comets stay until the new elements are here.
     fn := slash(MPCDir) + 'COMET-' + FormatDateTime('yyyy-mm-dd', now) + '.DAT';
-    if not Progress.DownloadList(cfgm.CometUrlList, fn, 'comet elements', cfgm) then
+    if not Progress.DownloadElements(cfgm.CometUrlList, fn, 'comet elements', cfgm, True) then
       exit;
     Progress.Step(Format(rsLoadingData, ['comet elements']));
     PrepareSolsysForUpdate;
@@ -14532,7 +14532,10 @@ begin
         Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc.ShowComet := true;
       RefreshAllChild(False);
     end;
-    Progress.Done(rsCometsDone, Format(rsCometsDoneNote, [ProductName]));
+    if Progress.UsedJpl then
+      Progress.Done(rsCometsDone, Format(rsCometsDoneNote, [ProductName]) + ' ' + rsJplFallbackNote)
+    else
+      Progress.Done(rsCometsDone, Format(rsCometsDoneNote, [ProductName]));
   finally
     Progress.Free;
   end;
@@ -14598,7 +14601,7 @@ begin
       exit;
     end;
     fn := slash(MPCDir) + 'MPCORB-' + FormatDateTime('yyyy-mm-dd', now) + '.DAT';
-    if not Progress.DownloadList(cfgm.AsteroidUrlList, fn, 'asteroid elements', cfgm) then
+    if not Progress.DownloadElements(cfgm.AsteroidUrlList, fn, 'asteroid elements', cfgm, False) then
       exit;
     Progress.Step(Format(rsLoadingData, ['asteroid elements']));
     PrepareSolsysForUpdate;
@@ -14619,8 +14622,12 @@ begin
     end;
     EnableAsteroid(nil);
     RefreshAllChild(False);
-    Progress.Done(rsAsteroidsDone, Format(rsAsteroidsDoneNote,
-      [ProductName, FormatFloat('#,##0', cdcdb.NumAsteroidElement)]));
+    if Progress.UsedJpl then
+      Progress.Done(rsAsteroidsDone, Format(rsAsteroidsDoneNote,
+        [ProductName, FormatFloat('#,##0', cdcdb.NumAsteroidElement)]) + ' ' + rsJplFallbackNote)
+    else
+      Progress.Done(rsAsteroidsDone, Format(rsAsteroidsDoneNote,
+        [ProductName, FormatFloat('#,##0', cdcdb.NumAsteroidElement)]));
   finally
     Progress.Free;
   end;
