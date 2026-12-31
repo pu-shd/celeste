@@ -276,7 +276,8 @@ end;
 { Fetch the pinned original from the primary source, then each mirror in turn.
   A source that fails, or serves anything but the pinned bytes, is skipped, so
   one unreachable host no longer blocks the install (CfA answered every request
-  with a redirect to itself for a day in December 2026). Returns the source used. }
+  with a redirect to itself for a day in December 2026). A user cancel (EAbort)
+  stops at once. Returns the source used. }
 function DownloadPinnedSource(Download: THipDownloadEvent; const Spec: THipSourceSpec;
   const Destination: String): String;
 var I: Integer; URL, Failures: String;
@@ -292,7 +293,13 @@ begin
       if (FileSizeOf(Destination) <> Spec.SourceBytes) or (FileSHA256(Destination) <> Spec.SourceSHA256) then
         raise Exception.Create('the file differs from the pinned original');
       Exit(URL);
-    except on E: Exception do
+    except
+      // The user cancelled: stop rather than ask the next mirror (#118).
+      on EAbort do begin
+        if FileExists(Destination) then DeleteFile(Destination);
+        raise;
+      end;
+      on E: Exception do
       Failures := Failures + LineEnding + SourceHost(URL) + ': ' + E.Message;
     end;
   end;
