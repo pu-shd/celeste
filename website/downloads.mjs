@@ -93,7 +93,7 @@ function showChannel(name, release) {
   const channel = document.querySelector(`[data-channel="${name}"]`);
   const status = channel.querySelector(".status");
   if (!release) {
-    status.textContent = name === "stable" ? "No stable release yet." : "No release candidate yet.";
+    status.textContent = "No stable release yet.";
     return;
   }
 
@@ -107,10 +107,7 @@ function showChannel(name, release) {
 
 if (typeof document !== "undefined") {
   loadDownloads()
-    .then(({stable, candidate}) => {
-      showChannel("stable", stable);
-      showChannel("candidate", candidate);
-    })
+    .then(({stable}) => showChannel("stable", stable))
     .catch(() => {
       for (const status of document.querySelectorAll(".status")) {
         status.textContent = "Check All releases for downloads.";
