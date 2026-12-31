@@ -7,6 +7,9 @@ interface
 type
   THipSourceSpec = record
     URL, SourceSHA256: String;
+    { Tried in order after URL. Every copy must match SourceSHA256, so a
+      mirror changes where the bytes come from, never which bytes are used. }
+    Mirrors: array of String;
     SourceBytes: Int64;
     SourceRows, SelectedRows, MissingPositionRows, MissingMagnitudeRows, SkippedRows: Integer;
   end;
@@ -26,6 +29,8 @@ uses Classes, SysUtils, Math, IniFiles, BaseUnix, FileUtil, cu_filehash;
 function ProductionHipparcosSource: THipSourceSpec;
 begin
   Result.URL := 'https://vizier.cfa.harvard.edu/ftp/cats/I/239/hip_main.dat';
+  SetLength(Result.Mirrors, 1);
+  Result.Mirrors[0] := 'https://vizier.china-vo.org/ftp/cats/I/239/hip_main.dat';
   Result.SourceSHA256 := '58ceabb104d647160d9437ce6e513a02a036bb4ad9f8879a5a22fd52943616e0';
   Result.SourceBytes := 53316318;
   Result.SourceRows := 118218;
