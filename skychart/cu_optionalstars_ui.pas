@@ -71,7 +71,11 @@ begin
     Dialog.UserAgent := ProductUserAgent(ProductVersion);
     Dialog.HttpDirectDownload := True; Dialog.ConfirmDownload := False;
     Dialog.Timeout := 180000;
-    if not Dialog.Execute then raise Exception.Create('Original-source download was cancelled or failed');
+    if not Dialog.Execute then begin
+      // A failed transfer leaves a response; a cancelled one stops before any.
+      if Dialog.ResponseText = '' then Abort;
+      raise Exception.Create('Original-source download failed: ' + Dialog.ResponseText);
+    end;
   finally Dialog.Free; end;
 end;
 procedure TOptionalCatalogAction.Click(Sender: TObject);
@@ -113,7 +117,9 @@ begin
       if Assigned(Apply) then Apply(Owner);
       MessageDlg('The optional catalog is installed privately. Apply the catalog settings to use it.',
         mtInformation, [mbOK], 0);
-    except on E: Exception do
+    except
+      on EAbort do ;
+      on E: Exception do
       MessageDlg('Optional catalog installation failed: ' + E.Message, mtError, [mbOK], 0);
     end;
   finally Downloader.Free; end;

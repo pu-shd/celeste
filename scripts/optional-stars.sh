@@ -62,7 +62,7 @@ if [ "$widget" = gtk2 ]; then
 else
   "$binary_root/optional-install-vectors" "$run_root/private-install" "$project_root/skychart/catgen" "$project_root/data/optional/hipparcos.json" > "$test_root/install-vectors.txt"
 fi
-grep -Fxq 'PASS: optional private installation checks=40' "$test_root/install-vectors.txt"
+grep -Fxq 'PASS: optional private installation checks=41' "$test_root/install-vectors.txt"
 cat "$test_root/install-vectors.txt"
 flags+=(-dLCL "-dLCL$widget"
   "-Fu$CELESTE_LAZARUS/lcl/units/$target/$widget"

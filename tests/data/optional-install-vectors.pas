@@ -8,14 +8,14 @@ type
   TDownloader = class
     Source, LastURL: String; Calls: Integer;
     { Primary-source faults: fail outright, or serve bytes that are not the pin.
-      AllFail makes every source fail. }
-    FailPrimary, CorruptPrimary, AllFail: Boolean;
+      AllFail makes every source fail; CancelPrimary is the user cancelling. }
+    FailPrimary, CorruptPrimary, AllFail, CancelPrimary: Boolean;
     procedure Download(const URL, Destination: String);
   end;
 var Root, Input, Catalog, PrivateRoot: String; Downloader: TDownloader;
     Spec: THipSourceSpec; ResultCode: THipInstallResult; Row: GCatRec;
     Checks: Integer; Header: TCatHeader; Info: TCatHdrInfo;
-    Version: Integer; Filter, OK, RaisedError: Boolean;
+    Version, CallsBefore: Integer; Filter, OK, RaisedError: Boolean;
 procedure Require(Value: Boolean; const Description: String);
 begin
   if not Value then raise Exception.Create(Description);
@@ -24,6 +24,7 @@ end;
 procedure TDownloader.Download(const URL, Destination: String);
 begin
   Inc(Calls); LastURL := URL;
+  if CancelPrimary then Abort;
   if FailPrimary or CorruptPrimary or AllFail then begin
     if AllFail or (FailPrimary and (URL = Spec.URL)) then
       raise Exception.Create('synthetic unreachable source');
@@ -167,6 +168,16 @@ begin
       Downloader.AllFail := False;
       Require(RaisedError and not DirectoryExists(Root + '/no-source/' + OptionalHipDirectory) and
         not StagingLeft(Root + '/no-source'), 'Every source failing installs nothing and leaves no staging');
+      { Regression (#118): cancelling the download moved on to the next mirror,
+        so the user had to cancel once per source. A cancel must stop the
+        install at once and leave nothing behind. }
+      Downloader.CancelPrimary := True; RaisedError := False; CallsBefore := Downloader.Calls;
+      try InstallOptionalHipparcos(Root + '/cancelled', ParamStr(2), True, @Downloader.Download, Spec);
+      except on E: EAbort do RaisedError := True; end;
+      Downloader.CancelPrimary := False;
+      Require(RaisedError and (Downloader.Calls = CallsBefore + 1) and
+        not DirectoryExists(Root + '/cancelled/' + OptionalHipDirectory) and
+        not StagingLeft(Root + '/cancelled'), 'Cancelling stops at once and leaves no staging');
       Downloader.Calls := 1;
       ResultCode := InstallOptionalHipparcos(PrivateRoot, ParamStr(2), False, @Downloader.Download, Spec);
       Require((ResultCode = hirDeclined) and ValidateHipInstallation(PrivateRoot,Spec), 'Decline never deletes existing private data');
