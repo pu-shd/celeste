@@ -135,3 +135,47 @@ test("empty and malformed notes leave the published release link available", asy
     assert.doesNotMatch(feed, /<description sparkle:format=/);
   }
 });
+
+function signedRelease(version) {
+  const name = `celeste-${version}-macos-arm64.dmg`;
+  const url = `https://github.com/pu-shd/celeste/releases/download/v${version}/${name}`;
+  return {
+    published: release(version, {
+      assets: [{ name, state: "uploaded", size: 12345, digest: `sha256:${updateHash}` }],
+    }),
+    evidence: {
+      version,
+      architecture: "arm64",
+      distribution: [{ name, size: 12345, sha256: updateHash, url, sparkle_ed_signature: updateSignature }],
+    },
+    url,
+  };
+}
+
+// Regression: publishing the GitHub release regenerates the appcast before the
+// evidence PR lands. The newest release then had no enclosure, Sparkle picked it
+// as the newest item, and Check for Updates showed "Learn More" instead of
+// Install. An installable release must never be hidden behind an announcement.
+test("an unverified newer release never hides an installable update", async () => {
+  const older = signedRelease("1.0.9");
+  const newer = signedRelease("1.1.0");
+  const candidate = release("1.1.1-rc.1");
+  const feeds = await generateAppcasts(
+    async () => new Response(JSON.stringify([older.published, newer.published, candidate])),
+    async (version) => (version === "1.0.9" ? older.evidence : null),
+  );
+  for (const feed of Object.values(feeds)) {
+    assert.ok(feed.includes(`<enclosure url="${older.url}"`));
+    assert.doesNotMatch(feed, /<sparkle:version>1\.1\.0<\/sparkle:version>/);
+    assert.doesNotMatch(feed, /1\.1\.1fc1/);
+  }
+
+  const verified = await generateAppcasts(
+    async () => new Response(JSON.stringify([older.published, newer.published])),
+    async (version) => ({ "1.0.9": older.evidence, "1.1.0": newer.evidence })[version] ?? null,
+  );
+  for (const feed of Object.values(verified)) {
+    assert.ok(feed.includes(`<enclosure url="${newer.url}"`));
+    assert.doesNotMatch(feed, /1\.0\.9/);
+  }
+});

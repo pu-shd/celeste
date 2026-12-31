@@ -184,6 +184,13 @@ set the body with `gh release edit "v$V" --repo pu-shd/celeste --notes-file "$NO
 where `NOTES` points to the approved file. Publishing or editing the release
 refreshes the Sparkle appcast. [Celeste 1.1.0 release notes](release-notes/1.1.0.md)
 
+The appcast lists a release with an install button only after its evidence PR
+merges, because the Sparkle signature comes from `releases/$V/arm64.json`.
+Until then each feed keeps offering the newest release that Sparkle can install
+in place. Users see "up to date" rather than a "Learn More" link that hides an
+older installable update. A feed carries an announcement-only entry only when
+no release in it can be installed.
+
 ## What a release contains
 
 From rc.10, install by dragging `Celeste.app` to Applications. The bundle

@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { loadDownloads } from "../website/downloads.mjs";
+import { loadReleases, rankReleases } from "../website/downloads.mjs";
 
 const homepage = "https://pu-shd.github.io/celeste/";
 const updateConfig = JSON.parse(await readFile(new URL("../config/sparkle-updates.json", import.meta.url), "utf8"));
@@ -28,12 +28,37 @@ function embeddedReleaseNotes(markdown) {
   return `\n      <description sparkle:format="markdown">${escaped}</description>`;
 }
 
-async function appcastItem(release, readEvidence) {
+// The newest release in a channel that Sparkle can install in place, or, when
+// none can be, the newest release as an announcement.
+async function channelEntry(releases, readEvidence) {
+  for (const release of releases) {
+    const enclosure = await signedEnclosure(release, release.tag.replace(/^v/, ""), readEvidence);
+    if (enclosure) return { release, enclosure };
+  }
+  return releases[0] ? { release: releases[0], enclosure: "" } : null;
+}
+
+// Sparkle offers the newest item it finds. An announcement newer than an
+// installable item would replace Install with "Learn More", so drop it.
+function installableFirst(entries) {
+  const present = entries.filter(Boolean);
+  const rank = ({ release: { version: [major, minor, patch, candidate] } }) =>
+    [major, minor, patch, candidate || Number.MAX_SAFE_INTEGER];
+  const above = (a, b) => {
+    for (const [index, part] of a.entries()) if (part !== b[index]) return part > b[index];
+    return false;
+  };
+  const installable = present.filter(({ enclosure }) => enclosure);
+  if (!installable.length) return present;
+  const best = installable.map(rank).reduce((top, next) => (above(next, top) ? next : top));
+  return present.filter((entry) => entry.enclosure || !above(rank(entry), best));
+}
+
+function appcastItem({ release, enclosure }) {
   const [major, minor, patch, candidate] = release.version;
   const version = `${major}.${minor}.${patch}${candidate ? `fc${candidate}` : ""}`;
   const display = release.tag.replace(/^v/, "");
   const published = new Date(release.publishedAt).toUTCString();
-  const enclosure = await signedEnclosure(release, display, readEvidence);
   return `    <item>
       <title>Celeste ${display}</title>
       <link>${release.notes}</link>${embeddedReleaseNotes(release.notesMarkdown)}
@@ -71,20 +96,21 @@ function appcast(items) {
     <title>Celeste updates</title>
     <link>${homepage}</link>
     <description>Published Celeste releases for macOS.</description>
-${items.filter(Boolean).join("\n")}
+${installableFirst(items).map(appcastItem).join("\n")}
   </channel>
 </rss>
 `;
 }
 
 export async function generateAppcasts(fetchPage = fetch, readEvidence = readReleaseEvidence) {
-  const { stable, candidate } = await loadDownloads(fetchPage, { requireDiskImage: true });
-  const [stableItem, candidateItem] = await Promise.all(
-    [stable, candidate].map(release => release && appcastItem(release, readEvidence)),
+  const options = { requireDiskImage: true };
+  const { stable, candidate } = rankReleases(await loadReleases(fetchPage, options), options);
+  const [stableEntry, candidateEntry] = await Promise.all(
+    [stable, candidate].map((releases) => channelEntry(releases, readEvidence)),
   );
   return {
-    "appcast.xml": appcast([stableItem]),
-    "appcast-rc.xml": appcast([stableItem, candidateItem]),
+    "appcast.xml": appcast([stableEntry]),
+    "appcast-rc.xml": appcast([stableEntry, candidateEntry]),
   };
 }
 
