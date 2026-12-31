@@ -14427,7 +14427,8 @@ begin
     for i := 0 to 2 do
     begin
       Progress.Step(Format(rsDownloadingPart, [Names[i], i + 1, 3]));
-      if not Progress.Download(Urls[i], slash(privatedir) + Files[i], cfgm) then
+      if not Progress.DownloadTimeFile(i, Urls[i], slash(privatedir) + Files[i], privatedir,
+        cfgm) then
       begin
         Progress.Fail;
         exit;
@@ -14438,7 +14439,10 @@ begin
         2: LoadDeltaT;
       end;
     end;
-    Progress.Done(rsDeltaTDone, Format(rsDeltaTDoneNote, [ProductName]));
+    if Progress.UsedFallback then
+      Progress.Done(rsDeltaTDone, Format(rsDeltaTDoneNote, [ProductName]) + ' ' + rsTimeFallbackNote)
+    else
+      Progress.Done(rsDeltaTDone, Format(rsDeltaTDoneNote, [ProductName]));
   finally
     Progress.Free;
   end;

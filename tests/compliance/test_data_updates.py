@@ -220,3 +220,38 @@ def test_comet_and_asteroid_updates_fall_back_to_jpl() -> None:
     assert "if Pdes = '134340' then" in sbdb
     script = (ROOT / "scripts/about-credit.sh").read_text()
     assert "tests/notices/sbdb-elements.pas" in script
+
+
+def test_time_data_updates_fall_back_to_iers_iana_and_usno() -> None:
+    """One unreachable host must not stop the Delta T update.
+
+    Update > Delta T fetched leap-seconds.list, finals.data and deltat.txt
+    from www.ap-i.net alone, which has answered with a browser security check
+    and TLS errors. Each file now has checked secondary sources, and Delta T,
+    which no other host publishes, is derived from the other two files.
+    """
+    main = source("pu_main.pas")
+    handler = body(main, "procedure Tf_main.UpdateDeltaTNative;")
+    assert "Progress.Download(Urls[i]" not in handler
+    assert "Progress.DownloadTimeFile(i, Urls[i]" in handler
+    assert "Progress.UsedFallback" in handler and "rsTimeFallbackNote" in handler
+
+    unit = source("cu_update_progress.pas")
+    files = body(unit, "function TUpdateProgress.DownloadTimeFile(")
+    assert files.index("Sources.Add(Url);") < files.index("LeapSecondFallbacks")
+    assert "Download(Sources[Index], Raw, Main, True)" in files
+    for check in ("CheckLeapSeconds(", "CheckFinals(", "SelectRapidSolution(", "CheckDeltaT("):
+        assert check in files
+    assert files.index("if Kind = 2 then") < files.index("DeriveDeltaT(")
+    assert "if FStopped then" in files
+
+    data = source("cu_time_data.pas")
+    for url in (
+        "https://hpiers.obspm.fr/iers/bul/bulc/ntp/leap-seconds.list",
+        "https://data.iana.org/time-zones/tzdb/leap-seconds.list",
+        "https://maia.usno.navy.mil/ser7/finals.daily.extended",
+        "https://datacenter.iers.org/data/latestVersion/finals.all.iau2000.txt",
+    ):
+        assert f"'{url}'" in data
+    script = (ROOT / "scripts/about-credit.sh").read_text()
+    assert "tests/notices/time-data.pas" in script

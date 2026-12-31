@@ -1246,3 +1246,34 @@ items. Other systems keep upstream's path.
 
 The prior reviewed blob was `44f539426325204ec309d05127b27536b9a53f22` for
 `pu_main.pas`.
+
+## Leap seconds and Earth orientation fall back to IERS, IANA and USNO
+
+Update > Delta T downloads `leap-seconds.list`, `finals.data` and
+`deltat.txt` from www.ap-i.net, the same host that has answered with a
+browser security check and TLS errors. On macOS each file now has
+secondary sources:
+- `leap-seconds.list`: the IERS copy at hpiers.obspm.fr, then the IANA
+  time zone database copy at data.iana.org;
+- `finals.data`: the US Naval Observatory `finals.daily.extended`, then the
+  IERS `finals.all.iau2000.txt`;
+- `deltat.txt`: no public source keeps this table, so Celeste derives it
+  from the Earth orientation and leap second files it just loaded.
+
+The new unit `skychart/cu_time_data.pas` checks every file before it
+replaces the current copy. A leap second list must match its own SHA-1
+line and must not have expired. Earth orientation records must reach today
+and start before 2000. A Delta T table must reach the current year with
+plausible values. A fallback finals file keeps only the rapid solution
+columns, as `tools/data_pipeline` does for the bundled copy, and the Delta T
+derivation is a port of `derive_delta_t`. `tests/notices/time-data.pas`
+shows the derivation gives the bundled `deltat.txt` byte for byte, and that
+pages, expired lists, altered lists, gaps and stale records are refused.
+The done message says when a secondary source was used.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` calls
+`TUpdateProgress.DownloadTimeFile` in place of `Download` for these three
+files. Other systems keep upstream's path.
+
+The prior reviewed blob was `90026c665ffb845490bfa3f502e2b3625249d595` for
+`pu_main.pas`.
