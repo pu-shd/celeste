@@ -11,40 +11,56 @@ function newer(version, previous) {
   return false;
 }
 
-export function selectDownloads(releases, { requireDiskImage = false } = {}) {
-  const channels = { stable: null, candidate: null };
-  for (const release of releases) {
-    if (release.draft || !release.published_at) continue;
-    const match = tagPattern.exec(release.tag_name);
-    if (!match || (release.prerelease && !match[4])) continue;
-    const channel = match[4] ? "candidate" : "stable";
-    const version = [match[1], match[2], match[3], match[4] ?? 0].map(Number);
-    if (!version.every(Number.isSafeInteger) || !newer(version, channels[channel]?.version)) {
-      continue;
-    }
+function describe(release, requireDiskImage) {
+  if (release.draft || !release.published_at) return null;
+  const match = tagPattern.exec(release.tag_name);
+  if (!match || (release.prerelease && !match[4])) return null;
+  const version = [match[1], match[2], match[3], match[4] ?? 0].map(Number);
+  if (!version.every(Number.isSafeInteger)) return null;
 
-    const tag = release.tag_name;
-    const assetName = `celeste-${tag.replace(/^v/, "")}-macos-arm64.dmg`;
-    const diskImage = release.assets?.find(
-      (asset) => asset.name === assetName && asset.state === "uploaded",
-    );
-    if (requireDiskImage && !diskImage) continue;
-    channels[channel] = {
-      tag,
-      version,
-      publishedAt: release.published_at,
-      notes: `${releasesPage}/tag/${encodeURIComponent(tag)}`,
-      notesMarkdown: typeof release.body === "string" ? release.body : "",
-      download: diskImage
-        ? `${releasesPage}/download/${encodeURIComponent(tag)}/${assetName}`
-        : null,
-      diskImage: diskImage ? { name: assetName, size: diskImage.size, digest: diskImage.digest } : null,
-    };
+  const tag = release.tag_name;
+  const assetName = `celeste-${tag.replace(/^v/, "")}-macos-arm64.dmg`;
+  const diskImage = release.assets?.find(
+    (asset) => asset.name === assetName && asset.state === "uploaded",
+  );
+  if (requireDiskImage && !diskImage) return null;
+  return {
+    channel: match[4] ? "candidate" : "stable",
+    tag,
+    version,
+    publishedAt: release.published_at,
+    notes: `${releasesPage}/tag/${encodeURIComponent(tag)}`,
+    notesMarkdown: typeof release.body === "string" ? release.body : "",
+    download: diskImage
+      ? `${releasesPage}/download/${encodeURIComponent(tag)}/${assetName}`
+      : null,
+    diskImage: diskImage ? { name: assetName, size: diskImage.size, digest: diskImage.digest } : null,
+  };
+}
+
+// Every published release per channel, newest first.
+export function rankReleases(releases, { requireDiskImage = false } = {}) {
+  const channels = { stable: [], candidate: [] };
+  const seen = new Set();
+  for (const release of releases) {
+    const entry = describe(release, requireDiskImage);
+    if (!entry || seen.has(entry.tag)) continue;
+    seen.add(entry.tag);
+    const { channel, ...rest } = entry;
+    channels[channel].push(rest);
+  }
+  for (const list of Object.values(channels)) {
+    list.sort((a, b) => (newer(a.version, b.version) ? -1 : newer(b.version, a.version) ? 1 : 0));
   }
   return channels;
 }
 
-export async function loadDownloads(fetchPage = fetch, options) {
+export function selectDownloads(releases, options) {
+  const { stable, candidate } = rankReleases(releases, options);
+  return { stable: stable[0] ?? null, candidate: candidate[0] ?? null };
+}
+
+export async function loadReleases(fetchPage = fetch, options) {
   const request = (url) => fetchPage(url, {
     headers: { Accept: "application/vnd.github+json" },
     signal: AbortSignal.timeout(8000),
@@ -58,16 +74,19 @@ export async function loadDownloads(fetchPage = fetch, options) {
     releases.push(...entries);
     if (!response.headers.get("link")?.includes('rel="next"')) break;
   }
-  const downloads = selectDownloads(releases, options);
-  if (downloads.stable) return downloads;
+  if (selectDownloads(releases, options).stable) return releases;
 
   // GitHub can expose a newly published stable release here before updating its listing.
   const latest = await request(`${api}/latest`).catch(() => null);
   const release = latest?.ok ? await latest.json().catch(() => null) : null;
-  if (release?.published_at) {
-    downloads.stable = selectDownloads([release], options).stable;
+  if (release?.published_at && !releases.some(({ tag_name }) => tag_name === release.tag_name)) {
+    releases.push(release);
   }
-  return downloads;
+  return releases;
+}
+
+export async function loadDownloads(fetchPage = fetch, options) {
+  return selectDownloads(await loadReleases(fetchPage, options), options);
 }
 
 function showChannel(name, release) {
