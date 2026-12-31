@@ -106,3 +106,30 @@ probe7 used the authorized original-source mirror with production hashes.
 All original inputs/converted catalogs remained private in the VM; no optional
 NC observations or binaries are in source or candidate assets. Final normalrc3
 VM/native and exact-head CI still precede acceptance.
+
+## Mirror failover (Celeste 1.1.0)
+
+In December 2026 vizier.cfa.harvard.edu answered every hip_main.dat request
+with a 301 redirect to the same URL. The installer had no other source, so
+every optional install failed, and so did the required
+catalog.optional_original release check. CDS (cdsarc and vizier.cds.unistra.fr)
+returned 404 for every I/239 path. The China-VO VizieR mirror served
+53316318 bytes whose SHA-256 is the pinned
+58ceabb104d647160d9437ce6e513a02a036bb4ad9f8879a5a22fd52943616e0.
+
+The installer now tries the CfA primary, then each mirror in
+`ProductionHipparcosSource.Mirrors`, in order. It accepts a download only if
+its size and SHA-256 match the pin, so a mirror changes where the bytes come
+from, never which bytes are converted. The manifest keeps the CfA URL as
+`source_url`, so existing installations still validate. NOTICES.txt adds a
+"Downloaded from:" line that names the host actually used. The dead CDS URL in
+`source_urls` was replaced by the China-VO URL. The metadata full SHA is now
+f232b746b9800fbb330bdfaa139215dcc3687ff3cd66ff973ec1375ba9b6252f.
+The prior reviewed blob was
+80989f6692d8e961edc8481163436afaa2dd9a42742acc3a78377ad8e15b3c5a.
+
+The download dialog reports a cancel and a failure the same way. A user who
+cancels the CfA download therefore sees the China-VO download next and can
+cancel that one too. The installer checks grew from 29 to 40: unreachable
+primary, wrong-bytes primary (a captcha page, for example) and every source
+failing, which must leave no installation or staging behind.

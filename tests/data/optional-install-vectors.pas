@@ -6,7 +6,10 @@ uses Classes, SysUtils, IniFiles, FileUtil, BaseUnix, fpjson, jsonparser, cu_fil
      cu_optionalstars, gcatunit, findunit;
 type
   TDownloader = class
-    Source: String; Calls: Integer;
+    Source, LastURL: String; Calls: Integer;
+    { Primary-source faults: fail outright, or serve bytes that are not the pin.
+      AllFail makes every source fail. }
+    FailPrimary, CorruptPrimary, AllFail: Boolean;
     procedure Download(const URL, Destination: String);
   end;
 var Root, Input, Catalog, PrivateRoot: String; Downloader: TDownloader;
@@ -20,11 +23,47 @@ begin
 end;
 procedure TDownloader.Download(const URL, Destination: String);
 begin
-  Inc(Calls);
+  Inc(Calls); LastURL := URL;
+  if FailPrimary or CorruptPrimary or AllFail then begin
+    if AllFail or (FailPrimary and (URL = Spec.URL)) then
+      raise Exception.Create('synthetic unreachable source');
+    if CorruptPrimary and (URL = Spec.URL) then begin
+      with TStringList.Create do try Text := 'synthetic security check page'; SaveToFile(Destination);
+      finally Free; end;
+      Exit;
+    end;
+    Require(CopyFile(Source, Destination, False), 'Owned synthetic mirror input copied');
+    Exit;
+  end;
   Require(URL = Spec.URL, 'Original source URL reaches downloader');
   Require(FileSHA256(ExtractFileDir(Destination) + '/TERMS.txt') = OptionalHipTermsSHA256,
     'Exact accepted terms exist before first download callback');
   Require(CopyFile(Source, Destination, False), 'Owned synthetic input copied');
+end;
+{ Regression: the install used only the primary source, so an unreachable or
+  misbehaving primary (CfA redirecting to itself) failed every install even
+  though a mirror served the identical pinned file. }
+procedure RequireMirrorInstall(const Name: String; Fail, Corrupt: Boolean);
+var Target, Notices: String; Before: Integer;
+begin
+  Target := Root + '/' + Name; Before := Downloader.Calls;
+  Downloader.FailPrimary := Fail; Downloader.CorruptPrimary := Corrupt;
+  try
+    ResultCode := InstallOptionalHipparcos(Target, ParamStr(2), True, @Downloader.Download, Spec);
+  finally Downloader.FailPrimary := False; Downloader.CorruptPrimary := False; end;
+  Require((ResultCode = hirInstalled) and (Downloader.Calls = Before + 2), Name + ': mirror installs after the primary');
+  Require((Downloader.LastURL <> Spec.URL) and (Copy(Downloader.LastURL, 1, 8) = 'https://'), Name + ': HTTPS mirror used');
+  Require(ValidateHipInstallation(Target, Spec), Name + ': mirror installation validates');
+  with TStringList.Create do try
+    LoadFromFile(Target + '/' + OptionalHipDirectory + '/NOTICES.txt'); Notices := Text;
+  finally Free; end;
+  Require(Pos('Downloaded from: ' + Downloader.LastURL, Notices) > 0, Name + ': notices name the mirror');
+end;
+function StagingLeft(const Target: String): Boolean;
+var Search: TSearchRec;
+begin
+  Result := FindFirst(Target + '/.optional-hip-*', faAnyFile or faDirectory, Search) = 0;
+  FindClose(Search);
 end;
 procedure Put(var Text: String; First, Width: Integer; const Value: String);
 var I: Integer;
@@ -120,6 +159,15 @@ begin
       Require(OK and (Abs(Row.ra - 20) < 1e-6), 'Complete six-digit HIP search identifier retained');
       ResultCode := InstallOptionalHipparcos(PrivateRoot, ParamStr(2), True, @Downloader.Download, Spec);
       Require((ResultCode = hirAlreadyInstalled) and (Downloader.Calls = 1), 'Validated repeat reuses private data without downloading');
+      RequireMirrorInstall('unreachable-primary', True, False);
+      RequireMirrorInstall('wrong-bytes-primary', False, True);
+      Downloader.AllFail := True; RaisedError := False;
+      try InstallOptionalHipparcos(Root + '/no-source', ParamStr(2), True, @Downloader.Download, Spec);
+      except on E: Exception do RaisedError := Pos('could not be downloaded from any mirror', E.Message) > 0; end;
+      Downloader.AllFail := False;
+      Require(RaisedError and not DirectoryExists(Root + '/no-source/' + OptionalHipDirectory) and
+        not StagingLeft(Root + '/no-source'), 'Every source failing installs nothing and leaves no staging');
+      Downloader.Calls := 1;
       ResultCode := InstallOptionalHipparcos(PrivateRoot, ParamStr(2), False, @Downloader.Download, Spec);
       Require((ResultCode = hirDeclined) and ValidateHipInstallation(PrivateRoot,Spec), 'Decline never deletes existing private data');
       RaisedError := False;

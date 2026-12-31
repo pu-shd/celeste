@@ -4,7 +4,7 @@
   "distributed_data": false,
   "source_urls": [
     "https://vizier.cfa.harvard.edu/ftp/cats/I/239/hip_main.dat",
-    "https://cdsarc.cds.unistra.fr/ftp/cats/I/239/hip_main.dat"
+    "https://vizier.china-vo.org/ftp/cats/I/239/hip_main.dat"
   ],
   "bytes": 53316318,
   "sha256": "58ceabb104d647160d9437ce6e513a02a036bb4ad9f8879a5a22fd52943616e0",

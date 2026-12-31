@@ -11,7 +11,7 @@ const
   OptionalHipDirectory = 'optional-hipparcos-v1';
 
   OptionalHipTermsSHA256 = '6eb49ec4055935c7a69867dd9019d0cef11cfc9a9d7a16b5bc599b9d4a299336';
-  OptionalHipMetadataSHA256 = '80989f6692d8e961edc8481163436afaa2dd9a42742acc3a78377ad8e15b3c5a';
+  OptionalHipMetadataSHA256 = 'f232b746b9800fbb330bdfaa139215dcc3687ff3cd66ff973ec1375ba9b6252f';
 procedure LoadOptionalHipMetadata(const Filename: String);
 function OptionalHipTerms: String;
 function OptionalHipLicenseURL: String;
@@ -263,17 +263,54 @@ begin
   {$endif}
   {$endif}
 end;
+function SafeSourceURL(const URL: String): Boolean;
+begin
+  Result := (Copy(URL, 1, 8) = 'https://') and (Pos('@', URL) = 0) and
+    (Pos(#0, URL) = 0) and (Pos(' ', URL) = 0);
+end;
+function SourceHost(const URL: String): String;
+begin
+  Result := Copy(URL, 9, MaxInt);
+  if Pos('/', Result) > 0 then Result := Copy(Result, 1, Pos('/', Result) - 1);
+end;
+{ Fetch the pinned original from the primary source, then each mirror in turn.
+  A source that fails, or serves anything but the pinned bytes, is skipped, so
+  one unreachable host no longer blocks the install (CfA answered every request
+  with a redirect to itself for a day in December 2026). Returns the source used. }
+function DownloadPinnedSource(Download: THipDownloadEvent; const Spec: THipSourceSpec;
+  const Destination: String): String;
+var I: Integer; URL, Failures: String;
+begin
+  Result := ''; Failures := '';
+  for I := -1 to High(Spec.Mirrors) do begin
+    if I < 0 then URL := Spec.URL else URL := Spec.Mirrors[I];
+    if FileExists(Destination) and not DeleteFile(Destination) then
+      raise Exception.Create('Cannot remove a rejected original-source download');
+    try
+      Download(URL, Destination);
+      RegularData(Destination, Spec.SourceBytes);
+      if (FileSizeOf(Destination) <> Spec.SourceBytes) or (FileSHA256(Destination) <> Spec.SourceSHA256) then
+        raise Exception.Create('the file differs from the pinned original');
+      Exit(URL);
+    except on E: Exception do
+      Failures := Failures + LineEnding + SourceHost(URL) + ': ' + E.Message;
+    end;
+  end;
+  if FileExists(Destination) then DeleteFile(Destination);
+  raise Exception.Create('The original source could not be downloaded from any mirror:' + Failures);
+end;
 function InstallOptionalHipparcos(const PrivateCatalogRoot, Converter: String;
   Accepted: Boolean; Download: THipDownloadEvent; const Spec: THipSourceSpec): THipInstallResult;
-var Root, Scratch, Prepared, Catalog, Stamp, Filename: String; GUID: TGUID;
+var Root, Scratch, Prepared, Catalog, Stamp, Filename, Used: String; GUID: TGUID;
     Created: Boolean; Summary: THipConversionSummary; Child: TProcess;
     Started: QWord; Data, Row: TJSONObject; Files: TJSONArray; I: Integer;
 begin
   Result := hirDeclined;
   if not Accepted then Exit;
   if not Assigned(Download) then raise Exception.Create('An explicit original-source downloader is required');
-  if (Copy(Spec.URL, 1, 8) <> 'https://') or (Pos('@', Spec.URL) > 0) or
-    (Pos(#0, Spec.URL) > 0) or (Pos(' ', Spec.URL) > 0) then raise Exception.Create('Unsafe original-source URL');
+  if not SafeSourceURL(Spec.URL) then raise Exception.Create('Unsafe original-source URL');
+  for I := 0 to High(Spec.Mirrors) do
+    if not SafeSourceURL(Spec.Mirrors[I]) then raise Exception.Create('Unsafe original-source mirror URL');
   RequireSafePath(PrivateCatalogRoot, True, False);
   RequireConverter(Converter);
   Root := InstallationRoot(PrivateCatalogRoot);
@@ -294,8 +331,7 @@ begin
     WriteTextFile(Scratch + '/TERMS.txt', OptionalHipTerms);
     if FileSHA256(Scratch + '/TERMS.txt') <> OptionalHipTermsSHA256 then
       raise Exception.Create('Acceptance text differs from the pinned license terms');
-    Download(Spec.URL, Scratch + '/hip_main.dat');
-    RegularData(Scratch + '/hip_main.dat', Spec.SourceBytes);
+    Used := DownloadPinnedSource(Download, Spec, Scratch + '/hip_main.dat');
     Prepared := Scratch + '/converter-inputs';
     Summary := PrepareHipparcos(Scratch + '/hip_main.dat', Prepared, Spec);
     Child := TProcess.Create(nil);
@@ -320,7 +356,7 @@ begin
     if not DeleteFile(Prepared + '/hipparcos.txt') or not DeleteFile(Prepared + '/hipparcos.prj') or
       not RemoveDir(Prepared) then raise Exception.Create('Cannot remove owned conversion intermediates');
     WriteTextFile(Scratch + '/NOTICES.txt', OptionalHipTerms + LineEnding +
-      'Source: ' + Spec.URL + LineEnding + 'Input SHA-256: ' + Spec.SourceSHA256 + LineEnding +
+      'Source: ' + Spec.URL + LineEnding + 'Downloaded from: ' + Used + LineEnding + 'Input SHA-256: ' + Spec.SourceSHA256 + LineEnding +
       'Accepted at UTC: ' + Stamp + LineEnding + 'Converted privately by ' + ProductName +
       ' ' + ProductVersion + '; no converted NC catalog is distributed.' + LineEnding);
     Data := TJSONObject.Create;
