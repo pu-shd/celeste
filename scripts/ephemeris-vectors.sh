@@ -69,3 +69,11 @@ else
   "$binary_root/fitted_vectors" tests/ephemeris/wide-horizons.csv "$kernel_folder" "$library_folder" "$test_root/hash-test"
 fi
 echo "OK: wide-span fitted model and actual application adapter passed"
+
+# Spacecraft: a Horizons state table written as SPK reads back through CALCEPH.
+"$compiler" "${flags[@]}" tests/ephemeris/horizons_spk.pas
+if [ "$widget" = gtk2 ]; then calceph_library="$library_folder/libcalceph.so.1"
+else calceph_library="$library_folder/libcalceph.dylib"; fi
+"$binary_root/horizons_spk" "$calceph_library" "$test_root/horizons-spk" | tee "$test_root/horizons-spk.txt"
+grep -Fxq 'PASS: 181 Horizons spacecraft SPK checks' "$test_root/horizons-spk.txt"
+echo "OK: Horizons spacecraft tables become SPK files CALCEPH reads"
