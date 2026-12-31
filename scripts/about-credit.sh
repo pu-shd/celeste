@@ -151,6 +151,15 @@ sbdb_out=$("$binary_root/sbdb-elements" "$project_root" "$test_root/sbdb-fixture
 echo "$sbdb_out" | grep -Ex "PASS: [0-9]+ SBDB element checks"
 echo "OK: NASA/JPL comet and asteroid elements"
 
+# Update > Delta T checks each file before it replaces the one in use and
+# falls back to IERS, IANA and USNO; derived Delta T matches the bundled table.
+rm -rf -- "$test_root/time-data-fixture"
+"$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/time-data.pas
+time_out=$("$binary_root/time-data" "$project_root" "$test_root/time-data-fixture") || {
+  echo "$time_out" >&2; exit 1; }
+echo "$time_out" | grep -Ex "PASS: [0-9]+ time data checks"
+echo "OK: leap seconds, Earth orientation and Delta T files"
+
 # Toolbars wrap their buttons onto extra rows instead of cutting them off.
 "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/toolbar-rows.pas
 if [ "$widget" = gtk2 ]; then

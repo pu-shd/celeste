@@ -67,6 +67,8 @@ resourcestring
   rsDownloadingFromJpl = 'Downloading %s from NASA/JPL…';
   rsJplFallbackNote = 'The usual sources were unavailable, so these elements come from ' +
     'the NASA/JPL Small-Body Database.';
+  rsTimeFallbackNote = 'The usual source was unavailable, so some of these files come from ' +
+    'IERS, IANA or the US Naval Observatory.';
   rsSatellitesDone = 'Satellite elements are up to date.';
   rsSatellitesDoneNote = 'The Calendar''s Satellites tab uses the orbital elements %s ' +
     'just downloaded.';
@@ -83,7 +85,7 @@ type
     FWhat: string;
     FStopped: Boolean;
     FLastUrl, FLastError: string;
-    FSecurityCheck, FUsedJpl: Boolean;
+    FSecurityCheck, FUsedJpl, FUsedFallback: Boolean;
     procedure StopClick(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     function DownloadOther(const Url, FileName: string; Main: Tconf_main): Boolean;
@@ -116,6 +118,15 @@ type
       a failure. Fail is shown only when both fail. }
     function DownloadElements(List: TStrings; const FileName, Data: string;
       Main: Tconf_main; Comets: Boolean): Boolean;
+    { One of Update > Delta T's files (Kind 0: leap-seconds.list, 1:
+      finals.data, 2: deltat.txt), checked before it replaces FileName.
+      Leap seconds fall back to IERS and IANA, Earth orientation data to
+      USNO and IERS, and Delta T is derived from the other two, in Dir,
+      when www.ap-i.net can't supply them. Fail is left to the caller. }
+    function DownloadTimeFile(Kind: Integer; const Url, FileName, Dir: string;
+      Main: Tconf_main): Boolean;
+    { True when the last DownloadTimeFile used a fallback. }
+    property UsedFallback: Boolean read FUsedFallback;
     { True when the last DownloadElements used the JPL fallback. }
     property UsedJpl: Boolean read FUsedJpl;
     { Closes the window and says the update is done. }
@@ -135,7 +146,7 @@ implementation
 
 uses
   StrUtils, Dialogs, FileUtil, LCLIntf, cu_branding, cu_httpdownload, downloaddialog, cu_data_updates, cu_diagnostics,
-  cu_sbdb,
+  cu_sbdb, cu_time_data, DateUtils,
   cu_diagnostics_ui, cu_native_setup;
 
 type
@@ -638,6 +649,104 @@ begin
     DeleteFile(Json);
   if not Result then
     Fail('Before NASA/JPL: ' + Primary);
+end;
+
+function TUpdateProgress.DownloadTimeFile(Kind: Integer; const Url, FileName, Dir: string;
+  Main: Tconf_main): Boolean;
+var
+  Sources: TStringList;
+  Fresh, Raw, Primary: string;
+  Index: Integer;
+  Today: TDateTime;
+begin
+  Result := False;
+  Today := Date;
+  Fresh := FileName + '.new';
+  Raw := FileName + '.raw';
+  Primary := '';
+  Sources := TStringList.Create;
+  try
+    Sources.Add(Url);
+    case Kind of
+      0: for Index := 0 to High(LeapSecondFallbacks) do
+           Sources.Add(LeapSecondFallbacks[Index]);
+      1: for Index := 0 to High(FinalsFallbacks) do
+           Sources.Add(FinalsFallbacks[Index]);
+    end;
+    for Index := 0 to Sources.Count - 1 do
+    begin
+      if FileExists(Fresh) then
+        DeleteFile(Fresh);
+      FSecurityCheck := False;
+      // With another source to follow, no detour through the browser.
+      if not Download(Sources[Index], Raw, Main, True) then
+      begin
+        if FStopped then
+          Exit;
+        if Primary = '' then
+          Primary := FLastError;
+        LogDiagnostic('Update', Format('%s unavailable: %s', [Sources[Index], FLastError]));
+        Continue;
+      end;
+      try
+        case Kind of
+          0: CheckLeapSeconds(Raw, Today);
+          1: if Index = 0 then
+               CheckFinals(Raw, Today)
+             else
+             begin
+               // A full finals file: keep the rapid solution, as bundled.
+               SelectRapidSolution(Raw, Fresh);
+               DeleteFile(Raw);
+               RenameFile(Fresh, Raw);
+               CheckFinals(Raw, Today);
+             end;
+          2: CheckDeltaT(Raw, YearOf(Today));
+        end;
+        if FileExists(FileName) then
+          DeleteFile(FileName);
+        if not RenameFile(Raw, FileName) then
+          raise EInOutError.Create('Cannot replace ' + ExtractFileName(FileName));
+        FUsedFallback := FUsedFallback or (Index > 0);
+        if Index > 0 then
+          LogDiagnostic('Update', ExtractFileName(FileName) + ' from ' + Sources[Index]);
+        Exit(True);
+      except
+        on E: Exception do
+        begin
+          FLastError := ExtractFileName(FileName) + ' from ' + Sources[Index] + ': ' + E.Message;
+          if Primary = '' then
+            Primary := FLastError;
+          LogDiagnostic('Update', FLastError);
+        end;
+      end;
+    end;
+    if Kind = 2 then
+    try
+      // As the bundled table: Delta T from the files just updated.
+      DeriveDeltaT(IncludeTrailingPathDelimiter(Dir) + 'finals.data',
+        IncludeTrailingPathDelimiter(Dir) + 'leap-seconds.list', Fresh);
+      CheckDeltaT(Fresh, YearOf(Today) - 1);
+      if FileExists(FileName) then
+        DeleteFile(FileName);
+      if not RenameFile(Fresh, FileName) then
+        raise EInOutError.Create('Cannot replace ' + ExtractFileName(FileName));
+      FUsedFallback := True;
+      LogDiagnostic('Update', 'deltat.txt derived from finals.data and leap-seconds.list');
+      Exit(True);
+    except
+      on E: Exception do
+        FLastError := 'Delta T could not be derived: ' + E.Message;
+    end;
+    if Primary <> '' then
+      FLastError := FLastError + LineEnding + 'First error: ' + Primary;
+  finally
+    Sources.Free;
+    if FileExists(Raw) then
+      DeleteFile(Raw);
+    if FileExists(Fresh) then
+      DeleteFile(Fresh);
+  end;
 end;
 
 procedure TUpdateProgress.Done(const Message, Info: string);
