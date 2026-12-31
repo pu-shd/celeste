@@ -6,7 +6,8 @@ unit cu_sbdb;
   query API, written in the formats Celeste already loads: the MPC one-line
   comet format (as CometEls.txt) and MPCORB. Update > Comet elements and
   Asteroid elements use them when their configured sources fail, so one
-  unreachable host no longer stops the update. SBDB data are public domain.
+  unreachable host no longer stops the update. The data terms are recorded
+  with the pinned snapshot in data/sources/jpl-ssd.
 
   The comet line is a port of tools/data_pipeline/comet_samples.py, which
   produced the reviewed bundled samples; tests/notices/sbdb-elements.pas
