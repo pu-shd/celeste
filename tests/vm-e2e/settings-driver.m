@@ -2450,6 +2450,52 @@ static void CheckJplFallback(void (^next)(void)) {
     });
 }
 
+/// Update > Spacecraft downloads Horizons state tables and writes each one
+/// as an SPK file in the private spk folder, which CALCEPH must accept.
+/// The done message counts the spacecraft and no failure alert appears.
+static void CheckSpacecraft(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *support = [home stringByAppendingPathComponent:@"Library/Application Support/Celeste"];
+    NSString *logPath = [support stringByAppendingPathComponent:@"diagnostics.log"];
+    NSString *spk = [support stringByAppendingPathComponent:@"spk"];
+    NSMenuItem *item = UpdateItem(@"spacecraft");
+    Log(@"update spacecraft: item %@", Plain(item.title));
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    Until(300, ^BOOL {
+        return AlertSaying(@"Spacecraft positions are up to date") != nil ||
+            AlertSaying(@"couldn") != nil || AlertSaying(@"can't show spacecraft") != nil;
+    }, ^(BOOL ended) {
+        NSWindow *done = AlertSaying(@"Spacecraft positions are up to date");
+        NSWindow *failure = AlertSaying(@"couldn") ?: AlertSaying(@"can't show spacecraft");
+        BOOL counted = AlertSaying(@"spacecraft from NASA/JPL Horizons") != nil;
+        NSInteger files = 0, valid = 0;
+        for (NSString *name in [NSFileManager.defaultManager contentsOfDirectoryAtPath:spk error:nil]) {
+            if (![name.pathExtension isEqualToString:@"bsp"]) continue;
+            files++;
+            NSData *head = [[NSFileHandle fileHandleForReadingAtPath:
+                [spk stringByAppendingPathComponent:name]] readDataOfLength:96];
+            if (head.length == 96 &&
+                [[[NSString alloc] initWithData:[head subdataWithRange:NSMakeRange(0, 8)]
+                    encoding:NSASCIIStringEncoding] isEqualToString:@"DAF/SPK "] &&
+                [[[NSString alloc] initWithData:[head subdataWithRange:NSMakeRange(88, 8)]
+                    encoding:NSASCIIStringEncoding] isEqualToString:@"LTL-IEEE"])
+                valid++;
+        }
+        BOOL jwst = [NSFileManager.defaultManager fileExistsAtPath:
+            [spk stringByAppendingPathComponent:@"JWST.bsp"]];
+        NSString *log = [NSString stringWithContentsOfFile:logPath
+            encoding:NSUTF8StringEncoding error:nil] ?: @"";
+        Record(@"update.spacecraft",
+            item && ended && done && counted && !failure && jwst && files >= 10 && valid == files &&
+                [log containsString:@"spacecraft updated"],
+            [NSString stringWithFormat:@"done %d, counted %d, failure %d, files %ld, valid %ld, jwst %d",
+                done != nil, counted, failure != nil, (long)files, (long)valid, jwst]);
+        [Button(done ?: failure, @"OK") performClick:nil];
+        After(1, next);
+    });
+}
+
 static void CheckDataUpdates(void (^next)(void)) {
     CheckDataUpdate(@"deltat", @"deltat", @"Updating Delta T", @"Delta T is up to date",
         @"Delta T", ^{
@@ -2459,7 +2505,9 @@ static void CheckDataUpdates(void (^next)(void)) {
                 CheckDataUpdate(@"satellites", @"artificial", @"Updating Satellite Elements",
                     @"Satellite elements are up to date", @"satellite elements", ^{
                     CheckJplFallback(^{
-                        CheckDataUpdateStop(next);
+                        CheckSpacecraft(^{
+                            CheckDataUpdateStop(next);
+                        });
                     });
                 });
             });

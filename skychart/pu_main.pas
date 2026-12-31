@@ -565,6 +565,8 @@ type
     procedure UpdateAstExtNative(Progress: TObject);
     procedure UpdateAsteroidsNative;
     procedure UpdateSatellitesNative;
+    procedure UpdateSpacecraftNative;
+    procedure MenuUpdSpacecraftClick(Sender: TObject);
     procedure OpenExtraTools(Bar: integer);
     procedure ExtraToolsApply(Top, Left, Right: TStrings);
     procedure MenuCustomizeExtraToolsClick(Sender: TObject);
@@ -1046,7 +1048,7 @@ implementation
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation, cu_restart,
   {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,
   cu_diagnostics, cu_diagnostics_ui, cu_updcatalog_native, cu_update_progress, fu_config_solsys,
-  u_satellite, u_unzip, cu_data_updates,{$endif}
+  u_satellite, u_unzip, cu_data_updates, cu_spacecraft,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -3047,6 +3049,12 @@ begin
     MenuHelpAbout.Visible := False;
     // Help > Copy Diagnostic Report, after Report a problem, puts the
     // versions and recent errors on the clipboard for a support email.
+    // Update > Spacecraft, after Artificial satellites: positions from JPL
+    // Horizons for the SPICE body layer.
+    MacItem := TMenuItem.Create(Self);
+    MacItem.Caption := 'Spacecraft';
+    MacItem.OnClick := MenuUpdSpacecraftClick;
+    SubUpdate.Insert(MenuUpdSatellite.MenuIndex + 1, MacItem);
     MacItem := TMenuItem.Create(Self);
     MacItem.Caption := 'Copy Diagnostic Report';
     MacItem.OnClick := MenuCopyDiagnosticsClick;
@@ -14633,6 +14641,77 @@ begin
       Progress.Done(rsAsteroidsDone, Format(rsAsteroidsDoneNote,
         [ProductName, FormatFloat('#,##0', cdcdb.NumAsteroidElement)]));
   finally
+    Progress.Free;
+  end;
+end;
+
+procedure Tf_main.MenuUpdSpacecraftClick(Sender: TObject);
+begin
+  if SSLImplementation = TSSLNone then
+  begin
+    ShowMessage(msgnossl);
+    exit;
+  end;
+  UpdateSpacecraftNative;
+end;
+
+procedure Tf_main.UpdateSpacecraftNative;
+var
+  Progress: TUpdateProgress;
+  Written: TStringList;
+  Skipped: string;
+  i: integer;
+begin
+  if DataUpdateRunning then
+    exit;
+  if libcalceph = 0 then
+  begin
+    ShowAlert(akWarning, Format('%s can''t show spacecraft.', [ProductName]),
+      'The CALCEPH library it uses for them is missing.', ['OK']);
+    exit;
+  end;
+  Progress := TUpdateProgress.Create(rsUpdatingSpacecraft, 'spacecraft');
+  Written := TStringList.Create;
+  try
+    // CALCEPH keeps the SPK files open; close them while they are replaced.
+    CloseCalcephBody;
+    try
+      if not Progress.DownloadSpacecraft(SPKdir, cfgm, Written) then
+      begin
+        Progress.Fail;
+        exit;
+      end;
+      for i := 0 to Written.Count - 1 do
+        if def_cfgsc.SPKlist.IndexOf(Written[i]) < 0 then
+          def_cfgsc.SPKlist.Add(Written[i]);
+    finally
+      InitCalcephBody(def_cfgsc);
+    end;
+    // Only the SPK bodies change in the open charts, not their other settings.
+    for i := 0 to MultiFrame1.ChildCount - 1 do
+      if MultiFrame1.Childs[i].DockedObject is Tf_chart then
+        with Tf_chart(MultiFrame1.Childs[i].DockedObject).sc.cfgsc do
+        begin
+          SPKlist.Assign(def_cfgsc.SPKlist);
+          SPKBodies := Copy(def_cfgsc.SPKBodies);
+          SPKNames := Copy(def_cfgsc.SPKNames);
+        end;
+    RefreshAllChild(False);
+    Skipped := '';
+    for i := 0 to High(Spacecraft) do
+      if Written.IndexOf(SpacecraftFile(Spacecraft[i])) < 0 then
+      begin
+        if Skipped <> '' then
+          Skipped := Skipped + ', ';
+        Skipped := Skipped + Spacecraft[i].Name;
+      end;
+    if Skipped <> '' then
+      Skipped := ' ' + Format(rsSpacecraftSkipped, [Skipped]);
+    Progress.Done(rsSpacecraftDone, Format(rsSpacecraftDoneNote, [Written.Count,
+      FormatDateTime('mmm d', Date - SpacecraftDaysBefore),
+      FormatDateTime('mmm d, yyyy', Date + SpacecraftDaysAfter)]) + Skipped);
+  finally
+    Written.Free;
     Progress.Free;
   end;
 end;

@@ -255,3 +255,41 @@ def test_time_data_updates_fall_back_to_iers_iana_and_usno() -> None:
         assert f"'{url}'" in data
     script = (ROOT / "scripts/about-credit.sh").read_text()
     assert "tests/notices/time-data.pas" in script
+
+
+def test_spacecraft_come_from_horizons_tables_written_as_spk() -> None:
+    """Update > Spacecraft must feed the existing SPICE body layer.
+
+    Horizons makes SPK files for small bodies only; for spacecraft it gives
+    state tables. Celeste writes them as SPK files in the private spk folder
+    and adds them to the SPK list, so CALCEPH draws them like other bodies.
+    The menu item is macOS-only, so other systems keep upstream's menus.
+    """
+    main = source("pu_main.pas")
+    assert "SubUpdate.Insert(MenuUpdSatellite.MenuIndex + 1, MacItem);" in main
+    handler = body(main, "procedure Tf_main.UpdateSpacecraftNative;")
+    order = [
+        "CloseCalcephBody;",
+        "Progress.DownloadSpacecraft(SPKdir, cfgm, Written)",
+        "def_cfgsc.SPKlist.Add(Written[i]);",
+        "InitCalcephBody(def_cfgsc);",
+        "RefreshAllChild(False);",
+    ]
+    positions = [handler.index(step) for step in order]
+    assert positions == sorted(positions)
+    assert "sc.cfgsc.Assign(" not in handler
+
+    unit = source("cu_update_progress.pas")
+    craft = body(unit, "function TUpdateProgress.DownloadSpacecraft(")
+    assert "HorizonsVectorsURL(IntToStr(Craft.Id), Start, Stop, Craft.Step)" in craft
+    assert "WriteSpkHermite(Fresh, Craft.Id, SpkSunCenter, Craft.Name," in craft
+    assert "HorizonsCoverageLimit(" in craft and "if FStopped then" in craft
+
+    horizons = source("cu_horizons.pas")
+    assert "HorizonsAPI = 'https://ssd.jpl.nasa.gov/api/horizons.api';" in horizons
+    assert "SpkHermiteType = 13;" in horizons
+    curated = source("cu_spacecraft.pas")
+    assert "(Id: -170; Name: 'JWST'; Step: '6h')" in curated
+    assert "(Id: -96; Name: 'Parker Solar Probe'; Step: '1h')" in curated
+    script = (ROOT / "scripts/ephemeris-vectors.sh").read_text()
+    assert "tests/ephemeris/horizons_spk.pas" in script

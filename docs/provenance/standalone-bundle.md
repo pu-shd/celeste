@@ -1290,3 +1290,30 @@ The optional Hipparcos download needs it to tell a cancel from a failure
 dialog clears that text when it follows a redirect. CfA's redirect loop
 then looked like a cancel, and the install stopped instead of trying the
 VizieR mirror. The 1.1.1 release candidate's real download test caught it.
+||||||| parent of 0847b326 (Add Update > Spacecraft, drawn through the SPICE body layer)
+
+## Spacecraft from JPL Horizons
+
+Update > Spacecraft is a new macOS item. It downloads state vector tables
+for a curated list of spacecraft from the JPL Horizons API, such as JWST,
+Parker Solar Probe, Europa Clipper and the Voyagers. Horizons makes SPK
+files for comets and asteroids only, so the new unit
+`skychart/cu_horizons.pas` writes each table as a small SPK file (type 13,
+Hermite interpolation, heliocentric J2000 states). The files go to the
+private `spk` folder and are added to the SPICE body list, the same path
+Solar System > SPICE uses. The curated list, with each spacecraft's NAIF
+identifier and table step, is in `skychart/cu_spacecraft.pas`. When
+Horizons' predictions for a spacecraft end inside the requested span, the
+request is repeated up to that day. Nothing is bundled; the files are
+downloaded on request.
+
+`tests/ephemeris/horizons_spk.pas` writes an SPK file from a synthetic
+two-body orbit and reads it back through CALCEPH. Positions between table
+rows agree with the exact orbit to within 1 m.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` adds the menu item after
+Update > Artificial satellites and the `UpdateSpacecraftNative` handler.
+Other systems keep upstream's menus.
+
+The prior reviewed blob was `182467d25004f4daac2ddd9bf2ecfc078c60821f` for
+`pu_main.pas`.

@@ -69,6 +69,11 @@ resourcestring
     'the NASA/JPL Small-Body Database.';
   rsTimeFallbackNote = 'The usual source was unavailable, so some of these files come from ' +
     'IERS, IANA or the US Naval Observatory.';
+  rsUpdatingSpacecraft = 'Updating Spacecraft';
+  rsSpacecraftDone = 'Spacecraft positions are up to date.';
+  rsSpacecraftDoneNote = 'Charts show %0:d spacecraft from NASA/JPL Horizons, from %1:s ' +
+    'to %2:s.';
+  rsSpacecraftSkipped = 'Not available now: %s.';
   rsSatellitesDone = 'Satellite elements are up to date.';
   rsSatellitesDoneNote = 'The Calendar''s Satellites tab uses the orbital elements %s ' +
     'just downloaded.';
@@ -125,6 +130,13 @@ type
       when www.ap-i.net can't supply them. Fail is left to the caller. }
     function DownloadTimeFile(Kind: Integer; const Url, FileName, Dir: string;
       Main: Tconf_main): Boolean;
+    { Update > Spacecraft: each curated spacecraft's states from JPL
+      Horizons, written as Dir/<name>.bsp for the SPICE body layer. A
+      spacecraft whose predictions end early is trimmed to them; one that
+      fails is skipped and logged. Written gets the files saved. False when
+      none was, or after Stop; Fail is left to the caller. }
+    function DownloadSpacecraft(const Dir: string; Main: Tconf_main;
+      Written: TStrings): Boolean;
     { True when the last DownloadTimeFile used a fallback. }
     property UsedFallback: Boolean read FUsedFallback;
     { True when the last DownloadElements used the JPL fallback. }
@@ -146,7 +158,7 @@ implementation
 
 uses
   StrUtils, Dialogs, FileUtil, LCLIntf, cu_branding, cu_httpdownload, downloaddialog, cu_data_updates, cu_diagnostics,
-  cu_sbdb, cu_time_data, DateUtils,
+  cu_sbdb, cu_time_data, cu_horizons, cu_spacecraft, DateUtils,
   cu_diagnostics_ui, cu_native_setup;
 
 type
@@ -742,6 +754,84 @@ begin
       FLastError := FLastError + LineEnding + 'First error: ' + Primary;
   finally
     Sources.Free;
+    if FileExists(Raw) then
+      DeleteFile(Raw);
+    if FileExists(Fresh) then
+      DeleteFile(Fresh);
+  end;
+end;
+
+function TUpdateProgress.DownloadSpacecraft(const Dir: string; Main: Tconf_main;
+  Written: TStrings): Boolean;
+var
+  I, Attempt: Integer;
+  Craft: TSpacecraft;
+  Start, Stop, Limit: TDateTime;
+  After, Again: Boolean;
+  Raw, Fresh, Target, Problem: string;
+  Answer: TStringList;
+begin
+  Result := False;
+  Raw := IncludeTrailingPathDelimiter(Dir) + 'spacecraft.raw';
+  Fresh := IncludeTrailingPathDelimiter(Dir) + 'spacecraft.new';
+  Answer := TStringList.Create;
+  try
+    for I := 0 to High(Spacecraft) do
+    begin
+      Craft := Spacecraft[I];
+      Step(Format(rsDownloadingPart, [Craft.Name, I + 1, Length(Spacecraft)]));
+      Start := Date - SpacecraftDaysBefore;
+      Stop := Date + SpacecraftDaysAfter;
+      Problem := '';
+      // A second request only when Horizons says where its predictions end.
+      for Attempt := 1 to 2 do
+      begin
+        Again := False;
+        if not Download(HorizonsVectorsURL(IntToStr(Craft.Id), Start, Stop, Craft.Step),
+          Raw, Main, True) then
+        begin
+          if FStopped then
+            Exit(False);
+          Problem := FLastError;
+          Break;
+        end;
+        try
+          Answer.LoadFromFile(Raw);
+          WriteSpkHermite(Fresh, Craft.Id, SpkSunCenter, Craft.Name,
+            ParseHorizonsVectors(HorizonsResultText(Answer.Text)));
+          Target := IncludeTrailingPathDelimiter(Dir) + SpacecraftFile(Craft);
+          if FileExists(Target) then
+            DeleteFile(Target);
+          if not RenameFile(Fresh, Target) then
+            raise EInOutError.Create('Cannot replace ' + SpacecraftFile(Craft));
+          Written.Add(SpacecraftFile(Craft));
+          Problem := '';
+        except
+          on E: Exception do
+          begin
+            Problem := E.Message;
+            if (Attempt = 1) and HorizonsCoverageLimit(E.Message, Limit, After) then
+            begin
+              if After then
+                Stop := Limit - 1
+              else
+                Start := Limit + 1;
+              Again := Stop - Start >= 2;
+            end;
+          end;
+        end;
+        if not Again then
+          Break;
+      end;
+      if Problem <> '' then
+      begin
+        FLastError := Craft.Name + ': ' + Problem;
+        LogDiagnostic('Update', FLastError);
+      end;
+    end;
+    Result := Written.Count > 0;
+  finally
+    Answer.Free;
     if FileExists(Raw) then
       DeleteFile(Raw);
     if FileExists(Fresh) then
