@@ -498,7 +498,7 @@ def test_data_status_lists_each_source_with_its_age_and_span() -> None:
     assert "if Result and not Optional then\n      FSourceUrl := Url;" in download
 
     ui = source("cu_data_status_ui.pas")
-    assert "UpdateRow(List.Selected.Index);" in body(ui, "procedure TStatusWindow.UpdateClick(")
+    assert "UpdateRow(SelectedRow);" in body(ui, "procedure TStatusWindow.UpdateClick(")
     # Read again whenever an update ends, however it was started.
     assert "OnDataUpdated := @DataStatusChanged;" in ui
     assert "OnDataUpdated();" in body(unit, "destructor TUpdateProgress.Destroy;")
@@ -536,3 +536,26 @@ def test_data_status_and_horizons_are_ordinary_windows_without_done() -> None:
     remove = body(horizons, "procedure TBodiesWindow.RemoveClick(")
     assert "DataUpdateRunning" in remove
     assert remove.index("SaveAddedBodies(Dir, Chosen);") < remove.index("OnRemoved(Files);")
+
+
+def test_data_status_sorts_by_the_clicked_column() -> None:
+    """Clicking a Data Status header sorts by that column, as in Finder.
+
+    Dates sort as dates (not "3 days ago" as text) and states in their own
+    order, from the rows' data. The list leaves the direction to OnCompare,
+    so a second click must reverse it there. Each item keeps its row's
+    index, so Update, Open Source and Show in Finder act on the row shown.
+    """
+    ui = source("cu_data_status_ui.pas")
+    compare = body(ui, "procedure TStatusWindow.Compare(")
+    assert "2: Order := CompareValue(Rows[A].Updated, Rows[B].Updated);" in compare
+    assert "1: Order := Ord(Rows[A].State) - Ord(Rows[B].State);" in compare
+    assert compare.index("Order := A - B;") < compare.index("sdDescending")
+    assert "Item.Data := Pointer(PtrInt(I));" in ui
+    assert "List.Selected.Index" not in ui
+    for setting in (
+        "W.List.SortType := stNone;",
+        "W.List.AutoSortIndicator := True;",
+        "W.List.OnCompare := @W.Compare;",
+    ):
+        assert setting in ui, setting

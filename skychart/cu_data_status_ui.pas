@@ -10,7 +10,13 @@ unit cu_data_status_ui;
   Update or Update All runs in the usual progress window, and its rows are
   read again whenever an update ends, however it was started. Open Source
   shows the selected row's address in the browser, to see whether it
-  answers when downloads keep failing, and Show in Finder opens its folder. }
+  answers when downloads keep failing, and Show in Finder opens its folder.
+
+  Clicking a column header sorts the rows by it, and again reverses them,
+  as in Finder. Dates sort as dates and states in the order Current, Update
+  due, Not downloaded; ties keep the menu's order. Until a header is
+  clicked, the rows are in the Data menu's order. Each item keeps its row's
+  index, so Update acts on the row shown however the list is sorted. }
 {$mode objfpc}{$H+}
 interface
 uses
@@ -28,7 +34,7 @@ procedure ShowDataStatus(Rows: TDataRowsFunc; Update: TDataRowProc; UpdateAll: T
 implementation
 
 uses
-  LCLIntf, cu_update_progress;
+  Math, LCLIntf, cu_update_progress;
 
 resourcestring
   rsDataStatusTitle = 'Data Status';
@@ -62,6 +68,11 @@ type
     // Busy while an update started here runs.
     Busy: Boolean;
     procedure Fill;
+    function RowOf(Item: TListItem): Integer;
+    function SelectedRow: Integer;
+    procedure ColumnClick(Sender: TObject; Column: TListColumn);
+    procedure Compare(Sender: TObject; Item1, Item2: TListItem; Data: Integer;
+      var Order: Integer);
     procedure Select(Sender: TObject; Item: TListItem; Selected: Boolean);
     procedure Refresh;
     procedure SourceClick(Sender: TObject);
@@ -75,14 +86,54 @@ type
 var
   Window: TStatusWindow = nil;
 
+function TStatusWindow.RowOf(Item: TListItem): Integer;
+begin
+  Result := PtrInt(Item.Data);
+end;
+
+function TStatusWindow.SelectedRow: Integer;
+begin
+  Result := -1;
+  if List.Selected <> nil then
+    Result := RowOf(List.Selected);
+  if Result > High(Rows) then
+    Result := -1;
+end;
+
+procedure TStatusWindow.ColumnClick(Sender: TObject; Column: TListColumn);
+begin
+  // The list sorts from the first click on; before it, the menu's order.
+  List.SortType := stText;
+end;
+
+procedure TStatusWindow.Compare(Sender: TObject; Item1, Item2: TListItem; Data: Integer;
+  var Order: Integer);
+var
+  A, B: Integer;
+begin
+  A := RowOf(Item1);
+  B := RowOf(Item2);
+  case List.SortColumn of
+    1: Order := Ord(Rows[A].State) - Ord(Rows[B].State);
+    2: Order := CompareValue(Rows[A].Updated, Rows[B].Updated);
+    3: Order := AnsiCompareText(Rows[A].Covers, Rows[B].Covers);
+    4: Order := AnsiCompareText(Rows[A].Source, Rows[B].Source);
+  else
+    Order := AnsiCompareText(Rows[A].Name, Rows[B].Name);
+  end;
+  if Order = 0 then
+    Order := A - B;
+  // With OnCompare, the list leaves the direction to it.
+  if List.SortDirection = sdDescending then
+    Order := -Order;
+end;
+
 procedure TStatusWindow.Fill;
 var
   I, Selected: Integer;
   Item: TListItem;
 begin
-  Selected := -1;
-  if List.Selected <> nil then
-    Selected := List.Selected.Index;
+  Selected := SelectedRow;
   Rows := ReadRows();
   List.Items.BeginUpdate;
   try
@@ -90,6 +141,7 @@ begin
     for I := 0 to High(Rows) do
     begin
       Item := List.Items.Add;
+      Item.Data := Pointer(PtrInt(I));
       Item.Caption := Rows[I].Name;
       Item.SubItems.Add(StateText(Rows[I].State));
       Item.SubItems.Add(AgeText(Rows[I].Updated, Now));
@@ -99,8 +151,11 @@ begin
   finally
     List.Items.EndUpdate;
   end;
-  if (Selected >= 0) and (Selected < List.Items.Count) then
-    List.Items[Selected].Selected := True;
+  if List.SortType <> stNone then
+    List.Sort;
+  for I := 0 to List.Items.Count - 1 do
+    if RowOf(List.Items[I]) = Selected then
+      List.Items[I].Selected := True;
   Refresh;
 end;
 
@@ -108,10 +163,8 @@ procedure TStatusWindow.Refresh;
 var
   Row: Integer;
 begin
-  Row := -1;
-  if List.Selected <> nil then
-    Row := List.Selected.Index;
-  if (Row < 0) or (Row > High(Rows)) then
+  Row := SelectedRow;
+  if Row < 0 then
   begin
     Detail.Caption := rsNoSelection;
     SourceButton.Enabled := False;
@@ -135,25 +188,25 @@ end;
 
 procedure TStatusWindow.SourceClick(Sender: TObject);
 begin
-  if List.Selected <> nil then
-    OpenURL(Rows[List.Selected.Index].Url);
+  if SelectedRow >= 0 then
+    OpenURL(Rows[SelectedRow].Url);
 end;
 
 procedure TStatusWindow.FinderClick(Sender: TObject);
 begin
-  if List.Selected <> nil then
-    OpenDocument(Rows[List.Selected.Index].Folder);
+  if SelectedRow >= 0 then
+    OpenDocument(Rows[SelectedRow].Folder);
 end;
 
 procedure TStatusWindow.UpdateClick(Sender: TObject);
 begin
   // The update runs in its own window; this one stays and is read again
   // when it ends (DataStatusChanged).
-  if Busy or (List.Selected = nil) or not Assigned(UpdateRow) then
+  if Busy or (SelectedRow < 0) or not Assigned(UpdateRow) then
     Exit;
   Busy := True;
   try
-    UpdateRow(List.Selected.Index);
+    UpdateRow(SelectedRow);
   finally
     Busy := False;
   end;
@@ -249,6 +302,12 @@ begin
     AddColumn(rsColCovers, 230);
     AddColumn(rsColSource, 140);
     W.List.OnSelectItem := @W.Select;
+    W.List.SortType := stNone;
+    W.List.AutoSort := True;
+    W.List.AutoSortIndicator := True;
+    W.List.ColumnClick := True;
+    W.List.OnColumnClick := @W.ColumnClick;
+    W.List.OnCompare := @W.Compare;
 
     W.Detail := TLabel.Create(W);
     W.Detail.Parent := W;

@@ -93,7 +93,8 @@ inside it:
   Manage Object Catalog, then Data Status, in groups; there is no Update
   menu. Data Status, an ordinary window with no Done button that the close
   button closes, lists eight rows, with Update and Open Source unavailable
-  until a row is selected, and data-sources.ini holds the sources the updates
+  until a row is selected; a click on the Data header sorts the rows by name
+  with an arrow, and a second reverses them; data-sources.ini holds the sources the updates
   above recorded (`data-status.png`); Update on Artificial Satellites runs
   with the window left open, and after its alert the close button closes
   it. Update All shows one "Updating All

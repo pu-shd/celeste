@@ -2654,6 +2654,27 @@ static void CheckDataMenu(void (^next)(void)) {
     After(0.5, next);
 }
 
+/// The text shown in a view-based table's cell, or "".
+static NSString *CellText(NSTableView *table, NSInteger row, NSInteger column) {
+    if (row < 0 || row >= table.numberOfRows || column >= table.numberOfColumns) return @"";
+    NSView *cell = [table viewAtColumn:column row:row makeIfNecessary:YES];
+    if ([cell isKindOfClass:[NSTableCellView class]])
+        return ((NSTableCellView *)cell).textField.stringValue ?: @"";
+    for (NSTextField *field in ViewsOf((id)cell, [NSTextField class]))
+        return field.stringValue ?: @"";
+    if ([table.dataSource respondsToSelector:@selector(tableView:objectValueForTableColumn:row:)])
+        return [[table.dataSource tableView:table
+            objectValueForTableColumn:table.tableColumns[column] row:row] description] ?: @"";
+    return @"";
+}
+
+/// Clicks a table's column header, as a person sorts by it.
+static void ClickHeader(NSTableView *table, NSInteger column) {
+    NSTableColumn *tc = table.tableColumns[column];
+    if ([table.delegate respondsToSelector:@selector(tableView:didClickTableColumn:)])
+        [table.delegate tableView:table didClickTableColumn:tc];
+}
+
 /// Data > Data Status lists each kind of data with its state, date, span and
 /// source, from the records the updates above left in data-sources.ini.
 static void CheckDataStatus(void (^next)(void)) {
@@ -2680,7 +2701,24 @@ static void CheckDataStatus(void (^next)(void)) {
         // Update on Artificial Satellites (row 2, served locally) runs with the
         // window open, which stays; after the update's alert, the close button
         // still closes it (a hidden window once stayed on screen).
-        [table selectRowIndexes:[NSIndexSet indexSetWithIndex:2] byExtendingSelection:NO];
+        // A header click sorts by that column, and a second reverses it.
+        NSString *natural = CellText(table, 0, 0);
+        ClickHeader(table, 0);
+        NSString *ascending = CellText(table, 0, 0);
+        BOOL arrow = [table indicatorImageInTableColumn:table.tableColumns[0]] != nil;
+        ClickHeader(table, 0);
+        NSString *descending = CellText(table, 0, 0);
+        BOOL sorted = [natural isEqualToString:@"Comets"] &&
+            [ascending isEqualToString:@"Artificial Satellites"] &&
+            [descending isEqualToString:@"Spacecraft"] && arrow;
+        Record(@"data.status_sort", sorted,
+            [NSString stringWithFormat:@"first row %@, then %@, then %@, arrow %d", natural,
+                ascending, descending, arrow]);
+        // Selected by name: the sorted rows keep the rows they show.
+        NSInteger satellites = 2;
+        for (NSInteger row = 0; row < table.numberOfRows; row++)
+            if ([CellText(table, row, 0) isEqualToString:@"Artificial Satellites"]) satellites = row;
+        [table selectRowIndexes:[NSIndexSet indexSetWithIndex:satellites] byExtendingSelection:NO];
         After(0.5, ^{
             NSButton *update = Button(window, @"Update");
             BOOL ready = update.isEnabled;
