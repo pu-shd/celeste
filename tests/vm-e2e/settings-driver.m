@@ -927,13 +927,26 @@ static BOOL ChoosePreset(NSWindow *window, NSString *list, NSString *preset) {
     return NO;
 }
 
-/// Presses a list's + (0) or − (1).
+/// Presses a list's + (0) or − (1) as VoiceOver does, through the
+/// segment's accessibility element. Setting selectedSegment first does not
+/// work: a momentary control reads it back as -1, so + would remove.
 static BOOL ListEdit(NSWindow *window, NSString *list, NSInteger segment) {
     NSSegmentedControl *edit = (NSSegmentedControl *)Identified(
         window, [NSString stringWithFormat:@"setup.list.%@.edit", list]);
     if (![edit isKindOfClass:[NSSegmentedControl class]]) return NO;
-    edit.selectedSegment = segment;
-    return [NSApp sendAction:edit.action to:edit.target from:edit];
+    NSMutableArray *segments = [NSMutableArray array];
+    for (id child in edit.accessibilityChildren ?: @[]) {
+        if ([[child accessibilityRole] isEqual:NSAccessibilityButtonRole])
+            [segments addObject:child];
+        else
+            for (id inner in [child accessibilityChildren] ?: @[])
+                if ([[inner accessibilityRole] isEqual:NSAccessibilityButtonRole])
+                    [segments addObject:inner];
+    }
+    if (segment >= (NSInteger)segments.count) return NO;
+    // The press returns NO even when it works: the rows show the result.
+    [segments[segment] accessibilityPerformPress];
+    return YES;
 }
 
 /// The lists of Settings > Data are tables: + adds an entry, edited in
