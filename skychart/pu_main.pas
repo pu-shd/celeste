@@ -7301,6 +7301,17 @@ begin
   if MultiFrame1.ActiveObject = Sender then
   begin
     topmsg := txt;
+    {$ifdef LCLCocoa}
+    // The chart's details go to the menu bar icon's panel, one per line
+    // (Settings > Appearance): as text in the menu bar they crowd the menus.
+    if NativeSetupLinked and (Sender is Tf_chart) then
+    begin
+      ShowChartStatus(MultiFrame1.ActiveChild.Caption,
+        Tf_chart(Sender).sc.GetChartInfo(LineEnding));
+      topmessage.Caption := status + ' ';
+      exit;
+    end;
+    {$endif}
     if cfgm.ShowChartInfo then
       topmessage.Caption := status + topmsg
     else

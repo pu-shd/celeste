@@ -10,7 +10,8 @@ program DataSettings;
   they are written under the keys Celeste reads at startup. SAMP's choices
   are set by key, and asking first or keeping applies only to what is
   received. Settings > Appearance's chart switches and choices are named by
-  key too, and its theme list is the themes Chart > Display lists. }
+  key too, its theme list is the themes Chart > Display lists, and its menu
+  bar icon is read from the configuration file. }
 
 {$mode objfpc}{$H+}
 
@@ -149,12 +150,26 @@ begin
       Require(SetDisplayFlagOf(Live, Key, False) and not DisplayFlagOf(Live, Key),
         'display ' + Key + ' turns off');
     end;
-    Require((DisplayConfigKey('chartInfo') = 'ShowChartInfo') and
-      (DisplayConfigKey('titlePosition') = 'ShowTitlePos') and
+    Require((DisplayConfigKey('titlePosition') = 'ShowTitlePos') and
       (DisplayConfigKey('textOnlyDetail') = 'TextOnlyDetail'),
       'display keys name the configuration keys Celeste reads');
-    Require(not SetDisplayFlagOf(Live, 'ShowChartInfo', True),
+    Require(not SetDisplayFlagOf(Live, 'ShowTitlePos', True),
       'a configuration key is not a display key');
+    // On macOS the menu bar icon replaces the chart information as text,
+    // which crowded the menu bar: it is no switch of the configuration.
+    Require((DisplayConfigKey('chartInfo') = '') and
+      not SetDisplayFlagOf(Live, 'chartInfo', True),
+      'the chart information in the menu bar is not offered');
+    Ini := TMemIniFile.Create('');
+    try
+      Require(not MenuBarIconIn(Ini), 'the menu bar icon is off by default');
+      Ini.WriteString('main', MenuBarIconConfigKey, '1');
+      Require(MenuBarIconIn(Ini), 'the menu bar icon is read from [main] MenuBarIcon');
+      Ini.WriteString('main', MenuBarIconConfigKey, '0');
+      Require(not MenuBarIconIn(Ini), 'and turned off there');
+    finally
+      Ini.Free;
+    end;
 
     Themes := IncludeTrailingPathDelimiter(GetTempDir) + 'data-settings-themes';
     ForceDirectories(Themes + '/zeta/daylight');

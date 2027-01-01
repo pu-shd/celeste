@@ -32,13 +32,17 @@ const
     'keepTables');
 
 const
-  { Appearance's switches by key, as Settings names them. }
-  DisplayFlagKeys: array[0..2] of string = ('chartInfo', 'titlePosition', 'textOnlyDetail');
+  { Appearance's switches held in the configuration, by key, as Settings
+    names them. Show chart information is not one on macOS: its menu bar
+    icon (menuBarIcon) shows the chart's details instead. }
+  DisplayFlagKeys: array[0..1] of string = ('titlePosition', 'textOnlyDetail');
+  { The [main] key of Appearance's menu bar icon, off by default. }
+  MenuBarIconConfigKey = 'MenuBarIcon';
   { Night vision's colours, in the order of NightColor. }
   NightColorCount = 2;
 
 { The configuration key for one of Appearance's switches, such as
-  'ShowChartInfo', or '' for a key that is not one. }
+  'ShowTitlePos', or '' for a key that is not one. }
 function DisplayConfigKey(const Key: string): string;
 function DisplayFlagOf(Main: Tconf_main; const Key: string): Boolean;
 { Returns False, changing nothing, for a key that is not one. }
@@ -58,6 +62,8 @@ function DataSettingsState(Main: Tconf_main; Dss: Tconf_dss): string;
 procedure CopyDataSettings(Source, Target: Tconf_main; SourceDss, TargetDss: Tconf_dss);
 { Writes those fields to Ini under the keys Celeste reads at startup. }
 procedure WriteDataSettings(Ini: TCustomIniFile; Main: Tconf_main; Dss: Tconf_dss);
+{ Whether Ini turns the menu bar icon on. }
+function MenuBarIconIn(Ini: TCustomIniFile): Boolean;
 
 { The configuration key for a SAMP choice, such as 'SampAutoconnect', or ''
   for a key that is not one. }
@@ -126,6 +132,11 @@ begin
     Ini.WriteString('main', Name + IntToStr(i), List[i - 1]);
 end;
 
+function MenuBarIconIn(Ini: TCustomIniFile): Boolean;
+begin
+  Result := Ini.ReadBool('main', MenuBarIconConfigKey, False);
+end;
+
 procedure WriteDataSettings(Ini: TCustomIniFile; Main: Tconf_main; Dss: Tconf_dss);
 var
   i: Integer;
@@ -152,9 +163,7 @@ end;
 
 function DisplayConfigKey(const Key: string): string;
 begin
-  if Key = 'chartInfo' then
-    Result := 'ShowChartInfo'
-  else if Key = 'titlePosition' then
+  if Key = 'titlePosition' then
     Result := 'ShowTitlePos'
   else if Key = 'textOnlyDetail' then
     Result := 'TextOnlyDetail'
@@ -165,7 +174,6 @@ end;
 function DisplayFlagOf(Main: Tconf_main; const Key: string): Boolean;
 begin
   case DisplayConfigKey(Key) of
-    'ShowChartInfo': Result := Main.ShowChartInfo;
     'ShowTitlePos': Result := Main.ShowTitlePos;
     'TextOnlyDetail': Result := Main.TextOnlyDetail;
   else
@@ -177,7 +185,6 @@ function SetDisplayFlagOf(Main: Tconf_main; const Key: string; Value: Boolean): 
 begin
   Result := True;
   case DisplayConfigKey(Key) of
-    'ShowChartInfo': Main.ShowChartInfo := Value;
     'ShowTitlePos': Main.ShowTitlePos := Value;
     'TextOnlyDetail': Main.TextOnlyDetail := Value;
   else

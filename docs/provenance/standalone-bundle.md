@@ -1456,3 +1456,22 @@ other systems keep them there. The fork's own units
 file at once.
 
 The prior reviewed blob was `7097abcdcc19d80ea9e1cbd854f45af630d67096` for `pu_main.pas`.
+
+## The chart's details in a menu bar icon on macOS
+
+QA found the chart information written in the menu bar crowded most menu
+bars, and asked for a menu bar icon whose panel shows the details instead.
+macOS also has one icon set, so the icon theme is no longer offered.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` now sends the chart in
+front's details, one per line, to the menu bar icon's panel, and leaves
+them out of the menu bar. The fork's own units `skychart/cu_chart_status.pas`
+and `skychart/macos/ChartStatus.swift` show the icon and its panel;
+Settings > Appearance turns the icon on, saved as `[main] MenuBarIcon`.
+Other systems keep Show chart information as it was.
+
+`skychart/Makefile.in` lists `macos/ChartStatus.swift` among the Swift
+object's sources. The prior reviewed blob was `a9e46b6942669e232a441c3e22582e351db9541e` for
+`Makefile.in`.
+
+The prior reviewed blob was `8e9e36b60d1fddfd457f3e73c3b1f0633391467a` for `pu_main.pas`.

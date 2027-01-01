@@ -58,6 +58,20 @@
 #import <objc/runtime.h>
 #include <unistd.h>
 
+// The menu bar icon's object (ChartStatus.swift).
+@protocol CelesteChartStatus
+- (BOOL)isShown;
+- (BOOL)isPanelShown;
+- (NSString *)detailTitle;
+- (NSArray<NSString *> *)detailLines;
+- (void)togglePanel:(id)sender;
+@end
+
+static id<CelesteChartStatus> ChartStatusObject(void) {
+    Class status = NSClassFromString(@"CDCChartStatus");
+    return status ? (id<CelesteChartStatus>)[status valueForKey:@"shared"] : nil;
+}
+
 // The Settings window's own pane selector (CDCSettingsWindow.selectPane:).
 @protocol CelesteSettingsPanes
 - (void)selectPane:(NSInteger)index;
@@ -1421,8 +1435,8 @@ static void CheckServerWindow(NSWindow *settings, void (^next)(void)) {
     });
 }
 
-/// Appearance's switches in order: the chart information in the menu bar,
-/// the chart's position in the title bar, text-only object details, then
+/// Appearance's switches in order: the menu bar icon, the chart's position
+/// in the title bar, text-only object details, then
 /// the screen resolution's; nil when there are not four. SwiftUI's checkbox
 /// title is not its label, so they are found by place.
 static NSButton *AppearanceSwitch(NSWindow *settings, NSUInteger index) {
@@ -1431,25 +1445,56 @@ static NSButton *AppearanceSwitch(NSWindow *settings, NSUInteger index) {
 }
 
 /// Settings > Appearance holds the app-wide choices of Chart > Display for
-/// every chart: the icon theme, night vision's colour and three switches.
-/// Show only text in object details is turned on, for phase 2 to find kept.
+/// every chart: night vision's colour and three switches. macOS has one
+/// icon set, so there is no icon theme. Show only text in object details is
+/// turned on, for phase 2 to find kept. The menu bar icon replaces the chart
+/// information written in the menu bar: turned on, its panel shows the
+/// chart in front's details, the field of view among them. It is left on,
+/// for phase 2 to find it shown again.
 static void CheckChartAppearance(NSWindow *settings, void (^next)(void)) {
     NSPopUpButton *theme = Popup(settings, @"default");
     NSPopUpButton *night = Popup(settings, @"Orange");
-    NSButton *info = AppearanceSwitch(settings, 0);
+    NSButton *icon = AppearanceSwitch(settings, 0);
     NSButton *title = AppearanceSwitch(settings, 1);
     NSButton *text = AppearanceSwitch(settings, 2);
+    id<CelesteChartStatus> status = ChartStatusObject();
+    BOOL iconBefore = status.isShown;
     if (text && text.state == NSControlStateValueOff) Click(settings, text);
     After(1, ^{
-        if (settings) SaveWindowImage(settings, @"appearance.png");
-        Record(@"settings.appearance.charts",
-            theme && night.numberOfItems == 2 && info && title &&
-                text.state == NSControlStateValueOn,
-            [NSString stringWithFormat:@"theme %@, night %@, switches %d%d%d, text only %ld",
-                theme.titleOfSelectedItem ?: @"missing",
-                [night.itemTitles componentsJoinedByString:@"/"] ?: @"missing", info != nil,
-                title != nil, text != nil, (long)text.state]);
-        next();
+        if (icon && icon.state == NSControlStateValueOff) Click(settings, icon);
+        After(2, ^{
+            if (settings) SaveWindowImage(settings, @"appearance.png");
+            Record(@"settings.appearance.charts",
+                !theme && night.numberOfItems == 2 && icon && title &&
+                    text.state == NSControlStateValueOn,
+                [NSString stringWithFormat:@"theme %@, night %@, switches %d%d%d, text only %ld",
+                    theme ? @"shown" : @"absent",
+                    [night.itemTitles componentsJoinedByString:@"/"] ?: @"missing", icon != nil,
+                    title != nil, text != nil, (long)text.state]);
+            BOOL shown = status.isShown;
+            [status togglePanel:nil];
+            After(1, ^{
+                BOOL panel = status.isPanelShown;
+                NSArray *lines = status.detailLines ?: @[];
+                BOOL fov = NO;
+                for (NSString *line in lines)
+                    if ([line hasPrefix:@"FOV:"]) fov = YES;
+                for (NSWindow *window in NSApp.windows)
+                    if (window.isVisible &&
+                        [NSStringFromClass(window.class) containsString:@"Popover"])
+                        SaveWindowImage(window, @"menu-bar-panel.png");
+                Record(@"settings.appearance.menu_bar_icon",
+                    status && !iconBefore && shown && panel && fov &&
+                        status.detailTitle.length > 0,
+                    [NSString stringWithFormat:@"before %d, shown %d, panel %d, title %@, "
+                                               @"details %@",
+                        iconBefore, shown, panel, status.detailTitle ?: @"none",
+                        [lines componentsJoinedByString:@" | "]]);
+                if (status.isPanelShown) [status togglePanel:nil];
+                [settings makeKeyAndOrderFront:nil];
+                After(1, next);
+            });
+        });
     });
 }
 
@@ -3224,6 +3269,10 @@ static void ReportRestarted(void) {
         NSWindow *settings = SettingsWindow();
         [(id<CelesteSettingsPanes>)settings selectPane:1];
         After(1, ^{
+            id<CelesteChartStatus> status = ChartStatusObject();
+            Record(@"settings.appearance.menu_bar_icon_kept", status.isShown,
+                [NSString stringWithFormat:@"shown %d, details %lu", status.isShown,
+                    (unsigned long)status.detailLines.count]);
             NSButton *scaling = AppearanceSwitch(settings, 3);
             NSInteger after = scaling ? scaling.state : -1;
             NSButton *text = AppearanceSwitch(settings, 2);

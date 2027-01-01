@@ -512,21 +512,17 @@ private struct ChartAppearance: View {
             Text("Charts")
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
-            MenuRow(
-                title: "Icon Theme",
-                choices: model.settingChoices("theme"),
-                identifier: "settings.appearance.theme",
-                selection: model.settingChoice("theme"))
+            // No Icon Theme: macOS has one icon set, drawn with SF Symbols.
+            // The "theme" choice stays in the bridge for when there are more.
             MenuRow(
                 title: "Night Vision Color",
                 choices: model.settingChoices("nightColor"),
                 identifier: "settings.appearance.nightColor",
                 selection: model.settingChoice("nightColor"))
-            Toggle(
-                "Show chart information in the menu bar",
-                isOn: model.settingFlag("chartInfo")
-            )
-            .accessibilityIdentifier("settings.appearance.chartInfo")
+            // The chart's details in a menu bar icon's panel, not as text in
+            // the menu bar, where they crowd the menus.
+            Toggle("Show menu bar icon", isOn: model.settingFlag("menuBarIcon"))
+                .accessibilityIdentifier("settings.appearance.menuBarIcon")
             Toggle(
                 "Show the chart's position in the title bar",
                 isOn: model.settingFlag("titlePosition")
@@ -534,10 +530,16 @@ private struct ChartAppearance: View {
             .accessibilityIdentifier("settings.appearance.titlePosition")
             Toggle("Show only text in object details", isOn: model.settingFlag("textOnlyDetail"))
                 .accessibilityIdentifier("settings.appearance.textOnlyDetail")
-            Text("Night vision is turned on and off in the View menu.")
-                .font(.footnote)
-                .foregroundColor(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            Text(
+                """
+                The menu bar icon shows the chart in front: its coordinates, \
+                date and time, limiting magnitude and field of view. Night \
+                vision is turned on and off in the View menu.
+                """
+            )
+            .font(.footnote)
+            .foregroundColor(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
