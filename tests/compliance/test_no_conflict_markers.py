@@ -10,24 +10,30 @@ also a setext heading underline.
 
 from __future__ import annotations
 
+import os
 import re
-import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MARKER = re.compile(rb"^(<<<<<<< |\|\|\|\|\|\|\| |>>>>>>> )", re.MULTILINE)
 
 
+# Not sources: tool state, virtual environments and build output. CI's
+# container has the sources without a git checkout, so the tree is walked.
+SKIPPED = {".git", ".venv", "build", "node_modules", "__pycache__", ".pytest_cache"}
+
+
 def tracked_files() -> list[Path]:
-    listing = subprocess.run(
-        ["git", "ls-files", "-z"], cwd=ROOT, check=True, capture_output=True
-    ).stdout
-    return [ROOT / name.decode() for name in listing.split(b"\0") if name]
+    found: list[Path] = []
+    for folder, names, files in os.walk(ROOT):
+        names[:] = [name for name in names if name not in SKIPPED]
+        found.extend(Path(folder) / name for name in files)
+    return found
 
 
 def test_no_tracked_file_keeps_a_conflict_marker() -> None:
     files = tracked_files()
-    assert files, "git ls-files listed no files"
+    assert len(files) > 100, "the source tree was not found"
     marked = []
     for path in files:
         if not path.is_file():
