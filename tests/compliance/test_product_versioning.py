@@ -18,9 +18,13 @@ def test_product_versions_have_one_canonical_definition_and_preserve_upstream_sc
         assert f"Require({name} = '{value}'," in native
     assert "cdcver = '4.3u';" in (ROOT / "skychart/cdc_version.inc").read_text()
     assert "{$i cdc_version.inc}" in (ROOT / "skychart/u_constant.pas").read_text()
+    # Upstream compares Xplanet's own version with '1.3.0'; that is not
+    # Celeste's version, so those lines do not count as a second definition.
     for path in (ROOT / "skychart").rglob("*.pas"):
         if path.name != "cu_branding.pas":
-            assert "'1.3.0'" not in path.read_text(encoding="latin1")
+            for line in path.read_text(encoding="latin1").splitlines():
+                if "Xplanetversion" not in line:
+                    assert "'1.3.0'" not in line, path
 
 
 def test_product_display_and_network_versions_reference_the_canonical_unit() -> None:
