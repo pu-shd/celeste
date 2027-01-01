@@ -66,6 +66,11 @@ def test_native_updates_borrow_no_window() -> None:
 def test_progress_window_downloads_on_the_thread() -> None:
     unit = source("cu_update_progress.pas")
     assert "THTTPBigDownload.Create(True)" in unit
+    # A stopped download can report after its update was freed (an access
+    # violation once Update All freed its window): the wait lets go first.
+    assert "if Owner = nil then" in body(unit, "procedure TDownloadWait.Progress;")
+    once = body(unit, "function TUpdateProgress.DownloadOnce(")
+    assert once.index("Wait.Owner := nil;") < once.index("Result := Wait.Ok")
     assert "CheckSynchronize(20);" in unit
     assert "Wait.Thread.Abort;" in unit
     # A failed download leaves the old file: it lands beside it first.
@@ -347,14 +352,13 @@ def test_any_horizons_body_can_be_added_and_removed() -> None:
     main = source("pu_main.pas")
     assert "MenuHorizonsBodies.OnClick := MenuHorizonsBodiesClick;" in main
     click = body(main, "procedure Tf_main.MenuHorizonsBodiesClick(Sender: TObject);")
-    order = [
-        "EditHorizonsBodies(SPKdir, cfgm, Added, Removed)",
-        "CloseCalcephBody;",
-        "DeleteFile(slash(SPKdir) + Removed[i]);",
-        "ReloadSpkBodies;",
-        "UpdateSpacecraftNative(Added);",
-    ]
-    positions = [click.index(step) for step in order]
+    assert "ShowHorizonsBodies(SPKdir, cfgm, HorizonsBodiesAdded, HorizonsBodiesRemoved);" in click
+    assert "UpdateSpacecraftNative(Names);" in body(
+        main, "procedure Tf_main.HorizonsBodiesAdded(Names: TStrings);"
+    )
+    removed = body(main, "procedure Tf_main.HorizonsBodiesRemoved(Files: TStrings);")
+    order = ["CloseCalcephBody;", "DeleteFile(slash(SPKdir) + Files[i]);", "ReloadSpkBodies;"]
+    positions = [removed.index(step) for step in order]
     assert positions == sorted(positions)
 
     horizons = source("cu_horizons.pas")
@@ -367,7 +371,7 @@ def test_any_horizons_body_can_be_added_and_removed() -> None:
     assert "AddedBodiesFile = 'horizons-bodies.txt';" in source("cu_spacecraft.pas")
     ui = source("cu_horizons_ui.pas")
     assert "FetchText(Url, Main, Reply, Error, Cancel)" in ui
-    assert "CanClose := not Searching;" in ui
+    assert "CanClose := not Searching and not Busy;" in ui
 
 
 def test_data_menu_groups_refreshes_then_objects_then_status() -> None:
@@ -403,6 +407,10 @@ def test_data_menu_groups_refreshes_then_objects_then_status() -> None:
     assert "MenuUpdateAll.ShortCut := Menus.ShortCut(VK_U, [ssMeta, ssShift]);" in main
     assert "MenuDataStatus.Caption := 'Data Status' + Ellipsis;" in main
     assert "MenuUpdSpacecraft.Caption := 'Update Spacecraft';" in main
+    # Before Window and Help, as in other Mac apps.
+    assert main.index("ArrangeDataMenu;\n") < main.index(
+        "SubUpdate.MenuIndex := SubWindow.MenuIndex;"
+    )
 
 
 def test_update_all_runs_each_refresh_in_one_window() -> None:
@@ -454,7 +462,7 @@ def test_data_status_lists_each_source_with_its_age_and_span() -> None:
     again with the new dates.
     """
     main = source("pu_main.pas")
-    status = body(main, "procedure Tf_main.MenuDataStatusClick(Sender: TObject);")
+    status = body(main, "function Tf_main.DataStatusRows: TDataRows;")
     names = [
         "Row('Comets'",
         "Row('Asteroids'",
@@ -467,7 +475,8 @@ def test_data_status_lists_each_source_with_its_age_and_span() -> None:
     ]
     positions = [status.index(name) for name in names]
     assert positions == sorted(positions)
-    assert "until Action = dsaNone;" in status
+    click = body(main, "procedure Tf_main.MenuDataStatusClick(Sender: TObject);")
+    assert "ShowDataStatus(DataStatusRows, UpdateDataRow, MenuUpdateAllClick);" in click
     rows = body(main, "procedure Tf_main.UpdateDataRow(Row: integer);")
     for line in (
         "0: UpdateCometsNative;",
@@ -489,6 +498,41 @@ def test_data_status_lists_each_source_with_its_age_and_span() -> None:
     assert "if Result and not Optional then\n      FSourceUrl := Url;" in download
 
     ui = source("cu_data_status_ui.pas")
-    assert "if DataUpdateRunning then" in ui
-    assert "ModalResult := mrOK;" in body(ui, "procedure TStatusWindow.UpdateClick(")
+    assert "UpdateRow(List.Selected.Index);" in body(ui, "procedure TStatusWindow.UpdateClick(")
+    # Read again whenever an update ends, however it was started.
+    assert "OnDataUpdated := @DataStatusChanged;" in ui
+    assert "OnDataUpdated();" in body(unit, "destructor TUpdateProgress.Destroy;")
     assert "DataSourcesFile = 'data-sources.ini';" in source("cu_data_status.pas")
+
+
+def test_data_status_and_horizons_are_ordinary_windows_without_done() -> None:
+    """Data Status and Add from JPL Horizons close like other Mac windows.
+
+    QA asked what Done did beyond closing: nothing. As modal dialogs they
+    also kept the progress window's Stop from working, so Data Status had
+    to close and reopen around an update, and Horizons downloaded what was
+    added only when the window closed. Now they are ordinary windows,
+    closed with Command-W or the close button: Data Status stays open and
+    refreshes, and Add and Remove act at once.
+    """
+    for name in ("cu_data_status_ui.pas", "cu_horizons_ui.pas"):
+        ui = source(name)
+        assert "ShowModal" not in ui, name
+        assert "'Done'" not in ui and "DoneButton" not in ui, name
+        assert "bsDialog" not in ui, name
+    # Hidden, a window stayed on screen once an alert had run while it was
+    # open, so both are freed when closed, and not closed mid-update.
+    for name, form in (
+        ("cu_data_status_ui.pas", "TStatusWindow"),
+        ("cu_horizons_ui.pas", "TBodiesWindow"),
+    ):
+        closed = body(source(name), f"procedure {form}.Closed(")
+        assert "CloseAction := caFree;" in closed and "Window := nil;" in closed, name
+    assert "CanClose := not Busy;" in source("cu_data_status_ui.pas")
+    horizons = source("cu_horizons_ui.pas")
+    assert "CanClose := not Searching and not Busy;" in horizons
+    add = body(horizons, "procedure TBodiesWindow.AddClick(")
+    assert add.index("SaveAddedBodies(Dir, Chosen);") < add.index("OnAdded(Names);")
+    remove = body(horizons, "procedure TBodiesWindow.RemoveClick(")
+    assert "DataUpdateRunning" in remove
+    assert remove.index("SaveAddedBodies(Dir, Chosen);") < remove.index("OnRemoved(Files);")

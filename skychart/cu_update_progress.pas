@@ -219,6 +219,10 @@ var
   Percent: Double;
   Text: string;
 begin
+  // A stopped download's thread can still report after the wait ended and
+  // its update, and Update All's window, were freed.
+  if Owner = nil then
+    Exit;
   Text := FriendlyProgress(Thread.ProgressText, Percent);
   Owner.Detail(Text, Percent);
 end;
@@ -376,6 +380,9 @@ begin
   if FForm <> BatchForm then
     FForm.Free;
   inherited Destroy;
+  // An open Data Status shows the new dates.
+  if Assigned(OnDataUpdated) then
+    OnDataUpdated();
 end;
 
 procedure BeginUpdateAll(Count: Integer);
@@ -571,6 +578,7 @@ begin
       Wait.Thread.Abort;
     end;
   end;
+  Wait.Owner := nil;
   Result := Wait.Ok and not FStopped and FileExists(Part);
   // The server's security check page comes as the body, sometimes with
   // 200, and must not be loaded as data.

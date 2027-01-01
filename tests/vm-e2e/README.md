@@ -84,14 +84,19 @@ inside it:
   and a done alert that names NASA/JPL (needs the network);
 - Data > Update Spacecraft downloads the Horizons tables; Chart > Show
   objects > Show spacecraft turns the layer off and on; Data > Add from JPL
-  Horizons finds Eros, adds it and downloads its table, then removes it and
-  its file (needs the network);
-- The Data menu (upstream's Update) lists Update All (Shift-Command-U), the
+  Horizons, an ordinary window with no Done button, finds Eros, and Add
+  downloads its table at once with the window left open; Remove deletes the
+  file at once, and the close button closes the window (needs the network);
+- The menu bar reads File, Edit, View, Chart, Telescope, Data, Window, Help.
+  The Data menu (upstream's Update) lists Update All (Shift-Command-U), the
   solar system refreshes, the time refreshes, Add from JPL Horizons and
   Manage Object Catalog, then Data Status, in groups; there is no Update
-  menu. Data Status lists eight rows, with Update and Open Source unavailable
+  menu. Data Status, an ordinary window with no Done button that the close
+  button closes, lists eight rows, with Update and Open Source unavailable
   until a row is selected, and data-sources.ini holds the sources the updates
-  above recorded (`data-status.png`). Update All shows one "Updating All
+  above recorded (`data-status.png`); Update on Artificial Satellites runs
+  with the window left open, and after its alert the close button closes
+  it. Update All shows one "Updating All
   Data" window; Stop ends it with a single "Update All was stopped" alert
   and no other;
 - Help > Copy Diagnostic Report puts a report on the clipboard and says so;

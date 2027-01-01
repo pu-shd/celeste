@@ -1381,3 +1381,22 @@ Other systems keep upstream's Update menu and its items.
 
 The prior reviewed blob was `173069f56506ffb5cd89f04acd4b305df88678cd` for
 `pu_main.pas`.
+
+## Data Status and Add from JPL Horizons as ordinary windows
+
+QA asked what the Done buttons of Data Status and Add from JPL Horizons did
+beyond closing the window: nothing. As modal dialogs, they also kept the
+progress window's Stop from working, so Data Status closed and reopened
+around each update, and Horizons downloaded what was added only once the
+window closed.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` now shows both as
+ordinary windows, closed with Command-W or the close button, without Done
+buttons. Data Status stays open while updates run and reads its rows again
+when each ends. In Add from JPL Horizons, Add downloads the body at once
+and Remove deletes its file at once. The Data menu moves before Window, so
+the menu bar reads File, Edit, View, Chart, Telescope, Data, Window, Help,
+with Window and Help last as in other Mac apps.
+
+The prior reviewed blob was `8a27a7e26db3964258427084fe6822f3964a6d71` for
+`pu_main.pas`.

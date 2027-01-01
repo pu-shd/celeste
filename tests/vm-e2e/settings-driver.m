@@ -2548,17 +2548,19 @@ static void CheckHorizonsBodies(void (^next)(void)) {
                 NSTableView *results = ViewsOf(window, [NSTableView class]).firstObject;
                 NSInteger rows = results.numberOfRows;
                 SaveWindowImage(window, @"horizons-search.png");
-                [Button(window, @"Add") performClick:nil];
-                BOOL added = [listed() containsString:@"20000433\ta\tA898 PA\t433 Eros"];
-                Record(@"update.horizons_search", add && shown && query && rows == 1 && added,
-                    [NSString stringWithFormat:@"item %d, shown %d, field %d, rows %ld, added %d",
-                        add != nil, shown, query != nil, (long)rows, added]);
-                [Button(window, @"Done") performClick:nil];
-                // Nothing added: no download follows.
-                if (!added) { After(1, next); return; }
+                // An ordinary window: no Done button, and Add downloads at
+                // once, inside the click, so it is pressed from a timer.
+                BOOL noDone = window && !Button(window, @"Done");
+                After(0.2, ^{ [Button(window, @"Add") performClick:nil]; });
                 Until(180, ^BOOL {
                     return AlertSaying(@"Added from JPL Horizons") != nil || AlertSaying(@"couldn") != nil;
                 }, ^(BOOL ended) {
+                    BOOL added = [listed() containsString:@"20000433\ta\tA898 PA\t433 Eros"];
+                    Record(@"update.horizons_search",
+                        add && shown && query && rows == 1 && added && noDone && window.isVisible,
+                        [NSString stringWithFormat:@"item %d, shown %d, field %d, rows %ld, added %d, "
+                            "no Done %d, stays open %d", add != nil, shown, query != nil, (long)rows,
+                            added, noDone, window.isVisible]);
                     NSWindow *done = AlertSaying(@"Added from JPL Horizons");
                     NSWindow *failure = AlertSaying(@"couldn");
                     NSData *head = [[NSFileHandle fileHandleForReadingAtPath:eros] readDataOfLength:8];
@@ -2581,15 +2583,25 @@ static void CheckHorizonsBodies(void (^next)(void)) {
                             BOOL enabled = remove.isEnabled;
                             [remove performClick:nil];
                             BOOL emptied = ![listed() containsString:@"433 Eros"] && list.numberOfRows == 0;
+                            // Remove deletes the file at once, window open.
+                            BOOL gone = ![NSFileManager.defaultManager fileExistsAtPath:eros];
                             SaveWindowImage(second, @"horizons-removed.png");
-                            [Button(second, @"Done") performClick:nil];
+                            // The close button, as a person closes it.
+                            NSButton *close = [second standardWindowButton:NSWindowCloseButton];
+                            Log(@"horizons close: button %d, enabled %d, closable %d, modal %@",
+                                close != nil, close.isEnabled,
+                                (second.styleMask & NSWindowStyleMaskClosable) != 0,
+                                NSApp.modalWindow.title ?: @"none");
+                            if (close) [close performClick:nil];
+                            else [second performClose:nil];
                             After(2, ^{
-                                BOOL gone = ![NSFileManager.defaultManager fileExistsAtPath:eros];
                                 Record(@"update.horizons_remove",
-                                    again && entries == 1 && enabled && emptied && gone,
+                                    again && entries == 1 && enabled && emptied && gone &&
+                                        !second.isVisible,
                                     [NSString stringWithFormat:
-                                        @"shown %d, entries %ld, enabled %d, emptied %d, file gone %d",
-                                        again, (long)entries, enabled, emptied, gone]);
+                                        @"shown %d, entries %ld, enabled %d, emptied %d, file gone %d, "
+                                        "closed %d", again, (long)entries, enabled, emptied, gone,
+                                        !second.isVisible]);
                                 After(1, next);
                             });
                         });
@@ -2606,8 +2618,16 @@ static void CheckHorizonsBodies(void (^next)(void)) {
 /// mixed these, read as software updates and named items with bare nouns.
 static void CheckDataMenu(void (^next)(void)) {
     NSMutableArray<NSString *> *titles = [NSMutableArray array];
+    NSMutableArray<NSString *> *menus = [NSMutableArray array];
     BOOL oldMenu = NO;
     NSMenuItem *all = nil;
+    // The menu bar after the app menu: Data before Window and Help.
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray)
+        if (!top.isHidden && top != NSApp.mainMenu.itemArray.firstObject &&
+            Plain(top.title).length)
+            [menus addObject:Plain(top.title)];
+    NSArray *bar = @[ @"File", @"Edit", @"View", @"Chart", @"Telescope", @"Data", @"Window",
+        @"Help" ];
     for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
         if ([Plain(top.title) isEqualToString:@"Update"]) oldMenu = YES;
         if (![Plain(top.title) isEqualToString:@"Data"]) continue;
@@ -2626,10 +2646,11 @@ static void CheckDataMenu(void (^next)(void)) {
     BOOL shortcut = [all.keyEquivalent.lowercaseString isEqualToString:@"u"] &&
         (flags & NSEventModifierFlagCommand) &&
         ((flags & NSEventModifierFlagShift) || [all.keyEquivalent isEqualToString:@"U"]);
-    Record(@"data.menu", !oldMenu && [titles isEqualToArray:expected] && shortcut,
-        [NSString stringWithFormat:@"old menu %d, shortcut %d (%@, %lu), items %@", oldMenu,
-            shortcut, all.keyEquivalent, (unsigned long)flags,
-            [titles componentsJoinedByString:@" | "]]);
+    Record(@"data.menu",
+        !oldMenu && [titles isEqualToArray:expected] && shortcut && [menus isEqualToArray:bar],
+        [NSString stringWithFormat:@"menu bar %@, old menu %d, shortcut %d (%@, %lu), items %@",
+            [menus componentsJoinedByString:@" "], oldMenu, shortcut, all.keyEquivalent,
+            (unsigned long)flags, [titles componentsJoinedByString:@" | "]]);
     After(0.5, next);
 }
 
@@ -2650,18 +2671,41 @@ static void CheckDataStatus(void (^next)(void)) {
         NSTableView *table = ViewsOf(window, [NSTableView class]).firstObject;
         NSInteger rows = table.numberOfRows;
         BOOL buttons = Button(window, @"Update") && Button(window, @"Update All") &&
-            Button(window, @"Open Source") && Button(window, @"Show in Finder") &&
-            Button(window, @"Done");
+            Button(window, @"Open Source") && Button(window, @"Show in Finder");
         // Nothing is selected yet, so there is nothing to update or open.
         BOOL idle = !Button(window, @"Update").isEnabled && !Button(window, @"Open Source").isEnabled;
+        // An ordinary window, closed as others are: no Done, not modal.
+        BOOL ordinary = !Button(window, @"Done") && NSApp.modalWindow != window;
         SaveWindowImage(window, @"data-status.png");
-        [Button(window, @"Done") performClick:nil];
-        Until(10, ^BOOL { return ModalTitled(@"Data Status") == nil; }, ^(BOOL closed) {
-            Record(@"data.status", item && shown && rows == 8 && buttons && idle && closed && recorded,
-                [NSString stringWithFormat:@"item %d, shown %d, rows %ld, buttons %d, idle %d, "
-                    "closed %d, recorded %d", item != nil, shown, (long)rows, buttons, idle, closed,
-                    recorded]);
-            After(1, next);
+        // Update on Artificial Satellites (row 2, served locally) runs with the
+        // window open, which stays; after the update's alert, the close button
+        // still closes it (a hidden window once stayed on screen).
+        [table selectRowIndexes:[NSIndexSet indexSetWithIndex:2] byExtendingSelection:NO];
+        After(0.5, ^{
+            NSButton *update = Button(window, @"Update");
+            BOOL ready = update.isEnabled;
+            After(0.2, ^{ [update performClick:nil]; });
+            Until(120, ^BOOL {
+                return AlertSaying(@"Satellite elements are up to date") != nil ||
+                    AlertSaying(@"couldn") != nil;
+            }, ^(BOOL ended) {
+                NSWindow *alert = AlertSaying(@"Satellite elements are up to date");
+                BOOL stayed = window.isVisible;
+                [Button(alert ?: AlertSaying(@"couldn"), @"OK") performClick:nil];
+                After(1, ^{
+                    [[window standardWindowButton:NSWindowCloseButton] performClick:nil];
+                    Until(10, ^BOOL { return ModalTitled(@"Data Status") == nil; }, ^(BOOL closed) {
+                        Record(@"data.status",
+                            item && shown && rows == 8 && buttons && idle && ordinary && ready &&
+                                alert && stayed && closed && recorded,
+                            [NSString stringWithFormat:@"item %d, shown %d, rows %ld, buttons %d, "
+                                "idle %d, ordinary %d, update ready %d, updated %d, stayed open %d, "
+                                "closed %d, recorded %d", item != nil, shown, (long)rows, buttons,
+                                idle, ordinary, ready, alert != nil, stayed, closed, recorded]);
+                        After(1, next);
+                    });
+                });
+            });
         });
     });
 }

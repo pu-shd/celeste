@@ -32,6 +32,8 @@ type
 var
   { The folder data-sources.ini is kept in; set when the profile opens. }
   DataStatusDir: string = '';
+  { Called when an update ends, so an open Data Status reads its rows again. }
+  OnDataUpdated: procedure = nil;
 
 { The host of Url, without user, port or path; Url itself when it has none. }
 function HostOf(const Url: string): string;

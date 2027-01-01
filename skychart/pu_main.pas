@@ -39,6 +39,7 @@ uses
   {$ifdef LCLCocoa}cu_chart_tabs, cu_close_key, cu_window_toolbar, cu_extra_tools,
   cu_chart_print, cu_chart_page, cu_search_panel, cu_search_source, cu_live_settings, cu_native_setup, cu_setup_calendar, cu_telescope_autoconnect, cu_telescope_menu, cu_server_window, cu_planet_info_native, cocoawsservice,{$endif}
   {$ifdef LCLCocoa}cu_dialog_buttons,{$endif}
+  {$ifdef LCLCocoa}cu_data_status,{$endif}
   u_startup_trace,
   {$ifdef mswindows}
   Windows, ShlObj, Registry,
@@ -568,12 +569,15 @@ type
     procedure UpdateSpacecraftNative(Only: TStrings = nil);
     procedure MenuUpdSpacecraftClick(Sender: TObject);
     procedure MenuHorizonsBodiesClick(Sender: TObject);
+    procedure HorizonsBodiesAdded(Names: TStrings);
+    procedure HorizonsBodiesRemoved(Files: TStrings);
     procedure ShowSpacecraftClick(Sender: TObject);
     procedure ReloadSpkBodies;
     procedure ArrangeDataMenu;
     procedure MenuUpdateAllClick(Sender: TObject);
     procedure MenuDataStatusClick(Sender: TObject);
     procedure UpdateDataRow(Row: integer);
+    function DataStatusRows: TDataRows;
     procedure OpenExtraTools(Bar: integer);
     procedure ExtraToolsApply(Top, Left, Right: TStrings);
     procedure MenuCustomizeExtraToolsClick(Sender: TObject);
@@ -1060,7 +1064,7 @@ uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation
   {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,
   cu_diagnostics, cu_diagnostics_ui, cu_updcatalog_native, cu_update_progress, fu_config_solsys,
   u_satellite, u_unzip, cu_data_updates, cu_spacecraft, cu_horizons_ui, cu_horizons,
-  cu_data_status, cu_data_status_ui,{$endif}
+  cu_data_status_ui,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -3082,6 +3086,9 @@ begin
     MenuDataStatus.Caption := 'Data Status' + Ellipsis;
     MenuDataStatus.OnClick := MenuDataStatusClick;
     ArrangeDataMenu;
+    // Data goes with the app's own menus, before Window and Help as in
+    // other Mac apps: File, Edit, View, Chart, Telescope, Data, Window, Help.
+    SubUpdate.MenuIndex := SubWindow.MenuIndex;
     MenuShowSpacecraft := TMenuItem.Create(Self);
     MenuShowSpacecraft.Caption := 'Show spacecraft';
     MenuShowSpacecraft.ShowAlwaysCheckable := True;
@@ -14806,40 +14813,34 @@ begin
 end;
 
 procedure Tf_main.MenuHorizonsBodiesClick(Sender: TObject);
-var
-  Added, Removed: TStringList;
-  i: integer;
 begin
   if SSLImplementation = TSSLNone then
   begin
     ShowMessage(msgnossl);
     exit;
   end;
-  if DataUpdateRunning then
-    exit;
-  Added := TStringList.Create;
-  Removed := TStringList.Create;
-  try
-    if not EditHorizonsBodies(SPKdir, cfgm, Added, Removed) then
-      exit;
-    if Removed.Count > 0 then
-    begin
-      CloseCalcephBody;
-      for i := 0 to Removed.Count - 1 do
-      begin
-        if FileExists(slash(SPKdir) + Removed[i]) then
-          DeleteFile(slash(SPKdir) + Removed[i]);
-        if def_cfgsc.SPKlist.IndexOf(Removed[i]) >= 0 then
-          def_cfgsc.SPKlist.Delete(def_cfgsc.SPKlist.IndexOf(Removed[i]));
-      end;
-      ReloadSpkBodies;
-    end;
-    if Added.Count > 0 then
-      UpdateSpacecraftNative(Added);
-  finally
-    Added.Free;
-    Removed.Free;
+  ShowHorizonsBodies(SPKdir, cfgm, HorizonsBodiesAdded, HorizonsBodiesRemoved);
+end;
+
+procedure Tf_main.HorizonsBodiesAdded(Names: TStrings);
+begin
+  UpdateSpacecraftNative(Names);
+end;
+
+procedure Tf_main.HorizonsBodiesRemoved(Files: TStrings);
+var
+  i: integer;
+begin
+  // CALCEPH keeps the SPK files open; close them while one is deleted.
+  CloseCalcephBody;
+  for i := 0 to Files.Count - 1 do
+  begin
+    if FileExists(slash(SPKdir) + Files[i]) then
+      DeleteFile(slash(SPKdir) + Files[i]);
+    if def_cfgsc.SPKlist.IndexOf(Files[i]) >= 0 then
+      def_cfgsc.SPKlist.Delete(def_cfgsc.SPKlist.IndexOf(Files[i]));
   end;
+  ReloadSpkBodies;
 end;
 
 procedure Tf_main.ArrangeDataMenu;
@@ -14903,7 +14904,12 @@ end;
 
 procedure Tf_main.UpdateDataRow(Row: integer);
 begin
-  // The rows of MenuDataStatusClick, in order.
+  if SSLImplementation = TSSLNone then
+  begin
+    ShowMessage(msgnossl);
+    exit;
+  end;
+  // The rows of DataStatusRows, in order.
   case Row of
     0: UpdateCometsNative;
     1: UpdateAsteroidsNative;
@@ -14915,10 +14921,13 @@ begin
 end;
 
 procedure Tf_main.MenuDataStatusClick(Sender: TObject);
-var
-  Rows: TDataRows;
-  Selected: integer;
-  Action: TDataStatusAction;
+begin
+  // An ordinary window: it stays open while updates run, and reads its
+  // rows again when each ends.
+  ShowDataStatus(DataStatusRows, UpdateDataRow, MenuUpdateAllClick);
+end;
+
+function Tf_main.DataStatusRows: TDataRows;
 
   function FirstUrl(List: TStrings): string;
   var
@@ -15054,21 +15063,7 @@ var
   end;
 
 begin
-  Selected := -1;
-  repeat
-    Rows := Rows_;
-    Action := ShowDataStatus(Rows, Selected);
-    case Action of
-      dsaUpdate:
-        if SSLImplementation = TSSLNone then
-          ShowMessage(msgnossl)
-        else
-          UpdateDataRow(Selected);
-      dsaUpdateAll:
-        MenuUpdateAllClick(Sender);
-    end;
-    // Back with the new dates after an update.
-  until Action = dsaNone;
+  Result := Rows_;
 end;
 
 procedure Tf_main.ShowSpacecraftClick(Sender: TObject);

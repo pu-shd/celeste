@@ -5,18 +5,26 @@ unit cu_horizons_ui;
   spacecraft, asteroid or comet by name or designation and adds it to the
   bodies Data > Update Spacecraft keeps current, or removes one added before. The
   curated spacecraft are always there and are not listed. The search runs
-  while the window keeps answering; closing the window stops it. }
+  while the window keeps answering; closing the window stops it.
+
+  It is an ordinary window, closed with Command-W or its close button, with
+  no Done button: Add downloads the body at once and Remove deletes its file
+  at once, so closing the window has nothing left to do. }
 {$mode objfpc}{$H+}
 interface
 uses
   Classes, SysUtils, Forms, Controls, StdCtrls, ComCtrls, ExtCtrls, Graphics, u_constant,
   cu_horizons, cu_spacecraft;
 
-{ Shows the window for the bodies listed in Dir. Added gets the names of the
-  bodies to download now; Removed the SPK file names of the bodies removed
-  (to delete). True when either has any. }
-function EditHorizonsBodies(const Dir: string; Main: Tconf_main;
-  Added, Removed: TStrings): Boolean;
+type
+  { Downloads the bodies named, just added. }
+  TBodiesAdded = procedure(Names: TStrings) of object;
+  { Deletes the SPK files named, of bodies just removed. }
+  TBodiesRemoved = procedure(Files: TStrings) of object;
+
+{ Shows the window for the bodies listed in Dir, or brings it forward. }
+procedure ShowHorizonsBodies(const Dir: string; Main: Tconf_main; Added: TBodiesAdded;
+  Removed: TBodiesRemoved);
 
 implementation
 
@@ -39,7 +47,6 @@ resourcestring
   rsHorizonsAdded = 'Added bodies';
   rsHorizonsNoneAdded = 'None yet.';
   rsHorizonsRemove = 'Remove';
-  rsHorizonsDone = 'Done';
   rsHorizonsTracked = 'Already on the charts';
   rsKindSpacecraft = 'Spacecraft';
   rsKindAsteroid = 'Asteroid';
@@ -51,13 +58,15 @@ type
     Dir: string;
     Main: Tconf_main;
     Query: TEdit;
-    SearchButton, AddButton, RemoveButton, DoneButton: TButton;
+    SearchButton, AddButton, RemoveButton: TButton;
     Status, AddedTitle: TLabel;
     Results: TListView;
     AddedList: TListBox;
     Found, Chosen: THorizonsBodies;
-    NewNames, RemovedFiles: TStrings;
-    Searching, Cancel: Boolean;
+    OnAdded: TBodiesAdded;
+    OnRemoved: TBodiesRemoved;
+    // Busy while a body added or removed is downloaded or deleted.
+    Searching, Cancel, Busy: Boolean;
     procedure Fill;
     function Tracked(const Body: THorizonsBody): Boolean;
     procedure SearchClick(Sender: TObject);
@@ -67,7 +76,11 @@ type
     procedure ResultsSelect(Sender: TObject; Item: TListItem; Selected: Boolean);
     procedure AddedSelect(Sender: TObject; User: Boolean);
     procedure CloseQuery(Sender: TObject; var CanClose: Boolean);
+    procedure Closed(Sender: TObject; var CloseAction: TCloseAction);
   end;
+
+var
+  Window: TBodiesWindow = nil;
 
 function KindName(Kind: THorizonsKind): string;
 begin
@@ -112,9 +125,9 @@ end;
 
 procedure TBodiesWindow.SelectionChange(Sender: TObject);
 begin
-  AddButton.Enabled := (not Searching) and (Results.Selected <> nil) and
+  AddButton.Enabled := (not Searching) and (not Busy) and (Results.Selected <> nil) and
     (Results.Selected.Index <= High(Found)) and not Tracked(Found[Results.Selected.Index]);
-  RemoveButton.Enabled := AddedList.ItemIndex >= 0;
+  RemoveButton.Enabled := (not Busy) and (AddedList.ItemIndex >= 0);
   SearchButton.Enabled := not Searching;
 end;
 
@@ -198,9 +211,9 @@ end;
 procedure TBodiesWindow.AddClick(Sender: TObject);
 var
   Body: THorizonsBody;
-  I: Integer;
+  Names: TStringList;
 begin
-  if (Results.Selected = nil) or (Results.Selected.Index > High(Found)) then
+  if Busy or (Results.Selected = nil) or (Results.Selected.Index > High(Found)) then
     Exit;
   Body := Found[Results.Selected.Index];
   if Tracked(Body) then
@@ -209,31 +222,46 @@ begin
   SetLength(Chosen, Length(Chosen) + 1);
   Chosen[High(Chosen)] := Body;
   SaveAddedBodies(Dir, Chosen);
-  NewNames.Add(Body.Name);
-  // Added again after a removal: its file is kept.
-  I := RemovedFiles.IndexOf(BodyFile(Body.Name));
-  if I >= 0 then
-    RemovedFiles.Delete(I);
   Results.Selected.SubItems[0] := rsHorizonsTracked;
   Fill;
+  // Downloaded now, in the usual progress window, while this one stays.
+  Names := TStringList.Create;
+  Busy := True;
+  SelectionChange(nil);
+  try
+    Names.Add(Body.Name);
+    if Assigned(OnAdded) then
+      OnAdded(Names);
+  finally
+    Busy := False;
+    Names.Free;
+    SelectionChange(nil);
+  end;
 end;
 
 procedure TBodiesWindow.RemoveClick(Sender: TObject);
 var
   Body: THorizonsBody;
+  Files: TStringList;
   I: Integer;
 begin
   I := AddedList.ItemIndex;
-  if (I < 0) or (I > High(Chosen)) then
+  // Not while an update may be writing the file.
+  if Busy or (I < 0) or (I > High(Chosen)) or DataUpdateRunning then
     Exit;
   Body := Chosen[I];
   Delete(Chosen, I, 1);
   SaveAddedBodies(Dir, Chosen);
-  I := NewNames.IndexOf(Body.Name);
-  if I >= 0 then
-    NewNames.Delete(I)
-  else
-    RemovedFiles.Add(BodyFile(Body.Name));
+  Files := TStringList.Create;
+  Busy := True;
+  try
+    Files.Add(BodyFile(Body.Name));
+    if Assigned(OnRemoved) then
+      OnRemoved(Files);
+  finally
+    Busy := False;
+    Files.Free;
+  end;
   Fill;
   // Its search result can be added again.
   for I := 0 to High(Found) do
@@ -246,29 +274,52 @@ procedure TBodiesWindow.CloseQuery(Sender: TObject; var CanClose: Boolean);
 begin
   // A search still running stops; the window closes once it has.
   Cancel := True;
-  CanClose := not Searching;
+  // Not while Add or Remove runs: the window is freed once closed.
+  CanClose := not Searching and not Busy;
 end;
 
-function EditHorizonsBodies(const Dir: string; Main: Tconf_main;
-  Added, Removed: TStrings): Boolean;
+procedure TBodiesWindow.Closed(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  // Freed, not hidden: after an alert had run while it was open, a hidden
+  // window stayed on screen. The next Add from JPL Horizons makes a new one.
+  CloseAction := caFree;
+  Window := nil;
+end;
+
+procedure ShowHorizonsBodies(const Dir: string; Main: Tconf_main; Added: TBodiesAdded;
+  Removed: TBodiesRemoved);
 var
   W: TBodiesWindow;
   Intro: TLabel;
   Column: TListColumn;
 begin
-  W := TBodiesWindow.CreateNew(nil);
-  try
+  if Window <> nil then
+  begin
+    Window.Dir := Dir;
+    Window.Main := Main;
+    Window.OnAdded := Added;
+    Window.OnRemoved := Removed;
+    Window.Fill;
+    Window.Show;
+    Window.BringToFront;
+    Exit;
+  end;
+  W := TBodiesWindow.CreateNew(Application);
+  Window := W;
+  begin
     W.Name := 'HorizonsBodies';
     W.Dir := Dir;
     W.Main := Main;
-    W.NewNames := Added;
-    W.RemovedFiles := Removed;
+    W.OnAdded := Added;
+    W.OnRemoved := Removed;
     W.Caption := rsHorizonsTitle;
-    W.BorderStyle := bsDialog;
+    W.BorderStyle := bsSingle;
+    W.BorderIcons := [biSystemMenu];
     W.Position := poMainFormCenter;
     W.ClientWidth := 600;
-    W.ClientHeight := 520;
+    W.ClientHeight := 484;
     W.OnCloseQuery := @W.CloseQuery;
+    W.OnClose := @W.Closed;
 
     Intro := TLabel.Create(W);
     Intro.Parent := W;
@@ -345,21 +396,10 @@ begin
     W.RemoveButton.Caption := rsHorizonsRemove;
     W.RemoveButton.OnClick := @W.RemoveClick;
 
-    W.DoneButton := TButton.Create(W);
-    W.DoneButton.Name := 'HorizonsDone';
-    W.DoneButton.Parent := W;
-    W.DoneButton.SetBounds(484, 476, 96, 30);
-    W.DoneButton.Caption := rsHorizonsDone;
-    W.DoneButton.ModalResult := mrOK;
-    W.DoneButton.Cancel := True;
-
     W.Fill;
     W.ActiveControl := W.Query;
-    W.ShowModal;
-  finally
-    W.Free;
+    W.Show;
   end;
-  Result := (Added.Count > 0) or (Removed.Count > 0);
 end;
 
 end.

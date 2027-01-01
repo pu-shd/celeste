@@ -2,23 +2,28 @@
 // SPDX-FileCopyrightText: 2026 Celeste contributors
 unit cu_data_status_ui;
 { Data > Data Status: a window listing each kind of downloaded data with its
-  state, when it was updated, what it covers and where it came from. Update
-  and Update All close it and say so, because an update's progress window
-  can't be used while a modal window is up; the caller runs the update, then
-  shows the window again with the new dates. Open Source shows the selected
-  row's address in the browser, to see whether it answers when downloads
-  keep failing, and Show in Finder opens its folder. }
+  state, when it was updated, what it covers and where it came from.
+
+  It is an ordinary window, closed with Command-W or its close button, with
+  no Done button, since closing is all Done would do. It can't close while
+  an update started from it runs. It stays open while
+  Update or Update All runs in the usual progress window, and its rows are
+  read again whenever an update ends, however it was started. Open Source
+  shows the selected row's address in the browser, to see whether it
+  answers when downloads keep failing, and Show in Finder opens its folder. }
 {$mode objfpc}{$H+}
 interface
 uses
   Classes, SysUtils, Forms, Controls, StdCtrls, ComCtrls, cu_data_status;
 
 type
-  TDataStatusAction = (dsaNone, dsaUpdate, dsaUpdateAll);
+  { The rows, read when the window shows and after each update. }
+  TDataRowsFunc = function: TDataRows of object;
+  { Updates the data of a row. }
+  TDataRowProc = procedure(Row: Integer) of object;
 
-{ Shows Rows, starting with row Selected selected (-1 for none). Returns
-  what the user chose; Selected is then the row to update. }
-function ShowDataStatus(const Rows: TDataRows; var Selected: Integer): TDataStatusAction;
+{ Shows the window, or brings it forward with its rows read again. }
+procedure ShowDataStatus(Rows: TDataRowsFunc; Update: TDataRowProc; UpdateAll: TNotifyEvent);
 
 implementation
 
@@ -43,23 +48,61 @@ resourcestring
   rsShowInFinder = 'Show in Finder';
   rsUpdateOne = 'Update';
   rsUpdateAllButton = 'Update All';
-  rsDone = 'Done';
 
 type
   TStatusWindow = class(TForm)
   public
     Rows: TDataRows;
+    ReadRows: TDataRowsFunc;
+    UpdateRow: TDataRowProc;
+    UpdateAll: TNotifyEvent;
     List: TListView;
     Detail: TLabel;
-    SourceButton, FinderButton, UpdateButton, AllButton, DoneButton: TButton;
-    Chosen: TDataStatusAction;
+    SourceButton, FinderButton, UpdateButton, AllButton: TButton;
+    // Busy while an update started here runs.
+    Busy: Boolean;
+    procedure Fill;
     procedure Select(Sender: TObject; Item: TListItem; Selected: Boolean);
     procedure Refresh;
     procedure SourceClick(Sender: TObject);
     procedure FinderClick(Sender: TObject);
     procedure UpdateClick(Sender: TObject);
     procedure AllClick(Sender: TObject);
+    procedure Closed(Sender: TObject; var CloseAction: TCloseAction);
+    procedure CloseQuery(Sender: TObject; var CanClose: Boolean);
   end;
+
+var
+  Window: TStatusWindow = nil;
+
+procedure TStatusWindow.Fill;
+var
+  I, Selected: Integer;
+  Item: TListItem;
+begin
+  Selected := -1;
+  if List.Selected <> nil then
+    Selected := List.Selected.Index;
+  Rows := ReadRows();
+  List.Items.BeginUpdate;
+  try
+    List.Items.Clear;
+    for I := 0 to High(Rows) do
+    begin
+      Item := List.Items.Add;
+      Item.Caption := Rows[I].Name;
+      Item.SubItems.Add(StateText(Rows[I].State));
+      Item.SubItems.Add(AgeText(Rows[I].Updated, Now));
+      Item.SubItems.Add(Rows[I].Covers);
+      Item.SubItems.Add(Rows[I].Source);
+    end;
+  finally
+    List.Items.EndUpdate;
+  end;
+  if (Selected >= 0) and (Selected < List.Items.Count) then
+    List.Items[Selected].Selected := True;
+  Refresh;
+end;
 
 procedure TStatusWindow.Refresh;
 var
@@ -104,116 +147,128 @@ end;
 
 procedure TStatusWindow.UpdateClick(Sender: TObject);
 begin
-  if List.Selected = nil then
+  // The update runs in its own window; this one stays and is read again
+  // when it ends (DataStatusChanged).
+  if Busy or (List.Selected = nil) or not Assigned(UpdateRow) then
     Exit;
-  Chosen := dsaUpdate;
-  ModalResult := mrOK;
+  Busy := True;
+  try
+    UpdateRow(List.Selected.Index);
+  finally
+    Busy := False;
+  end;
 end;
 
 procedure TStatusWindow.AllClick(Sender: TObject);
 begin
-  Chosen := dsaUpdateAll;
-  ModalResult := mrOK;
+  if Busy or not Assigned(UpdateAll) then
+    Exit;
+  Busy := True;
+  try
+    UpdateAll(Self);
+  finally
+    Busy := False;
+  end;
 end;
 
-function ShowDataStatus(const Rows: TDataRows; var Selected: Integer): TDataStatusAction;
+procedure TStatusWindow.CloseQuery(Sender: TObject; var CanClose: Boolean);
+begin
+  // Not while an update started here runs: the window is freed once closed.
+  CanClose := not Busy;
+end;
+
+procedure TStatusWindow.Closed(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  // Freed, not hidden: after an update's alert had run while it was open, a
+  // hidden window stayed on screen. The next Data Status makes a new one.
+  CloseAction := caFree;
+  Window := nil;
+end;
+
+{ Called when any update ends: the rows are read again if the window shows. }
+procedure DataStatusChanged;
+begin
+  if (Window <> nil) and Window.Visible then
+    Window.Fill;
+end;
+
+procedure ShowDataStatus(Rows: TDataRowsFunc; Update: TDataRowProc; UpdateAll: TNotifyEvent);
 var
-  Window: TStatusWindow;
+  W: TStatusWindow;
   Intro: TLabel;
   Column: TListColumn;
-  Item: TListItem;
-  I: Integer;
 
   procedure AddColumn(const Caption: string; Width: Integer);
   begin
-    Column := Window.List.Columns.Add;
+    Column := W.List.Columns.Add;
     Column.Caption := Caption;
     Column.Width := Width;
   end;
 
   function NewButton(const Caption: string; Left, Width: Integer; Click: TNotifyEvent): TButton;
   begin
-    Result := TButton.Create(Window);
-    Result.Parent := Window;
+    Result := TButton.Create(W);
+    Result.Parent := W;
     Result.Caption := Caption;
     Result.SetBounds(Left, 476, Width, 30);
     Result.OnClick := Click;
   end;
 
 begin
-  Result := dsaNone;
-  // A running update's window comes forward instead.
-  if DataUpdateRunning then
-    Exit;
-  Window := TStatusWindow.CreateNew(nil);
-  try
-    Window.Rows := Rows;
-    Window.Caption := rsDataStatusTitle;
-    Window.BorderStyle := bsDialog;
-    Window.Position := poScreenCenter;
-    Window.ClientWidth := 820;
-    Window.ClientHeight := 520;
+  if Window = nil then
+  begin
+    W := TStatusWindow.CreateNew(Application);
+    Window := W;
+    W.Caption := rsDataStatusTitle;
+    W.BorderStyle := bsSingle;
+    W.BorderIcons := [biSystemMenu];
+    W.Position := poMainFormCenter;
+    W.ClientWidth := 820;
+    W.ClientHeight := 520;
+    W.OnClose := @W.Closed;
+    W.OnCloseQuery := @W.CloseQuery;
 
-    Intro := TLabel.Create(Window);
-    Intro.Parent := Window;
+    Intro := TLabel.Create(W);
+    Intro.Parent := W;
     Intro.WordWrap := True;
     Intro.AutoSize := False;
     Intro.SetBounds(20, 16, 780, 36);
     Intro.Caption := rsDataStatusIntro;
 
-    Window.List := TListView.Create(Window);
-    Window.List.Name := 'DataStatusList';
-    Window.List.Parent := Window;
-    Window.List.SetBounds(20, 60, 780, 330);
-    Window.List.ViewStyle := vsReport;
-    Window.List.ReadOnly := True;
-    Window.List.RowSelect := True;
-    Window.List.HideSelection := False;
+    W.List := TListView.Create(W);
+    W.List.Name := 'DataStatusList';
+    W.List.Parent := W;
+    W.List.SetBounds(20, 60, 780, 330);
+    W.List.ViewStyle := vsReport;
+    W.List.ReadOnly := True;
+    W.List.RowSelect := True;
+    W.List.HideSelection := False;
     AddColumn(rsColData, 170);
     AddColumn(rsColState, 110);
     AddColumn(rsColUpdated, 110);
     AddColumn(rsColCovers, 230);
     AddColumn(rsColSource, 140);
-    for I := 0 to High(Rows) do
-    begin
-      Item := Window.List.Items.Add;
-      Item.Caption := Rows[I].Name;
-      Item.SubItems.Add(StateText(Rows[I].State));
-      Item.SubItems.Add(AgeText(Rows[I].Updated, Now));
-      Item.SubItems.Add(Rows[I].Covers);
-      Item.SubItems.Add(Rows[I].Source);
-    end;
-    Window.List.OnSelectItem := @Window.Select;
+    W.List.OnSelectItem := @W.Select;
 
-    Window.Detail := TLabel.Create(Window);
-    Window.Detail.Parent := Window;
-    Window.Detail.WordWrap := True;
-    Window.Detail.AutoSize := False;
-    Window.Detail.SetBounds(20, 402, 780, 56);
+    W.Detail := TLabel.Create(W);
+    W.Detail.Parent := W;
+    W.Detail.WordWrap := True;
+    W.Detail.AutoSize := False;
+    W.Detail.SetBounds(20, 402, 780, 56);
 
-    Window.SourceButton := NewButton(rsOpenSource, 20, 120, @Window.SourceClick);
-    Window.FinderButton := NewButton(rsShowInFinder, 148, 130, @Window.FinderClick);
-    Window.AllButton := NewButton(rsUpdateAllButton, 480, 110, @Window.AllClick);
-    Window.UpdateButton := NewButton(rsUpdateOne, 598, 100, @Window.UpdateClick);
-    Window.DoneButton := NewButton(rsDone, 706, 94, nil);
-    Window.DoneButton.ModalResult := mrCancel;
-    Window.DoneButton.Default := True;
-    Window.DoneButton.Cancel := True;
-
-    if (Selected >= 0) and (Selected < Window.List.Items.Count) then
-      Window.List.Items[Selected].Selected := True;
-    Window.Refresh;
-    if Window.ShowModal = mrOK then
-    begin
-      Result := Window.Chosen;
-      if Window.List.Selected <> nil then
-        Selected := Window.List.Selected.Index
-      else
-        Selected := -1;
-    end;
-  finally
-    Window.Free;
+    W.SourceButton := NewButton(rsOpenSource, 20, 120, @W.SourceClick);
+    W.FinderButton := NewButton(rsShowInFinder, 148, 130, @W.FinderClick);
+    W.AllButton := NewButton(rsUpdateAllButton, 582, 110, @W.AllClick);
+    W.UpdateButton := NewButton(rsUpdateOne, 700, 100, @W.UpdateClick);
   end;
+  Window.ReadRows := Rows;
+  Window.UpdateRow := Update;
+  Window.UpdateAll := UpdateAll;
+  Window.Fill;
+  Window.Show;
+  Window.BringToFront;
 end;
 
+initialization
+  OnDataUpdated := @DataStatusChanged;
 end.
