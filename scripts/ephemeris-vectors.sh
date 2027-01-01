@@ -75,5 +75,5 @@ echo "OK: wide-span fitted model and actual application adapter passed"
 if [ "$widget" = gtk2 ]; then calceph_library="$library_folder/libcalceph.so.1"
 else calceph_library="$library_folder/libcalceph.dylib"; fi
 "$binary_root/horizons_spk" "$calceph_library" "$test_root/horizons-spk" | tee "$test_root/horizons-spk.txt"
-grep -Fxq 'PASS: 209 Horizons spacecraft SPK checks' "$test_root/horizons-spk.txt"
+grep -Fxq 'PASS: 218 Horizons spacecraft SPK checks' "$test_root/horizons-spk.txt"
 echo "OK: Horizons spacecraft tables become SPK files CALCEPH reads"

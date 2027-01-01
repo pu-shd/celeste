@@ -2005,7 +2005,7 @@ static void CheckClock(void (^next)(void)) {
         Record(@"view.toolbox_no_all_config", toolbox && !allConfig,
             [NSString stringWithFormat:@"tool box %d, all configuration shown %d", toolbox,
                 allConfig]);
-        NSMenuItem *grs = UpdateItem(@"jupiter grs");
+        NSMenuItem *grs = UpdateItem(@"update jupiter grs");
         Record(@"update.grs_caption", grs && ![grs.title hasSuffix:@":"],
             [NSString stringWithFormat:@"title %@", grs.title]);
         NSWindow *modal = NSApp.modalWindow;
@@ -2237,10 +2237,11 @@ static void Until(int tries, BOOL (^test)(void), void (^done)(BOOL)) {
 /// confirmation's Remove button, and its files come and go. The row
 /// buttons are Mac push buttons named for their catalog, and each sidebar
 /// item has an empty view named for it underneath.
-/// Update's item whose plain title, in lower case, begins with prefix.
+/// The Data menu's item (upstream's Update menu) whose plain title, in lower
+/// case, begins with prefix.
 static NSMenuItem *UpdateItem(NSString *prefix) {
     for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
-        if (![Plain(top.title) isEqualToString:@"Update"]) continue;
+        if (![Plain(top.title) isEqualToString:@"Data"]) continue;
         [top.submenu update];
         for (NSMenuItem *item in top.submenu.itemArray)
             if ([Plain(item.title).lowercaseString hasPrefix:prefix]) return item;
@@ -2326,7 +2327,7 @@ static void CheckDataUpdateStop(void (^next)(void)) {
     NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
     NSString *logPath = [home stringByAppendingPathComponent:
         @"Library/Application Support/Celeste/diagnostics.log"];
-    NSMenuItem *item = UpdateItem(@"asteroid");
+    NSMenuItem *item = UpdateItem(@"update asteroids");
     if (item)
         After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
     __block NSWindow *window = nil;
@@ -2367,7 +2368,7 @@ static void CheckSecurityCheck(void (^next)(void)) {
         @"Library/Application Support/Celeste/diagnostics.log"];
     // Satellites, whose first source is a local captcha page: comets and
     // asteroids now go to NASA/JPL instead of offering the browser.
-    NSMenuItem *item = UpdateItem(@"artificial");
+    NSMenuItem *item = UpdateItem(@"update artificial");
     Log(@"update security check: item %@", Plain(item.title));
     if (item)
         After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
@@ -2419,7 +2420,7 @@ static void CheckJplFallback(void (^next)(void)) {
     NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
     NSString *logPath = [home stringByAppendingPathComponent:
         @"Library/Application Support/Celeste/diagnostics.log"];
-    NSMenuItem *item = UpdateItem(@"comet");
+    NSMenuItem *item = UpdateItem(@"update comets");
     Log(@"update jpl fallback: item %@", Plain(item.title));
     if (item)
         After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
@@ -2458,7 +2459,7 @@ static void CheckSpacecraft(void (^next)(void)) {
     NSString *support = [home stringByAppendingPathComponent:@"Library/Application Support/Celeste"];
     NSString *logPath = [support stringByAppendingPathComponent:@"diagnostics.log"];
     NSString *spk = [support stringByAppendingPathComponent:@"spk"];
-    NSMenuItem *item = UpdateItem(@"spacecraft");
+    NSMenuItem *item = UpdateItem(@"update spacecraft");
     Log(@"update spacecraft: item %@", Plain(item.title));
     if (item)
         After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
@@ -2599,18 +2600,123 @@ static void CheckHorizonsBodies(void (^next)(void)) {
     });
 }
 
+/// On macOS upstream's Update menu is Data, grouped as refreshes of solar
+/// system objects, then of time data, then adding and installing objects,
+/// then Data Status; each refresh says what it does. QA found the old menu
+/// mixed these, read as software updates and named items with bare nouns.
+static void CheckDataMenu(void (^next)(void)) {
+    NSMutableArray<NSString *> *titles = [NSMutableArray array];
+    BOOL oldMenu = NO;
+    NSMenuItem *all = nil;
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
+        if ([Plain(top.title) isEqualToString:@"Update"]) oldMenu = YES;
+        if (![Plain(top.title) isEqualToString:@"Data"]) continue;
+        [top.submenu update];
+        for (NSMenuItem *item in top.submenu.itemArray) {
+            if (item.isHidden) continue;
+            [titles addObject:item.isSeparatorItem ? @"-" : Plain(item.title)];
+            if ([Plain(item.title) isEqualToString:@"Update All"]) all = item;
+        }
+    }
+    NSArray *expected = @[ @"Update All", @"-", @"Update Comets", @"Update Asteroids",
+        @"Update Artificial Satellites", @"Update Spacecraft", @"-", @"Update Delta T",
+        @"Update Jupiter GRS Longitude", @"-", @"Add from JPL Horizons",
+        @"Manage Object Catalog", @"-", @"Data Status" ];
+    NSEventModifierFlags flags = all.keyEquivalentModifierMask;
+    BOOL shortcut = [all.keyEquivalent.lowercaseString isEqualToString:@"u"] &&
+        (flags & NSEventModifierFlagCommand) &&
+        ((flags & NSEventModifierFlagShift) || [all.keyEquivalent isEqualToString:@"U"]);
+    Record(@"data.menu", !oldMenu && [titles isEqualToArray:expected] && shortcut,
+        [NSString stringWithFormat:@"old menu %d, shortcut %d (%@, %lu), items %@", oldMenu,
+            shortcut, all.keyEquivalent, (unsigned long)flags,
+            [titles componentsJoinedByString:@" | "]]);
+    After(0.5, next);
+}
+
+/// Data > Data Status lists each kind of data with its state, date, span and
+/// source, from the records the updates above left in data-sources.ini.
+static void CheckDataStatus(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *sources = [[NSString stringWithContentsOfFile:[home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/data-sources.ini"] encoding:NSUTF8StringEncoding
+        error:nil] ?: @"" copy];
+    BOOL recorded = [sources containsString:@"[leap-seconds.list]"] &&
+        [sources containsString:@"[spacecraft]"] && [sources containsString:@"Updated="];
+    NSMenuItem *item = UpdateItem(@"data status");
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    Until(20, ^BOOL { return ModalTitled(@"Data Status") != nil; }, ^(BOOL shown) {
+        NSWindow *window = ModalTitled(@"Data Status");
+        NSTableView *table = ViewsOf(window, [NSTableView class]).firstObject;
+        NSInteger rows = table.numberOfRows;
+        BOOL buttons = Button(window, @"Update") && Button(window, @"Update All") &&
+            Button(window, @"Open Source") && Button(window, @"Show in Finder") &&
+            Button(window, @"Done");
+        // Nothing is selected yet, so there is nothing to update or open.
+        BOOL idle = !Button(window, @"Update").isEnabled && !Button(window, @"Open Source").isEnabled;
+        SaveWindowImage(window, @"data-status.png");
+        [Button(window, @"Done") performClick:nil];
+        Until(10, ^BOOL { return ModalTitled(@"Data Status") == nil; }, ^(BOOL closed) {
+            Record(@"data.status", item && shown && rows == 8 && buttons && idle && closed && recorded,
+                [NSString stringWithFormat:@"item %d, shown %d, rows %ld, buttons %d, idle %d, "
+                    "closed %d, recorded %d", item != nil, shown, (long)rows, buttons, idle, closed,
+                    recorded]);
+            After(1, next);
+        });
+    });
+}
+
+/// Data > Update All runs the refreshes in one "Updating All Data" window;
+/// Stop ends it, skips the rest, and one alert says it was stopped.
+static void CheckUpdateAllStop(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *logPath = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/diagnostics.log"];
+    NSMenuItem *item = UpdateItem(@"update all");
+    if (item)
+        After(0.2, ^{ [item.menu performActionForItemAtIndex:[item.menu indexOfItem:item]]; });
+    __block NSWindow *window = nil;
+    Until(20, ^BOOL {
+        for (NSWindow *candidate in NSApp.windows)
+            if (candidate.isVisible && [candidate.title isEqualToString:@"Updating All Data"])
+                window = candidate;
+        return window && Identified(window, @"update.stop") != nil;
+    }, ^(BOOL shown) {
+        [(NSButton *)Identified(window, @"update.stop") performClick:nil];
+        Until(60, ^BOOL { return AlertSaying(@"Update All was stopped") != nil; }, ^(BOOL ended) {
+            NSWindow *alert = AlertSaying(@"Update All was stopped");
+            NSString *log = [NSString stringWithContentsOfFile:logPath
+                encoding:NSUTF8StringEncoding error:nil] ?: @"";
+            BOOL others = AlertSaying(@"couldn") != nil || AlertSaying(@"are up to date.") != nil;
+            Record(@"data.update_all_stop",
+                item && shown && ended && !others && !window.isVisible &&
+                    [log containsString:@"stopped True"],
+                [NSString stringWithFormat:@"item %d, shown %d, ended %d, other alerts %d, "
+                    "window left %d", item != nil, shown, ended, others, window.isVisible]);
+            [Button(alert, @"OK") performClick:nil];
+            After(1, next);
+        });
+    });
+}
+
 static void CheckDataUpdates(void (^next)(void)) {
-    CheckDataUpdate(@"deltat", @"deltat", @"Updating Delta T", @"Delta T is up to date",
+    CheckDataUpdate(@"deltat", @"update delta t", @"Updating Delta T", @"Delta T is up to date",
         @"Delta T", ^{
-        CheckDataUpdate(@"grs", @"jupiter", @"Updating the Great Red Spot",
+        CheckDataUpdate(@"grs", @"update jupiter", @"Updating the Great Red Spot",
             @"Great Red Spot's position is up to date", @"the Great Red Spot", ^{
             CheckSecurityCheck(^{
-                CheckDataUpdate(@"satellites", @"artificial", @"Updating Satellite Elements",
+                CheckDataUpdate(@"satellites", @"update artificial", @"Updating Satellite Elements",
                     @"Satellite elements are up to date", @"satellite elements", ^{
                     CheckJplFallback(^{
                         CheckSpacecraft(^{
                             CheckHorizonsBodies(^{
-                                CheckDataUpdateStop(next);
+                                CheckDataMenu(^{
+                                    CheckDataStatus(^{
+                                        CheckUpdateAllStop(^{
+                                            CheckDataUpdateStop(next);
+                                        });
+                                    });
+                                });
                             });
                         });
                     });
@@ -2629,7 +2735,7 @@ static void CheckManageCatalogs(void (^next)(void)) {
         @"Library/Application Support/Celeste/diagnostics.log"];
     BOOL renamed = NO, oldName = NO;
     for (NSMenuItem *top in NSApp.mainMenu.itemArray) {
-        if (![Plain(top.title) isEqualToString:@"Update"]) continue;
+        if (![Plain(top.title) isEqualToString:@"Data"]) continue;
         for (NSMenuItem *item in top.submenu.itemArray) {
             if ([Plain(item.title) isEqualToString:@"Manage Object Catalog"]) renamed = YES;
             if ([Plain(item.title) hasPrefix:@"Install object catalog"]) oldName = YES;
@@ -2702,8 +2808,8 @@ static void CheckManageCatalogs(void (^next)(void)) {
             });
         });
     });
-    opened = OpenMenuItem(@"Update", @"Manage Object Catalog");
-    if (!opened) Log(@"no Update > Manage Object Catalog item");
+    opened = OpenMenuItem(@"Data", @"Manage Object Catalog");
+    if (!opened) Log(@"no Data > Manage Object Catalog item");
 }
 
 static void CheckPlanetInfo(void (^next)(void)) {

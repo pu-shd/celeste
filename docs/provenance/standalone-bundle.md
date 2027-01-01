@@ -1350,3 +1350,34 @@ upstream's layer and menus.
 
 The prior reviewed blob was `856f1932532cc3c5019b384531236b1d107ccf9c` for
 `pu_main.pas`.
+
+## The Data menu, Update All and Data Status
+
+QA found that the Update menu mixed refreshes of data that goes stale with
+adding and installing objects, that "Update" read as software updates
+(which are in the Celeste menu on macOS), that its items were bare nouns
+such as "Comet elements", and that there was no single place to see how
+current the data was.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas`:
+
+- names the menu Data and its refreshes Update Comets, Update Asteroids,
+  Update Artificial Satellites, Update Spacecraft, Update Delta T and
+  Update Jupiter GRS Longitude, and gives Manage Object Catalog an
+  ellipsis;
+- orders the menu in groups: Update All, the solar system refreshes, the
+  time refreshes, Add from JPL Horizons and Manage Object Catalog, then
+  Data Status;
+- adds Update All (Shift-Command-U), which runs every refresh in one
+  progress window and ends with one alert, and Data Status, a window
+  listing each kind of data with its state, date, span and source.
+
+The progress window, the status readers and the status window are the
+fork's own units `skychart/cu_update_progress.pas`,
+`skychart/cu_data_status.pas` and `skychart/cu_data_status_ui.pas`. Each
+update records its source and time in the profile's `data-sources.ini`.
+
+Other systems keep upstream's Update menu and its items.
+
+The prior reviewed blob was `173069f56506ffb5cd89f04acd4b305df88678cd` for
+`pu_main.pas`.

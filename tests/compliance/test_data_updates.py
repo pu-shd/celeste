@@ -70,7 +70,7 @@ def test_progress_window_downloads_on_the_thread() -> None:
     assert "Wait.Thread.Abort;" in unit
     # A failed download leaves the old file: it lands beside it first.
     assert "Part := FileName + '.part';" in unit and "RenameFile(Part, FileName)" in unit
-    assert "ShowNativeSetup(FForm, FHolder, 'updateprogress', Title, FForm);" in unit
+    assert "ShowNativeSetup(Form, Holder, 'updateprogress', Title, Form);" in unit
     assert "ShowAlert(akInformation, Message, Info, ['OK']);" in unit
     assert "ShowDiagnosticError(Format(rsCouldntUpdate" in unit
     # A server turning requests away (503) is not a connection problem.
@@ -266,7 +266,7 @@ def test_spacecraft_come_from_horizons_tables_written_as_spk() -> None:
     The menu item is macOS-only, so other systems keep upstream's menus.
     """
     main = source("pu_main.pas")
-    assert "SubUpdate.Insert(MenuUpdSatellite.MenuIndex + 1, MacItem);" in main
+    assert "MenuUpdSpacecraft.OnClick := MenuUpdSpacecraftClick;" in main
     handler = body(main, "procedure Tf_main.UpdateSpacecraftNative(Only: TStrings);")
     order = [
         "Bodies := TrackedBodies(SPKdir);",
@@ -345,7 +345,7 @@ def test_any_horizons_body_can_be_added_and_removed() -> None:
     name's '/' is a division slash in the file name and a '/' in its label.
     """
     main = source("pu_main.pas")
-    assert "SubUpdate.Insert(MenuUpdSatellite.MenuIndex + 2, MacItem);" in main
+    assert "MenuHorizonsBodies.OnClick := MenuHorizonsBodiesClick;" in main
     click = body(main, "procedure Tf_main.MenuHorizonsBodiesClick(Sender: TObject);")
     order = [
         "EditHorizonsBodies(SPKdir, cfgm, Added, Removed)",
@@ -368,3 +368,127 @@ def test_any_horizons_body_can_be_added_and_removed() -> None:
     ui = source("cu_horizons_ui.pas")
     assert "FetchText(Url, Main, Reply, Error, Cancel)" in ui
     assert "CanClose := not Searching;" in ui
+
+
+def test_data_menu_groups_refreshes_then_objects_then_status() -> None:
+    """On macOS, Update is the Data menu, grouped by what its items do.
+
+    QA found "Update" mixed refreshes with adding and installing objects,
+    read as software updates (which are in the Celeste menu), named items
+    with bare nouns such as "Comet elements", and kept the solar system
+    refreshes apart. The menu keeps its upstream items, renamed and
+    reordered under {$ifdef LCLCocoa}, so other systems keep Update.
+    """
+    main = source("pu_main.pas")
+    lang = main[main.index("SubUpdate.Caption := rsUpdate1;") :]
+    cocoa = lang[lang.index("{$ifdef LCLCocoa}") : lang.index("{$endif}")]
+    for caption in (
+        "SubUpdate.Caption := 'Data';",
+        "MenuUpdComet.Caption := 'Update Comets';",
+        "MenuUpdAsteroid.Caption := 'Update Asteroids';",
+        "MenuUpdSatellite.Caption := 'Update Artificial Satellites';",
+        "MenuUpdDeltaT.Caption := 'Update Delta T';",
+        "MenuUpdGrs.Caption := 'Update Jupiter GRS Longitude';",
+        "MenuUpdCatalog.Caption := rsManageObjectCatalog + Ellipsis;",
+    ):
+        assert caption in cocoa, caption
+    arrange = body(main, "procedure Tf_main.ArrangeDataMenu;")
+    order = (
+        "Order := [MenuUpdateAll, Separator, MenuUpdComet, MenuUpdAsteroid, MenuUpdSatellite,\n"
+        "    MenuUpdSpacecraft, Separator, MenuUpdDeltaT, MenuUpdGrs, Separator, "
+        "MenuHorizonsBodies,\n"
+        "    MenuUpdCatalog, Separator, MenuDataStatus, MenuUpdSoft];"
+    )
+    assert order in arrange
+    assert "MenuUpdateAll.ShortCut := Menus.ShortCut(VK_U, [ssMeta, ssShift]);" in main
+    assert "MenuDataStatus.Caption := 'Data Status' + Ellipsis;" in main
+    assert "MenuUpdSpacecraft.Caption := 'Update Spacecraft';" in main
+
+
+def test_update_all_runs_each_refresh_in_one_window() -> None:
+    """Data > Update All runs every refresh in one window, then one alert.
+
+    Six items, six windows and six alerts was a chore. Update All shares
+    one progress window, names the update running in its Part line, keeps
+    each update's message for one summary, and skips the rest after Stop.
+    A failure is listed, not shown in its own alert halfway through.
+    """
+    main = source("pu_main.pas")
+    handler = body(main, "procedure Tf_main.MenuUpdateAllClick(Sender: TObject);")
+    steps = [
+        "BeginUpdateAll(Count);",
+        "UpdateCometsNative;",
+        "UpdateAsteroidsNative;",
+        "UpdateSatellitesNative;",
+        "UpdateSpacecraftNative;",
+        "UpdateDeltaTNative;",
+        "UpdateGrsNative;",
+        "EndUpdateAll;",
+    ]
+    positions = [handler.index(step) for step in steps]
+    assert positions == sorted(positions)
+    assert handler.count("if not UpdateAllStopped then") == 4
+    assert "finally\n    EndUpdateAll;" in handler
+
+    unit = source("cu_update_progress.pas")
+    create = body(unit, "constructor TUpdateProgress.Create(")
+    assert create.index("if Batch then") < create.index("FForm := BatchForm;")
+    destroy = body(unit, "destructor TUpdateProgress.Destroy;")
+    assert "if FForm <> BatchForm then" in destroy
+    done = body(unit, "procedure TUpdateProgress.Done(")
+    assert done.index("BatchDone.Add(Message);") < done.index("ShowAlert(")
+    fail = body(unit, "procedure TUpdateProgress.Fail(")
+    assert fail.index("BatchFailed.Add(") < fail.index("ShowDiagnosticError(")
+    assert "BatchStopped := True;" in body(unit, "procedure TUpdateProgress.StopClick(")
+    swift = source("macos/UpdateProgress.swift")
+    assert 'model.text("Part")' in swift
+
+
+def test_data_status_lists_each_source_with_its_age_and_span() -> None:
+    """Data > Data Status says when each kind of data was updated and where from.
+
+    The files don't say where they came from and some are copied from the
+    bundle, so each update records its source in data-sources.ini; the
+    span comes from the files. Update and Update All close the window,
+    because a modal window blocks the progress window's Stop, and it shows
+    again with the new dates.
+    """
+    main = source("pu_main.pas")
+    status = body(main, "procedure Tf_main.MenuDataStatusClick(Sender: TObject);")
+    names = [
+        "Row('Comets'",
+        "Row('Asteroids'",
+        "Row('Artificial Satellites'",
+        "Row('Spacecraft'",
+        "Row('Leap Seconds'",
+        "Row('Earth Orientation'",
+        "Row('Delta T'",
+        "Row('Jupiter GRS Longitude'",
+    ]
+    positions = [status.index(name) for name in names]
+    assert positions == sorted(positions)
+    assert "until Action = dsaNone;" in status
+    rows = body(main, "procedure Tf_main.UpdateDataRow(Row: integer);")
+    for line in (
+        "0: UpdateCometsNative;",
+        "1: UpdateAsteroidsNative;",
+        "2: UpdateSatellitesNative;",
+        "3: UpdateSpacecraftNative;",
+        "4, 5, 6: UpdateDeltaTNative;",
+        "7: UpdateGrsNative;",
+    ):
+        assert line in rows, line
+    assert "DataStatusDir := privatedir;" in main
+
+    unit = source("cu_update_progress.pas")
+    done = body(unit, "procedure TUpdateProgress.Done(")
+    assert "RecordDataSource(FWhat, FSourceUrl, Now)" in done
+    times = body(unit, "function TUpdateProgress.DownloadTimeFile(")
+    assert "RecordDataSource(ExtractFileName(FileName), Sources[Index], Now);" in times
+    download = body(unit, "function TUpdateProgress.Download(")
+    assert "if Result and not Optional then\n      FSourceUrl := Url;" in download
+
+    ui = source("cu_data_status_ui.pas")
+    assert "if DataUpdateRunning then" in ui
+    assert "ModalResult := mrOK;" in body(ui, "procedure TStatusWindow.UpdateClick(")
+    assert "DataSourcesFile = 'data-sources.ini';" in source("cu_data_status.pas")

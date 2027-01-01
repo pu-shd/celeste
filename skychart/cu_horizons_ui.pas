@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Celeste contributors
 unit cu_horizons_ui;
-{ Update > Add from JPL Horizons: a window that searches Horizons for a
+{ Data > Add from JPL Horizons: a window that searches Horizons for a
   spacecraft, asteroid or comet by name or designation and adds it to the
-  bodies Update > Spacecraft keeps current, or removes one added before. The
+  bodies Data > Update Spacecraft keeps current, or removes one added before. The
   curated spacecraft are always there and are not listed. The search runs
   while the window keeps answering; closing the window stops it. }
 {$mode objfpc}{$H+}
@@ -25,7 +25,7 @@ uses cu_update_progress;
 resourcestring
   rsHorizonsTitle = 'Add from JPL Horizons';
   rsHorizonsIntro = 'Search for a spacecraft, asteroid or comet by name or designation. ' +
-    'Update > Spacecraft keeps the positions of the bodies you add current.';
+    'Data > Update Spacecraft keeps the positions of the bodies you add current.';
   rsHorizonsHint = 'Voyager, Eros, 12P…';
   rsHorizonsSearch = 'Search';
   rsHorizonsSearching = 'Searching JPL Horizons…';

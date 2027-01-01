@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Celeste contributors
 unit cu_update_progress;
 
-{ The window the Update menu's data downloads show on macOS: what is being
+{ The window the Data menu's downloads show on macOS: what is being
   updated, each step, the download's progress and Stop, then an alert that
   says what was updated or what failed.
 
@@ -11,7 +11,12 @@ unit cu_update_progress;
   dialog for each file and, for some, no message at the end. On macOS the
   windows came and went with no word of what had happened. Here the
   download runs on the threaded downloader (cu_httpdownload) and nothing
-  else opens. The layout is macos/UpdateProgress.swift. }
+  else opens. The layout is macos/UpdateProgress.swift.
+
+  Data > Update All runs the updates one after another in one window, whose
+  Part line names the one running; their messages are kept and one alert at
+  the end says what each did. Each update records where its data came from
+  for Data Status (cu_data_status). }
 
 {$mode objfpc}{$H+}
 
@@ -75,11 +80,17 @@ resourcestring
     'to %2:s.';
   rsSpacecraftSkipped = 'Not available now: %s.';
   rsHorizonsAddedDone = 'Added from JPL Horizons.';
-  rsHorizonsAddedNote = 'Charts show %0:s from %1:s to %2:s. Update > Spacecraft keeps ' +
+  rsHorizonsAddedNote = 'Charts show %0:s from %1:s to %2:s. Data > Update Spacecraft keeps ' +
     'its positions current.';
   rsSatellitesDone = 'Satellite elements are up to date.';
   rsSatellitesDoneNote = 'The Calendar''s Satellites tab uses the orbital elements %s ' +
     'just downloaded.';
+  rsUpdatingAll = 'Updating All Data';
+  rsUpdateAllPart = '%0:s (%1:d of %2:d)';
+  rsUpdateAllDone = 'All data is up to date.';
+  rsUpdateAllPartly = 'Some data couldn''t be updated.';
+  rsUpdateAllStopped = 'Update All was stopped.';
+  rsUpdateAllNote = 'Data > Data Status shows when each was updated and where it came from.';
 
 type
   { One update's window. Create shows it; Free closes it. }
@@ -87,12 +98,12 @@ type
   private
     FForm: TForm;
     FHolder: TPanel;
-    FStep, FDetail: TLabel;
+    FStep, FDetail, FPart: TLabel;
     FPercent: TEdit;
     FStop: TButton;
     FWhat: string;
     FStopped: Boolean;
-    FLastUrl, FLastError: string;
+    FLastUrl, FLastError, FSourceUrl: string;
     FSecurityCheck, FUsedJpl, FUsedFallback: Boolean;
     procedure StopClick(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -126,14 +137,14 @@ type
       a failure. Fail is shown only when both fail. }
     function DownloadElements(List: TStrings; const FileName, Data: string;
       Main: Tconf_main; Comets: Boolean): Boolean;
-    { One of Update > Delta T's files (Kind 0: leap-seconds.list, 1:
+    { One of Data > Update Delta T's files (Kind 0: leap-seconds.list, 1:
       finals.data, 2: deltat.txt), checked before it replaces FileName.
       Leap seconds fall back to IERS and IANA, Earth orientation data to
       USNO and IERS, and Delta T is derived from the other two, in Dir,
       when www.ap-i.net can't supply them. Fail is left to the caller. }
     function DownloadTimeFile(Kind: Integer; const Url, FileName, Dir: string;
       Main: Tconf_main): Boolean;
-    { Update > Spacecraft: each body's states from JPL Horizons, written
+    { Data > Update Spacecraft: each body's states from JPL Horizons, written
       as Dir/<name>.bsp for the SPICE body layer. A body whose predictions
       end early is trimmed to them; one that fails is skipped and logged.
       Written gets the files saved. False when none was, or after Stop;
@@ -153,6 +164,14 @@ type
     property LastError: string read FLastError;
   end;
 
+{ Data > Update All: the Count updates until EndUpdateAll share one window,
+  and their messages wait for one alert at the end. }
+procedure BeginUpdateAll(Count: Integer);
+{ True once Stop was pressed in Update All: the updates left are skipped. }
+function UpdateAllStopped: Boolean;
+{ Closes Update All's window and says what each update did. }
+procedure EndUpdateAll;
+
 { True, with its window brought forward, while an update runs; a second
   one waits its turn. }
 function DataUpdateRunning: Boolean;
@@ -166,7 +185,7 @@ implementation
 uses
   StrUtils, Dialogs, FileUtil, LCLIntf, cu_branding, cu_httpdownload, downloaddialog, cu_data_updates, cu_diagnostics,
   cu_sbdb, cu_time_data, cu_horizons, DateUtils,
-  cu_diagnostics_ui, cu_native_setup;
+  cu_diagnostics_ui, cu_native_setup, cu_data_status;
 
 type
   { Hears the download thread. Kept until the program ends: the thread can
@@ -184,6 +203,16 @@ type
 
 var
   Running: TUpdateProgress = nil;
+  // Update All's window and what its updates said.
+  Batch: Boolean = False;
+  BatchForm: TForm = nil;
+  BatchHolder: TPanel;
+  BatchStep, BatchDetail, BatchPart: TLabel;
+  BatchPercent: TEdit;
+  BatchStop: TButton;
+  BatchIndex, BatchCount: Integer;
+  BatchStopped: Boolean;
+  BatchDone, BatchFailed: TStringList;
 
 procedure TDownloadWait.Progress;
 var
@@ -262,48 +291,78 @@ begin
     DeleteFile(FileName);
 end;
 
+{ Builds an update window titled Title, shown natively. }
+procedure BuildWindow(const Title: string; out Form: TForm; out Holder: TPanel;
+  out StepLabel, DetailLabel, PartLabel: TLabel; out Percent: TEdit; out Stop: TButton);
+begin
+  Form := TForm.CreateNew(nil);
+  Form.Caption := Title;
+  Form.BorderStyle := bsSingle;
+  Form.BorderIcons := [biSystemMenu];
+  Form.Position := poScreenCenter;
+  Holder := TPanel.Create(Form);
+  Holder.Parent := Form;
+  Holder.Align := alClient;
+  Holder.BevelOuter := bvNone;
+  // Named for the layout. Without the Swift object they show as they are.
+  PartLabel := TLabel.Create(Form);
+  PartLabel.Name := 'Part';
+  PartLabel.Parent := Holder;
+  PartLabel.Visible := False;
+  PartLabel.Caption := '';
+  StepLabel := TLabel.Create(Form);
+  StepLabel.Name := 'Step';
+  StepLabel.Parent := Holder;
+  StepLabel.SetBounds(16, 16, 400, 20);
+  StepLabel.Caption := '';
+  DetailLabel := TLabel.Create(Form);
+  DetailLabel.Name := 'Detail';
+  DetailLabel.Parent := Holder;
+  DetailLabel.SetBounds(16, 44, 400, 20);
+  DetailLabel.Caption := '';
+  Percent := TEdit.Create(Form);
+  Percent.Name := 'Percent';
+  Percent.Parent := Holder;
+  Percent.Visible := False;
+  Percent.Text := '-1';
+  Stop := TButton.Create(Form);
+  Stop.Name := 'Stop';
+  Stop.Parent := Holder;
+  Stop.Caption := 'Stop';
+  Stop.SetBounds(336, 72, 80, 28);
+  Form.ClientWidth := 432;
+  Form.ClientHeight := 112;
+  ShowNativeSetup(Form, Holder, 'updateprogress', Title, Form);
+  Form.Show;
+end;
+
 constructor TUpdateProgress.Create(const Title, What: string);
 begin
   inherited Create(nil);
   FWhat := What;
   Running := Self;
-  FForm := TForm.CreateNew(nil);
-  FForm.Caption := Title;
-  FForm.BorderStyle := bsSingle;
-  FForm.BorderIcons := [biSystemMenu];
-  FForm.Position := poScreenCenter;
-  FForm.OnCloseQuery := @FormCloseQuery;
-  FHolder := TPanel.Create(FForm);
-  FHolder.Parent := FForm;
-  FHolder.Align := alClient;
-  FHolder.BevelOuter := bvNone;
-  // Named for the layout. Without the Swift object they show as they are.
-  FStep := TLabel.Create(FForm);
-  FStep.Name := 'Step';
-  FStep.Parent := FHolder;
-  FStep.SetBounds(16, 16, 400, 20);
-  FStep.Caption := '';
-  FDetail := TLabel.Create(FForm);
-  FDetail.Name := 'Detail';
-  FDetail.Parent := FHolder;
-  FDetail.SetBounds(16, 44, 400, 20);
-  FDetail.Caption := '';
-  FPercent := TEdit.Create(FForm);
-  FPercent.Name := 'Percent';
-  FPercent.Parent := FHolder;
-  FPercent.Visible := False;
-  FPercent.Text := '-1';
-  FStop := TButton.Create(FForm);
-  FStop.Name := 'Stop';
-  FStop.Parent := FHolder;
-  FStop.Caption := 'Stop';
-  FStop.SetBounds(336, 72, 80, 28);
-  FStop.OnClick := @StopClick;
-  FForm.ClientWidth := 432;
-  FForm.ClientHeight := 112;
   LogDiagnostic('Update', Title);
-  ShowNativeSetup(FForm, FHolder, 'updateprogress', Title, FForm);
-  FForm.Show;
+  if Batch then
+  begin
+    // Update All's window, with this update named in its Part line.
+    if BatchForm = nil then
+      BuildWindow(rsUpdatingAll, BatchForm, BatchHolder, BatchStep, BatchDetail, BatchPart,
+        BatchPercent, BatchStop);
+    FForm := BatchForm;
+    FHolder := BatchHolder;
+    FStep := BatchStep;
+    FDetail := BatchDetail;
+    FPart := BatchPart;
+    FPercent := BatchPercent;
+    FStop := BatchStop;
+    Inc(BatchIndex);
+    FPart.Caption := Format(rsUpdateAllPart, [Title, BatchIndex, BatchCount]);
+    FForm.Show;
+  end
+  else
+    BuildWindow(Title, FForm, FHolder, FStep, FDetail, FPart, FPercent, FStop);
+  FForm.OnCloseQuery := @FormCloseQuery;
+  FStop.OnClick := @StopClick;
   Application.ProcessMessages;
 end;
 
@@ -312,13 +371,69 @@ begin
   if Running = Self then
     Running := nil;
   FForm.OnCloseQuery := nil;
-  FForm.Free;
+  FStop.OnClick := nil;
+  // Update All's window stays for the next update.
+  if FForm <> BatchForm then
+    FForm.Free;
   inherited Destroy;
+end;
+
+procedure BeginUpdateAll(Count: Integer);
+begin
+  Batch := True;
+  BatchIndex := 0;
+  BatchCount := Count;
+  BatchStopped := False;
+  BatchDone := TStringList.Create;
+  BatchFailed := TStringList.Create;
+  LogDiagnostic('Update', 'Update All');
+end;
+
+function UpdateAllStopped: Boolean;
+begin
+  Result := Batch and BatchStopped;
+end;
+
+procedure EndUpdateAll;
+var
+  Info, Title: string;
+begin
+  if not Batch then
+    Exit;
+  Batch := False;
+  try
+    if BatchForm <> nil then
+      BatchForm.Hide;
+    Info := '';
+    if BatchFailed.Count > 0 then
+      Info := Trim(BatchFailed.Text) + LineEnding + LineEnding;
+    if BatchDone.Count > 0 then
+      Info := Info + Trim(BatchDone.Text) + LineEnding + LineEnding;
+    Info := Info + rsUpdateAllNote;
+    if BatchStopped then
+      Title := rsUpdateAllStopped
+    else if BatchFailed.Count > 0 then
+      Title := rsUpdateAllPartly
+    else
+      Title := rsUpdateAllDone;
+    LogDiagnostic('Update', Format('Update All: %d updated, %d failed, stopped %s',
+      [BatchDone.Count, BatchFailed.Count, BoolToStr(BatchStopped, True)]));
+    if BatchFailed.Count > 0 then
+      ShowAlert(akWarning, Title, Info, ['OK'])
+    else
+      ShowAlert(akInformation, Title, Info, ['OK']);
+  finally
+    FreeAndNil(BatchForm);
+    FreeAndNil(BatchDone);
+    FreeAndNil(BatchFailed);
+  end;
 end;
 
 procedure TUpdateProgress.StopClick(Sender: TObject);
 begin
   FStopped := True;
+  if Batch then
+    BatchStopped := True;
   Step('Stopping…');
 end;
 
@@ -393,8 +508,13 @@ begin
       LogDiagnostic('Update', 'Security check page instead of ' + Url);
       if not Optional then
         Result := GetByHand(Url, FileName);
+      if Result then
+        FSourceUrl := Url;
       Exit;
     end;
+    // Where the data came from, for Data Status; not the optional extras.
+    if Result and not Optional then
+      FSourceUrl := Url;
     if Result or FStopped or (Pos('Unavailable', FLastError) = 0) or (Try_ = 3) then
       Exit;
     LogDiagnostic('Update', Format('Server busy, trying again in %d s: %s',
@@ -612,6 +732,11 @@ begin
     end;
     if Urls.Count = 0 then
     begin
+      if Batch then
+      begin
+        BatchFailed.Add(Format(rsNoUpdateSources, [FWhat]) + ' ' + rsNoUpdateSourcesNote);
+        Exit;
+      end;
       FForm.Hide;
       ShowAlert(akWarning, Format(rsNoUpdateSources, [FWhat]), rsNoUpdateSourcesNote, ['OK']);
       Exit;
@@ -776,6 +901,7 @@ begin
         if not RenameFile(Raw, FileName) then
           raise EInOutError.Create('Cannot replace ' + ExtractFileName(FileName));
         FUsedFallback := FUsedFallback or (Index > 0);
+        RecordDataSource(ExtractFileName(FileName), Sources[Index], Now);
         if Index > 0 then
           LogDiagnostic('Update', ExtractFileName(FileName) + ' from ' + Sources[Index]);
         Exit(True);
@@ -800,6 +926,7 @@ begin
       if not RenameFile(Fresh, FileName) then
         raise EInOutError.Create('Cannot replace ' + ExtractFileName(FileName));
       FUsedFallback := True;
+      RecordDataSource(ExtractFileName(FileName), 'finals.data and leap-seconds.list', Now);
       LogDiagnostic('Update', 'deltat.txt derived from finals.data and leap-seconds.list');
       Exit(True);
     except
@@ -861,6 +988,7 @@ begin
           if not RenameFile(Fresh, Target) then
             raise EInOutError.Create('Cannot replace ' + BodyFile(Craft.Body.Name));
           Written.Add(BodyFile(Craft.Body.Name));
+          FSourceUrl := HorizonsAPI;
           Problem := '';
         except
           on E: Exception do
@@ -898,6 +1026,15 @@ end;
 procedure TUpdateProgress.Done(const Message, Info: string);
 begin
   LogDiagnostic('Update', FWhat + ' updated');
+  if FSourceUrl <> '' then
+    RecordDataSource(FWhat, FSourceUrl, Now)
+  else if FLastUrl <> '' then
+    RecordDataSource(FWhat, FLastUrl, Now);
+  if Batch then
+  begin
+    BatchDone.Add(Message);
+    Exit;
+  end;
   FForm.Hide;
   ShowAlert(akInformation, Message, Info, ['OK']);
 end;
@@ -906,15 +1043,25 @@ procedure TUpdateProgress.Fail(const More: string);
 var
   Full: string;
 begin
-  FForm.Hide;
+  if not Batch then
+    FForm.Hide;
   if FStopped then
   begin
     LogDiagnostic('Update', FWhat + ': stopped by the user');
+    if Batch then
+      BatchStopped := True;
     Exit;
   end;
   Full := Trim(FLastError + LineEnding + More);
   if FLastUrl <> '' then
     Full := Full + LineEnding + 'Source: ' + FLastUrl;
+  if Batch then
+  begin
+    // Said with the others at the end; the log has the details.
+    LogDiagnostic('Update', FWhat + ' failed: ' + Full);
+    BatchFailed.Add(Format(rsCouldntUpdate, [ProductName, FWhat]));
+    Exit;
+  end;
   // A 503 is the server turning requests away, which a connection check
   // doesn't help with.
   if FSecurityCheck then

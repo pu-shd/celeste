@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Celeste contributors
 unit cu_spacecraft;
-{ The bodies Update > Spacecraft downloads from JPL Horizons: a curated list
+{ The bodies Data > Update Spacecraft downloads from JPL Horizons: a curated list
   of spacecraft, and the spacecraft, asteroids and comets the user added from
   a Horizons search. Each one is saved as an SPK file named after it, so the
   SPICE body layer labels it. The step between states suits its motion:

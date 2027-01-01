@@ -6,7 +6,7 @@ program horizons_spk;
   from a synthetic two-body orbit, so the interpolated positions between
   table rows can be checked against the exact orbit. }
 {$mode objfpc}{$H+}
-uses Classes, SysUtils, Math, dynlibs, cu_horizons, cu_spacecraft;
+uses Classes, SysUtils, DateUtils, Math, dynlibs, cu_horizons, cu_spacecraft, cu_data_status;
 type
   TPV = array[0..5] of Double;
   TOpen = function(FileName: PChar): Pointer; cdecl;
@@ -42,6 +42,8 @@ var
   TrackedOne: TTrackedBody;
   StartET, StopET: Double;
   Note: string;
+  SourceUrl: string;
+  SourceWhen: TDateTime;
 
 procedure Check(Value: Boolean; const What: string);
 begin
@@ -273,6 +275,56 @@ begin
     Check(FindTrackedBody(Folder, 'JWST', TrackedOne) and (TrackedOne.Body.Id = -170) and
       not FindTrackedBody(Folder, 'Nothing', TrackedOne), 'bodies are found by label');
     Check(TrackedBodyNote(Folder, 'Nothing') = '', 'other SPK bodies have no note');
+
+    // Data > Data Status: where each kind of data came from, and the span
+    // its file covers, read from the file rather than guessed.
+    Check((HostOf('https://user@WWW.ap-i.net:443/cdc/x.dat') = 'www.ap-i.net') and
+      (HostOf('') = '') and (HostOf('finals.data and leap-seconds.list') =
+      'finals.data and leap-seconds.list'), 'a source shows as its host');
+    DataStatusDir := '';
+    RecordDataSource('comet elements', 'https://example.org/c.dat', Now);
+    Check(not ReadDataSource('comet elements', SourceUrl, SourceWhen),
+      'nothing is recorded before the profile folder is known');
+    DataStatusDir := Folder;
+    RecordDataSource('comet elements', 'https://example.org/c.dat', EncodeDate(2026, 12, 30));
+    Check(ReadDataSource('comet elements', SourceUrl, SourceWhen) and
+      (SourceUrl = 'https://example.org/c.dat') and (Trunc(SourceWhen) = EncodeDate(2026, 12, 30)) and
+      not ReadDataSource('asteroid elements', SourceUrl, SourceWhen), 'a source is read back by kind');
+    Lines.Clear;
+    Lines.Add('#  leap seconds');
+    Lines.Add('#@'#9'3960057600');
+    Lines.Add('3692217600'#9'37'#9'# 1 Jan 2017');
+    Lines.SaveToFile(Folder + 'leap-seconds.list');
+    Check(SameDate(LeapSecondsExpiry(Folder + 'leap-seconds.list'), EncodeDate(2025, 6, 28)) and
+      (LeapSecondsExpiry(Folder + 'missing.list') = 0), 'the leap-second list''s expiry is read');
+    Lines.Clear;
+    Lines.Add('261231 61405.00 I  0.123456 0.000010  0.234567 0.000010  I 0.0512345 0.0000100');
+    Lines.Add('27 1 1 61406.00 P  0.123500 0.000100  0.234600 0.000100  P 0.0511000 0.0001000');
+    Lines.Add('27 1 2');
+    Lines.SaveToFile(Folder + 'finals.data');
+    Check(SameDate(FinalsLastDay(Folder + 'finals.data'), EncodeDate(2027, 1, 1)),
+      'Earth orientation data ends on its last full record');
+    Lines.Clear;
+    Lines.Add('2026.5 69.10 0.10');
+    Lines.Add('2027.0'#9'69.20'#9'0.10');
+    Lines.Add('');
+    Lines.SaveToFile(Folder + 'deltat.txt');
+    Check(SameValue(DeltaTLastYear(Folder + 'deltat.txt'), 2027.0) and
+      (DeltaTLastYear(Folder + 'none.txt') = 0), 'Delta T ends on its last year');
+    Lines.Clear;
+    Lines.Add('old');
+    Lines.SaveToFile(Folder + 'COMET-2026-11-01.DAT');
+    FileSetDate(Folder + 'COMET-2026-11-01.DAT', DateTimeToFileDate(EncodeDate(2026, 11, 1)));
+    Lines.SaveToFile(Folder + 'COMET-2026-12-30.DAT');
+    FileSetDate(Folder + 'COMET-2026-12-30.DAT', DateTimeToFileDate(EncodeDate(2026, 12, 30)));
+    Check((NewestFile(Folder, 'COMET-*.DAT;COMET-*.dat') = Folder + 'COMET-2026-12-30.DAT') and
+      (NewestFile(Folder, 'MPCORB-*.DAT') = ''), 'the newest data file is found');
+    Day := EncodeDate(2027, 1, 1) + 0.5;
+    Check((AgeText(0, Day) = 'Never') and (AgeText(Day - 0.1, Day) = 'Today') and
+      (AgeText(Day - 1, Day) = 'Yesterday') and (AgeText(Day - 3, Day) = '3 days ago') and
+      (AgeText(EncodeDate(2026, 1, 5), Day) = 'Jan 5, 2026'), 'ages read as people say them');
+    Check((StateText(dsCurrent) = 'Current') and (StateText(dsDue) = 'Update due') and
+      (StateText(dsMissing) = 'Not downloaded'), 'each state has its words');
   finally
     Lines.Free;
   end;
