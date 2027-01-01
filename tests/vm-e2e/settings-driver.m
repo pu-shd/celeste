@@ -929,7 +929,10 @@ static void CheckDataSettings(void (^next)(void)) {
         NSWindow *settings = SettingsWindow();
         [(id<CelesteSettingsPanes>)settings selectPane:2];
         After(1, ^{
-            NSTabView *pages = settings ? ViewsOf(settings, [NSTabView class]).firstObject : nil;
+            // The pane's own tabs, not the tab view that holds the panes.
+            NSTabView *pages = nil;
+            for (NSTabView *tabs in settings ? ViewsOf(settings, [NSTabView class]) : @[])
+                if (tabs.numberOfTabViewItems == 3) pages = tabs;
             NSMutableArray *tabs = [NSMutableArray array];
             for (NSTabViewItem *item in pages.tabViewItems)
                 if (item.label.length) [tabs addObject:Plain(item.label)];
@@ -972,10 +975,10 @@ static void CheckDataSettings(void (^next)(void)) {
                                 [NSString stringWithFormat:@"password fields %ld, %ld with a "
                                                            @"proxy, then %ld",
                                     (long)hidden, (long)shown, (long)again]);
-                            NSButton *keep = nil;
-                            for (NSButton *box in Checkboxes(settings))
-                                if ([Plain(box.title) isEqualToString:@"Keep them for later use"])
-                                    keep = box;  // the last is VO tables'
+                            // The server's switch, then SAMP's nine: VO tables'
+                            // Keep them for later use is last.
+                            NSArray *boxes = Checkboxes(settings);
+                            NSButton *keep = boxes.count == 10 ? boxes.lastObject : nil;
                             if (keep && keep.state == NSControlStateValueOff) Click(settings, keep);
                             After(1, ^{
                                 Record(@"settings.network.samp",
@@ -1267,9 +1270,9 @@ static void CheckServerWindow(NSWindow *settings, void (^next)(void)) {
     Record(@"menus.tcp_server_off", off && !off.enabled && !ViewItem(@"server information"),
         off ? [NSString stringWithFormat:@"%@, enabled %d", Plain(off.title), off.enabled]
             : @"no TCP/IP Server item");
-    NSButton *server = nil;
-    for (NSButton *box in Checkboxes(settings))
-        if ([Plain(box.title) isEqualToString:@"Use TCP/IP Server"]) server = box;
+    // The server's switch comes before SAMP's nine.
+    NSArray *boxes = Checkboxes(settings);
+    NSButton *server = boxes.count == 10 ? boxes.firstObject : nil;
     if (server.state != NSControlStateValueOff) server = nil;
     // A posted click, as for the restart toggle: SwiftUI's checkbox does not
     // update its setting for performClick.
@@ -1717,9 +1720,10 @@ static void CheckHiddenMenus(void (^next)(void)) {
             setup = [visible componentsJoinedByString:@" | "];
         if ([name isEqualToString:@"Chart"]) chart = [visible componentsJoinedByString:@" | "];
     }
-    // Setup > Calendar's one setting is in Date, Time, & Calendar.
+    // Setup > Calendar's one setting is in Date, Time, & Calendar, and
+    // Update's are in Settings > Data.
     NSString *windows = @"- | Date, Time, & Calendar | Observatory | Chart Features | Catalog | "
-                         "Solar System | Display | Pictures | Update";
+                         "Solar System | Display | Pictures";
     Record(@"menus.setup_folded",
         [setup isEqualToString:@"hidden"] && [chart hasSuffix:windows] &&
             [toolbox hasSuffix:@"- | Manage tool box script"],
@@ -3085,9 +3089,8 @@ static void ReportRestarted(void) {
             [(id<CelesteSettingsPanes>)settings selectPane:3];
             After(1, ^{
                 NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
-                NSButton *keep = nil;
-                for (NSButton *box in Checkboxes(settings))
-                    if ([Plain(box.title) isEqualToString:@"Keep them for later use"]) keep = box;
+                NSArray *network = Checkboxes(settings);
+                NSButton *keep = network.count == 10 ? network.lastObject : nil;
                 Record(@"settings.network.samp_kept", keep.state == NSControlStateValueOn,
                     keep ? [NSString stringWithFormat:@"keep tables %ld", (long)keep.state]
                          : @"no SAMP options");
