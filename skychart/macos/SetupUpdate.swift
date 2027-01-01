@@ -77,7 +77,7 @@ private struct URLList: View {
 }
 
 /// Where Celeste downloads comet and asteroid orbital elements.
-private struct ElementsPage: View {
+struct ElementsPage: View {
     @ObservedObject var model: SetupModel
 
     var body: some View {
@@ -93,7 +93,7 @@ private struct ElementsPage: View {
 }
 
 /// Where Celeste downloads artificial satellite elements.
-private struct SatellitesPage: View {
+struct SatellitesPage: View {
     @ObservedObject var model: SetupModel
 
     var body: some View {
@@ -107,7 +107,7 @@ private struct SatellitesPage: View {
 }
 
 /// The servers Celeste asks for DSS pictures: a name and a URL each.
-private struct OnlinePicturesPage: View {
+struct OnlinePicturesPage: View {
     @ObservedObject var model: SetupModel
     private let grid = "DSSpictures"
 
@@ -151,6 +151,20 @@ private struct ProxyPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            ProxyControls(model: model)
+            Divider()
+            SetupToggle(model: model, name: "CheckBox1")
+            Spacer()
+        }
+    }
+}
+
+/// The proxy and the FTP password; Settings > Network shows them on macOS.
+struct ProxyControls: View {
+    @ObservedObject var model: SetupModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
             GroupTitle(text: model.label("GroupBox1"))
             SetupToggle(model: model, name: "httpproxy")
             HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -187,9 +201,6 @@ private struct ProxyPage: View {
                 SetupRow("") { SetupToggle(model: model, name: "ftppassive") }
             }
             .fixedSize(horizontal: false, vertical: true)
-            Divider()
-            SetupToggle(model: model, name: "CheckBox1")
-            Spacer()
         }
     }
 }
