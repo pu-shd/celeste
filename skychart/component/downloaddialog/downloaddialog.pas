@@ -97,6 +97,7 @@ type
     FUsername, FPassword, FFWhost, FFWport, FFWUsername, FFWPassword: string;
     FDownloadFile, FCopyfrom, Ftofile, FDownload, FCancel: string;
     FConfirmDownload: boolean;
+    FCancelled: boolean;
     FScaleDpi: double;
     DF: TForm;
     okButton, cancelButton: TButton;
@@ -133,6 +134,8 @@ type
     property SaveToFile: string read Ffile write Ffile;
     property HttpDirectDownload: boolean read FHttpDirectDownload write FHttpDirectDownload;
     property ResponseText: string read FResponse;
+    // True when the user stopped the transfer, not when it failed.
+    property Cancelled: boolean read FCancelled;
     property Timeout: integer read FTimeout write FTimeout;
     property UserAgent: string read GetUserAgent write SetUserAgent;
     property HttpProxy: string read Fproxy write Fproxy;
@@ -262,6 +265,7 @@ begin
     exit;
   end;
   FResponse := '';
+  FCancelled := False;
   Ffirsturl := Furl;
   DF := TForm.Create(Self);
   DF.Caption := FDownloadFile;
@@ -380,6 +384,8 @@ end;
 
 procedure TDownloadDialog.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
+  if not okButton.Visible then
+    FCancelled := True;
   doCancel(Sender);
 end;
 
@@ -390,6 +396,7 @@ end;
 
 procedure TDownloadDialog.BtnCancel(Sender: TObject);
 begin
+  FCancelled := True;
   DF.ModalResult := mrCancel;
   DF.Close;
 end;

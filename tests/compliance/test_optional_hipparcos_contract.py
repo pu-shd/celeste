@@ -58,3 +58,30 @@ def test_production_source_falls_back_to_declared_mirrors() -> None:
     assert "Used := DownloadPinnedSource(Download, Spec, Scratch + '/hip_main.dat');" in install
     assert "'Downloaded from: ' + Used" in install
     assert "Unsafe original-source mirror URL" in install
+
+
+def test_only_the_users_cancel_stops_the_original_download() -> None:
+    """A failed source must still lead to the next mirror (#118).
+
+    The first cancel fix treated an empty response text as a cancel. But
+    the download dialog clears that text when it follows a redirect, so
+    CfA's redirect loop looked like a cancel and the install stopped
+    instead of trying VizieR. The release candidate's real download caught
+    it. Only the dialog's own record of the user's Cancel may stop it.
+    """
+    root = Path(__file__).resolve().parents[2]
+    dialog = (root / "skychart/component/downloaddialog/downloaddialog.pas").read_text(
+        encoding="latin1"
+    )
+    assert "property Cancelled: boolean read FCancelled;" in dialog
+    cancel = dialog[dialog.index("procedure TDownloadDialog.BtnCancel(") :]
+    assert cancel.index("FCancelled := True;") < cancel.index("end;")
+    close = dialog[dialog.index("procedure TDownloadDialog.FormClose(") :]
+    assert close.index("if not okButton.Visible then") < close.index("FCancelled := True;")
+    assert close.index("FCancelled := True;") < close.index("end;")
+    assert dialog.count("FCancelled := True;") == 2
+    assert "FCancelled := False;" in dialog
+
+    ui = (root / "skychart/cu_optionalstars_ui.pas").read_text(encoding="utf-8")
+    assert "if Dialog.Cancelled then Abort;" in ui
+    assert "ResponseText = ''" not in ui

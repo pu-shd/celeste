@@ -72,8 +72,9 @@ begin
     Dialog.HttpDirectDownload := True; Dialog.ConfirmDownload := False;
     Dialog.Timeout := 180000;
     if not Dialog.Execute then begin
-      // A failed transfer leaves a response; a cancelled one stops before any.
-      if Dialog.ResponseText = '' then Abort;
+      // Only the user's Cancel stops the install. A failure, such as a
+      // redirect loop that leaves no response text, tries the next mirror.
+      if Dialog.Cancelled then Abort;
       raise Exception.Create('Original-source download failed: ' + Dialog.ResponseText);
     end;
   finally Dialog.Free; end;
