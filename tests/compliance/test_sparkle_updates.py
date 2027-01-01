@@ -61,8 +61,9 @@ def test_appearance_label_stays_on_one_line_beside_its_popup() -> None:
 
 def test_settings_separate_software_updates_from_appearance() -> None:
     swift = (ROOT / "skychart/macos/Settings.swift").read_text()
-    # Safari-style panes along the top: General, Appearance, Network, then Updates.
-    assert "case general, appearance, network, updates" in swift
+    # Safari-style panes along the top: General, Appearance, Data, Network,
+    # Sharing, then Updates.
+    assert "case general, appearance, data, network, sharing, updates" in swift
     assert "tabViewController.tabStyle = .toolbar" in swift
     assert "toolbarStyle = .preference" in swift
     updates = swift[swift.index("private struct UpdatesSettingsView") :]

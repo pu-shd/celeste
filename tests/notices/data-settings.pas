@@ -1,0 +1,151 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Celeste contributors
+program DataSettings;
+
+{ Settings > Data and the proxy edit a copy of the configuration through the
+  Chart > Update page. Copying the whole copy back, as Chart > Update's Apply
+  did, would turn back settings changed in other panes since the copy was
+  made, such as the TCP/IP server's port. These checks guard that only the
+  fields these panes hold are copied, that every one of them is, and that
+  they are written under the keys Celeste reads at startup. SAMP's choices
+  are set by key, and asking first or keeping applies only to what is
+  received. }
+
+{$mode objfpc}{$H+}
+
+uses Interfaces, Classes, SysUtils, IniFiles, u_constant, cu_data_settings;
+
+var
+  Checks: Integer = 0;
+
+procedure Require(Value: Boolean; const Description: string);
+begin
+  Inc(Checks);
+  if not Value then
+  begin
+    WriteLn('FAIL: ', Description);
+    Halt(1);
+  end;
+end;
+
+var
+  Page, Live, Read: Tconf_main;
+  PageDss, LiveDss: Tconf_dss;
+  Ini: TMemIniFile;
+  Before, Key: string;
+  Name: string;
+
+begin
+  Page := Tconf_main.Create;
+  Live := Tconf_main.Create;
+  Read := Tconf_main.Create;
+  PageDss := Tconf_dss.Create;
+  LiveDss := Tconf_dss.Create;
+  Name := GetTempFileName('', 'data-settings');
+  try
+    Live.ServerIPport := '3292';
+    Live.ProxyHost := 'old.example';
+    Live.CometUrlList.Text := 'https://comets.example/old';
+    LiveDss.DSSurl[1, 0] := 'Old';
+    LiveDss.OnlineDSSid := 1;
+    Page.Assign(Live);
+    PageDss.Assign(LiveDss);
+    Before := DataSettingsState(Page, PageDss);
+    Require(Before = DataSettingsState(Live, LiveDss), 'a fresh copy matches its source');
+
+    // Another pane changes the server port after the copy was made.
+    Live.ServerIPport := '4000';
+    Page.AsteroidUrlList.Text := 'https://a.example/1' + LineEnding + 'https://a.example/2';
+    Page.TleUrlList.Text := 'https://tle.example/1';
+    Page.CometUrlList.Text := 'https://comets.example/new';
+    Page.ConfirmDownload := not Live.ConfirmDownload;
+    Page.HttpProxy := True;
+    Page.SocksProxy := True;
+    Page.SocksType := 'Socks4';
+    Page.FtpPassive := not Live.FtpPassive;
+    Page.ProxyHost := 'proxy.example';
+    Page.ProxyPort := '8080';
+    Page.ProxyUser := 'user';
+    Page.ProxyPass := 'synthetic-password';
+    Page.AnonPass := 'anon@example.com';
+    PageDss.DSSurl[1, 0] := 'New';
+    PageDss.DSSurl[MaxDSSurl, 1] := 'https://dss.example/last';
+    PageDss.OnlineDSSid := 7;
+    Require(DataSettingsState(Page, PageDss) <> Before, 'a change on the page is seen');
+
+    CopyDataSettings(Page, Live, PageDss, LiveDss);
+    Require(Live.ServerIPport = '4000', 'a setting of another pane is not turned back');
+    Require(LiveDss.OnlineDSSid = 1, 'the picture server chosen in Pictures is kept');
+    Require(DataSettingsState(Live, LiveDss) = DataSettingsState(Page, PageDss),
+      'every field the panes hold is copied');
+    Require(Live.AsteroidUrlList.Count = 2, 'the asteroid list is copied');
+    Require(Live.ProxyPass = 'synthetic-password', 'the proxy password is copied');
+
+    Ini := TMemIniFile.Create(Name);
+    try
+      Ini.WriteString('main', 'AsteroidUrl3', 'https://stale.example');
+      WriteDataSettings(Ini, Live, LiveDss);
+      Ini.UpdateFile;
+    finally
+      Ini.Free;
+    end;
+    Ini := TMemIniFile.Create(Name);
+    try
+      Require(Ini.ReadInteger('main', 'AsteroidUrlCount', 0) = 2,
+        'the asteroid list is written with its count');
+      Require(Ini.ReadString('main', 'AsteroidUrl2', '') = 'https://a.example/2',
+        'each asteroid address is written under its number');
+      Require(Ini.ReadString('main', 'CometUrl1', '') = 'https://comets.example/new',
+        'the comet list is written');
+      Require(Ini.ReadString('main', 'TleUrl1', '') = 'https://tle.example/1',
+        'the satellite list is written');
+      Require(Ini.ReadBool('main', 'HttpProxy', False) and
+        Ini.ReadBool('main', 'SocksProxy', False), 'the proxy switches are written');
+      Require((Ini.ReadString('main', 'SocksType', '') = 'Socks4') and
+        (Ini.ReadString('main', 'ProxyHost', '') = 'proxy.example') and
+        (Ini.ReadString('main', 'ProxyPort', '') = '8080') and
+        (Ini.ReadString('main', 'ProxyUser', '') = 'user') and
+        (Ini.ReadString('main', 'AnonPass', '') = 'anon@example.com'),
+        'the proxy server and FTP password are written');
+      Require(Ini.ReadBool('main', 'ConfirmDownload', Live.ConfirmDownload) =
+        Live.ConfirmDownload, 'asking before downloading is written');
+      Require(Ini.ReadBool('main', 'FtpPassive', not Live.FtpPassive) = Live.FtpPassive,
+        'FTP passive mode is written');
+      Require((Ini.ReadString('dss', 'DSSurlName1', '') = 'New') and
+        (Ini.ReadString('dss', 'DSSurl' + IntToStr(MaxDSSurl), '') =
+        'https://dss.example/last'), 'the DSS servers are written');
+      Require(not Ini.ValueExists('main', 'ServerIPport'),
+        'only the fields these panes hold are written');
+    finally
+      Ini.Free;
+    end;
+
+    for Key in SampKeys do
+    begin
+      Require(SampConfigKey(Key) <> '', 'SAMP key ' + Key + ' has a configuration key');
+      Require(SetSampFlagOf(Live, Key, True) and SampFlagOf(Live, Key),
+        'SAMP ' + Key + ' turns on');
+      Require(SetSampFlagOf(Live, Key, False) and not SampFlagOf(Live, Key),
+        'SAMP ' + Key + ' turns off');
+    end;
+    Require(SampConfigKey('keepTables') = 'SampKeepTables',
+      'SAMP keys name the configuration keys Celeste reads');
+    Require(SampConfigKey('ServerIPport') = '', 'an unknown key is refused');
+    Require(not SetSampFlagOf(Live, 'nothing', True), 'an unknown key changes nothing');
+    Live.SampSubscribeTable := False;
+    Require(not SampFlagEnabled(Live, 'keepTables') and
+      not SampFlagEnabled(Live, 'confirmTable'),
+      'keeping and asking apply only to tables received');
+    Live.SampSubscribeTable := True;
+    Require(SampFlagEnabled(Live, 'keepTables'), 'they apply once tables are received');
+    Require(SampFlagEnabled(Live, 'autoconnect'), 'connecting at startup always applies');
+  finally
+    DeleteFile(Name);
+    Page.Free;
+    Live.Free;
+    Read.Free;
+    PageDss.Free;
+    LiveDss.Free;
+  end;
+  WriteLn('PASS: ', Checks, ' data settings checks');
+end.

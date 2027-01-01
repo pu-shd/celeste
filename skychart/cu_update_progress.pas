@@ -57,7 +57,7 @@ resourcestring
   rsUpdateAdvice = 'Check your internet connection and try again. If it keeps failing, ' +
     'the server may be unavailable for a while.';
   rsNoUpdateSources = 'There are no download addresses for %s.';
-  rsNoUpdateSourcesNote = 'Add one in Chart > Update, then try again.';
+  rsNoUpdateSourcesNote = 'Add one in Settings > Data, then try again.';
   rsDeltaTDone = 'Delta T is up to date.';
   rsDeltaTDoneNote = '%s now uses the latest leap seconds, Earth orientation data and ' +
     'Delta T values.';

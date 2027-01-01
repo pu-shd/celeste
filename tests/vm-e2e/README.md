@@ -5,24 +5,25 @@
 `settings-e2e.zsh` opens a test copy of the real Celeste app and checks, from
 inside it:
 
-- the Setup menu no longer shows General on macOS; its window is now two
-  SwiftUI windows with no tabs over the hidden Lazarus page, Telescope >
-  Telescope Settings and SAMP Settings, so its Language, Server and empty
-  General pages are gone; choosing Manual mount shows the knob settings (it
-  is then turned back), the windows are saved as `telescope.png`,
-  `telescope-manual.png` and `samp.png`, and Escape closes each;
+- the Setup menu no longer shows General on macOS; its telescope page is a
+  SwiftUI window with no tabs over the hidden Lazarus page, Telescope >
+  Telescope Settings, so its Language, Server and empty General pages are
+  gone; choosing Manual mount shows the knob settings (it is then turned
+  back), the window is saved as `telescope.png` and `telescope-manual.png`,
+  and Escape closes it;
 - Telescope > Telescope Connection is a SwiftUI window over the hidden
   Lazarus form; choosing ASCOM Alpaca shows Discover (it is then turned
   back), Connect automatically on startup is unavailable since no telescope
   has connected, the window is saved as `telescope-connection.png` and
   `telescope-connection-alpaca.png`, and back on INDI the layout fills the
   window at its own height (`telescope-connection-indi.png`);
-- Settings has the General, Appearance, Network, Updates and Advanced panes,
-  the language menu, and the Network pane's controls; General's Connect
+- Settings has the General, Appearance, Data, Network, Sharing, Updates and
+  Advanced panes, the language menu, the Network pane's mirror, and the
+  Sharing pane's server and SAMP's nine choices; General's Connect
   telescope automatically on startup is unavailable while no telescope has
   connected;
 - View > TCP/IP Server (Server information elsewhere) is unavailable while
-  the server is off in Settings > Network; turned on there, it opens the
+  the server is off in Settings > Sharing; turned on there, it opens the
   server's own window, titled TCP/IP Server and with no Close button, which
   lists no programs (`tcp-server.png`), and the server is turned off again;
 - with no telescope connected and no INDI server running, the Telescope menu
@@ -124,7 +125,8 @@ inside it:
   Toolbar > Main menu, which would empty the Mac menu bar;
 - the Setup menu is folded into Chart: Chart ends with a separator and Date,
   Time, & Calendar, Observatory, Chart Features, Catalog, Solar System,
-  Display, Pictures and Update, Setup is hidden, and View > Tool box ends with
+  Display and Pictures (Update is hidden: Settings > Data holds it), Setup is
+  hidden, and View > Tool box ends with
   a separator and Manage tool box script; Calendar is hidden, as its one
   setting is in Date, Time, & Calendar;
 - Chart > Display and Chart > Date, Time, & Calendar show no OK, Apply or
@@ -164,12 +166,18 @@ inside it:
   archive tab lists the page's ten folder rows, and its Adjust the visualisation scale button turns the
   window to Background; the tabs are saved as `pictures-*.png`, and Escape
   closes the window;
-- Chart > Update is a SwiftUI window in four tabs (Orbital elements, Online
-  DSS, Artificial satellites, Proxy) over the hidden Lazarus page; the First
-  5000 + NEO + TNO button fills the asteroid list with four URLs and Default
-  turns it back to one, the proxy's server fields and password show only with Use HTTP
-  Proxy on (it is then turned off), the tabs are saved as `update-*.png`, and
-  Escape closes the window;
+- Chart > Update is hidden; Settings > Data shows its page in three tabs
+  (Orbital elements, Artificial satellites, Online DSS) with Confirm before
+  downloading. Each list is a table: + adds a comet URL, edited in place;
+  the Default preset then asks before removing it (`data-replace.png`), and
+  Cancel keeps it; − removes it again. The First 5000 + NEO + TNO preset
+  fills the asteroid list with four URLs, which phase 2 finds kept and turns
+  back to the default; the tabs are saved as `data-*.png`. Settings > Network shows the mirror and the
+  proxy, whose server fields and password show only with Use HTTP Proxy on
+  (it is then turned off, `network-proxy.png`, `network.png`), and no
+  switches of the server or SAMP. Settings > Sharing shows the server and
+  SAMP, whose Keep tables is turned on and found kept in phase 2
+  (`sharing.png`); Telescope > SAMP Settings opens Settings at Sharing;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it asks to save that chart: Cancel keeps it and

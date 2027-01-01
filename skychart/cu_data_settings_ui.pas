@@ -1,0 +1,208 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Celeste contributors
+unit cu_data_settings_ui;
+
+{ Settings > Data, the proxy in Settings > Network, and SAMP in Settings >
+  Sharing, on macOS. They replace Chart > Update and the SAMP page of Telescope
+  Settings, which stay on other systems.
+
+  The Data pane and the proxy are laid out by SwiftUI over a Chart > Update
+  page that is never shown, so its preset buttons and rules stay as they
+  are. The page edits its own copy of the configuration. Each time the
+  Settings window opens, the copy is read again from the running
+  configuration, and a timer copies back any change made on the page, only
+  to the fields these panes hold (cu_data_settings), then writes them to the
+  configuration file. SAMP's choices are set in the running configuration
+  and written at once.
+
+  The main form sets Main to its configuration and Save to the procedure
+  that writes one [main] key. }
+
+{$mode objfpc}{$H+}
+{$modeswitch objectivec1}
+
+interface
+
+uses Classes, u_constant;
+
+type
+  PConfMain = ^Tconf_main;
+  TDataSettingsSave = procedure(const Key, Value: string) of object;
+
+  TDataSettingsLinks = record
+    { The running configuration's field: the object it holds may change. }
+    Main: PConfMain;
+    Save: TDataSettingsSave;
+    { Data > Data Status. }
+    ShowDataStatus: TNotifyEvent;
+    { After a SAMP choice changes, to tell a connected hub. }
+    SampChanged: TNotifyEvent;
+  end;
+
+var
+  DataSettings: TDataSettingsLinks;
+
+{ Reads the page again from the running configuration, making it first, and
+  returns its controls for SwiftUI; nil without a configuration. }
+function DataSettingsControls: Pointer;
+{ Copies a change made on the page to the running configuration and the
+  configuration file. The timer does it three times a second. }
+procedure SyncDataSettings;
+
+implementation
+
+uses SysUtils, IniFiles, ExtCtrls, Forms, CocoaAll, pu_config_internet, pu_getdss, cu_native_setup,
+  cu_data_settings, cu_network_settings, cu_sparkle_updates;
+
+type
+  TDataSettingsPage = class
+  private
+    FForm: Tf_configinternet;
+    FControls: TSetupControls;
+    FTarget: NSObject;
+    FTimer: TTimer;
+    FApplied: string;
+    { Set once the page has been read from the running configuration: until
+      then it holds nothing to copy back. }
+    FLoaded: Boolean;
+    procedure Tick(Sender: TObject);
+  public
+    constructor Create;
+    destructor Destroy; override;
+    procedure Reload;
+    procedure Sync;
+  end;
+
+var
+  Page: TDataSettingsPage;
+
+constructor TDataSettingsPage.Create;
+begin
+  inherited Create;
+  FForm := Tf_configinternet.Create(nil);
+  FTarget := NativeSetupTarget(FForm.f_config_internet1, FForm.f_config_internet1, FControls);
+  FTimer := TTimer.Create(nil);
+  FTimer.Interval := 300;
+  FTimer.OnTimer := @Tick;
+end;
+
+destructor TDataSettingsPage.Destroy;
+begin
+  FTimer.Free;
+  if FTarget <> nil then
+    FTarget.release;
+  FControls.Free;
+  FForm.Free;
+  inherited Destroy;
+end;
+
+procedure TDataSettingsPage.Tick(Sender: TObject);
+begin
+  Sync;
+end;
+
+procedure TDataSettingsPage.Sync;
+var
+  State: string;
+  Ini: TMemIniFile;
+  Main: Tconf_main;
+begin
+  if not FLoaded or (DataSettings.Main = nil) or (DataSettings.Main^ = nil) or
+    (f_getdss = nil) then
+    Exit;
+  with FForm.f_config_internet1 do
+    State := DataSettingsState(cmain, cdss);
+  if State = FApplied then
+    Exit;
+  FApplied := State;
+  Main := DataSettings.Main^;
+  with FForm.f_config_internet1 do
+    CopyDataSettings(cmain, Main, cdss, f_getdss.cfgdss);
+  // Kept even if Celeste is later quit without saving, as in the other panes.
+  try
+    Ini := TMemIniFile.Create(Configfile);
+    try
+      WriteDataSettings(Ini, Main, f_getdss.cfgdss);
+      Ini.UpdateFile;
+    finally
+      Ini.Free;
+    end;
+  except
+    on E: Exception do
+      WriteLn(StdErr, 'Settings: could not save the data settings: ', E.Message);
+  end;
+end;
+
+procedure TDataSettingsPage.Reload;
+begin
+  // A change not copied yet is kept before the page is read again.
+  Sync;
+  with FForm.f_config_internet1 do
+  begin
+    cmain.Assign(DataSettings.Main^);
+    cdss.Assign(f_getdss.cfgdss);
+    Init;
+    FApplied := DataSettingsState(cmain, cdss);
+  end;
+  FLoaded := True;
+  FTimer.Enabled := True;
+end;
+
+function DataSettingsControls: Pointer;
+begin
+  Result := nil;
+  if (DataSettings.Main = nil) or (DataSettings.Main^ = nil) or (f_getdss = nil) then
+    Exit;
+  if Page = nil then
+    Page := TDataSettingsPage.Create;
+  Page.Reload;
+  Result := Page.FTarget;
+end;
+
+procedure SyncDataSettings;
+begin
+  if Page <> nil then
+    Page.Sync;
+end;
+
+function SampFlag(const Key: string): Boolean;
+begin
+  Result := (DataSettings.Main <> nil) and (DataSettings.Main^ <> nil) and
+    SampFlagOf(DataSettings.Main^, Key);
+end;
+
+function SampFlagAvailable(const Key: string): Boolean;
+begin
+  Result := (DataSettings.Main <> nil) and (DataSettings.Main^ <> nil) and
+    SampFlagEnabled(DataSettings.Main^, Key);
+end;
+
+procedure SetSampFlag(const Key: string; Value: Boolean);
+begin
+  if (DataSettings.Main = nil) or (DataSettings.Main^ = nil) then
+    Exit;
+  if not SetSampFlagOf(DataSettings.Main^, Key, Value) then
+    Exit;
+  if Assigned(DataSettings.Save) then
+    DataSettings.Save(SampConfigKey(Key), BoolToStr(Value, '1', '0'));
+  if Assigned(DataSettings.SampChanged) then
+    DataSettings.SampChanged(nil);
+end;
+
+procedure ShowDataStatus;
+begin
+  if Assigned(DataSettings.ShowDataStatus) then
+    DataSettings.ShowDataStatus(nil);
+end;
+
+initialization
+  DataControlsHandler := @DataSettingsControls;
+  DataStatusHandler := @ShowDataStatus;
+  NetworkSampHandlers.Flag := @SampFlag;
+  NetworkSampHandlers.Available := @SampFlagAvailable;
+  NetworkSampHandlers.SetFlag := @SetSampFlag;
+
+finalization
+  FreeAndNil(Page);
+
+end.

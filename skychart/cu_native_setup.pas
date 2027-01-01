@@ -182,6 +182,14 @@ function ShowNativeSetup(Form: TCustomForm; Page: TWinControl; const Layout: str
   result is freed with the form. }
 function ShowNativePanel(Form: TCustomForm; Panel: TWinControl;
   const Layout: string): TNativeSetup;
+
+{ The controls Root owns, for SwiftUI content shown outside a Lazarus
+  window, such as a pane of the Settings window. Page is where Enabled and
+  Shown stop looking at parents. Nothing closes or resizes a window through
+  them. The caller keeps Controls, and releases the result, a
+  CDCSetupControls, when it frees them. }
+function NativeSetupTarget(Root: TComponent; Page: TControl;
+  out Controls: TSetupControls): NSObject;
 {$endif}
 
 implementation
@@ -1528,6 +1536,18 @@ begin
     Form.Caption := Result.FTitle;
   Result.FOldShow := TForm(Form).OnShow;
   TForm(Form).OnShow := @Result.FormShow;
+end;
+
+function NativeSetupTarget(Root: TComponent; Page: TControl;
+  out Controls: TSetupControls): NSObject;
+var
+  Target: TSetupControlsTarget;
+begin
+  Controls := TSetupControls.Create(Root, nil);
+  Controls.Page := Page;
+  Target := TSetupControlsTarget.alloc.init;
+  Target.Controls := Controls;
+  Result := Target;
 end;
 
 function ShowNativePanel(Form: TCustomForm; Panel: TWinControl;

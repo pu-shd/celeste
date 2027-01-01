@@ -13,6 +13,25 @@ resourcestring
 procedure StartSparkleUpdates;
 function CheckForSparkleUpdates: Boolean;
 procedure ShowSparkleSettings;
+{ Shows the SwiftUI Settings window at a pane; False without it. }
+function ShowSparkleSettingsPane(Pane: Integer): Boolean;
+
+const
+  { Settings panes by their place in the toolbar. }
+  SettingsGeneralPane = 0;
+  SettingsDataPane = 2;
+  SettingsNetworkPane = 3;
+  SettingsSharingPane = 4;
+
+type
+  { Readies Settings > Data's page; returns its CDCSetupControls, or nil. }
+  TDataControlsHandler = function: Pointer;
+  TDataStatusHandler = procedure;
+
+var
+  { Set by cu_data_settings_ui, which other programs leave out. }
+  DataControlsHandler: TDataControlsHandler = nil;
+  DataStatusHandler: TDataStatusHandler = nil;
 
 implementation
 
@@ -82,6 +101,10 @@ type
     function useServerPort(Value: NSString): NSString; message 'useServerPort:';
     function serverCoordinates: NSInteger; message 'serverCoordinates';
     procedure setServerCoordinates(Value: NSInteger); message 'setServerCoordinates:';
+    function sampFlag(Key: NSString): ObjCBOOL; message 'sampFlag:';
+    function sampFlagAvailable(Key: NSString): ObjCBOOL; message 'sampFlagAvailable:';
+    procedure setSampFlag_key(Value: ObjCBOOL; Key: NSString); message 'setSampFlag:key:';
+    procedure showDataStatus; message 'showDataStatus';
     procedure appearanceChanged(Sender: NSPopUpButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
     procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
@@ -341,6 +364,27 @@ begin
   cu_network_settings.SetServerCoordinates(Value);
 end;
 
+function TSparkleSettingsTarget.sampFlag(Key: NSString): ObjCBOOL;
+begin
+  Result := cu_network_settings.SampFlag(Path(Key));
+end;
+
+function TSparkleSettingsTarget.sampFlagAvailable(Key: NSString): ObjCBOOL;
+begin
+  Result := cu_network_settings.SampFlagAvailable(Path(Key));
+end;
+
+procedure TSparkleSettingsTarget.setSampFlag_key(Value: ObjCBOOL; Key: NSString);
+begin
+  cu_network_settings.SetSampFlag(Path(Key), Value);
+end;
+
+procedure TSparkleSettingsTarget.showDataStatus;
+begin
+  if Assigned(DataStatusHandler) then
+    DataStatusHandler();
+end;
+
 procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSPopUpButton);
 begin
   setAppearanceSelection(Sender.indexOfSelectedItem);
@@ -386,6 +430,10 @@ begin
       NSStr(rsAppearance), NSStr(rsCheckForUpdates));
     SwiftSettingsWindow.retain;
   end;
+  // Settings > Data and the proxy read a Setup page, made and read again
+  // from the running configuration each time the window opens.
+  if Assigned(DataControlsHandler) then
+    SwiftSettingsWindow.attachDataControls(NSObject(DataControlsHandler()));
   SwiftSettingsWindow.showSettings;
   Result := True;
 end;
@@ -477,6 +525,14 @@ begin
   else
     AutoDownload.setState(NSOffState);
   SettingsWindow.makeKeyAndOrderFront(nil);
+end;
+
+function ShowSparkleSettingsPane(Pane: Integer): Boolean;
+begin
+  ShowSparkleSettings;
+  Result := SwiftSettingsWindow <> nil;
+  if Result then
+    SwiftSettingsWindow.selectPane(Pane);
 end;
 
 finalization

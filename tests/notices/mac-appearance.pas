@@ -399,7 +399,7 @@ begin
     Languages.Free;
   end;
 
-  // Settings > Network: the mirror and the TCP/IP server reach the main form
+  // Settings > Network's mirror and Sharing's TCP/IP server reach the main form
   // only with an address and a port the server can listen on.
   Network := TNetworkMain.Create;
   Network.Address := '127.0.0.1';

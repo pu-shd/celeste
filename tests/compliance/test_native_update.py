@@ -28,7 +28,10 @@ BUTTONS = set(re.findall(r"^\s*object (\w+): TButton", PAGE, re.M))
 def test_every_control_the_layout_names_is_on_the_page() -> None:
     """The bridge reads an unknown name as empty instead of failing, so a
     renamed Lazarus control would leave a blank row or a dead button."""
-    names = set(re.findall(r'"([A-Za-z]\w*)"', LAYOUT))
+    # Section titles, button titles and tooltips are words shown as they
+    # are, not controls.
+    layout = re.sub(r'(SectionTitle\(text:|withTitle:|setToolTip\() ?"[^"]*"', "", LAYOUT)
+    names = set(re.findall(r'"([A-Za-z]\w*)"', layout))
     assert len(names) >= 30
     assert names - OBJECTS == set()
 
@@ -38,7 +41,10 @@ def test_every_setting_and_button_is_shown() -> None:
     field, list and grid on it has a place in the layout."""
     kinds = r"TButton|TCheckBox|TEdit|TMemo|TComboBox|TStringGrid"
     controls = set(re.findall(rf"^\s*object (\w+): (?:{kinds})\b", PAGE, re.M))
-    names = set(re.findall(r'"([A-Za-z]\w*)"', LAYOUT))
+    # Section titles, button titles and tooltips are words shown as they
+    # are, not controls.
+    layout = re.sub(r'(SectionTitle\(text:|withTitle:|setToolTip\() ?"[^"]*"', "", LAYOUT)
+    names = set(re.findall(r'"([A-Za-z]\w*)"', layout))
     assert len(controls) == 25
     assert controls - names == set()
     assert len(BUTTONS) == 11
@@ -56,7 +62,8 @@ def test_every_tab_is_shown_in_order() -> None:
 def test_url_lists_keep_urls_as_typed() -> None:
     """A smart quote or dash put in a URL as it is typed would break the
     download, and the memos keep their lines only when left, so each change
-    goes to the page as it is typed."""
+    goes to the page as it is typed. The lists are tables whose entries are
+    edited in place, in the field editor these settings are turned off in."""
     for setting in (
         "isAutomaticQuoteSubstitutionEnabled = false",
         "isAutomaticDashSubstitutionEnabled = false",
@@ -64,7 +71,8 @@ def test_url_lists_keep_urls_as_typed() -> None:
         "isAutomaticLinkDetectionEnabled = false",
     ):
         assert setting in LAYOUT
-    assert "func textDidChange" in LAYOUT
+    assert "textShouldBeginEditing fieldEditor: NSText" in LAYOUT
+    assert "func controlTextDidChange" in LAYOUT
     for memo in ("CometUrlList", "AsteroidUrlList", "TLEUrlList"):
         assert f"OnExit = {memo}Exit" in PAGE
     assert "TExitAccess(C).OnExit(C);" in UNIT
