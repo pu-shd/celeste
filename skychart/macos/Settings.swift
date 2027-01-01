@@ -51,6 +51,13 @@ protocol SettingsActions: NSObjectProtocol {
     @objc(setSampFlag:key:) func setSampFlag(_ value: Bool, key: String)
     /// Opens Data > Data Status.
     func showDataStatus()
+    /// One of Appearance's chart switches by key, such as "chartInfo".
+    @objc(settingFlag:) func settingFlag(_ key: String) -> Bool
+    @objc(setSettingFlag:key:) func setSettingFlag(_ value: Bool, key: String)
+    /// A chart choice's names, one per line: "theme" or "nightColor".
+    @objc(settingChoices:) func settingChoices(_ key: String) -> String
+    @objc(settingChoice:) func settingChoice(_ key: String) -> Int
+    @objc(setSettingChoice:key:) func setSettingChoice(_ value: Int, key: String)
 }
 
 @MainActor
@@ -215,6 +222,28 @@ final class SettingsModel: NSObject, @preconcurrency ObservableObject {
     func sampFlagAvailable(_ key: String) -> Bool { actions.sampFlagAvailable(key) }
 
     func showDataStatus() { actions.showDataStatus() }
+
+    func settingFlag(_ key: String) -> Binding<Bool> {
+        Binding(
+            get: { self.actions.settingFlag(key) },
+            set: {
+                self.objectWillChange.send()
+                self.actions.setSettingFlag($0, key: key)
+            })
+    }
+
+    func settingChoices(_ key: String) -> [String] {
+        choices(actions.settingChoices(key))
+    }
+
+    func settingChoice(_ key: String) -> Binding<Int> {
+        Binding(
+            get: { self.actions.settingChoice(key) },
+            set: {
+                self.objectWillChange.send()
+                self.actions.setSettingChoice($0, key: key)
+            })
+    }
 
     /// Settings > Data and the proxy: the Chart > Update page, which Pascal
     /// reads again from the running configuration as the window opens.
@@ -434,6 +463,7 @@ private struct AppearanceSettingsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             appearanceRow
+            ChartAppearance(model: model)
             VStack(alignment: .leading, spacing: 8) {
                 Text("Screen Resolution")
                     .font(.headline)
@@ -468,6 +498,48 @@ private struct AppearanceSettingsView: View {
             .accessibilityLabel(Text(appearanceLabel))
             .accessibilityIdentifier("settings.appearance")
             Spacer(minLength: 0)
+        }
+    }
+}
+
+/// The app-wide choices of Chart > Display on other systems: for every
+/// chart, not the one in front.
+private struct ChartAppearance: View {
+    @ObservedObject var model: SettingsModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Charts")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            // No Icon Theme: macOS has one icon set, drawn with SF Symbols.
+            // The "theme" choice stays in the bridge for when there are more.
+            MenuRow(
+                title: "Night Vision Color",
+                choices: model.settingChoices("nightColor"),
+                identifier: "settings.appearance.nightColor",
+                selection: model.settingChoice("nightColor"))
+            // The chart's details in a menu bar icon's panel, not as text in
+            // the menu bar, where they crowd the menus.
+            Toggle("Show menu bar icon", isOn: model.settingFlag("menuBarIcon"))
+                .accessibilityIdentifier("settings.appearance.menuBarIcon")
+            Toggle(
+                "Show the chart's position in the title bar",
+                isOn: model.settingFlag("titlePosition")
+            )
+            .accessibilityIdentifier("settings.appearance.titlePosition")
+            Toggle("Show only text in object details", isOn: model.settingFlag("textOnlyDetail"))
+                .accessibilityIdentifier("settings.appearance.textOnlyDetail")
+            Text(
+                """
+                The menu bar icon shows the chart in front: its coordinates, \
+                date and time, limiting magnitude and field of view. Night \
+                vision is turned on and off in the View menu.
+                """
+            )
+            .font(.footnote)
+            .foregroundColor(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

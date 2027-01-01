@@ -49,7 +49,8 @@ case "$mode" in
       "$project_root/skychart/macos/PlanetInfoSidebar.swift" \
       "$project_root/skychart/macos/ManageCatalogs.swift" \
       "$project_root/skychart/macos/UpdateProgress.swift" \
-      "$project_root/skychart/macos/ClockFace.swift" -o "$temporary/settings.o"
+      "$project_root/skychart/macos/ClockFace.swift" \
+      "$project_root/skychart/macos/ChartStatus.swift" -o "$temporary/settings.o"
     mv -- "$temporary/settings.o" "$object"
     ;;
   link)

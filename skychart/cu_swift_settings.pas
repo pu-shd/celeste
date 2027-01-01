@@ -53,6 +53,11 @@ type
     function sampFlagAvailable(Key: NSString): ObjCBOOL; message 'sampFlagAvailable:';
     procedure setSampFlag_key(Value: ObjCBOOL; Key: NSString); message 'setSampFlag:key:';
     procedure showDataStatus; message 'showDataStatus';
+    function settingFlag(Key: NSString): ObjCBOOL; message 'settingFlag:';
+    procedure setSettingFlag_key(Value: ObjCBOOL; Key: NSString); message 'setSettingFlag:key:';
+    function settingChoices(Key: NSString): NSString; message 'settingChoices:';
+    function settingChoice(Key: NSString): NSInteger; message 'settingChoice:';
+    procedure setSettingChoice_key(Value: NSInteger; Key: NSString); message 'setSettingChoice:key:';
   end;
 
   TCelesteSettingsModel = objcclass external name 'CDCSettingsModel' (NSObject)

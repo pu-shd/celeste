@@ -1437,3 +1437,41 @@ the server. Other systems are unchanged.
 
 The prior reviewed blob was `39804163ced4ba4cf690caa7edb61d6a1462a595` for
 `pu_main.pas`.
+
+## Chart > Display's app-wide choices in Settings > Appearance
+
+The icon theme, night vision's colour, the chart information in the menu
+bar, the chart's position in the title bar and text-only object details
+apply to every chart, but were set in Chart > Display among the settings
+of the chart in front.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` now applies each as it
+changes in Settings > Appearance, as applying Chart > Display did: a new
+theme is loaded, night vision is turned off and on again for its colour,
+and the charts are redrawn for the menu bar and title. Chart > Display's
+SwiftUI layout leaves these controls out; its Lazarus page keeps them, so
+other systems keep them there. The fork's own units
+`skychart/cu_app_settings.pas`, `skychart/cu_data_settings.pas` and
+`skychart/cu_data_settings_ui.pas` save each change to the configuration
+file at once.
+
+The prior reviewed blob was `7097abcdcc19d80ea9e1cbd854f45af630d67096` for `pu_main.pas`.
+
+## The chart's details in a menu bar icon on macOS
+
+QA found the chart information written in the menu bar crowded most menu
+bars, and asked for a menu bar icon whose panel shows the details instead.
+macOS also has one icon set, so the icon theme is no longer offered.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` now sends the chart in
+front's details, one per line, to the menu bar icon's panel, and leaves
+them out of the menu bar. The fork's own units `skychart/cu_chart_status.pas`
+and `skychart/macos/ChartStatus.swift` show the icon and its panel;
+Settings > Appearance turns the icon on, saved as `[main] MenuBarIcon`.
+Other systems keep Show chart information as it was.
+
+`skychart/Makefile.in` lists `macos/ChartStatus.swift` among the Swift
+object's sources. The prior reviewed blob was `a9e46b6942669e232a441c3e22582e351db9541e` for
+`Makefile.in`.
+
+The prior reviewed blob was `8e9e36b60d1fddfd457f3e73c3b1f0633391467a` for `pu_main.pas`.

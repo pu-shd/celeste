@@ -12,7 +12,12 @@ unit cu_data_settings;
   copied back to the running configuration, so the copy never turns back a
   setting changed elsewhere, and each change is written to the
   configuration file at once, as the other Settings panes do. The keys are
-  the ones Celeste reads at startup. }
+  the ones Celeste reads at startup.
+
+  Settings > Appearance likewise holds the app-wide choices of Chart >
+  Display: the icon theme, night vision's colour, the chart information in
+  the menu bar, the position in the title bar, and text-only object
+  details. }
 
 {$mode objfpc}{$H+}
 
@@ -26,6 +31,30 @@ const
     'subscribeImage', 'confirmImage', 'keepImages', 'subscribeTable', 'confirmTable',
     'keepTables');
 
+const
+  { Appearance's switches held in the configuration, by key, as Settings
+    names them. Show chart information is not one on macOS: its menu bar
+    icon (menuBarIcon) shows the chart's details instead. }
+  DisplayFlagKeys: array[0..1] of string = ('titlePosition', 'textOnlyDetail');
+  { The [main] key of Appearance's menu bar icon, off by default. }
+  MenuBarIconConfigKey = 'MenuBarIcon';
+  { Night vision's colours, in the order of NightColor. }
+  NightColorCount = 2;
+
+{ The configuration key for one of Appearance's switches, such as
+  'ShowTitlePos', or '' for a key that is not one. }
+function DisplayConfigKey(const Key: string): string;
+function DisplayFlagOf(Main: Tconf_main; const Key: string): Boolean;
+{ Returns False, changing nothing, for a key that is not one. }
+function SetDisplayFlagOf(Main: Tconf_main; const Key: string; Value: Boolean): Boolean;
+{ The icon themes in Themes, a folder holding one folder per theme with a
+  daylight folder, sorted, one per line. }
+function ThemeNamesIn(const Themes: string): string;
+{ The line of Name in Lines, one choice per line, or -1. }
+function LineIndex(const Lines, Name: string): Integer;
+{ Line Index of Lines, or ''. }
+function LineAt(const Lines: string; Index: Integer): string;
+
 { A text that changes when a field Settings > Data or the proxy holds
   changes. }
 function DataSettingsState(Main: Tconf_main; Dss: Tconf_dss): string;
@@ -33,6 +62,8 @@ function DataSettingsState(Main: Tconf_main; Dss: Tconf_dss): string;
 procedure CopyDataSettings(Source, Target: Tconf_main; SourceDss, TargetDss: Tconf_dss);
 { Writes those fields to Ini under the keys Celeste reads at startup. }
 procedure WriteDataSettings(Ini: TCustomIniFile; Main: Tconf_main; Dss: Tconf_dss);
+{ Whether Ini turns the menu bar icon on. }
+function MenuBarIconIn(Ini: TCustomIniFile): Boolean;
 
 { The configuration key for a SAMP choice, such as 'SampAutoconnect', or ''
   for a key that is not one. }
@@ -101,6 +132,11 @@ begin
     Ini.WriteString('main', Name + IntToStr(i), List[i - 1]);
 end;
 
+function MenuBarIconIn(Ini: TCustomIniFile): Boolean;
+begin
+  Result := Ini.ReadBool('main', MenuBarIconConfigKey, False);
+end;
+
 procedure WriteDataSettings(Ini: TCustomIniFile; Main: Tconf_main; Dss: Tconf_dss);
 var
   i: Integer;
@@ -122,6 +158,127 @@ begin
   begin
     Ini.WriteString('dss', 'DSSurlName' + IntToStr(i), Dss.DSSurl[i, 0]);
     Ini.WriteString('dss', 'DSSurl' + IntToStr(i), Dss.DSSurl[i, 1]);
+  end;
+end;
+
+function DisplayConfigKey(const Key: string): string;
+begin
+  if Key = 'titlePosition' then
+    Result := 'ShowTitlePos'
+  else if Key = 'textOnlyDetail' then
+    Result := 'TextOnlyDetail'
+  else
+    Result := '';
+end;
+
+function DisplayFlagOf(Main: Tconf_main; const Key: string): Boolean;
+begin
+  case DisplayConfigKey(Key) of
+    'ShowTitlePos': Result := Main.ShowTitlePos;
+    'TextOnlyDetail': Result := Main.TextOnlyDetail;
+  else
+    Result := False;
+  end;
+end;
+
+function SetDisplayFlagOf(Main: Tconf_main; const Key: string; Value: Boolean): Boolean;
+begin
+  Result := True;
+  case DisplayConfigKey(Key) of
+    'ShowTitlePos': Main.ShowTitlePos := Value;
+    'TextOnlyDetail': Main.TextOnlyDetail := Value;
+  else
+    Result := False;
+  end;
+end;
+
+function ThemeNamesIn(const Themes: string): string;
+var
+  Found: TSearchRec;
+  Names: TStringList;
+  Folder: string;
+begin
+  Names := TStringList.Create;
+  try
+    Names.Sorted := True;
+    Folder := IncludeTrailingPathDelimiter(Themes);
+    // As Chart > Display lists them: a theme has a daylight folder.
+    if FindFirst(Folder + '*', faDirectory, Found) = 0 then
+    try
+      repeat
+        if ((Found.Attr and faDirectory) <> 0) and (Found.Name <> '.') and
+          (Found.Name <> '..') and DirectoryExists(Folder + Found.Name +
+          PathDelim + 'daylight') then
+          Names.Add(Found.Name);
+      until FindNext(Found) <> 0;
+    finally
+      FindClose(Found);
+    end;
+    Result := '';
+    for Folder in Names do
+    begin
+      if Result <> '' then
+        Result := Result + #10;
+      Result := Result + Folder;
+    end;
+  finally
+    Names.Free;
+  end;
+end;
+
+function LineIndex(const Lines, Name: string): Integer;
+var
+  Rest, Line: string;
+  Cut: Integer;
+begin
+  Result := -1;
+  if Lines = '' then
+    Exit;
+  Rest := Lines;
+  Result := 0;
+  repeat
+    Cut := Pos(#10, Rest);
+    if Cut = 0 then
+    begin
+      Line := Rest;
+      Rest := '';
+    end
+    else
+    begin
+      Line := Copy(Rest, 1, Cut - 1);
+      Rest := Copy(Rest, Cut + 1, MaxInt);
+    end;
+    if Line = Name then
+      Exit;
+    Inc(Result);
+  until Cut = 0;
+  Result := -1;
+end;
+
+function LineAt(const Lines: string; Index: Integer): string;
+var
+  Rest: string;
+  Cut, i: Integer;
+begin
+  Result := '';
+  if Index < 0 then
+    Exit;
+  Rest := Lines;
+  for i := 0 to Index do
+  begin
+    if Rest = '' then
+      Exit('');
+    Cut := Pos(#10, Rest);
+    if Cut = 0 then
+    begin
+      Result := Rest;
+      Rest := '';
+    end
+    else
+    begin
+      Result := Copy(Rest, 1, Cut - 1);
+      Rest := Copy(Rest, Cut + 1, MaxInt);
+    end;
   end;
 end;
 
