@@ -58,6 +58,10 @@ protocol SettingsActions: NSObjectProtocol {
     @objc(settingChoices:) func settingChoices(_ key: String) -> String
     @objc(settingChoice:) func settingChoice(_ key: String) -> Int
     @objc(setSettingChoice:key:) func setSettingChoice(_ value: Int, key: String)
+    /// A text setting by key, such as "animFolder" or "archiveFolder".
+    @objc(settingText:) func settingText(_ key: String) -> String
+    /// Returns an empty string, or why the value was refused.
+    @objc(useSettingText:key:) func useSettingText(_ value: String, key: String) -> String
 }
 
 @MainActor
@@ -230,6 +234,15 @@ final class SettingsModel: NSObject, @preconcurrency ObservableObject {
                 self.objectWillChange.send()
                 self.actions.setSettingFlag($0, key: key)
             })
+    }
+
+    func settingText(_ key: String) -> String { actions.settingText(key) }
+
+    func useSettingText(_ key: String) -> (String) -> String {
+        { value in
+            self.objectWillChange.send()
+            return self.actions.useSettingText(value, key: key)
+        }
     }
 
     func settingChoices(_ key: String) -> [String] {
@@ -574,7 +587,20 @@ private struct PathSection<Buttons: View>: View {
 private struct AdvancedSettingsView: View {
     @ObservedObject var model: SettingsModel
 
+    // One column, as every pane: the files, then the picture archive and the
+    // movie recording.
     var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            files
+            PictureArchive(model: model)
+            MovieRecording(model: model)
+        }
+        .padding(20)
+        .frame(width: SettingsPane.width, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var files: some View {
         VStack(alignment: .leading, spacing: 20) {
             PathSection(
                 title: "SQLite Database",
@@ -600,9 +626,6 @@ private struct AdvancedSettingsView: View {
                     .accessibilityIdentifier("settings.advanced.choosePersonalData")
             }
         }
-        .padding(20)
-        .frame(width: SettingsPane.width, alignment: .leading)
-        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func chooseDatabase() {
@@ -642,6 +665,110 @@ private struct AdvancedSettingsView: View {
     }
 }
 
+/// A folder or program kept by key, shown by its path, with Choose….
+private struct ChosenPath: View {
+    @ObservedObject var model: SettingsModel
+    let title: String
+    let key: String
+    let folders: Bool
+    let message: String
+
+    private var path: String { model.settingText(key) }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(title)
+                .fixedSize()
+            Text(path.isEmpty ? "—" : path)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .help(path)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("settings.advanced." + key)
+            Button("Choose…") {
+                SettingsSheet.open(folders: folders, message: message, startingAt: path) {
+                    let problem = model.useSettingText(key)($0)
+                    if !problem.isEmpty {
+                        SettingsSheet.alert("Celeste cannot use this.", detail: problem)
+                    }
+                }
+            }
+            .accessibilityIdentifier("settings.advanced.choose." + key)
+        }
+    }
+}
+
+/// Where Celeste keeps the DSS pictures it downloads: Pictures' archive
+/// on other systems.
+private struct PictureArchive: View {
+    @ObservedObject var model: SettingsModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("DSS Picture Archive")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            Toggle("Keep downloaded DSS pictures", isOn: model.settingFlag("archive"))
+                .accessibilityIdentifier("settings.advanced.archive")
+            ChosenPath(
+                model: model, title: "Folder", key: "archiveFolder", folders: true,
+                message: "Choose the folder Celeste keeps DSS pictures in.")
+            Toggle("Ask before keeping each picture", isOn: model.settingFlag("archivePrompt"))
+                .disabled(!model.settingFlag("archive").wrappedValue)
+                .accessibilityIdentifier("settings.advanced.archivePrompt")
+        }
+    }
+}
+
+/// How an animation is recorded to a movie: Date, Time, & Calendar's
+/// Animation tab on other systems, which keeps its speed and Record switch.
+private struct MovieRecording: View {
+    @ObservedObject var model: SettingsModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Animation Recording")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            ChosenPath(
+                model: model, title: "Folder", key: "animFolder", folders: true,
+                message: "Choose the folder Celeste records animations in.")
+            field("File Name Prefix", "animPrefix")
+            field("Format", "animFormat", width: 70)
+            field("Frames per Second", "animFps", width: 50)
+            MenuRow(
+                title: "Size",
+                choices: model.settingChoices("animSize"),
+                identifier: "settings.advanced.animSize",
+                selection: model.settingChoice("animSize"))
+            if model.settingChoice("animSize").wrappedValue == 5 {
+                field("Width", "animWidth", width: 70)
+                field("Height", "animHeight", width: 70)
+            }
+            field("ffmpeg Options", "animOptions", width: 200)
+            ChosenPath(
+                model: model, title: "ffmpeg", key: "ffmpeg", folders: false,
+                message: "Choose the ffmpeg program Celeste records with.")
+            Text(
+                """
+                Turn on Record animation in Chart > Date, Time, & Calendar > \
+                Animation to record. Empty ffmpeg Options take the default.
+                """
+            )
+            .font(.footnote)
+            .foregroundColor(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func field(_ title: String, _ key: String, width: CGFloat = 140) -> some View {
+        CommittedField(
+            model: model, title: title, saved: model.settingText(key),
+            identifier: "settings.advanced." + key, width: width,
+            use: model.useSettingText(key))
+    }
+}
+
 /// A text field that hands its value over when editing ends, and puts back
 /// the saved value, with the reason, when it is refused.
 private struct CommittedField: View {
@@ -649,6 +776,7 @@ private struct CommittedField: View {
     let title: String
     let saved: String
     let identifier: String
+    var width: CGFloat = 140
     let use: (String) -> String
 
     private var draft: String? { model.draft(identifier) }
@@ -667,7 +795,7 @@ private struct CommittedField: View {
                 onCommit: commit
             )
             .labelsHidden()
-            .frame(width: 140)
+            .frame(width: width)
             .accessibilityLabel(Text(title))
             .accessibilityIdentifier(identifier)
             Spacer(minLength: 0)

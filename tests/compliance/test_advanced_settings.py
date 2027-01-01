@@ -38,7 +38,10 @@ def test_settings_has_an_advanced_pane_with_native_pickers() -> None:
     # Advanced stays last, as in Safari.
     assert "case general, appearance, data, network, sharing, updates, advanced" in SWIFT
     assert 'case .advanced: return "Advanced"' in SWIFT
-    view = SWIFT[SWIFT.index("private struct AdvancedSettingsView") :]
+    start = SWIFT.index("private struct AdvancedSettingsView")
+    # The pane's own struct: its archive and recording sections have their
+    # own Choose… buttons.
+    view = SWIFT[start : SWIFT.index("\n}\n", start)]
     assert "NSOpenPanel" in SWIFT and "SettingsSheet.open(" in view
     assert 'Button("Check Database", action: checkDatabase)' in view
     assert view.count('Button("Choose…"') == 2

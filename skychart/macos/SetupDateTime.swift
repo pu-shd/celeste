@@ -192,7 +192,7 @@ private struct SimulationPage: View {
     }
 }
 
-/// How fast an animation runs and how it is recorded to a movie.
+/// How fast an animation runs, and whether it is recorded to a movie.
 private struct AnimationPage: View {
     @ObservedObject var model: SetupModel
 
@@ -210,32 +210,11 @@ private struct AnimationPage: View {
             SetupRow("") {
                 SetupToggle(model: model, name: "CheckBox3")
             }
-            SetupRow(model.label("Label3")) {
-                SetupPathField(model: model, name: "DirectoryEdit1", folders: true)
-            }
-            SetupRow(model.label("Label4")) {
-                SetupField(model: model, name: "Edit1", width: 160, alignment: .leading)
-            }
-            SetupRow(model.label("Label9")) {
-                SetupField(model: model, name: "Edit5", width: 70, alignment: .leading)
-            }
-            SetupRow(model.label("Label5")) {
-                SetupStepperField(model: model, name: "fpsedit", arrows: "UpDown3", width: 44)
-            }
-            SetupRow(model.label("Label7")) {
-                SetupPopup(model: model, name: "ComboBox1")
-                SetupField(model: model, name: "Edit3", width: 56)
-                Text(model.label("Label8"))
-                SetupField(model: model, name: "Edit4", width: 56)
-            }
-            SetupRow(model.label("Label6")) {
-                SetupField(model: model, name: "Edit2", width: 320, alignment: .leading)
-            }
-            SetupRow(model.label("Label10")) {
-                SetupPathField(model: model, name: "FileNameEdit1", folders: false)
-            }
+            // Where and how the movie is recorded applies to every chart:
+            // Settings > Advanced holds it (DirectoryEdit1, Edit1, Edit5,
+            // fpsedit, ComboBox1, Edit3, Edit4, Edit2, FileNameEdit1, Button9).
             SetupRow("") {
-                SetupButton(model: model, name: "Button9")
+                SetupNote(text: "Settings > Advanced sets where and how animations are recorded.")
             }
         }
     }

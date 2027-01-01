@@ -58,6 +58,8 @@ type
     function settingChoices(Key: NSString): NSString; message 'settingChoices:';
     function settingChoice(Key: NSString): NSInteger; message 'settingChoice:';
     procedure setSettingChoice_key(Value: NSInteger; Key: NSString); message 'setSettingChoice:key:';
+    function settingText(Key: NSString): NSString; message 'settingText:';
+    function useSettingText_key(Value, Key: NSString): NSString; message 'useSettingText:key:';
   end;
 
   TCelesteSettingsModel = objcclass external name 'CDCSettingsModel' (NSObject)

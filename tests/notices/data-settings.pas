@@ -11,7 +11,9 @@ program DataSettings;
   are set by key, and asking first or keeping applies only to what is
   received. Settings > Appearance's chart switches and choices are named by
   key too, its theme list is the themes Chart > Display lists, and its menu
-  bar icon is read from the configuration file. }
+  bar icon is read from the configuration file. Settings > Advanced's
+  recording and DSS archive refuse values Date, Time, & Calendar would not
+  keep, and name the keys Celeste reads. }
 
 {$mode objfpc}{$H+}
 
@@ -35,7 +37,7 @@ var
   PageDss, LiveDss: Tconf_dss;
   Ini: TMemIniFile;
   Before, Key: string;
-  Name, Themes: string;
+  Name, Themes, Section, ConfigKey, Stored: string;
 
 begin
   Page := Tconf_main.Create;
@@ -189,6 +191,43 @@ begin
       'a name is found by its line');
     Require((LineAt('a' + #10 + 'b', 1) = 'b') and (LineAt('a' + #10 + 'b', 2) = '') and
       (LineAt('a', -1) = ''), 'a line is read by its index');
+
+    Require((UseSettingTextOf(Live, LiveDss, 'animFormat', 'mp4', Section, ConfigKey,
+      Stored) = '') and (Live.AnimRecExt = '.mp4') and (Stored = '.mp4') and
+      (ConfigKey = 'AnimRecExt') and (Section = 'main'),
+      'a movie format gains its dot, as Date, Time, & Calendar keeps it');
+    Require((UseSettingTextOf(Live, LiveDss, 'animFormat', '.', Section, ConfigKey,
+      Stored) <> '') and (Live.AnimRecExt = '.mp4'), 'an empty format is refused');
+    Require((UseSettingTextOf(Live, LiveDss, 'animFps', '25', Section, ConfigKey,
+      Stored) = '') and (Round(Live.AnimFps) = 25) and (ConfigKey = 'AnimFps'),
+      'frames a second are kept');
+    Require((UseSettingTextOf(Live, LiveDss, 'animFps', '0', Section, ConfigKey,
+      Stored) <> '') and (UseSettingTextOf(Live, LiveDss, 'animFps', 'fast', Section,
+      ConfigKey, Stored) <> '') and (Round(Live.AnimFps) = 25),
+      'frames a second outside 1 to 100 are refused');
+    Require((UseSettingTextOf(Live, LiveDss, 'animWidth', '1280', Section, ConfigKey,
+      Stored) = '') and (Live.AnimSx = 1280) and (ConfigKey = 'AnimSx') and
+      (UseSettingTextOf(Live, LiveDss, 'animHeight', '8', Section, ConfigKey,
+      Stored) <> ''), 'a movie size is kept, and a tiny one refused');
+    Require((UseSettingTextOf(Live, LiveDss, 'animOptions', ' ', Section, ConfigKey,
+      Stored) = '') and (Live.AnimOpt = DefaultffmpegOptions),
+      'empty ffmpeg options take the default');
+    Require((UseSettingTextOf(Live, LiveDss, 'archiveFolder', '/tmp/dss', Section,
+      ConfigKey, Stored) = '') and (Section = 'dss') and (ConfigKey = 'dssarchivedir') and
+      (LiveDss.dssarchivedir = '/tmp/dss') and
+      (SettingTextOf(Live, LiveDss, 'archiveFolder') = '/tmp/dss'),
+      'the DSS archive folder is kept in the dss section');
+    Live.AnimSy := 720;
+    for Key in SettingTextKeys do
+      Require(UseSettingTextOf(Live, LiveDss, Key, SettingTextOf(Live, LiveDss, Key),
+        Section, ConfigKey, Stored) = '', 'text ' + Key + ' takes back its own value');
+    Require(UseSettingTextOf(Live, LiveDss, 'ServerIPport', '1', Section, ConfigKey,
+      Stored) <> '', 'an unknown text key is refused');
+    for Key in ArchiveFlagKeys do
+      Require(SetArchiveFlagOf(LiveDss, Key, True) and ArchiveFlagOf(LiveDss, Key) and
+        SetArchiveFlagOf(LiveDss, Key, False) and not ArchiveFlagOf(LiveDss, Key),
+        'archive ' + Key + ' turns on and off');
+    Require(not SetArchiveFlagOf(LiveDss, 'nothing', True), 'an unknown archive key is refused');
   finally
     DeleteFile(Name);
     Page.Free;

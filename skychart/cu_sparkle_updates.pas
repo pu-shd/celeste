@@ -110,6 +110,8 @@ type
     function settingChoices(Key: NSString): NSString; message 'settingChoices:';
     function settingChoice(Key: NSString): NSInteger; message 'settingChoice:';
     procedure setSettingChoice_key(Value: NSInteger; Key: NSString); message 'setSettingChoice:key:';
+    function settingText(Key: NSString): NSString; message 'settingText:';
+    function useSettingText_key(Value, Key: NSString): NSString; message 'useSettingText:key:';
     procedure appearanceChanged(Sender: NSPopUpButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
     procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
@@ -413,6 +415,16 @@ end;
 procedure TSparkleSettingsTarget.setSettingChoice_key(Value: NSInteger; Key: NSString);
 begin
   cu_app_settings.SetSettingChoice(Path(Key), Value);
+end;
+
+function TSparkleSettingsTarget.settingText(Key: NSString): NSString;
+begin
+  Result := Text(cu_app_settings.SettingText(Path(Key)));
+end;
+
+function TSparkleSettingsTarget.useSettingText_key(Value, Key: NSString): NSString;
+begin
+  Result := Text(cu_app_settings.UseSettingText(Path(Key), Path(Value)));
 end;
 
 procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSPopUpButton);

@@ -136,7 +136,7 @@ private struct Preview: View {
     }
 }
 
-/// Where Celeste downloads DSS pictures, and whether it keeps them.
+/// Where Celeste downloads DSS pictures.
 private struct OnlineDSSPage: View {
     @ObservedObject var model: SetupModel
 
@@ -144,13 +144,9 @@ private struct OnlineDSSPage: View {
         VStack(alignment: .leading, spacing: 14) {
             SectionTitle(text: model.label("GroupBox1"))
             SetupPopup(model: model, name: "OnlineDSSList", maxWidth: 460)
-            Divider()
-            SectionTitle(text: model.label("GroupBox2"))
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                SetupToggle(model: model, name: "ArchiveBox")
-                SetupPathField(model: model, name: "ArchiveDirectory1", folders: true, width: 300)
-            }
-            SetupToggle(model: model, name: "ConfirmArchive")
+            // Keeping the pictures (GroupBox2: ArchiveBox, ArchiveDirectory1,
+            // ConfirmArchive) applies to every chart: Settings > Advanced
+            // holds it.
             Spacer()
         }
     }

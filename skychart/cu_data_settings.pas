@@ -17,7 +17,9 @@ unit cu_data_settings;
   Settings > Appearance likewise holds the app-wide choices of Chart >
   Display: the icon theme, night vision's colour, the chart information in
   the menu bar, the position in the title bar, and text-only object
-  details. }
+  details. Settings > Advanced holds where and how animations are recorded
+  to a movie and where DSS pictures are kept, from Date, Time, & Calendar
+  and Pictures. }
 
 {$mode objfpc}{$H+}
 
@@ -54,6 +56,35 @@ function ThemeNamesIn(const Themes: string): string;
 function LineIndex(const Lines, Name: string): Integer;
 { Line Index of Lines, or ''. }
 function LineAt(const Lines: string; Index: Integer): string;
+
+resourcestring
+  rsRecordingFpsInvalid = 'Enter a number of frames a second from 1 to 100.';
+  rsRecordingSizeInvalid = 'Enter a number of pixels from 16 to 10000.';
+  rsRecordingFormatInvalid = 'Enter a file name extension, such as .avi or .mp4.';
+  rsSettingUnknown = 'This setting is not available.';
+
+const
+  { Recording's and the archive's texts by key. }
+  SettingTextKeys: array[0..8] of string = ('animFolder', 'animPrefix', 'animFormat',
+    'animFps', 'animWidth', 'animHeight', 'animOptions', 'ffmpeg', 'archiveFolder');
+  { The archive's switches by key. }
+  ArchiveFlagKeys: array[0..1] of string = ('archive', 'archivePrompt');
+  { A movie's size choices, in the order of AnimSize; the last is AnimSx by
+    AnimSy. }
+  AnimSizeCount = 6;
+  AnimFreeSize = 5;
+
+{ A recording or archive text. }
+function SettingTextOf(Main: Tconf_main; Dss: Tconf_dss; const Key: string): string;
+{ Sets a recording or archive text; returns '' or why Value was refused,
+  changing nothing. Section, ConfigKey and Stored name what to save. An
+  empty ffmpeg option list takes the default. }
+function UseSettingTextOf(Main: Tconf_main; Dss: Tconf_dss; const Key, Value: string;
+  out Section, ConfigKey, Stored: string): string;
+{ An archive switch; False for a key that is not one. }
+function ArchiveFlagOf(Dss: Tconf_dss; const Key: string): Boolean;
+{ Returns False, changing nothing, for a key that is not one. }
+function SetArchiveFlagOf(Dss: Tconf_dss; const Key: string; Value: Boolean): Boolean;
 
 { A text that changes when a field Settings > Data or the proxy holds
   changes. }
@@ -280,6 +311,128 @@ begin
       Rest := Copy(Rest, Cut + 1, MaxInt);
     end;
   end;
+end;
+
+function SettingTextOf(Main: Tconf_main; Dss: Tconf_dss; const Key: string): string;
+begin
+  case Key of
+    'animFolder': Result := Main.AnimRecDir;
+    'animPrefix': Result := Main.AnimRecPrefix;
+    'animFormat': Result := Main.AnimRecExt;
+    'animFps': Result := IntToStr(Round(Main.AnimFps));
+    'animWidth': Result := IntToStr(Main.AnimSx);
+    'animHeight': Result := IntToStr(Main.AnimSy);
+    'animOptions': Result := Main.AnimOpt;
+    'ffmpeg': Result := Main.Animffmpeg;
+    'archiveFolder': Result := Dss.dssarchivedir;
+  else
+    Result := '';
+  end;
+end;
+
+function UseSettingTextOf(Main: Tconf_main; Dss: Tconf_dss; const Key, Value: string;
+  out Section, ConfigKey, Stored: string): string;
+var
+  Text: string;
+  Number: Integer;
+begin
+  Result := '';
+  Section := 'main';
+  ConfigKey := '';
+  Text := Trim(Value);
+  Stored := Text;
+  case Key of
+    'animFolder':
+      begin
+        ConfigKey := 'AnimRecDir';
+        Main.AnimRecDir := Text;
+      end;
+    'animPrefix':
+      begin
+        ConfigKey := 'AnimRecPrefix';
+        Main.AnimRecPrefix := Text;
+      end;
+    'animFormat':
+      begin
+        // As Date, Time, & Calendar keeps it: with its dot.
+        if (Text <> '') and (Text[1] <> '.') then
+          Text := '.' + Text;
+        if (Length(Text) < 2) or (Pos(' ', Text) > 0) or (Pos('/', Text) > 0) then
+          Exit(rsRecordingFormatInvalid);
+        ConfigKey := 'AnimRecExt';
+        Stored := Text;
+        Main.AnimRecExt := Text;
+      end;
+    'animFps':
+      begin
+        if not TryStrToInt(Text, Number) or (Number < 1) or (Number > 100) then
+          Exit(rsRecordingFpsInvalid);
+        ConfigKey := 'AnimFps';
+        Stored := IntToStr(Number);
+        Main.AnimFps := Number;
+      end;
+    'animWidth', 'animHeight':
+      begin
+        if not TryStrToInt(Text, Number) or (Number < 16) or (Number > 10000) then
+          Exit(rsRecordingSizeInvalid);
+        Stored := IntToStr(Number);
+        if Key = 'animWidth' then
+        begin
+          ConfigKey := 'AnimSx';
+          Main.AnimSx := Number;
+        end
+        else
+        begin
+          ConfigKey := 'AnimSy';
+          Main.AnimSy := Number;
+        end;
+      end;
+    'animOptions':
+      begin
+        if Text = '' then
+          Text := DefaultffmpegOptions;
+        ConfigKey := 'AnimOpt';
+        Stored := Text;
+        Main.AnimOpt := Text;
+      end;
+    'ffmpeg':
+      begin
+        ConfigKey := 'Animffmpeg';
+        Main.Animffmpeg := Text;
+      end;
+    'archiveFolder':
+      begin
+        Section := 'dss';
+        ConfigKey := 'dssarchivedir';
+        Dss.dssarchivedir := Text;
+      end;
+  else
+    begin
+      ConfigKey := '';
+      Result := rsSettingUnknown;
+    end;
+  end;
+end;
+
+function ArchiveFlagOf(Dss: Tconf_dss; const Key: string): Boolean;
+begin
+  if Key = 'archive' then
+    Result := Dss.dssarchive
+  else if Key = 'archivePrompt' then
+    Result := Dss.dssarchiveprompt
+  else
+    Result := False;
+end;
+
+function SetArchiveFlagOf(Dss: Tconf_dss; const Key: string; Value: Boolean): Boolean;
+begin
+  Result := True;
+  if Key = 'archive' then
+    Dss.dssarchive := Value
+  else if Key = 'archivePrompt' then
+    Dss.dssarchiveprompt := Value
+  else
+    Result := False;
 end;
 
 function SampConfigKey(const Key: string): string;
