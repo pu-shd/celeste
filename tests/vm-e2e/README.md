@@ -168,9 +168,11 @@ inside it:
   closes the window;
 - Chart > Update is hidden; Settings > Data shows its page in three tabs
   (Orbital elements, Artificial satellites, Online DSS) with Confirm before
-  downloading; the First 5000 + NEO + TNO button fills the asteroid list with
-  four URLs, which phase 2 finds kept and turns back to the default; the tabs
-  are saved as `data-*.png`. Settings > Network shows the mirror and the
+  downloading. Each list is a table: + adds a comet URL, edited in place;
+  the Default preset then asks before removing it (`data-replace.png`), and
+  Cancel keeps it; − removes it again. The First 5000 + NEO + TNO preset
+  fills the asteroid list with four URLs, which phase 2 finds kept and turns
+  back to the default; the tabs are saved as `data-*.png`. Settings > Network shows the mirror and the
   proxy, whose server fields and password show only with Use HTTP Proxy on
   (it is then turned off, `network-proxy.png`, `network.png`), and no
   switches of the server or SAMP. Settings > Sharing shows the server and

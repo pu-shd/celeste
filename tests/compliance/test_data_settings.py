@@ -189,3 +189,32 @@ def test_network_and_sharing_are_single_columns() -> None:
     assert 'SectionTitle(text: "FTP")' in proxy
     # Settings' labels end in no colon; SetupRow adds one.
     assert "SetupRow(" not in proxy
+
+
+def test_data_lists_are_tables_with_add_remove_and_presets() -> None:
+    """QA asked for proper lists: each URL list and the DSS servers are a
+    table edited in place, with add and remove buttons below it and the page's presets in
+    a pull-down menu that asks first before removing entries the user
+    added. A removed DSS server is emptied, not shifted, so the server
+    chosen in Chart > Pictures stays the same one."""
+    editor = UPDATE[UPDATE.index("final class SetupListController") :]
+    assert "NSTableView()" in editor
+    assert "NSImage.addTemplateName" in editor and "NSImage.removeTemplateName" in editor
+    assert "NSPopUpButton(frame: .zero, pullsDown: true)" in editor
+    # A preset is looked at through the page's own button, then put back.
+    looked = editor[editor.index("private func entries(of preset: String)") :]
+    looked = looked[: looked.index("\n    }\n")]
+    assert looked.index("snapshot()") < looked.index("press(preset)") < looked.index("restore(")
+    choose = editor[editor.index("@objc func choosePreset") :]
+    assert "!known.contains($0)" in choose
+    assert "guard !own.isEmpty else" in choose
+    assert "beginSheetModal(for: window)" in choose
+    assert 'for column in 0..<2 { model.setCell(name, column, entry.place, "") }' in editor
+    for list_name, presets in (
+        ("CometUrlList", '["comdefault", "commpc", "comvanbuitenen"]'),
+        ("AsteroidUrlList", '["astdefault", "astcdc", "astcdcneo", "mpcorb"]'),
+        ("TLEUrlList", '["tlecelestrack", "tleinfo", "tlemanual"]'),
+    ):
+        assert f'list: "{list_name}",\n                presets: {presets})' in UPDATE
+    assert 'source: .grid("DSSpictures"), presets: ["DefaultDSS"]' in UPDATE
+    assert '@"settings.data.list_editing"' in DRIVER

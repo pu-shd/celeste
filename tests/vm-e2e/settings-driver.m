@@ -895,13 +895,95 @@ static void CheckPictures(void (^next)(void)) {
 }
 
 /// The lines of a URL list's text view, without blank ones.
-static NSArray *ListLines(NSWindow *window, NSString *name) {
-    NSScrollView *scroll = (NSScrollView *)Identified(window, name);
-    if (![scroll isKindOfClass:[NSScrollView class]]) return nil;
-    NSTextView *text = (NSTextView *)scroll.documentView;
-    if (![text isKindOfClass:[NSTextView class]]) return nil;
-    return [[text.string componentsSeparatedByString:@"\n"]
-        filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"length > 0"]];
+/// A list of Settings > Data as its table shows it (SetupListEditor).
+static NSTableView *ListTable(NSWindow *window, NSString *list) {
+    NSView *view = Identified(window, [@"setup.list." stringByAppendingString:list]);
+    return [view isKindOfClass:[NSTableView class]] ? (NSTableView *)view : nil;
+}
+
+/// The entries of a list, in the table's order; nil without the table.
+static NSArray *ListLines(NSWindow *window, NSString *list) {
+    NSTableView *table = ListTable(window, list);
+    if (!table) return nil;
+    NSMutableArray *lines = [NSMutableArray array];
+    for (NSInteger row = 0; row < table.numberOfRows; row++) {
+        NSTableCellView *cell = [table viewAtColumn:0 row:row makeIfNecessary:YES];
+        if (cell.textField.stringValue.length) [lines addObject:cell.textField.stringValue];
+    }
+    return lines;
+}
+
+/// Chooses one of the page's presets from a list's pull-down menu.
+static BOOL ChoosePreset(NSWindow *window, NSString *list, NSString *preset) {
+    NSPopUpButton *menu = (NSPopUpButton *)Identified(
+        window, [NSString stringWithFormat:@"setup.list.%@.presets", list]);
+    if (![menu isKindOfClass:[NSPopUpButton class]]) return NO;
+    for (NSMenuItem *item in menu.itemArray)
+        if ([item.representedObject isEqual:preset]) {
+            [menu selectItem:item];
+            [NSApp sendAction:menu.action to:menu.target from:menu];
+            return YES;
+        }
+    return NO;
+}
+
+/// Presses a list's + (0) or − (1).
+static BOOL ListEdit(NSWindow *window, NSString *list, NSInteger segment) {
+    NSSegmentedControl *edit = (NSSegmentedControl *)Identified(
+        window, [NSString stringWithFormat:@"setup.list.%@.edit", list]);
+    if (![edit isKindOfClass:[NSSegmentedControl class]]) return NO;
+    edit.selectedSegment = segment;
+    return [NSApp sendAction:edit.action to:edit.target from:edit];
+}
+
+/// The lists of Settings > Data are tables: + adds an entry, edited in
+/// place; a preset asks first before removing an entry the user added, and
+/// Cancel keeps it; − removes the selected entry, leaving the list as it
+/// was.
+static void CheckListEditing(NSWindow *settings, void (^next)(void)) {
+    NSString *list = @"CometUrlList";
+    NSString *mine = @"https://example.invalid/comets.txt";
+    NSUInteger before = ListLines(settings, list).count;
+    BOOL plus = ListEdit(settings, list, 0);
+    After(0.5, ^{
+        NSTextView *editor = [settings.firstResponder isKindOfClass:[NSTextView class]]
+            ? (NSTextView *)settings.firstResponder : nil;
+        [editor insertText:mine replacementRange:NSMakeRange(NSNotFound, 0)];
+        [settings makeFirstResponder:nil];
+        After(1, ^{
+            NSArray *added = ListLines(settings, list);
+            BOOL chosen = ChoosePreset(settings, list, @"comdefault");
+            After(1, ^{
+                NSWindow *sheet = settings.attachedSheet;
+                NSString *asked = @"";
+                for (NSTextField *field in sheet ? ViewsOf(sheet, [NSTextField class]) : @[])
+                    if ([field.stringValue hasPrefix:@"Replace the list"]) asked = field.stringValue;
+                if (sheet) SaveWindowImage(sheet, @"data-replace.png");
+                [Button(sheet, @"Cancel") performClick:nil];
+                After(1, ^{
+                    NSArray *kept = ListLines(settings, list);
+                    NSUInteger row = [kept indexOfObject:mine];
+                    if (row != NSNotFound)
+                        [ListTable(settings, list) selectRowIndexes:[NSIndexSet indexSetWithIndex:row]
+                                               byExtendingSelection:NO];
+                    BOOL minus = ListEdit(settings, list, 1);
+                    After(1, ^{
+                        NSArray *after = ListLines(settings, list);
+                        Record(@"settings.data.list_editing",
+                            plus && editor && [added containsObject:mine] &&
+                                added.count == before + 1 && chosen && asked.length &&
+                                !settings.attachedSheet && [kept containsObject:mine] && minus &&
+                                after.count == before && ![after containsObject:mine],
+                            [NSString stringWithFormat:@"before %lu, added %lu, asked \"%@\", "
+                                                       @"kept %lu, after %lu",
+                                (unsigned long)before, (unsigned long)added.count, asked,
+                                (unsigned long)kept.count, (unsigned long)after.count]);
+                        next();
+                    });
+                });
+            });
+        });
+    });
 }
 
 static NSMenuItem *MenuItemTitled(NSMenu *menu, NSString *title);
@@ -947,11 +1029,11 @@ static void CheckDataSettings(void (^next)(void)) {
             if (settings) SaveTab(settings, pages, 2, @"data-3.png");
             [pages selectTabViewItemAtIndex:0];
             [settings.contentView layoutSubtreeIfNeeded];
-            NSButton *more = settings ? (NSButton *)Identified(settings, @"setup.astcdcneo") : nil;
-            [more performClick:nil];
+            CheckListEditing(settings, ^{
+            ChoosePreset(settings, @"AsteroidUrlList", @"astcdcneo");
             After(1.5, ^{
-                NSArray *neo = ListLines(settings, @"setup.AsteroidUrlList");
-                BOOL comets = ListLines(settings, @"setup.CometUrlList").count > 0;
+                NSArray *neo = ListLines(settings, @"AsteroidUrlList");
+                BOOL comets = ListLines(settings, @"CometUrlList").count > 0;
                 if (settings) SaveWindowImage(settings, @"data-1.png");
                 Record(@"settings.data.lists", comets && neo.count == 4,
                     [NSString stringWithFormat:@"comets %@, asteroid URLs %ld",
@@ -1013,6 +1095,7 @@ static void CheckDataSettings(void (^next)(void)) {
             });
         });
     });
+            });
 }
 
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
@@ -3096,11 +3179,11 @@ static void ReportRestarted(void) {
             NSInteger after = boxes.count == 1 ? [boxes.firstObject state] : -1;
             [(id<CelesteSettingsPanes>)settings selectPane:2];
             After(1, ^{
-            NSArray *asteroids = ListLines(settings, @"setup.AsteroidUrlList");
+            NSArray *asteroids = ListLines(settings, @"AsteroidUrlList");
             Record(@"settings.data.kept", asteroids.count == 4,
                 [NSString stringWithFormat:@"asteroid URLs %ld", (long)asteroids.count]);
             // Back to the default list, as before phase 1.
-            [(NSButton *)Identified(settings, @"setup.astdefault") performClick:nil];
+            ChoosePreset(settings, @"AsteroidUrlList", @"astdefault");
             [(id<CelesteSettingsPanes>)settings selectPane:3];
             After(1, ^{
                 NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
