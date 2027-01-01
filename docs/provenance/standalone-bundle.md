@@ -1290,7 +1290,6 @@ The optional Hipparcos download needs it to tell a cancel from a failure
 dialog clears that text when it follows a redirect. CfA's redirect loop
 then looked like a cancel, and the install stopped instead of trying the
 VizieR mirror. The 1.1.1 release candidate's real download test caught it.
-||||||| parent of 0847b326 (Add Update > Spacecraft, drawn through the SPICE body layer)
 
 ## Spacecraft from JPL Horizons
 
