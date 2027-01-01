@@ -1277,3 +1277,16 @@ files. Other systems keep upstream's path.
 
 The prior reviewed blob was `90026c665ffb845490bfa3f502e2b3625249d595` for
 `pu_main.pas`.
+
+## The download dialog records the user's Cancel
+
+`skychart/component/downloaddialog/downloaddialog.pas` gains a read-only
+`Cancelled` property. It is set when the user presses Cancel, or closes the
+dialog while a transfer runs, and cleared when a download starts. Upstream
+callers don't read it, so their behaviour is unchanged.
+
+The optional Hipparcos download needs it to tell a cancel from a failure
+(#118). The first fix took an empty response text for a cancel, but the
+dialog clears that text when it follows a redirect. CfA's redirect loop
+then looked like a cancel, and the install stopped instead of trying the
+VizieR mirror. The 1.1.1 release candidate's real download test caught it.
