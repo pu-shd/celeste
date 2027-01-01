@@ -3080,7 +3080,7 @@ static void ReportRestarted(void) {
             NSArray *boxes = Checkboxes(settings);
             NSInteger after = boxes.count == 1 ? [boxes.firstObject state] : -1;
             [(id<CelesteSettingsPanes>)settings selectPane:2];
-            [settings.contentView layoutSubtreeIfNeeded];
+            After(1, ^{
             NSArray *asteroids = ListLines(settings, @"setup.AsteroidUrlList");
             Record(@"settings.data.kept", asteroids.count == 4,
                 [NSString stringWithFormat:@"asteroid URLs %ld", (long)asteroids.count]);
@@ -3108,6 +3108,7 @@ static void ReportRestarted(void) {
                     // Quit as Command-Q does, so Celeste closes normally.
                     After(1, ^{ [NSApp terminate:nil]; });
                 }); }); });
+            });
             });
         });
     });

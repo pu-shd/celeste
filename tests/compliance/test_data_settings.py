@@ -99,6 +99,12 @@ def test_only_the_panes_fields_reach_the_running_configuration() -> None:
     assert "activateconfig" not in UI
     assert ".Assign(cmain)" not in UI
     assert "WriteDataSettings(Ini, Main, f_getdss.cfgdss)" in sync
+    # The page is empty until it is first read: copying it back before that
+    # emptied the running element lists, proxy and DSS servers (VM e2e).
+    assert "if not FLoaded or" in sync
+    reload = UI[UI.index("procedure TDataSettingsPage.Reload;") :]
+    reload = reload[: reload.index("\nend;")]
+    assert reload.index("Sync;") < reload.index("FLoaded := True;")
     copy = CORE[CORE.index("procedure CopyDataSettings") :]
     copy = copy[: copy.index("\nend;")]
     assert "OnlineDSSid" not in copy

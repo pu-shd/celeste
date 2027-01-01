@@ -62,6 +62,9 @@ type
     FTarget: NSObject;
     FTimer: TTimer;
     FApplied: string;
+    { Set once the page has been read from the running configuration: until
+      then it holds nothing to copy back. }
+    FLoaded: Boolean;
     procedure Tick(Sender: TObject);
   public
     constructor Create;
@@ -104,7 +107,8 @@ var
   Ini: TMemIniFile;
   Main: Tconf_main;
 begin
-  if (DataSettings.Main = nil) or (DataSettings.Main^ = nil) or (f_getdss = nil) then
+  if not FLoaded or (DataSettings.Main = nil) or (DataSettings.Main^ = nil) or
+    (f_getdss = nil) then
     Exit;
   with FForm.f_config_internet1 do
     State := DataSettingsState(cmain, cdss);
@@ -140,6 +144,7 @@ begin
     Init;
     FApplied := DataSettingsState(cmain, cdss);
   end;
+  FLoaded := True;
   FTimer.Enabled := True;
 end;
 
