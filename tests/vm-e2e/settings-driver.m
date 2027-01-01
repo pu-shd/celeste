@@ -948,6 +948,8 @@ static void CheckListEditing(NSWindow *settings, void (^next)(void)) {
     After(0.5, ^{
         NSTextView *editor = [settings.firstResponder isKindOfClass:[NSTextView class]]
             ? (NSTextView *)settings.firstResponder : nil;
+        NSString *responder = NSStringFromClass([settings.firstResponder class]);
+        NSInteger rows = ListTable(settings, list).numberOfRows;
         [editor insertText:mine replacementRange:NSMakeRange(NSNotFound, 0)];
         [settings makeFirstResponder:nil];
         After(1, ^{
@@ -974,9 +976,11 @@ static void CheckListEditing(NSWindow *settings, void (^next)(void)) {
                                 added.count == before + 1 && chosen && asked.length &&
                                 !settings.attachedSheet && [kept containsObject:mine] && minus &&
                                 after.count == before && ![after containsObject:mine],
-                            [NSString stringWithFormat:@"before %lu, added %lu, asked \"%@\", "
-                                                       @"kept %lu, after %lu",
-                                (unsigned long)before, (unsigned long)added.count, asked,
+                            [NSString stringWithFormat:@"plus %@, rows %ld, responder %@, "
+                                                       @"before %lu, added %lu, "
+                                                       @"asked \"%@\", kept %lu, after %lu",
+                                plus ? @"yes" : @"no", (long)rows, responder, (unsigned long)before,
+                                (unsigned long)added.count, asked,
                                 (unsigned long)kept.count, (unsigned long)after.count]);
                         next();
                     });

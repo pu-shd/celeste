@@ -498,9 +498,10 @@ final class SetupListController: NSObject, NSTableViewDataSource, NSTableViewDel
         edit.setEnabled(enabled, forSegment: 0)
         edit.setEnabled(enabled && !table.selectedRowIndexes.isEmpty, forSegment: 1)
         presetMenu.isEnabled = enabled
-        guard table.editedRow < 0 else { return }
+        guard !isEditing else { return }
         let page = pageEntries()
-        if page != entries || added != nil {
+        // A new entry waiting to be typed in stays, unless the page changed.
+        if page != entries {
             entries = page
             added = nil
             table.reloadData()
@@ -508,6 +509,16 @@ final class SetupListController: NSObject, NSTableViewDataSource, NSTableViewDel
     }
 
     private var shown: [SetupListEntry] { entries + (added.map { [$0] } ?? []) }
+
+    /// Whether one of the table's entries has the keyboard: the table's
+    /// editedRow is not set when a cell's field is edited directly.
+    private var isEditing: Bool {
+        if table.editedRow >= 0 { return true }
+        guard let editor = table.window?.firstResponder as? NSTextView,
+            let field = editor.delegate as? NSView
+        else { return false }
+        return field.isDescendant(of: table)
+    }
 
     // MARK: Table
 
@@ -603,7 +614,7 @@ final class SetupListController: NSObject, NSTableViewDataSource, NSTableViewDel
     }
 
     private func add() {
-        guard table.editedRow < 0 else { return }
+        guard !isEditing else { return }
         let place: Int
         switch source {
         case .lines:
@@ -622,7 +633,21 @@ final class SetupListController: NSObject, NSTableViewDataSource, NSTableViewDel
         let row = shown.count - 1
         table.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
         table.scrollRowToVisible(row)
-        table.editColumn(0, row: row, with: nil, select: true)
+        // The new row's field takes the keyboard once the row is laid out
+        // in the window: before that, neither editColumn nor the window can
+        // start editing it.
+        table.layoutSubtreeIfNeeded()
+        let cell = table.view(atColumn: 0, row: row, makeIfNecessary: true) as? NSTableCellView
+        if let field = cell?.textField, let window = field.window {
+            window.makeFirstResponder(field)
+        } else {
+            DispatchQueue.main.async { [self] in
+                let cell = table.view(atColumn: 0, row: row, makeIfNecessary: true)
+                if let field = (cell as? NSTableCellView)?.textField {
+                    field.window?.makeFirstResponder(field)
+                }
+            }
+        }
     }
 
     private func remove() {
