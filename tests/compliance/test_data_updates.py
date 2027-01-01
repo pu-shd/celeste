@@ -559,3 +559,21 @@ def test_data_status_sorts_by_the_clicked_column() -> None:
         "W.List.OnCompare := @W.Compare;",
     ):
         assert setting in ui, setting
+
+
+def test_stop_aborts_only_a_download_still_running() -> None:
+    """Stop must not abort a download whose thread has already finished.
+
+    The wait loop delivers the thread's last callback in CheckSynchronize,
+    after which the thread frees its THTTPSend and itself. A Stop clicked in
+    the same pass used to call Abort on them anyway: Update All stopped
+    during the NASA/JPL comet fallback raised an access violation in
+    THTTPSend.Abort (seen in the VM e2e after data.update_all_stop).
+    """
+    loop = body(
+        source("cu_update_progress.pas"),
+        "function TUpdateProgress.DownloadOnce(",
+    )
+    abort = loop.index("Wait.Thread.Abort")
+    guard = loop.rindex("if ", 0, abort)
+    assert "not Wait.Finished" in loop[guard:abort]
