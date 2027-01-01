@@ -297,16 +297,19 @@ begin
     'Settings is a tab view controller');
   Check(Window.tabViewController.tabStyle = NSTabViewControllerTabStyleToolbar,
     'Settings panes are toolbar items, as in Safari');
-  Check(Window.tabViewController.tabViewItems.count = 5, 'Settings has five panes');
+  Check(Window.tabViewController.tabViewItems.count = 7, 'Settings has seven panes');
   Check((PaneTitle(Window, 0) = 'General') and (PaneTitle(Window, 1) = 'Appearance') and
-    (PaneTitle(Window, 2) = 'Network') and (PaneTitle(Window, 3) = 'Updates') and
-    (PaneTitle(Window, 4) = 'Advanced'),
-    'the panes are General, Appearance, Network, Updates and Advanced');
+    (PaneTitle(Window, 2) = 'Data') and (PaneTitle(Window, 3) = 'Network') and
+    (PaneTitle(Window, 4) = 'Sharing') and (PaneTitle(Window, 5) = 'Updates') and
+    (PaneTitle(Window, 6) = 'Advanced'),
+    'the panes are General, Appearance, Data, Network, Sharing, Updates and Advanced');
   Check((PaneIdentifier(Window, 0) = 'settings.pane.general') and
-    (PaneIdentifier(Window, 2) = 'settings.pane.network') and
-    (PaneIdentifier(Window, 3) = 'settings.pane.updates') and
-    (PaneIdentifier(Window, 4) = 'settings.pane.advanced'), 'the panes have stable identifiers');
-  for I := 0 to 4 do begin
+    (PaneIdentifier(Window, 2) = 'settings.pane.data') and
+    (PaneIdentifier(Window, 3) = 'settings.pane.network') and
+    (PaneIdentifier(Window, 4) = 'settings.pane.sharing') and
+    (PaneIdentifier(Window, 5) = 'settings.pane.updates') and
+    (PaneIdentifier(Window, 6) = 'settings.pane.advanced'), 'the panes have stable identifiers');
+  for I := 0 to 6 do begin
     Check(NSTabViewItem(Window.tabViewController.tabViewItems.objectAtIndex(I)).image <> nil,
       'each pane has an SF Symbols icon');
     Check(Pos('NSHostingController', StrPas(NSStringFromClass(NSTabViewItem(
@@ -318,16 +321,20 @@ begin
     'the panes appear in the window toolbar');
   Check(StrPas(Window.title.UTF8String) = 'General', 'Settings opens on General');
   Check(FitsSelectedPane(Window), 'the window opens at the size of the General pane');
-  Window.selectPane(3);
+  Window.selectPane(5);
   Application.ProcessMessages;
-  Check(Window.tabViewController.selectedTabViewItemIndex = 3, 'choosing Updates shows it');
+  Check(Window.tabViewController.selectedTabViewItemIndex = 5, 'choosing Updates shows it');
   Check(StrPas(Window.title.UTF8String) = 'Updates', 'the title names the chosen pane');
   Check(FitsSelectedPane(Window), 'the window resizes to the chosen pane');
-  Window.selectPane(2);
+  Window.selectPane(3);
   Application.ProcessMessages;
   Check(StrPas(Window.title.UTF8String) = 'Network', 'choosing Network shows it');
   Check(FitsSelectedPane(Window), 'the window resizes to the Network pane');
   Window.selectPane(4);
+  Application.ProcessMessages;
+  Check(StrPas(Window.title.UTF8String) = 'Sharing', 'choosing Sharing shows it');
+  Check(FitsSelectedPane(Window), 'the window resizes to the Sharing pane');
+  Window.selectPane(6);
   Application.ProcessMessages;
   Check(StrPas(Window.title.UTF8String) = 'Advanced', 'choosing Advanced shows it');
   Check(FitsSelectedPane(Window), 'the window resizes to the Advanced pane');
