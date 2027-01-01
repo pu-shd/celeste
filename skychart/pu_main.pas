@@ -550,6 +550,7 @@ type
     function NetworkServerCoordinates: integer;
     procedure NetworkSetServerCoordinates(Value: integer);
     procedure SampSettingsChanged(Sender: TObject);
+    procedure DisplaySettingChanged(const Key, Value: string);
     procedure EnableChartTabs(Data: PtrInt);
     procedure HostChartInTab(cp: TChildFrame);
     function ChartTabForm(cp: TChildFrame): TCustomForm;
@@ -3234,6 +3235,8 @@ begin
     DataSettings.Save := SaveMainSetting;
     DataSettings.ShowDataStatus := MenuDataStatusClick;
     DataSettings.SampChanged := SampSettingsChanged;
+    // Settings > Appearance holds the app-wide choices of Chart > Display.
+    DataSettings.DisplayChanged := DisplaySettingChanged;
     MenuInternetConfig.Visible := not NativeSetupLinked;
     // Charts are macOS window tabs and always fill their window, so the
     // floating-chart arrangements and their toggle do not apply.
@@ -14239,6 +14242,23 @@ begin
   cfgm.ServerCoordSys := Value;
   ServerCoordSystem := TServerCoordSys(cfgm.ServerCoordSys);
   SaveMainSetting('ServerCoordSys', IntToStr(Value));
+end;
+
+procedure Tf_main.DisplaySettingChanged(const Key, Value: string);
+begin
+  // As activateconfig applies each after Chart > Display.
+  if Key = 'theme' then
+    SetTheme
+  else if Key = 'nightColor' then
+  begin
+    if NightVision then
+    begin
+      ViewNightVision.Execute;
+      ViewNightVision.Execute;
+    end;
+  end
+  else if Key <> 'textOnlyDetail' then
+    RefreshAllChild(False);
 end;
 
 procedure Tf_main.SampSettingsChanged(Sender: TObject);

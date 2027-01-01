@@ -9,7 +9,8 @@ program DataSettings;
   fields these panes hold are copied, that every one of them is, and that
   they are written under the keys Celeste reads at startup. SAMP's choices
   are set by key, and asking first or keeping applies only to what is
-  received. }
+  received. Settings > Appearance's chart switches and choices are named by
+  key too, and its theme list is the themes Chart > Display lists. }
 
 {$mode objfpc}{$H+}
 
@@ -33,7 +34,7 @@ var
   PageDss, LiveDss: Tconf_dss;
   Ini: TMemIniFile;
   Before, Key: string;
-  Name: string;
+  Name, Themes: string;
 
 begin
   Page := Tconf_main.Create;
@@ -139,6 +140,40 @@ begin
     Live.SampSubscribeTable := True;
     Require(SampFlagEnabled(Live, 'keepTables'), 'they apply once tables are received');
     Require(SampFlagEnabled(Live, 'autoconnect'), 'connecting at startup always applies');
+
+    for Key in DisplayFlagKeys do
+    begin
+      Require(DisplayConfigKey(Key) <> '', 'display key ' + Key + ' has a configuration key');
+      Require(SetDisplayFlagOf(Live, Key, True) and DisplayFlagOf(Live, Key),
+        'display ' + Key + ' turns on');
+      Require(SetDisplayFlagOf(Live, Key, False) and not DisplayFlagOf(Live, Key),
+        'display ' + Key + ' turns off');
+    end;
+    Require((DisplayConfigKey('chartInfo') = 'ShowChartInfo') and
+      (DisplayConfigKey('titlePosition') = 'ShowTitlePos') and
+      (DisplayConfigKey('textOnlyDetail') = 'TextOnlyDetail'),
+      'display keys name the configuration keys Celeste reads');
+    Require(not SetDisplayFlagOf(Live, 'ShowChartInfo', True),
+      'a configuration key is not a display key');
+
+    Themes := IncludeTrailingPathDelimiter(GetTempDir) + 'data-settings-themes';
+    ForceDirectories(Themes + '/zeta/daylight');
+    ForceDirectories(Themes + '/default/daylight');
+    ForceDirectories(Themes + '/broken');
+    Require(ThemeNamesIn(Themes) = 'default' + #10 + 'zeta',
+      'themes with a daylight folder are listed, sorted');
+    Require(ThemeNamesIn(Themes + '/missing') = '', 'a missing folder lists no themes');
+    RemoveDir(Themes + '/zeta/daylight');
+    RemoveDir(Themes + '/zeta');
+    RemoveDir(Themes + '/default/daylight');
+    RemoveDir(Themes + '/default');
+    RemoveDir(Themes + '/broken');
+    RemoveDir(Themes);
+    Require((LineIndex('a' + #10 + 'b' + #10 + 'c', 'c') = 2) and
+      (LineIndex('a' + #10 + 'b', 'x') = -1) and (LineIndex('', 'a') = -1),
+      'a name is found by its line');
+    Require((LineAt('a' + #10 + 'b', 1) = 'b') and (LineAt('a' + #10 + 'b', 2) = '') and
+      (LineAt('a', -1) = ''), 'a line is read by its index');
   finally
     DeleteFile(Name);
     Page.Free;

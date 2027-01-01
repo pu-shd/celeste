@@ -1437,3 +1437,22 @@ the server. Other systems are unchanged.
 
 The prior reviewed blob was `39804163ced4ba4cf690caa7edb61d6a1462a595` for
 `pu_main.pas`.
+
+## Chart > Display's app-wide choices in Settings > Appearance
+
+The icon theme, night vision's colour, the chart information in the menu
+bar, the chart's position in the title bar and text-only object details
+apply to every chart, but were set in Chart > Display among the settings
+of the chart in front.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` now applies each as it
+changes in Settings > Appearance, as applying Chart > Display did: a new
+theme is loaded, night vision is turned off and on again for its colour,
+and the charts are redrawn for the menu bar and title. Chart > Display's
+SwiftUI layout leaves these controls out; its Lazarus page keeps them, so
+other systems keep them there. The fork's own units
+`skychart/cu_app_settings.pas`, `skychart/cu_data_settings.pas` and
+`skychart/cu_data_settings_ui.pas` save each change to the configuration
+file at once.
+
+The prior reviewed blob was `7097abcdcc19d80ea9e1cbd854f45af630d67096` for `pu_main.pas`.

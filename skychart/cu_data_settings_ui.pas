@@ -37,7 +37,13 @@ type
     ShowDataStatus: TNotifyEvent;
     { After a SAMP choice changes, to tell a connected hub. }
     SampChanged: TNotifyEvent;
+    { After one of Appearance's chart choices changes, by key, to apply it. }
+    DisplayChanged: TDataSettingsSave;
   end;
+
+resourcestring
+  rsNightVisionRed = 'Red';
+  rsNightVisionOrange = 'Orange';
 
 var
   DataSettings: TDataSettingsLinks;
@@ -52,7 +58,7 @@ procedure SyncDataSettings;
 implementation
 
 uses SysUtils, IniFiles, ExtCtrls, Forms, CocoaAll, pu_config_internet, pu_getdss, cu_native_setup,
-  cu_data_settings, cu_network_settings, cu_sparkle_updates;
+  cu_data_settings, cu_network_settings, cu_sparkle_updates, cu_app_settings;
 
 type
   TDataSettingsPage = class
@@ -189,6 +195,73 @@ begin
     DataSettings.SampChanged(nil);
 end;
 
+function HasMain: Boolean;
+begin
+  Result := (DataSettings.Main <> nil) and (DataSettings.Main^ <> nil);
+end;
+
+procedure Changed(const ConfigKey, Value, Key: string);
+begin
+  if Assigned(DataSettings.Save) then
+    DataSettings.Save(ConfigKey, Value);
+  if Assigned(DataSettings.DisplayChanged) then
+    DataSettings.DisplayChanged(Key, Value);
+end;
+
+function DisplayFlag(const Key: string): Boolean;
+begin
+  Result := HasMain and DisplayFlagOf(DataSettings.Main^, Key);
+end;
+
+procedure SetDisplayFlag(const Key: string; Value: Boolean);
+begin
+  if HasMain and SetDisplayFlagOf(DataSettings.Main^, Key, Value) then
+    Changed(DisplayConfigKey(Key), BoolToStr(Value, '1', '0'), Key);
+end;
+
+function DisplayChoices(const Key: string): string;
+begin
+  if Key = 'theme' then
+    Result := ThemeNamesIn(IncludeTrailingPathDelimiter(appdir) + 'data' + PathDelim + 'Themes')
+  else if Key = 'nightColor' then
+    Result := rsNightVisionRed + #10 + rsNightVisionOrange
+  else
+    Result := '';
+end;
+
+function DisplayChoice(const Key: string): Integer;
+begin
+  Result := -1;
+  if not HasMain then
+    Exit;
+  if Key = 'theme' then
+    Result := LineIndex(DisplayChoices(Key), DataSettings.Main^.ThemeName)
+  else if Key = 'nightColor' then
+    Result := DataSettings.Main^.NightColor;
+end;
+
+procedure SetDisplayChoice(const Key: string; Value: Integer);
+var
+  Name: string;
+begin
+  if not HasMain then
+    Exit;
+  if Key = 'theme' then
+  begin
+    Name := LineAt(DisplayChoices(Key), Value);
+    if (Name = '') or (Name = DataSettings.Main^.ThemeName) then
+      Exit;
+    DataSettings.Main^.ThemeName := Name;
+    Changed('Theme', Name, Key);
+  end
+  else if (Key = 'nightColor') and (Value >= 0) and (Value < NightColorCount) and
+    (Value <> DataSettings.Main^.NightColor) then
+  begin
+    DataSettings.Main^.NightColor := Value;
+    Changed('NightColor', IntToStr(Value), Key);
+  end;
+end;
+
 procedure ShowDataStatus;
 begin
   if Assigned(DataSettings.ShowDataStatus) then
@@ -201,6 +274,11 @@ initialization
   NetworkSampHandlers.Flag := @SampFlag;
   NetworkSampHandlers.Available := @SampFlagAvailable;
   NetworkSampHandlers.SetFlag := @SetSampFlag;
+  SettingHandlers.Flag := @DisplayFlag;
+  SettingHandlers.SetFlag := @SetDisplayFlag;
+  SettingHandlers.Choices := @DisplayChoices;
+  SettingHandlers.Choice := @DisplayChoice;
+  SettingHandlers.SetChoice := @SetDisplayChoice;
 
 finalization
   FreeAndNil(Page);

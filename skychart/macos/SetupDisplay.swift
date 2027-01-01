@@ -206,7 +206,8 @@ private struct StarsPage: View {
             SetupDivider()
             SetupRow("") { SetupToggle(model: model, name: "red_moveBox") }
             SetupRow("") { SetupToggle(model: model, name: "antialias") }
-            SetupRow("") { SetupToggle(model: model, name: "CheckBox6") }
+            // Show only text in the detail window (CheckBox6) applies to
+            // every chart: Settings > Appearance holds it.
         }
     }
 }
@@ -256,12 +257,9 @@ private struct ColourPage: View {
                     SetupButton(model: model, name: "BtnWBColor")
                     SetupButton(model: model, name: "BtnBWColor")
                 }
-                SetupRow(model.label("GroupBox6")) {
-                    SetupPopup(model: model, name: "ThemeList", maxWidth: 260)
-                }
-                SetupRow(model.label("GroupNightColor")) {
-                    SetupSegments(model: model, name: "GroupNightColor")
-                }
+                // The theme (ThemeList) and night vision's colour
+                // (GroupNightColor) apply to every chart: Settings >
+                // Appearance holds them.
             }
             .fixedSize(horizontal: false, vertical: true)
         }
@@ -534,7 +532,10 @@ private struct LabelsPage: View {
                     ) { SetupToggle(model: model, name: $0) }
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach(["ShowChartInfo", "ShowTitle", "CheckBox5", "CheckBox9"], id: \.self) {
+                    // The chart information in the menu bar (ShowChartInfo) and
+                    // the position in the title bar (ShowTitle) apply to every
+                    // chart: Settings > Appearance holds them.
+                    ForEach(["CheckBox5", "CheckBox9"], id: \.self) {
                         SetupToggle(model: model, name: $0)
                     }
                 }

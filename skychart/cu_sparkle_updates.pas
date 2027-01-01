@@ -37,7 +37,7 @@ implementation
 
 uses CocoaAll, SysUtils, cu_branding, cu_mac_appearance, cu_update_downloads,
   cu_swift_settings, cu_general_settings, cu_advanced_settings, cu_language_settings,
-  cu_network_settings, cu_telescope_autoconnect, u_translation;
+  cu_network_settings, cu_telescope_autoconnect, cu_app_settings, u_translation;
 
 resourcestring
   rsAppearanceLight = 'Light';
@@ -105,6 +105,11 @@ type
     function sampFlagAvailable(Key: NSString): ObjCBOOL; message 'sampFlagAvailable:';
     procedure setSampFlag_key(Value: ObjCBOOL; Key: NSString); message 'setSampFlag:key:';
     procedure showDataStatus; message 'showDataStatus';
+    function settingFlag(Key: NSString): ObjCBOOL; message 'settingFlag:';
+    procedure setSettingFlag_key(Value: ObjCBOOL; Key: NSString); message 'setSettingFlag:key:';
+    function settingChoices(Key: NSString): NSString; message 'settingChoices:';
+    function settingChoice(Key: NSString): NSInteger; message 'settingChoice:';
+    procedure setSettingChoice_key(Value: NSInteger; Key: NSString); message 'setSettingChoice:key:';
     procedure appearanceChanged(Sender: NSPopUpButton); message 'appearanceChanged:';
     procedure automaticChecksChanged(Sender: NSButton); message 'automaticChecksChanged:';
     procedure automaticDownloadsChanged(Sender: NSButton); message 'automaticDownloadsChanged:';
@@ -383,6 +388,31 @@ procedure TSparkleSettingsTarget.showDataStatus;
 begin
   if Assigned(DataStatusHandler) then
     DataStatusHandler();
+end;
+
+function TSparkleSettingsTarget.settingFlag(Key: NSString): ObjCBOOL;
+begin
+  Result := cu_app_settings.SettingFlag(Path(Key));
+end;
+
+procedure TSparkleSettingsTarget.setSettingFlag_key(Value: ObjCBOOL; Key: NSString);
+begin
+  cu_app_settings.SetSettingFlag(Path(Key), Value);
+end;
+
+function TSparkleSettingsTarget.settingChoices(Key: NSString): NSString;
+begin
+  Result := Text(cu_app_settings.SettingChoices(Path(Key)));
+end;
+
+function TSparkleSettingsTarget.settingChoice(Key: NSString): NSInteger;
+begin
+  Result := cu_app_settings.SettingChoice(Path(Key));
+end;
+
+procedure TSparkleSettingsTarget.setSettingChoice_key(Value: NSInteger; Key: NSString);
+begin
+  cu_app_settings.SetSettingChoice(Path(Key), Value);
 end;
 
 procedure TSparkleSettingsTarget.appearanceChanged(Sender: NSPopUpButton);

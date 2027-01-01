@@ -178,6 +178,11 @@ inside it:
   switches of the server or SAMP. Settings > Sharing shows the server and
   SAMP, whose Keep tables is turned on and found kept in phase 2
   (`sharing.png`); Telescope > SAMP Settings opens Settings at Sharing;
+- Settings > Appearance holds Chart > Display's app-wide choices: the icon
+  theme, night vision's colour (Red or Orange), and switches for the chart
+  information in the menu bar, the chart's position in the title bar and
+  text-only object details; the last is turned on and found kept in phase 2
+  (`appearance.png`);
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it asks to save that chart: Cancel keeps it and

@@ -1421,16 +1421,48 @@ static void CheckServerWindow(NSWindow *settings, void (^next)(void)) {
     });
 }
 
+/// Appearance's switches in order: the chart information in the menu bar,
+/// the chart's position in the title bar, text-only object details, then
+/// the screen resolution's; nil when there are not four. SwiftUI's checkbox
+/// title is not its label, so they are found by place.
+static NSButton *AppearanceSwitch(NSWindow *settings, NSUInteger index) {
+    NSArray *boxes = Checkboxes(settings);
+    return boxes.count == 4 ? boxes[index] : nil;
+}
+
+/// Settings > Appearance holds the app-wide choices of Chart > Display for
+/// every chart: the icon theme, night vision's colour and three switches.
+/// Show only text in object details is turned on, for phase 2 to find kept.
+static void CheckChartAppearance(NSWindow *settings, void (^next)(void)) {
+    NSPopUpButton *theme = Popup(settings, @"default");
+    NSPopUpButton *night = Popup(settings, @"Orange");
+    NSButton *info = AppearanceSwitch(settings, 0);
+    NSButton *title = AppearanceSwitch(settings, 1);
+    NSButton *text = AppearanceSwitch(settings, 2);
+    if (text && text.state == NSControlStateValueOff) Click(settings, text);
+    After(1, ^{
+        if (settings) SaveWindowImage(settings, @"appearance.png");
+        Record(@"settings.appearance.charts",
+            theme && night.numberOfItems == 2 && info && title &&
+                text.state == NSControlStateValueOn,
+            [NSString stringWithFormat:@"theme %@, night %@, switches %d%d%d, text only %ld",
+                theme.titleOfSelectedItem ?: @"missing",
+                [night.itemTitles componentsJoinedByString:@"/"] ?: @"missing", info != nil,
+                title != nil, text != nil, (long)text.state]);
+        next();
+    });
+}
+
 static void RestartThroughSettings(void) {
     NSWindow *settings = SettingsWindow();
     [(id<CelesteSettingsPanes>)settings selectPane:1];
-    After(1, ^{
-        NSArray *boxes = Checkboxes(settings);
-        NSButton *toggle = boxes.count == 1 ? boxes.firstObject : nil;
+    After(1, ^{ CheckChartAppearance(settings, ^{
+        NSButton *toggle = AppearanceSwitch(settings, 3);
         if (!toggle) {
             DumpViews(settings.contentView, 0);
             Record(@"restart.toggle", NO,
-                [NSString stringWithFormat:@"%lu checkboxes on Appearance", (unsigned long)boxes.count]);
+                [NSString stringWithFormat:@"%lu checkboxes on Appearance",
+                    (unsigned long)Checkboxes(settings).count]);
             Finish();
             return;
         }
@@ -1454,7 +1486,7 @@ static void RestartThroughSettings(void) {
                 [restart performClick:nil];
             }
         });
-    });
+    }); });
 }
 
 /// Visible chart windows: every ordinary window but Settings.
@@ -3192,8 +3224,12 @@ static void ReportRestarted(void) {
         NSWindow *settings = SettingsWindow();
         [(id<CelesteSettingsPanes>)settings selectPane:1];
         After(1, ^{
-            NSArray *boxes = Checkboxes(settings);
-            NSInteger after = boxes.count == 1 ? [boxes.firstObject state] : -1;
+            NSButton *scaling = AppearanceSwitch(settings, 3);
+            NSInteger after = scaling ? scaling.state : -1;
+            NSButton *text = AppearanceSwitch(settings, 2);
+            Record(@"settings.appearance.kept", text.state == NSControlStateValueOn,
+                text ? [NSString stringWithFormat:@"text only %ld", (long)text.state]
+                     : @"no switch");
             [(id<CelesteSettingsPanes>)settings selectPane:2];
             After(1, ^{
             NSArray *asteroids = ListLines(settings, @"AsteroidUrlList");
