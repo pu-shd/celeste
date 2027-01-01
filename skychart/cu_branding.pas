@@ -9,9 +9,9 @@ interface
 const
   ProductName = 'Celeste';
   ProductSlug = 'celeste';
-  ProductVersion = '1.1.1';
-  ProductShortVersion = '1.1.1';
-  ProductBundleVersion = '1.1.1';
+  ProductVersion = '1.2.0';
+  ProductShortVersion = '1.2.0';
+  ProductBundleVersion = '1.2.0';
   ProductUpstreamVersion = '4.3-5070';
   VarObsName = ProductName + ' VarObs';
   CatGenName = ProductName + ' CatGen';
