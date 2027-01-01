@@ -572,7 +572,9 @@ begin
   begin
     Application.ProcessMessages;
     CheckSynchronize(20);
-    if FStopped and not Aborted then
+    // Once the thread's last callback has run, it frees its HTTP client
+    // and itself: a Stop that comes with that callback has nothing to abort.
+    if FStopped and not Aborted and not Wait.Finished then
     begin
       Aborted := True;
       Wait.Thread.Abort;
