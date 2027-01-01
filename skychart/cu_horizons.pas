@@ -17,8 +17,18 @@ type
     S: array[0..5] of Double;
   end;
   THorizonsStates = array of THorizonsState;
+  // The kinds of Horizons body the chart can add.
+  THorizonsKind = (hkSpacecraft, hkAsteroid, hkComet);
+  THorizonsBody = record
+    Id: Integer;          // NAIF (SPK) identifier
+    Kind: THorizonsKind;
+    Designation: string;  // primary designation; a comet is asked for by it
+    Name: string;
+  end;
+  THorizonsBodies = array of THorizonsBody;
 const
   HorizonsAPI = 'https://ssd.jpl.nasa.gov/api/horizons.api';
+  HorizonsLookupAPI = 'https://ssd.jpl.nasa.gov/api/horizons_lookup.api';
   // NAIF identifiers: the Sun as center, and the J2000 (ICRF) frame.
   SpkSunCenter = 10;
   SpkJ2000Frame = 1;
@@ -38,6 +48,20 @@ function HorizonsCoverageLimit(const Message: string; out Limit: TDateTime;
   out After: Boolean): Boolean;
 procedure WriteSpkHermite(const FileName: string; Target, Center: Integer;
   const SegmentName: string; const States: THorizonsStates; WindowSize: Integer = 8);
+{ The COMMAND that asks Horizons for Body: a spacecraft by its number, an
+  asteroid by its record number, and a comet by its designation at the
+  apparition closest to now, without fragments. }
+function HorizonsCommand(const Body: THorizonsBody): string;
+// A Horizons lookup of spacecraft, asteroids and comets whose names match.
+function HorizonsLookupURL(const Query: string): string;
+{ The spacecraft, asteroids and comets of a lookup answer, in its order;
+  planets, moons and other bodies are left out. Raises on a bad answer. }
+function ParseHorizonsLookup(const Json: string): THorizonsBodies;
+{ The span (seconds past J2000 TDB) of the first segment of an SPK file;
+  False when the file is not one. }
+function ReadSpkCoverage(const FileName: string; out StartET, StopET: Double): Boolean;
+// A time past J2000 TDB as a date, to the second (TDB is taken as UTC).
+function SpkDate(ET: Double): TDateTime;
 
 implementation
 uses fpjson, jsonparser, StrUtils;
@@ -45,6 +69,18 @@ const
   J2000 = 2451545;
   DafRecord = 1024;
   DafFtp = 'FTPSTR:'#13':'#10':'#13#10':'#13#0':'#$81':'#$10#$CE':ENDFTP';
+
+// Percent-encodes all but letters, digits, '-' and '.'.
+function Encoded(const S: string): string;
+var I: Integer;
+begin
+  Result := '';
+  for I := 1 to Length(S) do
+    if S[I] in ['0'..'9', 'A'..'Z', 'a'..'z', '-', '.'] then
+      Result := Result + S[I]
+    else
+      Result := Result + '%' + IntToHex(Ord(S[I]), 2);
+end;
 
 function HorizonsVectorsURL(const Command: string; Start, Stop: TDateTime;
   const Step: string): string;
@@ -54,19 +90,181 @@ function HorizonsVectorsURL(const Command: string; Start, Stop: TDateTime;
   end;
 var I: Integer;
 begin
+  // Only characters a number, record or designation needs, all encoded.
   for I := 1 to Length(Command) do
-    if not (Command[I] in ['0'..'9', 'A'..'Z', 'a'..'z', '-', '+', '.']) then
+    if not (Command[I] in ['0'..'9', 'A'..'Z', 'a'..'z', '-', '+', '.', '=', ';', '/', ' ']) then
       raise EConvertError.Create('Unsupported Horizons object: ' + Command);
   for I := 1 to Length(Step) do
     if not (Step[I] in ['0'..'9', 'a'..'z']) then
       raise EConvertError.Create('Unsupported Horizons step: ' + Step);
   Result := HorizonsAPI + '?format=json&EPHEM_TYPE=VECTORS&OBJ_DATA=NO&MAKE_EPHEM=YES' +
-    '&COMMAND=' + Quoted(Command) + '&CENTER=' + Quoted('500@10') +
+    '&COMMAND=' + Quoted(Encoded(Command)) + '&CENTER=' + Quoted('500@10') +
     '&REF_PLANE=FRAME&REF_SYSTEM=ICRF&VEC_TABLE=2&VEC_CORR=NONE&OUT_UNITS=KM-S' +
     '&CSV_FORMAT=YES&VEC_LABELS=NO&TIME_TYPE=TDB' +
     '&START_TIME=' + Quoted(FormatDateTime('yyyy"-"mm"-"dd', Start)) +
     '&STOP_TIME=' + Quoted(FormatDateTime('yyyy"-"mm"-"dd', Stop)) +
     '&STEP_SIZE=' + Quoted(Step);
+end;
+
+function HorizonsCommand(const Body: THorizonsBody): string;
+begin
+  case Body.Kind of
+    hkSpacecraft: Result := IntToStr(Body.Id);
+    hkAsteroid: Result := 'DES=' + IntToStr(Body.Id) + ';';
+  else
+    Result := 'DES=' + Body.Designation + ';CAP;NOFRAG;';
+  end;
+end;
+
+function HorizonsLookupURL(const Query: string): string;
+var Text: string;
+begin
+  Text := Trim(Query);
+  if (Text = '') or (Length(Text) > 60) then
+    raise EConvertError.Create('Search for 1 to 60 characters');
+  Result := HorizonsLookupAPI + '?sstr=' + Encoded(Text);
+end;
+
+function ParseHorizonsLookup(const Json: string): THorizonsBodies;
+var
+  Data, Item, Field: TJSONData;
+  List: TJSONArray;
+  I, N, Id: Integer;
+  Kind: string;
+  Body: THorizonsBody;
+begin
+  Result := nil;
+  Data := GetJSON(Json);
+  try
+    if not (Data is TJSONObject) then
+      raise EConvertError.Create('Horizons answer is not an object');
+    Item := TJSONObject(Data).Find('error');
+    if Item <> nil then
+      raise EConvertError.Create('Horizons: ' + Trim(Item.AsString));
+    Item := TJSONObject(Data).Find('result');
+    // No match comes without a result list.
+    if Item = nil then
+      Exit;
+    if not (Item is TJSONArray) then
+      raise EConvertError.Create('Horizons lookup has no result list');
+    List := TJSONArray(Item);
+    N := 0;
+    SetLength(Result, List.Count);
+    for I := 0 to List.Count - 1 do
+    begin
+      if not (List[I] is TJSONObject) then
+        Continue;
+      Field := TJSONObject(List[I]).Find('type');
+      if (Field = nil) or (Field.JSONType <> jtString) then
+        Continue;
+      Kind := Field.AsString;
+      if Kind = 'spacecraft' then
+        Body.Kind := hkSpacecraft
+      else if AnsiStartsText('asteroid', Kind) then
+        Body.Kind := hkAsteroid
+      else if AnsiStartsText('comet', Kind) then
+        Body.Kind := hkComet
+      else
+        Continue;
+      Field := TJSONObject(List[I]).Find('spkid');
+      if (Field = nil) or (Field.JSONType <> jtString) or
+        not TryStrToInt(Field.AsString, Id) or (Id = 0) then
+        Continue;
+      // Spacecraft numbers are negative, small bodies' positive.
+      if (Body.Kind = hkSpacecraft) <> (Id < 0) then
+        Continue;
+      Body.Id := Id;
+      Field := TJSONObject(List[I]).Find('pdes');
+      if (Field <> nil) and (Field.JSONType = jtString) then
+        Body.Designation := Trim(Field.AsString)
+      else
+        Body.Designation := '';
+      Field := TJSONObject(List[I]).Find('name');
+      if (Field <> nil) and (Field.JSONType = jtString) then
+        Body.Name := Trim(Field.AsString)
+      else
+        Body.Name := '';
+      if AnsiEndsText(' (spacecraft)', Body.Name) then
+        SetLength(Body.Name, Length(Body.Name) - Length(' (spacecraft)'));
+      if Body.Name = '' then
+        Body.Name := Body.Designation;
+      // A comet is asked for by its designation, so it needs a safe one.
+      if (Body.Kind = hkComet) and ((Body.Designation = '') or
+        (Length(Body.Designation) > 30)) then
+        Continue;
+      if Body.Kind = hkComet then
+      try
+        HorizonsVectorsURL(HorizonsCommand(Body), 0, 0, '1d');
+      except
+        on EConvertError do
+          Continue;
+      end;
+      if Body.Name = '' then
+        Continue;
+      Result[N] := Body;
+      Inc(N);
+    end;
+    SetLength(Result, N);
+  finally
+    Data.Free;
+  end;
+end;
+
+function ReadSpkCoverage(const FileName: string; out StartET, StopET: Double): Boolean;
+var
+  Stream: TFileStream;
+  Head: array[0..DafRecord - 1] of Byte;
+  ND, NI, Forward: LongInt;
+  Count: Double;
+
+  function Text(Offset, Len: Integer): string;
+  begin
+    SetString(Result, PChar(@Head[Offset]), Len);
+  end;
+begin
+  Result := False;
+  StartET := 0;
+  StopET := 0;
+  if not FileExists(FileName) then
+    Exit;
+  try
+    Stream := TFileStream.Create(FileName, fmOpenRead or fmShareDenyNone);
+    try
+      if Stream.Read(Head, DafRecord) <> DafRecord then
+        Exit;
+      if (Text(0, 7) <> 'DAF/SPK') or (Text(88, 8) <> 'LTL-IEEE') then
+        Exit;
+      Move(Head[8], ND, 4);
+      Move(Head[12], NI, 4);
+      Move(Head[76], Forward, 4);
+      ND := LEtoN(ND);
+      NI := LEtoN(NI);
+      Forward := LEtoN(Forward);
+      if (ND <> 2) or (NI <> 6) or (Forward < 2) or
+        (Int64(Forward) * DafRecord > Stream.Size) then
+        Exit;
+      Stream.Position := Int64(Forward - 1) * DafRecord;
+      if Stream.Read(Head, DafRecord) <> DafRecord then
+        Exit;
+      Move(Head[16], Count, 8);
+      if Count < 1 then
+        Exit;
+      Move(Head[24], StartET, 8);
+      Move(Head[32], StopET, 8);
+      Result := StopET > StartET;
+    finally
+      Stream.Free;
+    end;
+  except
+    on EStreamError do
+      Result := False;
+  end;
+end;
+
+function SpkDate(ET: Double): TDateTime;
+begin
+  // J2000 is 2000-01-01 12:00 TDB.
+  Result := EncodeDate(2000, 1, 1) + 0.5 + ET / 86400;
 end;
 
 function HorizonsResultText(const Json: string): string;

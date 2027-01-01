@@ -6,7 +6,7 @@ program horizons_spk;
   from a synthetic two-body orbit, so the interpolated positions between
   table rows can be checked against the exact orbit. }
 {$mode objfpc}{$H+}
-uses Classes, SysUtils, Math, dynlibs, cu_horizons;
+uses Classes, SysUtils, Math, dynlibs, cu_horizons, cu_spacecraft;
 type
   TPV = array[0..5] of Double;
   TOpen = function(FileName: PChar): Pointer; cdecl;
@@ -36,6 +36,12 @@ var
   Bytes: TBytesStream;
   Settings: TFormatSettings;
   Raised: Boolean;
+  Body: THorizonsBody;
+  Found, Added: THorizonsBodies;
+  Tracked: TTrackedBodies;
+  TrackedOne: TTrackedBody;
+  StartET, StopET: Double;
+  Note: string;
 
 procedure Check(Value: Boolean; const What: string);
 begin
@@ -182,6 +188,91 @@ begin
     WriteLn(Format('worst between rows: %.3g m, %.3g mm/s', [Worst * 1000, WorstV * 1e6]));
     Check(Worst < 0.001, 'positions between rows within 1 m');
     Check(WorstV < 1e-6, 'velocities between rows within 1 mm/s');
+
+    // The span of the written file, read back for the details' data age.
+    Check(ReadSpkCoverage(Spk, StartET, StopET) and SameValue(StartET, States[0].ET, 1e-6) and
+      SameValue(StopET, States[Rows - 1].ET, 1e-6), 'the file''s span is read back');
+    Check(SameValue(SpkDate(StartET), EncodeDate(2027, 1, 1), 1e-9), 'a span start is a date');
+    Check(not ReadSpkCoverage(Folder + 'missing.bsp', StartET, StopET) and
+      not ReadSpkCoverage(ParamStr(0), StartET, StopET), 'other files have no span');
+
+    // Each kind is asked for as Horizons takes it, with every value encoded.
+    Body.Id := -31; Body.Kind := hkSpacecraft; Body.Designation := '1977-084A'; Body.Name := 'Voyager 1';
+    Check(HorizonsCommand(Body) = '-31', 'a spacecraft is asked for by its number');
+    Body.Id := 20000433; Body.Kind := hkAsteroid; Body.Designation := 'A898 PA'; Body.Name := '433 Eros';
+    Check(HorizonsCommand(Body) = 'DES=20000433;', 'an asteroid is asked for by its record');
+    Check(Pos('&COMMAND=%27DES%3D20000433%3B%27', HorizonsVectorsURL(HorizonsCommand(Body),
+      Now, Now, '6h')) > 0, 'the record request is encoded');
+    Body.Id := 1003816; Body.Kind := hkComet; Body.Designation := 'C/2023 A3'; Body.Name := 'Tsuchinshan-ATLAS';
+    Check(HorizonsCommand(Body) = 'DES=C/2023 A3;CAP;NOFRAG;', 'a comet is asked for at its closest apparition');
+    Check(Pos('&COMMAND=%27DES%3DC%2F2023%20A3%3BCAP%3BNOFRAG%3B%27', HorizonsVectorsURL(
+      HorizonsCommand(Body), Now, Now, '6h')) > 0, 'the comet request is encoded');
+    Body.Designation := 'X''&Y';
+    Raised := False;
+    try HorizonsVectorsURL(HorizonsCommand(Body), Now, Now, '6h'); except on EConvertError do Raised := True; end;
+    Check(Raised, 'a designation that could change the request is refused');
+    Check(HorizonsLookupURL(' Voyager 1 ') = 'https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Voyager%201',
+      'a search is trimmed and encoded');
+    Raised := False;
+    try HorizonsLookupURL('   '); except on EConvertError do Raised := True; end;
+    Check(Raised, 'an empty search is refused');
+
+    // A lookup keeps spacecraft, asteroids and comets, in Horizons' order.
+    Found := ParseHorizonsLookup('{"count":6,"result":[' +
+      '{"name":"Voyager 1 (spacecraft)","spkid":"-31","alias":[],"pdes":"1977-084A","type":"spacecraft"},' +
+      '{"name":"433 Eros","spkid":"20000433","pdes":"A898 PA","type":"asteroid (integrated barycenter)"},' +
+      '{"name":"Tsuchinshan-ATLAS (C/2023 A3)","spkid":"1003816","pdes":"C/2023 A3","type":"comet (integrated barycenter)"},' +
+      '{"name":"Phobos","spkid":"401","pdes":null,"type":"moon"},' +
+      '{"name":"Odd","spkid":"31","pdes":"X","type":"spacecraft"},' +
+      '{"name":"Bad comet","spkid":"1000001","pdes":"1P'';X","type":"comet"}]}');
+    Check(Length(Found) = 3, 'planets, moons and unsafe entries are left out');
+    Check((Found[0].Id = -31) and (Found[0].Kind = hkSpacecraft) and (Found[0].Name = 'Voyager 1'),
+      'a spacecraft is read without its suffix');
+    Check((Found[1].Id = 20000433) and (Found[1].Kind = hkAsteroid) and (Found[1].Designation = 'A898 PA'),
+      'an asteroid is read');
+    Check((Found[2].Kind = hkComet) and (Found[2].Designation = 'C/2023 A3'), 'a comet is read');
+    Check(Length(ParseHorizonsLookup('{"count":0,"signature":{}}')) = 0, 'no match is an empty list');
+    Raised := False;
+    try ParseHorizonsLookup('{"error":"server busy"}'); except
+      on E: EConvertError do Raised := Pos('server busy', E.Message) > 0; end;
+    Check(Raised, 'a lookup error is reported');
+
+    // A comet's '/' becomes a division slash in its file name and back.
+    Check(BodyFile('Tsuchinshan-ATLAS (C/2023 A3)') = 'Tsuchinshan-ATLAS (C'#$E2#$88#$95'2023 A3).bsp',
+      'a file name holds no slash');
+    Check(BodyLabel(ChangeFileExt(BodyFile('C/2023 A3'), '')) = 'C/2023 A3', 'the label comes back');
+    Check(SpacecraftFile(Spacecraft[0]) = 'JWST.bsp', 'curated files keep their names');
+
+    // The added bodies survive a save, and damaged lines are left out.
+    Added := nil;
+    SetLength(Added, 2);
+    Added[0] := Found[1];
+    Added[1] := Found[2];
+    SaveAddedBodies(Folder, Added);
+    Lines.LoadFromFile(Folder + AddedBodiesFile);
+    Lines.Add('not a body');
+    Lines.Add('-5'#9'a'#9'X'#9'Wrong sign');
+    Lines.Add('7'#9'c'#9'1P'';X'#9'Unsafe');
+    Lines.Add('-31'#9's'#9#9'Voyager 1');
+    Lines.SaveToFile(Folder + AddedBodiesFile);
+    Added := LoadAddedBodies(Folder);
+    Check(Length(Added) = 3, 'damaged lines are left out');
+    Check((Added[0].Name = '433 Eros') and (Added[1].Designation = 'C/2023 A3') and
+      (Added[2].Id = -31), 'added bodies are read back');
+    Tracked := TrackedBodies(Folder);
+    Check(Length(Tracked) = Length(Spacecraft) + 2, 'a curated spacecraft added again is listed once');
+    Check(Tracked[High(Tracked)].Added and (Tracked[High(Tracked)].Step = AddedStep) and
+      not Tracked[0].Added and (Tracked[0].Mission <> ''), 'added bodies follow the curated ones');
+
+    // The details say where a body's data came from and the dates it covers.
+    Check(TrackedBodyNote(Folder, '433 Eros') = '', 'no note before the file is written');
+    WriteSpkHermite(Folder + BodyFile('433 Eros'), 20000433, SpkSunCenter, '433 Eros', States);
+    Note := TrackedBodyNote(Folder, '433 Eros');
+    Check((Pos('JPL Horizons, fetched ' + FormatDateTime('mmm d, yyyy', Date), Note) = 1) and
+      (Pos('positions Jan 1, 2027 to Feb 9, 2027', Note) > 0), 'the note gives the fetch date and span');
+    Check(FindTrackedBody(Folder, 'JWST', TrackedOne) and (TrackedOne.Body.Id = -170) and
+      not FindTrackedBody(Folder, 'Nothing', TrackedOne), 'bodies are found by label');
+    Check(TrackedBodyNote(Folder, 'Nothing') = '', 'other SPK bodies have no note');
   finally
     Lines.Free;
   end;
