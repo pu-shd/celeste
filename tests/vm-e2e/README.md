@@ -185,6 +185,10 @@ inside it:
   (`appearance.png`). The menu bar icon, turned on, opens a panel with the
   chart's details, the field of view among them (`menu-bar-panel.png`), and
   is shown again after the restart;
+- Settings > Advanced holds the picture archive and movie recording that
+  Chart > Pictures and Chart > Date, Time, & Calendar held: the recording
+  size menu has six sizes, the archive has its two switches, and the pane
+  is saved as `advanced.png`;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it asks to save that chart: Cancel keeps it and

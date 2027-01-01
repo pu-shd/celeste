@@ -44,6 +44,8 @@ type
 resourcestring
   rsNightVisionRed = 'Red';
   rsNightVisionOrange = 'Orange';
+  rsAnimSizeChart = 'Chart Size';
+  rsAnimSizeOther = 'Other Size';
 
 var
   DataSettings: TDataSettingsLinks;
@@ -243,6 +245,25 @@ begin
   UpdateChartStatus(Title, Details);
 end;
 
+{ Writes one key of the configuration file, as the other panes do. }
+procedure SaveSetting(const Section, Key, Value: string);
+var
+  Ini: TMemIniFile;
+begin
+  try
+    Ini := TMemIniFile.Create(Configfile);
+    try
+      Ini.WriteString(Section, Key, Value);
+      Ini.UpdateFile;
+    finally
+      Ini.Free;
+    end;
+  except
+    on E: Exception do
+      WriteLn(StdErr, 'Settings: could not save ', Key, ': ', E.Message);
+  end;
+end;
+
 function DisplayFlag(const Key: string): Boolean;
 begin
   if Key = 'menuBarIcon' then
@@ -250,7 +271,10 @@ begin
     LoadChartStatus;
     Exit(ChartStatusShown);
   end;
-  Result := HasMain and DisplayFlagOf(DataSettings.Main^, Key);
+  if (Key = 'archive') or (Key = 'archivePrompt') then
+    Result := (f_getdss <> nil) and ArchiveFlagOf(f_getdss.cfgdss, Key)
+  else
+    Result := HasMain and DisplayFlagOf(DataSettings.Main^, Key);
 end;
 
 procedure SetDisplayFlag(const Key: string; Value: Boolean);
@@ -262,8 +286,30 @@ begin
     // The charts redraw, which gives the panel the chart in front.
     Changed(MenuBarIconConfigKey, BoolToStr(Value, '1', '0'), Key);
   end
+  else if (f_getdss <> nil) and SetArchiveFlagOf(f_getdss.cfgdss, Key, Value) then
+    SaveSetting('dss', 'dss' + LowerCase(Key), BoolToStr(Value, '1', '0'))
   else if HasMain and SetDisplayFlagOf(DataSettings.Main^, Key, Value) then
     Changed(DisplayConfigKey(Key), BoolToStr(Value, '1', '0'), Key);
+end;
+
+function TextSetting(const Key: string): string;
+begin
+  if HasMain and (f_getdss <> nil) then
+    Result := SettingTextOf(DataSettings.Main^, f_getdss.cfgdss, Key)
+  else
+    Result := '';
+end;
+
+function UseTextSetting(const Key, Value: string): string;
+var
+  Section, ConfigKey, Stored: string;
+begin
+  if not HasMain or (f_getdss = nil) then
+    Exit(rsSettingUnknown);
+  Result := UseSettingTextOf(DataSettings.Main^, f_getdss.cfgdss, Key, Value, Section,
+    ConfigKey, Stored);
+  if Result = '' then
+    SaveSetting(Section, ConfigKey, Stored);
 end;
 
 function DisplayChoices(const Key: string): string;
@@ -272,6 +318,8 @@ begin
     Result := ThemeNamesIn(IncludeTrailingPathDelimiter(appdir) + 'data' + PathDelim + 'Themes')
   else if Key = 'nightColor' then
     Result := rsNightVisionRed + #10 + rsNightVisionOrange
+  else if Key = 'animSize' then
+    Result := rsAnimSizeChart + #10'VGA'#10'WVGA'#10'HD 720'#10'HD 1080'#10 + rsAnimSizeOther
   else
     Result := '';
 end;
@@ -284,7 +332,9 @@ begin
   if Key = 'theme' then
     Result := LineIndex(DisplayChoices(Key), DataSettings.Main^.ThemeName)
   else if Key = 'nightColor' then
-    Result := DataSettings.Main^.NightColor;
+    Result := DataSettings.Main^.NightColor
+  else if Key = 'animSize' then
+    Result := DataSettings.Main^.AnimSize;
 end;
 
 procedure SetDisplayChoice(const Key: string; Value: Integer);
@@ -306,6 +356,11 @@ begin
   begin
     DataSettings.Main^.NightColor := Value;
     Changed('NightColor', IntToStr(Value), Key);
+  end
+  else if (Key = 'animSize') and (Value >= 0) and (Value < AnimSizeCount) then
+  begin
+    DataSettings.Main^.AnimSize := Value;
+    SaveSetting('main', 'AnimSize', IntToStr(Value));
   end;
 end;
 
@@ -326,6 +381,8 @@ initialization
   SettingHandlers.Choices := @DisplayChoices;
   SettingHandlers.Choice := @DisplayChoice;
   SettingHandlers.SetChoice := @SetDisplayChoice;
+  SettingHandlers.Text := @TextSetting;
+  SettingHandlers.UseText := @UseTextSetting;
 
 finalization
   FreeAndNil(Page);

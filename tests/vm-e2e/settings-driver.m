@@ -1129,6 +1129,38 @@ static void CheckDataSettings(void (^next)(void)) {
             });
 }
 
+/// Settings > Advanced holds the DSS picture archive, from Pictures, and
+/// how animations are recorded, from Date, Time, & Calendar: two switches,
+/// the movie's size menu, and the fields with the recording's settings.
+static void CheckAdvancedPane(void (^next)(void)) {
+    if (!OpenMenuItem(nil, @"Settings")) {
+        Record(@"settings.advanced.recording", NO, @"no Settings menu item");
+        next();
+        return;
+    }
+    After(2, ^{
+        NSWindow *settings = SettingsWindow();
+        [(id<CelesteSettingsPanes>)settings selectPane:6];
+        After(1, ^{
+            [settings.contentView layoutSubtreeIfNeeded];
+            NSPopUpButton *size = Popup(settings, @"Chart Size");
+            NSUInteger boxes = Checkboxes(settings).count;
+            NSTextField *fps = (NSTextField *)Identified(settings, @"settings.advanced.animFps");
+            BOOL chooser = Identified(settings, @"settings.advanced.choose.ffmpeg") != nil;
+            if (settings) SaveWindowImage(settings, @"advanced.png");
+            if (!(size && boxes == 2)) DumpViews(settings.contentView, 0);
+            Record(@"settings.advanced.recording",
+                [settings.title isEqualToString:@"Advanced"] && size.numberOfItems == 6 &&
+                    boxes == 2,
+                [NSString stringWithFormat:@"title %@, sizes %ld, switches %lu, fps %@, "
+                    @"ffmpeg chooser %d", settings.title, (long)size.numberOfItems,
+                    (unsigned long)boxes, fps ? fps.stringValue : @"not found", chooser]);
+            [settings performClose:nil];
+            After(1, next);
+        });
+    });
+}
+
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
 /// redraws the chart as soon as Show coordinates grid changes, and its close
 /// button closes it. Escape closes Setup > Date / time and the tool box
@@ -1298,7 +1330,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                     CheckObservatory(^{
                         CheckChartFeatures(^{
                             CheckCatalog(^{
-                                CheckSolarSystem(^{ CheckPictures(^{ CheckDataSettings(next); }); });
+                                CheckSolarSystem(^{ CheckPictures(^{ CheckDataSettings(^{ CheckAdvancedPane(next); }); }); });
                             });
                         });
                     });
