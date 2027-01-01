@@ -232,6 +232,9 @@ if [ "$widget" = cocoa ]; then
   # General settings: native shortcuts and the save prompt.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/general-settings.pas
   "$binary_root/general-settings" | grep -Ex "PASS: [0-9]+ general settings checks"
+  # Settings > Data and the proxy copy back and save only their own fields.
+  "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/data-settings.pas
+  "$binary_root/data-settings" | grep -Ex "PASS: [0-9]+ data settings checks"
   # Window Help buttons are hidden; the Help menu reaches the manual.
   "$compiler" "${flags[@]}" -Cr -Co -Ci tests/notices/help-buttons.pas
   "$binary_root/help-buttons" | grep -Ex "PASS: [0-9]+ help button checks"

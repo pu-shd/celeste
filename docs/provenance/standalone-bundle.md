@@ -1400,3 +1400,25 @@ with Window and Help last as in other Mac apps.
 
 The prior reviewed blob was `8a27a7e26db3964258427084fe6822f3964a6d71` for
 `pu_main.pas`.
+
+## Settings > Data, and the proxy and SAMP in Settings > Network
+
+Where Celeste downloads orbital elements, satellite elements and DSS
+pictures, whether it asks first, the proxy, and SAMP's choices apply to the
+whole app and are set once, but were reached from Chart > Update and
+Telescope > SAMP Settings beside settings of the chart.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` now hides Chart > Update
+and links Settings > Data, and the proxy and SAMP in Settings > Network, to
+the running configuration; Telescope > SAMP Settings opens Settings at
+Network. Settings > Data lays out a Chart > Update page that is never shown,
+so its preset buttons and rules stay. Only the fields these panes hold are
+copied back to the running configuration, and each change is written to the
+configuration file at once, as in the other Settings panes. The fork's own
+units `skychart/cu_data_settings.pas` and `skychart/cu_data_settings_ui.pas`
+do the copying and saving.
+
+Other systems keep Chart > Update and SAMP Settings.
+
+The prior reviewed blob was `9db27e6883a96af28948b694dc27843ae8860ed5` for
+`pu_main.pas`.

@@ -434,11 +434,11 @@ static void ChooseSegment(NSSegmentedControl *control, NSInteger segment) {
     [NSApp sendAction:control.action to:control.target from:control];
 }
 
-/// Setup > General is hidden on macOS. Its two pages left, Telescope and
-/// SAMP, are SwiftUI windows over the hidden Lazarus page, with no tabs:
-/// Telescope > Telescope Settings and SAMP Settings. Choosing Manual mount
-/// shows the knob settings, the page's own rule; it is turned back. Each
-/// window is kept as a picture, and Escape closes it.
+/// Setup > General is hidden on macOS. Its telescope page is a SwiftUI
+/// window over the hidden Lazarus page, with no tabs: Telescope > Telescope
+/// Settings; its SAMP page is in Settings > Network (CheckDataSettings).
+/// Choosing Manual mount shows the knob settings, the page's own rule; it is
+/// turned back. The window is kept as a picture, and Escape closes it.
 static void CheckTelescopeSettings(void (^next)(void)) {
     After(3, ^{
         NSWindow *window = ModalTitled(@"Telescope Settings");
@@ -480,31 +480,8 @@ static void CheckTelescopeSettings(void (^next)(void)) {
             general ? (general.hidden ? @"hidden" : @"shown") : @"absent");
         if (!OpenMenuItem(nil, @"Telescope Settings"))
             Record(@"setup.telescope.native", NO, @"no menu item");
-        After(2, ^{
-            After(3, ^{
-                NSWindow *samp = ModalTitled(@"SAMP Settings");
-                BOOL hosted = NO;
-                for (NSView *view in samp ? ViewsOf(samp, [NSView class]) : @[])
-                    if ([NSStringFromClass(view.class) containsString:@"NSHostingView"])
-                        hosted = YES;
-                NSButton *hub = samp ? ShownButton(samp,
-                    @"Try to auto-connect to a SAMP hub when the program start") : nil;
-                Record(@"setup.samp.native", hosted && hub,
-                    samp ? [NSString stringWithFormat:@"hosting %@, hub option %@",
-                               hosted ? @"yes" : @"no", hub ? @"shown" : @"missing"]
-                         : WindowList());
-                if (samp) SaveWindowImage(samp, @"samp.png");
-                if (samp) PostKey(@"\x1b", 53, 0);
-                After(1.5, ^{
-                    Record(@"setup.samp.escape_closes", samp && !ModalTitled(@"SAMP Settings"),
-                        WindowList());
-                    if (samp.isVisible) [samp performClose:nil];
-                });
-            });
-            if (!OpenMenuItem(nil, @"SAMP Settings"))
-                Record(@"setup.samp.native", NO, @"no menu item");
-            After(1, next);
-        });
+        // SAMP Settings opens Settings > Network: CheckDataSettings.
+        After(2, next);
     });
 }
 
@@ -927,79 +904,107 @@ static NSArray *ListLines(NSWindow *window, NSString *name) {
         filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"length > 0"]];
 }
 
-/// Chart > Update is a SwiftUI window in four tabs over the hidden Lazarus
-/// page. The page's buttons fill in its URL lists: First 5000 + NEO + TNO
-/// gives four asteroid URLs, and Default turns it back to one. The proxy's
-/// server fields, with its password, show only with a proxy on. Each tab is
-/// kept as a picture, and Escape closes the window.
-static void CheckUpdate(void (^next)(void)) {
-    After(3, ^{
-        NSWindow *window = ModalTitled(@"Update");
-        BOOL hosted = NO;
-        for (NSView *view in window ? ViewsOf(window, [NSView class]) : @[])
-            if ([NSStringFromClass(view.class) containsString:@"NSHostingView"]) hosted = YES;
-        NSTabView *pages = window ? ViewsOf(window, [NSTabView class]).firstObject : nil;
-        NSMutableArray *tabs = [NSMutableArray array];
-        for (NSTabViewItem *item in pages.tabViewItems)
-            if (item.label.length) [tabs addObject:Plain(item.label)];
-        Record(@"setup.update.native",
-            hosted && [tabs isEqualToArray:@[ @"Orbital elements", @"Online DSS",
-                @"Artificial satellites", @"Proxy" ]],
-            window ? [NSString stringWithFormat:@"hosting %@, tabs %@", hosted ? @"yes" : @"no",
-                         [tabs componentsJoinedByString:@"/"]]
-                   : WindowList());
-        if (window) SaveTab(window, pages, 1, @"update-2.png");
-        if (window) SaveTab(window, pages, 2, @"update-3.png");
-        if (window) SaveTab(window, pages, 3, @"update-4.png");
-        [pages selectTabViewItemAtIndex:0];
-        [window.contentView layoutSubtreeIfNeeded];
-        NSButton *more = window ? (NSButton *)Identified(window, @"setup.astcdcneo") : nil;
-        [more performClick:nil];
-        After(1.5, ^{
-            NSArray *neo = ListLines(window, @"setup.AsteroidUrlList");
-            BOOL comets = ListLines(window, @"setup.CometUrlList").count > 0;
-            NSButton *reset = (NSButton *)Identified(window, @"setup.astdefault");
-            [reset performClick:nil];
+static NSMenuItem *MenuItemTitled(NSMenu *menu, NSString *title);
+
+/// Chart > Update is hidden: its settings are in Settings > Data, three tabs
+/// over a hidden Chart > Update page, and its proxy in Settings > Network.
+/// The page's buttons still fill in its URL lists: First 5000 + NEO + TNO
+/// gives four asteroid URLs, which phase 2 finds kept. The proxy's server
+/// fields, with its password, show only with a proxy on. Network also holds
+/// SAMP: Keep tables is turned on, for phase 2, and Telescope > SAMP
+/// Settings opens Settings at Network.
+static void CheckDataSettings(void (^next)(void)) {
+    NSMenuItem *update = nil;
+    for (NSMenuItem *top in NSApp.mainMenu.itemArray)
+        if ([Plain(top.title) isEqualToString:@"Chart"])
+            update = MenuItemTitled(top.submenu, @"Update");
+    Record(@"settings.data.menu_hidden", update == nil || update.hidden,
+        update ? (update.hidden ? @"hidden" : @"shown") : @"absent");
+    if (!OpenMenuItem(nil, @"Settings")) {
+        Record(@"settings.data.native", NO, @"no Settings menu item");
+        next();
+        return;
+    }
+    After(2, ^{
+        NSWindow *settings = SettingsWindow();
+        [(id<CelesteSettingsPanes>)settings selectPane:2];
+        After(1, ^{
+            NSTabView *pages = settings ? ViewsOf(settings, [NSTabView class]).firstObject : nil;
+            NSMutableArray *tabs = [NSMutableArray array];
+            for (NSTabViewItem *item in pages.tabViewItems)
+                if (item.label.length) [tabs addObject:Plain(item.label)];
+            BOOL confirm = Identified(settings, @"setup.CheckBox1") != nil;
+            Record(@"settings.data.native",
+                [settings.title isEqualToString:@"Data"] && confirm &&
+                    [tabs isEqualToArray:@[ @"Orbital elements", @"Artificial satellites",
+                        @"Online DSS" ]],
+                [NSString stringWithFormat:@"title %@, tabs %@, confirm %@", settings.title,
+                    [tabs componentsJoinedByString:@"/"], confirm ? @"shown" : @"missing"]);
+            if (settings) SaveTab(settings, pages, 1, @"data-2.png");
+            if (settings) SaveTab(settings, pages, 2, @"data-3.png");
+            [pages selectTabViewItemAtIndex:0];
+            [settings.contentView layoutSubtreeIfNeeded];
+            NSButton *more = settings ? (NSButton *)Identified(settings, @"setup.astcdcneo") : nil;
+            [more performClick:nil];
             After(1.5, ^{
-                NSArray *plain = ListLines(window, @"setup.AsteroidUrlList");
-                if (window) SaveWindowImage(window, @"update-1.png");
-                Record(@"setup.update.lists",
-                    comets && neo.count == 4 && plain.count == 1,
-                    [NSString stringWithFormat:@"comets %@, asteroid URLs %ld then %ld",
-                        comets ? @"listed" : @"missing", (long)neo.count, (long)plain.count]);
-                [pages selectTabViewItemAtIndex:3];
-                [window.contentView layoutSubtreeIfNeeded];
-                NSInteger hidden = ViewsOf(window, [NSSecureTextField class]).count;
-                NSButton *proxy = (NSButton *)Identified(window, @"setup.httpproxy");
-                [proxy performClick:nil];
-                After(1.5, ^{
-                    [window.contentView layoutSubtreeIfNeeded];
-                    NSInteger shown = ViewsOf(window, [NSSecureTextField class]).count;
-                    if (window) SaveWindowImage(window, @"update-5.png");
+                NSArray *neo = ListLines(settings, @"setup.AsteroidUrlList");
+                BOOL comets = ListLines(settings, @"setup.CometUrlList").count > 0;
+                if (settings) SaveWindowImage(settings, @"data-1.png");
+                Record(@"settings.data.lists", comets && neo.count == 4,
+                    [NSString stringWithFormat:@"comets %@, asteroid URLs %ld",
+                        comets ? @"listed" : @"missing", (long)neo.count]);
+                [(id<CelesteSettingsPanes>)settings selectPane:3];
+                After(1, ^{
+                    [settings.contentView layoutSubtreeIfNeeded];
+                    NSInteger hidden = ViewsOf(settings, [NSSecureTextField class]).count;
+                    NSButton *proxy = (NSButton *)Identified(settings, @"setup.httpproxy");
                     [proxy performClick:nil];
                     After(1.5, ^{
-                        [window.contentView layoutSubtreeIfNeeded];
-                        NSInteger again = ViewsOf(window, [NSSecureTextField class]).count;
-                        Record(@"setup.update.proxy",
-                            proxy && hidden == 0 && shown == 1 && again == 0,
-                            [NSString stringWithFormat:@"password fields %ld, %ld with a proxy, "
-                                                       @"then %ld",
-                                (long)hidden, (long)shown, (long)again]);
-                        [pages selectTabViewItemAtIndex:0];
-                        if (window) PostKey(@"\x1b", 53, 0);
+                        [settings.contentView layoutSubtreeIfNeeded];
+                        NSInteger shown = ViewsOf(settings, [NSSecureTextField class]).count;
+                        if (settings) SaveWindowImage(settings, @"network-proxy.png");
+                        [proxy performClick:nil];
                         After(1.5, ^{
-                            Record(@"setup.update.escape_closes",
-                                window && !ModalTitled(@"Update"), WindowList());
-                            if (window.isVisible) [window performClose:nil];
+                            [settings.contentView layoutSubtreeIfNeeded];
+                            NSInteger again = ViewsOf(settings, [NSSecureTextField class]).count;
+                            Record(@"settings.network.proxy",
+                                proxy && hidden == 0 && shown == 1 && again == 0,
+                                [NSString stringWithFormat:@"password fields %ld, %ld with a "
+                                                           @"proxy, then %ld",
+                                    (long)hidden, (long)shown, (long)again]);
+                            NSButton *keep = nil;
+                            for (NSButton *box in Checkboxes(settings))
+                                if ([Plain(box.title) isEqualToString:@"Keep them for later use"])
+                                    keep = box;  // the last is VO tables'
+                            if (keep && keep.state == NSControlStateValueOff) Click(settings, keep);
+                            After(1, ^{
+                                Record(@"settings.network.samp",
+                                    keep && keep.enabled && keep.state == NSControlStateValueOn,
+                                    keep ? [NSString stringWithFormat:@"keep tables %ld",
+                                               (long)keep.state]
+                                         : @"no SAMP options");
+                                if (settings) SaveWindowImage(settings, @"network.png");
+                                [settings performClose:nil];
+                                After(1, ^{
+                                    BOOL opened = OpenMenuItem(nil, @"SAMP Settings");
+                                    After(1.5, ^{
+                                        NSWindow *shown = SettingsWindow();
+                                        Record(@"setup.samp.settings_network",
+                                            opened && shown.isVisible &&
+                                                [shown.title isEqualToString:@"Network"],
+                                            [NSString stringWithFormat:@"item %d, window %@",
+                                                opened, shown.isVisible ? shown.title : @"closed"]);
+                                        [shown performClose:nil];
+                                        After(1, next);
+                                    });
+                                });
+                            });
                         });
                     });
                 });
             });
         });
     });
-    if (!OpenMenuItem(@"Chart", @"Update"))
-        Record(@"setup.update.native", NO, @"no menu item");
-    After(1, next);
 }
 
 /// Setup windows have no OK, Apply or Cancel on macOS: Setup > Display
@@ -1171,7 +1176,7 @@ static void CheckSetupWindows(void (^next)(void)) {
                     CheckObservatory(^{
                         CheckChartFeatures(^{
                             CheckCatalog(^{
-                                CheckSolarSystem(^{ CheckPictures(^{ CheckUpdate(next); }); });
+                                CheckSolarSystem(^{ CheckPictures(^{ CheckDataSettings(next); }); });
                             });
                         });
                     });
@@ -1197,7 +1202,8 @@ static void CheckSettingsPanes(void (^next)(void)) {
         for (NSToolbarItem *item in settings.toolbar.items) [panes addObject:item.label];
         NSString *names = [panes componentsJoinedByString:@", "];
         Record(@"settings.panes",
-            [names isEqualToString:@"General, Appearance, Network, Updates, Advanced"], names);
+            [names isEqualToString:@"General, Appearance, Data, Network, Updates, Advanced"],
+            names);
         [(id<CelesteSettingsPanes>)settings selectPane:0];
         After(1, ^{
             NSPopUpButton *language = Popup(settings, @"System Default (en_US)") ?: Popup(settings, @"System Default");
@@ -1220,17 +1226,18 @@ static void CheckSettingsPanes(void (^next)(void)) {
                 telescope ? [NSString stringWithFormat:@"enabled %d, state %ld",
                                 telescope.enabled, (long)telescope.state]
                           : @"no option");
-            [(id<CelesteSettingsPanes>)settings selectPane:2];
+            [(id<CelesteSettingsPanes>)settings selectPane:3];
             After(1, ^{
                 NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
                 NSPopUpButton *coordinates = Popup(settings, @"Always J2000");
                 NSTextField *address = Field(settings, @"127.0.0.1");
                 NSTextField *port = Field(settings, @"3292");
+                // The server's toggle and SAMP's nine.
                 NSUInteger boxes = Checkboxes(settings).count;
-                if (!(mirror && coordinates && address && port && boxes == 1))
+                if (!(mirror && coordinates && address && port && boxes == 10))
                     DumpViews(settings.contentView, 0);
                 Record(@"settings.network.controls",
-                    mirror && coordinates && address && port && boxes == 1,
+                    mirror && coordinates && address && port && boxes == 10,
                     [NSString stringWithFormat:@"mirror=%d coordinates=%d address=%d port=%d "
                         @"checkboxes=%lu", mirror != nil, coordinates != nil, address != nil,
                         port != nil, (unsigned long)boxes]);
@@ -1260,8 +1267,9 @@ static void CheckServerWindow(NSWindow *settings, void (^next)(void)) {
     Record(@"menus.tcp_server_off", off && !off.enabled && !ViewItem(@"server information"),
         off ? [NSString stringWithFormat:@"%@, enabled %d", Plain(off.title), off.enabled]
             : @"no TCP/IP Server item");
-    NSArray *boxes = Checkboxes(settings);
-    NSButton *server = boxes.count == 1 ? boxes.firstObject : nil;
+    NSButton *server = nil;
+    for (NSButton *box in Checkboxes(settings))
+        if ([Plain(box.title) isEqualToString:@"Use TCP/IP Server"]) server = box;
     if (server.state != NSControlStateValueOff) server = nil;
     // A posted click, as for the restart toggle: SwiftUI's checkbox does not
     // update its setting for performClick.
@@ -3068,8 +3076,21 @@ static void ReportRestarted(void) {
             NSArray *boxes = Checkboxes(settings);
             NSInteger after = boxes.count == 1 ? [boxes.firstObject state] : -1;
             [(id<CelesteSettingsPanes>)settings selectPane:2];
+            [settings.contentView layoutSubtreeIfNeeded];
+            NSArray *asteroids = ListLines(settings, @"setup.AsteroidUrlList");
+            Record(@"settings.data.kept", asteroids.count == 4,
+                [NSString stringWithFormat:@"asteroid URLs %ld", (long)asteroids.count]);
+            // Back to the default list, as before phase 1.
+            [(NSButton *)Identified(settings, @"setup.astdefault") performClick:nil];
+            [(id<CelesteSettingsPanes>)settings selectPane:3];
             After(1, ^{
                 NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
+                NSButton *keep = nil;
+                for (NSButton *box in Checkboxes(settings))
+                    if ([Plain(box.title) isEqualToString:@"Keep them for later use"]) keep = box;
+                Record(@"settings.network.samp_kept", keep.state == NSControlStateValueOn,
+                    keep ? [NSString stringWithFormat:@"keep tables %ld", (long)keep.state]
+                         : @"no SAMP options");
                 NSString *state = [NSString stringWithFormat:
                     @"pid=%d\nexecutable=%@\nscaling_after=%ld\nmirror_after=%ld\nsettings=%@\n",
                     getpid(), [NSProcessInfo processInfo].arguments.firstObject, (long)after,

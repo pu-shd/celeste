@@ -43,6 +43,14 @@ protocol SettingsActions: NSObjectProtocol {
     func useServerPort(_ value: String) -> String
     /// 0 forces J2000; 1 uses the chart's coordinate system.
     var serverCoordinates: Int { get set }
+    /// A SAMP choice by key, such as "autoconnect" or "confirmImage".
+    @objc(sampFlag:) func sampFlag(_ key: String) -> Bool
+    /// Whether a SAMP choice applies: asking first and keeping apply only
+    /// to what is received.
+    @objc(sampFlagAvailable:) func sampFlagAvailable(_ key: String) -> Bool
+    @objc(setSampFlag:key:) func setSampFlag(_ value: Bool, key: String)
+    /// Opens Data > Data Status.
+    func showDataStatus()
 }
 
 @MainActor
@@ -192,6 +200,36 @@ final class SettingsModel: NSObject, @preconcurrency ObservableObject {
         set {
             objectWillChange.send()
             actions.serverCoordinates = newValue
+        }
+    }
+
+    func sampFlag(_ key: String) -> Binding<Bool> {
+        Binding(
+            get: { self.actions.sampFlag(key) },
+            set: {
+                self.objectWillChange.send()
+                self.actions.setSampFlag($0, key: key)
+            })
+    }
+
+    func sampFlagAvailable(_ key: String) -> Bool { actions.sampFlagAvailable(key) }
+
+    func showDataStatus() { actions.showDataStatus() }
+
+    /// Settings > Data and the proxy: the Chart > Update page, which Pascal
+    /// reads again from the running configuration as the window opens.
+    private(set) var data: SetupModel?
+
+    func attachData(_ controls: SetupControls?) {
+        objectWillChange.send()
+        guard let controls = controls else {
+            data = nil
+            return
+        }
+        if let data = data, data.controls === controls {
+            data.reload()
+        } else {
+            data = SetupModel(controls: controls)
         }
     }
 
@@ -589,52 +627,174 @@ private struct NetworkSettingsView: View {
         """
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Simbad & Vizier Mirror")
-                    .font(.headline)
-                    .accessibilityAddTraits(.isHeader)
-                MenuRow(
-                    title: "Mirror",
-                    choices: choices(model.mirrorNames),
-                    identifier: "settings.network.mirror",
-                    selection: $model.mirrorSelection)
-                Text("Celeste looks up object names and catalog data on this server.")
-                    .font(.footnote)
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+        HStack(alignment: .top, spacing: 28) {
+            VStack(alignment: .leading, spacing: 20) {
+                mirror
+                proxy
             }
-            VStack(alignment: .leading, spacing: 8) {
-                Text("TCP/IP Server")
-                    .font(.headline)
-                    .accessibilityAddTraits(.isHeader)
-                Toggle("Use TCP/IP Server", isOn: $model.serverEnabled)
-                    .accessibilityIdentifier("settings.network.server")
-                CommittedField(
-                    model: model,
-                    title: "Server IP Interface",
-                    saved: model.serverAddress,
-                    identifier: "settings.network.address",
-                    use: model.useServerAddress)
-                CommittedField(
-                    model: model,
-                    title: "Server IP Port",
-                    saved: model.serverPort,
-                    identifier: "settings.network.port",
-                    use: model.useServerPort)
-                MenuRow(
-                    title: "Client Coordinates",
-                    choices: ["Always J2000", "Same as the Chart"],
-                    identifier: "settings.network.coordinates",
-                    selection: $model.serverCoordinates)
-                Text(serverDetail)
-                    .font(.footnote)
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+            .frame(width: SettingsPane.width - 40, alignment: .topLeading)
+            Divider()
+            VStack(alignment: .leading, spacing: 20) {
+                server
+                SampSettings(model: model)
             }
+            .frame(width: SettingsPane.width - 40, alignment: .topLeading)
         }
         .padding(20)
-        .frame(width: SettingsPane.width, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder private var proxy: some View {
+        if let data = model.data {
+            ProxyControls(model: data)
+        }
+    }
+
+    private var mirror: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Simbad & Vizier Mirror")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            MenuRow(
+                title: "Mirror",
+                choices: choices(model.mirrorNames),
+                identifier: "settings.network.mirror",
+                selection: $model.mirrorSelection)
+            Text("Celeste looks up object names and catalog data on this server.")
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var server: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("TCP/IP Server")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            Toggle("Use TCP/IP Server", isOn: $model.serverEnabled)
+                .accessibilityIdentifier("settings.network.server")
+            CommittedField(
+                model: model,
+                title: "Server IP Interface",
+                saved: model.serverAddress,
+                identifier: "settings.network.address",
+                use: model.useServerAddress)
+            CommittedField(
+                model: model,
+                title: "Server IP Port",
+                saved: model.serverPort,
+                identifier: "settings.network.port",
+                use: model.useServerPort)
+            MenuRow(
+                title: "Client Coordinates",
+                choices: ["Always J2000", "Same as the Chart"],
+                identifier: "settings.network.coordinates",
+                selection: $model.serverCoordinates)
+            Text(serverDetail)
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// What Celeste takes from other programs over SAMP, and whether it asks
+/// first; the choices of Telescope Settings' SAMP page on other systems.
+private struct SampSettings: View {
+    @ObservedObject var model: SettingsModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("SAMP")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            flag("Connect to a SAMP hub when Celeste opens", "autoconnect")
+            flag("Receive coordinates from other programs", "subscribeCoord")
+            flag("Ask before going to them", "confirmCoord").padding(.leading, 20)
+            flag("Receive FITS images from other programs", "subscribeImage")
+            flag("Ask before loading them", "confirmImage").padding(.leading, 20)
+            flag("Keep them for later use", "keepImages").padding(.leading, 20)
+            flag("Receive VO tables from other programs", "subscribeTable")
+            flag("Ask before loading them", "confirmTable").padding(.leading, 20)
+            flag("Keep them for later use", "keepTables").padding(.leading, 20)
+            Text(
+                """
+                SAMP lets Celeste exchange coordinates, FITS images and VO tables \
+                with other astronomy programs, through a SAMP hub.
+                """
+            )
+            .font(.footnote)
+            .foregroundColor(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func flag(_ title: LocalizedStringKey, _ key: String) -> some View {
+        Toggle(title, isOn: model.sampFlag(key))
+            .disabled(!model.sampFlagAvailable(key))
+            .accessibilityIdentifier("settings.network.samp." + key)
+    }
+}
+
+/// Where Celeste downloads comet, asteroid and satellite elements and DSS
+/// pictures: Chart > Update on other systems.
+private struct DataSettingsView: View {
+    @ObservedObject var model: SettingsModel
+
+    var body: some View {
+        Group {
+            if let data = model.data {
+                DataSettingsContent(settings: model, model: data)
+            } else {
+                Text("Data settings are not available.")
+                    .foregroundColor(.secondary)
+                    .padding(20)
+                    .frame(width: SettingsPane.width, alignment: .leading)
+            }
+        }
+    }
+}
+
+private struct DataSettingsContent: View {
+    let settings: SettingsModel
+    @ObservedObject var model: SetupModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            TabView(selection: model.choice("PageControl1")) {
+                ElementsPage(model: model)
+                    .padding(16)
+                    .tabItem { Text(model.label("PageElem")) }
+                    .tag(0)
+                SatellitesPage(model: model)
+                    .padding(16)
+                    .tabItem { Text(model.label("PageArtSat")) }
+                    .tag(2)
+                OnlinePicturesPage(model: model)
+                    .padding(16)
+                    .tabItem { Text(model.label("PagePict")) }
+                    .tag(1)
+            }
+            .frame(height: 430)
+            HStack(alignment: .firstTextBaseline) {
+                SetupToggle(model: model, name: "CheckBox1")
+                Spacer()
+                Button("Data Status…", action: settings.showDataStatus)
+                    .accessibilityIdentifier("settings.data.status")
+            }
+            Text(
+                """
+                Data > Update All downloads from the first address in each list \
+                that answers. Changes are saved as you make them.
+                """
+            )
+            .font(.footnote)
+            .foregroundColor(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(20)
+        .frame(width: 680, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -676,7 +836,7 @@ private struct UpdatesSettingsView: View {
 /// The panes along the top of the Settings window, like Safari's Settings.
 @MainActor
 enum SettingsPane: Int, CaseIterable {
-    case general, appearance, network, updates, advanced
+    case general, appearance, data, network, updates, advanced
 
     static let width: CGFloat = 460
 
@@ -684,6 +844,7 @@ enum SettingsPane: Int, CaseIterable {
         switch self {
         case .general: return "General"
         case .appearance: return "Appearance"
+        case .data: return "Data"
         case .network: return "Network"
         case .updates: return "Updates"
         case .advanced: return "Advanced"
@@ -694,6 +855,7 @@ enum SettingsPane: Int, CaseIterable {
         switch self {
         case .general: return "gearshape"
         case .appearance: return "paintpalette"
+        case .data: return "tray.and.arrow.down"
         case .network: return "network"
         case .updates: return "arrow.triangle.2.circlepath"
         case .advanced: return "gearshape.2"
@@ -755,6 +917,9 @@ final class SettingsWindow: NSWindow {
                 controller = NSHostingController(
                     rootView: AppearanceSettingsView(
                         model: settingsModel, appearanceLabel: appearanceLabel))
+            case .data:
+                controller = NSHostingController(
+                    rootView: DataSettingsView(model: settingsModel))
             case .network:
                 controller = NSHostingController(
                     rootView: NetworkSettingsView(model: settingsModel))
@@ -797,6 +962,11 @@ final class SettingsWindow: NSWindow {
         settingsModel.refresh()
         (tabViewController as? SettingsTabViewController)?.fitWindow(animate: false)
         makeKeyAndOrderFront(nil)
+    }
+
+    /// Settings > Data and the proxy show the page these controls reach.
+    @objc(attachDataControls:) func attachDataControls(_ controls: NSObject?) {
+        settingsModel.attachData(controls as? SetupControls)
     }
 
     /// Selects a pane by its position in the toolbar; used by tests.

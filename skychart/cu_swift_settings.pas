@@ -49,6 +49,10 @@ type
     function useServerPort(Value: NSString): NSString; message 'useServerPort:';
     function serverCoordinates: NSInteger; message 'serverCoordinates';
     procedure setServerCoordinates(Value: NSInteger); message 'setServerCoordinates:';
+    function sampFlag(Key: NSString): ObjCBOOL; message 'sampFlag:';
+    function sampFlagAvailable(Key: NSString): ObjCBOOL; message 'sampFlagAvailable:';
+    procedure setSampFlag_key(Value: ObjCBOOL; Key: NSString); message 'setSampFlag:key:';
+    procedure showDataStatus; message 'showDataStatus';
   end;
 
   TCelesteSettingsModel = objcclass external name 'CDCSettingsModel' (NSObject)
@@ -99,6 +103,9 @@ type
     procedure showSettings; message 'showSettings';
     function tabViewController: NSTabViewController; message 'tabViewController';
     procedure selectPane(Index: NSInteger); message 'selectPane:';
+    { Settings > Data and the proxy in Settings > Network show the Setup
+      page these CDCSetupControls reach; nil leaves them unavailable. }
+    procedure attachDataControls(Controls: NSObject); message 'attachDataControls:';
   end;
 
 implementation

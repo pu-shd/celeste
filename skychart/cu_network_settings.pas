@@ -10,7 +10,8 @@ unit cu_network_settings;
   ServerIPport, AutostartServer, ServerCoordSys) and assigns the handlers.
   An address or port that the server could not listen on is refused here,
   before it reaches the configuration. As from Setup, server changes take
-  effect the next time Celeste opens. }
+  effect the next time Celeste opens. The pane also holds the proxy and
+  SAMP, which cu_data_settings_ui provides. }
 
 {$mode objfpc}{$H+}
 
@@ -46,8 +47,23 @@ resourcestring
   rsServerPortInvalid = 'Enter a port number from 1 to 65535.';
   rsNetworkUnavailable = 'This setting is not available.';
 
+type
+  { SAMP's choices by key (cu_data_settings.SampKeys), set by
+    cu_data_settings_ui, which saves each change. }
+  TSampFlag = function(const Key: string): Boolean;
+  TSetSampFlag = procedure(const Key: string; Value: Boolean);
+
+  TNetworkSampHandlers = record
+    Flag: TSampFlag;
+    { Whether a choice applies: asking first and keeping apply only to
+      what is received. }
+    Available: TSampFlag;
+    SetFlag: TSetSampFlag;
+  end;
+
 var
   NetworkSettings: TNetworkSettingsHandlers;
+  NetworkSampHandlers: TNetworkSampHandlers;
 
 { An empty string when Value is an IPv4 address the server can listen on,
   else the reason. }
@@ -69,6 +85,9 @@ function UseServerPort(const Value: string): string;
 function ServerCoordinates: Integer;
 procedure SetServerCoordinates(Value: Integer);
 procedure ClearNetworkSettings;
+function SampFlag(const Key: string): Boolean;
+function SampFlagAvailable(const Key: string): Boolean;
+procedure SetSampFlag(const Key: string; Value: Boolean);
 
 implementation
 
@@ -224,6 +243,22 @@ end;
 procedure ClearNetworkSettings;
 begin
   NetworkSettings := Default(TNetworkSettingsHandlers);
+end;
+
+function SampFlag(const Key: string): Boolean;
+begin
+  Result := Assigned(NetworkSampHandlers.Flag) and NetworkSampHandlers.Flag(Key);
+end;
+
+function SampFlagAvailable(const Key: string): Boolean;
+begin
+  Result := Assigned(NetworkSampHandlers.Available) and NetworkSampHandlers.Available(Key);
+end;
+
+procedure SetSampFlag(const Key: string; Value: Boolean);
+begin
+  if Assigned(NetworkSampHandlers.SetFlag) then
+    NetworkSampHandlers.SetFlag(Key, Value);
 end;
 
 end.

@@ -92,7 +92,7 @@ def test_all_configuration_hides_the_nodes_and_navigates_shown_pages() -> None:
 
 
 def test_settings_has_a_network_pane_and_a_language_menu() -> None:
-    assert "case general, appearance, network, updates, advanced" in SWIFT
+    assert "case general, appearance, data, network, updates, advanced" in SWIFT
     assert 'case .network: return "Network"' in SWIFT
     view = SWIFT[SWIFT.index("private struct NetworkSettingsView") :]
     assert 'Text("Simbad & Vizier Mirror")' in view

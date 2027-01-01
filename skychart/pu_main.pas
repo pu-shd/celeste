@@ -549,6 +549,7 @@ type
     procedure NetworkSetServerPort(const Value: string);
     function NetworkServerCoordinates: integer;
     procedure NetworkSetServerCoordinates(Value: integer);
+    procedure SampSettingsChanged(Sender: TObject);
     procedure EnableChartTabs(Data: PtrInt);
     procedure HostChartInTab(cp: TChildFrame);
     function ChartTabForm(cp: TChildFrame): TCustomForm;
@@ -1064,7 +1065,7 @@ uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation
   {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,
   cu_diagnostics, cu_diagnostics_ui, cu_updcatalog_native, cu_update_progress, fu_config_solsys,
   u_satellite, u_unzip, cu_data_updates, cu_spacecraft, cu_horizons_ui, cu_horizons,
-  cu_data_status_ui,{$endif}
+  cu_data_status_ui, cu_data_settings_ui,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -3227,6 +3228,13 @@ begin
     NetworkSettings.SetServerPort := NetworkSetServerPort;
     NetworkSettings.ServerCoordinates := NetworkServerCoordinates;
     NetworkSettings.SetServerCoordinates := NetworkSetServerCoordinates;
+    // Settings > Data, with the proxy and SAMP in Settings > Network,
+    // replace Chart > Update and SAMP Settings.
+    DataSettings.Main := @cfgm;
+    DataSettings.Save := SaveMainSetting;
+    DataSettings.ShowDataStatus := MenuDataStatusClick;
+    DataSettings.SampChanged := SampSettingsChanged;
+    MenuInternetConfig.Visible := not NativeSetupLinked;
     // Charts are macOS window tabs and always fill their window, so the
     // floating-chart arrangements and their toggle do not apply.
     Cascade1.Visible := False;
@@ -13596,6 +13604,11 @@ procedure Tf_main.MenuSAMPSetupClick(Sender: TObject);
 var
   b1, b2, b3: boolean;
 begin
+  {$ifdef LCLCocoa}
+  // SAMP's choices are in Settings > Network.
+  if ShowSparkleSettingsPane(SettingsNetworkPane) then
+    exit;
+  {$endif}
   b1 := cfgm.SampSubscribeCoord;
   b2 := cfgm.SampSubscribeImage;
   b3 := cfgm.SampSubscribeTable;
@@ -14226,6 +14239,14 @@ begin
   cfgm.ServerCoordSys := Value;
   ServerCoordSystem := TServerCoordSys(cfgm.ServerCoordSys);
   SaveMainSetting('ServerCoordSys', IntToStr(Value));
+end;
+
+procedure Tf_main.SampSettingsChanged(Sender: TObject);
+begin
+  // As after SAMP Settings: tell the hub what Celeste now receives.
+  if SampConnected and (samp <> nil) then
+    samp.SampSubscribe(cfgm.SampSubscribeCoord, cfgm.SampSubscribeImage,
+      cfgm.SampSubscribeTable);
 end;
 
 procedure Tf_main.GeneralSettingsChange;
