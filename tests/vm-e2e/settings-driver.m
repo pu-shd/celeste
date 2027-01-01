@@ -2496,6 +2496,109 @@ static void CheckSpacecraft(void (^next)(void)) {
     });
 }
 
+/// The menu item titled title anywhere under menu, or nil.
+static NSMenuItem *MenuItemTitled(NSMenu *menu, NSString *title) {
+    [menu update];
+    for (NSMenuItem *item in menu.itemArray) {
+        if ([Plain(item.title) isEqualToString:title]) return item;
+        if (item.submenu) {
+            NSMenuItem *found = MenuItemTitled(item.submenu, title);
+            if (found) return found;
+        }
+    }
+    return nil;
+}
+
+/// Chart > Show objects > Show spacecraft turns the spacecraft layer off
+/// and on again; Update > Add from JPL Horizons finds Eros, adds it,
+/// downloads its positions, then removes it and its file. The window's
+/// labels are drawn, not text fields, so the list file and the tables'
+/// rows tell what happened.
+static void CheckHorizonsBodies(void (^next)(void)) {
+    NSString *home = NSProcessInfo.processInfo.environment[@"HOME"] ?: NSHomeDirectory();
+    NSString *spk = [home stringByAppendingPathComponent:
+        @"Library/Application Support/Celeste/spk"];
+    NSString *eros = [spk stringByAppendingPathComponent:@"433 Eros.bsp"];
+    NSString *listPath = [spk stringByAppendingPathComponent:@"horizons-bodies.txt"];
+    NSString * (^listed)(void) = ^NSString * {
+        return [NSString stringWithContentsOfFile:listPath encoding:NSUTF8StringEncoding error:nil] ?: @"";
+    };
+    NSMenuItem *toggle = MenuItemTitled(NSApp.mainMenu, @"Show spacecraft");
+    BOOL before = toggle.state == NSControlStateValueOn;
+    if (toggle) [toggle.menu performActionForItemAtIndex:[toggle.menu indexOfItem:toggle]];
+    After(1, ^{
+        BOOL off = toggle && toggle.state == NSControlStateValueOff;
+        if (toggle) [toggle.menu performActionForItemAtIndex:[toggle.menu indexOfItem:toggle]];
+        After(1, ^{
+            BOOL on = toggle && toggle.state == NSControlStateValueOn;
+            Record(@"view.show_spacecraft", toggle && before && off && on,
+                [NSString stringWithFormat:@"item %d in %@ > %@, before %d, off %d, on %d",
+                    toggle != nil, Plain(toggle.menu.supermenu.title ?: @""), Plain(toggle.menu.title ?: @""),
+                    before, off, on]);
+            NSMenuItem *add = UpdateItem(@"add from jpl horizons");
+            if (add)
+                After(0.2, ^{ [add.menu performActionForItemAtIndex:[add.menu indexOfItem:add]]; });
+            Until(20, ^BOOL { return ModalTitled(@"Add from JPL Horizons") != nil; }, ^(BOOL shown) {
+                NSWindow *window = ModalTitled(@"Add from JPL Horizons");
+                NSTextField *query = Field(window, @"");
+                query.stringValue = @"Eros";
+                // The search runs inside the click, so the rows are there after it.
+                [Button(window, @"Search") performClick:nil];
+                NSTableView *results = ViewsOf(window, [NSTableView class]).firstObject;
+                NSInteger rows = results.numberOfRows;
+                SaveWindowImage(window, @"horizons-search.png");
+                [Button(window, @"Add") performClick:nil];
+                BOOL added = [listed() containsString:@"20000433\ta\tA898 PA\t433 Eros"];
+                Record(@"update.horizons_search", add && shown && query && rows == 1 && added,
+                    [NSString stringWithFormat:@"item %d, shown %d, field %d, rows %ld, added %d",
+                        add != nil, shown, query != nil, (long)rows, added]);
+                [Button(window, @"Done") performClick:nil];
+                // Nothing added: no download follows.
+                if (!added) { After(1, next); return; }
+                Until(180, ^BOOL {
+                    return AlertSaying(@"Added from JPL Horizons") != nil || AlertSaying(@"couldn") != nil;
+                }, ^(BOOL ended) {
+                    NSWindow *done = AlertSaying(@"Added from JPL Horizons");
+                    NSWindow *failure = AlertSaying(@"couldn");
+                    NSData *head = [[NSFileHandle fileHandleForReadingAtPath:eros] readDataOfLength:8];
+                    BOOL valid = head.length == 8 && [[[NSString alloc] initWithData:head
+                        encoding:NSASCIIStringEncoding] isEqualToString:@"DAF/SPK "];
+                    Record(@"update.horizons_add", ended && done && !failure && valid &&
+                            AlertSaying(@"Charts show 433 Eros") != nil,
+                        [NSString stringWithFormat:@"done %d, failure %d, file %d", done != nil,
+                            failure != nil, valid]);
+                    [Button(done ?: failure, @"OK") performClick:nil];
+                    // Removing it deletes its file.
+                    After(1, ^{ [add.menu performActionForItemAtIndex:[add.menu indexOfItem:add]]; });
+                    Until(20, ^BOOL { return ModalTitled(@"Add from JPL Horizons") != nil; }, ^(BOOL again) {
+                        NSWindow *second = ModalTitled(@"Add from JPL Horizons");
+                        NSTableView *list = ViewsOf(second, [NSTableView class]).lastObject;
+                        NSInteger entries = list.numberOfRows;
+                        [list selectRowIndexes:[NSIndexSet indexSetWithIndex:0] byExtendingSelection:NO];
+                        After(0.5, ^{
+                            NSButton *remove = Button(second, @"Remove");
+                            BOOL enabled = remove.isEnabled;
+                            [remove performClick:nil];
+                            BOOL emptied = ![listed() containsString:@"433 Eros"] && list.numberOfRows == 0;
+                            SaveWindowImage(second, @"horizons-removed.png");
+                            [Button(second, @"Done") performClick:nil];
+                            After(2, ^{
+                                BOOL gone = ![NSFileManager.defaultManager fileExistsAtPath:eros];
+                                Record(@"update.horizons_remove",
+                                    again && entries == 1 && enabled && emptied && gone,
+                                    [NSString stringWithFormat:
+                                        @"shown %d, entries %ld, enabled %d, emptied %d, file gone %d",
+                                        again, (long)entries, enabled, emptied, gone]);
+                                After(1, next);
+                            });
+                        });
+                    });
+                });
+            });
+        });
+    });
+}
+
 static void CheckDataUpdates(void (^next)(void)) {
     CheckDataUpdate(@"deltat", @"deltat", @"Updating Delta T", @"Delta T is up to date",
         @"Delta T", ^{
@@ -2506,7 +2609,9 @@ static void CheckDataUpdates(void (^next)(void)) {
                     @"Satellite elements are up to date", @"satellite elements", ^{
                     CheckJplFallback(^{
                         CheckSpacecraft(^{
-                            CheckDataUpdateStop(next);
+                            CheckHorizonsBodies(^{
+                                CheckDataUpdateStop(next);
+                            });
                         });
                     });
                 });

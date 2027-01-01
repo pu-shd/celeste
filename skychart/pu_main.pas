@@ -565,8 +565,11 @@ type
     procedure UpdateAstExtNative(Progress: TObject);
     procedure UpdateAsteroidsNative;
     procedure UpdateSatellitesNative;
-    procedure UpdateSpacecraftNative;
+    procedure UpdateSpacecraftNative(Only: TStrings = nil);
     procedure MenuUpdSpacecraftClick(Sender: TObject);
+    procedure MenuHorizonsBodiesClick(Sender: TObject);
+    procedure ShowSpacecraftClick(Sender: TObject);
+    procedure ReloadSpkBodies;
     procedure OpenExtraTools(Bar: integer);
     procedure ExtraToolsApply(Top, Left, Right: TStrings);
     procedure MenuCustomizeExtraToolsClick(Sender: TObject);
@@ -774,6 +777,8 @@ type
     // Customize Toolbar offers the current language's labels.
     NativeCatalogSet: boolean;
     MenuCustomize, MenuCustomizeToolbar, MenuCustomizeExtraTools: TMenuItem;
+    // Chart > Show objects > Show spacecraft, after Show comets.
+    MenuShowSpacecraft: TMenuItem;
     // The object, left and right bars, called Extra Tools on macOS.
     ExtraTools: TExtraToolsCustomizer;
     ExtraToolsCatalogSet: boolean;
@@ -1048,7 +1053,7 @@ implementation
 uses cu_branding, cu_branding_help, cu_profileimport_ui, cu_branding_translation, cu_restart,
   {$ifdef LCLCocoa}CocoaConfig, cu_mac_appearance, cu_sparkle_updates, cu_sf_symbols,
   cu_diagnostics, cu_diagnostics_ui, cu_updcatalog_native, cu_update_progress, fu_config_solsys,
-  u_satellite, u_unzip, cu_data_updates, cu_spacecraft,{$endif}
+  u_satellite, u_unzip, cu_data_updates, cu_spacecraft, cu_horizons_ui,{$endif}
   LazFileUtils, LazUTF8,
     {$ifdef LCLgtk2}
   gtk2proc,
@@ -3055,6 +3060,17 @@ begin
     MacItem.Caption := 'Spacecraft';
     MacItem.OnClick := MenuUpdSpacecraftClick;
     SubUpdate.Insert(MenuUpdSatellite.MenuIndex + 1, MacItem);
+    // Then the window that adds any spacecraft, asteroid or comet Horizons
+    // knows, or removes one added before.
+    MacItem := TMenuItem.Create(Self);
+    MacItem.Caption := 'Add from JPL Horizons' + Ellipsis;
+    MacItem.OnClick := MenuHorizonsBodiesClick;
+    SubUpdate.Insert(MenuUpdSatellite.MenuIndex + 2, MacItem);
+    MenuShowSpacecraft := TMenuItem.Create(Self);
+    MenuShowSpacecraft.Caption := 'Show spacecraft';
+    MenuShowSpacecraft.ShowAlwaysCheckable := True;
+    MenuShowSpacecraft.OnClick := ShowSpacecraftClick;
+    SubShowObjects.Insert(MenuShowComets.MenuIndex + 1, MenuShowSpacecraft);
     MacItem := TMenuItem.Create(Self);
     MacItem.Caption := 'Copy Diagnostic Report';
     MacItem.OnClick := MenuCopyDiagnosticsClick;
@@ -5408,6 +5424,11 @@ begin
           ok := planet.FindBodyName(trim(num), ar1, de1, mag, sc.cfgsc, false);
           itype := ftBody;
           stype := 'Spk';
+          {$ifdef LCLCocoa}
+          // A spacecraft found by name is shown, as a comet or asteroid is.
+          if ok then
+            sc.cfgsc.ShowSpacecraft := True;
+          {$endif}
         end;
         else
         begin
@@ -8550,6 +8571,9 @@ begin
         csc.ShowSmallsat := ReadBool(section, 'ShowSmallsat', csc.ShowSmallsat);
         csc.ShowAsteroid := ReadBool(section, 'ShowAsteroid', csc.ShowAsteroid);
         csc.ShowComet := ReadBool(section, 'ShowComet', csc.ShowComet);
+        {$ifdef LCLCocoa}
+        csc.ShowSpacecraft := ReadBool(section, 'ShowSpacecraft', csc.ShowSpacecraft);
+        {$endif}
         csc.SPKlist.Clear;
         n := ReadInteger(section, 'SPKCount', 0);
         for i:=1 to n do
@@ -10053,6 +10077,9 @@ begin
         WriteBool(section, 'ShowSmallsat', csc.ShowSmallsat);
         WriteBool(section, 'ShowAsteroid', csc.ShowAsteroid);
         WriteBool(section, 'ShowComet', csc.ShowComet);
+        {$ifdef LCLCocoa}
+        WriteBool(section, 'ShowSpacecraft', csc.ShowSpacecraft);
+        {$endif}
         WriteInteger(section, 'SPKCount', csc.SPKlist.Count);
         for i:=1 to csc.SPKlist.Count do
           WriteString(section, 'SPK'+inttostr(i), csc.SPKlist[i-1]);
@@ -11543,6 +11570,10 @@ begin
         stype := 'Spk';
         itype := ftBody;
         ok := planet.FindBodyName(trim(Num), ar1, de1, mag, sc.cfgsc, True);
+        {$ifdef LCLCocoa}
+        if ok then
+          sc.cfgsc.ShowSpacecraft := True;
+        {$endif}
       end;
       // comet
       if (not ok) and sc.cfgsc.ShowComet then
@@ -11711,6 +11742,10 @@ begin
       ShowLines.Checked := sc.cfgsc.ShowLine;
       ShowAsteroids.Checked := sc.cfgsc.ShowAsteroid;
       ShowComets.Checked := sc.cfgsc.ShowComet;
+      {$ifdef LCLCocoa}
+      if MenuShowSpacecraft <> nil then
+        MenuShowSpacecraft.Checked := sc.cfgsc.ShowSpacecraft;
+      {$endif}
       ShowPlanets.Checked := sc.cfgsc.ShowPlanet;
       ShowMilkyWay.Checked := sc.cfgsc.ShowMilkyWay;
       ShowLabels.Checked := sc.cfgsc.Showlabelall;
@@ -14655,12 +14690,13 @@ begin
   UpdateSpacecraftNative;
 end;
 
-procedure Tf_main.UpdateSpacecraftNative;
+procedure Tf_main.UpdateSpacecraftNative(Only: TStrings);
 var
   Progress: TUpdateProgress;
   Written: TStringList;
-  Skipped: string;
-  i: integer;
+  Bodies, Chosen: TTrackedBodies;
+  Skipped, Names: string;
+  i, n: integer;
 begin
   if DataUpdateRunning then
     exit;
@@ -14670,13 +14706,26 @@ begin
       'The CALCEPH library it uses for them is missing.', ['OK']);
     exit;
   end;
+  // Every tracked body, or only those just added.
+  Bodies := TrackedBodies(SPKdir);
+  SetLength(Chosen, Length(Bodies));
+  n := 0;
+  for i := 0 to High(Bodies) do
+    if (Only = nil) or (Only.IndexOf(Bodies[i].Body.Name) >= 0) then
+    begin
+      Chosen[n] := Bodies[i];
+      Inc(n);
+    end;
+  SetLength(Chosen, n);
+  if n = 0 then
+    exit;
   Progress := TUpdateProgress.Create(rsUpdatingSpacecraft, 'spacecraft');
   Written := TStringList.Create;
   try
     // CALCEPH keeps the SPK files open; close them while they are replaced.
     CloseCalcephBody;
     try
-      if not Progress.DownloadSpacecraft(SPKdir, cfgm, Written) then
+      if not Progress.DownloadSpacecraft(SPKdir, cfgm, Chosen, Written) then
       begin
         Progress.Fail;
         exit;
@@ -14685,35 +14734,102 @@ begin
         if def_cfgsc.SPKlist.IndexOf(Written[i]) < 0 then
           def_cfgsc.SPKlist.Add(Written[i]);
     finally
-      InitCalcephBody(def_cfgsc);
+      ReloadSpkBodies;
     end;
-    // Only the SPK bodies change in the open charts, not their other settings.
-    for i := 0 to MultiFrame1.ChildCount - 1 do
-      if MultiFrame1.Childs[i].DockedObject is Tf_chart then
-        with Tf_chart(MultiFrame1.Childs[i].DockedObject).sc.cfgsc do
-        begin
-          SPKlist.Assign(def_cfgsc.SPKlist);
-          SPKBodies := Copy(def_cfgsc.SPKBodies);
-          SPKNames := Copy(def_cfgsc.SPKNames);
-        end;
-    RefreshAllChild(False);
     Skipped := '';
-    for i := 0 to High(Spacecraft) do
-      if Written.IndexOf(SpacecraftFile(Spacecraft[i])) < 0 then
+    Names := '';
+    for i := 0 to High(Chosen) do
+      if Written.IndexOf(BodyFile(Chosen[i].Body.Name)) < 0 then
       begin
         if Skipped <> '' then
           Skipped := Skipped + ', ';
-        Skipped := Skipped + Spacecraft[i].Name;
+        Skipped := Skipped + Chosen[i].Body.Name;
+      end
+      else
+      begin
+        if Names <> '' then
+          Names := Names + ', ';
+        Names := Names + Chosen[i].Body.Name;
       end;
     if Skipped <> '' then
       Skipped := ' ' + Format(rsSpacecraftSkipped, [Skipped]);
-    Progress.Done(rsSpacecraftDone, Format(rsSpacecraftDoneNote, [Written.Count,
-      FormatDateTime('mmm d', Date - SpacecraftDaysBefore),
-      FormatDateTime('mmm d, yyyy', Date + SpacecraftDaysAfter)]) + Skipped);
+    if Only <> nil then
+      Progress.Done(rsHorizonsAddedDone, Format(rsHorizonsAddedNote, [Names,
+        FormatDateTime('mmm d', Date - SpacecraftDaysBefore),
+        FormatDateTime('mmm d, yyyy', Date + SpacecraftDaysAfter)]) + Skipped)
+    else
+      Progress.Done(rsSpacecraftDone, Format(rsSpacecraftDoneNote, [Written.Count,
+        FormatDateTime('mmm d', Date - SpacecraftDaysBefore),
+        FormatDateTime('mmm d, yyyy', Date + SpacecraftDaysAfter)]) + Skipped);
   finally
     Written.Free;
     Progress.Free;
   end;
+end;
+
+procedure Tf_main.ReloadSpkBodies;
+var
+  i: integer;
+begin
+  InitCalcephBody(def_cfgsc);
+  // Only the SPK bodies change in the open charts, not their other settings.
+  for i := 0 to MultiFrame1.ChildCount - 1 do
+    if MultiFrame1.Childs[i].DockedObject is Tf_chart then
+      with Tf_chart(MultiFrame1.Childs[i].DockedObject).sc.cfgsc do
+      begin
+        SPKlist.Assign(def_cfgsc.SPKlist);
+        SPKBodies := Copy(def_cfgsc.SPKBodies);
+        SPKNames := Copy(def_cfgsc.SPKNames);
+      end;
+  RefreshAllChild(False);
+end;
+
+procedure Tf_main.MenuHorizonsBodiesClick(Sender: TObject);
+var
+  Added, Removed: TStringList;
+  i: integer;
+begin
+  if SSLImplementation = TSSLNone then
+  begin
+    ShowMessage(msgnossl);
+    exit;
+  end;
+  if DataUpdateRunning then
+    exit;
+  Added := TStringList.Create;
+  Removed := TStringList.Create;
+  try
+    if not EditHorizonsBodies(SPKdir, cfgm, Added, Removed) then
+      exit;
+    if Removed.Count > 0 then
+    begin
+      CloseCalcephBody;
+      for i := 0 to Removed.Count - 1 do
+      begin
+        if FileExists(slash(SPKdir) + Removed[i]) then
+          DeleteFile(slash(SPKdir) + Removed[i]);
+        if def_cfgsc.SPKlist.IndexOf(Removed[i]) >= 0 then
+          def_cfgsc.SPKlist.Delete(def_cfgsc.SPKlist.IndexOf(Removed[i]));
+      end;
+      ReloadSpkBodies;
+    end;
+    if Added.Count > 0 then
+      UpdateSpacecraftNative(Added);
+  finally
+    Added.Free;
+    Removed.Free;
+  end;
+end;
+
+procedure Tf_main.ShowSpacecraftClick(Sender: TObject);
+begin
+  if MultiFrame1.ActiveObject is Tf_chart then
+    with MultiFrame1.ActiveObject as Tf_chart do
+    begin
+      sc.cfgsc.ShowSpacecraft := not sc.cfgsc.ShowSpacecraft;
+      MenuShowSpacecraft.Checked := sc.cfgsc.ShowSpacecraft;
+      Refresh(True, True);
+    end;
 end;
 
 procedure Tf_main.UpdateSatellitesNative;

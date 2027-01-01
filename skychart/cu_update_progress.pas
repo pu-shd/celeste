@@ -18,7 +18,7 @@ unit cu_update_progress;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, StdCtrls, ExtCtrls, u_constant;
+  Classes, SysUtils, Forms, Controls, StdCtrls, ExtCtrls, u_constant, cu_spacecraft;
 
 resourcestring
   rsUpdatingDeltaT = 'Updating Delta T';
@@ -74,6 +74,9 @@ resourcestring
   rsSpacecraftDoneNote = 'Charts show %0:d spacecraft from NASA/JPL Horizons, from %1:s ' +
     'to %2:s.';
   rsSpacecraftSkipped = 'Not available now: %s.';
+  rsHorizonsAddedDone = 'Added from JPL Horizons.';
+  rsHorizonsAddedNote = 'Charts show %0:s from %1:s to %2:s. Update > Spacecraft keeps ' +
+    'its positions current.';
   rsSatellitesDone = 'Satellite elements are up to date.';
   rsSatellitesDoneNote = 'The Calendar''s Satellites tab uses the orbital elements %s ' +
     'just downloaded.';
@@ -130,13 +133,13 @@ type
       when www.ap-i.net can't supply them. Fail is left to the caller. }
     function DownloadTimeFile(Kind: Integer; const Url, FileName, Dir: string;
       Main: Tconf_main): Boolean;
-    { Update > Spacecraft: each curated spacecraft's states from JPL
-      Horizons, written as Dir/<name>.bsp for the SPICE body layer. A
-      spacecraft whose predictions end early is trimmed to them; one that
-      fails is skipped and logged. Written gets the files saved. False when
-      none was, or after Stop; Fail is left to the caller. }
+    { Update > Spacecraft: each body's states from JPL Horizons, written
+      as Dir/<name>.bsp for the SPICE body layer. A body whose predictions
+      end early is trimmed to them; one that fails is skipped and logged.
+      Written gets the files saved. False when none was, or after Stop;
+      Fail is left to the caller. }
     function DownloadSpacecraft(const Dir: string; Main: Tconf_main;
-      Written: TStrings): Boolean;
+      const Bodies: TTrackedBodies; Written: TStrings): Boolean;
     { True when the last DownloadTimeFile used a fallback. }
     property UsedFallback: Boolean read FUsedFallback;
     { True when the last DownloadElements used the JPL fallback. }
@@ -153,12 +156,16 @@ type
 { True, with its window brought forward, while an update runs; a second
   one waits its turn. }
 function DataUpdateRunning: Boolean;
+{ Downloads Url as Text, through the proxy settings, without a progress
+  window, while the program goes on answering. Setting Cancel stops it. }
+function FetchText(const Url: string; Main: Tconf_main; out Text, Error: string;
+  var Cancel: Boolean): Boolean;
 
 implementation
 
 uses
   StrUtils, Dialogs, FileUtil, LCLIntf, cu_branding, cu_httpdownload, downloaddialog, cu_data_updates, cu_diagnostics,
-  cu_sbdb, cu_time_data, cu_horizons, cu_spacecraft, DateUtils,
+  cu_sbdb, cu_time_data, cu_horizons, DateUtils,
   cu_diagnostics_ui, cu_native_setup;
 
 type
@@ -204,6 +211,55 @@ begin
   Result := Running <> nil;
   if Result then
     Running.FForm.ShowOnTop;
+end;
+
+procedure SetProxy(Thread: THTTPBigDownload; Main: Tconf_main); forward;
+
+function FetchText(const Url: string; Main: Tconf_main; out Text, Error: string;
+  var Cancel: Boolean): Boolean;
+var
+  Wait: TDownloadWait;
+  FileName: string;
+  Lines: TStringList;
+  Aborted: Boolean;
+begin
+  Text := '';
+  Error := '';
+  FileName := GetTempFileName(GetTempDir(False), 'fetch');
+  Wait := TDownloadWait.Create;
+  Wait.Thread := THTTPBigDownload.Create(True);
+  SetProxy(Wait.Thread, Main);
+  Wait.Thread.url := Url;
+  Wait.Thread.filename := FileName;
+  Wait.Thread.onDownloadComplete := @Wait.Complete;
+  Wait.Thread.onDownloadError := @Wait.Failed;
+  Wait.Thread.Start;
+  Aborted := False;
+  while not Wait.Finished do
+  begin
+    Application.ProcessMessages;
+    CheckSynchronize(20);
+    if Cancel and not Aborted then
+    begin
+      Aborted := True;
+      Wait.Thread.Abort;
+    end;
+  end;
+  Result := Wait.Ok and not Cancel and FileExists(FileName);
+  if Result then
+  begin
+    Lines := TStringList.Create;
+    try
+      Lines.LoadFromFile(FileName);
+      Text := Lines.Text;
+    finally
+      Lines.Free;
+    end;
+  end
+  else
+    Error := Wait.Error;
+  if FileExists(FileName) then
+    DeleteFile(FileName);
 end;
 
 constructor TUpdateProgress.Create(const Title, What: string);
@@ -762,10 +818,10 @@ begin
 end;
 
 function TUpdateProgress.DownloadSpacecraft(const Dir: string; Main: Tconf_main;
-  Written: TStrings): Boolean;
+  const Bodies: TTrackedBodies; Written: TStrings): Boolean;
 var
   I, Attempt: Integer;
-  Craft: TSpacecraft;
+  Craft: TTrackedBody;
   Start, Stop, Limit: TDateTime;
   After, Again: Boolean;
   Raw, Fresh, Target, Problem: string;
@@ -776,10 +832,10 @@ begin
   Fresh := IncludeTrailingPathDelimiter(Dir) + 'spacecraft.new';
   Answer := TStringList.Create;
   try
-    for I := 0 to High(Spacecraft) do
+    for I := 0 to High(Bodies) do
     begin
-      Craft := Spacecraft[I];
-      Step(Format(rsDownloadingPart, [Craft.Name, I + 1, Length(Spacecraft)]));
+      Craft := Bodies[I];
+      Step(Format(rsDownloadingPart, [Craft.Body.Name, I + 1, Length(Bodies)]));
       Start := Date - SpacecraftDaysBefore;
       Stop := Date + SpacecraftDaysAfter;
       Problem := '';
@@ -787,7 +843,7 @@ begin
       for Attempt := 1 to 2 do
       begin
         Again := False;
-        if not Download(HorizonsVectorsURL(IntToStr(Craft.Id), Start, Stop, Craft.Step),
+        if not Download(HorizonsVectorsURL(HorizonsCommand(Craft.Body), Start, Stop, Craft.Step),
           Raw, Main, True) then
         begin
           if FStopped then
@@ -797,14 +853,14 @@ begin
         end;
         try
           Answer.LoadFromFile(Raw);
-          WriteSpkHermite(Fresh, Craft.Id, SpkSunCenter, Craft.Name,
+          WriteSpkHermite(Fresh, Craft.Body.Id, SpkSunCenter, Craft.Body.Name,
             ParseHorizonsVectors(HorizonsResultText(Answer.Text)));
-          Target := IncludeTrailingPathDelimiter(Dir) + SpacecraftFile(Craft);
+          Target := IncludeTrailingPathDelimiter(Dir) + BodyFile(Craft.Body.Name);
           if FileExists(Target) then
             DeleteFile(Target);
           if not RenameFile(Fresh, Target) then
-            raise EInOutError.Create('Cannot replace ' + SpacecraftFile(Craft));
-          Written.Add(SpacecraftFile(Craft));
+            raise EInOutError.Create('Cannot replace ' + BodyFile(Craft.Body.Name));
+          Written.Add(BodyFile(Craft.Body.Name));
           Problem := '';
         except
           on E: Exception do
@@ -825,7 +881,7 @@ begin
       end;
       if Problem <> '' then
       begin
-        FLastError := Craft.Name + ': ' + Problem;
+        FLastError := Craft.Body.Name + ': ' + Problem;
         LogDiagnostic('Update', FLastError);
       end;
     end;

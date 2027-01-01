@@ -166,6 +166,10 @@ type
 
 implementation
 
+{$ifdef LCLCocoa}
+uses cu_spacecraft;
+{$endif}
+
 constructor TPlanet.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
@@ -3497,6 +3501,9 @@ var
   target: string;
   jdt, hh, jd0, st0, ar, de, q, dm,pa,dx,dy: double;
   sar, sde, shh, sdp, sdist, sdpkm, sdistkm: string;
+  {$ifdef LCLCocoa}
+  tracked: TTrackedBody;
+  {$endif}
 const
   d1 = '0.0';
   d2 = '0.00';
@@ -3525,6 +3532,12 @@ begin
         end;
       end;
       if cfgsc.BodiesLst[CurrentBodyStep, CurrentBody, 5]<0 then continue;
+      {$ifdef LCLCocoa}
+      // A hidden spacecraft (negative id) is not found at its place.
+      if (not cfgsc.ShowSpacecraft) and
+        (StrToIntDef(cfgsc.BodiesName[CurrentBodyStep, CurrentBody, 1], 0) < 0) then
+        continue;
+      {$endif}
       tar := NormRa(cfgsc.BodiesLst[CurrentBodyStep, CurrentBody, 1]);
       tde := cfgsc.BodiesLst[CurrentBodyStep, CurrentBody, 2];
       // search if at the position
@@ -3587,6 +3600,16 @@ begin
              sdp + ' au' + tab + 'rsol:' + sdpkm + ' km' + tab + 'date:' + date + tab;
     if dm>0 then
       Desc:=Desc+'MotionArcm:'+formatfloat(f3, dm*60)+tab+'MotionPA:'+formatfloat(f1, pa)+tab;
+    {$ifdef LCLCocoa}
+    // A body from JPL Horizons: its mission, and where and when its data came.
+    if FindTrackedBody(SPKdir, nom, tracked) then
+    begin
+      if tracked.Mission <> '' then
+        Desc := Desc + 'Mission:' + tracked.Mission + tab;
+      if TrackedBodyNote(SPKdir, nom) <> '' then
+        Desc := Desc + 'Data:' + TrackedBodyNote(SPKdir, nom) + tab;
+    end;
+    {$endif}
     cfgsc.TrackType := TTbody;
     cfgsc.TrackId := target;
     cfgsc.TrackName := nom;

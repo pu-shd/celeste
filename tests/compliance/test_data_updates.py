@@ -267,29 +267,104 @@ def test_spacecraft_come_from_horizons_tables_written_as_spk() -> None:
     """
     main = source("pu_main.pas")
     assert "SubUpdate.Insert(MenuUpdSatellite.MenuIndex + 1, MacItem);" in main
-    handler = body(main, "procedure Tf_main.UpdateSpacecraftNative;")
+    handler = body(main, "procedure Tf_main.UpdateSpacecraftNative(Only: TStrings);")
     order = [
+        "Bodies := TrackedBodies(SPKdir);",
         "CloseCalcephBody;",
-        "Progress.DownloadSpacecraft(SPKdir, cfgm, Written)",
+        "Progress.DownloadSpacecraft(SPKdir, cfgm, Chosen, Written)",
         "def_cfgsc.SPKlist.Add(Written[i]);",
-        "InitCalcephBody(def_cfgsc);",
-        "RefreshAllChild(False);",
+        "ReloadSpkBodies;",
     ]
     positions = [handler.index(step) for step in order]
     assert positions == sorted(positions)
     assert "sc.cfgsc.Assign(" not in handler
+    reload = body(main, "procedure Tf_main.ReloadSpkBodies;")
+    assert reload.index("InitCalcephBody(def_cfgsc);") < reload.index("RefreshAllChild(False);")
 
     unit = source("cu_update_progress.pas")
     craft = body(unit, "function TUpdateProgress.DownloadSpacecraft(")
-    assert "HorizonsVectorsURL(IntToStr(Craft.Id), Start, Stop, Craft.Step)" in craft
-    assert "WriteSpkHermite(Fresh, Craft.Id, SpkSunCenter, Craft.Name," in craft
+    assert "HorizonsVectorsURL(HorizonsCommand(Craft.Body), Start, Stop, Craft.Step)" in craft
+    assert "WriteSpkHermite(Fresh, Craft.Body.Id, SpkSunCenter, Craft.Body.Name," in craft
     assert "HorizonsCoverageLimit(" in craft and "if FStopped then" in craft
 
     horizons = source("cu_horizons.pas")
     assert "HorizonsAPI = 'https://ssd.jpl.nasa.gov/api/horizons.api';" in horizons
     assert "SpkHermiteType = 13;" in horizons
     curated = source("cu_spacecraft.pas")
-    assert "(Id: -170; Name: 'JWST'; Step: '6h')" in curated
-    assert "(Id: -96; Name: 'Parker Solar Probe'; Step: '1h')" in curated
+    assert "(Id: -170; Name: 'JWST'; Step: '6h';" in curated
+    assert "(Id: -96; Name: 'Parker Solar Probe'; Step: '1h';" in curated
     script = (ROOT / "scripts/ephemeris-vectors.sh").read_text()
     assert "tests/ephemeris/horizons_spk.pas" in script
+
+
+def test_spacecraft_are_a_layer_with_a_toggle_symbol_and_details() -> None:
+    """Spacecraft must be their own layer, not asteroids by another name.
+
+    The SPK body layer drew every body with the asteroid symbol and could not
+    be hidden. Spacecraft (negative NAIF ids) get their own symbol, hide with
+    Chart > Show objects > Show spacecraft (kept per chart, default on) and
+    say in their details what they are doing and how old their positions
+    are. Hidden ones are neither drawn nor found at their place. All of it is
+    macOS-only, so other systems keep upstream's layer as it was.
+    """
+    constant = source("u_constant.pas")
+    field = constant.index("ShowSpacecraft: boolean;")
+    assert constant.rindex("{$ifdef LCLCocoa}", 0, field) > constant.rindex("{$endif}", 0, field)
+    assert "ShowSpacecraft := Source.ShowSpacecraft;" in constant
+    assert "ShowSpacecraft := True;" in body(constant, "constructor Tconf_skychart.Create;")
+
+    chart = body(source("cu_skychart.pas"), "function Tskychart.DrawBodies: boolean;")
+    hidden = "(cfgsc.ShowSpacecraft or (StrToIntDef(cfgsc.BodiesName[j, i, 1], 0) >= 0))"
+    assert hidden in chart
+    assert chart.index("Fplot.PlotSpacecraft(xx, yy)") < chart.index(
+        "Fplot.PlotAsteroid(xx, yy, cfgsc.AstSymbol, 8);"
+    )
+    assert "procedure TSplot.PlotSpacecraft(x, y: single);" in source("cu_plot.pas")
+
+    planet = body(source("cu_planet.pas"), "function TPlanet.FindBody(")
+    assert "(not cfgsc.ShowSpacecraft) and" in planet
+    assert "'Mission:' + tracked.Mission" in planet
+    assert "'Data:' + TrackedBodyNote(SPKdir, nom)" in planet
+
+    main = source("pu_main.pas")
+    assert "SubShowObjects.Insert(MenuShowComets.MenuIndex + 1, MenuShowSpacecraft);" in main
+    assert "ReadBool(section, 'ShowSpacecraft', csc.ShowSpacecraft)" in main
+    assert "WriteBool(section, 'ShowSpacecraft', csc.ShowSpacecraft)" in main
+    assert "MenuShowSpacecraft.Checked := sc.cfgsc.ShowSpacecraft;" in main
+    # A spacecraft found by name is shown, as Find shows a hidden comet.
+    assert main.count("sc.cfgsc.ShowSpacecraft := True;") == 2
+
+
+def test_any_horizons_body_can_be_added_and_removed() -> None:
+    """Update > Add from JPL Horizons adds any spacecraft, asteroid or comet.
+
+    The search goes to the Horizons lookup API; only spacecraft, asteroids
+    and comets are offered, asked for by number, record or designation with
+    every value percent-encoded. Added bodies are kept in the SPK folder and
+    downloaded with the curated ones; removing one deletes its file. A comet
+    name's '/' is a division slash in the file name and a '/' in its label.
+    """
+    main = source("pu_main.pas")
+    assert "SubUpdate.Insert(MenuUpdSatellite.MenuIndex + 2, MacItem);" in main
+    click = body(main, "procedure Tf_main.MenuHorizonsBodiesClick(Sender: TObject);")
+    order = [
+        "EditHorizonsBodies(SPKdir, cfgm, Added, Removed)",
+        "CloseCalcephBody;",
+        "DeleteFile(slash(SPKdir) + Removed[i]);",
+        "ReloadSpkBodies;",
+        "UpdateSpacecraftNative(Added);",
+    ]
+    positions = [click.index(step) for step in order]
+    assert positions == sorted(positions)
+
+    horizons = source("cu_horizons.pas")
+    assert "HorizonsLookupAPI = 'https://ssd.jpl.nasa.gov/api/horizons_lookup.api';" in horizons
+    assert "'DES=' + Body.Designation + ';CAP;NOFRAG;'" in horizons
+    assert "Quoted(Encoded(Command))" in horizons
+
+    calceph = source("cu_calceph.pas")
+    assert "csc.SPKNames[j-1]:=BodyLabel(ExtractFileNameOnly(eph_files[i]));" in calceph
+    assert "AddedBodiesFile = 'horizons-bodies.txt';" in source("cu_spacecraft.pas")
+    ui = source("cu_horizons_ui.pas")
+    assert "FetchText(Url, Main, Reply, Error, Cancel)" in ui
+    assert "CanClose := not Searching;" in ui

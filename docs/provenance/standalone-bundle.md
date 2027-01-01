@@ -1316,3 +1316,37 @@ Other systems keep upstream's menus.
 
 The prior reviewed blob was `182467d25004f4daac2ddd9bf2ecfc078c60821f` for
 `pu_main.pas`.
+
+## Spacecraft as their own layer, and bodies added from Horizons
+
+Spacecraft drawn through the SPICE body layer looked like asteroids and
+could not be hidden. On macOS they are now their own layer:
+
+- `skychart/cu_plot.pas` adds `PlotSpacecraft`, a body between two solar
+  panels, used by `skychart/cu_skychart.pas` for bodies with negative NAIF
+  identifiers.
+- `skychart/u_constant.pas` adds the chart setting `ShowSpacecraft`,
+  default on, which `skychart/pu_main.pas` reads, saves and toggles from
+  Chart > Show objects > Show spacecraft. Hidden spacecraft are not drawn,
+  and `skychart/cu_planet.pas` does not find them at their place. Find
+  shows a spacecraft it finds by name, as it does a comet.
+- `skychart/cu_planet.pas` adds the mission and the data's source, fetch
+  date and covered dates to a tracked body's details.
+
+Update > Add from JPL Horizons, a new macOS item, searches the Horizons
+lookup API for a spacecraft, asteroid or comet and adds it to the bodies
+Update > Spacecraft downloads, or removes one added before. The window is
+the new unit `skychart/cu_horizons_ui.pas`; the list is kept in the
+private `spk` folder. A comet's name holds a '/', so its file name uses a
+division slash, and `skychart/cu_calceph.pas` turns it back into '/' for
+the label. Every value in a Horizons request is percent-encoded, and
+characters a number, record or designation does not need are refused.
+
+`tests/ephemeris/horizons_spk.pas` checks the requests, the lookup
+parsing, the file names, the saved list and the details' dates.
+
+All of these edits are under `{$ifdef LCLCocoa}`, so other systems keep
+upstream's layer and menus.
+
+The prior reviewed blob was `856f1932532cc3c5019b384531236b1d107ccf9c` for
+`pu_main.pas`.

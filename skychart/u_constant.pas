@@ -1124,6 +1124,10 @@ type
     SimLine, SimMark, SimDateLabel, SimNameLabel, SimMagLabel,
     ShowPlanet, PlanetParalaxe, ShowEarthShadow, EarthShadowForceLine, ShowAsteroid, ShowComet,
     ShowArtSat, NewArtSat, ShowSmallsat: boolean;
+    {$ifdef LCLCocoa}
+    // Chart > Show objects > Spacecraft: the SPK bodies with negative ids.
+    ShowSpacecraft: boolean;
+    {$endif}
     SimDateYear, SimDateMonth, SimDateDay, SimDateHour, SimDateMinute,
     SimDateSecond: boolean;
     ObsLatitude, ObsLongitude, ObsAltitude, ObsXP, ObsYP, ObsRH, ObsTlr: double;
@@ -2222,6 +2226,9 @@ begin
   horizonpicturevalid := False;
   horizondarken := -1;
   horizonlistname := '';
+  {$ifdef LCLCocoa}
+  ShowSpacecraft := True;
+  {$endif}
   tz := TCdCTimeZone.Create;
   ncircle := 10;
   CurJDUT := 0;
@@ -2380,6 +2387,9 @@ begin
   ShowEarthShadow := Source.ShowEarthShadow;
   EarthShadowForceLine := Source.EarthShadowForceLine;
   ShowAsteroid := Source.ShowAsteroid;
+  {$ifdef LCLCocoa}
+  ShowSpacecraft := Source.ShowSpacecraft;
+  {$endif}
   ShowSmallsat := Source.ShowSmallsat;
   ShowComet := Source.ShowComet;
   ShowArtSat := Source.ShowArtSat;
