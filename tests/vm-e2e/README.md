@@ -36,7 +36,7 @@ inside it:
 - View > Clock opens the clock without LCL's "Can not focus" error while the
   charts are in window tabs, as a standard window showing the SwiftUI clock
   rather than a tool window (`clock.png`); View > Tool box has no All
-  configuration options, and Update's Jupiter GRS longitude has no colon;
+  configuration options, and Data's Update Jupiter GRS Longitude has no colon;
 - Calendar, Mosaic and Object List have no Close button, Mosaic has no Clear
   and keeps Load and Save, and Pole precession's button reads Draw;
 - Set FOV and Position have no OK, Apply or Cancel, and moving Set FOV's
@@ -57,31 +57,49 @@ inside it:
   View Neighbor and no Close button, and is unavailable with no number typed;
   a catalog number that does not exist is said in the panel, with no alert;
   the panel closes;
-- Update > Manage Object Catalog (no longer Install object catalog) opens a
+- Data > Manage Object Catalog (no longer Install object catalog) opens a
   SwiftUI window with a sidebar of the seven kinds and no Close or Open
   Catalog Setup button (`manage-catalogs.png`); SH 2 is installed with its
   row's Install button and its files appear, then Remove… asks in a sheet "Remove
   “SH 2”?" and, confirmed, its files go (`manage-catalogs-dso.png`,
   `manage-catalogs-installed.png`);
-- Update > DeltaT recent value, Jupiter GRS longitude and Artificial
-  satellites each show one "Updating …" window, open neither Solar System nor
+- Data > Update Delta T, Update Jupiter GRS Longitude and Update Artificial
+  Satellites each show one "Updating …" window, open neither Solar System nor
   the Calendar, and end with an alert that says what was updated (the
-  diagnostics log says so too); Stop on Asteroid elements closes its window
+  diagnostics log says so too); Stop on Update Asteroids closes its window
   with no alert and logs that the user stopped it. These need the network.
   www.ap-i.net's host can answer any client with a browser security check (a
   captcha page); when it does, the Delta T and Great Red Spot checks are
   reported as skipped, and the summary counts them. Don't loop this run
   against it;
 - A local server (127.0.0.1:8765) sends a security check page as the first
-  Update > Artificial satellites source: within 12 s, with no retry, an
+  Data > Update Artificial Satellites source: within 12 s, with no retry, an
   alert says the server is asking for a browser security check and offers
   Open in Browser, Choose File… and Cancel, with steps naming `check.txt`;
   Cancel closes the window with no failure alert and logs both. The driver
   then serves a real TLE as `check.txt`, so the satellite update after it
   finishes;
-- Update > Comet elements gets the same page from the local server and falls
+- Data > Update Comets gets the same page from the local server and falls
   back to the NASA/JPL Small-Body Database: no browser alert, no failure,
   and a done alert that names NASA/JPL (needs the network);
+- Data > Update Spacecraft downloads the Horizons tables; Chart > Show
+  objects > Show spacecraft turns the layer off and on; Data > Add from JPL
+  Horizons, an ordinary window with no Done button, finds Eros, and Add
+  downloads its table at once with the window left open; Remove deletes the
+  file at once, and the close button closes the window (needs the network);
+- The menu bar reads File, Edit, View, Chart, Telescope, Data, Window, Help.
+  The Data menu (upstream's Update) lists Update All (Shift-Command-U), the
+  solar system refreshes, the time refreshes, Add from JPL Horizons and
+  Manage Object Catalog, then Data Status, in groups; there is no Update
+  menu. Data Status, an ordinary window with no Done button that the close
+  button closes, lists eight rows, with Update and Open Source unavailable
+  until a row is selected; a click on the Data header sorts the rows by name
+  with an arrow, and a second reverses them; data-sources.ini holds the sources the updates
+  above recorded (`data-status.png`); Update on Artificial Satellites runs
+  with the window left open, and after its alert the close button closes
+  it. Update All shows one "Updating All
+  Data" window; Stop ends it with a single "Update All was stopped" alert
+  and no other;
 - Help > Copy Diagnostic Report puts a report on the clipboard and says so;
   the report gives the Celeste and macOS versions and the always-on log,
   which records each launch, and shows the home folder only as `~`;

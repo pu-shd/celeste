@@ -58,11 +58,12 @@ def test_clock_layout_is_built() -> None:
 
 
 def test_grs_menu_item_has_no_colon_on_macos() -> None:
+    """The caption is shared with Solar System's label, whose colon showed in the menu."""
     main = source("pu_main.pas")
     at = main.index("MenuUpdGrs.Caption := rsJupiterGRSLo;")
-    cocoa = main[at : at + 300]
+    cocoa = main[at : main.index("{$endif}", at)]
     assert "{$ifdef LCLCocoa}" in cocoa
-    assert "MenuUpdGrs.Caption := TrimRight(StringReplace(rsJupiterGRSLo, ':', '', []));" in cocoa
+    assert "MenuUpdGrs.Caption := 'Update Jupiter GRS Longitude';" in cocoa
 
 
 def test_all_configuration_options_is_hidden_on_macos() -> None:

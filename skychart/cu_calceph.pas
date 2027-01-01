@@ -106,6 +106,10 @@ var ephsat,ephbody: Pt_calcephbin;
 
 implementation
 
+{$ifdef LCLCocoa}
+uses cu_spacecraft;
+{$endif}
+
 const
   clight = 299792.458;
   secday = 3600 * 24;
@@ -311,7 +315,12 @@ try
         // single target in file, use the filename as object name
         inc(j);
         csc.SPKBodies[j-1]:=StrToInt(targets);
+        // A comet's '/' is a division slash in its file name (cu_spacecraft).
+        {$ifdef LCLCocoa}
+        csc.SPKNames[j-1]:=BodyLabel(ExtractFileNameOnly(eph_files[i]));
+        {$else}
         csc.SPKNames[j-1]:=ExtractFileNameOnly(eph_files[i]);
+        {$endif}
       end
       else begin
         // many targets in file, use spk id as object name

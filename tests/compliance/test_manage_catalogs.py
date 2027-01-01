@@ -34,8 +34,8 @@ def test_menu_and_window_are_named_manage_object_catalog() -> None:
     assert "rsManageObjectCatalog = 'Manage Object Catalog';" in source("cu_native_setup.pas")
     main = source("pu_main.pas")
     rename = re.search(
-        r"MenuUpdCatalog\.Caption := rsInstallObjec;\s*\{\$ifdef LCLCocoa\}.*?"
-        r"MenuUpdCatalog\.Caption := rsManageObjectCatalog;\s*\{\$endif\}",
+        r"MenuUpdCatalog\.Caption := rsInstallObjec;.*?\{\$ifdef LCLCocoa\}[^$]*?"
+        r"MenuUpdCatalog\.Caption := rsManageObjectCatalog \+ Ellipsis;\s*\{\$endif\}",
         main,
         re.S,
     )

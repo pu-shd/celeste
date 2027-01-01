@@ -3,8 +3,9 @@
 import AppKit
 import SwiftUI
 
-/// The window an Update menu data download shows (cu_update_progress.pas):
-/// the step, a progress bar, what the download has done, and Stop.
+/// The window a Data menu download shows (cu_update_progress.pas): in Update
+/// All, which update is running; the step, a progress bar, what the download
+/// has done, and Stop.
 struct UpdateProgress: View {
     @ObservedObject var model: SetupModel
 
@@ -16,6 +17,14 @@ struct UpdateProgress: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            // Data > Update All names the update running, such as
+            // "Updating Comet Elements (1 of 6)".
+            let part = SetupModel.plain(model.text("Part"))
+            if !part.isEmpty {
+                Text(part)
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
             Text(SetupModel.plain(model.text("Step")))
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)

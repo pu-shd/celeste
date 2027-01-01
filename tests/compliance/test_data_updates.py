@@ -66,11 +66,16 @@ def test_native_updates_borrow_no_window() -> None:
 def test_progress_window_downloads_on_the_thread() -> None:
     unit = source("cu_update_progress.pas")
     assert "THTTPBigDownload.Create(True)" in unit
+    # A stopped download can report after its update was freed (an access
+    # violation once Update All freed its window): the wait lets go first.
+    assert "if Owner = nil then" in body(unit, "procedure TDownloadWait.Progress;")
+    once = body(unit, "function TUpdateProgress.DownloadOnce(")
+    assert once.index("Wait.Owner := nil;") < once.index("Result := Wait.Ok")
     assert "CheckSynchronize(20);" in unit
     assert "Wait.Thread.Abort;" in unit
     # A failed download leaves the old file: it lands beside it first.
     assert "Part := FileName + '.part';" in unit and "RenameFile(Part, FileName)" in unit
-    assert "ShowNativeSetup(FForm, FHolder, 'updateprogress', Title, FForm);" in unit
+    assert "ShowNativeSetup(Form, Holder, 'updateprogress', Title, Form);" in unit
     assert "ShowAlert(akInformation, Message, Info, ['OK']);" in unit
     assert "ShowDiagnosticError(Format(rsCouldntUpdate" in unit
     # A server turning requests away (503) is not a connection problem.
@@ -255,3 +260,302 @@ def test_time_data_updates_fall_back_to_iers_iana_and_usno() -> None:
         assert f"'{url}'" in data
     script = (ROOT / "scripts/about-credit.sh").read_text()
     assert "tests/notices/time-data.pas" in script
+
+
+def test_spacecraft_come_from_horizons_tables_written_as_spk() -> None:
+    """Update > Spacecraft must feed the existing SPICE body layer.
+
+    Horizons makes SPK files for small bodies only; for spacecraft it gives
+    state tables. Celeste writes them as SPK files in the private spk folder
+    and adds them to the SPK list, so CALCEPH draws them like other bodies.
+    The menu item is macOS-only, so other systems keep upstream's menus.
+    """
+    main = source("pu_main.pas")
+    assert "MenuUpdSpacecraft.OnClick := MenuUpdSpacecraftClick;" in main
+    handler = body(main, "procedure Tf_main.UpdateSpacecraftNative(Only: TStrings);")
+    order = [
+        "Bodies := TrackedBodies(SPKdir);",
+        "CloseCalcephBody;",
+        "Progress.DownloadSpacecraft(SPKdir, cfgm, Chosen, Written)",
+        "def_cfgsc.SPKlist.Add(Written[i]);",
+        "ReloadSpkBodies;",
+    ]
+    positions = [handler.index(step) for step in order]
+    assert positions == sorted(positions)
+    assert "sc.cfgsc.Assign(" not in handler
+    reload = body(main, "procedure Tf_main.ReloadSpkBodies;")
+    assert reload.index("InitCalcephBody(def_cfgsc);") < reload.index("RefreshAllChild(False);")
+
+    unit = source("cu_update_progress.pas")
+    craft = body(unit, "function TUpdateProgress.DownloadSpacecraft(")
+    assert "HorizonsVectorsURL(HorizonsCommand(Craft.Body), Start, Stop, Craft.Step)" in craft
+    assert "WriteSpkHermite(Fresh, Craft.Body.Id, SpkSunCenter, Craft.Body.Name," in craft
+    assert "HorizonsCoverageLimit(" in craft and "if FStopped then" in craft
+
+    horizons = source("cu_horizons.pas")
+    assert "HorizonsAPI = 'https://ssd.jpl.nasa.gov/api/horizons.api';" in horizons
+    assert "SpkHermiteType = 13;" in horizons
+    curated = source("cu_spacecraft.pas")
+    assert "(Id: -170; Name: 'JWST'; Step: '6h';" in curated
+    assert "(Id: -96; Name: 'Parker Solar Probe'; Step: '1h';" in curated
+    script = (ROOT / "scripts/ephemeris-vectors.sh").read_text()
+    assert "tests/ephemeris/horizons_spk.pas" in script
+
+
+def test_spacecraft_are_a_layer_with_a_toggle_symbol_and_details() -> None:
+    """Spacecraft must be their own layer, not asteroids by another name.
+
+    The SPK body layer drew every body with the asteroid symbol and could not
+    be hidden. Spacecraft (negative NAIF ids) get their own symbol, hide with
+    Chart > Show objects > Show spacecraft (kept per chart, default on) and
+    say in their details what they are doing and how old their positions
+    are. Hidden ones are neither drawn nor found at their place. All of it is
+    macOS-only, so other systems keep upstream's layer as it was.
+    """
+    constant = source("u_constant.pas")
+    field = constant.index("ShowSpacecraft: boolean;")
+    assert constant.rindex("{$ifdef LCLCocoa}", 0, field) > constant.rindex("{$endif}", 0, field)
+    assert "ShowSpacecraft := Source.ShowSpacecraft;" in constant
+    assert "ShowSpacecraft := True;" in body(constant, "constructor Tconf_skychart.Create;")
+
+    chart = body(source("cu_skychart.pas"), "function Tskychart.DrawBodies: boolean;")
+    hidden = "(cfgsc.ShowSpacecraft or (StrToIntDef(cfgsc.BodiesName[j, i, 1], 0) >= 0))"
+    assert hidden in chart
+    assert chart.index("Fplot.PlotSpacecraft(xx, yy)") < chart.index(
+        "Fplot.PlotAsteroid(xx, yy, cfgsc.AstSymbol, 8);"
+    )
+    assert "procedure TSplot.PlotSpacecraft(x, y: single);" in source("cu_plot.pas")
+
+    planet = body(source("cu_planet.pas"), "function TPlanet.FindBody(")
+    assert "(not cfgsc.ShowSpacecraft) and" in planet
+    assert "'Mission:' + tracked.Mission" in planet
+    assert "'Data:' + TrackedBodyNote(SPKdir, nom)" in planet
+
+    main = source("pu_main.pas")
+    assert "SubShowObjects.Insert(MenuShowComets.MenuIndex + 1, MenuShowSpacecraft);" in main
+    assert "ReadBool(section, 'ShowSpacecraft', csc.ShowSpacecraft)" in main
+    assert "WriteBool(section, 'ShowSpacecraft', csc.ShowSpacecraft)" in main
+    assert "MenuShowSpacecraft.Checked := sc.cfgsc.ShowSpacecraft;" in main
+    # A spacecraft found by name is shown, as Find shows a hidden comet.
+    assert main.count("sc.cfgsc.ShowSpacecraft := True;") == 2
+
+
+def test_any_horizons_body_can_be_added_and_removed() -> None:
+    """Update > Add from JPL Horizons adds any spacecraft, asteroid or comet.
+
+    The search goes to the Horizons lookup API; only spacecraft, asteroids
+    and comets are offered, asked for by number, record or designation with
+    every value percent-encoded. Added bodies are kept in the SPK folder and
+    downloaded with the curated ones; removing one deletes its file. A comet
+    name's '/' is a division slash in the file name and a '/' in its label.
+    """
+    main = source("pu_main.pas")
+    assert "MenuHorizonsBodies.OnClick := MenuHorizonsBodiesClick;" in main
+    click = body(main, "procedure Tf_main.MenuHorizonsBodiesClick(Sender: TObject);")
+    assert "ShowHorizonsBodies(SPKdir, cfgm, HorizonsBodiesAdded, HorizonsBodiesRemoved);" in click
+    assert "UpdateSpacecraftNative(Names);" in body(
+        main, "procedure Tf_main.HorizonsBodiesAdded(Names: TStrings);"
+    )
+    removed = body(main, "procedure Tf_main.HorizonsBodiesRemoved(Files: TStrings);")
+    order = ["CloseCalcephBody;", "DeleteFile(slash(SPKdir) + Files[i]);", "ReloadSpkBodies;"]
+    positions = [removed.index(step) for step in order]
+    assert positions == sorted(positions)
+
+    horizons = source("cu_horizons.pas")
+    assert "HorizonsLookupAPI = 'https://ssd.jpl.nasa.gov/api/horizons_lookup.api';" in horizons
+    assert "'DES=' + Body.Designation + ';CAP;NOFRAG;'" in horizons
+    assert "Quoted(Encoded(Command))" in horizons
+
+    calceph = source("cu_calceph.pas")
+    assert "csc.SPKNames[j-1]:=BodyLabel(ExtractFileNameOnly(eph_files[i]));" in calceph
+    assert "AddedBodiesFile = 'horizons-bodies.txt';" in source("cu_spacecraft.pas")
+    ui = source("cu_horizons_ui.pas")
+    assert "FetchText(Url, Main, Reply, Error, Cancel)" in ui
+    assert "CanClose := not Searching and not Busy;" in ui
+
+
+def test_data_menu_groups_refreshes_then_objects_then_status() -> None:
+    """On macOS, Update is the Data menu, grouped by what its items do.
+
+    QA found "Update" mixed refreshes with adding and installing objects,
+    read as software updates (which are in the Celeste menu), named items
+    with bare nouns such as "Comet elements", and kept the solar system
+    refreshes apart. The menu keeps its upstream items, renamed and
+    reordered under {$ifdef LCLCocoa}, so other systems keep Update.
+    """
+    main = source("pu_main.pas")
+    lang = main[main.index("SubUpdate.Caption := rsUpdate1;") :]
+    cocoa = lang[lang.index("{$ifdef LCLCocoa}") : lang.index("{$endif}")]
+    for caption in (
+        "SubUpdate.Caption := 'Data';",
+        "MenuUpdComet.Caption := 'Update Comets';",
+        "MenuUpdAsteroid.Caption := 'Update Asteroids';",
+        "MenuUpdSatellite.Caption := 'Update Artificial Satellites';",
+        "MenuUpdDeltaT.Caption := 'Update Delta T';",
+        "MenuUpdGrs.Caption := 'Update Jupiter GRS Longitude';",
+        "MenuUpdCatalog.Caption := rsManageObjectCatalog + Ellipsis;",
+    ):
+        assert caption in cocoa, caption
+    arrange = body(main, "procedure Tf_main.ArrangeDataMenu;")
+    order = (
+        "Order := [MenuUpdateAll, Separator, MenuUpdComet, MenuUpdAsteroid, MenuUpdSatellite,\n"
+        "    MenuUpdSpacecraft, Separator, MenuUpdDeltaT, MenuUpdGrs, Separator, "
+        "MenuHorizonsBodies,\n"
+        "    MenuUpdCatalog, Separator, MenuDataStatus, MenuUpdSoft];"
+    )
+    assert order in arrange
+    assert "MenuUpdateAll.ShortCut := Menus.ShortCut(VK_U, [ssMeta, ssShift]);" in main
+    assert "MenuDataStatus.Caption := 'Data Status' + Ellipsis;" in main
+    assert "MenuUpdSpacecraft.Caption := 'Update Spacecraft';" in main
+    # Before Window and Help, as in other Mac apps.
+    assert main.index("ArrangeDataMenu;\n") < main.index(
+        "SubUpdate.MenuIndex := SubWindow.MenuIndex;"
+    )
+
+
+def test_update_all_runs_each_refresh_in_one_window() -> None:
+    """Data > Update All runs every refresh in one window, then one alert.
+
+    Six items, six windows and six alerts was a chore. Update All shares
+    one progress window, names the update running in its Part line, keeps
+    each update's message for one summary, and skips the rest after Stop.
+    A failure is listed, not shown in its own alert halfway through.
+    """
+    main = source("pu_main.pas")
+    handler = body(main, "procedure Tf_main.MenuUpdateAllClick(Sender: TObject);")
+    steps = [
+        "BeginUpdateAll(Count);",
+        "UpdateCometsNative;",
+        "UpdateAsteroidsNative;",
+        "UpdateSatellitesNative;",
+        "UpdateSpacecraftNative;",
+        "UpdateDeltaTNative;",
+        "UpdateGrsNative;",
+        "EndUpdateAll;",
+    ]
+    positions = [handler.index(step) for step in steps]
+    assert positions == sorted(positions)
+    assert handler.count("if not UpdateAllStopped then") == 4
+    assert "finally\n    EndUpdateAll;" in handler
+
+    unit = source("cu_update_progress.pas")
+    create = body(unit, "constructor TUpdateProgress.Create(")
+    assert create.index("if Batch then") < create.index("FForm := BatchForm;")
+    destroy = body(unit, "destructor TUpdateProgress.Destroy;")
+    assert "if FForm <> BatchForm then" in destroy
+    done = body(unit, "procedure TUpdateProgress.Done(")
+    assert done.index("BatchDone.Add(Message);") < done.index("ShowAlert(")
+    fail = body(unit, "procedure TUpdateProgress.Fail(")
+    assert fail.index("BatchFailed.Add(") < fail.index("ShowDiagnosticError(")
+    assert "BatchStopped := True;" in body(unit, "procedure TUpdateProgress.StopClick(")
+    swift = source("macos/UpdateProgress.swift")
+    assert 'model.text("Part")' in swift
+
+
+def test_data_status_lists_each_source_with_its_age_and_span() -> None:
+    """Data > Data Status says when each kind of data was updated and where from.
+
+    The files don't say where they came from and some are copied from the
+    bundle, so each update records its source in data-sources.ini; the
+    span comes from the files. Update and Update All close the window,
+    because a modal window blocks the progress window's Stop, and it shows
+    again with the new dates.
+    """
+    main = source("pu_main.pas")
+    status = body(main, "function Tf_main.DataStatusRows: TDataRows;")
+    names = [
+        "Row('Comets'",
+        "Row('Asteroids'",
+        "Row('Artificial Satellites'",
+        "Row('Spacecraft'",
+        "Row('Leap Seconds'",
+        "Row('Earth Orientation'",
+        "Row('Delta T'",
+        "Row('Jupiter GRS Longitude'",
+    ]
+    positions = [status.index(name) for name in names]
+    assert positions == sorted(positions)
+    click = body(main, "procedure Tf_main.MenuDataStatusClick(Sender: TObject);")
+    assert "ShowDataStatus(DataStatusRows, UpdateDataRow, MenuUpdateAllClick);" in click
+    rows = body(main, "procedure Tf_main.UpdateDataRow(Row: integer);")
+    for line in (
+        "0: UpdateCometsNative;",
+        "1: UpdateAsteroidsNative;",
+        "2: UpdateSatellitesNative;",
+        "3: UpdateSpacecraftNative;",
+        "4, 5, 6: UpdateDeltaTNative;",
+        "7: UpdateGrsNative;",
+    ):
+        assert line in rows, line
+    assert "DataStatusDir := privatedir;" in main
+
+    unit = source("cu_update_progress.pas")
+    done = body(unit, "procedure TUpdateProgress.Done(")
+    assert "RecordDataSource(FWhat, FSourceUrl, Now)" in done
+    times = body(unit, "function TUpdateProgress.DownloadTimeFile(")
+    assert "RecordDataSource(ExtractFileName(FileName), Sources[Index], Now);" in times
+    download = body(unit, "function TUpdateProgress.Download(")
+    assert "if Result and not Optional then\n      FSourceUrl := Url;" in download
+
+    ui = source("cu_data_status_ui.pas")
+    assert "UpdateRow(SelectedRow);" in body(ui, "procedure TStatusWindow.UpdateClick(")
+    # Read again whenever an update ends, however it was started.
+    assert "OnDataUpdated := @DataStatusChanged;" in ui
+    assert "OnDataUpdated();" in body(unit, "destructor TUpdateProgress.Destroy;")
+    assert "DataSourcesFile = 'data-sources.ini';" in source("cu_data_status.pas")
+
+
+def test_data_status_and_horizons_are_ordinary_windows_without_done() -> None:
+    """Data Status and Add from JPL Horizons close like other Mac windows.
+
+    QA asked what Done did beyond closing: nothing. As modal dialogs they
+    also kept the progress window's Stop from working, so Data Status had
+    to close and reopen around an update, and Horizons downloaded what was
+    added only when the window closed. Now they are ordinary windows,
+    closed with Command-W or the close button: Data Status stays open and
+    refreshes, and Add and Remove act at once.
+    """
+    for name in ("cu_data_status_ui.pas", "cu_horizons_ui.pas"):
+        ui = source(name)
+        assert "ShowModal" not in ui, name
+        assert "'Done'" not in ui and "DoneButton" not in ui, name
+        assert "bsDialog" not in ui, name
+    # Hidden, a window stayed on screen once an alert had run while it was
+    # open, so both are freed when closed, and not closed mid-update.
+    for name, form in (
+        ("cu_data_status_ui.pas", "TStatusWindow"),
+        ("cu_horizons_ui.pas", "TBodiesWindow"),
+    ):
+        closed = body(source(name), f"procedure {form}.Closed(")
+        assert "CloseAction := caFree;" in closed and "Window := nil;" in closed, name
+    assert "CanClose := not Busy;" in source("cu_data_status_ui.pas")
+    horizons = source("cu_horizons_ui.pas")
+    assert "CanClose := not Searching and not Busy;" in horizons
+    add = body(horizons, "procedure TBodiesWindow.AddClick(")
+    assert add.index("SaveAddedBodies(Dir, Chosen);") < add.index("OnAdded(Names);")
+    remove = body(horizons, "procedure TBodiesWindow.RemoveClick(")
+    assert "DataUpdateRunning" in remove
+    assert remove.index("SaveAddedBodies(Dir, Chosen);") < remove.index("OnRemoved(Files);")
+
+
+def test_data_status_sorts_by_the_clicked_column() -> None:
+    """Clicking a Data Status header sorts by that column, as in Finder.
+
+    Dates sort as dates (not "3 days ago" as text) and states in their own
+    order, from the rows' data. The list leaves the direction to OnCompare,
+    so a second click must reverse it there. Each item keeps its row's
+    index, so Update, Open Source and Show in Finder act on the row shown.
+    """
+    ui = source("cu_data_status_ui.pas")
+    compare = body(ui, "procedure TStatusWindow.Compare(")
+    assert "2: Order := CompareValue(Rows[A].Updated, Rows[B].Updated);" in compare
+    assert "1: Order := Ord(Rows[A].State) - Ord(Rows[B].State);" in compare
+    assert compare.index("Order := A - B;") < compare.index("sdDescending")
+    assert "Item.Data := Pointer(PtrInt(I));" in ui
+    assert "List.Selected.Index" not in ui
+    for setting in (
+        "W.List.SortType := stNone;",
+        "W.List.AutoSortIndicator := True;",
+        "W.List.OnCompare := @W.Compare;",
+    ):
+        assert setting in ui, setting

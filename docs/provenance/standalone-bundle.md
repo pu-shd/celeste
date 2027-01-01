@@ -1290,3 +1290,113 @@ The optional Hipparcos download needs it to tell a cancel from a failure
 dialog clears that text when it follows a redirect. CfA's redirect loop
 then looked like a cancel, and the install stopped instead of trying the
 VizieR mirror. The 1.1.1 release candidate's real download test caught it.
+
+## Spacecraft from JPL Horizons
+
+Update > Spacecraft is a new macOS item. It downloads state vector tables
+for a curated list of spacecraft from the JPL Horizons API, such as JWST,
+Parker Solar Probe, Europa Clipper and the Voyagers. Horizons makes SPK
+files for comets and asteroids only, so the new unit
+`skychart/cu_horizons.pas` writes each table as a small SPK file (type 13,
+Hermite interpolation, heliocentric J2000 states). The files go to the
+private `spk` folder and are added to the SPICE body list, the same path
+Solar System > SPICE uses. The curated list, with each spacecraft's NAIF
+identifier and table step, is in `skychart/cu_spacecraft.pas`. When
+Horizons' predictions for a spacecraft end inside the requested span, the
+request is repeated up to that day. Nothing is bundled; the files are
+downloaded on request.
+
+`tests/ephemeris/horizons_spk.pas` writes an SPK file from a synthetic
+two-body orbit and reads it back through CALCEPH. Positions between table
+rows agree with the exact orbit to within 1 m.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` adds the menu item after
+Update > Artificial satellites and the `UpdateSpacecraftNative` handler.
+Other systems keep upstream's menus.
+
+The prior reviewed blob was `182467d25004f4daac2ddd9bf2ecfc078c60821f` for
+`pu_main.pas`.
+
+## Spacecraft as their own layer, and bodies added from Horizons
+
+Spacecraft drawn through the SPICE body layer looked like asteroids and
+could not be hidden. On macOS they are now their own layer:
+
+- `skychart/cu_plot.pas` adds `PlotSpacecraft`, a body between two solar
+  panels, used by `skychart/cu_skychart.pas` for bodies with negative NAIF
+  identifiers.
+- `skychart/u_constant.pas` adds the chart setting `ShowSpacecraft`,
+  default on, which `skychart/pu_main.pas` reads, saves and toggles from
+  Chart > Show objects > Show spacecraft. Hidden spacecraft are not drawn,
+  and `skychart/cu_planet.pas` does not find them at their place. Find
+  shows a spacecraft it finds by name, as it does a comet.
+- `skychart/cu_planet.pas` adds the mission and the data's source, fetch
+  date and covered dates to a tracked body's details.
+
+Update > Add from JPL Horizons, a new macOS item, searches the Horizons
+lookup API for a spacecraft, asteroid or comet and adds it to the bodies
+Update > Spacecraft downloads, or removes one added before. The window is
+the new unit `skychart/cu_horizons_ui.pas`; the list is kept in the
+private `spk` folder. A comet's name holds a '/', so its file name uses a
+division slash, and `skychart/cu_calceph.pas` turns it back into '/' for
+the label. Every value in a Horizons request is percent-encoded, and
+characters a number, record or designation does not need are refused.
+
+`tests/ephemeris/horizons_spk.pas` checks the requests, the lookup
+parsing, the file names, the saved list and the details' dates.
+
+All of these edits are under `{$ifdef LCLCocoa}`, so other systems keep
+upstream's layer and menus.
+
+The prior reviewed blob was `856f1932532cc3c5019b384531236b1d107ccf9c` for
+`pu_main.pas`.
+
+## The Data menu, Update All and Data Status
+
+QA found that the Update menu mixed refreshes of data that goes stale with
+adding and installing objects, that "Update" read as software updates
+(which are in the Celeste menu on macOS), that its items were bare nouns
+such as "Comet elements", and that there was no single place to see how
+current the data was.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas`:
+
+- names the menu Data and its refreshes Update Comets, Update Asteroids,
+  Update Artificial Satellites, Update Spacecraft, Update Delta T and
+  Update Jupiter GRS Longitude, and gives Manage Object Catalog an
+  ellipsis;
+- orders the menu in groups: Update All, the solar system refreshes, the
+  time refreshes, Add from JPL Horizons and Manage Object Catalog, then
+  Data Status;
+- adds Update All (Shift-Command-U), which runs every refresh in one
+  progress window and ends with one alert, and Data Status, a window
+  listing each kind of data with its state, date, span and source.
+
+The progress window, the status readers and the status window are the
+fork's own units `skychart/cu_update_progress.pas`,
+`skychart/cu_data_status.pas` and `skychart/cu_data_status_ui.pas`. Each
+update records its source and time in the profile's `data-sources.ini`.
+
+Other systems keep upstream's Update menu and its items.
+
+The prior reviewed blob was `173069f56506ffb5cd89f04acd4b305df88678cd` for
+`pu_main.pas`.
+
+## Data Status and Add from JPL Horizons as ordinary windows
+
+QA asked what the Done buttons of Data Status and Add from JPL Horizons did
+beyond closing the window: nothing. As modal dialogs, they also kept the
+progress window's Stop from working, so Data Status closed and reopened
+around each update, and Horizons downloaded what was added only once the
+window closed.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` now shows both as
+ordinary windows, closed with Command-W or the close button, without Done
+buttons. Data Status stays open while updates run and reads its rows again
+when each ends. In Add from JPL Horizons, Add downloads the body at once
+and Remove deletes its file at once. The Data menu moves before Window, so
+the menu bar reads File, Edit, View, Chart, Telescope, Data, Window, Help,
+with Window and Help last as in other Mac apps.
+
+The prior reviewed blob was `8a27a7e26db3964258427084fe6822f3964a6d71` for
+`pu_main.pas`.

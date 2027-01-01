@@ -259,12 +259,12 @@ does not allow us to redistribute. The script renders them on the local Mac with
 | 120 | `animation-back` | Play backward | Animation backward | `backward` | 10.15 | Close |  |
 | 121 | `window-close` | Close chart window | Close chart | `xmark.circle` | 10.15 | Exact |  |
 | 122 | `window-list-reverse` | Restore chart window | Cascade | `arrow.down.right.and.arrow.up.left` | 10.15 | Exact | Theme name is misleading; the code uses it for the button that restores a maximized chart (tooltip: Cascade). |
-| 123 | `update-comets` | Update comets | Comet elements | — | — | Custom |  |
-| 124 | `update-asteroids` | Update asteroids | Asteroid elements | — | — | Custom |  |
-| 125 | `update-artificial-satellites` | Update satellites | Artificial satellites | — | — | Custom |  |
+| 123 | `update-comets` | Update comets | Comet elements / Update Comets | — | — | Custom |  |
+| 124 | `update-asteroids` | Update asteroids | Asteroid elements / Update Asteroids | — | — | Custom |  |
+| 125 | `update-artificial-satellites` | Update satellites | Artificial satellites / Update Artificial Satellites | — | — | Custom |  |
 | 126 | `view-mosaic` | Mosaic | Mosaic | `square.grid.3x3` | 11.0 | Exact |  |
-| 127 | `update-grs` | Update GRS longitude | Jupiter GRS longitude: | — | — | Custom |  |
-| 128 | `update-deltat` | Update ΔT | DeltaT recent value | — | — | Custom |  |
+| 127 | `update-grs` | Update GRS longitude | Jupiter GRS longitude: / Update Jupiter GRS Longitude | — | — | Custom |  |
+| 128 | `update-deltat` | Update ΔT | DeltaT recent value / Update Delta T | — | — | Custom |  |
 | 129 | `set-display` | Display settings | Display | `eye` | 10.15 | Exact |  |
 | 130 | `set-chart` | Chart settings | Chart, coordinates | `map` | 10.15 | Close |  |
 | 131 | `set-catalog` | Catalog settings | Catalog | `book.closed` | 11.0 | Exact |  |

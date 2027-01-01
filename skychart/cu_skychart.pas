@@ -3096,7 +3096,10 @@ begin
           break;
         for i := 1 to cfgsc.BodiesNb do
         begin
-         if (cfgsc.BodiesLst[j, i, 5]>0) then begin
+         // Spacecraft (negative ids) hide with View > Show Objects > Spacecraft.
+         if (cfgsc.BodiesLst[j, i, 5]>0)
+           {$ifdef LCLCocoa}and (cfgsc.ShowSpacecraft or (StrToIntDef(cfgsc.BodiesName[j, i, 1], 0) >= 0)){$endif}
+           then begin
           ra := cfgsc.BodiesLst[j, i, 1];
           Dec := cfgsc.BodiesLst[j, i, 2];
           projection(ra, Dec, x1, y1, True, cfgsc);
@@ -3104,6 +3107,11 @@ begin
           if (xx > cfgsc.Xmin) and (xx < cfgsc.Xmax) and (yy > cfgsc.Ymin) and (yy < cfgsc.Ymax) then
           begin
             if (cfgsc.SimNb=1)or (not (cfgsc.SimLine and cfgsc.SimMark)) then begin
+              {$ifdef LCLCocoa}
+              if StrToIntDef(cfgsc.BodiesName[j, i, 1], 0) < 0 then
+                Fplot.PlotSpacecraft(xx, yy)
+              else
+              {$endif}
               Fplot.PlotAsteroid(xx, yy, cfgsc.AstSymbol, 8);
             end;
             if doSimLabel(cfgsc.SimNb, j, cfgsc.SimLabel) then
@@ -3626,7 +3634,9 @@ begin
     if cfgsc.SimObject[14] then
       for i := 1 to cfgsc.BodiesNb do
         for j := 0 to cfgsc.SimNb - 1 do
-         if cfgsc.BodiesLst[j, i, 5]>0 then begin
+         if (cfgsc.BodiesLst[j, i, 5]>0)
+           {$ifdef LCLCocoa}and (cfgsc.ShowSpacecraft or (StrToIntDef(cfgsc.BodiesName[j, i, 1], 0) >= 0)){$endif}
+           then begin
           projection(cfgsc.BodiesLst[j, i, 1], cfgsc.BodiesLst[j, i, 2], x1, y1, True, cfgsc);
           windowxy(x1, y1, xx, yy, cfgsc);
           if (j <> 0) and ((xx > -dx) and (yy > -dy) and (xx < dx) and (yy < dy)) and

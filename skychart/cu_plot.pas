@@ -188,6 +188,10 @@ type
     procedure PlotSatel(x, y: single; ipla: integer; JD, pixscale, ma, diam, rot: double;
       hidesat, showhide, whitebg: boolean; flipx, flipy: integer);
     procedure PlotAsteroid(x, y: single; symbol: integer; ma: double);
+    {$ifdef LCLCocoa}
+    // A spacecraft: a body between two solar panels, in the asteroid colour.
+    procedure PlotSpacecraft(x, y: single);
+    {$endif}
     procedure PlotComet(x, y, cx, cy: single; symbol: integer; ma, diam, PixScale: double);
     function PlotLabel(i, labelnum, fontnum: integer; xxs, yys, rs, orient: single;
       Xalign, Yalign: TLabelAlign; WhiteBg, forcetextlabel: boolean; txt: string;
@@ -2946,6 +2950,63 @@ begin
   end;
 
 end;
+
+{$ifdef LCLCocoa}
+procedure TSplot.PlotSpacecraft(x, y: single);
+var
+  ds: single;
+  side: integer;
+
+  // A rectangle from (x+a, y+b) to (x+c, y+d), in units of ds.
+  procedure Box(a, b, c, d: single);
+  var
+    pf: array[0..3] of TPointF;
+    p: array[0..3] of TPoint;
+  begin
+    if cfgplot.UseBMP then
+    begin
+      pf[0] := pointf(x + a * ds, y + b * ds);
+      pf[1] := pointf(x + c * ds, y + b * ds);
+      pf[2] := pointf(x + c * ds, y + d * ds);
+      pf[3] := pointf(x + a * ds, y + d * ds);
+      cbmp.FillPolyAntialias(pf, ColorToBGRA(cfgplot.Color[20]));
+      cbmp.DrawPolygonAntialias(pf, ColorToBGRA(cfgplot.Color[0]), cfgchart.DrawPen);
+    end
+    else if cnv <> nil then
+    begin
+      p[0] := point(round(x + a * ds), round(y + b * ds));
+      p[1] := point(round(x + c * ds), round(y + b * ds));
+      p[2] := point(round(x + c * ds), round(y + d * ds));
+      p[3] := point(round(x + a * ds), round(y + d * ds));
+      cnv.Polygon(p);
+    end;
+  end;
+
+begin
+  ds := 1.5 * cfgchart.drawsize;
+  if cfgplot.UseBMP then
+    ds := DoScaleX(round(ds * 2)) / 2
+  else if cnv <> nil then
+    with cnv do
+    begin
+      Pen.Color := cfgplot.Color[0];
+      Pen.Width := cfgchart.DrawPen;
+      Pen.Mode := pmCopy;
+      Brush.Color := cfgplot.Color[20];
+      Brush.Style := bsSolid;
+    end
+  else
+    exit;
+  // The body, then a panel on each side joined to it by a boom.
+  Box(-1, -1, 1, 1);
+  for side := -1 to 1 do
+    if side <> 0 then
+    begin
+      Box(side * 1, -0.15, side * 1.6, 0.15);
+      Box(side * 1.6, -0.9, side * 3.4, 0.9);
+    end;
+end;
+{$endif}
 
 procedure TSplot.PlotComet(x, y, cx, cy: single; symbol: integer; ma, diam, PixScale: double);
 var
