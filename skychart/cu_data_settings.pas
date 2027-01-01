@@ -21,7 +21,7 @@ interface
 uses Classes, IniFiles, u_constant;
 
 const
-  { The SAMP choices by key, as Settings > Network names them. }
+  { The SAMP choices by key, as Settings > Sharing names them. }
   SampKeys: array[0..8] of string = ('autoconnect', 'subscribeCoord', 'confirmCoord',
     'subscribeImage', 'confirmImage', 'keepImages', 'subscribeTable', 'confirmTable',
     'keepTables');

@@ -615,32 +615,18 @@ private struct CommittedField: View {
     }
 }
 
+/// How Celeste reaches the internet: the Simbad & Vizier mirror, the proxy
+/// and FTP.
 private struct NetworkSettingsView: View {
     @ObservedObject var model: SettingsModel
 
-    private let serverDetail: LocalizedStringKey = """
-        Other programs can control Celeste through this server. \
-        127.0.0.1 accepts them from this Mac only; 0.0.0.0 accepts \
-        them from any computer on the network. Client Coordinates \
-        sets the coordinates the server sends and applies at once; \
-        the other server settings apply the next time Celeste opens.
-        """
-
     var body: some View {
-        HStack(alignment: .top, spacing: 28) {
-            VStack(alignment: .leading, spacing: 20) {
-                mirror
-                proxy
-            }
-            .frame(width: SettingsPane.width - 40, alignment: .topLeading)
-            Divider()
-            VStack(alignment: .leading, spacing: 20) {
-                server
-                SampSettings(model: model)
-            }
-            .frame(width: SettingsPane.width - 40, alignment: .topLeading)
+        VStack(alignment: .leading, spacing: 20) {
+            mirror
+            proxy
         }
         .padding(20)
+        .frame(width: SettingsPane.width, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -666,6 +652,31 @@ private struct NetworkSettingsView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
+}
+
+/// How other programs reach Celeste: the TCP/IP server they control it
+/// through, and SAMP, through which they exchange coordinates, images and
+/// tables with it.
+private struct SharingSettingsView: View {
+    @ObservedObject var model: SettingsModel
+
+    private let serverDetail: LocalizedStringKey = """
+        Other programs can control Celeste through this server. \
+        127.0.0.1 accepts them from this Mac only; 0.0.0.0 accepts \
+        them from any computer on the network. Client Coordinates \
+        sets the coordinates the server sends and applies at once; \
+        the other server settings apply the next time Celeste opens.
+        """
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            server
+            SampSettings(model: model)
+        }
+        .padding(20)
+        .frame(width: SettingsPane.width, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+    }
 
     private var server: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -673,23 +684,23 @@ private struct NetworkSettingsView: View {
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
             Toggle("Use TCP/IP Server", isOn: $model.serverEnabled)
-                .accessibilityIdentifier("settings.network.server")
+                .accessibilityIdentifier("settings.sharing.server")
             CommittedField(
                 model: model,
                 title: "Server IP Interface",
                 saved: model.serverAddress,
-                identifier: "settings.network.address",
+                identifier: "settings.sharing.address",
                 use: model.useServerAddress)
             CommittedField(
                 model: model,
                 title: "Server IP Port",
                 saved: model.serverPort,
-                identifier: "settings.network.port",
+                identifier: "settings.sharing.port",
                 use: model.useServerPort)
             MenuRow(
                 title: "Client Coordinates",
                 choices: ["Always J2000", "Same as the Chart"],
-                identifier: "settings.network.coordinates",
+                identifier: "settings.sharing.coordinates",
                 selection: $model.serverCoordinates)
             Text(serverDetail)
                 .font(.footnote)
@@ -733,7 +744,7 @@ private struct SampSettings: View {
     private func flag(_ title: LocalizedStringKey, _ key: String) -> some View {
         Toggle(title, isOn: model.sampFlag(key))
             .disabled(!model.sampFlagAvailable(key))
-            .accessibilityIdentifier("settings.network.samp." + key)
+            .accessibilityIdentifier("settings.sharing.samp." + key)
     }
 }
 
@@ -836,7 +847,7 @@ private struct UpdatesSettingsView: View {
 /// The panes along the top of the Settings window, like Safari's Settings.
 @MainActor
 enum SettingsPane: Int, CaseIterable {
-    case general, appearance, data, network, updates, advanced
+    case general, appearance, data, network, sharing, updates, advanced
 
     static let width: CGFloat = 460
 
@@ -846,6 +857,7 @@ enum SettingsPane: Int, CaseIterable {
         case .appearance: return "Appearance"
         case .data: return "Data"
         case .network: return "Network"
+        case .sharing: return "Sharing"
         case .updates: return "Updates"
         case .advanced: return "Advanced"
         }
@@ -857,6 +869,7 @@ enum SettingsPane: Int, CaseIterable {
         case .appearance: return "paintpalette"
         case .data: return "tray.and.arrow.down"
         case .network: return "network"
+        case .sharing: return "arrow.left.arrow.right.circle"
         case .updates: return "arrow.triangle.2.circlepath"
         case .advanced: return "gearshape.2"
         }
@@ -923,6 +936,9 @@ final class SettingsWindow: NSWindow {
             case .network:
                 controller = NSHostingController(
                     rootView: NetworkSettingsView(model: settingsModel))
+            case .sharing:
+                controller = NSHostingController(
+                    rootView: SharingSettingsView(model: settingsModel))
             case .updates:
                 controller = NSHostingController(
                     rootView: UpdatesSettingsView(

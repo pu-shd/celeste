@@ -3211,8 +3211,8 @@ begin
     AdvancedSettings.UsePersonalDataFolder := AdvancedUsePersonalDataFolder;
     AdvancedSettings.ScreenScaling := AdvancedScreenScaling;
     AdvancedSettings.SetScreenScaling := AdvancedSetScreenScaling;
-    // Settings > General chooses the language, and Settings > Network holds
-    // the Simbad & Vizier mirror and the TCP/IP server.
+    // Settings > General chooses the language, Settings > Network holds
+    // the Simbad & Vizier mirror, and Settings > Sharing the TCP/IP server.
     LanguageSettings.Folder := LanguageFolder;
     LanguageSettings.SystemLanguage := LanguageSystem;
     LanguageSettings.Language := LanguageCurrent;
@@ -3228,8 +3228,8 @@ begin
     NetworkSettings.SetServerPort := NetworkSetServerPort;
     NetworkSettings.ServerCoordinates := NetworkServerCoordinates;
     NetworkSettings.SetServerCoordinates := NetworkSetServerCoordinates;
-    // Settings > Data, with the proxy and SAMP in Settings > Network,
-    // replace Chart > Update and SAMP Settings.
+    // Settings > Data, with the proxy in Settings > Network and SAMP in
+    // Settings > Sharing, replace Chart > Update and SAMP Settings.
     DataSettings.Main := @cfgm;
     DataSettings.Save := SaveMainSetting;
     DataSettings.ShowDataStatus := MenuDataStatusClick;
@@ -10912,7 +10912,7 @@ begin
   ViewMainMenu.Caption := accel + rsMainMenu +' (Ctrl+Shift+M)';
   ViewServerInfo.Caption := accel + rsServerInform + Ellipsis;
   {$ifdef LCLCocoa}
-  // Named for the server, as Settings > Network names it.
+  // Named for the server, as Settings > Sharing names it.
   if NativeSetupLinked then
     ViewServerInfo.Caption := accel + rsTCPIPServerTitle + Ellipsis;
   {$endif}
@@ -13605,8 +13605,8 @@ var
   b1, b2, b3: boolean;
 begin
   {$ifdef LCLCocoa}
-  // SAMP's choices are in Settings > Network.
-  if ShowSparkleSettingsPane(SettingsNetworkPane) then
+  // SAMP's choices are in Settings > Sharing.
+  if ShowSparkleSettingsPane(SettingsSharingPane) then
     exit;
   {$endif}
   b1 := cfgm.SampSubscribeCoord;
@@ -14370,7 +14370,7 @@ begin
     end;
 end;
 
-// The server is turned on in Settings > Network; with it off there is
+// The server is turned on in Settings > Sharing; with it off there is
 // nothing to show, so View > TCP/IP Server is unavailable.
 procedure Tf_main.UpdateServerMenu;
 begin

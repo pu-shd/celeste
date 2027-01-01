@@ -163,44 +163,100 @@ private struct ProxyPage: View {
 struct ProxyControls: View {
     @ObservedObject var model: SetupModel
 
+    // Laid out as the other sections of Settings: a title, rows with their
+    // label beside the control, and a note.
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            GroupTitle(text: model.label("GroupBox1"))
-            SetupToggle(model: model, name: "httpproxy")
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                SetupToggle(model: model, name: "SocksProxy")
-                if model.shown("SocksType") {
-                    SetupPopup(model: model, name: "SocksType")
-                }
-            }
-            // The page shows the server's fields only with a proxy on.
-            if model.shown("Panel2") {
-                SetupForm {
-                    SetupRow(model.label("Label2")) {
-                        SetupField(model: model, name: "proxyhost", width: 260, alignment: .leading)
-                    }
-                    SetupRow(model.label("Label3")) {
-                        SetupField(model: model, name: "proxyport", width: 80, alignment: .leading)
-                    }
-                    SetupRow(model.label("Label4")) {
-                        SetupField(model: model, name: "proxyuser", width: 200, alignment: .leading)
-                    }
-                    SetupRow(model.label("Label5")) {
-                        SetupSecureField(model: model, name: "proxypass", width: 200)
+        VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(text: "Proxy")
+                SetupToggle(model: model, name: "httpproxy")
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    SetupToggle(model: model, name: "SocksProxy")
+                    if model.shown("SocksType") {
+                        SetupPopup(model: model, name: "SocksType")
                     }
                 }
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, 20)
-            }
-            Divider()
-            GroupTitle(text: model.label("GroupBox2"))
-            SetupForm {
-                SetupRow(model.label("Label1")) {
-                    SetupField(model: model, name: "anonpass", width: 260, alignment: .leading)
+                // The page shows the server's fields only with a proxy on.
+                if model.shown("Panel2") {
+                    SetupForm {
+                        LabeledRow(model.label("Label2")) {
+                            SetupField(
+                                model: model, name: "proxyhost", width: 220, alignment: .leading)
+                        }
+                        LabeledRow(model.label("Label3")) {
+                            SetupField(
+                                model: model, name: "proxyport", width: 80, alignment: .leading)
+                        }
+                        LabeledRow(model.label("Label4")) {
+                            SetupField(
+                                model: model, name: "proxyuser", width: 180, alignment: .leading)
+                        }
+                        LabeledRow(model.label("Label5")) {
+                            SetupSecureField(model: model, name: "proxypass", width: 180)
+                        }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, 20)
                 }
-                SetupRow("") { SetupToggle(model: model, name: "ftppassive") }
+                Note(text: "Downloads and online lookups go through the proxy.")
             }
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(text: "FTP")
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(model.label("Label1"))
+                        .fixedSize()
+                    SetupField(model: model, name: "anonpass", width: 180, alignment: .leading)
+                    Spacer(minLength: 0)
+                }
+                SetupToggle(model: model, name: "ftppassive")
+                Note(text: "The anonymous password is sent to FTP servers that ask for one.")
+            }
+        }
+    }
+}
+
+/// A section's title, as the panes of Settings show it.
+private struct SectionTitle: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.headline)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// A note under a section, as the panes of Settings show it.
+private struct Note: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.footnote)
+            .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// A row of a form whose labels, as in Settings, end in no colon; the
+/// controls line up with the rows above.
+private struct LabeledRow<Content: View>: View {
+    let title: String
+    let content: Content
+
+    init(_ title: String, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.content = content()
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(title)
+                .fixedSize()
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                content
+            }
+            .alignmentGuide(.setupColumn) { $0[.leading] }
         }
     }
 }

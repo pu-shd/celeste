@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Celeste contributors
 unit cu_data_settings_ui;
 
-{ Settings > Data, the proxy in Settings > Network, and SAMP there too, on
-  macOS. They replace Chart > Update and the SAMP page of Telescope
+{ Settings > Data, the proxy in Settings > Network, and SAMP in Settings >
+  Sharing, on macOS. They replace Chart > Update and the SAMP page of Telescope
   Settings, which stay on other systems.
 
   The Data pane and the proxy are laid out by SwiftUI over a Chart > Update

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Celeste contributors
 """On macOS, View > Server information is View > TCP/IP Server: the server's
-own SwiftUI window (cu_server_window), named as Settings > Network names the
+own SwiftUI window (cu_server_window), named as Settings > Sharing names the
 server, offered only while the server is turned on there, and without the
 Info window's Close button. The item opened the shared Info window, titled
 "Info", which did not say what server it meant. These checks keep the window

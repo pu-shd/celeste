@@ -436,7 +436,7 @@ static void ChooseSegment(NSSegmentedControl *control, NSInteger segment) {
 
 /// Setup > General is hidden on macOS. Its telescope page is a SwiftUI
 /// window over the hidden Lazarus page, with no tabs: Telescope > Telescope
-/// Settings; its SAMP page is in Settings > Network (CheckDataSettings).
+/// Settings; its SAMP page is in Settings > Sharing (CheckDataSettings).
 /// Choosing Manual mount shows the knob settings, the page's own rule; it is
 /// turned back. The window is kept as a picture, and Escape closes it.
 static void CheckTelescopeSettings(void (^next)(void)) {
@@ -480,7 +480,7 @@ static void CheckTelescopeSettings(void (^next)(void)) {
             general ? (general.hidden ? @"hidden" : @"shown") : @"absent");
         if (!OpenMenuItem(nil, @"Telescope Settings"))
             Record(@"setup.telescope.native", NO, @"no menu item");
-        // SAMP Settings opens Settings > Network: CheckDataSettings.
+        // SAMP Settings opens Settings > Sharing: CheckDataSettings.
         After(2, next);
     });
 }
@@ -910,9 +910,9 @@ static NSMenuItem *MenuItemTitled(NSMenu *menu, NSString *title);
 /// over a hidden Chart > Update page, and its proxy in Settings > Network.
 /// The page's buttons still fill in its URL lists: First 5000 + NEO + TNO
 /// gives four asteroid URLs, which phase 2 finds kept. The proxy's server
-/// fields, with its password, show only with a proxy on. Network also holds
-/// SAMP: Keep tables is turned on, for phase 2, and Telescope > SAMP
-/// Settings opens Settings at Network.
+/// fields, with its password, show only with a proxy on. Settings > Sharing
+/// holds SAMP: Keep tables is turned on, for phase 2, and Telescope > SAMP
+/// Settings opens Settings at Sharing.
 static void CheckDataSettings(void (^next)(void)) {
     NSMenuItem *update = nil;
     for (NSMenuItem *top in NSApp.mainMenu.itemArray)
@@ -975,32 +975,37 @@ static void CheckDataSettings(void (^next)(void)) {
                                 [NSString stringWithFormat:@"password fields %ld, %ld with a "
                                                            @"proxy, then %ld",
                                     (long)hidden, (long)shown, (long)again]);
+                            if (settings) SaveWindowImage(settings, @"network.png");
+                            [(id<CelesteSettingsPanes>)settings selectPane:4];
+                            After(1, ^{
+                            [settings.contentView layoutSubtreeIfNeeded];
                             // The server's switch, then SAMP's nine: VO tables'
                             // Keep them for later use is last.
                             NSArray *boxes = Checkboxes(settings);
                             NSButton *keep = boxes.count == 10 ? boxes.lastObject : nil;
                             if (keep && keep.state == NSControlStateValueOff) Click(settings, keep);
                             After(1, ^{
-                                Record(@"settings.network.samp",
+                                Record(@"settings.sharing.samp",
                                     keep && keep.enabled && keep.state == NSControlStateValueOn,
                                     keep ? [NSString stringWithFormat:@"keep tables %ld",
                                                (long)keep.state]
                                          : @"no SAMP options");
-                                if (settings) SaveWindowImage(settings, @"network.png");
+                                if (settings) SaveWindowImage(settings, @"sharing.png");
                                 [settings performClose:nil];
                                 After(1, ^{
                                     BOOL opened = OpenMenuItem(nil, @"SAMP Settings");
                                     After(1.5, ^{
                                         NSWindow *shown = SettingsWindow();
-                                        Record(@"setup.samp.settings_network",
+                                        Record(@"setup.samp.settings_sharing",
                                             opened && shown.isVisible &&
-                                                [shown.title isEqualToString:@"Network"],
+                                                [shown.title isEqualToString:@"Sharing"],
                                             [NSString stringWithFormat:@"item %d, window %@",
                                                 opened, shown.isVisible ? shown.title : @"closed"]);
                                         [shown performClose:nil];
                                         After(1, next);
                                     });
                                 });
+                            });
                             });
                         });
                     });
@@ -1205,7 +1210,7 @@ static void CheckSettingsPanes(void (^next)(void)) {
         for (NSToolbarItem *item in settings.toolbar.items) [panes addObject:item.label];
         NSString *names = [panes componentsJoinedByString:@", "];
         Record(@"settings.panes",
-            [names isEqualToString:@"General, Appearance, Data, Network, Updates, Advanced"],
+            [names isEqualToString:@"General, Appearance, Data, Network, Sharing, Updates, Advanced"],
             names);
         [(id<CelesteSettingsPanes>)settings selectPane:0];
         After(1, ^{
@@ -1232,18 +1237,11 @@ static void CheckSettingsPanes(void (^next)(void)) {
             [(id<CelesteSettingsPanes>)settings selectPane:3];
             After(1, ^{
                 NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
-                NSPopUpButton *coordinates = Popup(settings, @"Always J2000");
-                NSTextField *address = Field(settings, @"127.0.0.1");
-                NSTextField *port = Field(settings, @"3292");
-                // The server's toggle and SAMP's nine.
-                NSUInteger boxes = Checkboxes(settings).count;
-                if (!(mirror && coordinates && address && port && boxes == 10))
-                    DumpViews(settings.contentView, 0);
-                Record(@"settings.network.controls",
-                    mirror && coordinates && address && port && boxes == 10,
-                    [NSString stringWithFormat:@"mirror=%d coordinates=%d address=%d port=%d "
-                        @"checkboxes=%lu", mirror != nil, coordinates != nil, address != nil,
-                        port != nil, (unsigned long)boxes]);
+                // The server and SAMP are in Sharing, not here.
+                NSUInteger network = Checkboxes(settings).count;
+                Record(@"settings.network.controls", mirror && network == 0,
+                    [NSString stringWithFormat:@"mirror=%d checkboxes=%lu", mirror != nil,
+                        (unsigned long)network]);
                 Record(@"settings.network.title", [settings.title isEqualToString:@"Network"],
                     settings.title);
                 Record(@"settings.network.mirrors", mirror.numberOfItems == 3,
@@ -1253,7 +1251,24 @@ static void CheckSettingsPanes(void (^next)(void)) {
                 After(1, ^{
                     Record(@"settings.network.mirror_chosen", mirror.indexOfSelectedItem == 2,
                         mirror.titleOfSelectedItem ?: @"none");
-                    CheckServerWindow(settings, next);
+                    [(id<CelesteSettingsPanes>)settings selectPane:4];
+                    After(1, ^{
+                        NSPopUpButton *coordinates = Popup(settings, @"Always J2000");
+                        NSTextField *address = Field(settings, @"127.0.0.1");
+                        NSTextField *port = Field(settings, @"3292");
+                        // The server's toggle and SAMP's nine.
+                        NSUInteger boxes = Checkboxes(settings).count;
+                        if (!(coordinates && address && port && boxes == 10))
+                            DumpViews(settings.contentView, 0);
+                        Record(@"settings.sharing.controls",
+                            coordinates && address && port && boxes == 10,
+                            [NSString stringWithFormat:@"coordinates=%d address=%d port=%d "
+                                @"checkboxes=%lu", coordinates != nil, address != nil,
+                                port != nil, (unsigned long)boxes]);
+                        Record(@"settings.sharing.title",
+                            [settings.title isEqualToString:@"Sharing"], settings.title);
+                        CheckServerWindow(settings, next);
+                    });
                 });
             });
         });
@@ -1261,7 +1276,7 @@ static void CheckSettingsPanes(void (^next)(void)) {
 }
 
 /// View > Server information is View > TCP/IP Server, named as Settings >
-/// Network names the server, and is unavailable while the server is off
+/// Sharing names the server, and is unavailable while the server is off
 /// there. Turned on, the item opens the server's own window, titled for it,
 /// which says the server starts the next time Celeste opens and has no
 /// Close button. The server is then turned off again, as it was.
@@ -3089,25 +3104,29 @@ static void ReportRestarted(void) {
             [(id<CelesteSettingsPanes>)settings selectPane:3];
             After(1, ^{
                 NSPopUpButton *mirror = Popup(settings, @"CDS - Strasbourg, France");
-                NSArray *network = Checkboxes(settings);
-                NSButton *keep = network.count == 10 ? network.lastObject : nil;
-                Record(@"settings.network.samp_kept", keep.state == NSControlStateValueOn,
+                NSInteger chosen = mirror ? mirror.indexOfSelectedItem : -1;
+                NSString *chosenTitle = mirror.titleOfSelectedItem ?: @"no mirror menu";
+                [(id<CelesteSettingsPanes>)settings selectPane:4];
+                After(1, ^{
+                NSArray *sharing = Checkboxes(settings);
+                NSButton *keep = sharing.count == 10 ? sharing.lastObject : nil;
+                Record(@"settings.sharing.samp_kept", keep.state == NSControlStateValueOn,
                     keep ? [NSString stringWithFormat:@"keep tables %ld", (long)keep.state]
                          : @"no SAMP options");
                 NSString *state = [NSString stringWithFormat:
                     @"pid=%d\nexecutable=%@\nscaling_after=%ld\nmirror_after=%ld\nsettings=%@\n",
                     getpid(), [NSProcessInfo processInfo].arguments.firstObject, (long)after,
-                    mirror ? (long)mirror.indexOfSelectedItem : -1L, settingsShown];
+                    (long)chosen, settingsShown];
                 [state writeToFile:[WorkDir stringByAppendingPathComponent:@"phase2-state"]
                         atomically:YES encoding:NSUTF8StringEncoding error:nil];
                 Record(@"restart.reopened", YES, [NSString stringWithFormat:@"pid %d", getpid()]);
-                Record(@"settings.network.mirror_kept", mirror.indexOfSelectedItem == 2,
-                    mirror.titleOfSelectedItem ?: @"no mirror menu");
+                Record(@"settings.network.mirror_kept", chosen == 2, chosenTitle);
                 CheckNativeToolbar(^{ CheckExtraToolsKept(^{ CheckCloseKey(^{
                     Finish();
                     // Quit as Command-Q does, so Celeste closes normally.
                     After(1, ^{ [NSApp terminate:nil]; });
                 }); }); });
+                });
             });
             });
         });

@@ -17,13 +17,13 @@ inside it:
   has connected, the window is saved as `telescope-connection.png` and
   `telescope-connection-alpaca.png`, and back on INDI the layout fills the
   window at its own height (`telescope-connection-indi.png`);
-- Settings has the General, Appearance, Data, Network, Updates and Advanced
-  panes, the language menu, and the Network pane's controls, with SAMP's
-  nine choices; General's Connect
+- Settings has the General, Appearance, Data, Network, Sharing, Updates and
+  Advanced panes, the language menu, the Network pane's mirror, and the
+  Sharing pane's server and SAMP's nine choices; General's Connect
   telescope automatically on startup is unavailable while no telescope has
   connected;
 - View > TCP/IP Server (Server information elsewhere) is unavailable while
-  the server is off in Settings > Network; turned on there, it opens the
+  the server is off in Settings > Sharing; turned on there, it opens the
   server's own window, titled TCP/IP Server and with no Close button, which
   lists no programs (`tcp-server.png`), and the server is turned off again;
 - with no telescope connected and no INDI server running, the Telescope menu
@@ -170,11 +170,12 @@ inside it:
   (Orbital elements, Artificial satellites, Online DSS) with Confirm before
   downloading; the First 5000 + NEO + TNO button fills the asteroid list with
   four URLs, which phase 2 finds kept and turns back to the default; the tabs
-  are saved as `data-*.png`. Settings > Network shows the proxy, whose server
-  fields and password show only with Use HTTP Proxy on (it is then turned
-  off, `network-proxy.png`), and SAMP, whose Keep tables is turned on and
-  found kept in phase 2 (`network.png`); Telescope > SAMP Settings opens
-  Settings at Network;
+  are saved as `data-*.png`. Settings > Network shows the mirror and the
+  proxy, whose server fields and password show only with Use HTTP Proxy on
+  (it is then turned off, `network-proxy.png`, `network.png`), and no
+  switches of the server or SAMP. Settings > Sharing shows the server and
+  SAMP, whose Keep tables is turned on and found kept in phase 2
+  (`sharing.png`); Telescope > SAMP Settings opens Settings at Sharing;
 - Settings > General has Prompt for save on chart close, on by default;
 - Command-W with Settings in front closes Settings and leaves every chart;
   with a chart in front it asks to save that chart: Cancel keeps it and

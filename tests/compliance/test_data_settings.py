@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Celeste contributors
-"""On macOS, Settings > Data takes over Chart > Update, and Settings > Network
-takes its proxy and the SAMP page of Telescope Settings. They are app-wide,
+"""On macOS, Settings > Data takes over Chart > Update, Settings > Network
+takes its proxy, and Settings > Sharing the SAMP page of Telescope Settings. They are app-wide,
 set-once choices, not chart settings. Chart > Update and SAMP Settings stay
 on other systems: the pages are hidden on macOS, not removed, so upstream
 changes still merge and Linux keeps every page. The native tests check the
@@ -48,10 +48,11 @@ def _cocoa_blocks(source: str) -> list[str]:
 
 
 def test_data_comes_after_appearance_and_before_network() -> None:
-    assert "case general, appearance, data, network, updates, advanced" in SWIFT
+    assert "case general, appearance, data, network, sharing, updates, advanced" in SWIFT
     assert 'case .data: return "Data"' in SWIFT
     assert "SettingsDataPane = 2;" in BRIDGE
     assert "SettingsNetworkPane = 3;" in BRIDGE
+    assert "SettingsSharingPane = 4;" in BRIDGE
 
 
 def test_data_pane_reuses_the_update_pages_and_their_presets() -> None:
@@ -67,10 +68,16 @@ def test_data_pane_reuses_the_update_pages_and_their_presets() -> None:
     assert "ProxyControls(model: model)" in UPDATE[UPDATE.index("private struct ProxyPage") :]
 
 
-def test_network_pane_holds_the_proxy_and_samp() -> None:
-    view = SWIFT[SWIFT.index("private struct NetworkSettingsView") :]
-    assert "ProxyControls(model: data)" in view
-    assert "SampSettings(model: model)" in view
+def _view(name: str) -> str:
+    view = SWIFT[SWIFT.index(f"private struct {name}") :]
+    return view[: view.index("\n}\n")]
+
+
+def test_network_holds_the_proxy_and_sharing_holds_samp() -> None:
+    network = _view("NetworkSettingsView")
+    assert "ProxyControls(model: data)" in network
+    assert "SampSettings" not in network
+    assert "SampSettings(model: model)" in _view("SharingSettingsView")
     samp = SWIFT[SWIFT.index("private struct SampSettings") :]
     for key in SAMP_KEYS:
         assert f'"{key}")' in samp, key
@@ -126,10 +133,10 @@ def test_main_form_links_the_panes_and_hides_chart_update_on_macos() -> None:
     assert "ShowNativeSetup(ConfigInternet, ConfigInternet.f_config_internet1, 'update');" in MAIN
 
 
-def test_samp_settings_opens_settings_at_network_on_macos() -> None:
+def test_samp_settings_opens_settings_at_sharing_on_macos() -> None:
     click = _routine(MAIN, "Tf_main.MenuSAMPSetupClick")
     cocoa = _cocoa_blocks(click)
-    assert cocoa and "if ShowSparkleSettingsPane(SettingsNetworkPane) then" in cocoa[0]
+    assert cocoa and "if ShowSparkleSettingsPane(SettingsSharingPane) then" in cocoa[0]
     assert click.index("ShowSparkleSettingsPane") < click.index("SetupSystemPage(4);")
     changed = _routine(MAIN, "Tf_main.SampSettingsChanged")
     assert "samp.SampSubscribe(cfgm.SampSubscribeCoord" in changed
@@ -157,9 +164,28 @@ def test_suites_cover_the_move() -> None:
         "settings.data.lists",
         "settings.data.menu_hidden",
         "settings.network.proxy",
-        "settings.network.samp",
-        "setup.samp.settings_network",
+        "settings.sharing.samp",
+        "setup.samp.settings_sharing",
         "settings.data.kept",
-        "settings.network.samp_kept",
+        "settings.sharing.samp_kept",
+        "settings.sharing.controls",
     ):
         assert f'@"{check}"' in DRIVER, check
+
+
+def test_network_and_sharing_are_single_columns() -> None:
+    """QA found the two-column Network pane unbalanced and twice as wide as
+    the others; each pane is one column at the panes' width, with the proxy
+    and FTP laid out as the other sections, without a divider."""
+    for name in ("NetworkSettingsView", "SharingSettingsView"):
+        view = _view(name)
+        assert "HStack(alignment: .top" not in view, name
+        assert "Divider()" not in view, name
+        assert ".frame(width: SettingsPane.width, alignment: .leading)" in view, name
+    proxy = UPDATE[UPDATE.index("struct ProxyControls") :]
+    proxy = proxy[: proxy.index("\n}\n")]
+    assert "Divider()" not in proxy
+    assert 'SectionTitle(text: "Proxy")' in proxy
+    assert 'SectionTitle(text: "FTP")' in proxy
+    # Settings' labels end in no colon; SetupRow adds one.
+    assert "SetupRow(" not in proxy

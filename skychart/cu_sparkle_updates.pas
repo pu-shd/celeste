@@ -21,6 +21,7 @@ const
   SettingsGeneralPane = 0;
   SettingsDataPane = 2;
   SettingsNetworkPane = 3;
+  SettingsSharingPane = 4;
 
 type
   { Readies Settings > Data's page; returns its CDCSetupControls, or nil. }

@@ -1422,3 +1422,18 @@ Other systems keep Chart > Update and SAMP Settings.
 
 The prior reviewed blob was `9db27e6883a96af28948b694dc27843ae8860ed5` for
 `pu_main.pas`.
+
+## The TCP/IP server and SAMP in Settings > Sharing
+
+QA found Settings > Network, in two columns, unbalanced and twice as wide
+as the other panes. It held two kinds of setting: how Celeste reaches the
+internet (the Simbad & Vizier mirror, the proxy and FTP), and how other
+programs reach Celeste (the TCP/IP server and SAMP). Network keeps the
+first, in one column; a new Settings > Sharing pane holds the second.
+
+Under `{$ifdef LCLCocoa}`, `skychart/pu_main.pas` now opens Settings at
+Sharing for Telescope > SAMP Settings, and its comments name Sharing for
+the server. Other systems are unchanged.
+
+The prior reviewed blob was `39804163ced4ba4cf690caa7edb61d6a1462a595` for
+`pu_main.pas`.

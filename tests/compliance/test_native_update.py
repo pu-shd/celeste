@@ -28,7 +28,9 @@ BUTTONS = set(re.findall(r"^\s*object (\w+): TButton", PAGE, re.M))
 def test_every_control_the_layout_names_is_on_the_page() -> None:
     """The bridge reads an unknown name as empty instead of failing, so a
     renamed Lazarus control would leave a blank row or a dead button."""
-    names = set(re.findall(r'"([A-Za-z]\w*)"', LAYOUT))
+    # Section titles are words shown as they are, not controls.
+    layout = re.sub(r'SectionTitle\(text: "[^"]*"\)', "", LAYOUT)
+    names = set(re.findall(r'"([A-Za-z]\w*)"', layout))
     assert len(names) >= 30
     assert names - OBJECTS == set()
 
@@ -38,7 +40,9 @@ def test_every_setting_and_button_is_shown() -> None:
     field, list and grid on it has a place in the layout."""
     kinds = r"TButton|TCheckBox|TEdit|TMemo|TComboBox|TStringGrid"
     controls = set(re.findall(rf"^\s*object (\w+): (?:{kinds})\b", PAGE, re.M))
-    names = set(re.findall(r'"([A-Za-z]\w*)"', LAYOUT))
+    # Section titles are words shown as they are, not controls.
+    layout = re.sub(r'SectionTitle\(text: "[^"]*"\)', "", LAYOUT)
+    names = set(re.findall(r'"([A-Za-z]\w*)"', layout))
     assert len(controls) == 25
     assert controls - names == set()
     assert len(BUTTONS) == 11

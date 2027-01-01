@@ -92,13 +92,19 @@ def test_all_configuration_hides_the_nodes_and_navigates_shown_pages() -> None:
 
 
 def test_settings_has_a_network_pane_and_a_language_menu() -> None:
-    assert "case general, appearance, data, network, updates, advanced" in SWIFT
+    assert "case general, appearance, data, network, sharing, updates, advanced" in SWIFT
     assert 'case .network: return "Network"' in SWIFT
+    assert 'case .sharing: return "Sharing"' in SWIFT
     view = SWIFT[SWIFT.index("private struct NetworkSettingsView") :]
+    view = view[: view.index("\n}\n")]
     assert 'Text("Simbad & Vizier Mirror")' in view
-    assert 'Text("TCP/IP Server")' in view
-    for identifier in ("mirror", "server", "address", "port", "coordinates"):
-        assert f'"settings.network.{identifier}"' in view
+    assert '"settings.network.mirror"' in view
+    # The server is one of the ways other programs reach Celeste: Sharing.
+    sharing = SWIFT[SWIFT.index("private struct SharingSettingsView") :]
+    sharing = sharing[: sharing.index("\n}\n")]
+    assert 'Text("TCP/IP Server")' in sharing
+    for identifier in ("server", "address", "port", "coordinates"):
+        assert f'"settings.sharing.{identifier}"' in sharing
     general = SWIFT[SWIFT.index("private struct GeneralSettingsView") :]
     assert '"settings.general.language"' in general[: general.index("private enum")]
 

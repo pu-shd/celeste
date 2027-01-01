@@ -3,7 +3,7 @@
 unit cu_server_window;
 
 { View > TCP/IP Server on macOS. Other programs control Celeste through its
-  TCP/IP server (Settings > Network); this window says whether the server
+  TCP/IP server (Settings > Sharing); this window says whether the server
   is listening, and on which port, and lists the programs connected, each
   of which can be disconnected. Elsewhere the shared Info window keeps
   showing it, as "Server information".
@@ -27,7 +27,7 @@ resourcestring
   rsServerStopped = 'Not running. The server starts the next time Celeste opens.';
   rsServerNote = 'Other programs, such as observatory and imaging software, ' +
     'control Celeste through this server. It is turned on, and its port chosen, ' +
-    'in Settings > Network.';
+    'in Settings > Sharing.';
   rsServerNoClients = 'No programs are connected.';
   rsServerAddress = 'Program address';
   rsServerChart = 'Chart';
@@ -84,7 +84,7 @@ function ServerStatus(const State: TServerState): string;
 procedure FillClients(Grid: TStringGrid; const State: TServerState);
 
 { Whether View > TCP/IP Server is offered: only with the server turned on
-  in Settings > Network. Turned on there, it starts the next time Celeste
+  in Settings > Sharing. Turned on there, it starts the next time Celeste
   opens, which the window says until then. }
 function ServerMenuAvailable(ServerTurnedOn: Boolean): Boolean;
 
